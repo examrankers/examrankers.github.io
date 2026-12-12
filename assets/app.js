@@ -1351,7 +1351,22 @@
          aur hatayein jab YCT se bahar jayein. */
       function isYctPage() { try { return /(yct-hindi|books-hindi|yct-english|reasoning|pcs-gs|section-controller|up-police-si|lekhpal|mppsc|railway-subject)\.html$/.test(window.location.pathname); } catch (e) { return false; } }
       function isBookExam(key) { return key === "ycthin" || key === "bookshin" || key === "ycteng" || key === "reasoning" || key === "pcsgs" || key === "secctl" || key === "upsi" || key === "lekhpal" || key === "mppsc" || key === "railsubj"; }
-      function applyYctTheme(on) { document.body.classList.toggle("yct", !!on); }
+      var ER_YCTCSS_DONE = false;
+      function erLoadYctCss() {
+        if (ER_YCTCSS_DONE) return;
+        ER_YCTCSS_DONE = true;
+        if (document.querySelector('link[href="assets/yct.css"]')) return;
+        var l = document.createElement("link");
+        l.rel = "stylesheet"; l.href = "assets/yct.css";
+        /* app.css ke turant baad lagao — kram pehle jaisa rahe */
+        var appCss = document.querySelector('link[href="assets/app.css"]');
+        if (appCss && appCss.parentNode) appCss.parentNode.insertBefore(l, appCss.nextSibling);
+        else document.head.appendChild(l);
+      }
+      function applyYctTheme(on) {
+        if (on) erLoadYctCss();
+        document.body.classList.toggle("yct", !!on);
+      }
 
 
       /* Direct link auto-open band hai (11 Dec 2026:
