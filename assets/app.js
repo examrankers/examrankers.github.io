@@ -2853,13 +2853,90 @@
           if (btn.isConnected) { btn.disabled = false; btn.textContent = oldText; }
         }, 30);
       });
-      /* tap dabte hi data mangana shuru kar do — click tak file
-         aani shuru ho jati hai, test jaldi khulta hai */
+      /* Intent prefetch (13 Dec 2026): card/button par mouse ruke
+         ya keyboard focus aaye to click se pehle hi taiyaari —
+         test ka data + test-ui chain, tools button par tools
+         chain, andar ke page link par prefetch. Click par sab
+         taiyaar milta hai, pehla test turant khulta hai.
+         Suraksha: ek cheez ek hi baar, Data Saver / 2g par kuch
+         nahi, login na ho to test/tools nahi (sirf page link),
+         mouse sirf guzar jaye (90ms se kam) to download nahi. */
+      var erIntentDone = {};
+      function erIntentOk() {
+        try {
+          var c = navigator.connection;
+          if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")))
+            return false;
+        } catch (e) {}
+        return true;
+      }
+      function erIntentWarm(el) {
+        if (!el || el.disabled || !erIntentOk()) return;
+        var tb = el.closest ? el.closest("[data-start],[data-resume],[data-fresh]") : null;
+        if (tb) {
+          if (typeof erLoggedIn !== "undefined" && !erLoggedIn) return;
+          var id = tb.getAttribute("data-start") ||
+                   tb.getAttribute("data-resume") ||
+                   tb.getAttribute("data-fresh");
+          if (!id || erIntentDone["t:" + id]) return;
+          erIntentDone["t:" + id] = 1;
+          ensureTestData(id, function () {});
+          erLoadTestUi(function () {});
+          return;
+        }
+        var tool = el.closest ? el.closest(
+          "[data-plan-open],[data-dash-open],[data-qs-open-page]," +
+          "[data-custom-open],[data-diag-open],[data-syllabus-open]," +
+          "[data-daily],[data-bm-flash],[data-pyq-analysis]") : null;
+        if (tool) {
+          if (typeof erLoggedIn !== "undefined" && !erLoggedIn) return;
+          if (erIntentDone.tools) return;
+          erIntentDone.tools = 1;
+          erLoadTools(function () {});
+          return;
+        }
+        var a = el.closest ? el.closest("a[href]") : null;
+        if (a) {
+          var href = a.getAttribute("href") || "";
+          if (!/^[a-z0-9-]+\.html(#.*)?$/i.test(href)) return;
+          var page = href.split("#")[0];
+          if (page === location.pathname.split("/").pop()) return;
+          if (erIntentDone["p:" + page]) return;
+          erIntentDone["p:" + page] = 1;
+          var l = document.createElement("link");
+          l.rel = "prefetch"; l.setAttribute("as", "document"); l.href = page;
+          document.head.appendChild(l);
+        }
+      }
+      var erIntentTimer = null, erIntentEl = null;
+      document.addEventListener("pointerover", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        var el = e.target;
+        if (!el || !el.closest) return;
+        var hit = el.closest("[data-start],[data-resume],[data-fresh]," +
+          "[data-plan-open],[data-dash-open],[data-qs-open-page]," +
+          "[data-custom-open],[data-diag-open],[data-syllabus-open]," +
+          "[data-daily],[data-bm-flash],[data-pyq-analysis],a[href]");
+        if (!hit || hit === erIntentEl) return;
+        erIntentEl = hit;
+        if (erIntentTimer) clearTimeout(erIntentTimer);
+        erIntentTimer = setTimeout(function () {
+          erIntentTimer = null; erIntentWarm(hit);
+        }, 90);
+      }, { passive: true });
+      document.addEventListener("pointerout", function (e) {
+        if (erIntentEl && e.target === erIntentEl &&
+            !(e.relatedTarget && erIntentEl.contains(e.relatedTarget))) {
+          erIntentEl = null;
+          if (erIntentTimer) { clearTimeout(erIntentTimer); erIntentTimer = null; }
+        }
+      }, { passive: true });
+      document.addEventListener("focusin", function (e) {
+        erIntentWarm(e.target);
+      });
+      /* tap dabte hi taiyaari shuru — click tak file aani shuru */
       document.addEventListener("pointerdown", function (e) {
-        var b = e.target && e.target.closest ? e.target.closest("[data-start],[data-resume],[data-fresh]") : null;
-        if (!b) return;
-        var id = b.getAttribute("data-start") || b.getAttribute("data-resume") || b.getAttribute("data-fresh");
-        if (id) ensureTestData(id, function () {});
+        erIntentWarm(e.target);
       }, { passive: true });
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
