@@ -972,7 +972,39 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
       var ER_CONF = 1;
       var CONF_LBL = { 1: "✅ पक्का", 2: "🤔 थोड़ा शक", 3: "🎲 अंदाज़ा" };
       var timerId = null;
-      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+      /* Screen Wake Lock (13 Dec 2026): test chalte samay phone ki
+         screen apne aap na soye. Pause/finish/exit par chhoot jata
+         hai; tab chhupne par browser khud chhod deta hai, wapas
+         dikhne par phir lag jata hai. Support na ho to koi error
+         nahi — test waise hi chalta hai. */
+      var erWakeLock = null, erWakeWanted = false;
+      function erWakeAcquire() {
+        if (!erWakeWanted || erWakeLock) return;
+        if (document.visibilityState !== "visible") return;
+        try {
+          if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+          navigator.wakeLock.request("screen").then(function (lock) {
+            if (!erWakeWanted) { try { lock.release(); } catch (e) {} return; }
+            erWakeLock = lock;
+            lock.addEventListener("release", function () {
+              if (erWakeLock === lock) erWakeLock = null;
+            });
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      function erWakeSet(on) {
+        erWakeWanted = !!on;
+        if (on) { erWakeAcquire(); return; }
+        var lock = erWakeLock; erWakeLock = null;
+        if (lock) { try { lock.release(); } catch (e) {} }
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") erWakeAcquire();
+      });
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        erWakeSet(false);
+      }
 
       /* resume diya ho to wahi sawal, jawab, marks, language aur bacha
          hua time lekar shuru karo — timer reset nahi hota */
@@ -1026,12 +1058,25 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
          dobara chalaya jata hai, taaki timer ruka na reh jaye */
       function startTimer() {
         stopTimer();
+        erWakeSet(true);
         var ticks = 0;
+        /* wall-clock timer (13 Dec 2026): har tick 1 second maan-ne
+           ke bajaye asal beeta samay Date.now() se naapo. Tab
+           background mein jaye, screen so jaye ya browser interval
+           throttle kare to bhi timer peeche nahi rehta — der se
+           aaya tick poora samay ek saath ghata deta hai. Pause mein
+           anchor aage badhta rehta hai, pause ka samay nahi katata. */
+        var lastTick = Date.now();
         timerId = setInterval(function () {
           if (!session || session.finished) { stopTimer(); return; }
-          if (session.paused) return;
-          session.timeLeft--; session.elapsed++; ticks++;
-          if (session.view !== "qpaper" && session.qTimes[session.current] != null) session.qTimes[session.current]++;
+          var now = Date.now();
+          if (session.paused) { lastTick = now; return; }
+          var delta = Math.floor((now - lastTick) / 1000);
+          if (delta < 1) return;
+          lastTick += delta * 1000;
+          var step = Math.min(delta, Math.max(1, session.timeLeft));
+          session.timeLeft -= step; session.elapsed += step; ticks += step;
+          if (session.view !== "qpaper" && session.qTimes[session.current] != null) session.qTimes[session.current] += step;
           var el = document.getElementById("timer-val");
           if (el) el.textContent = fmtHMS(Math.max(0, session.timeLeft));
           var fel = document.getElementById("footer-time-val");
@@ -1044,10 +1089,23 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
              nahi). Sirf lambe test par — kul samay 5 minute se zyada ho.
              Resume par bacha time 5 minute se kam ho to bhi dikhe. */
           if (session.secTimer) {
-            session.secLeft--;
+            session.secLeft -= step;
             var _sel = document.getElementById("er-sec-left");
             if (_sel) _sel.textContent = fmtTime(Math.max(0, session.secLeft));
-            if (session.secLeft <= 0) { secTimerAdvance(false); return; }
+            if (session.secLeft <= 0) {
+              /* lambi der baad wapas aane par kai section ek saath
+                 beete ho sakte hain — ek-ek karke band karo, har
+                 section ka beeta samay agle se bhi ghatao; bacha
+                 samay aage nahi judta (secTimerAdvance ka niyam). */
+              while (session && !session.finished && session.secTimer && session.secLeft <= 0) {
+                var over = -session.secLeft;
+                var beforeIdx = session.secIdx;
+                if (!secTimerAdvance(false)) break;
+                if (session.finished || session.secIdx === beforeIdx) break;
+                session.secLeft -= over;
+              }
+              return;
+            }
           }
           if (!session.warnShown && !session.warnDismissed && session.timeLeft <= 300 && session.timeLeft > 0 && session.test && session.test.minutes * 60 > 300) { session.warnShown = true; renderQuestion(true); }
           if (session.timeLeft <= 0) { finishTest(true); }
@@ -1065,6 +1123,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
       function pauseTest() {
         if (!session || session.finished || session.mode === "hall") return;
         session.paused = true;
+        erWakeSet(false);
         saveProgress();
         var cm = document.getElementById("pause-confirm-modal");
         var pm = document.getElementById("pause-modal");
