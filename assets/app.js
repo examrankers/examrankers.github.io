@@ -168,6 +168,9 @@
         };
         document.head.appendChild(l);
       }
+      /* Speed split (13 Dec 2026): test keyboard shortcuts
+         assets/player-shared.js mein hain — sirf test chalne
+         par chahiye, pehla page halka. */
       /* Speed split (13 Dec 2026): section-helper code
          assets/section-tools.js mein hai — sirf lazy page par
          chahiye. Do chain se pakki load hoti hai:
@@ -3300,132 +3303,33 @@
         if (t.closest("#btn-pause-cancel")) { unpauseTest(); return; }
         if (t.closest("#btn-pause-tests")) { exitPausedToTests(); return; }
         if (t.closest("#btn-pause")) { pauseTest(); return; }
-        var stBtn = t.closest("[data-series-tab]");
-        if (stBtn) {
-          var stv = stBtn.getAttribute("data-series-tab");
-          document.querySelectorAll("[data-series-tab]").forEach(function (b) {
-            b.setAttribute("aria-selected", b === stBtn ? "true" : "false");
-          });
-          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-            p.hidden = p.getAttribute("data-series-panel") !== stv;
-          });
-          return;
-        }
-        var sjBtn = t.closest("[data-series-jump]");
-        if (sjBtn) {
-          var sjv = sjBtn.getAttribute("data-series-jump");
-          document.querySelectorAll("[data-series-tab]").forEach(function (b) {
-            b.setAttribute("aria-selected", b.getAttribute("data-series-tab") === sjv ? "true" : "false");
-          });
-          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-            p.hidden = p.getAttribute("data-series-panel") !== sjv;
-          });
-          var sjTarget = sjBtn.getAttribute("data-jump-target");
-          var sjEl = sjTarget && document.getElementById(sjTarget);
-          if (sjEl && sjEl.scrollIntoView) sjEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          return;
-        }
-        var sfBtn = t.closest("[data-series-filter]");
-        if (sfBtn) {
-          var sf = sfBtn.getAttribute("data-series-filter");
-          document.querySelectorAll("[data-series-filter]").forEach(function (b) {
-            b.setAttribute("aria-pressed", b === sfBtn ? "true" : "false");
-          });
-          document.querySelectorAll(".test-list .test-row").forEach(function (row) {
-            var show = sf === "all" ||
-              (sf === "done" && row.getAttribute("data-row-done") === "1") ||
-              (sf === "todo" && row.getAttribute("data-row-done") !== "1") ||
-              row.getAttribute("data-row-type") === sf;
-            row.hidden = !show;
-          });
-          document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
-            var any = false, el = div.nextElementSibling;
-            while (el && !el.classList.contains("year-divider")) {
-              if (el.classList.contains("test-row") && !el.hidden) { any = true; break; }
-              el = el.nextElementSibling;
-            }
-            div.hidden = !any;
-          });
-          return;
-        }
-        if (t.closest("[data-pal-close]")) {
-          var railC = document.querySelector('.palette-rail[aria-label="Question palette"]');
-          if (railC) railC.classList.remove("sheet-open");
-          var tglC = document.querySelector("[data-pal-toggle]");
-          if (tglC) tglC.setAttribute("aria-expanded", "false");
-          return;
-        }
-        var palTgl = t.closest("[data-pal-toggle]");
-        if (palTgl) {
-          var rail = document.querySelector('.palette-rail[aria-label="Question palette"]');
-          if (rail) {
-            var openSheet = rail.classList.toggle("sheet-open");
-            palTgl.setAttribute("aria-expanded", openSheet ? "true" : "false");
+        /* Lazy click khand (tools/abhyaas/study/series/palette)
+           data-start se pehle chalein — generic guard (13 Dec
+           2026): sabse paas wala button/link agar data-start/
+           resume/fresh nahi hai aur uspar koi data-* hai to
+           ye click usi ka hai, test shuru nahi hoga. Pehle
+           yahan ~150 selector ki soochi thi; naya lazy button
+           jodne par soochi badalna bhoolne ka khatra bhi gaya. */
+        var actBtn = t.closest("button,a");
+        if (actBtn && !actBtn.hasAttribute("data-start") &&
+            !actBtn.hasAttribute("data-resume") &&
+            !actBtn.hasAttribute("data-fresh")) {
+          for (var ai = 0; ai < actBtn.attributes.length; ai++) {
+            if (actBtn.attributes[ai].name.indexOf("data-") === 0) return;
           }
-          return;
         }
-        if (t.closest("[data-pal]")) {
-          var rail2 = document.querySelector('.palette-rail[aria-label="Question palette"]');
-          if (rail2) rail2.classList.remove("sheet-open");
+        var startAnc = t.closest("[data-start],[data-resume],[data-fresh]");
+        if (startAnc) {
+          var node = t;
+          while (node && node !== startAnc) {
+            if (node.attributes) {
+              for (var ni = 0; ni < node.attributes.length; ni++) {
+                if (node.attributes[ni].name.indexOf("data-") === 0) return;
+              }
+            }
+            node = node.parentElement;
+          }
         }
-        /* tools/abhyaas/study click khand click-tools.js
-           mein hain; ye guard purana kram rakhta hai —
-           lazy khand data-start se pehle chale. */
-        if (ER_CLICK_LOADED && t.closest("[data-custom-open],[data-diag-open],[data-diag-back]," +
-          "[data-diag-practice],[data-diag-clear],[data-diag-plan]," +
-          "[data-custom-back],[data-plan-focus],[data-plan-shift]," +
-          "[data-er-print],[data-qs-open-page],[data-qs-back]," +
-          "[data-qs-force],[data-qs-cancel],[data-qs-saved-del]," +
-          "[data-qs-recent-clear],[data-qs-saved],[data-qs-recent]," +
-          "[data-qs-save],[data-qs-sort],[data-er-speak-sol]," +
-          "[data-qs-where],[data-qs-mine],[data-qs-typ]," +
-          "[data-qs-yr],[data-qs-sec],[data-qs-practice]," +
-          "[data-qs-more],[data-qs-open],[data-qs-ans]," +
-          "[data-plan-open],[data-plan-back],[data-plan-chip]," +
-          "[data-plan-create],[data-plan-clear],[data-plan-start]," +
-          "[data-plan-done],[data-dash-open],[data-dash-back]," +
-          "[data-dash-home],[data-dash-range],[data-dash-drill]," +
-          "[data-vocab-open],[data-vocab-back],[data-vocab-quiz]," +
-          "[data-vocab-next],[data-vocab-quiz-close],[data-vocab-opt]," +
-          "[data-vocab-chip],[data-vocab-done],[data-vocab-say]," +
-          "[data-drill-open],[data-drill-back],[data-drill-start]," +
-          "[data-drill-stop],[data-drill-skip],[data-drill-opt]," +
-          "[data-drill-chip],[data-type-open],[data-type-back]," +
-          "[data-type-start],[data-type-stop],[data-type-new]," +
-          "[data-type-chip],[data-di-open],[data-di-back]," +
-          "[data-di-start],[data-di-stop],[data-di-next]," +
-          "[data-di-skip],[data-di-opt],[data-di-chip]," +
-          "[data-hin-open],[data-hin-back],[data-hin-start]," +
-          "[data-hin-stop],[data-hin-next],[data-hin-skip]," +
-          "[data-hin-opt],[data-hin-chip],[data-sci-open]," +
-          "[data-sci-back],[data-sci-start],[data-sci-stop]," +
-          "[data-sci-next],[data-sci-skip],[data-sci-opt]," +
-          "[data-sci-chip],[data-gk-open],[data-gk-back]," +
-          "[data-gk-start],[data-gk-stop],[data-gk-next]," +
-          "[data-gk-skip],[data-gk-opt],[data-gk-chip]," +
-          "[data-comp-open],[data-comp-back],[data-comp-start]," +
-          "[data-comp-stop],[data-comp-next],[data-comp-skip]," +
-          "[data-comp-opt],[data-comp-chip],[data-gram-open]," +
-          "[data-gram-back],[data-gram-start],[data-gram-stop]," +
-          "[data-gram-next],[data-gram-skip],[data-gram-opt]," +
-          "[data-gram-chip],[data-math-open],[data-math-back]," +
-          "[data-math-start],[data-math-stop],[data-math-next]," +
-          "[data-math-skip],[data-math-opt],[data-math-chip]," +
-          "[data-reason-open],[data-reason-back],[data-reason-start]," +
-          "[data-reason-stop],[data-reason-next],[data-reason-skip]," +
-          "[data-reason-opt],[data-reason-chip],[data-notes-open]," +
-          "[data-notes-back],[data-notes-all],[data-notes-random]," +
-          "[data-notes-print],[data-note-chip],[data-note-done]," +
-          "[data-note-copy],[data-syllabus-open],[data-syl-back]," +
-          "[data-syl-filter],[data-syl-cycle],[data-syl-test]," +
-          "[data-daily],[data-bm-flash],[data-flash-show]," +
-          "[data-flash-rate],[data-flash-again],[data-flash-close]," +
-          "[data-bm-drill],[data-bm-sec-drill],[data-bm-ch-drill]," +
-          "[data-report-open],[data-report-remove],[data-report-copy]," +
-          "[data-report-clear],[data-mist-drill],[data-mist-due]," +
-          "[data-mist-clear],[data-mist-why-drill],[data-goal-save]," +
-          "[data-goal-edit],[data-goal-clear],[data-focus-min]," +
-          "[data-focus-toggle],[data-focus-reset],[data-bm-clear]")) return;
         var sb = t.closest("[data-start]");
         if (sb && !sb.disabled) { renderInstructions(sb.getAttribute("data-start")); return; }
         var rb = t.closest("[data-resume]");
@@ -3456,60 +3360,6 @@
         if (openModal && openModal.id !== "pause-modal" && openModal.id !== "pause-confirm-modal") { openModal.hidden = true; return; }
         if (session && session.paused) unpauseTest();
         else if (fsOn && !fsElement()) toggleFullScreen();
-      });
-
-      /* Keyboard shortcuts — test screen (CBT-style): 1-5 / A-E option,
-         ArrowRight/N agla sawal, ArrowLeft/P pichhla sawal, M mark for
-         review, X/Backspace clear response, +/- font size. Sirf test chal raha ho, q view ho,
-         koi modal khula na ho aur focus kisi input me na ho tabhi. */
-      document.addEventListener("keydown", function (e) {
-        if (!session || session.finished || session.paused) return;
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var tg = e.target;
-        if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.tagName === "SELECT" || tg.isContentEditable)) return;
-        if (tg && tg.closest && tg.closest(".calc-box")) return;
-        if (document.querySelector(".modal-overlay:not([hidden])")) return;
-        var s = session, t = s.test;
-        if (!t || !t.questions || s.view !== "q") return;
-        var i = s.current, q = t.questions[i], k = e.key, oi = -1;
-        if (k >= "1" && k <= "9") oi = parseInt(k, 10) - 1;
-        else if (/^[a-eA-E]$/.test(k)) oi = k.toLowerCase().charCodeAt(0) - 97;
-        if (oi >= 0) {
-          if (q && q.o && oi < q.o.length && !(s.mode === "practice" && s.checked[i])) {
-            noteAnswerPick(s, i, oi);
-            s.answers[i] = oi;
-            if (s.mode === "practice") s.checked[i] = true;
-            renderQuestion(true);
-          }
-          return;
-        }
-        if (k === "ArrowRight" || k === "n" || k === "N") {
-          e.preventDefault();
-          var _kSec = secTimerRange(s, t);
-          if (_kSec && i >= _kSec.to) {
-            if (s.secIdx < secTimerSecs(t).length - 1) secTimerAdvance(true);
-            else showSubmitBox();
-          }
-          else if (i < t.questions.length - 1) { s.current++; s.view = "q"; renderQuestion(); }
-          else showSubmitBox();
-          return;
-        }
-        if (k === "ArrowLeft" || k === "p" || k === "P") {
-          e.preventDefault();
-          var _kSec2 = secTimerRange(s, t);
-          if (_kSec2 && i <= _kSec2.from) return;
-          if (i > 0) { s.current--; s.view = "q"; renderQuestion(); }
-          return;
-        }
-        if (k === "m" || k === "M") { s.marked[i] = !s.marked[i]; renderQuestion(true); return; }
-        if (k === "x" || k === "X" || k === "Backspace") {
-          e.preventDefault();
-          s.answers[i] = -1;
-          if (s.mode === "practice") s.checked[i] = false;
-          renderQuestion(true);
-        }
-        if (k === "+" || k === "=") { if (typeof qFontStep === "function") qFontStep(1); return; }
-        if (k === "-" || k === "_") { if (typeof qFontStep === "function") qFontStep(-1); return; }
       });
 
       /* Speed split (13 Dec 2026): section-helper code

@@ -2,7 +2,7 @@
    HTML: network-first (hamesha taaza jab online), cache fallback offline.
    Assets/data: stale-while-revalidate (tez load + background update).
    Cross-origin (Google login/fonts) kabhi cache nahi. */
-var CACHE = "examrankers-v62";
+var CACHE = "examrankers-v63";
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
    Abhyaas/test/tools/English filein jab khulti hain tabhi download
    hoti hain aur fetch handler unhe cache mein rakh deta hai —

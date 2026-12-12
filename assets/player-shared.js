@@ -1222,3 +1222,94 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         renderQuestion();
         return true;
       }
+
+/* Question palette sheet click (13 Dec 2026 speed split):
+   pehle app.js mein tha; palette sirf test screen par hai,
+   isliye ab player-shared mein hai. */
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+        if (t.closest("[data-pal-close]")) {
+          var railC = document.querySelector('.palette-rail[aria-label="Question palette"]');
+          if (railC) railC.classList.remove("sheet-open");
+          var tglC = document.querySelector("[data-pal-toggle]");
+          if (tglC) tglC.setAttribute("aria-expanded", "false");
+          return;
+        }
+        var palTgl = t.closest("[data-pal-toggle]");
+        if (palTgl) {
+          var rail = document.querySelector('.palette-rail[aria-label="Question palette"]');
+          if (rail) {
+            var openSheet = rail.classList.toggle("sheet-open");
+            palTgl.setAttribute("aria-expanded", openSheet ? "true" : "false");
+          }
+          return;
+        }
+        if (t.closest("[data-pal]")) {
+          var rail2 = document.querySelector('.palette-rail[aria-label="Question palette"]');
+          if (rail2) rail2.classList.remove("sheet-open");
+        }
+});
+      /* Keyboard shortcuts — test screen (CBT-style): 1-5 / A-E option,
+         ArrowRight/N agla sawal, ArrowLeft/P pichhla sawal,
+         Home pehla / End aakhri sawal, M mark for
+         review, X/Backspace clear response, +/- font size. Sirf test chal raha ho, q view ho,
+         koi modal khula na ho aur focus kisi input me na ho tabhi. */
+      document.addEventListener("keydown", function (e) {
+        if (!session || session.finished || session.paused) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var tg = e.target;
+        if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.tagName === "SELECT" || tg.isContentEditable)) return;
+        if (tg && tg.closest && tg.closest(".calc-box")) return;
+        if (document.querySelector(".modal-overlay:not([hidden])")) return;
+        var s = session, t = s.test;
+        if (!t || !t.questions || s.view !== "q") return;
+        var i = s.current, q = t.questions[i], k = e.key, oi = -1;
+        if (k >= "1" && k <= "9") oi = parseInt(k, 10) - 1;
+        else if (/^[a-eA-E]$/.test(k)) oi = k.toLowerCase().charCodeAt(0) - 97;
+        if (oi >= 0) {
+          if (q && q.o && oi < q.o.length && !(s.mode === "practice" && s.checked[i])) {
+            noteAnswerPick(s, i, oi);
+            s.answers[i] = oi;
+            if (s.mode === "practice") s.checked[i] = true;
+            renderQuestion(true);
+          }
+          return;
+        }
+        if (k === "ArrowRight" || k === "n" || k === "N") {
+          e.preventDefault();
+          var _kSec = secTimerRange(s, t);
+          if (_kSec && i >= _kSec.to) {
+            if (s.secIdx < secTimerSecs(t).length - 1) secTimerAdvance(true);
+            else showSubmitBox();
+          }
+          else if (i < t.questions.length - 1) { s.current++; s.view = "q"; renderQuestion(); }
+          else showSubmitBox();
+          return;
+        }
+        if (k === "Home" || k === "End") {
+          e.preventDefault();
+          var _kSec3 = secTimerRange(s, t);
+          var _tgt = (k === "Home") ? (_kSec3 ? _kSec3.from : 0)
+            : (_kSec3 ? _kSec3.to : t.questions.length - 1);
+          if (_tgt !== i) { s.current = _tgt; s.view = "q"; renderQuestion(); }
+          return;
+        }
+        if (k === "ArrowLeft" || k === "p" || k === "P") {
+          e.preventDefault();
+          var _kSec2 = secTimerRange(s, t);
+          if (_kSec2 && i <= _kSec2.from) return;
+          if (i > 0) { s.current--; s.view = "q"; renderQuestion(); }
+          return;
+        }
+        if (k === "m" || k === "M") { s.marked[i] = !s.marked[i]; renderQuestion(true); return; }
+        if (k === "x" || k === "X" || k === "Backspace") {
+          e.preventDefault();
+          s.answers[i] = -1;
+          if (s.mode === "practice") s.checked[i] = false;
+          renderQuestion(true);
+        }
+        if (k === "+" || k === "=") { if (typeof qFontStep === "function") qFontStep(1); return; }
+        if (k === "-" || k === "_") { if (typeof qFontStep === "function") qFontStep(-1); return; }
+      });
+

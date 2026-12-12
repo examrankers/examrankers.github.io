@@ -338,3 +338,61 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
 
   return seriesPageHtml(def, cat, items);
 };
+
+/* Series tab/jump/filter click (13 Dec 2026 speed split):
+   ye handler pehle app.js ke mukhya click handler mein tha;
+   series page khule bina in button ka koi kaam nahi, isliye
+   ab yahin hai. app.js ka generic guard data-start se pehle
+   inhe rok deta hai, kram pehle jaisa rehta hai. */
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+        var stBtn = t.closest("[data-series-tab]");
+        if (stBtn) {
+          var stv = stBtn.getAttribute("data-series-tab");
+          document.querySelectorAll("[data-series-tab]").forEach(function (b) {
+            b.setAttribute("aria-selected", b === stBtn ? "true" : "false");
+          });
+          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
+            p.hidden = p.getAttribute("data-series-panel") !== stv;
+          });
+          return;
+        }
+        var sjBtn = t.closest("[data-series-jump]");
+        if (sjBtn) {
+          var sjv = sjBtn.getAttribute("data-series-jump");
+          document.querySelectorAll("[data-series-tab]").forEach(function (b) {
+            b.setAttribute("aria-selected", b.getAttribute("data-series-tab") === sjv ? "true" : "false");
+          });
+          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
+            p.hidden = p.getAttribute("data-series-panel") !== sjv;
+          });
+          var sjTarget = sjBtn.getAttribute("data-jump-target");
+          var sjEl = sjTarget && document.getElementById(sjTarget);
+          if (sjEl && sjEl.scrollIntoView) sjEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        var sfBtn = t.closest("[data-series-filter]");
+        if (sfBtn) {
+          var sf = sfBtn.getAttribute("data-series-filter");
+          document.querySelectorAll("[data-series-filter]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === sfBtn ? "true" : "false");
+          });
+          document.querySelectorAll(".test-list .test-row").forEach(function (row) {
+            var show = sf === "all" ||
+              (sf === "done" && row.getAttribute("data-row-done") === "1") ||
+              (sf === "todo" && row.getAttribute("data-row-done") !== "1") ||
+              row.getAttribute("data-row-type") === sf;
+            row.hidden = !show;
+          });
+          document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
+            var any = false, el = div.nextElementSibling;
+            while (el && !el.classList.contains("year-divider")) {
+              if (el.classList.contains("test-row") && !el.hidden) { any = true; break; }
+              el = el.nextElementSibling;
+            }
+            div.hidden = !any;
+          });
+          return;
+        }
+});
