@@ -96,6 +96,138 @@
 
   /* Admin page ke liye list. Sirf admin email par; asal rok
      Firestore rules mein hai (dusra account list padh hi nahi sakta). */
+
+  /* Email/password login (12 Dec 2026): Firebase Authentication.
+     Form login modal mein yahin se judta hai — 30 page ke HTML
+     chhoone ki zarurat nahi, SDK lazy load hota hai. */
+  function erEmailText(en) {
+    return en ? {
+      or: "or", name: "Your name (for a new account)", email: "Email",
+      pass: "Password", login: "Log in with Email", signup: "Create new account",
+      forgot: "Forgot password?", wait: "Please wait…",
+      need: "Enter your email and password.",
+      short: "Password must be at least 6 characters.",
+      wrong: "Email or password is wrong. Try again.",
+      exists: "This email already has an account. Log in instead.",
+      bademail: "This email does not look right.",
+      disabled: "Email login is being switched on. Please log in with Google for now.",
+      reset: "Password reset email sent. Check your inbox.",
+      fail: "Login failed. Try again."
+    } : {
+      or: "या", name: "आपका नाम (नए account के लिए)", email: "Email",
+      pass: "Password", login: "Email से Login करो", signup: "नया account बनाओ",
+      forgot: "Password भूल गए?", wait: "रुको…",
+      need: "Email और password दोनों लिखो।",
+      short: "Password कम से कम 6 अक्षर का रखो।",
+      wrong: "Email या password गलत है। फिर कोशिश करो।",
+      exists: "इस email का account पहले से है। Login करो।",
+      bademail: "Email सही नहीं लग रहा।",
+      disabled: "Email login चालू हो रहा है। अभी Google से login करो।",
+      reset: "Password बदलने का email भेज दिया। Inbox देखो।",
+      fail: "Login नहीं हो पाया। फिर कोशिश करो।"
+    };
+  }
+  function erEmailError(code, t) {
+    if (code === "auth/operation-not-allowed") return t.disabled;
+    if (code === "auth/email-already-in-use") return t.exists;
+    if (code === "auth/invalid-email") return t.bademail;
+    if (code === "auth/weak-password") return t.short;
+    if (code === "auth/wrong-password" || code === "auth/user-not-found" ||
+        code === "auth/invalid-credential" || code === "auth/invalid-login-credentials") return t.wrong;
+    return t.fail;
+  }
+  function erWriteUserRecord(user, name, email) {
+    var db = firebase.firestore();
+    var ref = db.collection("users").doc(user.uid);
+    return ref.get().then(function (snap) {
+      var data = {
+        name: name || user.displayName || "",
+        email: String(email || user.email || "").trim().toLowerCase(),
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+        loginCount: firebase.firestore.FieldValue.increment(1)
+      };
+      if (!snap.exists) data.firstLogin = firebase.firestore.FieldValue.serverTimestamp();
+      return ref.set(data, { merge: true });
+    }).catch(function () {});
+  }
+  window.erEmailLoginUI = function () {
+    if (!configured()) return;
+    var card = document.querySelector(".er-login-card");
+    if (!card || document.getElementById("er-email-form")) return;
+    var en = window.erUiLangPref === "en";
+    var t = erEmailText(en);
+    var box = document.createElement("div");
+    box.id = "er-email-form";
+    box.style.cssText = "margin-top:14px;text-align:left";
+    var inp = "width:100%;box-sizing:border-box;padding:11px 12px;margin:5px 0;border:1px solid #c9c9d6;border-radius:10px;font-size:15px;background:transparent;color:inherit";
+    box.innerHTML =
+      '<div style="text-align:center;opacity:.65;font-size:13px;margin:2px 0 6px">— ' + t.or + ' —</div>' +
+      '<input id="er-email-name" type="text" autocomplete="name" placeholder="' + t.name + '" style="' + inp + '">' +
+      '<input id="er-email-email" type="email" autocomplete="email" placeholder="' + t.email + '" style="' + inp + '">' +
+      '<input id="er-email-pass" type="password" autocomplete="current-password" placeholder="' + t.pass + '" style="' + inp + '">' +
+      '<button id="er-email-login" type="button" style="width:100%;padding:12px;margin-top:7px;border:0;border-radius:10px;background:#4b3fd6;color:#fff;font-size:15px;font-weight:600;cursor:pointer">' + t.login + '</button>' +
+      '<button id="er-email-signup" type="button" style="width:100%;padding:11px;margin-top:7px;border:1px solid #4b3fd6;border-radius:10px;background:transparent;color:inherit;font-size:15px;cursor:pointer">' + t.signup + '</button>' +
+      '<button id="er-email-forgot" type="button" style="display:block;margin:8px auto 0;border:0;background:none;color:inherit;opacity:.75;font-size:13px;cursor:pointer;text-decoration:underline">' + t.forgot + '</button>';
+    var err = document.getElementById("er-login-error");
+    if (err && err.parentNode === card) card.insertBefore(box, err);
+    else card.appendChild(box);
+    function showErr(msg) {
+      var e = document.getElementById("er-login-error");
+      if (e) { e.textContent = msg; e.hidden = false; }
+    }
+    function vals() {
+      return {
+        name: (document.getElementById("er-email-name").value || "").trim(),
+        email: (document.getElementById("er-email-email").value || "").trim(),
+        pass: document.getElementById("er-email-pass").value || ""
+      };
+    }
+    function busy(on) {
+      ["er-email-login", "er-email-signup", "er-email-forgot"].forEach(function (id) {
+        var b = document.getElementById(id); if (b) b.disabled = on;
+      });
+      var b = document.getElementById("er-email-login");
+      if (b) b.textContent = on ? t.wait : t.login;
+    }
+    function done(user, name) {
+      erWriteUserRecord(user, name, user.email);
+      if (window.erCompleteExternalLogin) {
+        window.erCompleteExternalLogin({ name: name || user.displayName || user.email, email: user.email, picture: user.photoURL || "" });
+      }
+    }
+    document.getElementById("er-email-login").addEventListener("click", function () {
+      var v = vals();
+      if (!v.email || !v.pass) { showErr(t.need); return; }
+      busy(true);
+      loadSdk().then(function (fb) {
+        return fb.auth().signInWithEmailAndPassword(v.email, v.pass);
+      }).then(function (res) { busy(false); done(res.user, v.name); })
+        .catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
+    });
+    document.getElementById("er-email-signup").addEventListener("click", function () {
+      var v = vals();
+      if (!v.email || !v.pass) { showErr(t.need); return; }
+      if (v.pass.length < 6) { showErr(t.short); return; }
+      busy(true);
+      loadSdk().then(function (fb) {
+        return fb.auth().createUserWithEmailAndPassword(v.email, v.pass);
+      }).then(function (res) {
+        var user = res.user;
+        var p = v.name ? user.updateProfile({ displayName: v.name }).catch(function () {}) : Promise.resolve();
+        return p.then(function () { busy(false); done(user, v.name); });
+      }).catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
+    });
+    document.getElementById("er-email-forgot").addEventListener("click", function () {
+      var v = vals();
+      if (!v.email) { showErr(t.need); return; }
+      busy(true);
+      loadSdk().then(function (fb) {
+        return fb.auth().sendPasswordResetEmail(v.email);
+      }).then(function () { busy(false); showErr(t.reset); })
+        .catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
+    });
+  };
+
   window.erLoginRecordList = function () {
     if (!configured()) return Promise.reject(new Error("setup-pending"));
     return loadSdk().then(function (fb) {

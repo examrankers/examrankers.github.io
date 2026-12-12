@@ -6984,6 +6984,15 @@
           } catch (e) {}
         });
       }
+      /* Email/password (Firebase) login poora hone par yahi
+         profile save + pending test aage badhta hai. */
+      window.erCompleteExternalLogin = function (profile) {
+        if (!profile || !profile.email) return;
+        erSaveProfile(profile);
+        var act = erPendingAction; erPendingAction = null;
+        erCloseLogin(false);
+        if (act) act();
+      };
       function erStartGoogleLogin() {
         var el = document.getElementById("er-login-error");
         if (el) el.hidden = true;
@@ -7005,7 +7014,7 @@
         closeDropdowns(); closeSidebar();
         var m = document.getElementById("er-login-modal");
         if (m) { m.hidden = false; var b = document.getElementById("er-google-btn"); if (b) b.focus(); }
-        erLoadLoginRecord().then(function () { try { if (window.erLoginRecordNotice) window.erLoginRecordNotice(); } catch (e) {} });
+        erLoadLoginRecord().then(function () { try { if (window.erEmailLoginUI) window.erEmailLoginUI(); if (window.erLoginRecordNotice) window.erLoginRecordNotice(); } catch (e) {} });
       }
       function erCloseLogin(clearPending) {
         var m = document.getElementById("er-login-modal");
