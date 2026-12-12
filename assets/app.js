@@ -1297,6 +1297,187 @@
       /* ================= SHELL: header dropdowns, sidebar, search =================
          Sirf home ka layout/navigation hai — test ke questions, marking,
          timer aur language toggle se iska koi lena-dena nahi. */
+
+      /* ===== PWA Install (12 Dec 2026) =====
+         Homepage banner + sidebar entry. beforeinstallprompt pakad kar
+         asli Install prompt kholta hai; prompt na mile (iPhone Safari /
+         pehle se install / unsupported) to sahi steps dikhata hai.
+         "बाद में" per-account yaad rehta hai (erInstallDismissed
+         ER_PERSONAL_KEYS mein hai — logout par site nayi jaisi,
+         wahi account login par dismiss wapas). */
+      var erDeferredInstall = null, erAppInstalled = false,
+          erInstallThanks = false, erInstallAlready = false,
+          erInstallStepsOpen = false, erInstallForce = false,
+          erSwActive = false;
+      function erIsStandalone() {
+        try {
+          return (window.matchMedia &&
+            window.matchMedia("(display-mode: standalone)").matches) ||
+            window.navigator.standalone === true;
+        } catch (e) { return false; }
+      }
+      function erInstallDismissed() {
+        try { return localStorage.getItem("erInstallDismissed") === "1"; }
+        catch (e) { return false; }
+      }
+      function erInstallStepsText() {
+        var ua = navigator.userAgent || "";
+        if (/iphone|ipad|ipod/i.test(ua))
+          return "iPhone / iPad: नीचे Share बटन दबाओ \u2192 Add to Home Screen चुनो \u2192 Add दबाओ।";
+        if (/android/i.test(ua))
+          return "Android Chrome: ऊपर \u22ee मेनू दबाओ \u2192 Install app या Add to Home screen चुनो।";
+        return "Chrome: ऊपर \u22ee मेनू \u2192 Install app चुनो। iPhone: Share \u2192 Add to Home Screen।";
+      }
+      function erInstallHtml() {
+        if (erInstallThanks || erInstallAlready) {
+          return '<section class="er-install-card" id="er-install-card" data-home-extra aria-label="App Install">' +
+            '<span class="er-install-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></span>' +
+            '<div class="er-install-main"><h2>' +
+            (erInstallThanks ? "धन्यवाद! App Install हो गया \u2713" : "App पहले से Install है \u2713") +
+            '</h2><p>अब Home Screen से ExamRankers खोलो।</p>' +
+            (erSwActive ? '<p class="er-install-offline">\u2713 Offline-ready — बिना इंटरनेट खुले पेज चलेंगे</p>' : '') +
+            '</div><div class="er-install-actions">' +
+            '<button class="er-install-later" type="button" data-er-install-later>ठीक है</button>' +
+            '</div></section>';
+        }
+        if (erIsStandalone() || erAppInstalled) return "";
+        if (erInstallDismissed() && !erInstallForce) return "";
+        return '<section class="er-install-card" id="er-install-card" data-home-extra aria-label="App Install">' +
+          '<span class="er-install-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7m0 0 3-3m-3 3-3-3"/><path d="M10.5 18.5h3"/></svg></span>' +
+          '<div class="er-install-main"><h2>ExamRankers App Install करो</h2>' +
+          '<p>Home Screen से एक tap में टेस्ट खोलो। अभी 100% फ्री।</p>' +
+          (erSwActive ? '<p class="er-install-offline">\u2713 Offline-ready — बिना इंटरनेट खुले पेज चलेंगे</p>' : '') +
+          '<div class="er-install-steps" id="er-install-steps"' +
+          (erInstallStepsOpen ? '' : ' hidden') + '><p>' + erInstallStepsText() + '</p></div>' +
+          '</div><div class="er-install-actions">' +
+          '<button class="er-install-btn" type="button" data-er-install>App Install करो</button>' +
+          '<button class="er-install-ghost" type="button" data-er-install-steps aria-expanded="' +
+          (erInstallStepsOpen ? "true" : "false") + '">' +
+          (erInstallStepsOpen ? "तरीका छिपाओ" : "तरीका देखें") + '</button>' +
+          '<button class="er-install-later" type="button" data-er-install-later>बाद में</button>' +
+          '</div></section>';
+      }
+      function erInstallRefresh() {
+        var card = document.getElementById("er-install-card");
+        if (card) {
+          var html = erInstallHtml();
+          if (html) card.outerHTML = html; else card.remove();
+        }
+        var side = document.getElementById("side-install");
+        if (side) {
+          var lbl = side.querySelector(".er-install-side-label");
+          if (lbl) lbl.textContent = (erAppInstalled || erIsStandalone())
+            ? "App Install हो गया \u2713" : "App Install करो";
+          var dot = side.querySelector(".er-install-dot");
+          if (dot) dot.hidden = !erSwActive;
+        }
+        if (window.erUiLangPref === "en" && window.erI18nApply) {
+          try { window.erI18nApply(); } catch (e) {}
+        }
+      }
+      function erInstallShowCard() {
+        erInstallForce = true;
+        var card = document.getElementById("er-install-card");
+        if (!card) {
+          /* homepage par nahi hain — pehle home, phir card */
+          try { renderHome(); } catch (e) {}
+          card = document.getElementById("er-install-card");
+          if (!card) {
+            var hero = document.querySelector(".er-hero");
+            if (hero) {
+              hero.insertAdjacentHTML("afterend", erInstallHtml());
+              card = document.getElementById("er-install-card");
+            }
+          }
+        } else {
+          erInstallRefresh();
+          card = document.getElementById("er-install-card");
+        }
+        if (card && card.scrollIntoView)
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        return card;
+      }
+      function erInstallAction(fromSidebar) {
+        if (erAppInstalled || erIsStandalone()) {
+          erInstallAlready = true; erInstallThanks = false;
+          erInstallShowCard();
+          return;
+        }
+        if (erDeferredInstall) {
+          var promptEvent = erDeferredInstall;
+          erDeferredInstall = null;
+          try {
+            var pr = promptEvent.prompt();
+            if (pr && pr.catch) pr.catch(function () {
+              erInstallStepsOpen = true; erInstallShowCard();
+            });
+            if (promptEvent.userChoice) {
+              promptEvent.userChoice.then(function (choice) {
+                if (!choice || choice.outcome !== "accepted") {
+                  erInstallStepsOpen = true;
+                  erInstallShowCard();
+                }
+              }).catch(function () {});
+            }
+          } catch (e) {
+            erInstallStepsOpen = true; erInstallShowCard();
+          }
+          return;
+        }
+        /* prompt nahi mila — sahi steps dikhao */
+        erInstallStepsOpen = true;
+        erInstallShowCard();
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        erDeferredInstall = e;
+        erInstallRefresh();
+      });
+      window.addEventListener("appinstalled", function () {
+        erAppInstalled = true; erDeferredInstall = null;
+        erInstallThanks = true; erInstallAlready = false;
+        erInstallForce = true;
+        if (!document.getElementById("er-install-card")) erInstallShowCard();
+        else erInstallRefresh();
+      });
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest("[data-er-install-side]")) {
+          closeSidebar();
+          erInstallAction(true);
+          return;
+        }
+        if (t.closest("[data-er-install]")) { erInstallAction(false); return; }
+        if (t.closest("[data-er-install-steps]")) {
+          erInstallStepsOpen = !erInstallStepsOpen;
+          erInstallRefresh();
+          return;
+        }
+        if (t.closest("[data-er-install-later]")) {
+          erInstallForce = false; erInstallThanks = false;
+          erInstallAlready = false; erInstallStepsOpen = false;
+          try { localStorage.setItem("erInstallDismissed", "1"); } catch (err) {}
+          erInstallRefresh();
+        }
+      });
+      if ("serviceWorker" in navigator) {
+        var erSwCheck = function () {
+          if (navigator.serviceWorker.controller && !erSwActive) {
+            erSwActive = true; erInstallRefresh();
+          }
+        };
+        erSwCheck();
+        if (navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(function (reg) {
+            if (reg && reg.active && !erSwActive) {
+              erSwActive = true; erInstallRefresh();
+            }
+          }).catch(function () {});
+        }
+        navigator.serviceWorker.addEventListener("controllerchange", erSwCheck);
+      }
+
       var SHELL_ICONS = {
         railway: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M9.5 20L11 16M14.5 20L13 16"/><path d="M9 13h.01M15 13h.01"/></svg>',
         ssc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9"/><path d="M3 12l9-7 9 7z"/></svg>',
@@ -2055,7 +2236,7 @@
          pehle ka data leak nahi hota. */
       var ER_PERSONAL_KEYS = ["test-book-attempts-v1", "test-book-progress-v1",
         "erBookmarks", "erMistakes", "erGoal", "erFavTests", "erFocus", "erDaily",
-        "erNightMode", "erQFont", "erCustomCfg", "erSyllabus", "erPlan", "erNotesDone", "erVocabDone", "erDrillBest", "erDrillHist", "erTypeBest", "erTypeHist", "erReasonBest", "erReasonHist", "erMathBest", "erMathHist", "erGramBest", "erGramHist", "erCompBest", "erCompHist", "erGkBest", "erGkHist", "erSciBest", "erSciHist", "erHinBest", "erHinHist", "erDiBest", "erDiHist", "erQsSaved", "erQsRecent", "erDiag", "erDiagCfg", "erUiLang", "erUiLangAsked"];
+        "erNightMode", "erQFont", "erCustomCfg", "erSyllabus", "erPlan", "erNotesDone", "erVocabDone", "erDrillBest", "erDrillHist", "erTypeBest", "erTypeHist", "erReasonBest", "erReasonHist", "erMathBest", "erMathHist", "erGramBest", "erGramHist", "erCompBest", "erCompHist", "erGkBest", "erGkHist", "erSciBest", "erSciHist", "erHinBest", "erHinHist", "erDiBest", "erDiHist", "erQsSaved", "erQsRecent", "erDiag", "erDiagCfg", "erUiLang", "erUiLangAsked", "erInstallDismissed"];
       /* Pragati ki prati (11 Dec 2026): saari pragati sirf isi browser
          me hai — ek file me sahej lo, dusre device par wapas la lo.
          Profile/email prati me nahi jata. */
@@ -2681,6 +2862,10 @@
             '<div class="side-sub" id="side-exams-sub" hidden>' + learnHtml + '</div>' +
           '</div>' +
           '<div class="side-group"><p class="side-label">MORE</p>' +
+            '<button class="side-item" type="button" id="side-install" data-er-install-side>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>' +
+            '<span class="er-install-side-label">App Install करो</span>' +
+            '<span class="er-install-dot" hidden title="Offline-ready">\u2713</span></button>' +
             '<div class="side-stats">' +
               '<div class="row"><span>कुल टेस्ट</span><b class="num">' + (CATEGORIES.length || "\u2026") + '</b></div>' +
               '<div class="row"><span>कुल सवाल</span><b class="num">' + (CATEGORIES.length ? totalQuestions() : "\u2026") + '</b></div>' +
@@ -3523,6 +3708,7 @@
         app.innerHTML =
           '<div class="view-in tb-home">' +
           erHeroHtml +
+          (openExamKey ? "" : erInstallHtml()) +
           adhureHtml +
           '<p class="search-count num" id="search-count" aria-live="polite"></p>' +
           erSfBarHtml() +
