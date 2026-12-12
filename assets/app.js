@@ -86,6 +86,10 @@
          lazy load hokar slot mein bharte hain, pehla page halka
          khulta hai. Load fail ho to slot khaali rehta hai, baaki
          page bilkul waisa hi chalta hai. */
+      /* Speed split (13 Dec 2026): sirf lazy fileon se bulaye
+         jaane wale helper assets/player-shared.js aur
+         assets/home-study.js mein hain — har page par parse
+         nahi hote. Naya aisa helper wahin jodo. */
       var ER_STUDY_LOADED = false, ER_STUDY_LOADING = null;
       function erLoadHomeStudy(cb) {
         if (ER_STUDY_LOADED) { cb(true); return; }
@@ -185,6 +189,9 @@
       var ER_TOOLS_LOADED = false, ER_TOOLS_LOADING = null;
       function erLoadTools(cb) {
         if (!ER_SHARED_LOADED) { erLoadPlayerShared(function (ok) {
+          if (ok) erLoadTools(cb); else cb(false);
+        }); return; }
+        if (!ER_STUDY_LOADED) { erLoadHomeStudy(function (ok) {
           if (ok) erLoadTools(cb); else cb(false);
         }); return; }
         if (ER_TOOLS_LOADED) { cb(true); return; }
@@ -2003,19 +2010,7 @@
         } catch (e) {}
         return {};
       }
-      function erNotesProgress() {
-        var done = erNotesDoneLoad(), n = 0, total;
-        if (ER_NOTE_DATA) {
-          total = ER_NOTE_DATA.length;
-          ER_NOTE_DATA.forEach(function (_d, i) { if (done[i]) n++; });
-        } else {
-          total = 62;
-          try { total = parseInt(localStorage.getItem("erNoteTotal"), 10) || total; } catch (e) {}
-          Object.keys(done).forEach(function (k) { if (done[k]) n++; });
-        }
-        return { done: n, total: total,
-          pct: total ? Math.round(n * 100 / total) : 0 };
-      }
+
       function erVocabDoneLoad() {
         try {
           var s = JSON.parse(localStorage.getItem("erVocabDone") || "null");
@@ -2023,19 +2018,7 @@
         } catch (e) {}
         return {};
       }
-      function erVocabProgress() {
-        var done = erVocabDoneLoad(), n = 0, total;
-        if (ER_VOCAB_DATA) {
-          total = ER_VOCAB_DATA.length;
-          ER_VOCAB_DATA.forEach(function (_d, i) { if (done[i]) n++; });
-        } else {
-          total = 60;
-          try { total = parseInt(localStorage.getItem("erVocabTotal"), 10) || total; } catch (e) {}
-          Object.keys(done).forEach(function (k) { if (done[k]) n++; });
-        }
-        return { done: n, total: total,
-          pct: total ? Math.round(n * 100 / total) : 0 };
-      }
+
       /* अभ्यास केंद्र (12 Dec 2026): homepage ke 10 abhyaas card
          ek hi section ki tile mein. Tile wahi purane data-*-open
          handler se wahi abhyaas page kholti hai; sthiti sirf
@@ -3864,10 +3847,6 @@
          q_en / opts_en / e_en (older papers use the qe / oe / ee aliases) ---- */
       function qEn(q) { return q.q_en || q.qe || ""; }
       function qEnOpts(q) { return q.opts_en || q.oe || null; }
-      function figSrcs(v) { return !v ? [] : (Array.isArray(v) ? v : [v]).filter(Boolean); }
-      function figImgHtml(src, cls, alt) {
-        return src ? '<img class="' + cls + '" loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(alt || "आकृति") + '">' : "";
-      }
       function isFigPlaceholder(text) { return /^\[.*(चित्र|आकृति|Figure).*\]$/.test(String(text || "").trim()); }
       /* खाली विकल्प पर आकृति label (12 Dec 2026): आकृति वाले
          सवालों में विकल्प का text खाली होता था और button खाली
@@ -5249,37 +5228,7 @@
          Sirf tab jab source paper verified multi-section ho aur drill
          ki apni sections single hon (main table pehle se ho to null —
          duplicate table nahi). */
-      function origIdxSectionRows(t, r) {
-        if (!t || !t.__origIdx || !t.__srcId) return null;
-        if (getSections(t).length > 1) return null;
-        var src = getTest(t.__srcId);
-        if (!src || !src.questions) return null;
-        var secs = getSections(src);
-        if (!secs || secs.length < 2) return null;
-        var rows = secs.map(function (sec) { return { sec: sec, st: { q: 0, attempted: 0, correct: 0, wrong: 0, skipped: 0, score: 0, acc: 0, time: 0 } }; });
-        var any = false;
-        t.__origIdx.forEach(function (orig, i) {
-          var q = t.questions[i];
-          if (!q || q.del) return;
-          var k = -1;
-          for (var j = 0; j < secs.length; j++) { if (orig >= secs[j].from && orig <= secs[j].to) { k = j; break; } }
-          if (k < 0) return;
-          any = true;
-          var st = rows[k].st;
-          st.q++;
-          if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
-          var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-          if (a === -1) { st.skipped++; return; }
-          st.attempted++;
-          if (a === q.a) { st.correct++; st.score += t.marksEach; }
-          else { st.wrong++; if (r.mode === "exam") st.score -= (q.neg != null ? q.neg : t.negEach); }
-        });
-        if (!any) return null;
-        rows = rows.filter(function (x) { return x.st.q > 0; });
-        if (rows.length < 2) return null;
-        rows.forEach(function (x) { x.st.score = Math.round(x.st.score * 100) / 100; x.st.acc = x.st.attempted ? Math.round(x.st.correct / x.st.attempted * 100) : 0; });
-        return rows;
-      }
+
       /* ek section ke andar ke attempt ke aankde (finishTest jaisi scoring) */
       function sectionStats(t, r, sec) {
         var attempted = 0, correct = 0, wrong = 0, skipped = 0, score = 0, time = 0, effQ = 0;
@@ -5305,18 +5254,7 @@
          पहले से save है — पुराने attempts पर भी दिखता है) को section
          boundaries से जोड़कर. Question Paper view और pause का समय इसमें
          नहीं गिना जाता. */
-      function maxSectionTime(t, r) {
-        var secs = getSections(t);
-        if (!secs || secs.length < 2) return null;
-        var total = 0, maxT = -1, maxSec = null;
-        secs.forEach(function (sec) {
-          var tm = sectionStats(t, r, sec).time;
-          total += tm;
-          if (tm > maxT) { maxT = tm; maxSec = sec; }
-        });
-        if (total <= 0 || !maxSec) return null;
-        return { sec: maxSec, time: maxT, total: total };
-      }
+
       function yctChapterOfId(id) {
         var _nk2 = erChapterKindOf(id); if (_nk2) return _nk2;
         var m = /^yct-hin-(phy|che|bio)-(\d+)-/.exec(id);
@@ -5358,16 +5296,6 @@
       /* YCT: apne attempts se sabse kam accuracy wale 3 chapter groups
          (min 10 attempted questions, latest attempt per test); koi data
          nahi ho to khaali list — cohort data kabhi invent nahi karna */
-      function qStemHtml(q, lang, t) {
-        var enQ = qEn(q), hasEn = !!enQ;
-        var qEnOnly = t.enOnly || !!q.enOnlyQ, qHiMissing = !!q.hiMissing;
-        if (qHiMissing || qEnOnly) return esc(q.q);
-        if (lang === "en" && hasEn) return esc(enQ);
-        if (lang === "hi" || !hasEn) return esc(q.q);
-        return bilingualHtml(q.q, enQ, "qp-en-inline");
-      }
-
-
       /* Speed split (13 Dec 2026): rough-sheet aur agla-test
          (result sujhav) ka code assets/test-ui.js mein hai —
          dono sirf test/result khulne par chahiye, pehla page
@@ -5432,57 +5360,12 @@
       /* Galat-sawal retry: result/analysis se sirf galat jawab wale
          sawal dobara — practice-mode drill; nayi history entry nahi
          banti, asli attempt ka record saaf rehta hai. */
-      function wrongRetryTest(r, t) {
-        var idx = [];
-        t.questions.forEach(function (q, i) {
-          if (q.del) return;
-          if (r.answers && r.answers[i] !== -1 && r.answers[i] !== q.a) idx.push(i);
-        });
-        if (!idx.length) return null;
-        var qs = idx.map(function (i) { return t.questions[i]; });
-        var orig = idx.map(function (i) { return (t.__origIdx ? t.__origIdx[i] : i); });
-        var rt = Object.assign({}, t, {
-          id: t.id + "-wrong",
-          questions: qs,
-          minutes: Math.max(5, qs.length),
-          sections: drillSectionsFor(t, orig, "गलत सवाल"),
-          name: t.name + " — गलत सवाल",
-          retryOnly: true,
-          __srcId: (t.__srcId || t.id),
-          __origIdx: orig
-        });
-        if (t.__srcIds) rt.__srcIds = idx.map(function (i) { return t.__srcIds[i]; });
-        return rt;
-      }
-
       /* Chhoode-sawal retry: result/analysis se sirf bina-jawab wale
          sawal dobara — galat-sawal drill jaisa hi practice-mode drill;
          nayi history entry nahi banti. del/unv sawal bahar (scoring se
          bahar hain). Answers na hon (purana attempt) to null — button
          bhi tabhi dikhta hai jab drill asal mein ban sake. */
-      function skippedRetryTest(r, t) {
-        if (!r || !t || !t.questions || !r.answers) return null;
-        var idx = [];
-        t.questions.forEach(function (q, i) {
-          if (q.del) return;
-          if (r.answers[i] === -1) idx.push(i);
-        });
-        if (!idx.length) return null;
-        var qs = idx.map(function (i) { return t.questions[i]; });
-        var orig = idx.map(function (i) { return (t.__origIdx ? t.__origIdx[i] : i); });
-        var rt = Object.assign({}, t, {
-          id: t.id + "-skipped",
-          questions: qs,
-          minutes: Math.max(5, qs.length),
-          sections: drillSectionsFor(t, orig, "छूटे सवाल"),
-          name: t.name + " — छूटे सवाल",
-          retryOnly: true,
-          __srcId: (t.__srcId || t.id),
-          __origIdx: orig
-        });
-        if (t.__srcIds) rt.__srcIds = idx.map(function (i) { return t.__srcIds[i]; });
-        return rt;
-      }
+
       /* Result screen par bookmark drill: is paper ke bookmark kiye
          sawal dobara — "गलत सवाल फिर से" ke bagal me shortcut. Drill
          wahi hai jo Home ke "Mere Bookmark" card se chalti hai
@@ -5523,7 +5406,7 @@
          me save, test screen par 🌙 button se badle. Keyboard shortcut nahi
          (A-E vikalp chunne ke liye hain). */
       function nightGet() { try { return localStorage.getItem("erNightMode") === "1"; } catch (e) { return false; } }
-      function nightSet(v) { try { localStorage.setItem("erNightMode", v ? "1" : "0"); } catch (e) {} return !!v; }
+
       function nightApply(v) {
         var pp = document.querySelector(".player-page");
         if (pp) pp.setAttribute("data-night", v ? "1" : "0");
@@ -5712,19 +5595,7 @@
          ginti — sirf verified multi-section paper mein (index entry ki
          sparse questions array ki length se verify hota hai, paper load
          kiye bina). Mixed/single-section paper mein khaali. */
-      function bmPaperSecCountsHtml(cat, arr) {
-        if (!cat || !arr || !arr.length) return "";
-        var secs = getSections(cat);
-        if (!secs || secs.length < 2) return "";
-        var parts = [];
-        secs.forEach(function (sec) {
-          var n = 0;
-          arr.forEach(function (qi) { if (qi >= sec.from && qi <= sec.to) n++; });
-          if (n) parts.push(esc(sec.name) + ' <span class="num">' + n + '</span>');
-        });
-        if (!parts.length) return "";
-        return '<br><span style="color:var(--muted);">सेक्शन: ' + parts.join(' · ') + '</span>';
-      }
+
       /* Galti Notebook (11 Dec 2026): har test ke galat sawal apne-aap
          localStorage "erMistakes" me {paperId:{qIdx:{n,gap,due,last}}}
          sahejte hain — sirf isi browser me, dusre students ka koi data
@@ -6000,17 +5871,6 @@
         try { var g = JSON.parse(localStorage.getItem("erGoal") || "null"); return (g && typeof g === "object" && g.date) ? g : null; } catch (e) { return null; }
       }
       function goalSave(g) { try { if (g) localStorage.setItem("erGoal", JSON.stringify(g)); else localStorage.removeItem("erGoal"); } catch (e) {} }
-      function goalTodayQ() {
-        var start = new Date(); start.setHours(0, 0, 0, 0);
-        var q = 0, tests = 0;
-        (attempts || []).forEach(function (r) {
-          if (!r || !(r.attemptedAt >= start.getTime())) return;
-          tests++;
-          (r.answers || []).forEach(function (a) { if (typeof a === "number" && a >= 0) q++; });
-        });
-        return { q: q, tests: tests };
-      }
-
       /* Dhyaan Timer (11 Dec 2026): padhai ke liye focus timer.
          Ginati sirf apne browser me — dusro ka data nahi. */
       function erFocusToday() {
@@ -6126,16 +5986,7 @@
         bmSave(m);
         renderHome();
       }
-      function bmCountInPaperSection(pid, sec) {
-        var arr = (bmLoad()[pid] || []), n = 0;
-        /* drill sections mein from/to drill coordinates hote hain —
-           bookmark gin-ti ke liye source-paper wali range (srcFrom/
-           srcTo) chahiye; aam sections mein wahi from/to hain. */
-        var from = (sec.srcFrom != null ? sec.srcFrom : sec.from);
-        var to = (sec.srcTo != null ? sec.srcTo : sec.to);
-        arr.forEach(function (qi) { if (qi >= from && qi <= to) n++; });
-        return n;
-      }
+
       function secTestBtnHtml(examKey, secName, sec) {
         var list = SECTION_DATA[examKey];
         if (!list || list.length < 2 || !sec) return "";
@@ -6145,44 +5996,12 @@
         return '<div class="sec-test-row"><button class="btn btn-primary" type="button" data-sec-test="' + examKey + '|' + esc(secName).replace(/"/g, "&quot;") + '">▶ ' + esc(secName) + ' सेक्शन टेस्ट दो — <span class="num">' + erFmt(sec[1]) + '</span> सवाल</button>' +
           '<span class="sec-test-note">सिर्फ़ अभ्यास।</span></div>';
       }
-      function bmCountInYctChapter(chapterKey) {
-        var m = bmLoad(), n = 0;
-        CATEGORIES.forEach(function (c) {
-          var ch = yctChapterOfId(c.id);
-          if (!ch || ch.chapter !== chapterKey) return;
-          n += (m[c.id] || []).length;
-        });
-        return n;
-      }
+
       function dailyQuizKey(d) {
         var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
         return y + "-" + (m < 10 ? "0" : "") + m + "-" + (dd < 10 ? "0" : "") + dd;
       }
-      function dailyQuizDateLabel(key) {
-        var p = key.split("-");
-        var months = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
-        return (+p[2]) + " " + months[(+p[1]) - 1] + " " + p[0];
-      }
-      function dailyQuizSeed(str) {
-        var h = 2166136261;
-        for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-        return h >>> 0;
-      }
-      function dailyQuizRand(seed) {
-        var a = seed >>> 0;
-        return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-      }
-      function dailyQuizPool() {
-        return CATEGORIES.filter(function (c) { return c.questions && c.questions.length >= 10; });
-      }
-      function dailyQuizPick(key) {
-        key = key || dailyQuizKey(new Date());
-        var pool = dailyQuizPool();
-        if (!pool.length) return null;
-        var rnd = dailyQuizRand(dailyQuizSeed(key));
-        var cat = pool[Math.floor(rnd() * pool.length)];
-        return { key: key, paperId: cat.id, seed: dailyQuizSeed(key) };
-      }
+
       function dailyQuizState() {
         try { var s = JSON.parse(localStorage.getItem("erDaily") || "null"); return (s && typeof s === "object") ? s : {}; } catch (e) { return {}; }
       }
@@ -6229,18 +6048,7 @@
       /* pichhle attempt se tulna — sirf user ke apne attempts se
          (attempts array, localStorage); pichhla attempt na ho to kuch nahi
          dikhta, koi andaza/ausat nahi. */
-      function prevAttemptOf(r) {
-        if (!r || typeof attempts === "undefined" || !attempts) return null;
-        var idx = -1;
-        for (var i = 0; i < attempts.length; i++) {
-          if (attempts[i] === r || (attempts[i].testId === r.testId && attempts[i].attemptedAt === r.attemptedAt && attempts[i].attemptNo === r.attemptNo)) { idx = i; break; }
-        }
-        if (idx < 0) return null;
-        for (var j = idx + 1; j < attempts.length; j++) {
-          if (attempts[j].testId === r.testId) return attempts[j];
-        }
-        return null;
-      }
+
       /* Speed split 3 (12 Dec 2026): अपना टेस्ट खुद बनाओ,
          स्तर जाँच aur अध्याय-वार पढ़ाई प्रगति ka poora code ab
          assets/tools-ui.js mein hai — pehli baar inmein se koi
@@ -6304,25 +6112,6 @@
           });
         });
         return out;
-      }
-      function sylSummary() {
-        var map = sylLoad(), all = sylAllChapters();
-        var done = 0, doing = 0, revise = 0;
-        all.forEach(function (c) {
-          var st = sylState(map, c.subject, c.chapter);
-          if (st === 2) done++; else if (st === 1) doing++;
-          else if (st === 3) revise++;
-        });
-        return { total: all.length, done: done, doing: doing,
-          revise: revise, left: all.length - done - doing - revise,
-          pct: all.length ? Math.round(done * 100 / all.length) : 0 };
-      }
-      function sylBar(pct) {
-        return '<div style="height:10px;border-radius:99px;background:var(--line);' +
-          'overflow:hidden;margin:8px 0" role="progressbar" aria-valuenow="' + pct +
-          '" aria-valuemin="0" aria-valuemax="100" aria-label="प्रगति ' + pct + '%">' +
-          '<div style="height:100%;width:' + pct + '%;background:var(--accent,#2563eb);' +
-          'border-radius:99px"></div></div>';
       }
       function diagResultHtml(r, t) { return ""; }
       /* सेक्शन टाइमर मोड (11 Dec 2026): हर सेक्शन का अलग बंधा समय —

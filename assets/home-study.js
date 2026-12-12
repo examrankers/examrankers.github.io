@@ -401,3 +401,100 @@
           '<p><button class="btn btn-primary" type="button" data-syllabus-open>प्रगति देखो</button></p>' +
           '</section>';
       }
+
+      /* Speed split (13 Dec 2026): ye helper pehle app.js mein
+         the, par inka bulawa sirf home-study cardon se aata
+         hai — ab har page par parse nahi hote. */
+      function bmPaperSecCountsHtml(cat, arr) {
+        if (!cat || !arr || !arr.length) return "";
+        var secs = getSections(cat);
+        if (!secs || secs.length < 2) return "";
+        var parts = [];
+        secs.forEach(function (sec) {
+          var n = 0;
+          arr.forEach(function (qi) { if (qi >= sec.from && qi <= sec.to) n++; });
+          if (n) parts.push(esc(sec.name) + ' <span class="num">' + n + '</span>');
+        });
+        if (!parts.length) return "";
+        return '<br><span style="color:var(--muted);">सेक्शन: ' + parts.join(' · ') + '</span>';
+      }
+      function erVocabProgress() {
+        var done = erVocabDoneLoad(), n = 0, total;
+        if (ER_VOCAB_DATA) {
+          total = ER_VOCAB_DATA.length;
+          ER_VOCAB_DATA.forEach(function (_d, i) { if (done[i]) n++; });
+        } else {
+          total = 60;
+          try { total = parseInt(localStorage.getItem("erVocabTotal"), 10) || total; } catch (e) {}
+          Object.keys(done).forEach(function (k) { if (done[k]) n++; });
+        }
+        return { done: n, total: total,
+          pct: total ? Math.round(n * 100 / total) : 0 };
+      }
+      function erNotesProgress() {
+        var done = erNotesDoneLoad(), n = 0, total;
+        if (ER_NOTE_DATA) {
+          total = ER_NOTE_DATA.length;
+          ER_NOTE_DATA.forEach(function (_d, i) { if (done[i]) n++; });
+        } else {
+          total = 62;
+          try { total = parseInt(localStorage.getItem("erNoteTotal"), 10) || total; } catch (e) {}
+          Object.keys(done).forEach(function (k) { if (done[k]) n++; });
+        }
+        return { done: n, total: total,
+          pct: total ? Math.round(n * 100 / total) : 0 };
+      }
+      function goalTodayQ() {
+        var start = new Date(); start.setHours(0, 0, 0, 0);
+        var q = 0, tests = 0;
+        (attempts || []).forEach(function (r) {
+          if (!r || !(r.attemptedAt >= start.getTime())) return;
+          tests++;
+          (r.answers || []).forEach(function (a) { if (typeof a === "number" && a >= 0) q++; });
+        });
+        return { q: q, tests: tests };
+      }
+      function sylSummary() {
+        var map = sylLoad(), all = sylAllChapters();
+        var done = 0, doing = 0, revise = 0;
+        all.forEach(function (c) {
+          var st = sylState(map, c.subject, c.chapter);
+          if (st === 2) done++; else if (st === 1) doing++;
+          else if (st === 3) revise++;
+        });
+        return { total: all.length, done: done, doing: doing,
+          revise: revise, left: all.length - done - doing - revise,
+          pct: all.length ? Math.round(done * 100 / all.length) : 0 };
+      }
+      function sylBar(pct) {
+        return '<div style="height:10px;border-radius:99px;background:var(--line);' +
+          'overflow:hidden;margin:8px 0" role="progressbar" aria-valuenow="' + pct +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="प्रगति ' + pct + '%">' +
+          '<div style="height:100%;width:' + pct + '%;background:var(--accent,#2563eb);' +
+          'border-radius:99px"></div></div>';
+      }
+      function dailyQuizDateLabel(key) {
+        var p = key.split("-");
+        var months = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+        return (+p[2]) + " " + months[(+p[1]) - 1] + " " + p[0];
+      }
+      function dailyQuizSeed(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return h >>> 0;
+      }
+      function dailyQuizRand(seed) {
+        var a = seed >>> 0;
+        return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      }
+      function dailyQuizPool() {
+        return CATEGORIES.filter(function (c) { return c.questions && c.questions.length >= 10; });
+      }
+      function dailyQuizPick(key) {
+        key = key || dailyQuizKey(new Date());
+        var pool = dailyQuizPool();
+        if (!pool.length) return null;
+        var rnd = dailyQuizRand(dailyQuizSeed(key));
+        var cat = pool[Math.floor(rnd() * pool.length)];
+        return { key: key, paperId: cat.id, seed: dailyQuizSeed(key) };
+      }
