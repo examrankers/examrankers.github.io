@@ -1630,3 +1630,10 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
   .er-install-card{flex-direction:column;align-items:stretch;padding:16px}
   .er-install-btn{flex:1 1 100%;min-height:52px}
 }
+
+/* Skip link (13 Dec 2026): keyboard se seedha mukhya bhaag;
+   sirf focus par dikhta hai, design par koi asar nahi. */
+.er-skip{position:fixed;left:12px;top:-64px;z-index:2000;background:var(--navy,#0c1a36);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .15s ease}
+.er-skip:focus{top:0;outline:3px solid var(--accent,#e8930c);outline-offset:2px}
+#app:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.er-skip{transition:none}}

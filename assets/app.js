@@ -1322,9 +1322,21 @@
          Previous Year Papers / Attempted Tests) */
       function setTabs(which) {
         document.querySelectorAll("[data-side]").forEach(function (el) {
-          el.classList.toggle("active", el.getAttribute("data-side") === which);
+          var on = el.getAttribute("data-side") === which;
+          el.classList.toggle("active", on);
+          if (on) el.setAttribute("aria-current", "page");
+          else el.removeAttribute("aria-current");
         });
       }
+      /* Skip link (13 Dec 2026): hash badle bina focus mukhya
+         bhaag par — routing/refresh par koi asar nahi. */
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t || !t.closest || !t.closest("[data-er-skip]")) return;
+        e.preventDefault();
+        var m = document.getElementById("app");
+        if (m) { m.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+      });
 
       /* Instructions page minimal white page hai — sidebar/topbar chhup
          jate hain; wapas aate hi clock/scroll listener saaf ho jate hain */
