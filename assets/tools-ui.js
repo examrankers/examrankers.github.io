@@ -3762,3 +3762,769 @@
         });
         window.scrollTo(0, 0);
       }
+
+      /* ===== Speed split 5 (12 Dec 2026): Analysis aur
+         Solutions — app.js se yahan aaya, erLoadTools par
+         load hota hai. Result page idle samay mein ise
+         pehle se load kar deta hai. ===== */
+      function renderAnalysis(r, t) {
+        if (findCat(r.testId))
+          erSaveView({ v: "analysis", id: r.testId, at: r.attemptedAt });
+        clearLastResult();
+        setInstrMode(false);
+        setPlayerMode(false);
+        applyYctTheme(t.theme === "yct" || isYctPage());
+        setTabs("results");
+        var m = resultMeta(r, t);
+        var grade = m.pct >= 80 ? "Excellent" : m.pct >= 60 ? "Good" : m.pct >= 40 ? "Average" : "Needs Improvement";
+        var _negLost = negLostOf(r, t);
+        var dateStr = attemptDateStr(r.attemptedAt);
+        var dateShort = r.attemptedAt ? new Date(r.attemptedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—";
+        function seg(count, color) {
+          var w = m.effQ > 0 ? (count / m.effQ * 100) : 0;
+          return '<span style="width:' + w + '%;background:' + color + '" title="' + count + '"></span>';
+        }
+        function statRow(icon, bg, color, label, value, valCls) {
+          return '<div class="stat-row2"><span class="ic" style="background:' + bg + ';color:' + color + '">' + icon + '</span>' +
+            label + '<b class="num ' + valCls + '">' + value + '</b></div>';
+        }
+        var sectionalRow = function (label, st, bold, worst) {
+          var marks = st ? Math.round(st.q * t.marksEach * 100) / 100 : r.max;
+          var effQ = st ? st.q : m.effQ;
+          var att = st ? st.attempted : m.attempted;
+          var cor = st ? st.correct : r.correct;
+          var wr = st ? st.wrong : r.wrong;
+          var sk = st ? st.skipped : r.skipped;
+          var sc = st ? st.score : r.score;
+          var ac = st ? st.acc : r.accuracy;
+          var tm = st ? st.time : r.timeUsed;
+          return '<tr' + (bold ? ' class="total-row"' : (worst ? ' class="worst-row"' : '')) + '>' +
+            '<td data-label="Section">' + esc(label) + '</td>' +
+            '<td data-label="Marks" class="num">' + marks + '</td>' +
+            '<td data-label="Questions" class="num">' + effQ + '</td>' +
+            '<td data-label="Attempted" class="num">' + att + '</td>' +
+            '<td data-label="Correct" class="num">' + cor + '</td>' +
+            '<td data-label="Incorrect" class="num">' + wr + '</td>' +
+            '<td data-label="Skipped" class="num">' + sk + '</td>' +
+            '<td data-label="Score" class="num">' + sc + '</td>' +
+            '<td data-label="Accuracy" class="num">' + ac + '%</td>' +
+            '<td data-label="Time Taken" class="num">' + fmtClock(tm) + '</td>' +
+            '<td data-label="Date">' + dateShort + '</td></tr>';
+        };
+        var _derivedSecs = derivedSectionsFor(t);
+        var _secs = _derivedSecs || getSections(t);
+        var _aWorst = worstSectionOf(t, r);
+        var sectionalRowsHtml = _secs.map(function (sec) {
+          return sectionalRow(sec.name, sectionStats(t, r, sec), false, _aWorst && _aWorst.sec.name === sec.name);
+        }).join("") + sectionalRow("Total", null, true);
+        var worstSectionLineHtml = (_aWorst && _secs.length > 1)
+          ? '<p class="worst-line">सबसे ज़्यादा गलती: <b>' + esc(_aWorst.sec.name) + '</b> — <span class="num">' + _aWorst.st.wrong + '</span> गलत · एक्यूरेसी <span class="num">' + _aWorst.st.acc + '%</span></p>' + bmWorstSectionBtnHtml(t, _aWorst) : '';
+        var maxTimeLine = maxTimeLineHtml(t, r);
+        var weakChaptersHtml = "";
+        if (t.theme === "yct") {
+          var weak = yctWeakChapters();
+          weakChaptersHtml = '<section class="tb-card yct-weak"><h3>कमज़ोर अध्याय (Weak Chapters)</h3>' +
+            (weak.length
+              ? weak.map(function (w) { return '<div class="yct-weak-row"><span>' + esc(w.label) + '</span><span><span class="num">' + w.attempted + '</span> सवाल · <b class="num">' + w.acc + '%</b></span></div>' + bmWorstChapterBtnHtml(w); }).join("") +
+                '<p class="yct-note">सिर्फ़ आपके attempts से।</p>'
+              : (yctHasAttempts()
+                ? '<p class="yct-note">कमज़ोर अध्याय के लिए किसी अध्याय में 10 सवाल पूरे करो।</p>'
+                : '<p class="yct-note">अभी कोई attempt नहीं।</p>')) +
+            '</section>';
+        }
+        var chapterSummaryHtml = "";
+        if (t.theme === "yct") {
+          var _ch = yctChapterOfId(r.testId);
+          if (_ch) {
+            var _cs = yctChapterStats(_ch.chapter);
+            /* poore subject ke har chapter se kitna aaya + kitni galti —
+               latest attempt per test (yctWeakChapters wala pattern) */
+            var _sub = yctSubjectChapterStats(_ch.kind);
+            var _chRows = _sub.chapters.map(function (b) {
+              var isCur = b.key === _ch.chapter;
+              var isWorst = _sub.worst && _sub.worst.key === b.key;
+              return '<tr' + (isWorst ? ' class="worst-row"' : '') + '><td data-label="Chapter">' + esc(b.label) + (isCur ? ' · <b>यह अध्याय</b>' : '') + '</td>' +
+                '<td data-label="Questions" class="num">' + erFmt(b.questions) + '</td>' +
+                '<td data-label="Attempted" class="num">' + b.attempted + '</td>' +
+                '<td data-label="Correct" class="num">' + b.correct + '</td>' +
+                '<td data-label="Incorrect" class="num">' + b.wrong + '</td>' +
+                '<td data-label="Accuracy" class="num">' + (b.acc == null ? '—' : b.acc + '%') + '</td></tr>';
+            }).join("");
+            var _worstChLine = _sub.worst
+              ? '<p class="worst-line">सबसे ज़्यादा गलती: <b>' + esc(_sub.worst.label) + '</b> — <span class="num">' + _sub.worst.wrong + '</span> गलत · एक्यूरेसी <span class="num">' + (_sub.worst.acc == null ? '—' : _sub.worst.acc + '%') + '</span></p>' + bmWorstChapterBtnHtml(_sub.worst) : '';
+            chapterSummaryHtml = '<section class="tb-card yct-weak"><h3>इस अध्याय का सार (Chapter Summary)</h3>' +
+              '<div class="yct-weak-row"><span>' + esc(_cs.label || _ch.subject) + '</span><span><span class="num">' + _cs.tests + '</span> टेस्ट · <span class="num">' + erFmt(_cs.questions) + '</span> सवाल</span></div>' +
+              (_cs.attempted
+                ? '<div class="yct-weak-row"><span>तुम्हारी एक्यूरेसी (इस अध्याय में)</span><span><span class="num">' + _cs.correct + '/' + _cs.attempted + '</span> सही · <b class="num">' + _cs.acc + '%</b></span></div>' +
+                  '<p class="yct-note">सिर्फ़ आपके attempts से।</p>'
+                : '<p class="yct-note">इस अध्याय में अभी कोई attempt नहीं।</p>') +
+              '<h3 style="margin-top:14px;">अध्याय-वार: किस अध्याय से कितना आया</h3>' +
+              '<table class="tb-table resp-table"><thead><tr><th>Chapter</th><th>Questions</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Accuracy</th></tr></thead><tbody>' + _chRows + '</tbody></table>' +
+              _worstChLine +
+              '</section>';
+          }
+        }
+
+        app.innerHTML =
+          '<div class="view-in">' +
+          '<h2 class="section-title" style="margin-bottom:2px;">Test Analysis</h2>' +
+          '<section class="tb-card analysis-head">' +
+            '<div class="ah-main">' +
+              (catIconOf(r.testId) ? '<span class="series-head-ic" aria-hidden="true">' + catIconOf(r.testId) + '</span>' : '') +
+              '<div><h1>' + esc(r.name) + '</h1>' +
+              '<p class="attempt-meta">Attempt <span class="num">' + (r.attemptNo || 1) + '</span>' + (dateStr ? ', Attempted on ' + dateStr : '') + ' · ' + (r.mode === "exam" ? "एग्ज़ाम मोड" : (r.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "प्रैक्टिस मोड")) + '</p></div>' +
+            '</div>' +
+            '<div class="ah-right">' +
+              '<span class="rate-wrap on-light"><span class="rate-label">Rate the Test</span>' + starsHtml(r.rating || 0) + '</span>' +
+              '<button class="cyan-btn" id="btn-solutions" type="button">Solutions</button>' +
+            '</div>' +
+          '</section>' +
+
+          prevAttemptHtml(r) +
+          '<section class="tb-card">' +
+            '<h2>Overall Summary</h2>' +
+            '<div class="overall-flex">' +
+              '<div class="gauge-box">' +
+                '<svg width="230" height="122" viewBox="0 0 230 122" aria-hidden="true">' +
+                  '<path d="M25 110 A90 90 0 0 1 205 110" fill="none" stroke="#edf1f6" stroke-width="17" stroke-linecap="round"/>' +
+                  '<path d="M25 110 A90 90 0 0 1 205 110" fill="none" stroke="#00a9ce" stroke-width="17" stroke-linecap="round" stroke-dasharray="' + (Math.PI * 90 * Math.max(0, Math.min(1, r.max > 0 ? r.score / r.max : 0))) + ' ' + (Math.PI * 90) + '"/>' +
+                '</svg>' +
+                '<div class="gauge-centre"><b class="num">' + r.score + '</b><span>Out of <span class="num">' + r.max + '</span></span></div>' +
+                '<span class="grade-label">' + grade + '</span>' +
+              '</div>' +
+              '<div class="stat-rows">' +
+                statRow(TB_ICONS.target, "#e6f7fb", "#0090c1", "Accuracy", r.accuracy + "%", "c-cyan") +
+                statRow(TB_ICONS.list, "#eef2ff", "#42526a", "Attempted", m.attempted + " / " + m.effQ, "") +
+                statRow(TB_ICONS.tick, "#e2f4e9", "#12a150", "Correct", r.correct, "c-green") +
+                statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", "Incorrect", r.wrong, "c-red") +
+                (_negLost > 0 ? statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", "नेगेटिव से कटे अंक", "−" + _negLost, "c-red") : '') +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="tb-card">' +
+            '<h2>Sectional Summary</h2>' +
+            '<table class="tb-table sectional-table resp-table"><thead><tr>' +
+              '<th>Section</th><th>Marks</th><th>Questions</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Score</th><th>Accuracy</th><th>Time Taken</th><th>Date</th>' +
+            '</tr></thead><tbody>' + sectionalRowsHtml + '</tbody></table>' +
+            worstSectionLineHtml +
+            maxTimeLine +
+            '<div class="stacked-bar" aria-hidden="true">' + seg(r.correct, "#12a150") + seg(r.wrong, "#e23b3b") + seg(r.skipped, "#cbd5e1") + '</div>' +
+          '</section>' +
+
+          nextStepHtml(r, t) +
+          secOrderHtml(r, t) +
+          optPatternHtml(r, t) +
+          longOptHtml(r, t) +
+          negStemHtml(r, t) +
+          stmtHtml(r, t) +
+          calcQHtml(r, t) +
+          allNoneHtml(r, t) +
+          dateQHtml(r, t) +
+          placeQHtml(r, t) +
+          abbrQHtml(r, t) +
+          matchQHtml(r, t) +
+          orderQHtml(r, t) +
+          figQHtml(r, t) +
+          tableQHtml(r, t) +
+          passageQHtml(r, t) +
+          vocabQHtml(r, t) +
+          confHtml(r, t) +
+          halfHtml(r, t) +
+          timeSplitHtml(r, t) +
+          progressHtml(r, t) +
+          speedHtml(r, t) +
+          skippedHtml(r, t) +
+          streakHtml(r, t) +
+          mpmHtml(r, t) +
+          revisionHtml(r, t) +
+          weakSevHtml(r, t) +
+          boostHtml(r, t) +
+          ansChangeHtml(r, t) +
+          slowestHtml(t, r) +
+          origSectionTableHtml(t, r) +
+          chapterSummaryHtml +
+          weakChaptersHtml +
+          '<section class="tb-card">' +
+            '<h2>' + (t.theme === "yct" ? "Marks Distribution" : "Question Distribution") + '</h2>' +
+            '<div class="stacked-bar" aria-hidden="true">' + seg(r.correct, "#12a150") + seg(r.skipped, "#f2b705") + seg(r.wrong, "#e23b3b") + '</div>' +
+            '<div class="stack-legend">' +
+              '<span class="row"><span class="swatch" style="background:#12a150"></span>Correct <b class="num">' + r.correct + '</b></span>' +
+              '<span class="row"><span class="swatch" style="background:#f2b705"></span>Unattempted <b class="num">' + r.skipped + '</b></span>' +
+              '<span class="row"><span class="swatch" style="background:#e23b3b"></span>Incorrect <b class="num">' + r.wrong + '</b></span>' +
+            '</div>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">' +
+              '<button class="cyan-btn" id="btn-solutions2" type="button">Solutions</button>' +
+              '<button class="outline-cyan-btn" id="btn-retry" type="button">Reattempt</button>' +
+              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">गलत सवाल फिर से <span class="num">(' + r.wrong + ')</span></button>' : '') + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
+              '<button class="outline-cyan-btn" id="btn-attempted" type="button">Attempted Tests</button>' +
+            '</div>' +
+          '</section>' +
+          '</div>';
+
+        bindStars(function (v) { r.rating = v; storeAttempts(); });
+        document.getElementById("btn-solutions").addEventListener("click", function () { openSolutions(r, t, 0); });
+        document.getElementById("btn-solutions2").addEventListener("click", function () { openSolutions(r, t, 0); });
+        document.getElementById("btn-retry").addEventListener("click", function () { renderInstructions(r.testId); });
+        var bwr2 = document.getElementById("btn-wrong-retry");
+        if (bwr2) bwr2.addEventListener("click", function () { startWrongRetry(r, t); });
+        var bsr2 = document.getElementById("btn-skipped-retry");
+        if (bsr2) bsr2.addEventListener("click", function () { startSkippedRetry(r, t); });
+        var bbm2 = document.getElementById("btn-bm-retry");
+        if (bbm2) bbm2.addEventListener("click", function () { startBookmarkDrill(t.__srcId || t.id); });
+        var bpr2 = document.getElementById("btn-print-result");
+        if (bpr2) bpr2.addEventListener("click", function () { window.print(); });
+        document.getElementById("btn-attempted").addEventListener("click", renderAttempts);
+        bindNextStep(r, t);
+        window.scrollTo(0, 0);
+      }
+
+      var solState = { key: "", idx: 0, view: "q", reattemptOn: false, filter: "all" };
+      function openSolutions(r, t, idx) {
+        clearLastResult();
+        solState = { key: r.testId + "@" + (r.attemptedAt || 0), idx: idx || 0, view: "q", reattemptOn: false, filter: "all" };
+        renderSolutions(r, t);
+      }
+
+      function renderSolutions(r, t, keepScroll) {
+        if (findCat(r.testId))
+          erSaveView({ v: "solutions", id: r.testId, at: r.attemptedAt,
+                       idx: solState.idx || 0 });
+        setInstrMode(false);
+        setPlayerMode(true);
+        applyYctTheme(t.theme === "yct" || isYctPage());
+        setTabs("results");
+        if (solState.key !== r.testId + "@" + (r.attemptedAt || 0)) {
+          solState = { key: r.testId + "@" + (r.attemptedAt || 0), idx: 0, view: "q", reattemptOn: false, filter: "all" };
+        }
+        r.savedQs = r.savedQs || {}; r.helpful = r.helpful || {};
+        r.reports = r.reports || {}; r.reattempt = r.reattempt || {};
+        var scrollY = window.scrollY || 0;
+        var i = Math.max(0, Math.min(solState.idx, t.questions.length - 1));
+        solState.idx = i;
+        var q = t.questions[i];
+        var letters = ["A", "B", "C", "D", "E"];
+        var lang = t.langLock || r.lang || "both";
+        var mine = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
+        var state = q.del ? "deleted" : (mine === -1 ? "skip" : (mine === q.a ? "ok" : "bad"));
+        var enQ = qEn(q), enOpts = qEnOpts(q), enExp = qEnExp(q);
+        var hasEn = !!enQ;
+        var enList = enOpts ? enOpts.map(function (x, oi) {
+          return String(x == null ? "" : x).trim() ? x : q.o[oi];
+        }) : q.o;
+        var qTime = (r.qTimes && r.qTimes[i]) || 0;
+        var negTxt = q.neg != null ? String(q.neg) : (t.negLabel || "0.25");
+        var marksPill = state === "ok"
+          ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
+          : state === "bad"
+            ? '<span class="meta-pill pill-bad">Marks ' + (r.mode === "exam" && negTxt !== "0" ? "−" + negTxt : "0") + '</span>'
+            : '<span class="meta-pill pill-ok">Marks +' + fmtMark(t.marksEach) + '</span>';
+        var statePill = state === "ok" ? '<span class="meta-pill pill-ok">Correct</span>'
+          : state === "bad" ? '<span class="meta-pill pill-bad">Incorrect</span>'
+          : state === "deleted" ? '<span class="meta-pill pill-ok">Correct</span>'
+          : '<span class="meta-pill pill-skip">Unattempted</span>';
+
+        function solOpts(list, enBilingual, figLang) {
+          return '<div class="opt-rows">' + list.map(function (opt, oi) {
+            var cls = "opt-row", inner = '<span class="dot"></span>';
+            if (!q.del && oi === q.a) { cls += " right"; inner = TB_ICONS.tick; }
+            else if (!q.del && mine === oi && mine !== q.a) { cls += " wrong"; inner = TB_ICONS.cross; }
+            if (solState.reattemptOn && r.reattempt[i] === oi) cls += " re-chosen";
+            var optLabel = 'विकल्प ' + letters[oi] + ': ' + optTextLabel(q, oi, figLang || lang) +
+              (!q.del && oi === q.a ? ' — सही उत्तर' :
+               (!q.del && mine === oi && mine !== q.a) ? ' — आपका गलत जवाब' : '');
+            return '<button class="' + cls + '" data-reopt="' + oi + '" type="button" aria-label="' + esc(optLabel).replace(/"/g, "&quot;") + '"' + (solState.reattemptOn ? "" : " disabled") + '>' +
+              '<span class="radio" aria-hidden="true">' + inner + '</span>' +
+              '<span class="opt-letter num">' + letters[oi] + '</span>' +
+              '<span class="opt-text">' + optFigHtml(q, oi, figLang || lang, letters[oi]) + ((optFigSrcs(q, oi, figLang || lang).length && isFigPlaceholder(opt) && (!enBilingual || isFigPlaceholder(enBilingual[oi]))) ? '' : (enBilingual ? bilingualHtml(opt, enBilingual[oi], "opt-en-inline") : esc(opt))) + '</span></button>';
+          }).join("") + '</div>';
+        }
+        var bodyHtml = "";
+        var qEnOnly = t.enOnly || !!q.enOnlyQ, qHiMissing = !!q.hiMissing;
+        if (qHiMissing || qEnOnly) {
+          bodyHtml = '<p class="q-text">' + esc(q.q) + '</p>' + stemFigHtml(q, lang) + solOpts(q.o, null, lang);
+        } else if (lang === "en" && hasEn) {
+          bodyHtml = '<p class="q-text">' + esc(enQ) + '</p>' + stemFigHtml(q, "en") + solOpts(enList, null, "en");
+        } else if (lang === "hi" || !hasEn) {
+          bodyHtml = (lang === "en" ? '<p class="lang-note">English उपलब्ध नहीं है — यह सवाल हिंदी में दिखाया गया है।</p>' : '') +
+            '<p class="q-text">' + esc(q.q) + '</p>' + stemFigHtml(q, "hi") + solOpts(q.o, null, "hi");
+        } else {
+          bodyHtml = qBothStemHtml(q.q, enQ) + stemFigHtml(q, "both") +
+            solOpts(q.o, enOpts, "both");
+        }
+
+        /* Solution Testbook format mein: 'The correct answer is...'
+           line, phir bahut detailed Key Points; galat ya chhoote
+           sawal par Mistake Points bhi. Koi extra section nahi. */
+        var solParts = solPartsOf(q.e);
+        var steps = solStepsOf(solParts.main);
+        if (!steps.length) steps = [String(solParts.main || q.e || "")];
+        var isCalc = /=/.test(q.e || "") && /[0-9]/.test(q.e || "");
+        var correctLine = "";
+        if (!q.del) {
+          if (lang === "en" && hasEn) correctLine = "The correct answer is (" + letters[q.a] + ") " + esc(optTextLabel(q, q.a, "en"));
+          else if (lang === "hi" || !hasEn) correctLine = "सही उत्तर है — विकल्प (" + letters[q.a] + "): " + esc(optTextLabel(q, q.a, "hi"));
+          else correctLine = "सही उत्तर है — विकल्प (" + letters[q.a] + "): " + esc(optTextLabel(q, q.a, "hi")) + (enOpts && !sameLangText(q.o[q.a], enList[q.a]) ? " / The correct answer is (" + letters[q.a] + ") " + esc(enList[q.a]) : "");
+        }
+        var solBoth = lang === "both" && !!enExp && !sameLangText(q.e, enExp);
+        var enParts = enExp ? solPartsOf(enExp) : null;
+        var enSteps = enParts ? solStepsOf(enParts.main).filter(function (s) { return s.trim(); }) : [];
+        var hiSteps = steps.filter(function (s) { return String(s || "").trim(); });
+        /* Solution bhasha (12 Dec 2026): English medium mein English
+           solution pehle, Hindi neeche; Hindi medium mein Hindi pehle,
+           English neeche; dono mode mein Hindi / English slash jodi.
+           Ek hi bhasha ka solution ho to imaandaari se note. */
+        var keyPoints = "", solExtraBlock = "", enSolBlock = "", solLangNote = "";
+        function solBlockHtml(head, stepList, extraHtml, chip) {
+          return '<h3 class="sol-subhead">' + (chip || "") + head + '</h3>' +
+            '<ul class="key-points">' + stepList.map(function (st) {
+              return '<li>' + esc(st) + '</li>';
+            }).join("") + '</ul>' + extraHtml;
+        }
+        if (solBoth && enSteps.length) {
+          keyPoints = solPairStepsHtml(steps, enSteps);
+          solExtraBlock = solExtraBothHtml(solParts.extra, enParts.extra);
+        } else if (lang === "en" && enSteps.length) {
+          keyPoints = enSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
+          solExtraBlock = solExtraHtml(enParts.extra, "en");
+          if (hiSteps.length && !sameLangText(q.e, enExp))
+            enSolBlock = solBlockHtml("मुख्य बिंदु", hiSteps,
+              solExtraHtml(solParts.extra, "hi"),
+              '<span class="en-chip">हिंदी</span>');
+        } else if (lang === "en") {
+          keyPoints = hiSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
+          solExtraBlock = solExtraHtml(solParts.extra, "hi");
+          if (hiSteps.length)
+            solLangNote = '<p class="lang-note">English solution is not available for this question — the Hindi solution is shown below.</p>';
+        } else if (!hiSteps.length && enSteps.length) {
+          keyPoints = enSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
+          solExtraBlock = solExtraHtml(enParts.extra, "en");
+          solLangNote = '<p class="lang-note">इस सवाल का हिंदी हल उपलब्ध नहीं है — English हल नीचे दिखाया गया है।</p>';
+        } else {
+          keyPoints = hiSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
+          solExtraBlock = solExtraHtml(solParts.extra, "hi");
+          if (enSteps.length && !sameLangText(q.e, enExp))
+            enSolBlock = solBlockHtml("Key Points", enSteps,
+              solExtraHtml(enParts.extra, "en"),
+              '<span class="en-chip">EN</span>');
+        }
+        if (hiSteps.length === 1 && !q.del && !solBoth && lang !== "en") {
+          keyPoints += '<li>इसलिए सही उत्तर विकल्प (' + letters[q.a] + ') — “' + esc(optTextLabel(q, q.a, "hi")) + '” ही होगा।</li>';
+        }
+        var fm = String(q.e || "").match(/[^।;]*=[^।;]*/);
+        if (fm && isCalc && lang !== "en") keyPoints += '<li><b>मुख्य गणना / नियम:</b> ' + esc(fm[0].trim()) + '</li>';
+        keyPoints += lang === "en"
+          ? '<li><b>Remember:</b> try solving it yourself first.</li>'
+          : '<li><b>याद रखें:</b> पहले स्वयं हल करें।</li>';
+        if (state === "ok" && qTime > 0 && t.minutes > 0 && t.questions.length && qTime > 2 * (t.minutes * 60 / t.questions.length)) {
+          keyPoints += lang === "en"
+            ? '<li>Correct, but it took long: <b class="num">' + fmtTime(qTime) + '</b>.</li>'
+            : '<li>सही, पर समय ज़्यादा लगा: <b class="num">' + fmtTime(qTime) + '</b>।</li>';
+        }
+
+        var mistakePoints = "";
+        if (lang === "en") {
+          if (state === "bad") {
+            mistakePoints += '<li>You chose option (' + letters[mine] + ') “' + esc(optTextLabel(q, mine, "en")) + '”, while the correct answer is option (' + letters[q.a] + ') “' + esc(optTextLabel(q, q.a, "en")) + '”.</li>';
+            mistakePoints += '<li>' + (isCalc
+              ? 'Write out every step while solving.'
+              : 'Read the question once more.') + '</li>';
+          } else if (state === "skip") {
+            mistakePoints += '<li>This question was skipped — the correct answer was option (' + letters[q.a] + ') “' + esc(optTextLabel(q, q.a, "en")) + '”.</li>';
+            mistakePoints += '<li>' + ((r.mode === "exam" && negTxt !== "0")
+              ? 'It is fine to skip when you are not sure.'
+              : 'Try solving the skipped question.') + '</li>';
+          }
+        } else if (state === "bad") {
+          mistakePoints += '<li>आपने विकल्प (' + letters[mine] + ') “' + esc(optTextLabel(q, mine, "hi")) + '” चुना, जबकि सही उत्तर विकल्प (' + letters[q.a] + ') “' + esc(optTextLabel(q, q.a, "hi")) + '” है।</li>';
+          mistakePoints += '<li>' + (isCalc
+            ? 'हर चरण लिखकर हल करें।'
+            : 'सवाल दोबारा पढ़ें।') + '</li>';
+        } else if (state === "skip") {
+          mistakePoints += '<li>यह सवाल छूट गया — सही उत्तर विकल्प (' + letters[q.a] + ') “' + esc(optTextLabel(q, q.a, "hi")) + '” था।</li>';
+          mistakePoints += '<li>' + ((r.mode === "exam" && negTxt !== "0")
+            ? 'पक्का न हो तो छोड़ना ठीक है।'
+            : 'छोड़ा सवाल हल करके देखें।') + '</li>';
+        }
+        var qBudget = t.questions.length ? Math.round(t.minutes * 60 / t.questions.length) : 60;
+        if (mistakePoints && qTime > qBudget) {
+          mistakePoints += lang === "en"
+            ? '<li>It took too long: <b class="num">' + fmtTime(qTime) + '</b>.</li>'
+            : '<li>समय ज़्यादा लगा: <b class="num">' + fmtTime(qTime) + '</b>।</li>';
+        } else if (state === "bad" && qTime > 0 && qTime < qBudget / 4) {
+          mistakePoints += lang === "en"
+            ? '<li>A hurried mistake — read the question again.</li>'
+            : '<li>जल्दी में गलती हुई — सवाल फिर पढ़ें।</li>';
+        }
+
+        var helpfulVal = r.helpful[i] || "";
+        /* YCT: ek hi verbatim Solution block — numbered steps (sirf
+           formatting), koi invented line nahi, koi Mistake Points nahi */
+        function yctSolHtml() {
+          var yHiSteps = hiSteps;
+          var ySteps = (solBoth && enSteps.length)
+            ? solPairStepsHtml(yHiSteps, enSteps)
+            : yHiSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
+          if (!ySteps && !(lang === "en" && enSteps.length))
+            ySteps = '';
+          /* Solution bhasha: English medium mein English pehle, Hindi
+             neeche; Hindi medium mein Hindi pehle, English neeche;
+             dono mein Hindi / English slash jodi. */
+          var enSolHtml = "";
+          var yExtra = solExtraBlock;
+          if (lang === "en" && enSteps.length) {
+            ySteps = enSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
+            yExtra = solExtraHtml(enParts.extra, "en");
+            if (yHiSteps.length && !sameLangText(q.e, enExp))
+              enSolHtml = solBlockHtml("मुख्य बिंदु", yHiSteps,
+                solExtraHtml(solParts.extra, "hi"),
+                '<span class="en-chip">हिंदी</span>');
+          } else if (!solBoth && enSteps.length && lang === "hi" &&
+                     !sameLangText(q.e, enExp)) {
+            enSolHtml = solBlockHtml("Key Points", enSteps,
+              solExtraHtml(enParts.extra, "en"),
+              '<span class="en-chip">EN</span>');
+          }
+          return '<div class="sol-tabs"><span class="sol-tab" aria-current="page">Solution</span></div>' +
+            '<div class="sol-body"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (lang === "en" ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (lang === "en" ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>' +
+            (correctLine ? '<p class="sol-correct-line">' + correctLine + '</p>' : '') +
+            solLangNote +
+            '<h3 class="sol-subhead">' + TB_ICONS.key + (solBoth ? 'मुख्य बिंदु / Key Points' : 'Key Points') + '</h3>' +
+            '<ul class="key-points">' + ySteps + '</ul>' + yExtra + enSolHtml +
+            (qTime > 0 ? (lang === "en"
+              ? '<p class="yct-note">You spent <span class="num">' + fmtTime(qTime) + '</span> on this question' + ((t.minutes > 0 && t.questions.length && qTime > 2 * (t.minutes * 60 / t.questions.length)) ? ' — more than the average budget' : '') + '.</p>'
+              : '<p class="yct-note">इस सवाल पर <span class="num">' + fmtTime(qTime) + '</span> लगे' + ((t.minutes > 0 && t.questions.length && qTime > 2 * (t.minutes * 60 / t.questions.length)) ? ' — औसत बजट से ज़्यादा समय' : '') + '।</p>') : '') +
+            '<div class="helpful-row"><span>Was the solution helpful?</span>' +
+              '<button class="helpful-btn' + (helpfulVal === "yes" ? ' is-on' : '') + '" id="helpful-yes" type="button" aria-pressed="' + (helpfulVal === "yes") + '">Yes</button>' +
+              '<button class="helpful-btn' + (helpfulVal === "no" ? ' is-on' : '') + '" id="helpful-no" type="button" aria-pressed="' + (helpfulVal === "no") + '">No</button>' +
+            '</div>' +
+            '</div>';
+        }
+
+        var solHtml = (t.theme === "yct") ? yctSolHtml() :
+          '<div class="sol-tabs"><span class="sol-tab" aria-current="page">Solution</span></div>' +
+          '<div class="sol-body"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (lang === "en" ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (lang === "en" ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>' +
+            (correctLine ? '<p class="sol-correct-line">' + correctLine + '</p>' : '') +
+            solLangNote +
+            '<h3 class="sol-subhead">' + TB_ICONS.key + (solBoth ? 'मुख्य बिंदु / Key Points' : 'Key Points') + '</h3>' +
+            '<ul class="key-points">' + keyPoints + '</ul>' +
+            solExtraBlock + enSolBlock +
+            (mistakePoints
+              ? '<h3 class="sol-subhead mistake">' + TB_ICONS.alert + 'Mistake Points</h3>' +
+                '<ul class="key-points">' + mistakePoints + '</ul>'
+              : '') +
+            '<div class="helpful-row"><span>Was the solution helpful?</span>' +
+              '<button class="helpful-btn' + (helpfulVal === "yes" ? ' is-on' : '') + '" id="helpful-yes" type="button" aria-pressed="' + (helpfulVal === "yes") + '">Yes</button>' +
+              '<button class="helpful-btn' + (helpfulVal === "no" ? ' is-on' : '') + '" id="helpful-no" type="button" aria-pressed="' + (helpfulVal === "no") + '">No</button>' +
+            '</div>' +
+          '</div>';
+
+        /* right rail counts + palette */
+        var m = resultMeta(r, t);
+        var budget = t.questions.length ? (t.minutes * 60 / t.questions.length) : 60;
+        function qState(pi) {
+          var qq = t.questions[pi], a = r.answers[pi];
+          if (qq.del) return "deleted";
+          return a === -1 ? "skip" : (a === qq.a ? "ok" : "bad");
+        }
+        function speedCls(pi) {
+          var qt = (r.qTimes && r.qTimes[pi]) || 0, st = qState(pi);
+          if (!qt || st === "skip" || st === "deleted") return "";
+          if (qt > budget) return "spd-slow";
+          if (st === "bad") return "spd-ontime-wrong";
+          return qt <= budget / 2 ? "spd-superfast" : "spd-ontime";
+        }
+        function solFilterMatch(st, pi) {
+          if (solState.filter === "all") return true;
+          if (solState.filter === "correct") return st === "ok";
+          if (solState.filter === "incorrect") return st === "bad";
+          if (solState.filter === "unattempted") return st === "skip";
+          if (solState.filter === "saved") return !!(r.savedQs && r.savedQs[pi]);
+          if (solState.filter === "rough") return !!((r.rough && r.rough[pi]) || (r.roughDraw && r.roughDraw[pi] && r.roughDraw[pi].length));
+          return true;
+        }
+        /* फ़िल्टर-आधारित Solutions नेविगेशन — फ़िल्टर लगने पर Previous/Next
+           सिर्फ़ फ़िल्टर से मेल खाने वाले सवालों पर जाते हैं; section पर
+           क्लिक करने पर उस section का पहला मेल खाता सवाल खुलता है। */
+        function solMatchList() {
+          var list = [];
+          for (var pi = 0; pi < t.questions.length; pi++) {
+            if (solFilterMatch(qState(pi), pi)) list.push(pi);
+          }
+          return list;
+        }
+        function solStepFiltered(dir) {
+          var list = solMatchList(), prev = null;
+          for (var k = 0; k < list.length; k++) {
+            if (dir > 0 && list[k] > i) return list[k];
+            if (dir < 0 && list[k] < i) prev = list[k];
+          }
+          return dir < 0 ? prev : null;
+        }
+        function solFirstMatchInSection(sec) {
+          for (var pi = sec.from; pi <= sec.to && pi < t.questions.length; pi++) {
+            if (solFilterMatch(qState(pi), pi)) return pi;
+          }
+          return null;
+        }
+        var _solSecs = getSections(t);
+        var _solCur = sectionIndexOf(t, i);
+        var _solRange = _solSecs[_solCur] || { from: 0, to: t.questions.length - 1 };
+        function solSecCounts(sec) {
+          var c = { total: 0, correct: 0, wrong: 0, skipped: 0 };
+          for (var pi = sec.from; pi <= sec.to && pi < t.questions.length; pi++) {
+            var st = qState(pi);
+            c.total++;
+            if (st === "ok") c.correct++;
+            else if (st === "bad") c.wrong++;
+            else if (st === "skip") c.skipped++;
+          }
+          return c;
+        }
+        var solSecProgHtml = "";
+        if (_solSecs.length > 1) {
+          solSecProgHtml = '<div class="sec-prog-head">SECTIONS — परिणाम</div><div class="sec-prog">' + _solSecs.map(function (sec, k) {
+            var c = solSecCounts(sec);
+            return '<button class="sec-prog-row' + (k === _solCur ? ' is-current' : '') + '" type="button" data-sol-sec="' + k + '">' +
+              '<b>' + esc(sec.name) + '</b><span>सही <span class="num">' + c.correct + '/' + c.total + '</span> · गलत <span class="num">' + c.wrong + '</span> · छूटे <span class="num">' + c.skipped + '</span></span></button>';
+          }).join("") + '</div>';
+        }
+        var palHtml = t.questions.map(function (_, pi) {
+          if (pi < _solRange.from || pi > _solRange.to) return "";
+          var st = qState(pi);
+          var cls = "pal-tile " + (st === "ok" ? "st-correct" : st === "bad" ? "st-incorrect" : "st-unattempted");
+          if (pi === i) cls += " is-current";
+          if (!solFilterMatch(st, pi)) cls += " dim";
+          var spd = speedCls(pi);
+          return '<button class="' + cls + '" data-pal="' + pi + '" type="button" aria-label="Question ' + (pi + 1) + '">' +
+            (spd ? '<span class="spd-dot ' + spd + '" aria-hidden="true"></span>' : '') +
+            '<span class="num">' + (pi + 1) + '</span></button>';
+        }).join("");
+
+        var solMatch = solMatchList();
+        var solMatchPos = solMatch.indexOf(i) + 1;
+        var solFilterLabel = { correct: "सही", incorrect: "गलत", unattempted: "छूटे", saved: "Saved", rough: (lang === "en" || window.erUiLangPref === "en") ? "Rough Work" : "रफ काम वाले" }[solState.filter] || "";
+        var solFilterPill = "";
+        if (solState.filter !== "all" && solFilterLabel) {
+          solFilterPill = '<span class="meta-pill">फ़िल्टर: ' + solFilterLabel + ' · <span class="num">' + (solMatchPos > 0 ? solMatchPos + " / " + solMatch.length : solMatch.length + " सवाल") + '</span></span> ';
+        }
+        var _bk2 = bmKey(t, i), _bk2On = bmHas(_bk2.pid, _bk2.qi);
+        var leftHtml;
+        if (solState.view === "qpaper") {
+          leftHtml = qpaperPlainHtml(t, lang);
+        } else {
+          leftHtml =
+            '<div class="q-head-row">' +
+              '<span class="q-no">Question No.<span class="num">' + (i + 1) + '</span> ' + statePill + solFilterPill +
+                '<span class="meta-pill pill-time">' + TB_ICONS.clock + 'You: <span class="num">' + fmtTime(qTime) + '</span></span> ' + marksPill + '</span>' +
+              '<span class="q-tools">' +
+                '<button class="tool-btn' + (_bk2On ? ' is-on' : '') + '" id="btn-save-q" type="button">' + TB_ICONS.bookmark + (_bk2On ? 'Saved' : 'Save') + '</button>' +
+                '<button class="tool-btn" id="btn-report-q" type="button">' + TB_ICONS.flag + (r.reports[i] ? 'Reported' : 'Report') + '</button>' +
+              '</span>' +
+            '</div>' +
+
+            bodyHtml +
+            (solState.reattemptOn && r.reattempt[i] != null
+              ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + (r.reattempt[i] === q.a && !q.del ? 'सही जवाब ✓' : 'गलत जवाब — सही विकल्प हरा (green) दिखाया गया है।') + '</p>'
+              : '') +
+            solHtml +
+            roughSolHtml(r, i, lang === "en" || window.erUiLangPref === "en");
+        }
+
+        var solFilterOpts = [["all", "Filter: All"], ["correct", "Filter: Correct"], ["incorrect", "Filter: Incorrect"], ["unattempted", "Filter: Unattempted"]];
+        if (t.theme === "yct") solFilterOpts.push(["saved", "Filter: Saved"]);
+        if (roughCountOf(r) > 0) solFilterOpts.push(["rough", "Filter: Rough Work (" + roughCountOf(r) + ")"]);
+        var summaryRowsHtml = getSections(t).map(function (sec, k) {
+          var st = sectionStats(t, r, sec);
+          return '<tr><td data-label="S. No." class="num">' + (k + 1) + '</td><td data-label="Section">' + esc(sec.name) + '</td>' +
+            '<td data-label="Total Questions" class="num">' + st.q + '</td>' +
+            '<td data-label="Correct" class="num">' + st.correct + '</td>' +
+            '<td data-label="Incorrect" class="num">' + st.wrong + '</td>' +
+            '<td data-label="Unattempted" class="num">' + st.skipped + '</td>' +
+            '<td data-label="Total Marks" class="num">' + st.score + ' / ' + Math.round(st.q * t.marksEach * 100) / 100 + '</td></tr>';
+        }).join("") +
+          '<tr class="total-row"><td data-label="S. No."></td><td data-label="Section">Total</td>' +
+          '<td data-label="Total Questions" class="num">' + m.effQ + '</td>' +
+          '<td data-label="Correct" class="num">' + r.correct + '</td>' +
+          '<td data-label="Incorrect" class="num">' + r.wrong + '</td>' +
+          '<td data-label="Unattempted" class="num">' + r.skipped + '</td>' +
+          '<td data-label="Total Marks" class="num">' + r.score + ' / ' + r.max + '</td></tr>';
+        var solPrevIdx = solStepFiltered(-1), solNextIdx = solStepFiltered(1);
+        app.innerHTML =
+          '<div class="player-page">' +
+          playerTopbarHtml(t, r.rating, "Solutions") +
+          sectionsStripHtml(lang, t.langLock, solState.filter, solFilterOpts, t, i) +
+          '<div class="player-main">' +
+            '<section class="q-area">' + leftHtml + '</section>' +
+            '<aside class="palette-rail" aria-label="Solutions palette">' +
+              '<div class="rail-user"><span class="rail-ava" aria-hidden="true">' + TB_ICONS.person + '</span>Student</div>' +
+              '<div class="palette-body">' +
+                '<div class="count-boxes">' +
+                  '<div class="count-box"><b class="num c-green">' + r.correct + '</b><span>Correct</span></div>' +
+                  '<div class="count-box"><b class="num c-grey">' + r.skipped + '</b><span>Unattempted</span></div>' +
+                  '<div class="count-box"><b class="num c-red">' + r.wrong + '</b><span>Incorrect</span></div>' +
+                  '<div class="count-box"><b class="num c-yellow">0</b><span>Partially Correct</span></div>' +
+                '</div>' +
+                '<p class="speed-head">SPEED INDICATORS</p>' +
+                '<div class="speed-legend">' +
+                  '<span class="row"><span class="speed-dot-lg spd-superfast"></span>Superfast</span>' +
+                  '<span class="row"><span class="speed-dot-lg spd-ontime"></span>On Time</span>' +
+                  '<span class="row"><span class="speed-dot-lg spd-slow"></span>Slow</span>' +
+                  '<span class="row"><span class="speed-dot-lg spd-ontime-wrong"></span>On Time but not Correct</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="palette-head"><span>SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</span>' +'<button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
+              '<div class="palette-body">' + solSecProgHtml + '<div class="pal-grid2">' + palHtml + '</div></div>' +
+            '</aside>' +
+          '</div>' +
+          (solState.reattemptOn ? '<div class="reattempt-strip">Re-attempt mode is ON, Click on question number to re-attempt any question</div>' : '') +
+          '<footer class="player-footer">' +
+            '<button class="foot-btn foot-prev" id="sol-prev" type="button"' + (solPrevIdx == null ? " disabled" : "") + '>Previous</button>' +
+            '<button class="foot-btn foot-next" id="sol-next" type="button"' + (solNextIdx == null ? " disabled" : "") + '>Next</button>' +
+            '<span class="footer-time"><span class="toggle-wrap">Re-attempt Questions' +
+              '<button class="toggle-btn" id="reattempt-toggle" type="button" role="switch" aria-checked="' + solState.reattemptOn + '" aria-label="Re-attempt Questions"></button></span></span>' +
+            '<button class="foot-btn foot-light" id="sol-qpaper" type="button">Question Paper</button>' +
+            '<button class="foot-btn foot-light" id="sol-summary" type="button">Summary</button>' +
+          '</footer>' +
+
+          '<div class="modal-overlay" id="summary-modal" hidden role="dialog" aria-modal="true" aria-label="Summary">' +
+            '<div class="modal-card">' +
+              '<div class="modal-head-cyan">Summary</div>' +
+              '<div class="modal-body">' +
+                '<p style="margin:0 0 4px;font-weight:800;color:#123a6d;">SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</p>' +
+                '<p style="margin:0 0 14px;color:var(--muted);font-weight:600;">1 Test, <span class="num">' + t.questions.length + '</span> Questions · Time Taken: <b class="num" style="color:#111827;">' + fmtClock(r.timeUsed) + '</b></p>' +
+                '<table class="tb-table resp-table"><thead><tr>' +
+                  '<th>S. No.</th><th>Section</th><th>Total Questions</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Total Marks</th>' +
+                '</tr></thead><tbody>' +
+                  summaryRowsHtml +
+                '</tbody></table>' +
+                '<div class="answer-key-row"><span>Answer key:</span>' +
+                  '<span class="row"><span class="key-cell" style="background:#12a150"></span>Correct</span>' +
+                  '<span class="row"><span class="key-cell" style="background:#e23b3b"></span>Incorrect</span>' +
+                  '<span class="row"><span class="key-cell" style="background:#cbd5e1"></span>Unattempted</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="modal-foot">' +
+                '<button class="cyan-btn" id="summary-continue" type="button" style="padding-left:38px;padding-right:38px;">Continue to Test Analysis</button>' +
+                '<button class="outline-cyan-btn" id="summary-close" type="button">Close</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="modal-overlay" id="report-modal" hidden role="dialog" aria-modal="true" aria-label="Report question">' +
+            '<div class="modal-card narrow">' +
+              '<h2 class="modal-title">Report Question ' + (i + 1) + '</h2>' +
+              '<div class="modal-body">' +
+                '<label for="report-reason" style="font-weight:700;color:#334155;display:block;margin-bottom:8px;">कारण चुनें / Reason</label>' +
+                '<select class="view-select" id="report-reason" style="width:100%;">' +
+                  '<option>सवाल में गलती है</option><option>सही उत्तर गलत लग रहा है</option>' +
+                  '<option>हल (Solution) समझ नहीं आया</option><option>आकृति / तालिका नहीं दिख रही</option><option>विकल्प टूटा या दोहरा है</option><option>अन्य</option>' +
+                '</select>' +
+                '<p style="color:var(--muted);font-weight:600;font-size:14px;">यह नोट आपकी संदेह सूची में रहेगा (प्रगति और दोहराव में) — कहीं भेजा नहीं जाएगा, सूची copy करके खुद भेज सकते हो।</p>' +
+                '<div class="modal-actions">' +
+                  '<button class="outline-cyan-btn" id="report-cancel" type="button">Close</button>' +
+                  '<button class="cyan-btn" id="report-save" type="button">नोट करें</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '</div>';
+
+        bindStars(function (v) { r.rating = v; storeAttempts(); });
+        roughSolDraw(r, i);
+        document.getElementById("player-back").addEventListener("click", function () { renderAnalysis(r, t); });
+        document.getElementById("player-analytics").addEventListener("click", function () { renderAnalysis(r, t); });
+        var langSel = document.getElementById("player-lang");
+        if (langSel) langSel.addEventListener("change", function () { r.lang = langSel.value; storeAttempts(); renderSolutions(r, t, true); });
+        var filterSel = document.getElementById("player-filter");
+        if (filterSel) filterSel.addEventListener("change", function () {
+          solState.filter = filterSel.value;
+          var _fl = solMatchList();
+          if (_fl.length && _fl.indexOf(solState.idx) < 0) solState.idx = _fl[0];
+          solState.view = "q";
+          renderSolutions(r, t, true);
+        });
+        app.querySelectorAll("[data-pal]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            solState.idx = parseInt(b.getAttribute("data-pal"), 10);
+            solState.view = "q";
+            renderSolutions(r, t);
+          });
+        });
+        app.querySelectorAll("[data-sol-sec]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var secs = getSections(t), k = parseInt(b.getAttribute("data-sol-sec"), 10) || 0;
+            if (secs[k]) {
+              var _fm = solFirstMatchInSection(secs[k]);
+              solState.idx = (_fm != null ? _fm : secs[k].from);
+              solState.view = "q"; renderSolutions(r, t);
+            }
+          });
+        });
+        app.querySelectorAll("[data-sec]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var secs = getSections(t), k = parseInt(b.getAttribute("data-sec"), 10) || 0;
+            if (secs[k]) {
+              var _fm = solFirstMatchInSection(secs[k]);
+              solState.idx = (_fm != null ? _fm : secs[k].from);
+              solState.view = "q"; renderSolutions(r, t);
+            }
+          });
+        });
+        app.querySelectorAll("[data-reopt]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (!solState.reattemptOn) return;
+            r.reattempt[i] = parseInt(b.getAttribute("data-reopt"), 10);
+            storeAttempts();
+            renderSolutions(r, t, true);
+          });
+        });
+        var saveBtn = document.getElementById("btn-save-q");
+        if (saveBtn) saveBtn.addEventListener("click", function () {
+          var k = bmKey(t, i);
+          var on = bmToggle(k.pid, k.qi);
+          r.savedQs[i] = on; storeAttempts(); renderSolutions(r, t, true);
+        });
+        var reportBtn = document.getElementById("btn-report-q");
+        if (reportBtn) reportBtn.addEventListener("click", function () {
+          document.getElementById("report-modal").hidden = false;
+        });
+        document.getElementById("report-cancel").addEventListener("click", function () {
+          document.getElementById("report-modal").hidden = true;
+        });
+        document.getElementById("report-save").addEventListener("click", function () {
+          r.reports[i] = document.getElementById("report-reason").value;
+          storeAttempts();
+          renderSolutions(r, t, true);
+        });
+        var hy = document.getElementById("helpful-yes"), hn = document.getElementById("helpful-no");
+        if (hy) hy.addEventListener("click", function () { r.helpful[i] = "yes"; storeAttempts(); renderSolutions(r, t, true); });
+        if (hn) hn.addEventListener("click", function () { r.helpful[i] = "no"; storeAttempts(); renderSolutions(r, t, true); });
+        document.getElementById("sol-prev").addEventListener("click", function () {
+          var _p = solStepFiltered(-1);
+          if (_p != null) { solState.idx = _p; solState.view = "q"; renderSolutions(r, t); }
+        });
+        document.getElementById("sol-next").addEventListener("click", function () {
+          var _n = solStepFiltered(1);
+          if (_n != null) { solState.idx = _n; solState.view = "q"; renderSolutions(r, t); }
+        });
+        document.getElementById("reattempt-toggle").addEventListener("click", function () {
+          solState.reattemptOn = !solState.reattemptOn;
+          renderSolutions(r, t, true);
+        });
+        document.getElementById("sol-qpaper").addEventListener("click", function () {
+          solState.view = solState.view === "qpaper" ? "q" : "qpaper";
+          renderSolutions(r, t);
+        });
+        var qpBack = document.getElementById("qpaper-back");
+        if (qpBack) qpBack.addEventListener("click", function () { solState.view = "q"; renderSolutions(r, t); });
+        document.getElementById("sol-summary").addEventListener("click", function () {
+          document.getElementById("summary-modal").hidden = false;
+        });
+        document.getElementById("summary-close").addEventListener("click", function () {
+          document.getElementById("summary-modal").hidden = true;
+        });
+        document.getElementById("summary-continue").addEventListener("click", function () { renderAnalysis(r, t); });
+        if (keepScroll) window.scrollTo(0, scrollY); else window.scrollTo(0, 0);
+      }
+
