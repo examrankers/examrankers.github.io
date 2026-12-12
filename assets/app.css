@@ -1102,8 +1102,6 @@ body.yct .series-bullets > span::before { background: #C08A1E; }
 .series-card:is([data-open-exam="ycthin"],[data-open-exam="bookshin"],[data-open-exam="ycteng"],[data-open-exam="reasoning"],[data-open-exam="pcsgs"],[data-open-exam="secctl"],[data-open-exam="upsi"],[data-open-exam="lekhpal"],[data-open-exam="mppsc"],[data-open-exam="railsubj"]) .series-divider,
 body.yct .series-divider { background: #E6E2D8; }
 
-/* ---------- decoration polish (10 Dec 2026): hero glow, card lift, button polish — CSS only ---------- */
-html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 ::selection{background:#cfe8ff}
 .er-hero{background:radial-gradient(640px 320px at 88% -12%,rgba(61,219,185,.20),transparent 62%),radial-gradient(520px 300px at -8% 108%,rgba(217,165,33,.14),transparent 60%),linear-gradient(135deg,#08142c 0%,#0c1a36 45%,#14305f 100%);box-shadow:0 22px 44px -22px rgba(12,26,54,.55)}
@@ -1202,7 +1200,6 @@ html{scroll-behavior:auto}
 .series-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .series-tabs button{border:1.5px solid var(--line,#d7dee8);background:var(--surface,#fff);color:var(--ink,#141a24);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
 .series-tabs button[aria-selected="true"]{background:var(--tb-cyan,#0891b2);border-color:var(--tb-cyan,#0891b2);color:#fff}
-.series-panel[hidden]{display:none}
 .sec-card{border:1.5px solid var(--line,#d7dee8);border-radius:14px;padding:14px;background:var(--surface,#fff)}
 .sec-card-lang{font-weight:700;color:#0090c1}
 .series-tabs-line{display:block;font-size:12.5px;font-weight:700;color:var(--muted,#5b6b7f);margin-top:4px}
