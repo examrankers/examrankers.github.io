@@ -28,6 +28,7 @@
         if (ER_PRACTICE_LOADING) { ER_PRACTICE_LOADING.push(cb); return; }
         ER_PRACTICE_LOADING = [cb];
         var cssReady = false, mainOk = null;
+        erLoadHomeCss(function () {});
         erLoadTestCss(function () {
           cssReady = true;
           if (mainOk !== null) done(mainOk);
@@ -125,18 +126,63 @@
          paate hain. bmLoad/bmSave/erFavLoad yahin rehte hain:
          homepage card unse ginati dikhate hain.
          Naya sudhaar usi file mein karo, yahan nahi. */
+      /* Speed (13 Dec 2026): lazy screen (test/practice/tools/
+         home-study/search/series/profile/settings) ki CSS
+         assets/test.css mein hai — pehla page halka khulta hai,
+         har lazy chain khulne se pehle ye file pakki load
+         karti hai. */
+      var ER_TESTCSS_LOADED = false, ER_TESTCSS_LOADING = null;
+      function erLoadTestCss(cb) {
+        if (ER_TESTCSS_LOADED) { cb(true); return; }
+        if (ER_TESTCSS_LOADING) { ER_TESTCSS_LOADING.push(cb); return; }
+        ER_TESTCSS_LOADING = [cb];
+        var l = document.createElement("link");
+        l.rel = "stylesheet"; l.href = "assets/test.css";
+        l.onload = function () {
+          ER_TESTCSS_LOADED = true;
+          var q = ER_TESTCSS_LOADING; ER_TESTCSS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        l.onerror = function () {
+          /* CSS na aaye to bhi test ruke nahi — agli baar phir koshish */
+          var q = ER_TESTCSS_LOADING; ER_TESTCSS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        document.head.appendChild(l);
+      }
+      var ER_HOMECSS_LOADED = false, ER_HOMECSS_LOADING = null;
+      function erLoadHomeCss(cb) {
+        if (ER_HOMECSS_LOADED) { cb(true); return; }
+        if (ER_HOMECSS_LOADING) { ER_HOMECSS_LOADING.push(cb); return; }
+        ER_HOMECSS_LOADING = [cb];
+        var l = document.createElement("link");
+        l.rel = "stylesheet"; l.href = "assets/home-lazy.css";
+        l.onload = function () {
+          ER_HOMECSS_LOADED = true;
+          var q = ER_HOMECSS_LOADING; ER_HOMECSS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        l.onerror = function () {
+          var q = ER_HOMECSS_LOADING; ER_HOMECSS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        document.head.appendChild(l);
+      }
       var ER_PROGRESS_LOADED = false, ER_PROGRESS_LOADING = null;
       function erLoadProgressTools(cb) {
         if (ER_PROGRESS_LOADED) { cb(true); return; }
         if (ER_PROGRESS_LOADING) { ER_PROGRESS_LOADING.push(cb); return; }
         ER_PROGRESS_LOADING = [cb];
+        erLoadHomeCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/progress-tools.js";
         s.async = true;
         s.onload = function () {
-          ER_PROGRESS_LOADED = true;
-          var q = ER_PROGRESS_LOADING; ER_PROGRESS_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          erLoadHomeCss(function () {
+            ER_PROGRESS_LOADED = true;
+            var q = ER_PROGRESS_LOADING; ER_PROGRESS_LOADING = null;
+            q.forEach(function (f) { f(true); });
+          });
         };
         s.onerror = function () {
           var q = ER_PROGRESS_LOADING; ER_PROGRESS_LOADING = null;
@@ -159,13 +205,16 @@
         if (ER_CLICK_LOADED) { cb(true); return; }
         if (ER_CLICK_LOADING) { ER_CLICK_LOADING.push(cb); return; }
         ER_CLICK_LOADING = [cb];
+        erLoadHomeCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/click-tools.js";
         s.async = true;
         s.onload = function () {
-          ER_CLICK_LOADED = true;
-          var q = ER_CLICK_LOADING; ER_CLICK_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          erLoadHomeCss(function () {
+            ER_CLICK_LOADED = true;
+            var q = ER_CLICK_LOADING; ER_CLICK_LOADING = null;
+            q.forEach(function (f) { f(true); });
+          });
         };
         s.onerror = function () {
           var q = ER_CLICK_LOADING; ER_CLICK_LOADING = null;
@@ -185,6 +234,7 @@
         s.src = "assets/home-study.js";
         s.async = true;
         s.onload = function () {
+          erLoadHomeCss(function () {});
           /* study card ke goal/focus/daily click khand
              click-tools.js mein hain — card bharne se pehle
              woh file bhi pakki load karo */
@@ -216,28 +266,6 @@
           if (typeof applyHomeSearch === "function") applyHomeSearch();
         });
       }
-      /* Speed (13 Dec 2026): test/practice/tools screen ki CSS
-         assets/test.css mein hai — pehla page halka khulta hai,
-         test khulne se pehle ye file pakki load hoti hai. */
-      var ER_TESTCSS_LOADED = false, ER_TESTCSS_LOADING = null;
-      function erLoadTestCss(cb) {
-        if (ER_TESTCSS_LOADED) { cb(true); return; }
-        if (ER_TESTCSS_LOADING) { ER_TESTCSS_LOADING.push(cb); return; }
-        ER_TESTCSS_LOADING = [cb];
-        var l = document.createElement("link");
-        l.rel = "stylesheet"; l.href = "assets/test.css";
-        l.onload = function () {
-          ER_TESTCSS_LOADED = true;
-          var q = ER_TESTCSS_LOADING; ER_TESTCSS_LOADING = null;
-          q.forEach(function (f) { f(true); });
-        };
-        l.onerror = function () {
-          /* CSS na aaye to bhi test ruke nahi — agli baar phir koshish */
-          var q = ER_TESTCSS_LOADING; ER_TESTCSS_LOADING = null;
-          q.forEach(function (f) { f(true); });
-        };
-        document.head.appendChild(l);
-      }
       var ER_SHARED_LOADED = false, ER_SHARED_LOADING = null;
       function erLoadPlayerShared(cb) {
         if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
@@ -246,6 +274,7 @@
         if (ER_SHARED_LOADED) { cb(true); return; }
         if (ER_SHARED_LOADING) { ER_SHARED_LOADING.push(cb); return; }
         ER_SHARED_LOADING = [cb];
+        erLoadHomeCss(function () {});
         erLoadTestCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/player-shared.js";
@@ -1497,13 +1526,16 @@
         if (ER_PROFILE_LOADED) { cb(true); return; }
         if (ER_PROFILE_LOADING) { ER_PROFILE_LOADING.push(cb); return; }
         ER_PROFILE_LOADING = [cb];
+        erLoadHomeCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/profile-tools.js";
         s.async = true;
         s.onload = function () {
-          ER_PROFILE_LOADED = true;
-          var q = ER_PROFILE_LOADING; ER_PROFILE_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          erLoadHomeCss(function () {
+            ER_PROFILE_LOADED = true;
+            var q = ER_PROFILE_LOADING; ER_PROFILE_LOADING = null;
+            q.forEach(function (f) { f(true); });
+          });
         };
         s.onerror = function () {
           var q = ER_PROFILE_LOADING; ER_PROFILE_LOADING = null;
@@ -1713,13 +1745,16 @@
         if (ER_SEARCH_LOADED) { cb(true); return; }
         if (ER_SEARCH_LOADING) { ER_SEARCH_LOADING.push(cb); return; }
         ER_SEARCH_LOADING = [cb];
+        erLoadHomeCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/home-search.js";
         s.async = true;
         s.onload = function () {
-          ER_SEARCH_LOADED = true;
-          var q = ER_SEARCH_LOADING; ER_SEARCH_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          erLoadHomeCss(function () {
+            ER_SEARCH_LOADED = true;
+            var q = ER_SEARCH_LOADING; ER_SEARCH_LOADING = null;
+            q.forEach(function (f) { f(true); });
+          });
         };
         s.onerror = function () {
           var q = ER_SEARCH_LOADING; ER_SEARCH_LOADING = null;
@@ -1771,13 +1806,16 @@
         if (ER_SERIES_LOADED) { cb(true); return; }
         if (ER_SERIES_LOADING) { ER_SERIES_LOADING.push(cb); return; }
         ER_SERIES_LOADING = [cb];
+        erLoadHomeCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/home-series.js";
         s.async = true;
         s.onload = function () {
-          ER_SERIES_LOADED = true;
-          var q = ER_SERIES_LOADING; ER_SERIES_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          erLoadHomeCss(function () {
+            ER_SERIES_LOADED = true;
+            var q = ER_SERIES_LOADING; ER_SERIES_LOADING = null;
+            q.forEach(function (f) { f(true); });
+          });
         };
         s.onerror = function () {
           var q = ER_SERIES_LOADING; ER_SERIES_LOADING = null;

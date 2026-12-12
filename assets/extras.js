@@ -137,11 +137,15 @@ __erExtrasStyle("", ".tb-home .er-final-cta{margin-top:14px;padding:18px 22px}.t
     if (window.erOfflinePage) { if (cb) cb(true); return; }
     if (loading) { if (cb) loading.push(cb); return; }
     loading = cb ? [cb] : [];
+    if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
     s.src = "assets/offline-ui.js"; s.async = true;
     s.onload = function () {
-      var q = loading; loading = null;
-      q.forEach(function (f) { f(true); });
+      var done = function () {
+        var q = loading; loading = null;
+        q.forEach(function (f) { f(true); });
+      };
+      if (window.erLoadHomeCss) window.erLoadHomeCss(done); else done();
     };
     s.onerror = function () {
       var q = loading; loading = null;
@@ -207,11 +211,15 @@ __erExtrasStyle("", ".tb-home .er-final-cta{margin-top:14px;padding:18px 22px}.t
     if (window.__erSettingsUi) { if (cb) cb(true); return; }
     if (loading) { if (cb) loading.push(cb); return; }
     loading = cb ? [cb] : [];
+    if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
     s.src = "assets/settings-ui.js"; s.async = true;
     s.onload = function () {
-      var q = loading; loading = null;
-      q.forEach(function (f) { f(true); });
+      var done = function () {
+        var q = loading; loading = null;
+        q.forEach(function (f) { f(true); });
+      };
+      if (window.erLoadHomeCss) window.erLoadHomeCss(done); else done();
     };
     s.onerror = function () {
       var q = loading; loading = null;
