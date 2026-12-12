@@ -1,0 +1,411 @@
+/* ExamRankers khoj + chhantai (13 Dec 2026 speed split).
+   Homepage ki khoj (search) aur filter ka poora code pehle
+   app.js mein tha aur har page par parse hota tha, jabki ye
+   sirf homepage render ke baad chahiye. Ab ye file homepage
+   render ke baad lazy load hoti hai (erLoadHomeSearch) aur
+   asli function app.js ke stub ki jagah le lete hain; test
+   page par ye code aata hi nahi.
+   Naya khoj/filter sudhaar yahin karo, app.js mein nahi. */
+      /* खोज छँटाई (11 Dec 2026): साल, स्थिति, भाषा, प्रकार और क्रम —
+         सब असली डेटा से; स्थिति अपने attempts/progress से। */
+      var ER_SF = 1;
+      var ER_SF2 = 1;
+      var erSf = { year: "all", cat: "all", dur: "all", qty: "all", status: "all", lang: "all", type: "all", pace: "all", sort: "default" };
+      function erSfActive() {
+        return erSf.year !== "all" || erSf.cat !== "all" || erSf.dur !== "all" || erSf.qty !== "all" || erSf.status !== "all" ||
+          erSf.lang !== "all" || erSf.type !== "all" || erSf.pace !== "all" || erSf.sort !== "default";
+      }
+      function erSfReset() {
+        erSf = { year: "all", cat: "all", dur: "all", qty: "all", status: "all", lang: "all", type: "all", pace: "all", sort: "default" };
+        erSfSync();
+      }
+      function erSfSync() {
+        document.querySelectorAll("[data-sf]").forEach(function (b) {
+          var p = (b.getAttribute("data-sf") || "").split(":");
+          var on = erSf[p[0]] === p[1];
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var clr = document.querySelector("[data-sf-clear]");
+        if (clr) clr.hidden = !erSfActive();
+        /* Chuna hua naam ke paas saaf dikhe */
+        document.querySelectorAll("[data-sf-sel]").forEach(
+          function (selEl) {
+            var g = selEl.getAttribute("data-sf-sel");
+            var chip = document.querySelector(
+              '[data-sf="' + g + ":" + erSf[g] + '"]');
+            if (!chip) return;
+            var clone = chip.cloneNode(true);
+            clone.querySelectorAll("small").forEach(
+              function (sm) { sm.remove(); });
+            selEl.textContent = clone.textContent.trim();
+            var accEl = selEl.closest("[data-sf-acc]");
+            if (accEl) accEl.classList.toggle("has-sel",
+              g === "sort" ? erSf.sort !== "default"
+                           : erSf[g] !== "all");
+          });
+      }
+      function erSfChip(group, value, label) {
+        return '<button type="button" class="er-sf-chip" data-sf="' + group + ":" + value +
+          '" aria-pressed="false">' + label + "</button>";
+      }
+      function erCatOfExam(key) {
+        for (var i = 0; i < EXAM_CATALOG.length; i++)
+          for (var j = 0; j < EXAM_CATALOG[i].exams.length; j++)
+            if (EXAM_CATALOG[i].exams[j].key === key) return EXAM_CATALOG[i].cat;
+        return "other";
+      }
+      function erSfDurBucket(m) { return m <= 30 ? "d30" : m <= 60 ? "d60" : m <= 120 ? "d120" : "d121"; }
+      function erSfQtyBucket(q) { return q <= 25 ? "q25" : q <= 50 ? "q50" : q <= 100 ? "q100" : "q101"; }
+      /* गति: asal second/sawaal (12 Dec 2026) */
+      function erSfPaceSec(min, q) { return q > 0 ? (min || 10) * 60 / q : 999; }
+      function erSfPaceBucket(min, q) { var s = erSfPaceSec(min, q); return s < 40 ? "p40" : s < 60 ? "p60" : "p61"; }
+      var erSfMoreOpen = false;
+      function erSfIsPyq(c) {
+        return /original paper/i.test(c.en || "") &&
+          !/similar/i.test(c.en || "");
+      }
+      function erSfExtraActive() {
+        return erSf.dur !== "all" || erSf.qty !== "all" ||
+          erSf.pace !== "all" || erSf.status !== "all" ||
+          erSf.lang !== "all" || erSf.type !== "all";
+      }
+      var erSfOpenGroup = null;
+      function erSfRowsHtml(scope) {
+        /* Ginati keval isi page ke tests ki (12 Dec 2026): PYQ
+           page par 384 asal paper, search par kul tests.
+           Keval naam dikhte hain; click par andar ke options
+           khulte hain, baaki band (accordion). */
+        var list = scope === "papers"
+          ? CATEGORIES.filter(erSfIsPyq) : CATEGORIES;
+        var counts = {}, catCounts = {}, durCounts = {},
+            qtyCounts = {}, paceCounts = {};
+        list.forEach(function (c) {
+          var y = paperYear(c);
+          if (y) counts[y] = (counts[y] || 0) + 1;
+          var ck = erCatOfExam(examKeyOf(c.id));
+          catCounts[ck] = (catCounts[ck] || 0) + 1;
+          var dk = erSfDurBucket(c.minutes || 10);
+          durCounts[dk] = (durCounts[dk] || 0) + 1;
+          var qk = erSfQtyBucket((c.questions || []).length);
+          qtyCounts[qk] = (qtyCounts[qk] || 0) + 1;
+          var pk = erSfPaceBucket(c.minutes || 10,
+            (c.questions || []).length);
+          paceCounts[pk] = (paceCounts[pk] || 0) + 1;
+        });
+        var years = Object.keys(counts).sort(function (a, b) {
+          return b - a;
+        });
+        function cnt(map, k) {
+          return '<small class="num">' + (map[k] || 0) + "</small>";
+        }
+        function acc(group, label, sel, chips) {
+          var open = erSfOpenGroup === group;
+          var active = group === "sort"
+            ? erSf.sort !== "default" : erSf[group] !== "all";
+          return '<div class="er-sf-acc' + (open ? " open" : "") +
+            (active ? " has-sel" : "") + '" data-sf-acc="' + group +
+            '"><button type="button" class="er-sf-head" ' +
+            'data-sf-head="' + group + '" aria-expanded="' +
+            (open ? "true" : "false") + '">' +
+            '<span class="er-sf-label">' + label + "</span>" +
+            '<span class="er-sf-sel" data-sf-sel="' + group + '">' +
+            sel + "</span>" +
+            '<span class="er-sf-chev" aria-hidden="true">' +
+            "\u25be</span></button>" +
+            '<div class="er-sf-panel" data-sf-panel="' + group +
+            '"' + (open ? "" : " hidden") + ">" + chips +
+            "</div></div>";
+        }
+        var catLabels = [["ssc", "SSC"], ["railway", "Railway"],
+          ["yct", "\u0935\u093f\u0937\u092f\u0935\u093e\u0930"],
+          ["defence", "Defence"], ["banking", "Banking"],
+          ["state", "BPSC"],
+          ["other", "\u0905\u0928\u094d\u092f"]];
+        var favIds = {};
+        erFavLoad().forEach(function (id) { favIds[id] = 1; });
+        var favN = list.filter(function (c) {
+          return favIds[c.id];
+        }).length;
+        var durChips = [["d30", "30 \u092e\u093f\u0928\u091f \u0924\u0915"],
+            ["d60", "31\u201360 \u092e\u093f\u0928\u091f"],
+            ["d120", "61\u2013120 \u092e\u093f\u0928\u091f"],
+            ["d121", "120 \u092e\u093f\u0928\u091f \u0938\u0947 \u091c\u093c\u094d\u092f\u093e\u0926\u093e"]]
+          .filter(function (x) { return durCounts[x[0]]; })
+          .map(function (x) {
+            return erSfChip("dur", x[0], x[1] + cnt(durCounts, x[0]));
+          }).join("");
+        var qtyChips = [["q25", "25 \u0924\u0915"],
+            ["q50", "26\u201350"], ["q100", "51\u2013100"],
+            ["q101", "100 \u0938\u0947 \u091c\u093c\u094d\u092f\u093e\u0926\u093e"]]
+          .filter(function (x) { return qtyCounts[x[0]]; })
+          .map(function (x) {
+            return erSfChip("qty", x[0], x[1] + cnt(qtyCounts, x[0]));
+          }).join("");
+        var paceChips = [
+            ["p61", "\u0906\u0930\u093e\u092e\u0926\u093e\u092f\u0915 \u00b7 60 \u0938\u0947\u0915\u0902\u0921/\u0938\u0935\u093e\u0932 \u0938\u0947 \u091c\u093c\u094d\u092f\u093e\u0926\u093e"],
+            ["p60", "\u0924\u0947\u091c\u093c \u00b7 40\u201359 \u0938\u0947\u0915\u0902\u0921/\u0938\u0935\u093e\u0932"],
+            ["p40", "\u092c\u0939\u0941\u0924 \u0924\u0947\u091c\u093c \u00b7 40 \u0938\u0947\u0915\u0902\u0921/\u0938\u0935\u093e\u0932 \u0938\u0947 \u0915\u092e"]]
+          .filter(function (x) { return paceCounts[x[0]]; })
+          .map(function (x) {
+            return erSfChip("pace", x[0],
+              x[1] + cnt(paceCounts, x[0]));
+          }).join("");
+        var S = {
+          all: "\u0938\u092d\u0940",
+          allYear: "\u0938\u092d\u0940 \u0938\u093e\u0932",
+          allPace: "\u0938\u092d\u0940 \u0917\u0924\u093f",
+          defSort: "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u0915\u094d\u0930\u092e"
+        };
+        return acc("year", "\u0938\u093e\u0932", S.allYear,
+            erSfChip("year", "all", S.allYear) +
+            years.map(function (y) {
+              return erSfChip("year", y,
+                '<span class="num">' + y + '</span>' +
+                '<small class="num">' + counts[y] + "</small>");
+            }).join("")) +
+          acc("cat", "\u092a\u0930\u0940\u0915\u094d\u0937\u093e", S.all,
+            erSfChip("cat", "all", S.all) +
+            catLabels.filter(function (x) {
+              return catCounts[x[0]];
+            }).map(function (x) {
+              return erSfChip("cat", x[0],
+                x[1] + cnt(catCounts, x[0]));
+            }).join("")) +
+          (durChips ? acc("dur", "\u0938\u092e\u092f", S.all,
+            erSfChip("dur", "all", S.all) + durChips) : "") +
+          (qtyChips ? acc("qty", "\u0938\u0935\u093e\u0932", S.all,
+            erSfChip("qty", "all", S.all) + qtyChips) : "") +
+          (paceChips ? acc("pace", "\u0917\u0924\u093f", S.allPace,
+            erSfChip("pace", "all", S.allPace) + paceChips) : "") +
+          acc("status", "\u0938\u094d\u0925\u093f\u0924\u093f", S.all,
+            erSfChip("status", "all", S.all) +
+            erSfChip("status", "todo",
+              "\u092c\u093e\u0915\u0940") +
+            erSfChip("status", "done",
+              "\u0915\u093f\u090f \u0939\u0941\u090f") +
+            erSfChip("status", "resume",
+              "\u0905\u0927\u0942\u0930\u0947") +
+            erSfChip("status", "fav",
+              "\u2605 \u092a\u0938\u0902\u0926\u0940\u0926\u093e" +
+              '<small class="num">' + favN + "</small>")) +
+          acc("lang", "\u092d\u093e\u0937\u093e", S.all,
+            erSfChip("lang", "all", S.all) +
+            erSfChip("lang", "both",
+              "\u0939\u093f\u0902\u0926\u0940 + English") +
+            erSfChip("lang", "hi",
+              "\u0915\u0947\u0935\u0932 " +
+              "\u0939\u093f\u0902\u0926\u0940") +
+            erSfChip("lang", "en", "English only")) +
+          (scope === "papers" ? "" :
+            acc("type", "\u092a\u094d\u0930\u0915\u093e\u0930", S.all,
+            erSfChip("type", "all", S.all) +
+            erSfChip("type", "original", "ORIGINAL PAPER") +
+            erSfChip("type", "practice", "PRACTICE") +
+            erSfChip("type", "chapter", "CHAPTER TEST") +
+            erSfChip("type", "mock", "MOCK TEST") +
+            erSfChip("type", "memory", "MEMORY-BASED"))) +
+          acc("sort", "\u0915\u094d\u0930\u092e", S.defSort,
+            erSfChip("sort", "default", S.defSort) +
+            erSfChip("sort", "year-desc",
+              "\u0928\u092f\u093e \u0938\u093e\u0932 \u092a\u0939\u0932\u0947") +
+            erSfChip("sort", "year-asc",
+              "\u092a\u0941\u0930\u093e\u0928\u093e \u0938\u093e\u0932 \u092a\u0939\u0932\u0947") +
+            erSfChip("sort", "q-asc",
+              "\u0915\u092e \u0938\u0935\u093e\u0932") +
+            erSfChip("sort", "q-desc",
+              "\u091c\u093c\u094d\u092f\u093e\u0926\u093e \u0938\u0935\u093e\u0932") +
+            erSfChip("sort", "min-asc",
+              "\u0915\u092e \u0938\u092e\u092f") +
+            erSfChip("sort", "pace-asc",
+              "\u0924\u0947\u091c\u093c \u0917\u0924\u093f \u092a\u0939\u0932\u0947") +
+            erSfChip("sort", "pace-desc",
+              "\u0906\u0930\u093e\u092e\u0926\u093e\u092f\u0915 \u0917\u0924\u093f \u092a\u0939\u0932\u0947")) +
+          '<div class="er-sf-foot">' +
+          '<button type="button" class="er-sf-chip er-sf-clear" ' +
+          'data-sf-clear hidden>' +
+          "\u091b\u0901\u091f\u093e\u0908 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902" +
+          "</button></div>";
+      }
+      function erSfBarHtml() {
+        var scope = (showAllPapers || erSideOnly === "papers")
+          ? "papers" : "all";
+        return '<section class="er-sf" id="er-sf" ' +
+          'aria-label="Filter tests" data-sf-scope="' + scope +
+          '" hidden>' + erSfRowsHtml(scope) + "</section>";
+      }
+      function erSfBind() {
+        app.querySelectorAll("[data-sf-head]").forEach(function (h) {
+          h.addEventListener("click", function () {
+            var g = h.getAttribute("data-sf-head");
+            erSfOpenGroup = erSfOpenGroup === g ? null : g;
+            app.querySelectorAll("[data-sf-acc]").forEach(
+              function (accEl) {
+                var on = accEl.getAttribute("data-sf-acc") ===
+                  erSfOpenGroup;
+                accEl.classList.toggle("open", on);
+                var panel = accEl.querySelector("[data-sf-panel]");
+                if (panel) panel.hidden = !on;
+                var head = accEl.querySelector("[data-sf-head]");
+                if (head) head.setAttribute("aria-expanded",
+                  on ? "true" : "false");
+              });
+          });
+        });
+        app.querySelectorAll("[data-sf]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var p = (b.getAttribute("data-sf") || "").split(":");
+            if (p.length === 2) {
+              erSf[p[0]] = p[1];
+              applyHomeSearch();
+            }
+          });
+        });
+        var sfClearBtn = app.querySelector("[data-sf-clear]");
+        if (sfClearBtn) sfClearBtn.addEventListener("click",
+          function () { erSfReset(); applyHomeSearch(); });
+      }
+      function applyHomeSearch() {
+        var input = document.getElementById("header-search");
+        var clearBtn = document.getElementById("header-search-clear");
+        if (!input) return;
+        var q = input.value.trim().toLowerCase();
+        if (clearBtn) clearBtn.hidden = !q;
+        if (!document.getElementById("test-sections")) return;
+        /* PYQ page par filter/search lagne se mode papers hi rahe
+           (12 Dec 2026): pehle koi bhi filter lagte hi mode
+           "search" ho jata tha aur practice/chapter test PYQ
+           page mein ghus aate the. */
+        var mode = (showAllPapers || erSideOnly === "papers") ? "papers"
+          : ((q || erSfActive()) ? "search"
+            : (openExamKey ? "exam" : (erSideOnly ? "seriesonly" : "series")));
+        if ((mode === "search" || mode === "papers") && ensureTestSections) ensureTestSections();
+        var seriesSec = document.getElementById("series-sections");
+        var testSec = document.getElementById("test-sections");
+        var seriesPage = document.getElementById("series-page");
+        var howWrap = document.getElementById("how-wrap");
+        var adhureSec = document.getElementById("adhure-tests");
+        if (seriesSec) seriesSec.style.display = (mode === "series" || mode === "seriesonly") ? "" : "none";
+        if (testSec) testSec.style.display = (mode === "search" || mode === "papers") ? "" : "none";
+        if (seriesPage) seriesPage.style.display = mode === "exam" ? "" : "none";
+        if (howWrap) howWrap.style.display = mode === "series" ? "" : "none";
+        /* keval wahi khule: side-only mode mein home ke baaki hisse
+           (hero, category grid, study, why, FAQ, footer) band;
+           seriesonly mein sirf category pills + series hissa */
+        app.querySelectorAll("[data-home-extra]").forEach(function (el) {
+          var pills = el.classList && el.classList.contains("er-cat-pills");
+          el.style.display = (mode === "series" || (mode === "seriesonly" && pills)) ? "" : "none";
+        });
+        /* adhure tests (Resume) home/search/exam par dikhen; sidebar
+           ke side-only hisse mein baaki sab ke saath band rahen */
+        if (adhureSec) adhureSec.style.display =
+          (mode === "seriesonly" || mode === "papers") ? "none" : "";
+        if (mode === "seriesonly" && seriesSec) {
+          var wantCat = erSideOnly && erSideOnly.indexOf("cat:") === 0
+            ? erSideOnly.slice(4) : null;
+          seriesSec.querySelectorAll(".cat-block").forEach(function (blk) {
+            blk.style.display = (!wantCat || blk.id === "cat-" + wantCat) ? "" : "none";
+          });
+          app.querySelectorAll("[data-cat-filter]").forEach(function (x) {
+            var on = x.getAttribute("data-cat-filter") === (wantCat || "all");
+            x.classList.toggle("active", on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        var sfBar = document.getElementById("er-sf");
+        if (sfBar) {
+          var sfScope = mode === "papers" ? "papers" : "all";
+          if (sfBar.getAttribute("data-sf-scope") !== sfScope) {
+            if (sfScope === "papers" && erSf.type !== "all")
+              erSf.type = "all";
+            sfBar.setAttribute("data-sf-scope", sfScope);
+            sfBar.innerHTML = erSfRowsHtml(sfScope);
+            erSfBind();
+          }
+          sfBar.hidden = !(mode === "search" || mode === "papers");
+        }
+        erSfSync();
+        var tokens = q ? q.split(/\s+/) : [];
+        var visible = 0;
+        if (mode === "search" || mode === "papers") {
+          /* ek hi pass: pehle har divider/block ke liye saare card
+             dobara khoje jaate the, phone par home atak jata tha */
+          var ygSeen = {}, blkSeen = [], secSeen = [];
+          app.querySelectorAll(".cat-card[data-search]").forEach(function (card) {
+            var hay = card.getAttribute("data-search") || "";
+            var show = true;
+            if (mode === "papers" && card.getAttribute("data-pyq") !== "1") show = false;
+            for (var i = 0; i < tokens.length; i++) {
+              if (hay.indexOf(tokens[i]) === -1) { show = false; break; }
+            }
+            if (show && erSf.year !== "all" && card.getAttribute("data-sf-year") !== erSf.year) show = false;
+            if (show && erSf.cat !== "all" && card.getAttribute("data-sf-cat") !== erSf.cat) show = false;
+            if (show && erSf.dur !== "all" && erSfDurBucket(+card.getAttribute("data-sf-min") || 10) !== erSf.dur) show = false;
+            if (show && erSf.qty !== "all" && erSfQtyBucket(+card.getAttribute("data-sf-q") || 0) !== erSf.qty) show = false;
+            if (show && erSf.lang !== "all" && card.getAttribute("data-sf-lang") !== erSf.lang) show = false;
+            if (show && erSf.type !== "all" && card.getAttribute("data-sf-type") !== erSf.type) show = false;
+            if (show && erSf.pace !== "all" && erSfPaceBucket(+card.getAttribute("data-sf-min") || 10, +card.getAttribute("data-sf-q") || 0) !== erSf.pace) show = false;
+            if (show && erSf.status === "done" && card.getAttribute("data-sf-done") !== "1") show = false;
+            if (show && erSf.status === "todo" && card.getAttribute("data-sf-done") === "1") show = false;
+            if (show && erSf.status === "resume" && card.getAttribute("data-sf-resume") !== "1") show = false;
+            if (show && erSf.status === "fav" && card.getAttribute("data-sf-fav") !== "1") show = false;
+            card.style.display = show ? "" : "none";
+            if (show) {
+              visible++;
+              ygSeen[card.getAttribute("data-yg")] = true;
+              var blk = card.closest(".exam-block");
+              if (blk && blkSeen.indexOf(blk) === -1) blkSeen.push(blk);
+              var sec = card.closest(".cat-block");
+              if (sec && secSeen.indexOf(sec) === -1) secSeen.push(sec);
+            }
+          });
+          app.querySelectorAll("#test-sections .cat-grid").forEach(function (grid) {
+            var cards = Array.prototype.slice.call(grid.querySelectorAll(".cat-card[data-search]"));
+            cards.sort(function (a, b) {
+              var ya = +a.getAttribute("data-sf-year") || 0, yb = +b.getAttribute("data-sf-year") || 0;
+              var qa = +a.getAttribute("data-sf-q") || 0, qb = +b.getAttribute("data-sf-q") || 0;
+              var ma = +a.getAttribute("data-sf-min") || 0, mb = +b.getAttribute("data-sf-min") || 0;
+              if (erSf.sort === "year-desc" && ya !== yb) return yb - ya;
+              if (erSf.sort === "year-asc" && ya !== yb) return (ya || 9999) - (yb || 9999);
+              if (erSf.sort === "q-asc" && qa !== qb) return qa - qb;
+              if (erSf.sort === "q-desc" && qa !== qb) return qb - qa;
+              if (erSf.sort === "min-asc" && ma !== mb) return ma - mb;
+              var pa = erSfPaceSec(ma, qa), pb = erSfPaceSec(mb, qb);
+              if (erSf.sort === "pace-asc" && pa !== pb) return pa - pb;
+              if (erSf.sort === "pace-desc" && pa !== pb) return pb - pa;
+              return (+a.getAttribute("data-sf-idx") || 0) - (+b.getAttribute("data-sf-idx") || 0);
+            });
+            cards.forEach(function (c) { grid.appendChild(c); });
+          });
+          app.querySelectorAll("#test-sections .year-divider").forEach(function (d) {
+            d.style.display = (erSf.sort === "default" && ygSeen[d.getAttribute("data-yg")]) ? "" : "none";
+          });
+          app.querySelectorAll("#test-sections .exam-block").forEach(function (blk) {
+            blk.style.display = blkSeen.indexOf(blk) >= 0 ? "" : "none";
+          });
+          app.querySelectorAll("#test-sections .cat-block").forEach(function (sec) {
+            sec.style.display = secSeen.indexOf(sec) >= 0 ? "" : "none";
+          });
+        }
+        var noResults = document.getElementById("no-results");
+        if (noResults) noResults.hidden = !((q || erSfActive()) && visible === 0);
+        var searchCount = document.getElementById("search-count");
+        if (searchCount) {
+          searchCount.textContent = q
+            ? ("\u201c" + input.value.trim() + "\u201d के लिए " + visible + " टेस्ट मिले")
+            : (erSfActive() ? ("छँटाई के बाद " + visible + " टेस्ट मिले")
+              : (mode === "papers" ? ("Previous Year Papers — " + visible + " पेपर") : ""));
+        }
+      }
+      function clearHomeSearch(focusIt) {
+        var input = document.getElementById("header-search");
+        if (!input) return;
+        input.value = "";
+        /* hero search box bhi saaf karo — warna "साफ़ करें" ke baad bhi
+           hero mein purana text dikhta rehta hai (header alag input hai). */
+        var _hs = document.getElementById("er-hero-search");
+        if (_hs) _hs.value = "";
+        erSfReset();
+        applyHomeSearch();
+        if (focusIt) input.focus();
+      }
