@@ -49,7 +49,10 @@
         /* kram: pehle abhyaas code (practice-ui.js), phir data —
            ulta karne par data null se mit jayega */
         load("assets/practice-ui.js", function () {
-          load("assets/practice-data.js", function () { done(true); });
+          load("assets/practice-data.js", function () {
+            /* abhyaas ke click khand click-tools.js mein hain */
+            erLoadClickTools(function (ok) { done(ok); });
+          });
         });
       }
 
@@ -135,6 +138,35 @@
         };
         document.head.appendChild(s);
       }
+      /* Speed split (13 Dec 2026): vaishvik click handler ke
+         tools/abhyaas/study khand (custom test, star jaanch,
+         yojana, print, sawal-khoj, pragati, shabdaavali, drill,
+         typing, notes, syllabus, daily, flashcard, bookmark/
+         galti/sandeh drill, lakshya, focus) ab
+         assets/click-tools.js mein hain — ye khand sirf tab
+         chalte hain jab woh page khula ho, isliye pehle page par
+         parse nahi hote. File teen chain se load hoti hai:
+         erLoadHomeStudy (study card + tools), erLoadPractice
+         (abhyaas). Naya click-khand usi file mein jodo. */
+      var ER_CLICK_LOADED = false, ER_CLICK_LOADING = null;
+      function erLoadClickTools(cb) {
+        if (ER_CLICK_LOADED) { cb(true); return; }
+        if (ER_CLICK_LOADING) { ER_CLICK_LOADING.push(cb); return; }
+        ER_CLICK_LOADING = [cb];
+        var s = document.createElement("script");
+        s.src = "assets/click-tools.js";
+        s.async = true;
+        s.onload = function () {
+          ER_CLICK_LOADED = true;
+          var q = ER_CLICK_LOADING; ER_CLICK_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        s.onerror = function () {
+          var q = ER_CLICK_LOADING; ER_CLICK_LOADING = null;
+          q.forEach(function (f) { f(false); });
+        };
+        document.head.appendChild(s);
+      }
       var ER_STUDY_LOADED = false, ER_STUDY_LOADING = null;
       function erLoadHomeStudy(cb) {
         if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
@@ -147,9 +179,14 @@
         s.src = "assets/home-study.js";
         s.async = true;
         s.onload = function () {
-          ER_STUDY_LOADED = true;
-          var q = ER_STUDY_LOADING; ER_STUDY_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          /* study card ke goal/focus/daily click khand
+             click-tools.js mein hain — card bharne se pehle
+             woh file bhi pakki load karo */
+          erLoadClickTools(function (ok) {
+            if (ok) ER_STUDY_LOADED = true;
+            var q = ER_STUDY_LOADING; ER_STUDY_LOADING = null;
+            q.forEach(function (f) { f(ok); });
+          });
         };
         s.onerror = function () {
           var q = ER_STUDY_LOADING; ER_STUDY_LOADING = null;
@@ -3231,747 +3268,64 @@
           var rail2 = document.querySelector('.palette-rail[aria-label="Question palette"]');
           if (rail2) rail2.classList.remove("sheet-open");
         }
-        var co = t.closest("[data-custom-open]");
-        if (co && !co.disabled) { renderCustomBuilder(); return; }
-        var dgo = t.closest("[data-diag-open]");
-        if (dgo && !dgo.disabled) { renderDiag(); return; }
-        if (t.closest("[data-diag-back]")) { renderHome(); return; }
-        var dgp = t.closest("[data-diag-practice]");
-        if (dgp && !dgp.disabled) {
-          if (erLoggedIn) enterFullScreenAuto();
-          startDiag(dgp.getAttribute("data-diag-exam"), 15,
-            diagCfgLoad().lang,
-            dgp.getAttribute("data-diag-practice"));
-          return;
-        }
-        if (t.closest("[data-diag-clear]")) {
-          if (window.confirm("स्तर जाँच का इतिहास मिटा दें?")) {
-            diagHistSave([]); renderDiag();
-          }
-          return;
-        }
-        var dpl = t.closest("[data-diag-plan]");
-        if (dpl && !dpl.disabled) {
-          var dplExam = dpl.getAttribute("data-diag-plan");
-          erPlanDraft.exam = dplExam;
-          erPlanDraft.focus = "weak";
-          var curPlan = planLoad();
-          if (curPlan && curPlan.exam === dplExam) {
-            curPlan.diag = diagPlanData(dplExam);
-            planSave(curPlan);
-          }
-          renderPlan(); return;
-        }
-        if (t.closest("[data-custom-back]")) { renderHome(); return; }
-        var plf = t.closest("[data-plan-focus]");
-        if (plf) { erPlanDraft.focus = plf.getAttribute("data-plan-focus"); renderPlan(); return; }
-        if (t.closest("[data-plan-shift]")) {
-          var curP = planLoad();
-          if (curP) { curP.start = planDateStr(new Date()); planSave(curP); renderPlan(); }
-          return;
-        }
-        var erp = t.closest("[data-er-print]");
-        if (erp && !erp.disabled) {
-          var erpTest = erp.getAttribute("data-er-print-test");
-          var erpKind = erp.getAttribute("data-er-print");
-          var erpLangEl = document.getElementById("instr-lang-top");
-          var erpLang = erpLangEl ? erpLangEl.value : "both";
-          if (!erRequireLogin(function () {
-            erPrintPaper(erpTest, erpLang, erpKind);
-          })) return;
-          erPrintPaper(erpTest, erpLang, erpKind);
-          return;
-        }
-        var qso = t.closest("[data-qs-open-page]");
-        if (qso && !qso.disabled) { renderQSearch(); return; }
-        if (t.closest("[data-qs-back]")) { renderHome(); return; }
-        var qsforce = t.closest("[data-qs-force]");
-        if (qsforce && !qsforce.disabled) {
-          qsForceLoad(qsforce.getAttribute("data-qs-force")); return;
-        }
-        var qscancel = t.closest("[data-qs-cancel]");
-        if (qscancel && !qscancel.disabled) {
-          qsCancelLoad(qscancel.getAttribute("data-qs-cancel"));
-          return;
-        }
-        var qsdel = t.closest("[data-qs-saved-del]");
-        if (qsdel && !qsdel.disabled) {
-          var savedList = qsListLoad("erQsSaved");
-          savedList.splice(+qsdel.getAttribute("data-qs-saved-del"), 1);
-          qsListSave("erQsSaved", savedList);
-          qsPaintSaved(); qsPaintResults(); return;
-        }
-        if (t.closest("[data-qs-recent-clear]")) {
-          qsListSave("erQsRecent", []);
-          qsPaintSaved(); return;
-        }
-        var qsv = t.closest("[data-qs-saved]");
-        if (qsv && !qsv.disabled) {
-          qsApplyItem(qsListLoad("erQsSaved")[
-            +qsv.getAttribute("data-qs-saved")]);
-          return;
-        }
-        var qrc = t.closest("[data-qs-recent]");
-        if (qrc && !qrc.disabled) {
-          qsApplyItem(qsListLoad("erQsRecent")[
-            +qrc.getAttribute("data-qs-recent")]);
-          return;
-        }
-        if (t.closest("[data-qs-save]")) {
-          qsSaveCurrent(); qsRecordRecent();
-          qsPaintSaved(); qsPaintResults(); return;
-        }
-        var qsort = t.closest("[data-qs-sort]");
-        if (qsort && !qsort.disabled) {
-          erQsState.sort = qsort.getAttribute("data-qs-sort") || "";
-          erQsState.shown = 50;
-          qsPaintResults(); return;
-        }
-        var qspeak = t.closest("[data-er-speak-sol]");
-        if (qspeak && !qspeak.disabled) { if (typeof erSpeakSol === "function") erSpeakSol(qspeak); return; }
-        var qwhere = t.closest("[data-qs-where]");
-        if (qwhere && !qwhere.disabled) {
-          erQsState.where = qwhere.getAttribute("data-qs-where") || "";
-          erQsState.shown = 50;
-          qsPaintResults(); return;
-        }
-        var qmine = t.closest("[data-qs-mine]");
-        if (qmine && !qmine.disabled) {
-          erQsState.mine = qmine.getAttribute("data-qs-mine") || "";
-          erQsState.shown = 50;
-          qsPaintResults(); return;
-        }
-        var qtyp = t.closest("[data-qs-typ]");
-        if (qtyp && !qtyp.disabled) {
-          erQsState.typ = qtyp.getAttribute("data-qs-typ") || "";
-          erQsState.shown = 50;
-          qsPaintResults(); return;
-        }
-        var qyr = t.closest("[data-qs-yr]");
-        if (qyr && !qyr.disabled) {
-          erQsState.yr = qyr.getAttribute("data-qs-yr") || "";
-          erQsState.shown = 50;
-          qsPaintResults(); return;
-        }
-        var qsec = t.closest("[data-qs-sec]");
-        if (qsec && !qsec.disabled) {
-          erQsState.sec = qsec.getAttribute("data-qs-sec") || "";
-          erQsState.shown = 50;
-          qsPaintResults(); return;
-        }
-        var qsp = t.closest("[data-qs-practice]");
-        if (qsp && !qsp.disabled) {
-          if (erLoggedIn) enterFullScreenAuto();
-          qsStartPractice(+qsp.getAttribute("data-qs-practice") || 10);
-          return;
-        }
-        if (t.closest("[data-qs-more]")) {
-          erQsState.shown = (erQsState.shown || 50) + 50;
-          qsPaintResults(); return;
-        }
-        var qst = t.closest("[data-qs-open]");
-        if (qst && !qst.disabled) {
-          renderInstructions(qst.getAttribute("data-qs-open")); return;
-        }
-        var qsa = t.closest("[data-qs-ans]");
-        if (qsa && !qsa.disabled) {
-          var qp = String(qsa.getAttribute("data-qs-ans")).split(":");
-          var qRow = qsa.closest(".er-qs-row");
-          var qBox = qRow ? qRow.querySelector(".er-qs-sol") : null;
-          if (qBox && !qBox.hidden) {
-            qBox.hidden = true; qsa.textContent = "जवाब देखो"; return;
-          }
-          qsa.disabled = true; qsa.textContent = "खुल रहा है…";
-          ensureTestData(qp[0], function (ok) {
-            qsa.disabled = false;
-            var cat = ok ? findCat(qp[0]) : null;
-            var qq = cat && cat.questions ? cat.questions[+qp[1]] : null;
-            if (!qq || !qBox) { qsa.textContent = "जवाब देखो"; return; }
-            qBox.innerHTML = detailedSolHtml(qq, false, qq.ee, window.erUiLangPref === "en" ? "en" : "both");
-            qBox.hidden = false;
-            qsa.textContent = "जवाब छिपाओ";
-          });
-          return;
-        }
-        var plo = t.closest("[data-plan-open]");
-        if (plo && !plo.disabled) { renderPlan(); return; }
-        if (t.closest("[data-plan-back]")) { renderHome(); return; }
-        var plc = t.closest("[data-plan-chip]");
-        if (plc) {
-          var pp = String(plc.getAttribute("data-plan-chip")).split(":");
-          if (pp[0] === "days") erPlanDraft.days = +pp[1];
-          if (pp[0] === "per") erPlanDraft.per = +pp[1];
-          renderPlan(); return;
-        }
-        if (t.closest("[data-plan-create]")) {
-          var sel = document.getElementById("er-plan-exam");
-          if (sel && sel.value) erPlanDraft.exam = sel.value;
-          planSave(planBuild(erPlanDraft.exam, erPlanDraft.days,
-            erPlanDraft.per));
-          renderPlan(); return;
-        }
-        if (t.closest("[data-plan-clear]")) {
-          if (window.confirm("पुरानी योजना हटाकर नई बनाओगे?")) {
-            planSave(null); renderPlan();
-          }
-          return;
-        }
-        var pls = t.closest("[data-plan-start]");
-        if (pls && !pls.disabled) {
-          renderInstructions(pls.getAttribute("data-plan-start")); return;
-        }
-        var pld = t.closest("[data-plan-done]");
-        if (pld && !pld.disabled) {
-          var cur = planLoad();
-          if (cur) {
-            var pid = pld.getAttribute("data-plan-done");
-            cur.done = cur.done || {};
-            if (cur.done[pid]) delete cur.done[pid];
-            else cur.done[pid] = 1;
-            planSave(cur); renderPlan();
-          }
-          return;
-        }
-        var dso = t.closest("[data-dash-open]");
-        if (dso && !dso.disabled) { renderDashboard(); return; }
-        if (t.closest("[data-dash-back]")) { renderAttempts(); return; }
-        if (t.closest("[data-dash-home]")) { renderHome(); return; }
-        var dsr = t.closest("[data-dash-range]");
-        if (dsr) { erDashRange = +dsr.getAttribute("data-dash-range"); renderDashboard(); return; }
-        var dsd = t.closest("[data-dash-drill]");
-        if (dsd && !dsd.disabled) { dashDrill(dsd.getAttribute("data-dash-drill")); return; }
-        var vbo = t.closest("[data-vocab-open]");
-        if (vbo && !vbo.disabled) { renderVocab(); return; }
-        if (t.closest("[data-vocab-back]")) { erVocabView.quiz = null; renderHome(); return; }
-        if (t.closest("[data-vocab-quiz]")) { erVocabQuizNew(false); renderVocab(); return; }
-        if (t.closest("[data-vocab-next]")) { erVocabQuizNew(true); renderVocab(); return; }
-        if (t.closest("[data-vocab-quiz-close]")) { erVocabView.quiz = null; renderVocab(true); return; }
-        var vop = t.closest("[data-vocab-opt]");
-        if (vop && !vop.disabled && erVocabView.quiz && erVocabView.quiz.picked < 0) {
-          var vz = erVocabView.quiz;
-          vz.picked = +vop.getAttribute("data-vocab-opt");
-          vz.total++;
-          if (vz.picked === vz.i) {
-            vz.score++;
-            var vd = erVocabDoneLoad();
-            vd[vz.i] = 1;
-            erVocabDoneSave(vd);
-          }
-          renderVocab(true);
-          return;
-        }
-        var vch = t.closest("[data-vocab-chip]");
-        if (vch) {
-          var vp = (vch.getAttribute("data-vocab-chip") || "").split(":");
-          if (vp.length >= 2) {
-            erVocabView[vp[0]] = vp.slice(1).join(":");
-            renderVocab(true);
-          }
-          return;
-        }
-        var vdn = t.closest("[data-vocab-done]");
-        if (vdn && !vdn.disabled) { erVocabToggle(+vdn.getAttribute("data-vocab-done")); return; }
-        var vsy = t.closest("[data-vocab-say]");
-        if (vsy && !vsy.disabled) { erVocabSay(+vsy.getAttribute("data-vocab-say"), vsy); return; }
-        var dro = t.closest("[data-drill-open]");
-        if (dro && !dro.disabled) { renderDrill(); return; }
-        if (t.closest("[data-drill-back]")) {
-          erDrillStopTimer();
-          erDrillView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-drill-start]")) { erDrillStart(); return; }
-        if (t.closest("[data-drill-stop]")) { erDrillFinish(); return; }
-        if (t.closest("[data-drill-skip]") && erDrillView.running) {
-          erDrillView.skip++;
-          erDrillView.feedback = "छोड़ा — " + erDrillView.q + " = " + erDrillView.ans;
-          erDrillQuestion();
-          renderDrill(true);
-          return;
-        }
-        var dop = t.closest("[data-drill-opt]");
-        if (dop && !dop.disabled && erDrillView.running) {
-          var picked = +dop.getAttribute("data-drill-opt");
-          if (picked === erDrillView.ans) {
-            erDrillView.score++;
-            erDrillView.feedback = "सही ✓ " + erDrillView.q + " = " + erDrillView.ans;
-          } else {
-            erDrillView.wrong++;
-            erDrillView.feedback = "गलत ✗ " + erDrillView.q + " = " + erDrillView.ans;
-          }
-          erDrillQuestion();
-          renderDrill(true);
-          return;
-        }
-        var dch = t.closest("[data-drill-chip]");
-        if (dch && !erDrillView.running) {
-          var dp = (dch.getAttribute("data-drill-chip") || "").split(":");
-          if (dp.length >= 2) {
-            var dv = dp.slice(1).join(":");
-            erDrillView[dp[0]] = dp[0] === "dur" ? +dv : dv;
-            erDrillView.finished = false;
-            renderDrill(true);
-          }
-          return;
-        }
-        var tyo = t.closest("[data-type-open]");
-        if (tyo && !tyo.disabled) { renderTyping(); return; }
-        if (t.closest("[data-type-back]")) {
-          erTypeStopTimer();
-          erTypeView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-type-start]")) { erTypeStart(); return; }
-        if (t.closest("[data-type-stop]")) { erTypeFinish(); return; }
-        if (t.closest("[data-type-new]") && !erTypeView.running) {
-          erTypeView.idx++;
-          erTypeView.finished = false;
-          erTypeView.typed = "";
-          erTypeBuildText();
-          renderTyping(true);
-          return;
-        }
-        var tch = t.closest("[data-type-chip]");
-        if (tch && !erTypeView.running) {
-          var tp = (tch.getAttribute("data-type-chip") || "").split(":");
-          if (tp.length >= 2) {
-            var tv = tp.slice(1).join(":");
-            erTypeView[tp[0]] = tp[0] === "dur" ? +tv : tv;
-            erTypeView.finished = false;
-            erTypeView.typed = "";
-            erTypeBuildText();
-            renderTyping(true);
-          }
-          return;
-        }
-        var dio = t.closest("[data-di-open]");
-        if (dio && !dio.disabled) { renderDi(); return; }
-        if (t.closest("[data-di-back]")) {
-          erDiStopTimer();
-          erDiView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-di-start]")) { erDiStart(); return; }
-        if (t.closest("[data-di-stop]")) { erDiFinish(); return; }
-        if (t.closest("[data-di-next]") && erDiView.running) {
-          erDiNewQuestion();
-          renderDi(true);
-          return;
-        }
-        if (t.closest("[data-di-skip]") && erDiView.running &&
-            erDiView.picked === -1) {
-          erDiView.picked = -2;
-          erDiView.skipped++;
-          erDiRecord(false);
-          renderDi(true);
-          return;
-        }
-        var dop = t.closest("[data-di-opt]");
-        if (dop && erDiView.running && erDiView.picked === -1) {
-          var di = +dop.getAttribute("data-di-opt");
-          erDiView.picked = di;
-          if (di === erDiView.q.ans) erDiView.score++;
-          else erDiView.wrong++;
-          erDiRecord(di === erDiView.q.ans);
-          renderDi(true);
-          return;
-        }
-        var dch = t.closest("[data-di-chip]");
-        if (dch && !erDiView.running) {
-          var dp = (dch.getAttribute("data-di-chip") || "").split(":");
-          if (dp.length >= 2) {
-            var dv = dp.slice(1).join(":");
-            erDiView[dp[0]] = dp[0] === "dur" ? +dv : dv;
-            erDiView.finished = false;
-            renderDi(true);
-          }
-          return;
-        }
-        var hro = t.closest("[data-hin-open]");
-        if (hro && !hro.disabled) { renderHin(); return; }
-        if (t.closest("[data-hin-back]")) {
-          erHinStopTimer();
-          erHinView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-hin-start]")) { erHinStart(); return; }
-        if (t.closest("[data-hin-stop]")) { erHinFinish(); return; }
-        if (t.closest("[data-hin-next]") && erHinView.running) {
-          erHinNewQuestion();
-          renderHin(true);
-          return;
-        }
-        if (t.closest("[data-hin-skip]") && erHinView.running &&
-            erHinView.picked === -1) {
-          erHinView.picked = -2;
-          erHinView.skipped++;
-          erHinRecord(false);
-          renderHin(true);
-          return;
-        }
-        var hop = t.closest("[data-hin-opt]");
-        if (hop && erHinView.running && erHinView.picked === -1) {
-          var hi = +hop.getAttribute("data-hin-opt");
-          erHinView.picked = hi;
-          if (hi === erHinView.q.ans) erHinView.score++;
-          else erHinView.wrong++;
-          erHinRecord(hi === erHinView.q.ans);
-          renderHin(true);
-          return;
-        }
-        var hch = t.closest("[data-hin-chip]");
-        if (hch && !erHinView.running) {
-          var hp = (hch.getAttribute("data-hin-chip") || "").split(":");
-          if (hp.length >= 2) {
-            var hv = hp.slice(1).join(":");
-            erHinView[hp[0]] = hp[0] === "dur" ? +hv : hv;
-            erHinView.finished = false;
-            renderHin(true);
-          }
-          return;
-        }
-        var sro = t.closest("[data-sci-open]");
-        if (sro && !sro.disabled) { renderSci(); return; }
-        if (t.closest("[data-sci-back]")) {
-          erSciStopTimer();
-          erSciView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-sci-start]")) { erSciStart(); return; }
-        if (t.closest("[data-sci-stop]")) { erSciFinish(); return; }
-        if (t.closest("[data-sci-next]") && erSciView.running) {
-          erSciNewQuestion();
-          renderSci(true);
-          return;
-        }
-        if (t.closest("[data-sci-skip]") && erSciView.running &&
-            erSciView.picked === -1) {
-          erSciView.picked = -2;
-          erSciView.skipped++;
-          erSciRecord(false);
-          renderSci(true);
-          return;
-        }
-        var sop = t.closest("[data-sci-opt]");
-        if (sop && erSciView.running && erSciView.picked === -1) {
-          var si = +sop.getAttribute("data-sci-opt");
-          erSciView.picked = si;
-          if (si === erSciView.q.ans) erSciView.score++;
-          else erSciView.wrong++;
-          erSciRecord(si === erSciView.q.ans);
-          renderSci(true);
-          return;
-        }
-        var sch = t.closest("[data-sci-chip]");
-        if (sch && !erSciView.running) {
-          var sp = (sch.getAttribute("data-sci-chip") || "").split(":");
-          if (sp.length >= 2) {
-            var sv = sp.slice(1).join(":");
-            erSciView[sp[0]] = sp[0] === "dur" ? +sv : sv;
-            erSciView.finished = false;
-            renderSci(true);
-          }
-          return;
-        }
-        var kro = t.closest("[data-gk-open]");
-        if (kro && !kro.disabled) { renderGk(); return; }
-        if (t.closest("[data-gk-back]")) {
-          erGkStopTimer();
-          erGkView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-gk-start]")) { erGkStart(); return; }
-        if (t.closest("[data-gk-stop]")) { erGkFinish(); return; }
-        if (t.closest("[data-gk-next]") && erGkView.running) {
-          erGkNewQuestion();
-          renderGk(true);
-          return;
-        }
-        if (t.closest("[data-gk-skip]") && erGkView.running &&
-            erGkView.picked === -1) {
-          erGkView.picked = -2;
-          erGkView.skipped++;
-          erGkRecord(false);
-          renderGk(true);
-          return;
-        }
-        var kop = t.closest("[data-gk-opt]");
-        if (kop && erGkView.running && erGkView.picked === -1) {
-          var ki = +kop.getAttribute("data-gk-opt");
-          erGkView.picked = ki;
-          if (ki === erGkView.q.ans) erGkView.score++;
-          else erGkView.wrong++;
-          erGkRecord(ki === erGkView.q.ans);
-          renderGk(true);
-          return;
-        }
-        var kch = t.closest("[data-gk-chip]");
-        if (kch && !erGkView.running) {
-          var kp = (kch.getAttribute("data-gk-chip") || "").split(":");
-          if (kp.length >= 2) {
-            var kv = kp.slice(1).join(":");
-            erGkView[kp[0]] = kp[0] === "dur" ? +kv : kv;
-            erGkView.finished = false;
-            renderGk(true);
-          }
-          return;
-        }
-        var gro = t.closest("[data-comp-open]");
-        if (gro && !gro.disabled) { renderComp(); return; }
-        if (t.closest("[data-comp-back]")) {
-          erCompStopTimer();
-          erCompView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-comp-start]")) { erCompStart(); return; }
-        if (t.closest("[data-comp-stop]")) { erCompFinish(); return; }
-        if (t.closest("[data-comp-next]") && erCompView.running) {
-          erCompNewQuestion();
-          renderComp(true);
-          return;
-        }
-        if (t.closest("[data-comp-skip]") && erCompView.running &&
-            erCompView.picked === -1) {
-          erCompView.picked = -2;
-          erCompView.skipped++;
-          erCompRecord(false);
-          renderComp(true);
-          return;
-        }
-        var gop = t.closest("[data-comp-opt]");
-        if (gop && erCompView.running && erCompView.picked === -1) {
-          var gi = +gop.getAttribute("data-comp-opt");
-          erCompView.picked = gi;
-          if (gi === erCompView.q.ans) erCompView.score++;
-          else erCompView.wrong++;
-          erCompRecord(gi === erCompView.q.ans);
-          renderComp(true);
-          return;
-        }
-        var gch = t.closest("[data-comp-chip]");
-        if (gch && !erCompView.running) {
-          var gp = (gch.getAttribute("data-comp-chip") || "").split(":");
-          if (gp.length >= 2) {
-            var gv = gp.slice(1).join(":");
-            erCompView[gp[0]] = gp[0] === "dur" ? +gv : gv;
-            erCompView.finished = false;
-            renderComp(true);
-          }
-          return;
-        }
-        var gro = t.closest("[data-gram-open]");
-        if (gro && !gro.disabled) { renderGrammar(); return; }
-        if (t.closest("[data-gram-back]")) {
-          erGramStopTimer();
-          erGramView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-gram-start]")) { erGramStart(); return; }
-        if (t.closest("[data-gram-stop]")) { erGramFinish(); return; }
-        if (t.closest("[data-gram-next]") && erGramView.running) {
-          erGramNewQuestion();
-          renderGrammar(true);
-          return;
-        }
-        if (t.closest("[data-gram-skip]") && erGramView.running &&
-            erGramView.picked === -1) {
-          erGramView.picked = -2;
-          erGramView.skipped++;
-          erGramRecord(false);
-          renderGrammar(true);
-          return;
-        }
-        var gop = t.closest("[data-gram-opt]");
-        if (gop && erGramView.running && erGramView.picked === -1) {
-          var gi = +gop.getAttribute("data-gram-opt");
-          erGramView.picked = gi;
-          if (gi === erGramView.q.ans) erGramView.score++;
-          else erGramView.wrong++;
-          erGramRecord(gi === erGramView.q.ans);
-          renderGrammar(true);
-          return;
-        }
-        var gch = t.closest("[data-gram-chip]");
-        if (gch && !erGramView.running) {
-          var gp = (gch.getAttribute("data-gram-chip") || "").split(":");
-          if (gp.length >= 2) {
-            var gv = gp.slice(1).join(":");
-            erGramView[gp[0]] = gp[0] === "dur" ? +gv : gv;
-            erGramView.finished = false;
-            renderGrammar(true);
-          }
-          return;
-        }
-        var mao = t.closest("[data-math-open]");
-        if (mao && !mao.disabled) { renderMaths(); return; }
-        if (t.closest("[data-math-back]")) {
-          erMathStopTimer();
-          erMathView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-math-start]")) { erMathStart(); return; }
-        if (t.closest("[data-math-stop]")) { erMathFinish(); return; }
-        if (t.closest("[data-math-next]") && erMathView.running) {
-          erMathNewQuestion();
-          renderMaths(true);
-          return;
-        }
-        if (t.closest("[data-math-skip]") && erMathView.running &&
-            erMathView.picked === -1) {
-          erMathView.picked = -2;
-          erMathView.skipped++;
-          erMathRecord(false);
-          renderMaths(true);
-          return;
-        }
-        var mop = t.closest("[data-math-opt]");
-        if (mop && erMathView.running && erMathView.picked === -1) {
-          var mi = +mop.getAttribute("data-math-opt");
-          erMathView.picked = mi;
-          if (mi === erMathView.q.ans) erMathView.score++;
-          else erMathView.wrong++;
-          erMathRecord(mi === erMathView.q.ans);
-          renderMaths(true);
-          return;
-        }
-        var mch = t.closest("[data-math-chip]");
-        if (mch && !erMathView.running) {
-          var mp = (mch.getAttribute("data-math-chip") || "").split(":");
-          if (mp.length >= 2) {
-            var mv = mp.slice(1).join(":");
-            erMathView[mp[0]] = mp[0] === "dur" ? +mv : mv;
-            erMathView.finished = false;
-            renderMaths(true);
-          }
-          return;
-        }
-        var reo = t.closest("[data-reason-open]");
-        if (reo && !reo.disabled) { renderReasoning(); return; }
-        if (t.closest("[data-reason-back]")) {
-          erReasonStopTimer();
-          erReasonView.running = false;
-          renderHome();
-          return;
-        }
-        if (t.closest("[data-reason-start]")) { erReasonStart(); return; }
-        if (t.closest("[data-reason-stop]")) { erReasonFinish(); return; }
-        if (t.closest("[data-reason-next]") && erReasonView.running) {
-          erReasonNewQuestion();
-          renderReasoning(true);
-          return;
-        }
-        if (t.closest("[data-reason-skip]") && erReasonView.running &&
-            erReasonView.picked === -1) {
-          erReasonView.picked = -2;
-          erReasonView.skipped++;
-          erReasonRecord(false);
-          renderReasoning(true);
-          return;
-        }
-        var rop = t.closest("[data-reason-opt]");
-        if (rop && erReasonView.running && erReasonView.picked === -1) {
-          var ri = +rop.getAttribute("data-reason-opt");
-          erReasonView.picked = ri;
-          if (ri === erReasonView.q.ans) erReasonView.score++;
-          else erReasonView.wrong++;
-          erReasonRecord(ri === erReasonView.q.ans);
-          renderReasoning(true);
-          return;
-        }
-        var rch = t.closest("[data-reason-chip]");
-        if (rch && !erReasonView.running) {
-          var rp = (rch.getAttribute("data-reason-chip") || "").split(":");
-          if (rp.length >= 2) {
-            var rv = rp.slice(1).join(":");
-            erReasonView[rp[0]] = rp[0] === "dur" ? +rv : rv;
-            erReasonView.finished = false;
-            renderReasoning(true);
-          }
-          return;
-        }
-        var nto = t.closest("[data-notes-open]");
-        if (nto && !nto.disabled) { renderNotes(); return; }
-        if (t.closest("[data-notes-back]")) { renderHome(); return; }
-        if (t.closest("[data-notes-all]")) { erNoteView.only = -1; renderNotes(); return; }
-        if (t.closest("[data-notes-random]")) { erNoteRandom(); return; }
-        if (t.closest("[data-notes-print]")) { try { window.print(); } catch (e) {} return; }
-        var nch = t.closest("[data-note-chip]");
-        if (nch) {
-          var np = (nch.getAttribute("data-note-chip") || "").split(":");
-          if (np.length >= 2) {
-            erNoteView[np[0]] = np.slice(1).join(":");
-            erNoteView.only = -1;
-            renderNotes(true);
-          }
-          return;
-        }
-        var ndn = t.closest("[data-note-done]");
-        if (ndn && !ndn.disabled) { erNoteToggle(+ndn.getAttribute("data-note-done")); return; }
-        var ncp = t.closest("[data-note-copy]");
-        if (ncp && !ncp.disabled) { erNoteCopy(+ncp.getAttribute("data-note-copy"), ncp); return; }
-        var syo = t.closest("[data-syllabus-open]");
-        if (syo && !syo.disabled) { renderSyllabus(); return; }
-        if (t.closest("[data-syl-back]")) { renderHome(); return; }
-        var syf = t.closest("[data-syl-filter]");
-        if (syf) { erSylView.filter = +syf.getAttribute("data-syl-filter"); renderSyllabus(true); return; }
-        var syc = t.closest("[data-syl-cycle]");
-        if (syc && !syc.disabled) { sylCycle(syc.getAttribute("data-syl-cycle"), syc.getAttribute("data-syl-ch")); return; }
-        var syt = t.closest("[data-syl-test]");
-        if (syt && !syt.disabled) { sylStartTest(syt.getAttribute("data-syl-test"), syt.getAttribute("data-syl-ch")); return; }
-        var dq = t.closest("[data-daily]");
-        if (dq && !dq.disabled) { if (erLoggedIn) enterFullScreenAuto(); startDailyQuiz(); return; }
-        var bf = t.closest("[data-bm-flash]");
-        if (bf && !bf.disabled) { erFlashStart(bf.getAttribute("data-bm-flash") || null); return; }
-        if (t.closest("[data-flash-show]")) { if (erFlash) { erFlash.shown = true; erFlashRender(); } return; }
-        var fr = t.closest("[data-flash-rate]");
-        if (fr) { erFlashRate(fr.getAttribute("data-flash-rate") === "1"); return; }
-        if (t.closest("[data-flash-again]")) { if (erFlash && erFlash.again.length) { erFlash = { cards: erFlashShuffle(erFlash.again.slice()), i: 0, shown: false, known: 0, again: [] }; erFlashRender(); } return; }
-        if (t.closest("[data-flash-close]")) { erFlashClose(); return; }
-        var bd = t.closest("[data-bm-drill]");
-        if (bd && !bd.disabled) { if (erLoggedIn) enterFullScreenAuto(); startBookmarkDrill(bd.getAttribute("data-bm-drill")); return; }
-        var bds = t.closest("[data-bm-sec-drill]");
-        if (bds && !bds.disabled) { if (erLoggedIn) enterFullScreenAuto(); startBookmarkDrillSection(bds.getAttribute("data-bm-sec-drill"), decodeURIComponent(bds.getAttribute("data-bm-sec") || "")); return; }
-        var bch = t.closest("[data-bm-ch-drill]");
-        if (bch && !bch.disabled) { if (erLoggedIn) enterFullScreenAuto(); startBookmarkDrillChapter(bch.getAttribute("data-bm-ch-drill")); return; }
-        var rpo = t.closest("[data-report-open]");
-        if (rpo && !rpo.disabled) { var rp = rpo.getAttribute("data-report-open").split("|"); reportsOpen(rp[0], parseInt(rp[1], 10)); return; }
-        var rpr = t.closest("[data-report-remove]");
-        if (rpr && !rpr.disabled) { var rr = rpr.getAttribute("data-report-remove").split("|"); reportsRemove(rr[0], parseInt(rr[1], 10)); renderHome(); return; }
-        var rpc = t.closest("[data-report-copy]");
-        if (rpc && !rpc.disabled) { reportsCopy(rpc); return; }
-        var rpcl = t.closest("[data-report-clear]");
-        if (rpcl && !rpcl.disabled) { reportsClearAll(); renderHome(); return; }
-        var md = t.closest("[data-mist-drill]");
-        if (md && !md.disabled) { if (erLoggedIn) enterFullScreenAuto(); startMistakeDrill(md.getAttribute("data-mist-drill"), false); return; }
-        var mdu = t.closest("[data-mist-due]");
-        if (mdu && !mdu.disabled) { if (erLoggedIn) enterFullScreenAuto(); startMistakeDrill(null, true); return; }
-        var mc = t.closest("[data-mist-clear]");
-        if (mc && !mc.disabled) { mistClearPaper(mc.getAttribute("data-mist-clear")); return; }
-        var mwd = t.closest("[data-mist-why-drill]");
-        if (mwd && !mwd.disabled) { if (erLoggedIn) enterFullScreenAuto(); startMistakeWhyDrill(mwd.getAttribute("data-mist-why-drill")); return; }
-        var gs = t.closest("[data-goal-save]");
-        if (gs && !gs.disabled) { goalSetFromForm(); return; }
-        var ge = t.closest("[data-goal-edit]");
-        if (ge && !ge.disabled) { window.__erGoalEdit = goalLoad(); goalSave(null); renderHome(); return; }
-        var gc = t.closest("[data-goal-clear]");
-        if (gc && !gc.disabled) { goalSave(null); renderHome(); return; }
-        var fmin = t.closest("[data-focus-min]");
-        if (fmin && !fmin.disabled) { erFocusStart(parseInt(fmin.getAttribute("data-focus-min"), 10) * 60); return; }
-        var ftog = t.closest("[data-focus-toggle]");
-        if (ftog && !ftog.disabled) { erFocusToggle(); return; }
-        var fres = t.closest("[data-focus-reset]");
-        if (fres && !fres.disabled) { erFocusReset(); return; }
-        var bc = t.closest("[data-bm-clear]");
-        if (bc && !bc.disabled) { bmClearPaper(bc.getAttribute("data-bm-clear")); return; }
+        /* tools/abhyaas/study click khand click-tools.js
+           mein hain; ye guard purana kram rakhta hai —
+           lazy khand data-start se pehle chale. */
+        if (ER_CLICK_LOADED && t.closest("[data-custom-open],[data-diag-open],[data-diag-back]," +
+          "[data-diag-practice],[data-diag-clear],[data-diag-plan]," +
+          "[data-custom-back],[data-plan-focus],[data-plan-shift]," +
+          "[data-er-print],[data-qs-open-page],[data-qs-back]," +
+          "[data-qs-force],[data-qs-cancel],[data-qs-saved-del]," +
+          "[data-qs-recent-clear],[data-qs-saved],[data-qs-recent]," +
+          "[data-qs-save],[data-qs-sort],[data-er-speak-sol]," +
+          "[data-qs-where],[data-qs-mine],[data-qs-typ]," +
+          "[data-qs-yr],[data-qs-sec],[data-qs-practice]," +
+          "[data-qs-more],[data-qs-open],[data-qs-ans]," +
+          "[data-plan-open],[data-plan-back],[data-plan-chip]," +
+          "[data-plan-create],[data-plan-clear],[data-plan-start]," +
+          "[data-plan-done],[data-dash-open],[data-dash-back]," +
+          "[data-dash-home],[data-dash-range],[data-dash-drill]," +
+          "[data-vocab-open],[data-vocab-back],[data-vocab-quiz]," +
+          "[data-vocab-next],[data-vocab-quiz-close],[data-vocab-opt]," +
+          "[data-vocab-chip],[data-vocab-done],[data-vocab-say]," +
+          "[data-drill-open],[data-drill-back],[data-drill-start]," +
+          "[data-drill-stop],[data-drill-skip],[data-drill-opt]," +
+          "[data-drill-chip],[data-type-open],[data-type-back]," +
+          "[data-type-start],[data-type-stop],[data-type-new]," +
+          "[data-type-chip],[data-di-open],[data-di-back]," +
+          "[data-di-start],[data-di-stop],[data-di-next]," +
+          "[data-di-skip],[data-di-opt],[data-di-chip]," +
+          "[data-hin-open],[data-hin-back],[data-hin-start]," +
+          "[data-hin-stop],[data-hin-next],[data-hin-skip]," +
+          "[data-hin-opt],[data-hin-chip],[data-sci-open]," +
+          "[data-sci-back],[data-sci-start],[data-sci-stop]," +
+          "[data-sci-next],[data-sci-skip],[data-sci-opt]," +
+          "[data-sci-chip],[data-gk-open],[data-gk-back]," +
+          "[data-gk-start],[data-gk-stop],[data-gk-next]," +
+          "[data-gk-skip],[data-gk-opt],[data-gk-chip]," +
+          "[data-comp-open],[data-comp-back],[data-comp-start]," +
+          "[data-comp-stop],[data-comp-next],[data-comp-skip]," +
+          "[data-comp-opt],[data-comp-chip],[data-gram-open]," +
+          "[data-gram-back],[data-gram-start],[data-gram-stop]," +
+          "[data-gram-next],[data-gram-skip],[data-gram-opt]," +
+          "[data-gram-chip],[data-math-open],[data-math-back]," +
+          "[data-math-start],[data-math-stop],[data-math-next]," +
+          "[data-math-skip],[data-math-opt],[data-math-chip]," +
+          "[data-reason-open],[data-reason-back],[data-reason-start]," +
+          "[data-reason-stop],[data-reason-next],[data-reason-skip]," +
+          "[data-reason-opt],[data-reason-chip],[data-notes-open]," +
+          "[data-notes-back],[data-notes-all],[data-notes-random]," +
+          "[data-notes-print],[data-note-chip],[data-note-done]," +
+          "[data-note-copy],[data-syllabus-open],[data-syl-back]," +
+          "[data-syl-filter],[data-syl-cycle],[data-syl-test]," +
+          "[data-daily],[data-bm-flash],[data-flash-show]," +
+          "[data-flash-rate],[data-flash-again],[data-flash-close]," +
+          "[data-bm-drill],[data-bm-sec-drill],[data-bm-ch-drill]," +
+          "[data-report-open],[data-report-remove],[data-report-copy]," +
+          "[data-report-clear],[data-mist-drill],[data-mist-due]," +
+          "[data-mist-clear],[data-mist-why-drill],[data-goal-save]," +
+          "[data-goal-edit],[data-goal-clear],[data-focus-min]," +
+          "[data-focus-toggle],[data-focus-reset],[data-bm-clear]")) return;
         var sb = t.closest("[data-start]");
         if (sb && !sb.disabled) { renderInstructions(sb.getAttribute("data-start")); return; }
         var rb = t.closest("[data-resume]");
