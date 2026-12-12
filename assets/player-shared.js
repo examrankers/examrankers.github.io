@@ -661,3 +661,292 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
       }
       function figSrcs(v) { return !v ? [] : (Array.isArray(v) ? v : [v]).filter(Boolean); }
       function nightSet(v) { try { localStorage.setItem("erNightMode", v ? "1" : "0"); } catch (e) {} return !!v; }
+
+      /* Speed split (13 Dec 2026): detailed solution render,
+         language helper, question-font aur 'sawal suno' —
+         pehle app.js mein the, har page par parse hote the;
+         bulawa sirf test/tools se aata hai. */
+      /* ================= DETAILED SOLUTIONS (Hindi, step-by-step) ================= */
+      function solStepsOf(eText) {
+        var raw = String(eText || "").trim();
+        if (!raw) return [];
+        var steps = [];
+        raw.split(/\s*→\s*/).forEach(function (part) {
+          part.split(/\s*;\s*/).forEach(function (seg) {
+            seg.split(/।\s*/).forEach(function (s) {
+              /* English solution ke vakya bhi alag step banein;
+                 dashamlav (2.5) par nahi tootta */
+              s.split(/\.\s+(?=[A-Z(])/).forEach(function (t) {
+                t = t.trim().replace(/\.$/, "");
+                if (t) steps.push(t);
+              });
+            });
+          });
+        });
+        return steps;
+      }
+      /* erSolDetailed: "अतिरिक्त जानकारी:" / "Additional Information:"
+         wala hissa Key Points se alag section mein dikhta hai */
+      function solPartsOf(eText) {
+        var raw = String(eText || "").trim();
+        var m = raw.match(/(?:^|[।.;]\s*)(अतिरिक्त जानकारी|Additional Information|Additional info)\s*[:：]\s*/i);
+        if (!m) return { main: raw, extra: "" };
+        var idx = raw.indexOf(m[0]);
+        return { main: raw.slice(0, idx).trim(), extra: raw.slice(idx + m[0].length).trim() };
+      }
+      function solExtraHtml(extraText, lang) {
+        var steps = solStepsOf(extraText).filter(function (s) { return s.trim(); });
+        if (!steps.length) return "";
+        var head = lang === "en" ? "Additional Information" : "अतिरिक्त जानकारी / Additional Information";
+        return '<div class="sol-extra"><h3 class="sol-subhead">' + head + '</h3>' +
+          '<ul class="key-points">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul></div>';
+      }
+
+      function detailedSolHtml(q, hideAns, enExp, langMode) {
+        var letters = ["A", "B", "C", "D", "E"];
+        var opts = (q.o || []).map(function (o, oi) {
+          return String(o || "").trim() ? o : optTextLabel(q, oi, "hi");
+        });
+        var enOpts = qEnOpts(q);
+        var enMode = langMode === "en";
+        var both = !enMode && langMode !== "hi" && !!enExp && !sameLangText(q.e, enExp);
+        var solParts = solPartsOf(q.e);
+        var steps = solStepsOf(solParts.main);
+        var enParts = enExp ? solPartsOf(enExp) : null;
+        var enSteps = enParts ? solStepsOf(enParts.main).filter(function (s) { return s.trim(); }) : [];
+        var hiSteps = steps.filter(function (s) { return String(s || "").trim(); });
+        var isCalc = /=/.test(q.e || "") && /[0-9]/.test(q.e || "");
+        var html = '<div class="sol"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (enMode ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (enMode ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>';
+        if (!hideAns && !q.del) {
+          if (enMode) {
+            html += '<div class="sol-ans">The correct answer is (' + letters[q.a] + ') ' +
+              esc(enOpts && enOpts[q.a] ? enOpts[q.a] : opts[q.a]) + '</div>';
+          } else {
+            html += '<div class="sol-ans">सही उत्तर — विकल्प (' + letters[q.a] + '): ' + esc(opts[q.a]) +
+              (both && enOpts && enOpts[q.a] && !sameLangText(opts[q.a], enOpts[q.a])
+                ? ' <span class="lang-slash" aria-hidden="true">/</span> <span class="sol-en-inline" lang="en">' + esc(enOpts[q.a]) + '</span>' : '') + '</div>';
+          }
+        }
+        if (enMode && !enSteps.length && hiSteps.length)
+          html += '<p class="lang-note">English solution is not available for this question — the Hindi solution is shown below.</p>';
+        html += '<div class="sol-head">' + (both ? 'मुख्य बिंदु / Key Points' : (enMode && enSteps.length ? 'Key Points' : (enMode ? 'मुख्य बिंदु' : 'Key Points'))) +
+          (enMode && enSteps.length ? (isCalc ? ' (step-by-step solution):' : ' (understand step by step):')
+            : (isCalc ? ' (चरण-दर-चरण हल):' : ' (चरण-दर-चरण समझें):')) + '</div>';
+        if (!steps.length) steps = [String(q.e || "")];
+        html += '<ol class="sol-steps">';
+        if (enMode && enSteps.length)
+          enSteps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
+        else if (both && enSteps.length) html += solPairStepsHtml(steps, enSteps);
+        else steps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
+        if (steps.length === 1 && !q.del && !both && !enMode) {
+          html += '<li>इसलिए सही उत्तर विकल्प (' + letters[q.a] + ') — “' + esc(opts[q.a]) + '” ही होगा।</li>';
+        }
+        html += '</ol>';
+        var fm = String(q.e || "").match(/[^।;]*=[^।;]*/);
+        if (fm && isCalc && !enMode) {
+          html += '<div class="sol-note"><b>मुख्य गणना / नियम:</b> ' + esc(fm[0].trim()) + '</div>';
+        }
+        html += both ? solExtraBothHtml(solParts.extra, enParts.extra)
+          : (enMode && enSteps.length) ? solExtraHtml(enParts.extra, "en")
+          : solExtraHtml(solParts.extra, "hi");
+        if (enMode && enSteps.length && hiSteps.length && !sameLangText(q.e, enExp)) {
+          html += '<div class="sol-head"><span class="en-chip">हिंदी</span>मुख्य बिंदु</div>' +
+            '<ol class="sol-steps">' + hiSteps.map(function (s) {
+              return '<li>' + esc(s) + '</li>';
+            }).join("") + '</ol>' + solExtraHtml(solParts.extra, "hi");
+        }
+        if (langMode === "hi" && enSteps.length && hiSteps.length && !sameLangText(q.e, enExp)) {
+          html += '<div class="sol-head"><span class="en-chip">EN</span>Key Points</div>' +
+            '<ol class="sol-steps">' + enSteps.map(function (s) {
+              return '<li>' + esc(s) + '</li>';
+            }).join("") + '</ol>' + solExtraHtml(enParts.extra, "en");
+        }
+        html += enMode
+          ? '<div class="sol-note"><b>Remember:</b> try solving it yourself first.</div>'
+          : '<div class="sol-note"><b>याद रखें:</b> पहले स्वयं हल करें।</div>';
+        html += '</div>';
+        return html;
+      }
+
+      /* ---- language helpers: per-question English text lives on
+         q_en / opts_en / e_en (older papers use the qe / oe / ee aliases) ---- */
+      function qEn(q) { return q.q_en || q.qe || ""; }
+      function qEnOpts(q) { return q.opts_en || q.oe || null; }
+      function isFigPlaceholder(text) { return /^\[.*(चित्र|आकृति|Figure).*\]$/.test(String(text || "").trim()); }
+      /* खाली विकल्प पर आकृति label (12 Dec 2026): आकृति वाले
+         सवालों में विकल्प का text खाली होता था और button खाली
+         दिखता था — अब विकल्प की आकृति का label दिखता है। */
+      var ER_OPTFIX = 1;
+      function optTextLabel(q, oi, lang) {
+        var enOpts = qEnOpts(q);
+        var text = (lang === "en" && enOpts && enOpts[oi]) ? enOpts[oi] : (q.o && q.o[oi]);
+        if (isFigPlaceholder(text) || !String(text || "").trim())
+          return lang === "en" ? "the figure in option " + ["A","B","C","D","E"][oi] : "विकल्प " + ["A","B","C","D","E"][oi] + " की आकृति";
+        return text;
+      }
+      /* Bilingual (both) mode: English Hindi ke bagal mein hi, alag block
+         mein nahi. Hindi/English ek jaise hon to ek hi baar dikhta hai.
+         English-only sawal (jaise comprehension) mein Hindi field mein bhi
+         wahi English text hota hai — use do column mein do baar mat dikhao. */
+      function normLangText(x) {
+        return String(x == null ? "" : x).replace(/\s+/g, " ").trim();
+      }
+      function sameLangText(a, b) {
+        var x = normLangText(a), y = normLangText(b);
+        return !x || !y || x === y;
+      }
+      function bilingualHtml(hi, en, enCls) {
+        var h = String(hi == null ? "" : hi), e = String(en == null ? "" : en);
+        if (sameLangText(h, e)) return esc(normLangText(h) ? h : e);
+        return esc(h) + ' <span class="lang-slash" aria-hidden="true">/</span> ' +
+          '<span class="' + enCls + '" lang="en">' + esc(e) + '</span>';
+      }
+      /* Both mode ka sawal-stem (11 Dec 2026, screenshot):
+         Hindi / English ek hi line mein — do column nahi. Dono text
+         ek jaise hon (ya ek khaali ho) to ek hi baar, bina slash.
+         Bahut lamba passage ho to English naye paragraph mein
+         "/ " se shuru hota hai, taaki padhna aasan rahe. */
+      /* Both mode ke hal ke charan: har charan Hindi / English */
+      function solPairStepsHtml(hiSteps, enSteps) {
+        var n = Math.max(hiSteps.length, enSteps.length), out = [];
+        for (var i = 0; i < n; i++) {
+          out.push('<li>' + bilingualHtml(hiSteps[i] || "", enSteps[i] || "", "sol-en-inline") + '</li>');
+        }
+        return out.join("");
+      }
+      function solExtraBothHtml(hiExtra, enExtra) {
+        var hiSteps = solStepsOf(hiExtra).filter(function (s) { return s.trim(); });
+        var enSteps = solStepsOf(enExtra).filter(function (s) { return s.trim(); });
+        if (!hiSteps.length && !enSteps.length) return "";
+        if (!enSteps.length) return solExtraHtml(hiExtra, "hi");
+        if (!hiSteps.length) return solExtraHtml(enExtra, "en");
+        return '<div class="sol-extra"><h3 class="sol-subhead">अतिरिक्त जानकारी / Additional Information</h3>' +
+          '<ul class="key-points">' + solPairStepsHtml(hiSteps, enSteps) + '</ul></div>';
+      }
+
+      /* Question font size: 0 chhota / 1 samanya / 2 bada — erQFont me save,
+         test screen par A- / A+ button ya + / - key se badle. */
+      function qFontGet() { try { var v = parseInt(localStorage.getItem("erQFont"), 10); return (v === 0 || v === 1 || v === 2) ? v : 1; } catch (e) { return 1; } }
+      function qFontSet(v) { v = Math.max(0, Math.min(2, v)); try { localStorage.setItem("erQFont", String(v)); } catch (e) {} return v; }
+      function qFontApply(v) {
+        var pp = document.querySelector(".player-page");
+        if (pp) pp.setAttribute("data-qfont", String(v));
+        var d = document.getElementById("btn-font-dec"), u = document.getElementById("btn-font-inc");
+        if (d) d.disabled = (v <= 0);
+        if (u) u.disabled = (v >= 2);
+      }
+      function qFontStep(d) { qFontApply(qFontSet(qFontGet() + d)); }
+
+      /* Sawal Suno (11 Dec 2026): dikh raha sawal + vikalp browser ki
+         awaaz se sunao — accessibility / sun kar yaad karne ke liye. */
+      /* पूरा सुनो (12 Dec 2026): sawaal+vikalp+hal, Hindi/English
+         alag awaaz, gati chunav yaad, pause/resume, lambe tukde. */
+      var ER_SPEAK2 = 1;
+      function erSpeakRateGet() {
+        try {
+          var r = parseFloat(localStorage.getItem("erSpeakRate"));
+          if ([0.75, 1, 1.25, 1.5].indexOf(r) >= 0) return r;
+        } catch (e) {}
+        return 1;
+      }
+      function erSpeakBusy() {
+        return !!(window.speechSynthesis &&
+          (window.speechSynthesis.speaking || window.speechSynthesis.pending));
+      }
+      function erSpeakPaint() {
+        var busy = erSpeakBusy();
+        var paused = busy && window.speechSynthesis.paused;
+        var b = document.getElementById("btn-speak");
+        if (b) {
+          b.classList.toggle("is-on", busy);
+          b.textContent = busy ? "⏹️ बंद करें" : "🔊 पूरा सुनो";
+          b.setAttribute("aria-pressed", busy ? "true" : "false");
+        }
+        var p = document.getElementById("btn-speak-pause");
+        if (p) {
+          p.hidden = !busy;
+          p.textContent = paused ? "▶️ जारी करें" : "⏸️ रोकें";
+          p.setAttribute("aria-pressed", paused ? "true" : "false");
+        }
+        document.querySelectorAll("[data-er-speak-sol]").forEach(function (x) {
+          var on = busy && x.getAttribute("data-er-speak-on") === "1";
+          x.classList.toggle("is-on", on);
+          x.textContent = on ? "⏹️ बंद करें" : "🔊 हल सुनो";
+        });
+      }
+      function erSpeakStop() {
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll("[data-er-speak-on]").forEach(function (x) {
+          x.removeAttribute("data-er-speak-on");
+        });
+        erSpeakPaint();
+      }
+      function erSpeakChunks(text) {
+        var clean = String(text || "").replace(/\s*\/\s*/g, ". ")
+          .replace(/\s+/g, " ").trim();
+        if (!clean) return [];
+        var sents = clean.match(/[^।.!?]+[।.!?]+|[^।.!?]+$/g) || [clean];
+        var out = [], cur = "";
+        sents.forEach(function (sent) {
+          sent = sent.trim();
+          if (!sent) return;
+          while (sent.length > 220) {
+            var cut = sent.lastIndexOf(" ", 220);
+            if (cut < 80) cut = 220;
+            if (cur) { out.push(cur); cur = ""; }
+            out.push(sent.slice(0, cut).trim());
+            sent = sent.slice(cut).trim();
+          }
+          var sentHi = /[\u0900-\u097F]/.test(sent);
+          var curHi = /[\u0900-\u097F]/.test(cur);
+          if (cur && (sentHi !== curHi ||
+              (cur + " " + sent).trim().length > 220)) {
+            out.push(cur);
+            cur = sent;
+          } else {
+            cur = (cur + " " + sent).trim();
+          }
+        });
+        if (cur) out.push(cur);
+        return out;
+      }
+      function erSpeakText(text, btn) {
+        if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+          if (btn) { btn.disabled = true; btn.textContent = "🔊 आवाज़ उपलब्ध नहीं"; }
+          return false;
+        }
+        var chunks = erSpeakChunks(text);
+        if (!chunks.length) return false;
+        window.speechSynthesis.cancel();
+        document.querySelectorAll("[data-er-speak-on]").forEach(function (x) {
+          x.removeAttribute("data-er-speak-on");
+        });
+        if (btn && btn.hasAttribute("data-er-speak-sol"))
+          btn.setAttribute("data-er-speak-on", "1");
+        var rate = erSpeakRateGet();
+        chunks.forEach(function (chunk, ci) {
+          var u = new SpeechSynthesisUtterance(chunk);
+          u.lang = /[\u0900-\u097F]/.test(chunk) ? "hi-IN" : "en-IN";
+          u.rate = rate;
+          if (ci === chunks.length - 1) { u.onend = erSpeakStop; u.onerror = erSpeakStop; }
+          window.speechSynthesis.speak(u);
+        });
+        erSpeakPaint();
+        return true;
+      }
+      function erSpeakNodeText(node) {
+        if (!node) return "";
+        var clone = node.cloneNode(true);
+        clone.querySelectorAll("button, .lang-slash").forEach(function (x) { x.remove(); });
+        clone.querySelectorAll("p, li, div, h3, .sol-head, .sol-ans").forEach(function (x) {
+          x.appendChild(document.createTextNode(". "));
+        });
+        return clone.textContent.trim();
+      }
+      function erSpeakSol(btn) {
+        if (erSpeakBusy() && btn.getAttribute("data-er-speak-on") === "1") {
+          erSpeakStop(); return;
+        }
+        var box = btn.closest(".sol, .sol-body, .feedback");
+        erSpeakText(erSpeakNodeText(box), btn);
+      }
