@@ -804,10 +804,19 @@
             });
             return true;
           }
-          var simple = {
-            offline: window.erOfflinePage
-          };
-          if (simple[v.v]) { simple[v.v](); return true; }
+          /* offline code lazy hai (assets/offline-ui.js) — refresh
+             par offline page khula ho to turant load karke kholo */
+          if (v.v === "offline") {
+            if (window.erOfflinePage) { window.erOfflinePage(); return true; }
+            if (window.erLoadOffline) {
+              window.erLoadOffline(function (ok) {
+                if (ok && window.erOfflinePage) window.erOfflinePage();
+                else renderHome();
+              });
+              return true;
+            }
+            return false;
+          }
           /* tools code lazy hai — naam load ke baad window se lo,
              pehle se reference lene par ReferenceError aayega */
           var tools = {
