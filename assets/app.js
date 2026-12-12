@@ -103,8 +103,43 @@
          lakshya form, roz-quiz state aur custom/syllabus sahayak
          assets/home-study.js mein hain — pehle page par parse
          nahi hote. Naya sudhaar usi file mein karo, yahan nahi. */
+      /* Speed split (13 Dec 2026): pasandeeda toggle, bookmark
+         badge/key, galti-notebook (record/ginti), sandeh-soochi
+         (reports) aur section-test button ka code
+         assets/progress-tools.js mein hai — ye sirf taara/report
+         click, series page, 'Meri padhai' card ya test khatm
+         hone par chahiye, har page par parse nahi hota.
+         home-study / home-series / player-shared load hone se
+         pehle ye file load hoti hai, isliye unke andar ke
+         synchronous bulave (reportsList, mistCounts,
+         bmBadgeHtml, recordMistakes) hamesha asli function
+         paate hain. bmLoad/bmSave/erFavLoad yahin rehte hain:
+         homepage card unse ginati dikhate hain.
+         Naya sudhaar usi file mein karo, yahan nahi. */
+      var ER_PROGRESS_LOADED = false, ER_PROGRESS_LOADING = null;
+      function erLoadProgressTools(cb) {
+        if (ER_PROGRESS_LOADED) { cb(true); return; }
+        if (ER_PROGRESS_LOADING) { ER_PROGRESS_LOADING.push(cb); return; }
+        ER_PROGRESS_LOADING = [cb];
+        var s = document.createElement("script");
+        s.src = "assets/progress-tools.js";
+        s.async = true;
+        s.onload = function () {
+          ER_PROGRESS_LOADED = true;
+          var q = ER_PROGRESS_LOADING; ER_PROGRESS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        s.onerror = function () {
+          var q = ER_PROGRESS_LOADING; ER_PROGRESS_LOADING = null;
+          q.forEach(function (f) { f(false); });
+        };
+        document.head.appendChild(s);
+      }
       var ER_STUDY_LOADED = false, ER_STUDY_LOADING = null;
       function erLoadHomeStudy(cb) {
+        if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
+          if (ok) erLoadHomeStudy(cb); else cb(false);
+        }); return; }
         if (ER_STUDY_LOADED) { cb(true); return; }
         if (ER_STUDY_LOADING) { ER_STUDY_LOADING.push(cb); return; }
         ER_STUDY_LOADING = [cb];
@@ -140,6 +175,9 @@
       }
       var ER_SHARED_LOADED = false, ER_SHARED_LOADING = null;
       function erLoadPlayerShared(cb) {
+        if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
+          if (ok) erLoadPlayerShared(cb); else cb(false);
+        }); return; }
         if (ER_SHARED_LOADED) { cb(true); return; }
         if (ER_SHARED_LOADING) { ER_SHARED_LOADING.push(cb); return; }
         ER_SHARED_LOADING = [cb];
@@ -1659,6 +1697,9 @@
          file mein karo, yahan nahi. */
       var ER_SERIES_LOADED = false, ER_SERIES_LOADING = null;
       function erLoadHomeSeries(cb) {
+        if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
+          if (ok) erLoadHomeSeries(cb); else cb(false);
+        }); return; }
         if (ER_SERIES_LOADED) { cb(true); return; }
         if (ER_SERIES_LOADING) { ER_SERIES_LOADING.push(cb); return; }
         ER_SERIES_LOADING = [cb];
@@ -1747,47 +1788,12 @@
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></button>';
       }
       function erFavToggle(id) {
-        if (!id) return;
-        if (!erRequireLogin(function () { erFavToggle(id); })) return;
-        var list = erFavLoad(), i = list.indexOf(id), on;
-        if (i >= 0) { list.splice(i, 1); on = false; }
-        else { list.unshift(id); on = true; }
-        erFavSave(list);
-        /* page par dikh rahe saare taare aur card ki chhantai
-           pehchan wahin badal do — page dobara nahi banta,
-           khoj/scroll waisa hi rehta hai */
-        document.querySelectorAll("[data-er-fav]").forEach(function (b) {
-          if (b.getAttribute("data-er-fav") !== id) return;
-          b.classList.toggle("on", on);
-          b.setAttribute("aria-pressed", on ? "true" : "false");
-          b.setAttribute("aria-label", on ? "पसंदीदा से हटाएँ" : "पसंदीदा में जोड़ें");
-          b.setAttribute("title", on ? "पसंदीदा से हटाएँ" : "पसंदीदा में जोड़ें");
+        erLoadProgressTools(function (ok) {
+          if (ok && window.erFavToggle !== erFavToggleStub)
+            window.erFavToggle(id);
         });
-        document.querySelectorAll(".cat-card[data-sf-fav]").forEach(function (card) {
-          var btn = card.querySelector("[data-er-fav]");
-          if (btn && btn.getAttribute("data-er-fav") === id)
-            card.setAttribute("data-sf-fav", on ? "1" : "0");
-        });
-        /* pasandeeda card se hataya to pankti wahin hata do;
-           aakhri pankti gayi to card (aur khaali samooh) bhi */
-        if (!on) {
-          var row = document.querySelector('[data-er-fav-row="' + id + '"]');
-          if (row) {
-            var card = row.closest("#er-fav-card");
-            row.remove();
-            if (card && !card.querySelector("[data-er-fav-row]")) {
-              var group = card.closest(".er-study-group");
-              card.remove();
-              if (group && !group.querySelector(".tb-card")) {
-                var chip = document.querySelector('[data-er-study-jump="' + group.id + '"]');
-                if (chip) chip.remove();
-                group.remove();
-              }
-            }
-          }
-        }
-        if (typeof applyHomeSearch === "function") applyHomeSearch();
       }
+      var erFavToggleStub = erFavToggle;
 /* ================= ExamRank LOGIN GATE (brief) =================
          Test sirf Google login ke baad khulega. Asli login Google
          Identity Services (GIS) se hai — Client ID: ExamRank Web
@@ -4353,69 +4359,17 @@
       }
 
       function bmKey(t, i) {
-        if (t && t.__srcIds && t.__srcIds[i]) return { pid: t.__srcIds[i], qi: (t.__origIdx ? t.__origIdx[i] : i) };
-        return { pid: (t && t.__srcId) || (t && t.id) || "", qi: (t && t.__origIdx) ? t.__origIdx[i] : i };
+        /* asli bmKey progress-tools.js mein hai; test/tools
+           page wahan tak load hokar hi aate hain, ye sirf
+           load-fail par crash rokne ke liye hai */
+        return { pid: (t && t.__srcId) || (t && t.id) || "",
+                 qi: (t && t.__origIdx) ? t.__origIdx[i] : i };
       }
       /* series page test card par bookmark badge: is paper ke
          bookmark kiye sawalon ki ginti; dabane par wahi bookmark
          drill khulti hai (data-bm-drill delegation). */
 
-        /* section chip par bookmark pill: is section ke andar bookmark
-           kiye sawalon ki ginti — sirf user ke apne browser ka data
-           (bmLoad), koi dusre student ka data nahi. SECTION_DATA exams
-           mein sirf un papers se gin-ti jinki section range verified
-           hai (getSections se 2+ sections milein); range na mile to
-           gin-ti nahi — kam ginna, galat ginne se behtar. YCT mein
-           subject kind se, CDS/NDA mein paper ke subject se. 0 ho to
-           pill dikhta hi nahi. */
-        function bmSecPillHtml(n) {
-          if (!n) return "";
-          return '<span class="er-bm-pill">' + TB_ICONS.bookmark + '<span class="num">' + n + '</span> बुकमार्क</span>';
-        }
-        function bmCountInSection(items, secName) {
-          var m = bmLoad(), n = 0;
-          (items || []).forEach(function (it) {
-            var t = it.c || it;
-            var arr = m[t.id];
-            if (!arr || !arr.length) return;
-            var secs = getSections(t);
-            if (!secs || !secs.length) return;
-            if (secs.length === 1 && secs[0].name === "Test") return; // section pata nahi (mixed paper) — gin-ti nahi
-            var sec = null;
-            secs.forEach(function (s) { if (s.name === secName) sec = s; });
-            if (!sec) return;
-            arr.forEach(function (qi) { if (qi >= sec.from && qi <= sec.to) n++; });
-          });
-          return n;
-        }
-        function bmCountYctSubject(items, kind) {
-          var m = bmLoad(), n = 0;
-          (items || []).forEach(function (it) {
-            var t = it.c || it;
-            var arr = m[t.id];
-            if (!arr || !arr.length) return;
-            var ch = yctChapterOfId(t.id);
-            if (!ch || ch.kind !== kind) return;
-            n += arr.length;
-          });
-          return n;
-        }
-        function bmCountPaperSubject(items, subj) {
-          var m = bmLoad(), n = 0;
-          (items || []).forEach(function (it) {
-            var t = it.c || it;
-            var arr = m[t.id];
-            if (!arr || !arr.length) return;
-            if (paperSubjectName(t.id) !== subj) return;
-            n += arr.length;
-          });
-          return n;
-        }
-      function bmBadgeHtml(c) {
-        var n = c && c.id ? (bmLoad()[c.id] || []).length : 0;
-        if (!n) return "";
-        return '<button class="bm-badge" type="button" data-bm-drill="' + esc(c.id) + '" title="बुकमार्क किए सवालों की प्रैक्टिस करें">' + TB_ICONS.bookmark + '<span><span class="num">' + n + '</span> बुकमार्क</span></button>';
-      }
+      function bmBadgeHtml(c) { return ""; }
       /* "मेरे बुकमार्क" card mein ek paper ke bookmark section-wise
          ginti — sirf verified multi-section paper mein (index entry ki
          sparse questions array ki length se verify hota hai, paper load
@@ -4428,47 +4382,21 @@
          1->2->4->8->16 din, uske baad sawal notebook se hat jata hai
          (seekha hua). Home par card + per-paper / aaj-due drill
          (retryOnly — history me nahi jati). */
-      function mistLoad() {
-        try { var s = JSON.parse(localStorage.getItem("erMistakes") || "null"); return (s && typeof s === "object" && !Array.isArray(s)) ? s : {}; } catch (e) { return {}; }
-      }
-      function mistSave(m) { try { localStorage.setItem("erMistakes", JSON.stringify(m)); } catch (e) {} }
-      function recordMistakes(t, r) {
-        if (!t || !t.questions || !r || !r.answers) return;
-        var m = mistLoad(), now = Date.now(), DAY = 86400000, changed = false;
-        t.questions.forEach(function (q, i) {
-          if (!q || q.del || q.unv) return;
-          var k = bmKey(t, i);
-          if (!k.pid || typeof k.qi !== "number" || k.qi < 0) return;
-          var ans = r.answers[i];
-          if (ans === -1 || ans == null) return;
-          var paper = m[k.pid] || (m[k.pid] = {});
-          var e = paper[k.qi];
-          if (ans !== q.a) {
-            paper[k.qi] = { n: (e && e.n ? e.n : 0) + 1, gap: 1, due: now + DAY, last: now, why: (e && e.why) || "" };
-            changed = true;
-          } else if (e) {
-            var gap = (e.gap || 1) * 2;
-            if (gap >= 32) delete paper[k.qi];
-            else paper[k.qi] = { n: e.n || 1, gap: gap, due: now + gap * DAY, last: now, why: e.why || "" };
-            changed = true;
-          }
-          if (!Object.keys(paper).length) delete m[k.pid];
+      function mistLoad() { return {}; }
+      function mistSave(m) {
+        erLoadProgressTools(function (ok) {
+          if (ok && window.mistSave !== mistSaveStub) window.mistSave(m);
         });
-        if (!changed) return;
-        var all = [];
-        Object.keys(m).forEach(function (pid) { Object.keys(m[pid]).forEach(function (qi) { all.push([(m[pid][qi] && m[pid][qi].last) || 0, pid, qi]); }); });
-        if (all.length > 2000) {
-          all.sort(function (a, b) { return a[0] - b[0]; });
-          all.slice(0, all.length - 2000).forEach(function (x) { delete m[x[1]][x[2]]; if (!Object.keys(m[x[1]]).length) delete m[x[1]]; });
-        }
-        mistSave(m);
       }
-      function mistCounts() {
-        var m = mistLoad(), now = Date.now(), total = 0, due = 0;
-        Object.keys(m).forEach(function (pid) { Object.keys(m[pid]).forEach(function (qi) { total++; if (((m[pid][qi] || {}).due || 0) <= now) due++; }); });
-        return { total: total, due: due, map: m };
+      var mistSaveStub = mistSave;
+      function recordMistakes(t, r) {
+        erLoadProgressTools(function (ok) {
+          if (ok && window.recordMistakes !== recordMistakesStub)
+            window.recordMistakes(t, r);
+        });
       }
-
+      var recordMistakesStub = recordMistakes;
+      function mistCounts() { return { total: 0, due: 0, map: {} }; }
       /* मेरी संदेह सूची (12 Dec 2026): Report से नोट किए सवाल पहले
          सिर्फ़ attempt/progress के अंदर बंद रहते थे — कहीं दिखते
          नहीं थे, copy भी नहीं होते थे। अब सारी रिपोर्ट एक सूची
@@ -4476,100 +4404,40 @@
          ठीक हो जाए तो हटाओ। सिर्फ़ अपना data, कहीं भेजा नहीं
          जाता — copy करके भेजना छात्र के हाथ में है। */
       var ER_REPORTS = 1;
-      function reportsList() {
-        var byKey = {}, out = [];
-        function add(testId, name, qi, reason, at, hasAttempt) {
-          qi = parseInt(qi, 10);
-          if (!testId || !(qi >= 0) || !reason) return;
-          var k = testId + "|" + qi;
-          if (byKey[k]) { if (hasAttempt) byKey[k].hasAttempt = true; return; }
-          var cat = findCat(testId);
-          var e = { testId: testId, name: (cat && cat.name) || name || testId,
-            qi: qi, reason: String(reason), at: at || 0, hasAttempt: !!hasAttempt };
-          byKey[k] = e; out.push(e);
-        }
-        (attempts || []).forEach(function (r) {
-          if (!r || !r.reports) return;
-          Object.keys(r.reports).forEach(function (qi) {
-            add(r.testId, r.name, qi, r.reports[qi], r.attemptedAt, true);
-          });
-        });
-        var map = {};
-        try { map = loadProgressMap() || {}; } catch (e) { map = {}; }
-        Object.keys(map).forEach(function (testId) {
-          var p = map[testId];
-          if (!p || !p.reports) return;
-          Object.keys(p.reports).forEach(function (qi) {
-            add(testId, p.name, qi, p.reports[qi], p.updatedAt, false);
-          });
-        });
-        out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
-        return out;
-      }
+      function reportsList() { return []; }
       function reportsRemove(testId, qi) {
-        var changed = false;
-        (attempts || []).forEach(function (r) {
-          if (r && r.testId === testId && r.reports &&
-              Object.prototype.hasOwnProperty.call(r.reports, qi)) {
-            delete r.reports[qi]; changed = true;
+        erLoadProgressTools(function (ok) {
+          if (ok && window.reportsRemove !== reportsRemoveStub) {
+            window.reportsRemove(testId, qi); renderHome();
           }
         });
-        if (changed) storeAttempts();
-        var map = loadProgressMap();
-        if (map[testId] && map[testId].reports &&
-            Object.prototype.hasOwnProperty.call(map[testId].reports, qi)) {
-          delete map[testId].reports[qi];
-          storeProgressMap(map); changed = true;
-        }
-        return changed;
+        return false;
       }
+      var reportsRemoveStub = reportsRemove;
       function reportsClearAll() {
-        reportsList().forEach(function (e) { reportsRemove(e.testId, e.qi); });
-      }
-      function reportsCopyText() {
-        var list = reportsList();
-        var lines = ["ExamRankers — मेरी संदेह सूची (" + list.length + " सवाल)"];
-        list.forEach(function (e, n) {
-          lines.push((n + 1) + ". " + e.name + " — प्रश्न " + (e.qi + 1) +
-            " — कारण: " + e.reason + " [" + e.testId + "]");
+        erLoadProgressTools(function (ok) {
+          if (ok && window.reportsClearAll !== reportsClearAllStub) {
+            window.reportsClearAll(); renderHome();
+          }
         });
-        return lines.join("\n");
       }
+      var reportsClearAllStub = reportsClearAll;
+      function reportsCopyText() { return ""; }
       function reportsCopy(btn) {
-        var text = reportsCopyText();
-        function done(ok) {
-          var st = document.getElementById("er-reports-status");
-          if (st) st.textContent = ok ? "सूची copy हो गई ✓ — अब जहाँ चाहो भेज दो।"
-            : "Copy नहीं हुआ — सूची ऊपर से खुद चुनकर copy करो।";
-          if (btn && ok) btn.textContent = "Copy हो गया ✓";
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { done(true); },
-            function () { done(false); });
-          return;
-        }
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select();
-          var ok = document.execCommand("copy");
-          document.body.removeChild(ta); done(!!ok);
-        } catch (e) { done(false); }
-      }
-      function reportsOpen(testId, qi) {
-        var r = null;
-        (attempts || []).forEach(function (a) {
-          if (!r && a && a.testId === testId && a.reports &&
-              Object.prototype.hasOwnProperty.call(a.reports, qi)) r = a;
+        erLoadProgressTools(function (ok) {
+          if (ok && window.reportsCopy !== reportsCopyStub)
+            window.reportsCopy(btn);
         });
-        if (!r) return false;
-        ensureTestData(testId, function (ok) {
-          if (!ok) return;
-          var t = getTest(testId);
-          if (t && t.questions && t.questions[qi]) openSolutions(r, t, qi);
+      }
+      var reportsCopyStub = reportsCopy;
+      function reportsOpen(testId, qi) {
+        erLoadProgressTools(function (ok) {
+          if (ok && window.reportsOpen !== reportsOpenStub)
+            window.reportsOpen(testId, qi);
         });
         return true;
       }
+      var reportsOpenStub = reportsOpen;
       /* Speed split (13 Dec 2026): galti-notebook (kaaran, drill),
          dhyaan timer, lakshya form, roz-quiz state aur custom/
          syllabus sahayak assets/home-study.js mein hain — bulawa
@@ -4622,21 +4490,14 @@
          stub ki jagah le leta hai). */
       var erFlash = null;
       function bmClearPaper(pid) {
-        var m = bmLoad();
-        delete m[pid];
-        bmSave(m);
-        renderHome();
+        erLoadProgressTools(function (ok) {
+          if (ok && window.bmClearPaper !== bmClearPaperStub)
+            window.bmClearPaper(pid);
+        });
       }
+      var bmClearPaperStub = bmClearPaper;
 
-      function secTestBtnHtml(examKey, secName, sec) {
-        var list = SECTION_DATA[examKey];
-        if (!list || list.length < 2 || !sec) return "";
-        var ok = false;
-        list.forEach(function (s) { if (s[0] === secName) ok = true; });
-        if (!ok) return "";
-        return '<div class="sec-test-row"><button class="btn btn-primary" type="button" data-sec-test="' + examKey + '|' + esc(secName).replace(/"/g, "&quot;") + '">▶ ' + esc(secName) + ' सेक्शन टेस्ट दो — <span class="num">' + erFmt(sec[1]) + '</span> सवाल</button>' +
-          '<span class="sec-test-note">सिर्फ़ अभ्यास।</span></div>';
-      }
+      function secTestBtnHtml(examKey, secName, sec) { return ""; }
 
       function erFlashStart(pid) {
         erLoadTools(function (ok) { if (ok) erFlashStart(pid); });
