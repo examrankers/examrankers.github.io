@@ -27,7 +27,13 @@
         if (ER_PRACTICE_LOADED) { cb(true); return; }
         if (ER_PRACTICE_LOADING) { ER_PRACTICE_LOADING.push(cb); return; }
         ER_PRACTICE_LOADING = [cb];
+        var cssReady = false, mainOk = null;
+        erLoadTestCss(function () {
+          cssReady = true;
+          if (mainOk !== null) done(mainOk);
+        });
         function done(ok) {
+          if (ok && !cssReady) { mainOk = ok; return; }
           if (ok) {
             ER_PRACTICE_LOADED = true;
             try {
@@ -210,6 +216,28 @@
           if (typeof applyHomeSearch === "function") applyHomeSearch();
         });
       }
+      /* Speed (13 Dec 2026): test/practice/tools screen ki CSS
+         assets/test.css mein hai — pehla page halka khulta hai,
+         test khulne se pehle ye file pakki load hoti hai. */
+      var ER_TESTCSS_LOADED = false, ER_TESTCSS_LOADING = null;
+      function erLoadTestCss(cb) {
+        if (ER_TESTCSS_LOADED) { cb(true); return; }
+        if (ER_TESTCSS_LOADING) { ER_TESTCSS_LOADING.push(cb); return; }
+        ER_TESTCSS_LOADING = [cb];
+        var l = document.createElement("link");
+        l.rel = "stylesheet"; l.href = "assets/test.css";
+        l.onload = function () {
+          ER_TESTCSS_LOADED = true;
+          var q = ER_TESTCSS_LOADING; ER_TESTCSS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        l.onerror = function () {
+          /* CSS na aaye to bhi test ruke nahi — agli baar phir koshish */
+          var q = ER_TESTCSS_LOADING; ER_TESTCSS_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        document.head.appendChild(l);
+      }
       var ER_SHARED_LOADED = false, ER_SHARED_LOADING = null;
       function erLoadPlayerShared(cb) {
         if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
@@ -218,13 +246,16 @@
         if (ER_SHARED_LOADED) { cb(true); return; }
         if (ER_SHARED_LOADING) { ER_SHARED_LOADING.push(cb); return; }
         ER_SHARED_LOADING = [cb];
+        erLoadTestCss(function () {});
         var s = document.createElement("script");
         s.src = "assets/player-shared.js";
         s.async = true;
         s.onload = function () {
-          ER_SHARED_LOADED = true;
-          var q = ER_SHARED_LOADING; ER_SHARED_LOADING = null;
-          q.forEach(function (f) { f(true); });
+          erLoadTestCss(function () {
+            ER_SHARED_LOADED = true;
+            var q = ER_SHARED_LOADING; ER_SHARED_LOADING = null;
+            q.forEach(function (f) { f(true); });
+          });
         };
         s.onerror = function () {
           var q = ER_SHARED_LOADING; ER_SHARED_LOADING = null;
