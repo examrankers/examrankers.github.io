@@ -81,6 +81,46 @@
       /* Speed split (13 Dec 2026): test/tools ke saajha helper
          assets/player-shared.js mein hain — test ya tools khulne par
          woh file pehle load hoti hai, pehla page halka khulta hai. */
+      /* Speed split (13 Dec 2026): 'Meri padhai' card builder
+         assets/home-study.js mein hain — homepage render ke baad
+         lazy load hokar slot mein bharte hain, pehla page halka
+         khulta hai. Load fail ho to slot khaali rehta hai, baaki
+         page bilkul waisa hi chalta hai. */
+      var ER_STUDY_LOADED = false, ER_STUDY_LOADING = null;
+      function erLoadHomeStudy(cb) {
+        if (ER_STUDY_LOADED) { cb(true); return; }
+        if (ER_STUDY_LOADING) { ER_STUDY_LOADING.push(cb); return; }
+        ER_STUDY_LOADING = [cb];
+        var s = document.createElement("script");
+        s.src = "assets/home-study.js";
+        s.async = true;
+        s.onload = function () {
+          ER_STUDY_LOADED = true;
+          var q = ER_STUDY_LOADING; ER_STUDY_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        s.onerror = function () {
+          var q = ER_STUDY_LOADING; ER_STUDY_LOADING = null;
+          q.forEach(function (f) { f(false); });
+        };
+        document.head.appendChild(s);
+      }
+      function erFillHomeStudy() {
+        if (!document.getElementById("er-study-slot")) return;
+        erLoadHomeStudy(function (ok) {
+          if (!ok) return;
+          var slot = document.getElementById("er-study-slot");
+          if (!slot) return;
+          slot.outerHTML = erStudyHtml([
+            ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + dailyQuizHtml()],
+            ["er-study-progress", "प्रगति और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml()],
+            ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
+          ]);
+          /* khoj/filter laga ho to naya section bhi usi niyam se
+             chhupe/dikhe jaise baaki home hisse */
+          if (typeof applyHomeSearch === "function") applyHomeSearch();
+        });
+      }
       var ER_SHARED_LOADED = false, ER_SHARED_LOADING = null;
       function erLoadPlayerShared(cb) {
         if (ER_SHARED_LOADED) { cb(true); return; }
@@ -390,7 +430,11 @@
       }
       var CATEGORIES = erBuildCategories(TB_INDEX);
       TB_INDEX = null;
-      var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"repeatedTotal":56,"newTests":21,"exams":[{"key":"ntpc","title":"RRB NTPC CBT-1","file":"rrb-ntpc.html","papers":108,"years":{"2026":4,"2025":104},"totalQ":10800,"effQ":10800,"qpp":"100","minutes":90,"neg":"1/3","sections":[["गणित",30],["रीज़निंग",30],["सामान्य जागरूकता",40]],"note":"","repeated":8,"mock":"pyqntpc-an-mock1","rep":null},{"key":"ycthin","title":"सामान्य विज्ञान (हिंदी)","file":"yct-hindi.html","papers":121,"years":{"2026":121},"totalQ":10973,"effQ":10973,"qpp":"28 / 77 / 78 / 80 / 81 / 83 / 84 / 86 / 87 / 89 / 90 / 91 / 92 / 93 / 94 / 95 / 96 / 97 / 98 / 99","minutes":90,"neg":"1/3","sections":[["भौतिकी",1822],["रसायन विज्ञान",1925],["जीव विज्ञान",2002],["कंप्यूटर",680],["पर्यावरण",502],["सामान्य ज्ञान",4042]],"note":"","repeated":0,"mock":null,"rep":null},{"key":"bookshin","title":"कंप्यूटर + SSC + UP GK (हिंदी)","file":"books-hindi.html","rep":null,"papers":147,"years":{},"totalQ":12684,"effQ":12684,"qpp":"11–104","minutes":"11–100","neg":"−1/3 / −1/4","sections":[["कंप्यूटर",6553],["SSC Selection Post",1604],["SSC CHSL Tier-I",1703],["SSC MTS/Havaldar",1530],["उत्तर प्रदेश सामान्य ज्ञान",1294]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"ycteng","title":"English Tests — Science, GK, Maths, RPF","file":"yct-english.html","rep":null,"papers":254,"years":{},"totalQ":21749,"effQ":21749,"qpp":"1–100","minutes":"1–100","neg":"−1/3","sections":[["Physics",2300],["Chemistry",2185],["Biology",2000],["Computer",739],["Environment",588],["General Knowledge",5491],["Mathematics",6646],["RPF Constable Practice",1800]],"repeated":0,"mock":null,"note":"Subject → Chapter → Part"},{"key":"reasoning","title":"तर्कशक्ति","file":"reasoning.html","rep":null,"papers":71,"years":{},"totalQ":5988,"effQ":5988,"qpp":"2–100","minutes":"10–60","neg":"−1/4","sections":[["सामान्य बुद्धिमत्ता एवं तर्कशक्ति",5988]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"pcsgs","title":"सामान्य अध्ययन (PCS)","file":"pcs-gs.html","rep":null,"papers":419,"years":{},"totalQ":25580,"effQ":25580,"qpp":"1–100","minutes":"1–100","neg":"−1/3","sections":[["सामान्य विज्ञान एवं प्रौद्योगिकी (PCS)",4910],["भारतीय संविधान एवं राजव्यवस्था (PCS)",2940],["भारतीय अर्थव्यवस्था, कृषि एवं जनसांख्यिकी (PCS)",1306],["भारतीय संविधान एवं राजव्यवस्था (UPSC)",1329],["भारत एवं विश्व का भूगोल",4568],["प्राचीन एवं मध्यकालीन भारत का इतिहास",3081],["आधुनिक भारत एवं राष्ट्रीय आंदोलन",3259],["भारतीय अर्थव्यवस्था एवं सामाजिक विकास (UPSC)",1542],["सामान्य विज्ञान एवं प्रौद्योगिकी (UPSC)",1665],["पर्यावरण एवं पारिस्थितिकी",980]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"secctl","title":"Section Controller","file":"section-controller.html","rep":null,"papers":15,"years":{},"totalQ":1500,"effQ":1500,"qpp":"100","minutes":"100","neg":"−1/3","sections":[["Section Controller Practice",1500]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"railsubj","title":"रेलवे विषयवार टेस्ट","file":"railway-subject.html","rep":null,"papers":84,"years":{},"totalQ":6851,"effQ":6851,"qpp":"4–100","minutes":"4–120","neg":"−1/3","sections":[["NTPC तर्कशक्ति",2087],["JE Mechanical Stage-II",1054],["ECG Technician",1931],["Health & Malaria Inspector",1719],["ALP Basic Science & Engineering",60]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"upsi","title":"UP Police SI","file":"up-police-si.html","rep":null,"papers":203,"years":{},"totalQ":7471,"effQ":7471,"qpp":"25–50","minutes":"25–50","neg":"−1/4","sections":[["मूल विधि",1944],["सामान्य ज्ञान एवं संविधान",1733],["मानसिक अभिरुचि एवं तर्कशक्ति",1882],["संख्यात्मक एवं मानसिक योग्यता",1912]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"lekhpal","title":"लेखपाल","file":"lekhpal.html","rep":null,"papers":24,"years":{},"totalQ":2251,"effQ":2251,"qpp":"59–100","minutes":"59–100","neg":"−1/4","sections":[["लेखपाल मुख्य परीक्षा",2251]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"mppsc","title":"MPPSC","file":"mppsc.html","rep":null,"papers":13,"years":{},"totalQ":1008,"effQ":1008,"qpp":"34–100","minutes":"34–100","neg":"−2/3","sections":[["मध्य प्रदेश सामान्य अध्ययन",1008]],"repeated":0,"mock":null,"note":"विषय → अध्याय → भाग"},{"key":"alp","title":"RRB ALP CBT-1","file":"rrb-alp.html","papers":45,"years":{"2026":9,"2025":11,"2024":15,"2018":10},"totalQ":3369,"effQ":3369,"qpp":"75 (एक पेपर 69 सवाल)","minutes":60,"neg":"1/3","sections":[["गणित",20],["रीज़निंग",25],["सामान्य विज्ञान",20],["सामान्य जागरूकता",10]],"note":"","repeated":0,"mock":"pyq2026-an-mock1","rep":null},{"key":"cgl","title":"SSC CGL Tier 1","file":"ssc-cgl.html","papers":39,"years":{"2025":3,"2024":36},"totalQ":3900,"effQ":3900,"qpp":"100","minutes":60,"neg":"0.5","sections":[["सामान्य जागरूकता",25],["रीज़निंग",25],["मात्रात्मक योग्यता",25],["अंग्रेज़ी",25]],"note":"","repeated":2,"mock":"pyqcgl-an-mock1","rep":null},{"key":"chsl","title":"SSC CHSL Tier 1","file":"ssc-chsl.html","papers":39,"years":{"2025":3,"2024":36},"totalQ":3900,"effQ":3900,"qpp":"100","minutes":60,"neg":"0.5","sections":[["सामान्य जागरूकता",25],["रीज़निंग",25],["मात्रात्मक योग्यता",25],["अंग्रेज़ी",25]],"note":"","repeated":9,"mock":"pyqchsl-an-mock1","rep":null},{"key":"gd","title":"SSC GD Constable","file":"ssc-gd.html","papers":29,"years":{"2025":2,"2024":27},"totalQ":2320,"effQ":2320,"qpp":"80","minutes":60,"neg":"0.25","sections":[["रीज़निंग",20],["सामान्य ज्ञान",20],["गणित",20],["अंग्रेज़ी/हिंदी",20]],"note":"","repeated":33,"mock":"pyqgd-an-mock1","rep":"pyqgd-an-rep1"},{"key":"mts","title":"SSC MTS","file":"ssc-mts.html","papers":29,"years":{"2024":3,"2023":26},"totalQ":2610,"effQ":2610,"qpp":"90","minutes":90,"neg":"1 (Session II)","sections":[["संख्यात्मक योग्यता",20],["रीज़निंग",20],["सामान्य जागरूकता",25],["अंग्रेज़ी",25]],"note":"2 सत्र","repeated":1,"mock":"pyqmts-an-mock1","rep":null},{"key":"technician","title":"RRB Technician","file":"rrb-technician.html","papers":27,"years":{"2024":27},"totalQ":2700,"effQ":2700,"qpp":"100","minutes":90,"neg":"1/3","sections":[["गणित",25],["रीज़निंग",25],["सामान्य विज्ञान",40],["सामान्य जागरूकता",10]],"note":"","repeated":2,"mock":"pyqtechnician-an-mock1","rep":null},{"key":"rlypractice","title":"Railway Practice","file":"railway-practice.html","papers":12,"years":{},"totalQ":600,"effQ":600,"qpp":"50","minutes":45,"neg":"1/3","sections":[["Maths",50],["Reasoning",50],["GK/GS",50],["General Science",50]],"note":"","repeated":0,"mock":null,"rep":null},{"key":"afcat","title":"AFCAT","file":"afcat.html","papers":24,"years":{"2025":18,"2024":6},"totalQ":2400,"effQ":2400,"qpp":"100","minutes":120,"neg":"1","sections":[["सामान्य जागरूकता",25],["वर्बल",25],["संख्यात्मक योग्यता",18],["रीज़निंग",32]],"note":"","repeated":7,"mock":"pyqafcat-an-mock1","rep":null},{"key":"je","title":"RRB JE CBT-1","file":"rrb-je.html","papers":17,"years":{"2024":9,"2019":8},"totalQ":1700,"effQ":1700,"qpp":"100","minutes":90,"neg":"1/3","sections":[["गणित",30],["रीज़निंग",25],["सामान्य जागरूकता",15],["सामान्य विज्ञान",30]],"note":"","repeated":0,"mock":"pyqrrbje-an-mock1","rep":null},{"key":"rpfsi","title":"RPF SI","file":"rpf-si.html","papers":15,"years":{"2024":15},"totalQ":1800,"effQ":1800,"qpp":"120","minutes":90,"neg":"1/3","sections":[["अंकगणित",35],["रीज़निंग",35],["सामान्य जागरूकता",50]],"note":"","repeated":0,"mock":"pyqrpfsi-an-mock1","rep":null},{"key":"bpsc","title":"BPSC CCE Prelims","file":"bpsc.html","papers":13,"years":{"2025":1,"2024":1,"2023":2,"2022":1,"2021":1,"2019":1,"2018":2,"2017":1,"2015":1,"2011":1,"2008":1},"totalQ":1950,"effQ":1950,"qpp":"150","minutes":120,"neg":"नहीं है (नए पेपर में 1/3)","sections":[["सामान्य अध्ययन",150]],"note":"एक ही पेपर — 150 सवाल सामान्य अध्ययन के।","repeated":0,"mock":"pyqbpsc-an-mock1","rep":null},{"key":"cds","title":"CDS","file":"cds.html","papers":12,"years":{"2025":6,"2024":6},"totalQ":1360,"effQ":1360,"qpp":"120 / 120 / 100 (अलग पेपर)","minutes":120,"neg":"0.28","sections":[["अंग्रेज़ी",120],["सामान्य ज्ञान",120],["गणित",100]],"note":"तीन अलग पेपर — हर विषय का अपना पेपर।","repeated":0,"mock":"pyqcds-an-eng-mock1","rep":null},{"key":"ibpspo","title":"IBPS PO","file":"ibps-po.html","papers":11,"years":{"2025":4,"2024":7},"totalQ":1165,"effQ":1165,"qpp":"100 (Prelims; Mains 110/155)","minutes":60,"neg":"0.25","sections":[["अंग्रेज़ी",30],["मात्रात्मक योग्यता",35],["रीज़निंग",35]],"note":"Prelims + Mains","repeated":0,"mock":"pyqibpspo-an-mock1","rep":null},{"key":"nda","title":"NDA","file":"nda.html","papers":8,"years":{"2025":4,"2024":4},"totalQ":1080,"effQ":1080,"qpp":"120 / 150 (अलग पेपर)","minutes":150,"neg":"1.33","sections":[["गणित",120],["GAT",150]],"note":"दो अलग पेपर — गणित और GAT।","repeated":0,"mock":"pyqnda-an-maths-mock1","rep":null},{"key":"agniveer","title":"Agniveer Army GD","file":"agniveer.html","papers":6,"years":{"2025":3,"2024":3},"totalQ":300,"effQ":300,"qpp":"50","minutes":60,"neg":"0.5","sections":[["सामान्य ज्ञान",15],["विज्ञान",15],["गणित",15],["रीज़निंग",5]],"note":"","repeated":0,"mock":"pyqagniveer-an-mock1","rep":null},{"key":"ibps","title":"IBPS Clerk Prelims","file":"ibps-clerk.html","papers":3,"years":{"2025":3},"totalQ":300,"effQ":300,"qpp":"100","minutes":60,"neg":"0.25","sections":[["अंग्रेज़ी",30],["मात्रात्मक योग्यता",35],["रीज़निंग",35]],"note":"","repeated":0,"mock":"pyqibps-an-mock1","rep":null},{"key":"groupd","title":"RRB Group D","file":"rrb-groupd.html","papers":3,"years":{"2025":3},"totalQ":300,"effQ":300,"qpp":"100","minutes":90,"neg":"1/3","sections":[["गणित",25],["रीज़निंग",30],["सामान्य विज्ञान",25],["सामान्य जागरूकता",20]],"note":"","repeated":0,"mock":"pyqgroupd-an-mock1","rep":null}]};
+      /* PYQ_ANALYSIS poora data ab assets/player-shared.js mein hai
+         (13 Dec 2026 speed split): woh sirf PYQ bank/analysis views
+         mein chahiye, jo test/tools ke saath lazy load hote hain.
+         Home ke section breakup ke liye sirf ye chhota map yahan hai. */
+      var PYQ_SECTIONS = {"ntpc":[["गणित",30],["रीज़निंग",30],["सामान्य जागरूकता",40]],"ycthin":[["भौतिकी",1822],["रसायन विज्ञान",1925],["जीव विज्ञान",2002],["कंप्यूटर",680],["पर्यावरण",502],["सामान्य ज्ञान",4042]],"bookshin":[["कंप्यूटर",6553],["SSC Selection Post",1604],["SSC CHSL Tier-I",1703],["SSC MTS/Havaldar",1530],["उत्तर प्रदेश सामान्य ज्ञान",1294]],"ycteng":[["Physics",2300],["Chemistry",2185],["Biology",2000],["Computer",739],["Environment",588],["General Knowledge",5491],["Mathematics",6646],["RPF Constable Practice",1800]],"reasoning":[["सामान्य बुद्धिमत्ता एवं तर्कशक्ति",5988]],"pcsgs":[["सामान्य विज्ञान एवं प्रौद्योगिकी (PCS)",4910],["भारतीय संविधान एवं राजव्यवस्था (PCS)",2940],["भारतीय अर्थव्यवस्था, कृषि एवं जनसांख्यिकी (PCS)",1306],["भारतीय संविधान एवं राजव्यवस्था (UPSC)",1329],["भारत एवं विश्व का भूगोल",4568],["प्राचीन एवं मध्यकालीन भारत का इतिहास",3081],["आधुनिक भारत एवं राष्ट्रीय आंदोलन",3259],["भारतीय अर्थव्यवस्था एवं सामाजिक विकास (UPSC)",1542],["सामान्य विज्ञान एवं प्रौद्योगिकी (UPSC)",1665],["पर्यावरण एवं पारिस्थितिकी",980]],"secctl":[["Section Controller Practice",1500]],"railsubj":[["NTPC तर्कशक्ति",2087],["JE Mechanical Stage-II",1054],["ECG Technician",1931],["Health & Malaria Inspector",1719],["ALP Basic Science & Engineering",60]],"upsi":[["मूल विधि",1944],["सामान्य ज्ञान एवं संविधान",1733],["मानसिक अभिरुचि एवं तर्कशक्ति",1882],["संख्यात्मक एवं मानसिक योग्यता",1912]],"lekhpal":[["लेखपाल मुख्य परीक्षा",2251]],"mppsc":[["मध्य प्रदेश सामान्य अध्ययन",1008]],"alp":[["गणित",20],["रीज़निंग",25],["सामान्य विज्ञान",20],["सामान्य जागरूकता",10]],"cgl":[["सामान्य जागरूकता",25],["रीज़निंग",25],["मात्रात्मक योग्यता",25],["अंग्रेज़ी",25]],"chsl":[["सामान्य जागरूकता",25],["रीज़निंग",25],["मात्रात्मक योग्यता",25],["अंग्रेज़ी",25]],"gd":[["रीज़निंग",20],["सामान्य ज्ञान",20],["गणित",20],["अंग्रेज़ी/हिंदी",20]],"mts":[["संख्यात्मक योग्यता",20],["रीज़निंग",20],["सामान्य जागरूकता",25],["अंग्रेज़ी",25]],"technician":[["गणित",25],["रीज़निंग",25],["सामान्य विज्ञान",40],["सामान्य जागरूकता",10]],"rlypractice":[["Maths",50],["Reasoning",50],["GK/GS",50],["General Science",50]],"afcat":[["सामान्य जागरूकता",25],["वर्बल",25],["संख्यात्मक योग्यता",18],["रीज़निंग",32]],"je":[["गणित",30],["रीज़निंग",25],["सामान्य जागरूकता",15],["सामान्य विज्ञान",30]],"rpfsi":[["अंकगणित",35],["रीज़निंग",35],["सामान्य जागरूकता",50]],"bpsc":[["सामान्य अध्ययन",150]],"cds":[["अंग्रेज़ी",120],["सामान्य ज्ञान",120],["गणित",100]],"ibpspo":[["अंग्रेज़ी",30],["मात्रात्मक योग्यता",35],["रीज़निंग",35]],"nda":[["गणित",120],["GAT",150]],"agniveer":[["सामान्य ज्ञान",15],["विज्ञान",15],["गणित",15],["रीज़निंग",5]],"ibps":[["अंग्रेज़ी",30],["मात्रात्मक योग्यता",35],["रीज़निंग",35]],"groupd":[["गणित",25],["रीज़निंग",30],["सामान्य विज्ञान",25],["सामान्य जागरूकता",20]]};
 
       function findCat(testId) {
         for (var i = 0; i < CATEGORIES.length; i++) {
@@ -1972,17 +2016,6 @@
         return { done: n, total: total,
           pct: total ? Math.round(n * 100 / total) : 0 };
       }
-      function notesCardHtml() {
-        var p = erNotesProgress();
-        var line = p.done
-          ? '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
-            '<span class="num">' + p.done + ' / ' + p.total + '</span> नोट</p>'
-          : '<p>गणित, तर्कशक्ति, English, विज्ञान, कंप्यूटर और संविधान के छोटे नोट — टेस्ट से पहले दोहराओ।</p>';
-        return '<section class="tb-card" id="er-notes-card" aria-label="सूत्र और शॉर्ट नोट्स">' +
-          '<h2>सूत्र और शॉर्ट नोट्स</h2>' + line +
-          '<p><button class="btn btn-primary" type="button" data-notes-open>नोट्स खोलो</button></p>' +
-          '</section>';
-      }
       function erVocabDoneLoad() {
         try {
           var s = JSON.parse(localStorage.getItem("erVocabDone") || "null");
@@ -2007,66 +2040,6 @@
          ek hi section ki tile mein. Tile wahi purane data-*-open
          handler se wahi abhyaas page kholti hai; sthiti sirf
          user ke apne local data se hai, nakli data NAHI. */
-      var ER_HUB = 1;
-      function erHubHist(key) {
-        try {
-          var s = JSON.parse(localStorage.getItem(key) || "[]");
-          return Array.isArray(s) ? s : [];
-        } catch (e) { return []; }
-      }
-      function erHubStatus(kind, key, sub) {
-        if (kind === "vocab") {
-          var p = erVocabProgress();
-          return p.done
-            ? '<span class="num">' + p.pct + '%</span> याद · <span class="num">' +
-              p.done + " / " + p.total + "</span> शब्द"
-            : sub;
-        }
-        var hist = erHubHist(key);
-        if (!hist.length) return sub;
-        var last = hist[0] || {};
-        var tail = "";
-        if (kind === "type" && last.wpm != null)
-          tail = ' · पिछली गति <span class="num">' + last.wpm + "</span> WPM";
-        else if (kind === "drill" && last.score != null)
-          tail = ' · पिछला स्कोर <span class="num">' + last.score +
-            " / " + last.total + "</span>";
-        else if (last.score != null)
-          tail = ' · पिछला स्कोर <span class="num">' + last.score + "</span> सही";
-        return '<span class="num">' + hist.length + "</span> अभ्यास पूरे" + tail;
-      }
-      function practiceHubHtml() {
-        var tiles = [
-          ["गणित प्रश्न अभ्यास (Maths)", "निर्देशांक ज्यामिति, प्रायिकता, घातांक, ज्यामिति", "data-math-open", "er-math-card", "score", "erMathHist"],
-          ["तर्कशक्ति अभ्यास (Reasoning)", "कैलेंडर-घड़ी, पासा, वेन आरेख, बैठक", "data-reason-open", "er-reason-card", "score", "erReasonHist"],
-          ["सामान्य ज्ञान अभ्यास (GK)", "राज्य-राजधानी, योजनाएँ, विश्व GK", "data-gk-open", "er-gk-card", "score", "erGkHist"],
-          ["विज्ञान अभ्यास (Science)", "भौतिकी, मात्रक, धातु, ऊर्जा", "data-sci-open", "er-sci-card", "score", "erSciHist"],
-          ["हिंदी व्याकरण अभ्यास (Hindi)", "क्रिया-काल, वाक्य भेद, विराम चिह्न", "data-hin-open", "er-hin-card", "score", "erHinHist"],
-          ["English व्याकरण अभ्यास (Grammar)", "पर्यायवाची, विलोम, वर्तनी, अनुच्छेद", "data-gram-open", "er-gram-card", "score", "erGramHist"],
-          ["शब्दावली (Vocabulary)", "English शब्द, हिंदी अर्थ", "data-vocab-open", "er-vocab-card", "vocab", ""],
-          ["कंप्यूटर अभ्यास (Computer)", "मेमोरी, Windows, क्लाउड-AI, प्रोग्रामिंग", "data-comp-open", "er-comp-card", "score", "erCompHist"],
-          ["टाइपिंग अभ्यास (Typing)", "गति और शुद्धता", "data-type-open", "er-type-card", "type", "erTypeHist"],
-          ["गणित गति अभ्यास", "तेज़ गणना, समय के साथ", "data-drill-open", "er-drill-card", "drill", "erDrillHist"],
-          ["आँकड़ा-विश्लेषण अभ्यास (Data Interpretation)", "तालिका, स्तंभ, वृत्त, रेखा आलेख", "data-di-open", "er-di-card", "score", "erDiHist"]
-        ];
-        var totalDone = 0;
-        tiles.forEach(function (t) {
-          if (t[5]) totalDone += erHubHist(t[5]).length;
-        });
-        var sub = totalDone
-          ? 'कुल <span class="num">' + totalDone + "</span> अभ्यास पूरे — आगे बढ़ो"
-          : "एक अभ्यास चुनो";
-        return '<section class="tb-card" id="er-hub-card" aria-label="अभ्यास केंद्र">' +
-          "<h2>अभ्यास केंद्र</h2>" +
-          '<p class="card-sub">' + sub + "</p>" +
-          '<div class="er-hub-grid">' +
-          tiles.map(function (t) {
-            return '<button class="er-hub-tile" type="button" id="' + t[3] +
-              '" ' + t[2] + "><b>" + t[0] + "</b><span>" +
-              erHubStatus(t[4], t[5], t[1]) + "</span></button>";
-          }).join("") +
-          "</div></section>";
-      }
       /* मेरी पढ़ाई (12 Dec 2026): homepage card 3 samoohon mein.
          Jo samooh khaali ho (naye user ke paas pragati/galti/
          bookmark nahi) woh samooh aur uska chip dono nahi dikhte —
@@ -2148,23 +2121,6 @@
           }
         }
         if (typeof applyHomeSearch === "function") applyHomeSearch();
-      }
-      function favTestsHtml() {
-        var ids = erFavLoad().filter(function (id) { return findCat(id); });
-        if (!ids.length) return "";
-        var rows = ids.map(function (id) {
-          var c = findCat(id);
-          return '<div class="er-fav-row" data-er-fav-row="' + esc(id) + '">' +
-            '<div class="er-fav-row-main"><b>' + esc(c.name) + '</b><br>' +
-            '<span class="er-fav-row-meta"><span class="num">' + c.questions.length + '</span> सवाल · ' +
-            '<span class="num">' + (c.minutes || 10) + '</span> मिनट</span></div>' +
-            '<div class="er-fav-row-actions">' + erFavBtnHtml(id) +
-            '<button class="btn btn-primary" type="button" data-start="' + esc(id) + '">शुरू करें</button>' +
-            "</div></div>";
-        }).join("");
-        return '<section class="tb-card" id="er-fav-card" data-home-extra aria-label="मेरे पसंदीदा टेस्ट">' +
-          '<h2>मेरे पसंदीदा टेस्ट — <span class="num">' + ids.length + '</span></h2>' +
-          rows + "</section>";
       }
       function applyHomeSearch() {
         var input = document.getElementById("header-search");
@@ -3827,11 +3783,7 @@
           '<div id="test-sections"></div>' +
           '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
           erPopularHtml +
-          (openExamKey ? "" : erStudyHtml([
-            ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + dailyQuizHtml()],
-            ["er-study-progress", "प्रगति और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml()],
-            ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
-          ])) +
+          (openExamKey ? "" : '<div id="er-study-slot" data-home-extra></div>') +
           erHowHtml +
           erWhyHtml +
           erFaqHtml +
@@ -3897,6 +3849,7 @@
         document.getElementById("no-results-clear").addEventListener("click", function () { clearHomeSearch(true); });
         erSfBind();
         applyHomeSearch();
+        erFillHomeStudy();
 
         window.scrollTo(0, 0);
       }
@@ -5219,6 +5172,7 @@
          verified exams mein SECTION_DATA, baaki mein exam pattern. */
       function bankSectionsForKey(key) {
         if (SECTION_DATA[key]) return SECTION_DATA[key].map(function (s) { return [s[0], s[1]]; });
+        if (PYQ_SECTIONS[key]) return PYQ_SECTIONS[key];
         var ex = pyqBankExam(key);
         return ex ? (ex.sections || []) : [];
       }
@@ -5920,54 +5874,6 @@
         });
         return true;
       }
-      function reportsHtml() {
-        var list = reportsList();
-        if (!list.length) return "";
-        var rows = list.map(function (e) {
-          var when = e.at ? new Date(e.at).toLocaleDateString("hi-IN") : "";
-          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
-            '<div style="min-width:200px;flex:1;"><b>' + esc(e.name) + '</b><br>' +
-            '<span style="color:var(--muted);">प्रश्न <span class="num">' + (e.qi + 1) + '</span> · ' +
-            esc(e.reason) + (when ? ' · <span class="num">' + esc(when) + '</span>' : '') + '</span></div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            (e.hasAttempt
-              ? '<button class="btn btn-primary" type="button" data-report-open="' + esc(e.testId) + '|' + e.qi + '">सवाल खोलो</button>'
-              : '<button class="btn btn-primary" type="button" data-resume="' + esc(e.testId) + '">टेस्ट जारी रखो</button>') +
-            '<button class="outline-cyan-btn" type="button" data-report-remove="' + esc(e.testId) + '|' + e.qi + '">हटाएँ</button>' +
-            '</div></div>';
-        }).join("");
-        return '<section class="tb-card" id="er-reports-card" aria-label="मेरी संदेह सूची">' +
-          '<h2>⚠️ मेरी संदेह सूची — <span class="num">' + list.length + '</span> सवाल</h2>' +
-          '<p>Report किए सवाल यहाँ रहते हैं। सूची copy करके भेज सकते हो; ठीक हो जाए तो हटाओ।</p>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">' +
-          '<button class="btn btn-primary" type="button" data-report-copy="1">सूची copy करो</button>' +
-          '<button class="outline-cyan-btn" type="button" data-report-clear="1">सब हटाएँ</button></div>' +
-          '<p id="er-reports-status" aria-live="polite" style="margin:0 0 4px;color:var(--muted);"></p>' +
-          rows + '</section>';
-      }
-      function mistakesHtml() {
-        var c = mistCounts(), m = c.map;
-        if (!c.total) return "";
-        var now = Date.now();
-        var ids = Object.keys(m).filter(function (pid) { return Object.keys(m[pid]).length; });
-        ids.sort(function (a, b) { return Object.keys(m[b]).length - Object.keys(m[a]).length; });
-        var rows = ids.map(function (pid) {
-          var cat = findCat(pid);
-          var qidx = Object.keys(m[pid]).map(function (x) { return +x; }).sort(function (a, b) { return a - b; });
-          var dueN = qidx.filter(function (qi) { return ((m[pid][qi] || {}).due || 0) <= now; }).length;
-          var nums = qidx.slice(0, 30).map(function (qi) { return qi + 1; }).join(", ") + (qidx.length > 30 ? " …" : "");
-          var tagSel = mistWhyTagHtml(pid, qidx, m);
-          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
-            '<div style="min-width:200px;flex:1;"><b>' + esc(cat ? cat.name : pid) + '</b><br><span style="color:var(--muted);"><span class="num">' + qidx.length + '</span> गलत सवाल · प्रश्न <span class="num">' + esc(nums) + '</span>' + (dueN ? ' · <b>आज रिवीजन: <span class="num">' + dueN + '</span></b>' : '') + '</span></div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-mist-drill="' + esc(pid) + '">फिर से करें</button>' +
-            '<button class="outline-cyan-btn" type="button" data-mist-clear="' + esc(pid) + '">हटाएँ</button></div>' + tagSel + '</div>';
-        }).join("");
-        return '<section class="tb-card" id="er-mistakes-card" aria-label="मेरी गलती नोटबुक">' +
-          '<h2>📓 मेरी गलती नोटबुक — <span class="num">' + c.total + '</span> सवाल</h2>' +
-          '<p>गलत सवाल यहाँ सहेज जाते हैं।</p>' +
-          (c.due ? '<div style="margin:10px 0;"><button class="btn btn-primary" type="button" data-mist-due="1">आज का रिवीजन शुरू करें (<span class="num">' + Math.min(c.due, 50) + '</span> सवाल)</button></div>' : '<p style="color:var(--muted);">आज रिवीजन नहीं है।</p>') +
-          mistWhyHtml(m) + rows + '</section>';
-      }
       /* Galti ka Karan (11 Dec 2026): galat sawal ka kaaran tag karo —
          concept / ganana / galat padha / samay / andaaza. Summary se
          pata chalta hai sabse zyada galti kahan hoti hai, aur kaaran
@@ -5982,64 +5888,6 @@
       function mistWhyLabel(code) {
         for (var i = 0; i < ER_MIST_WHY.length; i++) if (ER_MIST_WHY[i][0] === code) return ER_MIST_WHY[i][1];
         return "";
-      }
-      function mistWhyCounts(m) {
-        var counts = {}, untagged = 0, tagged = 0;
-        Object.keys(m).forEach(function (pid) {
-          Object.keys(m[pid]).forEach(function (qi) {
-            var w = (m[pid][qi] || {}).why || "";
-            if (mistWhyLabel(w)) { counts[w] = (counts[w] || 0) + 1; tagged++; }
-            else untagged++;
-          });
-        });
-        return { counts: counts, tagged: tagged, untagged: untagged };
-      }
-      function mistWhyHtml(m) {
-        var s = mistWhyCounts(m);
-        var head = '<div data-mist-why-summary="1" style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;">' +
-          '<b>🧭 गलती का कारण</b>';
-        if (!s.tagged) {
-          return head + '<p style="color:var(--muted);margin:6px 0 0;">नीचे हर सवाल के सामने कारण चुनो — जानकारी नहीं थी, गणना की गलती, सवाल गलत पढ़ा, समय की कमी या अंदाज़ा। कारण पता चलेगा तो सुधार भी सही जगह होगा।</p></div>';
-        }
-        var top = null;
-        ER_MIST_WHY.forEach(function (w) {
-          if (s.counts[w[0]] && (!top || s.counts[w[0]] > s.counts[top[0]])) top = w;
-        });
-        var bars = ER_MIST_WHY.map(function (w) {
-          var n = s.counts[w[0]] || 0;
-          if (!n) return "";
-          var pct = Math.round(n * 100 / s.tagged);
-          return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;">' +
-            '<span style="min-width:190px;flex:1;">' + esc(w[1]) + ' — <b class="num">' + n + '</b> (<span class="num">' + pct + '%</span>)</span>' +
-            '<span aria-hidden="true" style="flex:2;min-width:120px;height:10px;border-radius:6px;background:var(--line);overflow:hidden;"><span style="display:block;height:100%;width:' + pct + '%;background:var(--tb-cyan,#0891b2);"></span></span>' +
-            '<button class="outline-cyan-btn" type="button" data-mist-why-drill="' + w[0] + '">ये सवाल फिर से करें</button></div>';
-        }).join("");
-        return head + bars +
-          (top ? '<p style="margin:10px 0 0;">सबसे ज़्यादा गलती: <b>' + esc(top[1]) + '</b>। ' + esc(top[2]) + '</p>' : '') +
-          (s.untagged ? '<p style="color:var(--muted);margin:6px 0 0;"><span class="num">' + s.untagged + '</span> सवालों का कारण अभी नहीं चुना — नीचे से चुनो।</p>' : '') +
-          '</div>';
-      }
-      function mistWhyTagHtml(pid, qidx, m) {
-        var sorted = qidx.slice().sort(function (a, b) {
-          var wa = mistWhyLabel((m[pid][a] || {}).why || "") ? 1 : 0;
-          var wb = mistWhyLabel((m[pid][b] || {}).why || "") ? 1 : 0;
-          return wa - wb || a - b;
-        });
-        var show = sorted.slice(0, 8);
-        var opts = function (cur) {
-          return '<option value="">कारण चुनें…</option>' + ER_MIST_WHY.map(function (w) {
-            return '<option value="' + w[0] + '"' + (cur === w[0] ? ' selected' : '') + '>' + esc(w[1]) + '</option>';
-          }).join("");
-        };
-        return '<div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
-          show.map(function (qi) {
-            var cur = (m[pid][qi] || {}).why || "";
-            return '<label style="display:inline-flex;gap:6px;align-items:center;">प्रश्न <span class="num">' + (qi + 1) + '</span>' +
-              '<select data-mist-why="' + esc(pid) + '|' + qi + '" aria-label="प्रश्न ' + (qi + 1) + ' की गलती का कारण" style="max-width:220px;padding:6px;border:1px solid var(--line);border-radius:8px;background:inherit;color:inherit;">' +
-              opts(cur) + '</select></label>';
-          }).join("") +
-          (sorted.length > show.length ? '<span style="color:var(--muted);align-self:center;">और <span class="num">' + (sorted.length - show.length) + '</span> सवाल — ये चुनने के बाद अगले दिखेंगे।</span>' : '') +
-          '</div>';
       }
       function mistWhySet(pid, qi, why) {
         var m = mistLoad();
@@ -6239,56 +6087,6 @@
         if (st.id) { clearInterval(st.id); st.id = null; }
         erFocusPaint();
       }
-      function focusHtml() {
-        var st = erFocusState();
-        if (st.running) st.remain = Math.max(0, (st.endAt - Date.now()) / 1000);
-        var today = erFocusToday();
-        return '<section class="tb-card" id="er-focus-card" aria-label="ध्यान टाइमर">' +
-          '<h2>⏱️ ध्यान टाइमर</h2>' +
-          
-          '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
-          '<span id="er-focus-time" class="num" role="timer" aria-label="बचा हुआ समय" style="font-size:32px;font-weight:700;">' + erFocusFmt(st.remain) + '</span>' +
-          '<button class="outline-cyan-btn" type="button" data-focus-min="25">25 मिनट</button>' +
-          '<button class="outline-cyan-btn" type="button" data-focus-min="50">50 मिनट</button>' +
-          '<button class="btn btn-primary" type="button" id="er-focus-toggle" data-focus-toggle="1">' + (st.running ? "⏸️ रोकें" : "▶️ शुरू करें") + '</button>' +
-          '<button class="outline-cyan-btn" type="button" data-focus-reset="1">रीसेट</button></div>' +
-          '<p id="er-focus-msg" aria-live="polite" style="margin:8px 0 0;">' + (st.done ? "🎉 समय पूरा! 5 मिनट आराम करो।" : "") + '</p>' +
-          '<p id="er-focus-today" style="margin:4px 0 0;color:var(--muted);">' + (today.sessions ? ("आज ध्यान: " + Math.floor(today.sec / 60) + " मिनट · " + today.sessions + " round पूरे") : "") + '</p></section>';
-      }
-      function goalHtml() {
-        var g = goalLoad();
-        if (!g) {
-          var pre = window.__erGoalEdit || {};
-          return '<section class="tb-card" id="er-goal-card" aria-label="मेरा लक्ष्य">' +
-            '<h2>🎯 मेरा लक्ष्य</h2>' +
-            
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;">' +
-            '<label style="flex:2;min-width:160px;">परीक्षा का नाम<br><input id="er-goal-name" type="text" maxlength="60" placeholder="जैसे SSC CGL" value="' + esc(pre.name || "") + '" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;"></label>' +
-            '<label style="flex:1;min-width:150px;">परीक्षा की तारीख़<br><input id="er-goal-date" type="date" value="' + esc(pre.date || "") + '" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;"></label>' +
-            '<label style="flex:1;min-width:130px;">रोज़ के सवाल<br><input id="er-goal-daily" type="number" min="10" max="500" step="10" value="' + (pre.daily || 50) + '" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;"></label>' +
-            '<button class="btn btn-primary" type="button" data-goal-save="1">लक्ष्य तय करें</button></div>' +
-            '<p id="er-goal-err" style="color:#c0392b;margin:6px 0 0;" hidden></p></section>';
-        }
-        var today = new Date(); today.setHours(0, 0, 0, 0);
-        var exam = new Date(g.date + "T00:00:00");
-        var days = Math.round((exam.getTime() - today.getTime()) / 86400000);
-        var daily = Math.max(10, Math.min(500, parseInt(g.daily, 10) || 50));
-        var done = goalTodayQ();
-        var pct = Math.min(100, Math.round(done.q * 100 / daily));
-        var when = days > 1 ? ('<b><span class="num">' + days + '</span> दिन बचे हैं</b>') :
-          days === 1 ? '<b>कल परीक्षा है!</b>' :
-          days === 0 ? '<b>आज ही परीक्षा है — शुभकामनाएँ!</b>' :
-          '<b>परीक्षा की तारीख़ निकल गई</b> — नई तारीख़ तय करो।';
-        return '<section class="tb-card" id="er-goal-card" aria-label="मेरा लक्ष्य">' +
-          '<h2>🎯 मेरा लक्ष्य — ' + esc(g.name || "मेरी परीक्षा") + '</h2>' +
-          '<p>' + when + ' <span style="color:var(--muted);">(तारीख़: <span class="num">' + esc(g.date) + '</span>)</span></p>' +
-          '<p>आज का लक्ष्य: <b><span class="num">' + done.q + '</span> / <span class="num">' + daily + '</span> सवाल</b>' +
-          (done.tests ? ' · आज <span class="num">' + done.tests + '</span> टेस्ट दिए' : '') +
-          (pct >= 100 ? ' · <b>आज का लक्ष्य पूरा! 🎉</b>' : ' · <span class="num">' + Math.max(0, daily - done.q) + '</span> सवाल और') + '</p>' +
-          '<div role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="आज के लक्ष्य की प्रगति" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0;"><div style="height:100%;width:' + pct + '%;background:var(--accent,#0e7490);border-radius:6px;"></div></div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="outline-cyan-btn" type="button" data-goal-edit="1">लक्ष्य बदलें</button>' +
-          '<button class="outline-cyan-btn" type="button" data-goal-clear="1">हटाएँ</button></div></section>';
-      }
       function goalSetFromForm() {
         var nameEl = document.getElementById("er-goal-name");
         var dateEl = document.getElementById("er-goal-date");
@@ -6308,98 +6106,9 @@
       /* Saptahik Pragati (11 Dec 2026): pichle 7 din ki apni pragati.
          Sirf apne attempts se — dusre students ka koi data nahi.
          Pichle 7 din me koi attempt na ho to card nahi dikhta. */
-      function erWeeklyStats(fromMs, toMs) {
-        var st = { tests: 0, q: 0, correct: 0, time: 0 };
-        (attempts || []).forEach(function (r) {
-          if (!r || !(r.attemptedAt >= fromMs && r.attemptedAt < toMs)) return;
-          st.tests++;
-          var c = (typeof r.correct === "number") ? r.correct : 0;
-          var w = (typeof r.wrong === "number") ? r.wrong : 0;
-          if (c + w > 0) { st.q += c + w; st.correct += c; }
-          else if (r.answers) { r.answers.forEach(function (a) { if (typeof a === "number" && a >= 0) st.q++; }); }
-          if (typeof r.timeUsed === "number" && r.timeUsed > 0) st.time += r.timeUsed;
-        });
-        return st;
-      }
 
       /* 28-din heatmap + accuracy trend (11 Dec 2026): sirf apne
          attempts se — dusro ka data nahi. */
-      function erHeatmapHtml(todayMs) {
-        var dayMs = 86400000;
-        var start28 = todayMs - 27 * dayMs;
-        var cells = [], active = 0, best = 0, maxQ = 1, per = [];
-        for (var i = 0; i < 28; i++) {
-          var s = erWeeklyStats(start28 + i * dayMs, start28 + (i + 1) * dayMs);
-          per.push(s.q);
-          if (s.q > 0) active++;
-          if (s.q > best) best = s.q;
-          if (s.q > maxQ) maxQ = s.q;
-        }
-        if (!active) return "";
-        var months = ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"];
-        for (var j = 0; j < 28; j++) {
-          var d = new Date(start28 + j * dayMs);
-          var label = d.getDate() + " " + months[d.getMonth()] + ": " + per[j] + " सवाल";
-          var alpha = per[j] ? (0.25 + 0.75 * per[j] / maxQ).toFixed(2) : "0";
-          var bg = per[j] ? "background:var(--accent,#0e7490);opacity:" + alpha + ";"
-                          : "background:var(--line);opacity:.55;";
-          cells.push('<div data-heat-cell="1" title="' + label + '" aria-label="' + label +
-            '" style="width:16px;height:16px;border-radius:4px;' + bg + '"></div>');
-        }
-        var weeks = [];
-        for (var w = 3; w >= 0; w--) {
-          var ws = erWeeklyStats(todayMs - (w * 7 + 6) * dayMs, todayMs + dayMs - w * 7 * dayMs);
-          weeks.push(ws.q ? Math.round(ws.correct * 100 / ws.q) + "%" : "—");
-        }
-        return '<div id="er-heatmap" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px;">' +
-          '<p style="margin:0 0 8px;"><b>पिछले 28 दिन</b> · <span class="num">' + active +
-          '</span> दिन पढ़ाई · सबसे अच्छा दिन: <span class="num">' + best + '</span> सवाल</p>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:4px;max-width:300px;" aria-label="पिछले 28 दिन की पढ़ाई">' +
-          cells.join("") + '</div>' +
-          '<p style="margin:10px 0 0;color:var(--muted);">Accuracy trend (4 हफ़्ते): <b class="num">' +
-          weeks.join(" → ") + '</b></p></div>';
-      }
-      function weeklyHtml() {
-        var today = new Date(); today.setHours(0, 0, 0, 0);
-        var dayMs = 86400000;
-        var start = today.getTime() - 6 * dayMs;
-        var cur = erWeeklyStats(start, today.getTime() + dayMs);
-        if (!cur.tests && !erWeeklyStats(today.getTime() - 27 * dayMs, today.getTime() + dayMs).tests) return "";
-        var prev = erWeeklyStats(start - 7 * dayMs, start);
-        var acc = cur.q ? Math.round(cur.correct * 100 / cur.q) : 0;
-        var days = ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"];
-        var perDay = [], maxQ = 1;
-        for (var i = 0; i < 7; i++) {
-          var d0 = start + i * dayMs;
-          var s = erWeeklyStats(d0, d0 + dayMs);
-          perDay.push({ label: i === 6 ? "आज" : days[new Date(d0).getDay()], q: s.q });
-          if (s.q > maxQ) maxQ = s.q;
-        }
-        var bars = perDay.map(function (d) {
-          var h = d.q ? Math.max(8, Math.round(d.q * 56 / maxQ)) : 3;
-          return '<div style="flex:1;text-align:center;min-width:0;">' +
-            '<div class="num" style="font-size:12px;font-weight:700;">' + d.q + '</div>' +
-            '<div role="img" aria-label="' + d.label + ': ' + d.q + ' सवाल" style="height:' + h + 'px;margin:4px auto 4px;width:70%;max-width:34px;border-radius:5px 5px 0 0;background:' + (d.q ? "var(--accent,#0e7490)" : "var(--line)") + ';"></div>' +
-            '<div style="font-size:12px;color:var(--muted);">' + d.label + '</div></div>';
-        }).join("");
-        var cmp = "";
-        if (prev.tests) {
-          var diff = cur.q - prev.q;
-          cmp = diff > 0 ? ' · पिछले हफ़्ते से <b><span class="num">' + diff + '</span> सवाल ज़्यादा</b> 🎉'
-            : diff < 0 ? ' · पिछले हफ़्ते से <span class="num">' + (-diff) + '</span> सवाल कम — आज थोड़ा और अभ्यास करो'
-            : ' · पिछले हफ़्ते के बराबर सवाल';
-        }
-        var timeTxt = cur.time >= 3600 ? (Math.floor(cur.time / 3600) + " घंटे " + Math.round((cur.time % 3600) / 60) + " मिनट")
-          : Math.max(1, Math.round(cur.time / 60)) + " मिनट";
-        return '<section class="tb-card" id="er-weekly-card" aria-label="पिछले 7 दिन की प्रगति">' +
-          '<h2>📈 पिछले 7 दिन की प्रगति</h2>' +
-          '<p><b><span class="num">' + cur.tests + '</span> टेस्ट</b> · <b><span class="num">' + cur.q + '</span> सवाल</b> · Accuracy <b><span class="num">' + acc + '%</span></b>' +
-          (cur.time ? ' · कुल समय <b>' + timeTxt + '</b>' : '') + cmp + '</p>' +
-          '<div style="display:flex;align-items:end;gap:6px;margin-top:10px;">' + bars + '</div>' +
-          erHeatmapHtml(today.getTime()) +
-          '<p style="margin-top:12px"><button class="btn btn-primary" '
-          + 'type="button" data-dash-open>मेरी प्रगति देखो</button></p></section>';
-      }
 
       /* Speed split 4 (12 Dec 2026): फ्लैशकार्ड, बुकमार्क
          ड्रिल, सेक्शन टेस्ट aur आज का क्विज़ ka bhaari code ab
@@ -6411,27 +6120,6 @@
          function bulate hain (load ke baad asli function
          stub ki jagah le leta hai). */
       var erFlash = null;
-      function bookmarksHtml() {
-        var m = bmLoad();
-        var ids = Object.keys(m).filter(function (pid) { return m[pid] && m[pid].length; });
-        if (!ids.length) return "";
-        var total = 0;
-        ids.forEach(function (pid) { total += m[pid].length; });
-        var rows = ids.map(function (pid) {
-          var cat = findCat(pid);
-          var nums = m[pid].map(function (qi) { return qi + 1; }).join(", ");
-          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
-            '<div style="min-width:200px;flex:1;"><b>' + esc(cat ? cat.name : pid) + '</b><br><span style="color:var(--muted);"><span class="num">' + m[pid].length + '</span> सवाल · प्रश्न <span class="num">' + esc(nums) + '</span></span>' + bmPaperSecCountsHtml(cat, m[pid]) + '</div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-bm-drill="' + esc(pid) + '">फिर से करें</button>' +
-            '<button class="outline-cyan-btn" type="button" data-bm-flash="' + esc(pid) + '">🃏 फ्लैशकार्ड</button>' +
-            '<button class="outline-cyan-btn" type="button" data-bm-clear="' + esc(pid) + '">हटाएँ</button></div></div>';
-        }).join("");
-        return '<section class="tb-card" id="er-bookmarks-card" data-home-extra aria-label="मेरे बुकमार्क">' +
-          '<h2>मेरे बुकमार्क — <span class="num">' + total + '</span> सवाल</h2>' +
-          
-          (ids.length > 1 ? '<div style="margin:0 0 6px;"><button class="outline-cyan-btn" type="button" data-bm-flash="">🃏 सभी फ्लैशकार्ड (<span class="num">' + total + '</span>)</button></div>' : '') +
-          rows + '</section>';
-      }
       function bmClearPaper(pid) {
         var m = bmLoad();
         delete m[pid];
@@ -6519,23 +6207,6 @@
         s.done = done; s.last = key; s.streak = streak;
         dailyQuizSave(s);
       }
-      function dailyQuizHtml() {
-        var pick = dailyQuizPick();
-        if (!pick) return "";
-        var cat = findCat(pick.paperId);
-        var s = dailyQuizState();
-        var today = s.done && s.done[pick.key];
-        var streak = (s.streak || 0);
-        var statusLine = today
-          ? '<p>आज का क्विज़ पूरा ✓ — <span class="num">' + today.correct + '/' + today.total + '</span> सही' + (streak >= 2 ? ' · लगातार <span class="num">' + streak + '</span> दिन की स्ट्रीक' : '') + '</p>'
-          : (streak >= 2 ? '<p>स्ट्रीक: <span class="num">' + streak + '</span> दिन</p>' : '');
-        return '<section class="tb-card" id="er-daily-card" data-home-extra aria-label="आज का क्विज़">' +
-          '<h2>आज का क्विज़ — ' + dailyQuizDateLabel(pick.key) + '</h2>' +
-          '<p><span class="num">10</span> सवाल · <span class="num">10</span> मिनट · <b>' + esc(cat ? cat.name : "") + '</b></p>' +
-          statusLine +
-          '<p><button class="btn btn-primary" type="button" data-daily>' + (today ? "फिर से खेलें" : "आज का क्विज़ शुरू करें") + '</button></p>' +
-          '</section>';
-      }
       function erFlashStart(pid) {
         erLoadTools(function (ok) { if (ok) erFlashStart(pid); });
       }
@@ -6612,17 +6283,6 @@
         });
         return order.map(function (s) { return map[s]; });
       }
-      function customCardHtml() {
-        if (!CATEGORIES.length) return "";
-        return '<section class="tb-card" id="er-custom-card" aria-label="अपना टेस्ट खुद बनाओ">' +
-          '<h2>अपना टेस्ट खुद बनाओ</h2>' +
-          '<p>परीक्षा या विषय चुनो, सवाल और समय तय करो — टेस्ट तुम्हारे हिसाब से बनेगा।</p>' +
-          '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-custom-open>टेस्ट बनाओ</button>' +
-          '<button class="btn btn-ghost" type="button" data-plan-open>अध्ययन योजना</button>' +
-          '<button class="btn btn-ghost" type="button" data-qs-open-page>सवाल खोजो</button>' +
-          '<button class="btn btn-ghost" type="button" data-diag-open>🎯 स्तर जाँच</button></p>' +
-          '</section>';
-      }
       function sylLoad() {
         try {
           var s = JSON.parse(localStorage.getItem("erSyllabus") || "null");
@@ -6663,20 +6323,6 @@
           '" aria-valuemin="0" aria-valuemax="100" aria-label="प्रगति ' + pct + '%">' +
           '<div style="height:100%;width:' + pct + '%;background:var(--accent,#2563eb);' +
           'border-radius:99px"></div></div>';
-      }
-      function syllabusCardHtml() {
-        if (!CATEGORIES.length || !customSubjectList().length) return "";
-        var s = sylSummary();
-        var line = (s.done || s.doing || s.revise)
-          ? '<p><b><span class="num">' + s.pct + '%</span> हो गया</b> · ' +
-            '<span class="num">' + s.done + '</span> अध्याय पूरे · ' +
-            '<span class="num">' + s.doing + '</span> चल रहे · ' +
-            '<span class="num">' + s.revise + '</span> दोहराने हैं</p>' + sylBar(s.pct)
-          : '<p>हर अध्याय पर निशान करो — क्या बाकी है, क्या हो गया, क्या दोहराना है।</p>';
-        return '<section class="tb-card" id="er-syllabus-card" aria-label="अध्याय-वार पढ़ाई प्रगति">' +
-          '<h2>अध्याय-वार पढ़ाई प्रगति</h2>' + line +
-          '<p><button class="btn btn-primary" type="button" data-syllabus-open>प्रगति देखो</button></p>' +
-          '</section>';
       }
       function diagResultHtml(r, t) { return ""; }
       /* सेक्शन टाइमर मोड (11 Dec 2026): हर सेक्शन का अलग बंधा समय —

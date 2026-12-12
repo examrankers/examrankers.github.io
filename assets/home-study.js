@@ -1,0 +1,403 @@
+/* ExamRankers home-study cards (13 Dec 2026 speed split).
+   'Meri padhai' ke card builder pehle app.js mein the aur har page
+   par parse hote the, jabki ye sirf homepage par bante hain. Ab
+   ye file homepage render ke baad lazy load hoti hai
+   (erLoadHomeStudy) aur card slot mein bhar jate hain; category
+   aur test page par ye code aata hi nahi.
+   Naya home card yahan jodo; uske click handler app.js mein hain. */
+      function notesCardHtml() {
+        var p = erNotesProgress();
+        var line = p.done
+          ? '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
+            '<span class="num">' + p.done + ' / ' + p.total + '</span> नोट</p>'
+          : '<p>गणित, तर्कशक्ति, English, विज्ञान, कंप्यूटर और संविधान के छोटे नोट — टेस्ट से पहले दोहराओ।</p>';
+        return '<section class="tb-card" id="er-notes-card" aria-label="सूत्र और शॉर्ट नोट्स">' +
+          '<h2>सूत्र और शॉर्ट नोट्स</h2>' + line +
+          '<p><button class="btn btn-primary" type="button" data-notes-open>नोट्स खोलो</button></p>' +
+          '</section>';
+      }
+      function erHubHist(key) {
+        try {
+          var s = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(s) ? s : [];
+        } catch (e) { return []; }
+      }
+      var ER_HUB = 1;
+      function erHubStatus(kind, key, sub) {
+        if (kind === "vocab") {
+          var p = erVocabProgress();
+          return p.done
+            ? '<span class="num">' + p.pct + '%</span> याद · <span class="num">' +
+              p.done + " / " + p.total + "</span> शब्द"
+            : sub;
+        }
+        var hist = erHubHist(key);
+        if (!hist.length) return sub;
+        var last = hist[0] || {};
+        var tail = "";
+        if (kind === "type" && last.wpm != null)
+          tail = ' · पिछली गति <span class="num">' + last.wpm + "</span> WPM";
+        else if (kind === "drill" && last.score != null)
+          tail = ' · पिछला स्कोर <span class="num">' + last.score +
+            " / " + last.total + "</span>";
+        else if (last.score != null)
+          tail = ' · पिछला स्कोर <span class="num">' + last.score + "</span> सही";
+        return '<span class="num">' + hist.length + "</span> अभ्यास पूरे" + tail;
+      }
+      function practiceHubHtml() {
+        var tiles = [
+          ["गणित प्रश्न अभ्यास (Maths)", "निर्देशांक ज्यामिति, प्रायिकता, घातांक, ज्यामिति", "data-math-open", "er-math-card", "score", "erMathHist"],
+          ["तर्कशक्ति अभ्यास (Reasoning)", "कैलेंडर-घड़ी, पासा, वेन आरेख, बैठक", "data-reason-open", "er-reason-card", "score", "erReasonHist"],
+          ["सामान्य ज्ञान अभ्यास (GK)", "राज्य-राजधानी, योजनाएँ, विश्व GK", "data-gk-open", "er-gk-card", "score", "erGkHist"],
+          ["विज्ञान अभ्यास (Science)", "भौतिकी, मात्रक, धातु, ऊर्जा", "data-sci-open", "er-sci-card", "score", "erSciHist"],
+          ["हिंदी व्याकरण अभ्यास (Hindi)", "क्रिया-काल, वाक्य भेद, विराम चिह्न", "data-hin-open", "er-hin-card", "score", "erHinHist"],
+          ["English व्याकरण अभ्यास (Grammar)", "पर्यायवाची, विलोम, वर्तनी, अनुच्छेद", "data-gram-open", "er-gram-card", "score", "erGramHist"],
+          ["शब्दावली (Vocabulary)", "English शब्द, हिंदी अर्थ", "data-vocab-open", "er-vocab-card", "vocab", ""],
+          ["कंप्यूटर अभ्यास (Computer)", "मेमोरी, Windows, क्लाउड-AI, प्रोग्रामिंग", "data-comp-open", "er-comp-card", "score", "erCompHist"],
+          ["टाइपिंग अभ्यास (Typing)", "गति और शुद्धता", "data-type-open", "er-type-card", "type", "erTypeHist"],
+          ["गणित गति अभ्यास", "तेज़ गणना, समय के साथ", "data-drill-open", "er-drill-card", "drill", "erDrillHist"],
+          ["आँकड़ा-विश्लेषण अभ्यास (Data Interpretation)", "तालिका, स्तंभ, वृत्त, रेखा आलेख", "data-di-open", "er-di-card", "score", "erDiHist"]
+        ];
+        var totalDone = 0;
+        tiles.forEach(function (t) {
+          if (t[5]) totalDone += erHubHist(t[5]).length;
+        });
+        var sub = totalDone
+          ? 'कुल <span class="num">' + totalDone + "</span> अभ्यास पूरे — आगे बढ़ो"
+          : "एक अभ्यास चुनो";
+        return '<section class="tb-card" id="er-hub-card" aria-label="अभ्यास केंद्र">' +
+          "<h2>अभ्यास केंद्र</h2>" +
+          '<p class="card-sub">' + sub + "</p>" +
+          '<div class="er-hub-grid">' +
+          tiles.map(function (t) {
+            return '<button class="er-hub-tile" type="button" id="' + t[3] +
+              '" ' + t[2] + "><b>" + t[0] + "</b><span>" +
+              erHubStatus(t[4], t[5], t[1]) + "</span></button>";
+          }).join("") +
+          "</div></section>";
+      }
+      function favTestsHtml() {
+        var ids = erFavLoad().filter(function (id) { return findCat(id); });
+        if (!ids.length) return "";
+        var rows = ids.map(function (id) {
+          var c = findCat(id);
+          return '<div class="er-fav-row" data-er-fav-row="' + esc(id) + '">' +
+            '<div class="er-fav-row-main"><b>' + esc(c.name) + '</b><br>' +
+            '<span class="er-fav-row-meta"><span class="num">' + c.questions.length + '</span> सवाल · ' +
+            '<span class="num">' + (c.minutes || 10) + '</span> मिनट</span></div>' +
+            '<div class="er-fav-row-actions">' + erFavBtnHtml(id) +
+            '<button class="btn btn-primary" type="button" data-start="' + esc(id) + '">शुरू करें</button>' +
+            "</div></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-fav-card" data-home-extra aria-label="मेरे पसंदीदा टेस्ट">' +
+          '<h2>मेरे पसंदीदा टेस्ट — <span class="num">' + ids.length + '</span></h2>' +
+          rows + "</section>";
+      }
+      function reportsHtml() {
+        var list = reportsList();
+        if (!list.length) return "";
+        var rows = list.map(function (e) {
+          var when = e.at ? new Date(e.at).toLocaleDateString("hi-IN") : "";
+          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
+            '<div style="min-width:200px;flex:1;"><b>' + esc(e.name) + '</b><br>' +
+            '<span style="color:var(--muted);">प्रश्न <span class="num">' + (e.qi + 1) + '</span> · ' +
+            esc(e.reason) + (when ? ' · <span class="num">' + esc(when) + '</span>' : '') + '</span></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            (e.hasAttempt
+              ? '<button class="btn btn-primary" type="button" data-report-open="' + esc(e.testId) + '|' + e.qi + '">सवाल खोलो</button>'
+              : '<button class="btn btn-primary" type="button" data-resume="' + esc(e.testId) + '">टेस्ट जारी रखो</button>') +
+            '<button class="outline-cyan-btn" type="button" data-report-remove="' + esc(e.testId) + '|' + e.qi + '">हटाएँ</button>' +
+            '</div></div>';
+        }).join("");
+        return '<section class="tb-card" id="er-reports-card" aria-label="मेरी संदेह सूची">' +
+          '<h2>⚠️ मेरी संदेह सूची — <span class="num">' + list.length + '</span> सवाल</h2>' +
+          '<p>Report किए सवाल यहाँ रहते हैं। सूची copy करके भेज सकते हो; ठीक हो जाए तो हटाओ।</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">' +
+          '<button class="btn btn-primary" type="button" data-report-copy="1">सूची copy करो</button>' +
+          '<button class="outline-cyan-btn" type="button" data-report-clear="1">सब हटाएँ</button></div>' +
+          '<p id="er-reports-status" aria-live="polite" style="margin:0 0 4px;color:var(--muted);"></p>' +
+          rows + '</section>';
+      }
+      function mistakesHtml() {
+        var c = mistCounts(), m = c.map;
+        if (!c.total) return "";
+        var now = Date.now();
+        var ids = Object.keys(m).filter(function (pid) { return Object.keys(m[pid]).length; });
+        ids.sort(function (a, b) { return Object.keys(m[b]).length - Object.keys(m[a]).length; });
+        var rows = ids.map(function (pid) {
+          var cat = findCat(pid);
+          var qidx = Object.keys(m[pid]).map(function (x) { return +x; }).sort(function (a, b) { return a - b; });
+          var dueN = qidx.filter(function (qi) { return ((m[pid][qi] || {}).due || 0) <= now; }).length;
+          var nums = qidx.slice(0, 30).map(function (qi) { return qi + 1; }).join(", ") + (qidx.length > 30 ? " …" : "");
+          var tagSel = mistWhyTagHtml(pid, qidx, m);
+          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
+            '<div style="min-width:200px;flex:1;"><b>' + esc(cat ? cat.name : pid) + '</b><br><span style="color:var(--muted);"><span class="num">' + qidx.length + '</span> गलत सवाल · प्रश्न <span class="num">' + esc(nums) + '</span>' + (dueN ? ' · <b>आज रिवीजन: <span class="num">' + dueN + '</span></b>' : '') + '</span></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-mist-drill="' + esc(pid) + '">फिर से करें</button>' +
+            '<button class="outline-cyan-btn" type="button" data-mist-clear="' + esc(pid) + '">हटाएँ</button></div>' + tagSel + '</div>';
+        }).join("");
+        return '<section class="tb-card" id="er-mistakes-card" aria-label="मेरी गलती नोटबुक">' +
+          '<h2>📓 मेरी गलती नोटबुक — <span class="num">' + c.total + '</span> सवाल</h2>' +
+          '<p>गलत सवाल यहाँ सहेज जाते हैं।</p>' +
+          (c.due ? '<div style="margin:10px 0;"><button class="btn btn-primary" type="button" data-mist-due="1">आज का रिवीजन शुरू करें (<span class="num">' + Math.min(c.due, 50) + '</span> सवाल)</button></div>' : '<p style="color:var(--muted);">आज रिवीजन नहीं है।</p>') +
+          mistWhyHtml(m) + rows + '</section>';
+      }
+      function mistWhyCounts(m) {
+        var counts = {}, untagged = 0, tagged = 0;
+        Object.keys(m).forEach(function (pid) {
+          Object.keys(m[pid]).forEach(function (qi) {
+            var w = (m[pid][qi] || {}).why || "";
+            if (mistWhyLabel(w)) { counts[w] = (counts[w] || 0) + 1; tagged++; }
+            else untagged++;
+          });
+        });
+        return { counts: counts, tagged: tagged, untagged: untagged };
+      }
+      function mistWhyHtml(m) {
+        var s = mistWhyCounts(m);
+        var head = '<div data-mist-why-summary="1" style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;">' +
+          '<b>🧭 गलती का कारण</b>';
+        if (!s.tagged) {
+          return head + '<p style="color:var(--muted);margin:6px 0 0;">नीचे हर सवाल के सामने कारण चुनो — जानकारी नहीं थी, गणना की गलती, सवाल गलत पढ़ा, समय की कमी या अंदाज़ा। कारण पता चलेगा तो सुधार भी सही जगह होगा।</p></div>';
+        }
+        var top = null;
+        ER_MIST_WHY.forEach(function (w) {
+          if (s.counts[w[0]] && (!top || s.counts[w[0]] > s.counts[top[0]])) top = w;
+        });
+        var bars = ER_MIST_WHY.map(function (w) {
+          var n = s.counts[w[0]] || 0;
+          if (!n) return "";
+          var pct = Math.round(n * 100 / s.tagged);
+          return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;">' +
+            '<span style="min-width:190px;flex:1;">' + esc(w[1]) + ' — <b class="num">' + n + '</b> (<span class="num">' + pct + '%</span>)</span>' +
+            '<span aria-hidden="true" style="flex:2;min-width:120px;height:10px;border-radius:6px;background:var(--line);overflow:hidden;"><span style="display:block;height:100%;width:' + pct + '%;background:var(--tb-cyan,#0891b2);"></span></span>' +
+            '<button class="outline-cyan-btn" type="button" data-mist-why-drill="' + w[0] + '">ये सवाल फिर से करें</button></div>';
+        }).join("");
+        return head + bars +
+          (top ? '<p style="margin:10px 0 0;">सबसे ज़्यादा गलती: <b>' + esc(top[1]) + '</b>। ' + esc(top[2]) + '</p>' : '') +
+          (s.untagged ? '<p style="color:var(--muted);margin:6px 0 0;"><span class="num">' + s.untagged + '</span> सवालों का कारण अभी नहीं चुना — नीचे से चुनो।</p>' : '') +
+          '</div>';
+      }
+      function mistWhyTagHtml(pid, qidx, m) {
+        var sorted = qidx.slice().sort(function (a, b) {
+          var wa = mistWhyLabel((m[pid][a] || {}).why || "") ? 1 : 0;
+          var wb = mistWhyLabel((m[pid][b] || {}).why || "") ? 1 : 0;
+          return wa - wb || a - b;
+        });
+        var show = sorted.slice(0, 8);
+        var opts = function (cur) {
+          return '<option value="">कारण चुनें…</option>' + ER_MIST_WHY.map(function (w) {
+            return '<option value="' + w[0] + '"' + (cur === w[0] ? ' selected' : '') + '>' + esc(w[1]) + '</option>';
+          }).join("");
+        };
+        return '<div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+          show.map(function (qi) {
+            var cur = (m[pid][qi] || {}).why || "";
+            return '<label style="display:inline-flex;gap:6px;align-items:center;">प्रश्न <span class="num">' + (qi + 1) + '</span>' +
+              '<select data-mist-why="' + esc(pid) + '|' + qi + '" aria-label="प्रश्न ' + (qi + 1) + ' की गलती का कारण" style="max-width:220px;padding:6px;border:1px solid var(--line);border-radius:8px;background:inherit;color:inherit;">' +
+              opts(cur) + '</select></label>';
+          }).join("") +
+          (sorted.length > show.length ? '<span style="color:var(--muted);align-self:center;">और <span class="num">' + (sorted.length - show.length) + '</span> सवाल — ये चुनने के बाद अगले दिखेंगे।</span>' : '') +
+          '</div>';
+      }
+      function focusHtml() {
+        var st = erFocusState();
+        if (st.running) st.remain = Math.max(0, (st.endAt - Date.now()) / 1000);
+        var today = erFocusToday();
+        return '<section class="tb-card" id="er-focus-card" aria-label="ध्यान टाइमर">' +
+          '<h2>⏱️ ध्यान टाइमर</h2>' +
+          
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
+          '<span id="er-focus-time" class="num" role="timer" aria-label="बचा हुआ समय" style="font-size:32px;font-weight:700;">' + erFocusFmt(st.remain) + '</span>' +
+          '<button class="outline-cyan-btn" type="button" data-focus-min="25">25 मिनट</button>' +
+          '<button class="outline-cyan-btn" type="button" data-focus-min="50">50 मिनट</button>' +
+          '<button class="btn btn-primary" type="button" id="er-focus-toggle" data-focus-toggle="1">' + (st.running ? "⏸️ रोकें" : "▶️ शुरू करें") + '</button>' +
+          '<button class="outline-cyan-btn" type="button" data-focus-reset="1">रीसेट</button></div>' +
+          '<p id="er-focus-msg" aria-live="polite" style="margin:8px 0 0;">' + (st.done ? "🎉 समय पूरा! 5 मिनट आराम करो।" : "") + '</p>' +
+          '<p id="er-focus-today" style="margin:4px 0 0;color:var(--muted);">' + (today.sessions ? ("आज ध्यान: " + Math.floor(today.sec / 60) + " मिनट · " + today.sessions + " round पूरे") : "") + '</p></section>';
+      }
+      function goalHtml() {
+        var g = goalLoad();
+        if (!g) {
+          var pre = window.__erGoalEdit || {};
+          return '<section class="tb-card" id="er-goal-card" aria-label="मेरा लक्ष्य">' +
+            '<h2>🎯 मेरा लक्ष्य</h2>' +
+            
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;">' +
+            '<label style="flex:2;min-width:160px;">परीक्षा का नाम<br><input id="er-goal-name" type="text" maxlength="60" placeholder="जैसे SSC CGL" value="' + esc(pre.name || "") + '" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;"></label>' +
+            '<label style="flex:1;min-width:150px;">परीक्षा की तारीख़<br><input id="er-goal-date" type="date" value="' + esc(pre.date || "") + '" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;"></label>' +
+            '<label style="flex:1;min-width:130px;">रोज़ के सवाल<br><input id="er-goal-daily" type="number" min="10" max="500" step="10" value="' + (pre.daily || 50) + '" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;"></label>' +
+            '<button class="btn btn-primary" type="button" data-goal-save="1">लक्ष्य तय करें</button></div>' +
+            '<p id="er-goal-err" style="color:#c0392b;margin:6px 0 0;" hidden></p></section>';
+        }
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var exam = new Date(g.date + "T00:00:00");
+        var days = Math.round((exam.getTime() - today.getTime()) / 86400000);
+        var daily = Math.max(10, Math.min(500, parseInt(g.daily, 10) || 50));
+        var done = goalTodayQ();
+        var pct = Math.min(100, Math.round(done.q * 100 / daily));
+        var when = days > 1 ? ('<b><span class="num">' + days + '</span> दिन बचे हैं</b>') :
+          days === 1 ? '<b>कल परीक्षा है!</b>' :
+          days === 0 ? '<b>आज ही परीक्षा है — शुभकामनाएँ!</b>' :
+          '<b>परीक्षा की तारीख़ निकल गई</b> — नई तारीख़ तय करो।';
+        return '<section class="tb-card" id="er-goal-card" aria-label="मेरा लक्ष्य">' +
+          '<h2>🎯 मेरा लक्ष्य — ' + esc(g.name || "मेरी परीक्षा") + '</h2>' +
+          '<p>' + when + ' <span style="color:var(--muted);">(तारीख़: <span class="num">' + esc(g.date) + '</span>)</span></p>' +
+          '<p>आज का लक्ष्य: <b><span class="num">' + done.q + '</span> / <span class="num">' + daily + '</span> सवाल</b>' +
+          (done.tests ? ' · आज <span class="num">' + done.tests + '</span> टेस्ट दिए' : '') +
+          (pct >= 100 ? ' · <b>आज का लक्ष्य पूरा! 🎉</b>' : ' · <span class="num">' + Math.max(0, daily - done.q) + '</span> सवाल और') + '</p>' +
+          '<div role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="आज के लक्ष्य की प्रगति" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0;"><div style="height:100%;width:' + pct + '%;background:var(--accent,#0e7490);border-radius:6px;"></div></div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="outline-cyan-btn" type="button" data-goal-edit="1">लक्ष्य बदलें</button>' +
+          '<button class="outline-cyan-btn" type="button" data-goal-clear="1">हटाएँ</button></div></section>';
+      }
+      function erWeeklyStats(fromMs, toMs) {
+        var st = { tests: 0, q: 0, correct: 0, time: 0 };
+        (attempts || []).forEach(function (r) {
+          if (!r || !(r.attemptedAt >= fromMs && r.attemptedAt < toMs)) return;
+          st.tests++;
+          var c = (typeof r.correct === "number") ? r.correct : 0;
+          var w = (typeof r.wrong === "number") ? r.wrong : 0;
+          if (c + w > 0) { st.q += c + w; st.correct += c; }
+          else if (r.answers) { r.answers.forEach(function (a) { if (typeof a === "number" && a >= 0) st.q++; }); }
+          if (typeof r.timeUsed === "number" && r.timeUsed > 0) st.time += r.timeUsed;
+        });
+        return st;
+      }
+      function erHeatmapHtml(todayMs) {
+        var dayMs = 86400000;
+        var start28 = todayMs - 27 * dayMs;
+        var cells = [], active = 0, best = 0, maxQ = 1, per = [];
+        for (var i = 0; i < 28; i++) {
+          var s = erWeeklyStats(start28 + i * dayMs, start28 + (i + 1) * dayMs);
+          per.push(s.q);
+          if (s.q > 0) active++;
+          if (s.q > best) best = s.q;
+          if (s.q > maxQ) maxQ = s.q;
+        }
+        if (!active) return "";
+        var months = ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"];
+        for (var j = 0; j < 28; j++) {
+          var d = new Date(start28 + j * dayMs);
+          var label = d.getDate() + " " + months[d.getMonth()] + ": " + per[j] + " सवाल";
+          var alpha = per[j] ? (0.25 + 0.75 * per[j] / maxQ).toFixed(2) : "0";
+          var bg = per[j] ? "background:var(--accent,#0e7490);opacity:" + alpha + ";"
+                          : "background:var(--line);opacity:.55;";
+          cells.push('<div data-heat-cell="1" title="' + label + '" aria-label="' + label +
+            '" style="width:16px;height:16px;border-radius:4px;' + bg + '"></div>');
+        }
+        var weeks = [];
+        for (var w = 3; w >= 0; w--) {
+          var ws = erWeeklyStats(todayMs - (w * 7 + 6) * dayMs, todayMs + dayMs - w * 7 * dayMs);
+          weeks.push(ws.q ? Math.round(ws.correct * 100 / ws.q) + "%" : "—");
+        }
+        return '<div id="er-heatmap" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px;">' +
+          '<p style="margin:0 0 8px;"><b>पिछले 28 दिन</b> · <span class="num">' + active +
+          '</span> दिन पढ़ाई · सबसे अच्छा दिन: <span class="num">' + best + '</span> सवाल</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:4px;max-width:300px;" aria-label="पिछले 28 दिन की पढ़ाई">' +
+          cells.join("") + '</div>' +
+          '<p style="margin:10px 0 0;color:var(--muted);">Accuracy trend (4 हफ़्ते): <b class="num">' +
+          weeks.join(" → ") + '</b></p></div>';
+      }
+      function weeklyHtml() {
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var dayMs = 86400000;
+        var start = today.getTime() - 6 * dayMs;
+        var cur = erWeeklyStats(start, today.getTime() + dayMs);
+        if (!cur.tests && !erWeeklyStats(today.getTime() - 27 * dayMs, today.getTime() + dayMs).tests) return "";
+        var prev = erWeeklyStats(start - 7 * dayMs, start);
+        var acc = cur.q ? Math.round(cur.correct * 100 / cur.q) : 0;
+        var days = ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"];
+        var perDay = [], maxQ = 1;
+        for (var i = 0; i < 7; i++) {
+          var d0 = start + i * dayMs;
+          var s = erWeeklyStats(d0, d0 + dayMs);
+          perDay.push({ label: i === 6 ? "आज" : days[new Date(d0).getDay()], q: s.q });
+          if (s.q > maxQ) maxQ = s.q;
+        }
+        var bars = perDay.map(function (d) {
+          var h = d.q ? Math.max(8, Math.round(d.q * 56 / maxQ)) : 3;
+          return '<div style="flex:1;text-align:center;min-width:0;">' +
+            '<div class="num" style="font-size:12px;font-weight:700;">' + d.q + '</div>' +
+            '<div role="img" aria-label="' + d.label + ': ' + d.q + ' सवाल" style="height:' + h + 'px;margin:4px auto 4px;width:70%;max-width:34px;border-radius:5px 5px 0 0;background:' + (d.q ? "var(--accent,#0e7490)" : "var(--line)") + ';"></div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + d.label + '</div></div>';
+        }).join("");
+        var cmp = "";
+        if (prev.tests) {
+          var diff = cur.q - prev.q;
+          cmp = diff > 0 ? ' · पिछले हफ़्ते से <b><span class="num">' + diff + '</span> सवाल ज़्यादा</b> 🎉'
+            : diff < 0 ? ' · पिछले हफ़्ते से <span class="num">' + (-diff) + '</span> सवाल कम — आज थोड़ा और अभ्यास करो'
+            : ' · पिछले हफ़्ते के बराबर सवाल';
+        }
+        var timeTxt = cur.time >= 3600 ? (Math.floor(cur.time / 3600) + " घंटे " + Math.round((cur.time % 3600) / 60) + " मिनट")
+          : Math.max(1, Math.round(cur.time / 60)) + " मिनट";
+        return '<section class="tb-card" id="er-weekly-card" aria-label="पिछले 7 दिन की प्रगति">' +
+          '<h2>📈 पिछले 7 दिन की प्रगति</h2>' +
+          '<p><b><span class="num">' + cur.tests + '</span> टेस्ट</b> · <b><span class="num">' + cur.q + '</span> सवाल</b> · Accuracy <b><span class="num">' + acc + '%</span></b>' +
+          (cur.time ? ' · कुल समय <b>' + timeTxt + '</b>' : '') + cmp + '</p>' +
+          '<div style="display:flex;align-items:end;gap:6px;margin-top:10px;">' + bars + '</div>' +
+          erHeatmapHtml(today.getTime()) +
+          '<p style="margin-top:12px"><button class="btn btn-primary" '
+          + 'type="button" data-dash-open>मेरी प्रगति देखो</button></p></section>';
+      }
+      function bookmarksHtml() {
+        var m = bmLoad();
+        var ids = Object.keys(m).filter(function (pid) { return m[pid] && m[pid].length; });
+        if (!ids.length) return "";
+        var total = 0;
+        ids.forEach(function (pid) { total += m[pid].length; });
+        var rows = ids.map(function (pid) {
+          var cat = findCat(pid);
+          var nums = m[pid].map(function (qi) { return qi + 1; }).join(", ");
+          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
+            '<div style="min-width:200px;flex:1;"><b>' + esc(cat ? cat.name : pid) + '</b><br><span style="color:var(--muted);"><span class="num">' + m[pid].length + '</span> सवाल · प्रश्न <span class="num">' + esc(nums) + '</span></span>' + bmPaperSecCountsHtml(cat, m[pid]) + '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-bm-drill="' + esc(pid) + '">फिर से करें</button>' +
+            '<button class="outline-cyan-btn" type="button" data-bm-flash="' + esc(pid) + '">🃏 फ्लैशकार्ड</button>' +
+            '<button class="outline-cyan-btn" type="button" data-bm-clear="' + esc(pid) + '">हटाएँ</button></div></div>';
+        }).join("");
+        return '<section class="tb-card" id="er-bookmarks-card" data-home-extra aria-label="मेरे बुकमार्क">' +
+          '<h2>मेरे बुकमार्क — <span class="num">' + total + '</span> सवाल</h2>' +
+          
+          (ids.length > 1 ? '<div style="margin:0 0 6px;"><button class="outline-cyan-btn" type="button" data-bm-flash="">🃏 सभी फ्लैशकार्ड (<span class="num">' + total + '</span>)</button></div>' : '') +
+          rows + '</section>';
+      }
+      function dailyQuizHtml() {
+        var pick = dailyQuizPick();
+        if (!pick) return "";
+        var cat = findCat(pick.paperId);
+        var s = dailyQuizState();
+        var today = s.done && s.done[pick.key];
+        var streak = (s.streak || 0);
+        var statusLine = today
+          ? '<p>आज का क्विज़ पूरा ✓ — <span class="num">' + today.correct + '/' + today.total + '</span> सही' + (streak >= 2 ? ' · लगातार <span class="num">' + streak + '</span> दिन की स्ट्रीक' : '') + '</p>'
+          : (streak >= 2 ? '<p>स्ट्रीक: <span class="num">' + streak + '</span> दिन</p>' : '');
+        return '<section class="tb-card" id="er-daily-card" data-home-extra aria-label="आज का क्विज़">' +
+          '<h2>आज का क्विज़ — ' + dailyQuizDateLabel(pick.key) + '</h2>' +
+          '<p><span class="num">10</span> सवाल · <span class="num">10</span> मिनट · <b>' + esc(cat ? cat.name : "") + '</b></p>' +
+          statusLine +
+          '<p><button class="btn btn-primary" type="button" data-daily>' + (today ? "फिर से खेलें" : "आज का क्विज़ शुरू करें") + '</button></p>' +
+          '</section>';
+      }
+      function customCardHtml() {
+        if (!CATEGORIES.length) return "";
+        return '<section class="tb-card" id="er-custom-card" aria-label="अपना टेस्ट खुद बनाओ">' +
+          '<h2>अपना टेस्ट खुद बनाओ</h2>' +
+          '<p>परीक्षा या विषय चुनो, सवाल और समय तय करो — टेस्ट तुम्हारे हिसाब से बनेगा।</p>' +
+          '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-custom-open>टेस्ट बनाओ</button>' +
+          '<button class="btn btn-ghost" type="button" data-plan-open>अध्ययन योजना</button>' +
+          '<button class="btn btn-ghost" type="button" data-qs-open-page>सवाल खोजो</button>' +
+          '<button class="btn btn-ghost" type="button" data-diag-open>🎯 स्तर जाँच</button></p>' +
+          '</section>';
+      }
+      function syllabusCardHtml() {
+        if (!CATEGORIES.length || !customSubjectList().length) return "";
+        var s = sylSummary();
+        var line = (s.done || s.doing || s.revise)
+          ? '<p><b><span class="num">' + s.pct + '%</span> हो गया</b> · ' +
+            '<span class="num">' + s.done + '</span> अध्याय पूरे · ' +
+            '<span class="num">' + s.doing + '</span> चल रहे · ' +
+            '<span class="num">' + s.revise + '</span> दोहराने हैं</p>' + sylBar(s.pct)
+          : '<p>हर अध्याय पर निशान करो — क्या बाकी है, क्या हो गया, क्या दोहराना है।</p>';
+        return '<section class="tb-card" id="er-syllabus-card" aria-label="अध्याय-वार पढ़ाई प्रगति">' +
+          '<h2>अध्याय-वार पढ़ाई प्रगति</h2>' + line +
+          '<p><button class="btn btn-primary" type="button" data-syllabus-open>प्रगति देखो</button></p>' +
+          '</section>';
+      }
