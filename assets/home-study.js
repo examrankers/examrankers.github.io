@@ -498,3 +498,311 @@
         var cat = pool[Math.floor(rnd() * pool.length)];
         return { key: key, paperId: cat.id, seed: dailyQuizSeed(key) };
       }
+
+      /* Speed split (13 Dec 2026): galti-notebook
+         (kaaran, drill), dhyaan timer, lakshya form,
+         roz-quiz state aur custom/syllabus sahayak —
+         pehle app.js mein the, har page par parse
+         hote the; bulawa sirf 'Meri padhai' card,
+         unke click, tools ya roz-quiz finish se
+         aata hai. goalLoad/goalSave app.js mein
+         hi hain. */
+      /* Galti ka Karan (11 Dec 2026): galat sawal ka kaaran tag karo —
+         concept / ganana / galat padha / samay / andaaza. Summary se
+         pata chalta hai sabse zyada galti kahan hoti hai, aur kaaran
+         ke hisaab se drill bhi hota hai. Sirf apna data. */
+      var ER_MIST_WHY = [
+        ["concept", "जानकारी / तरीका नहीं पता था", "उस विषय की जानकारी फिर से पढ़ें, फिर सवाल करें।"],
+        ["calc", "गणना की गलती", "हर चरण लिखकर हल करें, आख़िर में उत्तर जाँचें।"],
+        ["misread", "सवाल गलत पढ़ा", "सवाल के मुख्य शब्दों को ध्यान से पढ़ें — क्या पूछा है, पहले वही तय करें।"],
+        ["time", "समय कम / जल्दबाज़ी", "आसान सवाल पहले करें, कठिन पर अटको मत — समय बाँटकर चलें।"],
+        ["guess", "अंदाज़ा लगाया", "पक्का न हो तो विकल्प घटाकर सोचें; अंदाज़े से अंक कटते हैं।"]
+      ];
+      function mistWhyLabel(code) {
+        for (var i = 0; i < ER_MIST_WHY.length; i++) if (ER_MIST_WHY[i][0] === code) return ER_MIST_WHY[i][1];
+        return "";
+      }
+      function mistWhySet(pid, qi, why) {
+        var m = mistLoad();
+        if (!m[pid] || !m[pid][qi]) return;
+        if (mistWhyLabel(why)) m[pid][qi].why = why; else delete m[pid][qi].why;
+        mistSave(m);
+        renderHome();
+      }
+      document.addEventListener("change", function (e) {
+        var sel = e.target && e.target.closest ? e.target.closest("[data-mist-why]") : null;
+        if (!sel) return;
+        var parts = String(sel.getAttribute("data-mist-why") || "").split("|");
+        if (parts.length === 2) mistWhySet(parts[0], +parts[1], sel.value);
+      });
+      function startMistakeWhyDrill(why) {
+        if (!mistWhyLabel(why)) return;
+        if (!erRequireLogin(function () { startMistakeWhyDrill(why); })) return;
+        var m = mistLoad(), entries = [];
+        Object.keys(m).forEach(function (p) {
+          Object.keys(m[p]).forEach(function (qi) {
+            var e = m[p][qi] || {};
+            if (e.why === why) entries.push({ pid: p, qi: +qi, due: e.due || 0 });
+          });
+        });
+        entries.sort(function (a, b) { return a.due - b.due; });
+        entries = entries.slice(0, 50);
+        if (!entries.length) { renderHome(); return; }
+        var pids = [];
+        entries.forEach(function (e) { if (pids.indexOf(e.pid) < 0) pids.push(e.pid); });
+        var step = 0;
+        (function loadNext() {
+          if (step >= pids.length) {
+            var qs = [], srcIds = [], origIdx = [], src0 = null;
+            entries.forEach(function (e) {
+              var src = getTest(e.pid);
+              if (!src || !src.questions) return;
+              if (!src0) src0 = src;
+              if (e.qi >= 0 && e.qi < src.questions.length) { qs.push(src.questions[e.qi]); srcIds.push(e.pid); origIdx.push(e.qi); }
+            });
+            if (!qs.length || !src0) { renderHome(); return; }
+            var bt = Object.assign({}, src0, {
+              id: "all-mistakes-why-" + why,
+              questions: qs,
+              minutes: Math.max(5, qs.length),
+              sections: [{ name: "गलती नोटबुक", from: 0, to: qs.length - 1 }],
+              name: "गलती नोटबुक — कारण: " + mistWhyLabel(why),
+              retryOnly: true,
+              __srcIds: srcIds,
+              __origIdx: origIdx
+            });
+            startTest(bt, "practice", null, "both");
+            return;
+          }
+          ensureTestData(pids[step], function (ok) { if (!ok) { renderHome(); return; } step++; loadNext(); });
+        })();
+      }
+      function mistClearPaper(pid) {
+        var m = mistLoad();
+        delete m[pid];
+        mistSave(m);
+        renderHome();
+      }
+      function startMistakeDrill(pid, dueOnly) {
+        if (!erRequireLogin(function () { startMistakeDrill(pid, dueOnly); })) return;
+        var m = mistLoad(), now = Date.now(), entries = [];
+        if (pid) {
+          Object.keys(m[pid] || {}).forEach(function (qi) { entries.push({ pid: pid, qi: +qi, due: (m[pid][qi] || {}).due || 0 }); });
+          entries.sort(function (a, b) { return a.qi - b.qi; });
+        } else {
+          Object.keys(m).forEach(function (p) { Object.keys(m[p]).forEach(function (qi) { var e = m[p][qi] || {}; if (!dueOnly || (e.due || 0) <= now) entries.push({ pid: p, qi: +qi, due: e.due || 0 }); }); });
+          entries.sort(function (a, b) { return a.due - b.due; });
+          entries = entries.slice(0, 50);
+        }
+        if (!entries.length) { renderHome(); return; }
+        var pids = [];
+        entries.forEach(function (e) { if (pids.indexOf(e.pid) < 0) pids.push(e.pid); });
+        var step = 0;
+        (function loadNext() {
+          if (step >= pids.length) {
+            var qs = [], srcIds = [], origIdx = [], src0 = null;
+            entries.forEach(function (e) {
+              var src = getTest(e.pid);
+              if (!src || !src.questions) return;
+              if (!src0) src0 = src;
+              if (e.qi >= 0 && e.qi < src.questions.length) { qs.push(src.questions[e.qi]); srcIds.push(e.pid); origIdx.push(e.qi); }
+            });
+            if (!qs.length || !src0) { renderHome(); return; }
+            var cat = pid ? findCat(pid) : null;
+            var bt = Object.assign({}, src0, {
+              id: (pid || "all") + "-mistakes",
+              questions: qs,
+              minutes: Math.max(5, qs.length),
+              sections: [{ name: "गलती नोटबुक", from: 0, to: qs.length - 1 }],
+              name: pid ? ((cat ? cat.name : src0.name) + " — गलती नोटबुक") : "गलती नोटबुक — आज का रिवीजन",
+              retryOnly: true,
+              __srcIds: srcIds,
+              __origIdx: origIdx
+            });
+            startTest(bt, "practice", null, "both");
+            return;
+          }
+          ensureTestData(pids[step], function (ok) { if (!ok) { renderHome(); return; } step++; loadNext(); });
+        })();
+      }
+
+      /* Dhyaan Timer (11 Dec 2026): padhai ke liye focus timer.
+         Ginati sirf apne browser me — dusro ka data nahi. */
+      function erFocusToday() {
+        var d = new Date();
+        var key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+        try {
+          var v = JSON.parse(localStorage.getItem("erFocus") || "null");
+          if (v && v.date === key) return v;
+        } catch (e) {}
+        return { date: key, sec: 0, sessions: 0 };
+      }
+      function erFocusSaveToday(v) {
+        try { localStorage.setItem("erFocus", JSON.stringify(v)); } catch (e) {}
+      }
+      function erFocusFmt(sec) {
+        sec = Math.max(0, Math.ceil(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function erFocusState() {
+        if (!window.__erFocus) window.__erFocus = { total: 25 * 60, remain: 25 * 60, endAt: 0, running: false, done: false, id: null };
+        return window.__erFocus;
+      }
+      function erFocusPaint() {
+        var st = erFocusState();
+        var t = document.getElementById("er-focus-time");
+        if (t) t.textContent = erFocusFmt(st.remain);
+        var b = document.getElementById("er-focus-toggle");
+        if (b) b.textContent = st.running ? "⏸️ रोकें" : (st.done || st.remain < st.total ? "▶️ फिर शुरू करें" : "▶️ शुरू करें");
+        var msg = document.getElementById("er-focus-msg");
+        if (msg) msg.textContent = st.done ? "🎉 समय पूरा! 5 मिनट आराम करो।" : "";
+        var today = erFocusToday();
+        var sum = document.getElementById("er-focus-today");
+        if (sum) sum.textContent = today.sessions ? ("आज ध्यान: " + Math.floor(today.sec / 60) + " मिनट · " + today.sessions + " round पूरे") : "";
+      }
+      function erFocusTick() {
+        var st = erFocusState();
+        if (!st.running) return;
+        st.remain = Math.max(0, (st.endAt - Date.now()) / 1000);
+        if (st.remain <= 0) {
+          st.running = false; st.done = true; st.remain = 0;
+          if (st.id) { clearInterval(st.id); st.id = null; }
+          var today = erFocusToday();
+          today.sec += st.total; today.sessions += 1;
+          erFocusSaveToday(today);
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+        }
+        erFocusPaint();
+      }
+      function erFocusStart(totalSec) {
+        var st = erFocusState();
+        if (totalSec && totalSec > 0) { st.total = totalSec; st.remain = totalSec; st.done = false; }
+        if (st.done || st.remain <= 0) { st.remain = st.total; st.done = false; }
+        st.endAt = Date.now() + st.remain * 1000;
+        st.running = true;
+        if (st.id) clearInterval(st.id);
+        st.id = setInterval(erFocusTick, 250);
+        erFocusPaint();
+      }
+      function erFocusToggle() {
+        var st = erFocusState();
+        if (st.running) {
+          st.remain = Math.max(0, (st.endAt - Date.now()) / 1000);
+          st.running = false;
+          if (st.id) { clearInterval(st.id); st.id = null; }
+          erFocusPaint();
+        } else {
+          erFocusStart(0);
+        }
+      }
+      function erFocusReset() {
+        var st = erFocusState();
+        st.running = false; st.done = false; st.remain = st.total;
+        if (st.id) { clearInterval(st.id); st.id = null; }
+        erFocusPaint();
+      }
+      function goalSetFromForm() {
+        var nameEl = document.getElementById("er-goal-name");
+        var dateEl = document.getElementById("er-goal-date");
+        var dailyEl = document.getElementById("er-goal-daily");
+        var err = document.getElementById("er-goal-err");
+        var date = dateEl ? dateEl.value : "";
+        var daily = dailyEl ? parseInt(dailyEl.value, 10) : 50;
+        function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; } }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) { fail("परीक्षा की तारीख़ चुनो।"); return; }
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        if (new Date(date + "T00:00:00").getTime() < today.getTime()) { fail("तारीख़ आज या आगे की होनी चाहिए।"); return; }
+        if (!(daily >= 10 && daily <= 500)) { fail("रोज़ के सवाल 10 से 500 के बीच रखो।"); return; }
+        window.__erGoalEdit = null;
+        goalSave({ name: (nameEl ? nameEl.value.trim().slice(0, 60) : ""), date: date, daily: daily });
+        renderHome();
+      }
+
+      function dailyQuizKey(d) {
+        var y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+        return y + "-" + (m < 10 ? "0" : "") + m + "-" + (dd < 10 ? "0" : "") + dd;
+      }
+
+      function dailyQuizState() {
+        try { var s = JSON.parse(localStorage.getItem("erDaily") || "null"); return (s && typeof s === "object") ? s : {}; } catch (e) { return {}; }
+      }
+      function dailyQuizSave(s) { try { localStorage.setItem("erDaily", JSON.stringify(s)); } catch (e) {} }
+      function dailyQuizPrevKey(key) {
+        var p = key.split("-");
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        d.setDate(d.getDate() - 1);
+        return dailyQuizKey(d);
+      }
+      function recordDailyDone(t, r) {
+        var key = t.dailyKey; if (!key) return;
+        var s = dailyQuizState();
+        var done = s.done || {};
+        var streak = 1;
+        if (s.last === key) streak = s.streak || 1;
+        else if (s.last === dailyQuizPrevKey(key)) streak = (s.streak || 0) + 1;
+        done[key] = { correct: r.correct, total: r.effQ };
+        var cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 90);
+        var cutoffKey = dailyQuizKey(cutoff);
+        Object.keys(done).forEach(function (k) { if (k < cutoffKey) delete done[k]; });
+        s.done = done; s.last = key; s.streak = streak;
+        dailyQuizSave(s);
+      }
+
+      var erSylView = { subject: "", filter: -1, q: "" };
+      function customSubjectOf(c) {
+        if (c.id.indexOf("yct-") !== 0 && !erChapterKindOf(c.id)) return "";
+        return (c.sections && c.sections[0] && c.sections[0].name) || "";
+      }
+      function customChapterOf(c) {
+        var n = String(c.name || "");
+        var p = n.split(" — ");
+        var last = p[p.length - 1];
+        last = last.replace(/\s*·\s*(भाग|Part)\s*[0-9]+\s*$/, "").trim();
+        return last;
+      }
+      function customSubjectList() {
+        var map = {}, order = [];
+        CATEGORIES.forEach(function (c) {
+          var s = customSubjectOf(c);
+          if (!s) return;
+          if (!map[s]) { map[s] = { name: s, tests: 0, qs: 0 }; order.push(s); }
+          map[s].tests++;
+          map[s].qs += (c.__eff != null ? c.__eff : c.questions.length);
+        });
+        return order.map(function (s) { return map[s]; });
+      }
+      function customChapterList(subject) {
+        var map = {}, order = [];
+        CATEGORIES.forEach(function (c) {
+          if (customSubjectOf(c) !== subject) return;
+          var ch = customChapterOf(c);
+          if (!ch) return;
+          if (!map[ch]) { map[ch] = { name: ch, tests: 0, qs: 0 }; order.push(ch); }
+          map[ch].tests++;
+          map[ch].qs += (c.__eff != null ? c.__eff : c.questions.length);
+        });
+        return order.map(function (s) { return map[s]; });
+      }
+      function sylLoad() {
+        try {
+          var s = JSON.parse(localStorage.getItem("erSyllabus") || "null");
+          if (s && typeof s === "object") return s;
+        } catch (e) {}
+        return {};
+      }
+      function sylKey(subject, chapter) { return subject + "||" + chapter; }
+      function sylState(map, subject, chapter) {
+        var e = map[sylKey(subject, chapter)];
+        return e && e.s >= 0 && e.s <= 3 ? e.s : 0;
+      }
+      function sylAllChapters() {
+        var out = [];
+        customSubjectList().forEach(function (s) {
+          customChapterList(s.name).forEach(function (ch) {
+            out.push({ subject: s.name, chapter: ch.name,
+              tests: ch.tests, qs: ch.qs });
+          });
+        });
+        return out;
+      }
