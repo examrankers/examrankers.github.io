@@ -95,6 +95,10 @@
          assets/player-shared.js mein hai — teeno sirf test/tools
          khulne par chahiye, pehla page halka khulta hai. Naya
          sudhaar usi file mein karo, yahan nahi. */
+      /* Speed split (13 Dec 2026): test engine (start, timer,
+         pause, resume, finish, section-timer) assets/player-shared.js
+         mein hai — sirf test khulne par chahiye. Naya sudhaar usi
+         file mein karo, yahan nahi. */
       var ER_STUDY_LOADED = false, ER_STUDY_LOADING = null;
       function erLoadHomeStudy(cb) {
         if (ER_STUDY_LOADED) { cb(true); return; }
@@ -3747,153 +3751,30 @@
       }
 
 
-      /* jawab badalne ka record: pehla jawab (firstAns) + kitni baar
-         badla (changes) — analysis mein 'pehla andaza sahi tha ya
-         badalna faydemand raha' dikhane ke liye. Sirf apna data. */
-      function noteAnswerPick(s, i, oi) {
-        if (!s.firstAns) s.firstAns = s.test.questions.map(function () { return -1; });
-        if (!s.changes) s.changes = s.test.questions.map(function () { return 0; });
-        if (s.firstAns[i] === -1) s.firstAns[i] = oi;
-        else if (s.answers[i] !== -1 && s.answers[i] !== oi) s.changes[i]++;
+      /* Speed split (13 Dec 2026): test engine (start, timer,
+         pause, resume, finish, section-timer) assets/player-shared.js
+         mein hai — sirf test khulne par chahiye, pehla page halka
+         khulta hai. Neeche sirf stub hain; player-shared load hote
+         hi asli function stub ki jagah le leta hai. Full Screen
+         yahin rehta hai taaki click par turant chale. */
+      function stopTimer() { /* engine load se pehle timer chal hi nahi sakta */ }
+      function pauseTest() {}
+      function confirmPauseTest() {}
+      function unpauseTest() {}
+      function exitPausedToTests() {}
+      function erEngineCall(name, args, stub) {
+        erLoadPlayerShared(function (ok) {
+          var fn = window[name];
+          if (ok && fn && fn !== stub) { fn.apply(null, args); return; }
+          var app = document.getElementById("app");
+          if (app) app.innerHTML = '<div class="card" style="text-align:center;padding:32px 16px">' +
+            '<p>पेज नहीं खुला। इंटरनेट जाँचकर फिर कोशिश करो।</p>' +
+            '<button class="btn btn-primary" type="button" onclick="location.reload()">फिर कोशिश करो</button></div>';
+        });
       }
-      /* pakka/andaaza (11 Dec 2026): har sawal par ek tap se batao
-         jawab kitna pakka hai — result me "pakka par galat" aur
-         "andaaza par sahi" alag dikhta hai. 1=pakka, 2=thoda shak,
-         3=andaaza, 0=nahi bataya. Sirf apne attempt ke aankde. */
-      var ER_CONF = 1;
-      var CONF_LBL = { 1: "✅ पक्का", 2: "🤔 थोड़ा शक", 3: "🎲 अंदाज़ा" };
-      var timerId = null;
-      function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+      function startTest() { erEngineCall("startTest", arguments, startTest); }
+      function resumeTest() { erEngineCall("resumeTest", arguments, resumeTest); }
 
-      /* resume diya ho to wahi sawal, jawab, marks, language aur bacha
-         hua time lekar shuru karo — timer reset nahi hota */
-      function startTest(t, mode, resume, lang) {
-        if (findCat(t.id)) erSaveView({ v: "test", id: t.id });
-        /* auto Full Screen: sirf user ke click (transient
-           activation) par; page-load deep-link par nahi.
-           userActivation na ho to bhi koshish karo. */
-        try {
-          var ua = navigator.userActivation;
-          if (!ua || ua.isActive) enterFullScreenAuto();
-        } catch (e) {}
-        clearLastResult();
-        setInstrMode(false);
-        setPlayerMode(true);
-        applyYctTheme(t.theme === "yct" || isYctPage());
-        session = {
-          test: t, mode: mode === "sectional" ? "exam" : mode,
-          secTimer: false, secIdx: 0, secLeft: 0, secPer: 0, secMsg: "",
-          current: resume ? resume.current : 0,
-          lang: resume ? resume.lang : (t.langLock || lang || "both"),
-          answers: resume ? resume.answers.slice() : t.questions.map(function () { return -1; }),
-          marked: resume ? resume.marked.slice() : t.questions.map(function () { return false; }),
-          checked: resume ? resume.checked.slice() : t.questions.map(function () { return false; }),
-          visited: resume && resume.visited ? resume.visited.slice() : t.questions.map(function () { return false; }),
-          qTimes: resume && resume.qTimes ? resume.qTimes.slice() : t.questions.map(function () { return 0; }),
-          timeLeft: resume ? resume.timeLeft : t.minutes * 60,
-          elapsed: resume ? resume.elapsed : 0, finished: false,
-          paused: false,
-          view: resume && resume.view ? resume.view : "q",
-          filter: resume && resume.filter ? resume.filter : "all",
-          rating: resume && resume.rating ? resume.rating : 0,
-          reports: resume && resume.reports ? Object.assign({}, resume.reports) : {},
-          elim: resume && resume.elim ? JSON.parse(JSON.stringify(resume.elim)) : {},
-          rough: resume && resume.rough ? Object.assign({}, resume.rough) : {}, roughOpen: false,
-          roughDraw: resume && resume.roughDraw ? JSON.parse(JSON.stringify(resume.roughDraw)) : {},
-          roughTab: "text", roughTool: "pen", roughColor: 0, roughWidth: 6,
-          hl: resume && resume.hl ? JSON.parse(JSON.stringify(resume.hl)) : {},
-          calcOpen: false, calcDisp: "0", calcAcc: null, calcOp: null, calcFresh: true,
-          firstAns: resume && resume.firstAns ? resume.firstAns.slice() : t.questions.map(function () { return -1; }),
-          changes: resume && resume.changes ? resume.changes.slice() : t.questions.map(function () { return 0; }),
-          conf: resume && resume.conf ? resume.conf.slice() : t.questions.map(function () { return 0; })
-        };
-        secTimerInit(session, t, resume, mode);
-        saveProgress();
-        renderQuestion();
-        startTimer();
-      }
-
-      /* timer ek hi jagah se chale — Resume dabane par bhi yahi
-         dobara chalaya jata hai, taaki timer ruka na reh jaye */
-      function startTimer() {
-        stopTimer();
-        var ticks = 0;
-        timerId = setInterval(function () {
-          if (!session || session.finished) { stopTimer(); return; }
-          if (session.paused) return;
-          session.timeLeft--; session.elapsed++; ticks++;
-          if (session.view !== "qpaper" && session.qTimes[session.current] != null) session.qTimes[session.current]++;
-          var el = document.getElementById("timer-val");
-          if (el) el.textContent = fmtHMS(Math.max(0, session.timeLeft));
-          var fel = document.getElementById("footer-time-val");
-          if (fel) fel.textContent = fmtClock(Math.max(0, session.timeLeft));
-          var qel = document.getElementById("q-time-val");
-          if (qel) qel.textContent = fmtTime(session.qTimes[session.current] || 0);
-          var tbox = document.getElementById("timer-box");
-          if (tbox) { tbox.classList.toggle("warn", session.timeLeft <= 300 && session.timeLeft > 60 && session.test && session.test.minutes * 60 > 300); tbox.classList.toggle("low", session.timeLeft <= 60); }
-          /* 5 minute bache: ek baar banner dikhao (shabd + rang, sirf rang
-             nahi). Sirf lambe test par — kul samay 5 minute se zyada ho.
-             Resume par bacha time 5 minute se kam ho to bhi dikhe. */
-          if (session.secTimer) {
-            session.secLeft--;
-            var _sel = document.getElementById("er-sec-left");
-            if (_sel) _sel.textContent = fmtTime(Math.max(0, session.secLeft));
-            if (session.secLeft <= 0) { secTimerAdvance(false); return; }
-          }
-          if (!session.warnShown && !session.warnDismissed && session.timeLeft <= 300 && session.timeLeft > 0 && session.test && session.test.minutes * 60 > 300) { session.warnShown = true; renderQuestion(true); }
-          if (session.timeLeft <= 0) { finishTest(true); }
-          /* har second localStorage likhne se phone par tap atak sakta
-             hai; jawab/navigation/pause/pagehide par turant save hota
-             hai, timer wala save 5 second mein ek baar kaafi hai */
-          else if (ticks % 5 === 0) { saveProgress(); }
-        }, 1000);
-      }
-
-      /* Pause flow Testbook jaisa: Pause -> confirm modal -> paused
-         modal (section summary + Tests/Resume Test). Confirm khulte
-         hi countdown ruk jata hai, taaki sochne mein time na kate;
-         Cancel par timer wahin se dobara chalta hai. */
-      function pauseTest() {
-        if (!session || session.finished || session.mode === "hall") return;
-        session.paused = true;
-        saveProgress();
-        var cm = document.getElementById("pause-confirm-modal");
-        var pm = document.getElementById("pause-modal");
-        if (pm) pm.hidden = true;
-        if (cm) cm.hidden = false;
-        var cb = document.getElementById("btn-pause-confirm");
-        if (cb) cb.focus();
-      }
-      function confirmPauseTest() {
-        if (!session || session.finished) return;
-        session.paused = true;
-        saveProgress();
-        var cm = document.getElementById("pause-confirm-modal");
-        var pm = document.getElementById("pause-modal");
-        if (cm) cm.hidden = true;
-        if (pm) pm.hidden = false;
-        var rb = document.getElementById("btn-resume");
-        if (rb) rb.focus();
-      }
-      function unpauseTest() {
-        if (!session || session.finished) return;
-        session.paused = false;
-        var cm = document.getElementById("pause-confirm-modal");
-        var pm = document.getElementById("pause-modal");
-        if (cm) cm.hidden = true;
-        if (pm) pm.hidden = true;
-        saveProgress();
-        startTimer();
-      }
-      /* paused modal ka 'Tests' button — progress save karke test
-         list (home) par wapas; test अधूरे टेस्ट se resume hoga */
-      function exitPausedToTests() {
-        if (!session) return;
-        saveProgress();
-        stopTimer();
-        session = null;
-        renderHome();
-      }
       /* Full Screen — pehle in-page mode turant on hota hai (sidebar
          hatkar content poori chaudai le leta hai), phir native
          fullscreen bhi manga jata hai. Iframe/phone par native mana
@@ -3964,31 +3845,6 @@
       }
       document.addEventListener("fullscreenchange", handleFsChange);
       document.addEventListener("webkitfullscreenchange", handleFsChange);
-
-      var resumeStarting = false;
-      function resumeTest(testId) {
-        if (!erRequireLogin(function () { resumeTest(testId); })) return;
-        if (resumeStarting) return;
-        var entry = findCat(testId);
-        if (entry && !entryLoaded(entry) && getProgress(testId)) {
-          closeDropdowns(); closeSidebar();
-          withTestData(testId, function () { resumeTest(testId); });
-          return;
-        }
-        var t = getTest(testId), p = getProgress(testId);
-        if (!t) { renderHome(); return; }
-        /* saved progress na mile (samay khatm/entry saaf ho gayi) to
-           chup-chaap home par phenkne ke bajaye usi test ki
-           instructions kholo — tap bekaar nahi jana chahiye */
-        if (!p) { closeDropdowns(); closeSidebar(); renderInstructions(testId); return; }
-        resumeStarting = true;
-        try {
-          closeDropdowns(); closeSidebar();
-          startTest(t, p.mode, p);
-        } finally {
-          resumeStarting = false;
-        }
-      }
 
       /* purani progress clear karke wahi mode mein fresh test shuru karo */
       function freshStart(testId) {
@@ -5156,48 +5012,6 @@
         if (box) box.hidden = false;
       }
 
-      /* ================= RESULT ================= */
-      function finishTest(auto) {
-        if (!session || session.finished) return;
-        session.finished = true;
-        stopTimer();
-        clearProgress(session.test.id);
-        var s = session, t = s.test;
-        var correct = 0, wrong = 0, skipped = 0, penalty = 0;
-        var grace = 0;
-        t.questions.forEach(function (q, i) {
-          if (q.del) { grace++; return; } /* nirast/adhura sawal: sabko poore ank */
-          if (s.answers[i] === -1) skipped++;
-          else if (s.answers[i] === q.a) correct++;
-          else { wrong++; penalty += (q.neg != null ? q.neg : t.negEach); }
-        });
-        var score = (correct + grace) * t.marksEach - (s.mode === "exam" || s.mode === "hall" ? penalty : 0);
-        score = Math.round(score * 100) / 100;
-        var maxScore = Math.round(t.questions.length * t.marksEach * 100) / 100;
-        var attempted = correct + wrong;
-        var accuracy = attempted ? Math.round(correct / attempted * 100) : 0;
-        var attemptNo = 1;
-        attempts.forEach(function (a) { if (a.testId === t.id) attemptNo++; });
-        var result = {
-          testId: t.id, name: t.name, en: t.en || "", mode: s.mode, lang: s.lang || "both", score: score, max: maxScore,
-          correct: correct, wrong: wrong, skipped: skipped, accuracy: accuracy,
-          timeUsed: s.elapsed, answers: s.answers.slice(), auto: auto,
-          qTimes: (s.qTimes || []).slice(), marked: (s.marked || []).slice(),
-          firstAns: (s.firstAns || []).slice(), changes: (s.changes || []).slice(), conf: (s.conf || []).slice(),
-          totalQ: t.questions.length, effQ: t.questions.length,
-          minutes: t.minutes, marksEach: t.marksEach, negLabel: t.negLabel,
-          attemptedAt: Date.now(), attemptNo: attemptNo, rating: s.rating || 0,
-          savedQs: {}, helpful: {}, reports: Object.assign({}, s.reports || {}), reattempt: {},
-          rough: (function () { var o = {}; Object.keys(s.rough || {}).forEach(function (k) { if (s.rough[k]) o[k] = s.rough[k]; }); return o; })(),
-          roughDraw: (function () { var o = {}; Object.keys(s.roughDraw || {}).forEach(function (k) { if (s.roughDraw[k] && s.roughDraw[k].length) o[k] = JSON.parse(JSON.stringify(s.roughDraw[k])); }); return o; })()
-        };
-        if (!t.retryOnly) { attempts.unshift(result); storeAttempts(); }
-        if (t.dailyKey) recordDailyDone(t, result);
-        recordMistakes(t, result); /* galat sawal Galti Notebook me (spaced revision) */ /* retry drill history mein save nahi hota — asli attempt ka record saaf rahe; warna reload par Attempted Tests se gayab ho jayega */
-        renderResult(result, t);
-        session = null;
-      }
-
       /* ================= RESULT / ANALYSIS / SOLUTIONS ================= */
 
       /* नेगेटिव मार्किंग से कटे अंक — finishTest वाली scoring जैसी ही
@@ -5836,57 +5650,6 @@
         return out;
       }
       function diagResultHtml(r, t) { return ""; }
-      /* सेक्शन टाइमर मोड (11 Dec 2026): हर सेक्शन का अलग बंधा समय —
-         समय खत्म होते ही सेक्शन बंद, अगला अपने-आप, वापस नहीं,
-         बचा समय आगे नहीं जुड़ता। अंदर mode "exam" ही रहता है। */
-      var ER_SECTIONAL = 1;
-      function secTimerSecs(t) {
-        var secs = getSections(t);
-        return (secs && secs.length >= 2) ? secs : null;
-      }
-      function secTimerPer(t) {
-        var secs = secTimerSecs(t);
-        if (!secs) return 0;
-        return Math.max(60, Math.floor(t.minutes * 60 / secs.length));
-      }
-      function secTimerRange(s, t) {
-        var secs = secTimerSecs(t);
-        if (!secs || !s || !s.secTimer) return null;
-        return secs[Math.max(0, Math.min(s.secIdx || 0, secs.length - 1))];
-      }
-      function secTimerInit(s, t, resume, mode) {
-        if (mode !== "sectional" && !(resume && resume.secTimer)) return;
-        var secs = secTimerSecs(t);
-        if (!secs) return;
-        s.secTimer = true;
-        s.secPer = secTimerPer(t);
-        s.secIdx = (resume && typeof resume.secIdx === "number")
-          ? Math.max(0, Math.min(Math.floor(resume.secIdx), secs.length - 1)) : 0;
-        s.secLeft = (resume && resume.secLeft > 0)
-          ? Math.min(s.secPer, Math.floor(resume.secLeft)) : s.secPer;
-        var sec = secs[s.secIdx];
-        if (s.current < sec.from || s.current > sec.to) s.current = sec.from;
-        s.view = "q";
-      }
-      function secTimerAdvance(manual) {
-        var s = session;
-        if (!s || s.finished || !s.secTimer) return false;
-        var secs = secTimerSecs(s.test);
-        if (!secs) return false;
-        if (s.secIdx >= secs.length - 1) { finishTest(true); return true; }
-        var band = secs[s.secIdx].name;
-        s.secIdx++;
-        s.secLeft = s.secPer;
-        /* बचा समय आगे नहीं जुड़ता — कुल समय भी उतना ही रहता है */
-        s.timeLeft = Math.min(s.timeLeft, s.secPer * (secs.length - s.secIdx));
-        s.current = secs[s.secIdx].from;
-        s.view = "q";
-        s.secMsg = manual ? ("“" + band + "” सेक्शन बंद हो गया।")
-          : ("समय खत्म — “" + band + "” सेक्शन बंद हो गया।");
-        saveProgress();
-        renderQuestion();
-        return true;
-      }
       function renderResult(r, t) {
         return erTestUiCall("renderResult", arguments);
       }
