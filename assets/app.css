@@ -2612,3 +2612,58 @@ img{height:auto}
 .player-page[data-night="1"] .sol-rough-text{background:#0f172a;border-color:#334155;color:#e2e8f0}
 .player-page[data-night="1"] #sol-rough-canvas{background-color:#141b28;border-color:#334155;background-image:linear-gradient(#1e293b 1px,transparent 1px),linear-gradient(90deg,#1e293b 1px,transparent 1px)}
 @media (max-width:640px){#sol-rough-canvas{height:230px}.sol-rough{padding:12px}}
+
+/* ===== Astra design system (12 Dec 2026): poori site ek bhasha =====
+   Tokens, touch target, test screen, result, login, night, focus. */
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#5b6b84;--line:#e5e9f2;
+  --navy:#111b35;--violet:#5146c8;--violet-soft:#efedff;--accent:#f59e0b;
+  --shadow:0 2px 8px rgba(15,23,42,.06);--shadow-lg:0 14px 34px rgba(15,23,42,.14);
+  --radius:16px;--radius-lg:20px}
+body{line-height:1.6}
+button,[role="button"],select,summary{min-height:44px}
+input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
+.btn,.cyan-btn,.start-now,.er-login-btn{min-height:48px;border-radius:12px}
+.btn-sm{min-height:44px}
+:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(81,70,200,.35);border-radius:8px}
+.cat-card,.series-card,.test-row,.tb-card,.panel,.q-card,.palette,.er-cat-card,.er-hub-tile,.pyq-card,.sec-card,.attempted-card{border-radius:16px;box-shadow:var(--shadow)}
+.cat-card,.series-card{padding:16px}
+.side-item{min-height:48px;display:flex;align-items:center}
+.er-mnav{padding-bottom:env(safe-area-inset-bottom)}
+.er-mnav-btn{min-height:60px;font-size:12.5px}
+.er-sf-chip{min-height:40px}
+.lang-toggle button{min-height:40px;padding:8px 14px}
+/* test screen: dhyaan sirf sawal par */
+.q-card{background:#fff}
+.player-page .q-text{font-size:20px;line-height:1.6}
+.opt,.opt-row{min-height:60px;align-items:center}
+.opt.sel,.opt-row.sel{background:#efedff;border-color:#5146c8}
+.opt.right,.opt-row.right{background:#dcfce7}
+.opt.wrong,.opt-row.wrong{background:#fee2e2}
+.timer,.q-timer{font-variant-numeric:tabular-nums}
+.palette .pal-tile,.pal-tile{min-width:44px;min-height:44px}
+/* result / solutions */
+.score-ring .score-num b{font-size:34px;font-variant-numeric:tabular-nums}
+.sol-body{line-height:1.65}
+.bar-track{height:10px}
+/* login */
+.er-login-card{max-width:440px;margin-left:auto;margin-right:auto;border-radius:16px}
+.er-google-btn{min-height:52px;width:100%}
+/* night: poora theme, gehra navy */
+.player-page[data-night="1"] .player-main{background:#0b1020}
+.player-page[data-night="1"] .q-card,.player-page[data-night="1"] .palette,
+.player-page[data-night="1"] .tb-card,.player-page[data-night="1"] .test-head{background:#151d32;border-color:#2b3852;color:#f1f5f9}
+.player-page[data-night="1"] .q-text{color:#f1f5f9}
+.player-page[data-night="1"] .opt,.player-page[data-night="1"] .opt-row{background:#1d2942;border-color:#2b3852;color:#f1f5f9}
+.player-page[data-night="1"] .opt.sel,.player-page[data-night="1"] .opt-row.sel{background:#2c2766;border-color:#a69bff}
+.player-page[data-night="1"] .q-en-inline,.player-page[data-night="1"] .opt-en-inline,
+.player-page[data-night="1"] .sol-en-inline{color:#a7b2c7}
+@media(max-width:760px){
+  .player-page .q-text{font-size:18px}
+  .score-ring .score-num b{font-size:30px}
+  .btn,.cyan-btn,.start-now{min-height:52px}
+  .er-sf-chip{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .cat-card:hover,.series-card:hover,.btn:hover{transform:none!important}
+}
