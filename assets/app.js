@@ -2,7 +2,7 @@
    Pehle ye code har HTML page ke andar tha (~10 lakh akshar,
    har page dobara download). Ab ek cacheable file hai —
    dobara khulne aur dusre page par cache se aata hai.
-   Page ka data HTML ke chhote inline script se aata hai:
+   Page ka data assets/page-data/<page>.js se aata hai:
    window.__ER_TB_INDEX, window.__ER_EXAM_CATALOG,
    window.__ER_CATALOG_PENDING.
    ZARURI: shared code ke badlaav YAHIN karo, HTML mein
