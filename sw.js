@@ -2,13 +2,15 @@
    HTML: network-first (hamesha taaza jab online), cache fallback offline.
    Assets/data: stale-while-revalidate (tez load + background update).
    Cross-origin (Google login/fonts) kabhi cache nahi. */
-var CACHE = "examrankers-v41";
+var CACHE = "examrankers-v42";
+/* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
+   Abhyaas/test/tools/English filein jab khulti hain tabhi download
+   hoti hain aur fetch handler unhe cache mein rakh deta hai —
+   pehli baar aane par ~1.3 MB kam download. */
 var SHELL = ["./", "index.html", "manifest.webmanifest",
-             "assets/catalog-index.js", "assets/practice-data.js",
-             "assets/practice-ui.js", "assets/tools-ui.js", "assets/test-ui.js",
+             "assets/catalog-index.js",
              "assets/icon-192.png", "assets/icon-512.png",
              "assets/logo-mark.webp", "assets/favicon-64.png",
-             "assets/i18n-en.js",
              "assets/app.css", "assets/app.js", "assets/extras.js"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
