@@ -3287,3 +3287,478 @@
         customCfgSave();
         renderCustomBuilder();
       }
+
+      /* ===== Speed split 4 (12 Dec 2026): फ्लैशकार्ड,
+         बुकमार्क ड्रिल, सेक्शन टेस्ट, आज का क्विज़ — app.js
+         se yahan aaya, erLoadTools par load hota hai.
+         Homepage card ke sahayak (dailyQuizHtml,
+         bookmarksHtml aadi) app.js mein hain. ===== */
+      /* Bookmark flashcard (11 Dec 2026): Anki/Quizlet-style flip-card
+         revision sirf apne bookmark sawalon se. Timer nahi, history
+         me nahi jata, dusro ka data nahi. */
+      function erFlashShuffle(a) {
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function erFlashStart(pid) {
+        if (!erRequireLogin(function () { erFlashStart(pid); })) return;
+        var m = bmLoad();
+        var pids = pid ? [pid] : Object.keys(m).filter(function (p) { return m[p] && m[p].length; });
+        pids = pids.filter(function (p) { return m[p] && m[p].length && findCat(p); });
+        if (!pids.length) { renderHome(); return; }
+        var cards = [], step = 0;
+        function loadNext() {
+          if (step >= pids.length) {
+            if (!cards.length) { renderHome(); return; }
+            erFlash = { cards: erFlashShuffle(cards), i: 0, shown: false, known: 0, again: [] };
+            erFlashRender();
+            return;
+          }
+          var p = pids[step];
+          ensureTestData(p, function () {
+            var src = getTest(p);
+            if (src && src.questions) {
+              (m[p] || []).forEach(function (qi) {
+                if (qi >= 0 && qi < src.questions.length) {
+                  cards.push({ q: src.questions[qi], src: src.name, qi: qi });
+                }
+              });
+            }
+            step++; loadNext();
+          });
+        }
+        loadNext();
+      }
+      function erFlashClose() {
+        erFlash = null;
+        var ov = document.getElementById("er-flash-modal");
+        if (ov) ov.remove();
+      }
+      function erFlashRate(known) {
+        if (!erFlash || !erFlash.shown) return;
+        var card = erFlash.cards[erFlash.i];
+        if (known) erFlash.known++; else erFlash.again.push(card);
+        erFlash.i++; erFlash.shown = false;
+        erFlashRender();
+      }
+      function erFlashRender() {
+        if (!erFlash) return;
+        var ov = document.getElementById("er-flash-modal");
+        if (!ov) {
+          ov = document.createElement("div");
+          ov.className = "modal-overlay";
+          ov.id = "er-flash-modal";
+          ov.setAttribute("role", "dialog");
+          ov.setAttribute("aria-modal", "true");
+          ov.setAttribute("aria-label", "फ्लैशकार्ड रिवीजन");
+          document.body.appendChild(ov);
+        }
+        ov.hidden = false;
+        var total = erFlash.cards.length;
+        var body, foot;
+        if (erFlash.i >= total) {
+          body = '<p style="font-size:17px;">🎉 रिवीजन पूरा! <b class="num">' + total + '</b> कार्ड में से ' +
+            '<b class="num">' + erFlash.known + '</b> याद थे, <b class="num">' + erFlash.again.length +
+            '</b> फिर देखने हैं।</p>' +
+            (erFlash.again.length
+              ? '<p style="color:var(--muted);">जो याद नहीं हुए, उन्हें एक बार फिर देख लो — वही सबसे ज़्यादा काम आएगा।</p>'
+              : '<p style="color:var(--muted);">सभी कार्ड याद हैं। बहुत बढ़िया!</p>');
+          foot = (erFlash.again.length
+              ? '<button class="cyan-btn" type="button" data-flash-again="1">🔁 जो याद नहीं, उन्हें फिर से (<span class="num">' + erFlash.again.length + '</span>)</button>'
+              : '') +
+            '<button class="outline-cyan-btn" type="button" data-flash-close="1">बंद करें</button>';
+        } else {
+          var card = erFlash.cards[erFlash.i];
+          var q = card.q;
+          var letters = ["A", "B", "C", "D", "E"];
+          var enOpts = qEnOpts(q);
+          var opts = (q.o || []).map(function (o, oi) {
+            var right = erFlash.shown && oi === q.a;
+            return '<div data-flash-opt="' + oi + '" style="padding:10px 12px;margin:8px 0;border:1.5px solid ' +
+              (right ? "#16a34a" : "var(--line)") + ';border-radius:10px;' +
+              (right ? "background:#dcfce7;font-weight:700;" : "") + '">' +
+              '<b>' + letters[oi] + '.</b> ' + bilingualHtml(o, enOpts ? enOpts[oi] : "", "opt-en-inline") +
+              (right ? ' ✅' : '') + '</div>';
+          }).join("");
+          body = '<p style="color:var(--muted);margin:0 0 6px;">' + esc(card.src) +
+            ' · प्रश्न <span class="num">' + (card.qi + 1) + '</span></p>' +
+            '<div style="font-size:17px;line-height:1.65;">' + bilingualHtml(q.q, qEn(q), "qp-en-inline") + '</div>' +
+            stemFigHtml(q, "both") + opts +
+            (erFlash.shown
+              ? '<div data-flash-sol="1" style="margin-top:12px;padding:12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;line-height:1.7;">' +
+                '<b>सही जवाब: ' + letters[q.a] + '</b>' +
+                (q.e ? '<br>' + esc(q.e) : '') + '</div>'
+              : '<p style="color:var(--muted);">पहले मन में जवाब सोचो, फिर "जवाब देखें" दबाओ।</p>');
+          foot = erFlash.shown
+            ? '<button class="outline-cyan-btn" type="button" data-flash-rate="0">🔁 फिर देखना है</button>' +
+              '<button class="cyan-btn" type="button" data-flash-rate="1">✅ याद है</button>'
+            : '<button class="cyan-btn" type="button" data-flash-show="1">जवाब देखें</button>' +
+              '<button class="outline-cyan-btn" type="button" data-flash-close="1">बंद करें</button>';
+        }
+        ov.innerHTML = '<div class="modal-card narrow" style="max-width:640px;">' +
+          '<div class="modal-head-cyan">🃏 फ्लैशकार्ड रिवीजन · <span class="num">' +
+          Math.min(erFlash.i + 1, total) + '/' + total + '</span></div>' +
+          '<div class="modal-body">' + body + '</div>' +
+          '<div class="modal-foot">' + foot + '</div></div>';
+        var first = ov.querySelector(".modal-foot button");
+        if (first) first.focus();
+      }
+      function startBookmarkDrill(pid) {
+        if (!erRequireLogin(function () { startBookmarkDrill(pid); })) return;
+        var idx = (bmLoad()[pid] || []).slice().sort(function (a, b) { return a - b; });
+        if (!idx.length) { renderHome(); return; }
+        withTestData(pid, function () {
+          var src = getTest(pid);
+          if (!src || !src.questions) { renderHome(); return; }
+          var valid = idx.filter(function (qi) { return qi >= 0 && qi < src.questions.length; });
+          if (!valid.length) { renderHome(); return; }
+          var qs = valid.map(function (qi) { return src.questions[qi]; });
+          var bt = Object.assign({}, src, {
+            id: pid + "-bm",
+            questions: qs,
+            minutes: Math.max(5, qs.length),
+            sections: drillSectionsFor(src, valid, "बुकमार्क"),
+            name: src.name + " — बुकमार्क",
+            retryOnly: true,
+            __srcId: pid,
+            __origIdx: valid
+          });
+          startTest(bt, "practice", null, "both");
+        });
+      }
+      /* कमज़ोर सेक्शन के बुकमार्क: Result/Analysis par "सबसे ज़्यादा
+         गलती" wale section ke bookmark kiye sawalon ki seedhi drill.
+         Sirf us section ke andar wale bookmark (sec.from..sec.to),
+         retryOnly — history me nahi jati. Us section me 0 bookmark
+         ho to button dikhta hi nahi. Section ka naam URL-encoded
+         attribute me jata hai (data-bm-sec), taaki Hindi/space wale
+         naam bhi toote nahi. */
+      function startBookmarkDrillSection(pid, secName) {
+        if (!erRequireLogin(function () { startBookmarkDrillSection(pid, secName); })) return;
+        var idx = (bmLoad()[pid] || []).slice().sort(function (a, b) { return a - b; });
+        if (!idx.length) { renderHome(); return; }
+        withTestData(pid, function () {
+          var src = getTest(pid);
+          if (!src || !src.questions) { renderHome(); return; }
+          var sec = null;
+          getSections(src).forEach(function (s) { if (s.name === secName) sec = s; });
+          if (!sec) { renderHome(); return; }
+          var valid = idx.filter(function (qi) { return qi >= sec.from && qi <= sec.to && qi >= 0 && qi < src.questions.length; });
+          if (!valid.length) { renderHome(); return; }
+          var qs = valid.map(function (qi) { return src.questions[qi]; });
+          var bt = Object.assign({}, src, {
+            id: pid + "-bm",
+            questions: qs,
+            minutes: Math.max(5, qs.length),
+            sections: [{ name: "बुकमार्क · " + secName, from: 0, to: qs.length - 1 }],
+            name: src.name + " — बुकमार्क · " + secName,
+            retryOnly: true,
+            __srcId: pid,
+            __origIdx: valid
+          });
+          startTest(bt, "practice", null, "both");
+        });
+      }
+      /* सेक्शन टेस्ट (sectional practice): bank mein section khulne par
+         us section ke sawalon ka chhota abhyaas test — Testbook/CAT
+         series jaisi sectional practice, sirf verified sections par.
+         Paper: us exam ka pehla (naveenatam) paper jiske sawal pattern
+         se EXACTLY milte hon (IBPS PO Mains 110/155Q bahar — Prelims
+         paper chuna jata hai). Drill practice-mode hai (retryOnly) —
+         history mein nahi jata; drill ke andar ek hi section dikhta
+         hai. BPSC (ek section) / mixed / AFCAT / CDS-NDA / YCT /
+         mocks mein button dikhta hi nahi. */
+      function startSectionTest(examKey, secName) {
+        if (!erRequireLogin(function () { startSectionTest(examKey, secName); })) return;
+        var list = SECTION_DATA[examKey];
+        if (!list || list.length < 2) return;
+        var secCount = 0, total = 0;
+        list.forEach(function (s) { total += s[1]; if (s[0] === secName) secCount = s[1]; });
+        if (!secCount) return;
+        var pick = null;
+        pyqBankPapers(examKey).forEach(function (it) {
+          if (pick) return;
+          if (it.c.questions && it.c.questions.length === total) pick = it.c;
+        });
+        if (!pick) { renderHome(); return; }
+        withTestData(pick.id, function () {
+          var src = getTest(pick.id);
+          if (!src || !src.questions) { renderHome(); return; }
+          var secs = verifiedSectionsFor(src);
+          if (!secs) { renderHome(); return; }
+          var sec = null;
+          secs.forEach(function (s) { if (s.name === secName) sec = s; });
+          if (!sec) { renderHome(); return; }
+          var idx = [];
+          for (var i = sec.from; i <= sec.to && i < src.questions.length; i++) { if (src.questions[i] && !src.questions[i].del) idx.push(i); }
+          if (!idx.length) { renderHome(); return; }
+          var qs = idx.map(function (i) { return src.questions[i]; });
+          var st = Object.assign({}, src, {
+            id: pick.id + "-sec",
+            questions: qs,
+            minutes: Math.max(5, qs.length),
+            sections: [{ name: secName, from: 0, to: qs.length - 1 }],
+            name: src.name + " — " + secName + " सेक्शन टेस्ट",
+            retryOnly: true,
+            __srcId: pick.id,
+            __origIdx: idx
+          });
+          startTest(st, "practice", null, "both");
+        });
+      }
+      /* कमज़ोर अध्याय के बुकमार्क: YCT Result/Analysis par "सबसे ज़्यादा
+         गलती" wale अध्याय के bookmark kiye sawalon ki seedhi drill.
+         Ek अध्याय ke kai भाग (part tests) hote hain — drill un sab
+         papers ke bookmark jodti hai (retryOnly — history me nahi
+         jati). Bookmark toggle sahi paper par lage, isliye drill test
+         me __srcIds (har sawal ka asal paper) + __origIdx rehte hain;
+         bmKey __srcIds ko pehle dekhta hai. Us अध्याय me 0 bookmark
+         ho to button dikhta hi nahi. */
+      function startBookmarkDrillChapter(chapterKey) {
+        if (!erRequireLogin(function () { startBookmarkDrillChapter(chapterKey); })) return;
+        var m = bmLoad(), pairs = [];
+        CATEGORIES.forEach(function (c) {
+          var ch = yctChapterOfId(c.id);
+          if (!ch || ch.chapter !== chapterKey) return;
+          var arr = (m[c.id] || []).slice().sort(function (a, b) { return a - b; });
+          if (arr.length) pairs.push({ pid: c.id, idx: arr });
+        });
+        if (!pairs.length) { renderHome(); return; }
+        var label = "";
+        pairs.forEach(function (p) { var t0 = getTest(p.pid); if (t0 && !label) label = yctChapterLabel({ c: { name: t0.name } }); });
+        var pids = pairs.map(function (p) { return p.pid; });
+        var step = 0;
+        (function loadNext() {
+          if (step >= pids.length) {
+            var qs = [], srcIds = [], origIdx = [], src0 = null;
+            pairs.forEach(function (p) {
+              var src = getTest(p.pid);
+              if (!src || !src.questions) return;
+              if (!src0) src0 = src;
+              p.idx.forEach(function (qi) {
+                if (qi >= 0 && qi < src.questions.length) { qs.push(src.questions[qi]); srcIds.push(p.pid); origIdx.push(qi); }
+              });
+            });
+            if (!qs.length || !src0) { renderHome(); return; }
+            var bt = Object.assign({}, src0, {
+              id: "yct-" + chapterKey + "-bm",
+              questions: qs,
+              minutes: Math.max(5, qs.length),
+              sections: [{ name: "बुकमार्क · " + label, from: 0, to: qs.length - 1 }],
+              name: label + " — बुकमार्क",
+              retryOnly: true,
+              __srcIds: srcIds,
+              __origIdx: origIdx
+            });
+            startTest(bt, "practice", null, "both");
+            return;
+          }
+          ensureTestData(pids[step], function (ok) { if (!ok) { renderHome(); return; } step++; loadNext(); });
+        })();
+      }
+
+      function dailyQuizTest(key) {
+        var pick = dailyQuizPick(key);
+        if (!pick) return null;
+        var src = getTest(pick.paperId);
+        if (!src || !src.questions || !src.questions.length) return null;
+        var valid = [];
+        src.questions.forEach(function (q, i) {
+          if (!q || q.del || q.unv) return;
+          if (!q.o || q.o.length < 2) return;
+          if (typeof q.a !== "number" || q.a < 0 || q.a >= q.o.length) return;
+          valid.push(i);
+        });
+        if (!valid.length) return null;
+        var rnd = dailyQuizRand(pick.seed ^ 0x9e3779b9);
+        var idx = valid.slice();
+        for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
+        idx = idx.slice(0, 10);
+        var qs = idx.map(function (i) { return src.questions[i]; });
+        var opts = idx.map(function (i) { var q = src.questions[i]; return String((q.o && q.o.length) || 4); }).join("");
+        return Object.assign({}, src, {
+          id: "daily-" + pick.key,
+          questions: qs,
+          minutes: 10,
+          sections: [{ name: "आज का क्विज़", from: 0, to: qs.length - 1 }],
+          name: "आज का क्विज़ — " + dailyQuizDateLabel(pick.key),
+          en: "Daily Quiz · " + pick.key,
+          retryOnly: true,
+          dailyKey: pick.key,
+          sourceName: src.name,
+          __opts: opts,
+          __srcId: pick.paperId,
+          __origIdx: idx
+        });
+      }
+      function startDailyQuiz() {
+        if (!erRequireLogin(function () { startDailyQuiz(); })) return;
+        var pick = dailyQuizPick();
+        if (!pick) { renderHome(); return; }
+        withTestData(pick.paperId, function () {
+          var dt = dailyQuizTest();
+          if (!dt) { renderHome(); return; }
+          startTest(dt, "practice", null, "both");
+        });
+      }
+      function renderPyqAnalysis() {
+        erSaveView({ v: "pyqanalysis" });
+        clearLastResult();
+        setInstrMode(false);
+        setPlayerMode(false);
+        setTabs("home");
+        closeDropdowns(); closeSidebar();
+        var A = (typeof PYQ_ANALYSIS !== "undefined" && PYQ_ANALYSIS) ? PYQ_ANALYSIS : null;
+        if (!A) { renderHome(); return; }
+        var exHtml = A.exams.map(function (ex) {
+          var _exSecs = examSectionsOrdered(ex);
+          var total = 0;
+          _exSecs.forEach(function (s) { total += s[1]; });
+          var bars = _exSecs.map(function (s) {
+            var pct = total > 0 ? Math.round(s[1] / total * 100) : 0;
+            return '<div class="pyq-bar-row"><span>' + esc(s[0]) + '</span>' +
+              '<span class="bar-track"><span class="bar-fill" style="width:' + pct + '%;background:var(--tb-cyan)"></span></span>' +
+              '<span class="num">' + erFmt(s[1]) + ' (' + pct + '%)</span></div>';
+          }).join("");
+          var yrs = Object.keys(ex.years || {}).sort();
+          var yrTxt = yrs.length ? (yrs[0] === yrs[yrs.length - 1] ? yrs[0] : yrs[0] + "–" + yrs[yrs.length - 1]) : "";
+          var acts = "";
+          if (ex.mock) acts += '<button class="btn btn-primary btn-sm" type="button" data-pyq-mock="' + ex.mock + '" data-pyq-file="' + ex.file + '">Mixed Mock दो</button>';
+          if (ex.rep) acts += '<button class="btn btn-primary btn-sm" type="button" data-pyq-mock="' + ex.rep + '" data-pyq-file="' + ex.file + '">Most Repeated दो</button>';
+          acts += '<button class="btn btn-ghost btn-sm" type="button" data-pyq-papers="' + ex.key + '" data-pyq-file="' + ex.file + '">सारे पेपर देखें</button>';
+          return '<div class="pyq-card"><h3>' + esc(ex.title) + '</h3>' +
+            '<p class="pyq-meta">' + erFmt(ex.papers) + ' पेपर' + (yrTxt ? ' · ' + yrTxt : '') + ' · ' + esc(ex.qpp) + ' सवाल/पेपर · ' + ex.minutes + ' मिनट · नेगेटिव ' + esc(ex.neg) + '</p>' +
+            bars +
+            (ex.note ? '<p class="pyq-rep">' + esc(ex.note) + '</p>' : '') +
+            (isBookExam(ex.key) ? yctChapterCountsHtml(ex.key) : "") +
+            '<p class="pyq-rep">2 अलग papers में दोहराए गए सवाल: <b class="num">' + erFmt(ex.repeated || 0) + '</b> · कुल सवाल: <b class="num">' + erFmt(ex.totalQ) + '</b></p>' +
+            '<div class="pyq-actions">' + acts + '</div></div>';
+        }).join("");
+        app.innerHTML =
+          '<div class="view-in">' +
+          '<div class="pyq-top-row"><button class="btn btn-ghost btn-sm" type="button" id="pyq-back">← वापस</button>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-pyq-bank>प्रश्न बैंक देखें</button></div>' +
+          '<h2 class="section-title" style="margin-top:10px;">PYQ Analysis — पिछले प्रश्न-पत्रों का विश्लेषण</h2>' +
+          
+          '<div class="pyq-sum">' +
+            '<div><b class="num">' + erFmt(A.papers) + '</b><span>असली पेपर</span></div>' +
+            '<div><b class="num">' + erFmt(A.questions) + '</b><span>कुल सवाल</span></div>' +
+            '<div><b class="num">' + A.exams.length + '</b><span>परीक्षाएँ</span></div>' +
+            '<div><b class="num">' + erFmt(A.repeatedTotal) + '</b><span>दोहराए गए सवाल (2 papers में)</span></div>' +
+            '<div><b class="num">' + erFmt(A.newTests) + '</b><span>नए Analysis टेस्ट</span></div>' +
+          '</div>' +
+          '<div class="pyq-grid">' + exHtml + '</div>' +
+          '<p class="pyq-note">नोट: Mixed Mock के सवाल असली पेपरों से लिए गए हैं।</p>' +
+          '</div>';
+        document.getElementById("pyq-back").addEventListener("click", function () { renderHome(); });
+        app.querySelectorAll("[data-pyq-mock]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = b.getAttribute("data-pyq-mock"), file = b.getAttribute("data-pyq-file");
+            if (findCat(id)) { renderInstructions(id); return; }
+            window.location.href = file + "?test=" + encodeURIComponent(id);
+          });
+        });
+        app.querySelectorAll("[data-pyq-papers]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var key = b.getAttribute("data-pyq-papers"), file = b.getAttribute("data-pyq-file");
+            var here = (window.location.pathname || "").split("/").pop() || "index.html";
+            if (here === file) { renderHome(key); return; }
+            window.location.href = file;
+          });
+        });
+        window.scrollTo(0, 0);
+      }
+      function renderAttempts() {
+        erSaveView({ v: "attempts" });
+        clearLastResult();
+        if (!erRequireLogin(function () { renderAttempts(); })) return;
+        setInstrMode(false);
+        setPlayerMode(false);
+        applyYctTheme(isYctPage());
+        setTabs("results");
+        /* beech mein chhuta (submit na hua) test bhi yahi dikhe —
+           pehle woh sirf home par tha, isliye Attempted Tests mein
+           dhoondhne par nahi milta tha */
+        var adhure = allProgress();
+        var adhureHtml = "";
+        if (adhure.length) {
+          adhureHtml =
+            '<section class="resume-section" aria-label="अधूरे टेस्ट">' +
+              '<div class="resume-head"><h2>अधूरे टेस्ट</h2><span class="resume-count num">' + adhure.length + '</span>' +
+              '<p>अधूरा टेस्ट जारी रखें।</p></div>' +
+              '<div class="resume-list">' +
+              adhure.map(function (p) {
+                return '<div class="resume-row"><div class="resume-main"><b>' + esc(p.name) + '</b>' +
+                  '<span><span class="num">' + p.answered + '/' + p.total + '</span> सवाल, <span class="num">' + fmtTime(p.timeLeft) + '</span> बचा · ' + (p.mode === "practice" ? "Practice mode" : "Exam mode") + '</span></div>' +
+                  '<div class="resume-actions">' +
+                    '<button class="btn btn-primary btn-sm" type="button" data-resume="' + p.testId + '">जारी रखें</button>' +
+                    '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + p.testId + '">नए सिरे से शुरू करें</button>' +
+                  '</div></div>';
+              }).join("") +
+              '</div></section>';
+        }
+        if (!attempts.length && !adhure.length) {
+          app.innerHTML = '<div class="view-in"><h2 class="section-title">Attempted Tests</h2>' +
+            '<div class="empty-note">अभी तक कोई टेस्ट नहीं दिया गया है।<br>अभी कोई रिज़ल्ट नहीं।</div>' +
+            '<div style="text-align:center;margin-top:18px;"><button class="cyan-btn" id="empty-to-home" type="button">टेस्ट सूची देखें</button></div></div>';
+          document.getElementById("empty-to-home").addEventListener("click", function () { renderHome(); });
+          window.scrollTo(0, 0);
+          return;
+        }
+        var rows = attempts.map(function (r, ri) {
+          var t = getTest(r.testId);
+          var totalQ = r.totalQ != null ? r.totalQ : (t ? t.questions.length : (r.correct + r.wrong + r.skipped));
+          var mins = r.minutes != null ? r.minutes : (t ? t.minutes : 0);
+          var pct = r.max > 0 ? Math.max(0, Math.min(100, Math.round(r.score / r.max * 100))) : 0;
+          var dateStr = attemptDateStr(r.attemptedAt);
+          return '<div class="attempted-card">' +
+            '<div class="attempted-main">' +
+              (catIconOf(r.testId) ? '<span class="series-head-ic" aria-hidden="true">' + catIconOf(r.testId) + '</span>' : '') +
+              '<div style="min-width:0;"><h3>' + esc(r.name) + '</h3>' +
+              '<p class="attempted-meta"><span><b class="num">' + totalQ + '</b> Questions</span><span class="sep">|</span>' +
+              '<span><b class="num">' + r.max + '</b> Marks</span><span class="sep">|</span>' +
+              '<span><b class="num">' + mins + '</b> Mins</span><span class="sep">|</span>' +
+              '<span>' + (r.mode === "exam" ? "एग्ज़ाम मोड" : (r.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "प्रैक्टिस मोड")) + '</span></p>' +
+              (dateStr ? '<p class="attempted-date">Attempted on ' + dateStr + ' · Attempt <span class="num">' + (r.attemptNo || 1) + '</span></p>' : '') +
+              '</div></div>' +
+            '<div class="attempted-score">' +
+              '<div class="score-line"><span>Score</span><span class="num">' + r.score + ' / ' + r.max + ' (' + pct + '%)</span></div>' +
+              '<span class="bar-track" style="display:block;"><span class="bar-fill" style="width:' + pct + '%;background:var(--tb-cyan)"></span></span>' +
+              '<p class="attempted-date">सही: <span class="num">' + r.correct + '</span> · गलत: <span class="num">' + r.wrong + '</span> · Accuracy: <span class="num">' + r.accuracy + '%</span> · समय: <span class="num">' + fmtClock(r.timeUsed) + '</span></p>' +
+              attemptSectionLineHtml(r, t) +
+              maxTimeLineHtml(t, r) +
+            '</div>' +
+            '<div class="attempted-actions">' +
+              '<button class="outline-cyan-btn" type="button" data-att-reattempt="' + ri + '">Reattempt</button>' +
+              '<button class="cyan-btn" type="button" data-att-analysis="' + ri + '">Analysis</button>' +
+              '<button class="outline-cyan-btn" type="button" data-att-solution="' + ri + '">Solution</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+        app.innerHTML = '<div class="view-in"><h2 class="section-title">Attempted Tests</h2>' +
+          '<p class="section-sub">दिए गए टेस्ट (सबसे नया सबसे ऊपर)।</p>' +
+          '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-dash-open>मेरी प्रगति देखो</button>' +
+          '<button class="btn btn-ghost" type="button" data-plan-open>अध्ययन योजना</button></p>' +
+          adhureHtml + rows + '</div>';
+        app.querySelectorAll("[data-att-reattempt]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            renderInstructions(attempts[parseInt(b.getAttribute("data-att-reattempt"), 10)].testId);
+          });
+        });
+        app.querySelectorAll("[data-att-analysis]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var r = attempts[parseInt(b.getAttribute("data-att-analysis"), 10)];
+            withTestData(r.testId, function () { renderAnalysis(r, getTest(r.testId)); });
+          });
+        });
+        app.querySelectorAll("[data-att-solution]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var r = attempts[parseInt(b.getAttribute("data-att-solution"), 10)];
+            withTestData(r.testId, function () { openSolutions(r, getTest(r.testId), 0); });
+          });
+        });
+        window.scrollTo(0, 0);
+      }
