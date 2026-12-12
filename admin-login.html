@@ -84,6 +84,7 @@
   <div class="card" id="gate"><h2>जाँच हो रही है…</h2><p>एक पल रुकिए।</p></div>
   <div id="panel" class="hidden">
     <nav class="tabs" id="tabs">
+      <button type="button" data-tab="visual">Site देखकर edit करो</button>
       <button type="button" data-tab="dash" class="on">Dashboard</button>
       <button type="button" data-tab="login">Login हुए लोग</button>
       <button type="button" data-tab="tests">Test और सवाल</button>
@@ -96,6 +97,38 @@
       <button type="button" data-tab="design">Design</button>
     </nav>
 
+
+    <section class="card tabpage hidden" id="tab-visual">
+      <h2>Site देखकर edit करो</h2>
+      <p class="muted">नीचे site जैसी दिखती है वैसी ही है। जिस हिस्से को
+        बदलना है, उस पर <b>click</b> करो — वही edit नीचे खुलेगा।
+        Save करते ही preview में दिखेगा; सबके लिए
+        <b>Save / Live करो</b> में “सबके लिए live करो” दबाओ।</p>
+      <div class="row">
+        <div><button class="btn ghost" type="button" id="vis-home">Homepage</button>
+        <button class="btn ghost" type="button" id="vis-privacy">Privacy page</button>
+        <button class="btn ghost" type="button" id="vis-reload">Preview फिर खोलो</button></div>
+      </div>
+      <iframe id="vis-frame" title="Site preview" style="width:100%;height:68vh;border:2px solid #ccd5ff;border-radius:12px;background:#fff"></iframe>
+      <div id="vis-editor" class="note">
+        <b id="vis-label">पहले preview में किसी हिस्से पर click करो</b>
+        <textarea id="vis-value" placeholder="नया text यहाँ लिखो"></textarea>
+        <select id="vis-theme" class="hidden">
+          <option value="navy">Navy + Violet + Orange</option>
+          <option value="violet">Violet</option>
+          <option value="orange">Orange</option>
+          <option value="green">Green</option>
+          <option value="dark">Dark</option>
+        </select>
+        <div>
+          <button class="btn" type="button" id="vis-save">Save करो (preview में दिखेगा)</button>
+          <button class="btn ghost hidden" type="button" id="vis-hide">छुपाओ / दिखाओ</button>
+          <button class="btn alt hidden" type="button" id="vis-open-test">Test के सवाल edit करो</button>
+          <button class="btn alt" type="button" id="vis-live">सबके लिए live करो</button>
+        </div>
+        <div id="vis-msg"></div>
+      </div>
+    </section>
     <section class="card tabpage" id="tab-dash">
       <h2>Site की गिनती</h2>
       <div class="grid" id="stats"><p>गिनती आ रही है…</p></div>
@@ -103,6 +136,7 @@
       <h3>Test किस तरह के हैं</h3><div id="dash-chart"><p class="muted">गिनती आ रही है…</p></div>
       <button class="btn ghost" type="button" id="catalog-export">पूरी test सूची file download करो</button>
       <h3>तुरंत काम</h3>
+      <button class="btn" type="button" data-goto="visual">Site देखकर edit करो</button>
       <button class="btn" type="button" data-goto="tests">सवाल edit करो</button>
       <button class="btn alt" type="button" data-goto="newtest">नया test जोड़ो</button>
       <button class="btn ghost" type="button" data-goto="setting">घोषणा लगाओ</button>
@@ -158,6 +192,23 @@
       <button class="btn" type="button" id="set-save">Setting save करो</button>
       <button class="btn ghost" type="button" id="set-clear">दोनों हटाओ</button>
       <div id="set-msg"></div>
+
+      <h3>Homepage, Footer और Privacy text</h3>
+      <label>Homepage बड़ा title</label>
+      <input type="text" id="txt-heroTitle" maxlength="500" placeholder="खाली छोड़ो तो अभी वाला रहेगा">
+      <label>Homepage ऊपर वाली line</label>
+      <input type="text" id="txt-heroPill" maxlength="500" placeholder="खाली छोड़ो तो अभी वाली रहेगी">
+      <label>Homepage title के नीचे की line</label>
+      <textarea id="txt-heroSub" maxlength="500" placeholder="खाली छोड़ो तो अभी वाली रहेगी"></textarea>
+      <label>Footer text (नीचे जुड़ेगा)</label>
+      <textarea id="txt-footerText" maxlength="500" placeholder="जैसे संपर्क के लिए Home page से लिखो"></textarea>
+      <label>Privacy page पर extra text</label>
+      <textarea id="txt-privacyText" maxlength="4000" placeholder="Privacy page के नीचे दिखेगा"></textarea>
+      <button class="btn" type="button" id="txt-save">Text save करो</button>
+      <div id="txt-msg"></div>
+      <h3>Section के नाम, क्रम और छुपाना</h3>
+      <div id="section-list"></div>
+      <div id="section-msg"></div>
       <h3>छुपाए हुए test</h3>
       <div id="hidden-list"></div>
       <p class="muted">किसी test को छुपाना हो तो <b>Test और सवाल</b> में
@@ -299,6 +350,9 @@
     d.hiddenTests = Array.isArray(d.hiddenTests) ? d.hiddenTests : [];
     d.customTests = Array.isArray(d.customTests) ? d.customTests : [];
     d.edits = (d.edits && typeof d.edits === "object") ? d.edits : {};
+    d.texts = (d.texts && typeof d.texts === "object") ? d.texts : {};
+    d.sections = (d.sections && typeof d.sections === "object") ? d.sections
+      : { names:{}, order:[], hidden:[] };
     return d;
   }
   var ctrl = control();
@@ -977,7 +1031,10 @@
         ctrl.customTests = Array.isArray(d.customTests) ? d.customTests : [];
         ctrl.edits = (d.edits && typeof d.edits === "object") ? d.edits : {};
         ctrl.design = (d.design && typeof d.design === "object") ? d.design : {};
-        renderDesign();
+        ctrl.texts = (d.texts && typeof d.texts === "object") ? d.texts : {};
+        ctrl.sections = (d.sections && typeof d.sections === "object") ? d.sections
+          : { names:{}, order:[], hidden:[] };
+        renderDesign(); renderTexts(); renderSections();
         $("set-ann").value = ctrl.announcement;
         $("set-maint").value = ctrl.maintenance;
         saveDraft($("save-msg"), "File के बदलाव draft में आ गए।");
@@ -1122,6 +1179,182 @@
   });
   renderDesign();
 
+  /* ---------- visual edit + texts + sections ---------- */
+  var SECTIONS = [["ssc","SSC"],["railway","Railways"],["yct","विषयवार टेस्ट"],
+    ["defence","Defence Exams"],["banking","Banking & Insurance"],
+    ["state","State Exams"],["other","अन्य परीक्षाएँ"]];
+  function ensureCtrl() {
+    ctrl.texts = ctrl.texts || {};
+    ctrl.sections = ctrl.sections || { names:{}, order:[], hidden:[] };
+    ctrl.sections.names = ctrl.sections.names || {};
+    ctrl.sections.order = Array.isArray(ctrl.sections.order) ? ctrl.sections.order : [];
+    ctrl.sections.hidden = Array.isArray(ctrl.sections.hidden) ? ctrl.sections.hidden : [];
+    ctrl.design = ctrl.design || {};
+  }
+  ensureCtrl();
+  function sectionOrder() {
+    var ids = SECTIONS.map(function (s) { return s[0]; });
+    var out = ctrl.sections.order.filter(function (id) { return ids.indexOf(id) >= 0; });
+    ids.forEach(function (id) { if (out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
+  function renderTexts() {
+    ensureCtrl();
+    ["heroTitle","heroPill","heroSub","footerText","privacyText"].forEach(function (k) {
+      var el = $("txt-" + k); if (el) el.value = ctrl.texts[k] || "";
+    });
+  }
+  function renderSections() {
+    ensureCtrl();
+    var box = $("section-list"); if (!box) return;
+    var names = {}; SECTIONS.forEach(function (s) { names[s[0]] = s[1]; });
+    box.innerHTML = sectionOrder().map(function (id, i) {
+      var hid = ctrl.sections.hidden.indexOf(id) >= 0;
+      return '<div class="qitem"><label>' + esc(names[id]) + (hid ? " (छुपा है)" : "") + '</label>' +
+        '<input type="text" data-sec-name="' + id + '" maxlength="120" value="' +
+        esc(ctrl.sections.names[id] || "") + '" placeholder="नया नाम (खाली = अभी वाला)">' +
+        '<button class="btn ghost" type="button" data-sec-up="' + id + '">ऊपर</button>' +
+        '<button class="btn ghost" type="button" data-sec-down="' + id + '">नीचे</button>' +
+        '<button class="btn ghost" type="button" data-sec-hide="' + id + '">' +
+        (hid ? "वापस दिखाओ" : "छुपाओ") + '</button></div>';
+    }).join("");
+    box.querySelectorAll("[data-sec-name]").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        ensureCtrl();
+        ctrl.sections.names[inp.dataset.secName] = inp.value.trim();
+        saveDraft($("section-msg"), "Section का नाम save हो गया।", "Section नाम बदला");
+        visApply();
+      });
+    });
+    function move(id, dir) {
+      ensureCtrl();
+      var order = sectionOrder(), i = order.indexOf(id), j = i + dir;
+      if (j < 0 || j >= order.length) return;
+      order.splice(i, 1); order.splice(j, 0, id);
+      ctrl.sections.order = order;
+      saveDraft($("section-msg"), "Section का क्रम save हो गया।", "Section क्रम बदला");
+      renderSections(); visApply();
+    }
+    box.querySelectorAll("[data-sec-up]").forEach(function (b) {
+      b.addEventListener("click", function () { move(b.dataset.secUp, -1); });
+    });
+    box.querySelectorAll("[data-sec-down]").forEach(function (b) {
+      b.addEventListener("click", function () { move(b.dataset.secDown, 1); });
+    });
+    box.querySelectorAll("[data-sec-hide]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        ensureCtrl();
+        var id = b.dataset.secHide, i = ctrl.sections.hidden.indexOf(id);
+        if (i >= 0) ctrl.sections.hidden.splice(i, 1);
+        else ctrl.sections.hidden.push(id);
+        saveDraft($("section-msg"), "Section छुपाना/दिखाना save हो गया।", "Section छुपाया/दिखाया");
+        renderSections(); visApply();
+      });
+    });
+  }
+  $("txt-save").addEventListener("click", function () {
+    ensureCtrl();
+    ["heroTitle","heroPill","heroSub","footerText","privacyText"].forEach(function (k) {
+      ctrl.texts[k] = $("txt-" + k).value.trim();
+    });
+    saveDraft($("txt-msg"), "Text save हो गया। Preview में दिखेगा।", "Site text बदला");
+    visApply();
+  });
+  renderTexts(); renderSections();
+
+  var visCurrent = null, visLoaded = false;
+  function visFrame() { return $("vis-frame"); }
+  function visOpen(page) {
+    visFrame().src = page + "?eredit=1";
+    visLoaded = true;
+  }
+  function visApply() {
+    try {
+      visFrame().contentWindow.postMessage(
+        { erApply: ctrl }, location.origin);
+    } catch (e) {}
+  }
+  $("vis-home").addEventListener("click", function () { visOpen("index.html"); });
+  $("vis-privacy").addEventListener("click", function () { visOpen("privacy.html"); });
+  $("vis-reload").addEventListener("click", function () {
+    visOpen(/privacy/.test(visFrame().src) ? "privacy.html" : "index.html");
+  });
+  visFrame().addEventListener("load", function () { setTimeout(visApply, 800); });
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || !e.data.erEdit) return;
+    visCurrent = e.data;
+    $("vis-label").textContent = e.data.label || "Edit करो";
+    $("vis-value").value = e.data.value || "";
+    $("vis-value").classList.toggle("hidden",
+      e.data.field === "theme" || e.data.field === "logo" || e.data.field === "info");
+    $("vis-theme").classList.toggle("hidden", e.data.field !== "theme");
+    if (e.data.field === "theme") $("vis-theme").value = e.data.value || "navy";
+    $("vis-hide").classList.toggle("hidden",
+      !(e.data.field === "section" || e.data.field === "test" || e.data.field === "logo"));
+    $("vis-hide").textContent = e.data.field === "logo" ?
+      "Logo छुपाओ / दिखाओ" : "छुपाओ / दिखाओ";
+    $("vis-open-test").classList.toggle("hidden", e.data.field !== "test");
+    $("vis-msg").innerHTML = e.data.field === "info" ?
+      '<div class="note">इस हिस्से का text यहाँ से नहीं बदलता। ' +
+      'Title, section, test, banner, footer या logo पर click करो।</div>' : "";
+    try { $("vis-editor").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  });
+  $("vis-save").addEventListener("click", function () {
+    if (!visCurrent) {
+      $("vis-msg").innerHTML = '<div class="note">पहले preview में किसी हिस्से पर click करो।</div>';
+      return;
+    }
+    ensureCtrl();
+    var v = $("vis-value").value.trim(), f = visCurrent.field;
+    if (["heroTitle","heroPill","heroSub","footerText","privacyText"].indexOf(f) >= 0)
+      ctrl.texts[f] = v;
+    else if (f === "bannerText") ctrl.design.bannerText = v;
+    else if (f === "announcement") { ctrl.announcement = v; $("set-ann").value = v; }
+    else if (f === "section" && visCurrent.id) ctrl.sections.names[visCurrent.id] = v;
+    else if (f === "theme") ctrl.design.theme = $("vis-theme").value;
+    else if (f === "test") {
+      $("vis-msg").innerHTML = '<div class="note">Test का नाम यहाँ से नहीं बदलता; ' +
+        'छुपाने के लिए “छुपाओ / दिखाओ” और सवाल बदलने के लिए ' +
+        '“Test के सवाल edit करो” दबाओ।</div>';
+      return;
+    } else return;
+    saveDraft($("vis-msg"), "Save हो गया — preview में दिख रहा है। सबके लिए live करने के लिए “सबके लिए live करो” दबाओ।",
+      "Visual edit: " + (visCurrent.label || f));
+    renderTexts(); renderSections(); renderDesign(); visApply();
+  });
+  $("vis-hide").addEventListener("click", function () {
+    if (!visCurrent) return;
+    ensureCtrl();
+    if (visCurrent.field === "logo") {
+      ctrl.design.showLogo = ctrl.design.showLogo === false ? true : false;
+    } else if (visCurrent.field === "section" && visCurrent.id) {
+      var i = ctrl.sections.hidden.indexOf(visCurrent.id);
+      if (i >= 0) ctrl.sections.hidden.splice(i, 1);
+      else ctrl.sections.hidden.push(visCurrent.id);
+    } else if (visCurrent.field === "test" && visCurrent.id) {
+      var j = ctrl.hiddenTests.indexOf(visCurrent.id);
+      if (j >= 0) ctrl.hiddenTests.splice(j, 1);
+      else ctrl.hiddenTests.push(visCurrent.id);
+    } else return;
+    saveDraft($("vis-msg"), "छुपाना/दिखाना save हो गया।", "Visual छुपाया/दिखाया");
+    renderSections(); renderDesign(); visApply();
+  });
+  $("vis-open-test").addEventListener("click", function () {
+    showTab("tests");
+    if (visCurrent && visCurrent.value) {
+      $("test-search").value = visCurrent.value;
+      $("test-search").dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  $("vis-live").addEventListener("click", function () {
+    showTab("save");
+    $("live-edits").click();
+  });
+  /* Visual tab pehli baar khule tabhi preview load ho. */
+  document.querySelector('[data-tab="visual"]').addEventListener("click", function () {
+    if (!visLoaded) visOpen("index.html");
+  });
+
   /* Draft khaali ho to server ki live setting panel mein bhar do,
      taaki "live karo" dabane se purani live setting mit na jaye. */
   (function loadLiveIntoPanel() {
@@ -1138,7 +1371,8 @@
       ctrl = d;
       $("set-ann").value = ctrl.announcement || "";
       $("set-maint").value = ctrl.maintenance || "";
-      renderDesign(); renderSaveState(); renderHidden();
+      renderDesign(); renderTexts(); renderSections();
+      renderSaveState(); renderHidden();
       renderCustomList(); renderStats();
     }).catch(function () {});
   })();

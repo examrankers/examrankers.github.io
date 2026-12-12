@@ -21,8 +21,179 @@
 
   function empty() {
     return { announcement: "", maintenance: "", hiddenTests: [],
-             customTests: [], edits: {}, design: {} };
+             customTests: [], edits: {}, design: {},
+             texts: {}, sections: { names: {}, order: [], hidden: [] } };
   }
+
+  /* ---------- poori site ke text aur section ---------- */
+  var TEXT_KEYS = ["heroTitle","heroPill","heroSub","footerText","privacyText"];
+  function cleanTexts(d) {
+    var o = {};
+    if (d && typeof d === "object") TEXT_KEYS.forEach(function (k) {
+      o[k] = String(d[k] || "").slice(0, k === "privacyText" ? 4000 : 500);
+    });
+    return o;
+  }
+  function cleanSections(d) {
+    var o = { names: {}, order: [], hidden: [] };
+    if (!d || typeof d !== "object") return o;
+    if (d.names && typeof d.names === "object")
+      Object.keys(d.names).slice(0, 30).forEach(function (k) {
+        o.names[String(k).slice(0, 40)] = String(d.names[k] || "").slice(0, 120);
+      });
+    if (Array.isArray(d.order)) o.order = d.order.map(String).slice(0, 30);
+    if (Array.isArray(d.hidden)) o.hidden = d.hidden.map(String).slice(0, 30);
+    return o;
+  }
+  function setText(sel, val) {
+    if (!val) return;
+    var el = document.querySelector(sel);
+    if (el && el.textContent !== val) el.textContent = val;
+  }
+  function applyTexts() {
+    var t = (data && data.texts) || {};
+    setText(".er-hero h1", t.heroTitle);
+    setText(".er-free-pill", t.heroPill);
+    setText(".er-hero-main > p", t.heroSub);
+    if (t.footerText) {
+      var f = document.querySelector("footer.site-foot");
+      if (f) {
+        var extra = document.getElementById("er-footer-extra");
+        if (!extra) {
+          extra = document.createElement("div");
+          extra.id = "er-footer-extra"; f.appendChild(extra);
+        }
+        if (extra.textContent !== t.footerText) extra.textContent = t.footerText;
+      }
+    }
+    if (t.privacyText && /privacy\.html/.test(location.pathname)) {
+      var box = document.getElementById("er-privacy-extra");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "er-privacy-extra";
+        box.style.cssText = "border:1px solid #ccd5ff;border-radius:12px;" +
+          "padding:14px 16px;margin:16px 0;white-space:pre-wrap;line-height:1.7";
+        var main = document.querySelector("main") || document.body;
+        main.appendChild(box);
+      }
+      if (box.textContent !== t.privacyText) box.textContent = t.privacyText;
+    }
+  }
+  function applySections() {
+    var s = (data && data.sections) || { names: {}, order: [], hidden: [] };
+    var blocks = Array.prototype.slice.call(
+      document.querySelectorAll("#series-sections .cat-block"));
+    blocks.forEach(function (blk) {
+      var id = (blk.id || "").replace(/^cat-/, "");
+      if (!id) return;
+      blk.style.display = s.hidden.indexOf(id) >= 0 ? "none" : "";
+      var h = blk.querySelector(".cat-band-text h2");
+      if (h && s.names[id] && h.textContent !== s.names[id])
+        h.textContent = s.names[id];
+    });
+    if (s.order.length && blocks.length > 1) {
+      var parent = blocks[0].parentNode;
+      var sorted = blocks.slice().sort(function (a, b) {
+        var ia = s.order.indexOf((a.id || "").replace(/^cat-/, ""));
+        var ib = s.order.indexOf((b.id || "").replace(/^cat-/, ""));
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      var same = sorted.every(function (b, i) { return b === blocks[i]; });
+      if (!same) sorted.forEach(function (b) { parent.appendChild(b); });
+    }
+  }
+  var erApplying = false;
+  function applyTextsSections() {
+    if (erApplying) return;
+    erApplying = true;
+    try { applyTexts(); applySections(); } catch (e) {}
+    erApplying = false;
+  }
+  /* Home dobara render ho to text/section phir lagao. */
+  var erObsTimer = null;
+  try {
+    new MutationObserver(function () {
+      if (erApplying || !hasContent(data)) return;
+      clearTimeout(erObsTimer);
+      erObsTimer = setTimeout(applyTextsSections, 250);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+
+  /* ---------- visual edit: panel preview mein click = wahi edit ---------- */
+  function erEditMode() {
+    if (!/[?&]eredit=1/.test(location.search)) return;
+    if (window.parent === window || !isAdmin()) return;
+    var st = document.createElement("style");
+    st.textContent = "*{cursor:pointer!important}" +
+      ".er-edit-hl{outline:3px solid #ff8a1e!important;outline-offset:2px}";
+    document.head.appendChild(st);
+    var bar = document.createElement("div");
+    bar.textContent = "Edit mode: jis hisse ko badalna hai, us par click karo";
+    bar.style.cssText = "position:sticky;top:0;z-index:99999;background:#141e4a;" +
+      "color:#fff;font:700 14px/1.5 system-ui,sans-serif;text-align:center;padding:9px";
+    document.body.insertBefore(bar, document.body.firstChild);
+    var last = null;
+    document.addEventListener("mouseover", function (e) {
+      if (last) last.classList.remove("er-edit-hl");
+      last = e.target;
+      if (last && last.classList) last.classList.add("er-edit-hl");
+    }, true);
+    document.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var t = e.target, msg = null;
+      var card = t.closest ? t.closest(".cat-card") : null;
+      var blk = t.closest ? t.closest(".cat-block") : null;
+      var d = data || empty();
+      if (t.closest && t.closest(".er-hero h1"))
+        msg = { field: "heroTitle", label: "Homepage bada title",
+                value: (d.texts || {}).heroTitle || t.closest(".er-hero h1").textContent.trim() };
+      else if (t.closest && t.closest(".er-free-pill"))
+        msg = { field: "heroPill", label: "Homepage upar wali line",
+                value: (d.texts || {}).heroPill || t.closest(".er-free-pill").textContent.trim() };
+      else if (t.closest && t.closest(".er-hero-main > p"))
+        msg = { field: "heroSub", label: "Homepage title ke neeche ki line",
+                value: (d.texts || {}).heroSub || t.closest(".er-hero-main > p").textContent.trim() };
+      else if (t.closest && t.closest("#er-design-banner"))
+        msg = { field: "bannerText", label: "Banner text",
+                value: (d.design || {}).bannerText || "" };
+      else if (t.closest && t.closest("#er-site-control-bar"))
+        msg = { field: "announcement", label: "घोषणा", value: d.announcement || "" };
+      else if (t.closest && t.closest("footer.site-foot"))
+        msg = { field: "footerText", label: "Footer text",
+                value: (d.texts || {}).footerText || "" };
+      else if (card) {
+        var btn = card.querySelector("[data-start]");
+        var nameEl = card.querySelector("h3,.card-title,b");
+        msg = { field: "test", label: "Test: " + (nameEl ? nameEl.textContent.trim() : ""),
+                id: btn ? btn.getAttribute("data-start") : "",
+                value: nameEl ? nameEl.textContent.trim() : "" };
+      } else if (blk && blk.id) {
+        var h = blk.querySelector(".cat-band-text h2");
+        msg = { field: "section", label: "Section ka naam",
+                id: blk.id.replace(/^cat-/, ""),
+                value: ((d.sections || {}).names || {})[blk.id.replace(/^cat-/, "")] ||
+                       (h ? h.textContent.trim() : "") };
+      } else if (t.closest && t.closest('img[src*="logo"]'))
+        msg = { field: "logo", label: "Logo dikhana / chhupana", value: "" };
+      else if (t.closest && t.closest("header,.topbar,.sidebar,aside"))
+        msg = { field: "theme", label: "Site ka rang / Theme", value: (d.design || {}).theme || "navy" };
+      else {
+        var head = t.closest ? t.closest("h1,h2,h3") : null;
+        msg = { field: "info", label: head ? head.textContent.trim().slice(0, 80) : "Ye hissa",
+                value: "" };
+      }
+      msg.erEdit = true;
+      try { window.parent.postMessage(msg, location.origin); } catch (err) {}
+    }, true);
+    window.addEventListener("message", function (e) {
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.erApply) {
+        data = clean(e.data.erApply); dataSource = "draft";
+        applyAll();
+      }
+    });
+  }
+
   function clean(d) {
     var o = empty();
     if (!d || typeof d !== "object") return o;
@@ -31,6 +202,8 @@
     if (Array.isArray(d.hiddenTests)) o.hiddenTests = d.hiddenTests.map(String).slice(0, 500);
     if (Array.isArray(d.customTests)) o.customTests = d.customTests.slice(0, 100);
     if (d.edits && typeof d.edits === "object") o.edits = d.edits;
+    o.texts = cleanTexts(d.texts);
+    o.sections = cleanSections(d.sections);
     if (d.design && typeof d.design === "object") {
       var th = ["navy","violet","orange","green","dark"];
       o.design = {
@@ -56,6 +229,11 @@
       (d.hiddenTests && d.hiddenTests.length) ||
       (d.customTests && d.customTests.length) ||
       (d.edits && Object.keys(d.edits).length) ||
+      (d.texts && Object.keys(d.texts).some(function (k) { return d.texts[k]; })) ||
+      (d.sections && ((d.sections.order || []).length ||
+        (d.sections.hidden || []).length ||
+        Object.keys(d.sections.names || {}).some(function (k) {
+          return d.sections.names[k]; }))) ||
       (d.design && (d.design.bannerText ||
         (d.design.theme && d.design.theme !== "navy") ||
         d.design.showLogo === false ||
@@ -195,6 +373,7 @@
   function applyAll() {
     applyDesign();
     showBars();
+    applyTextsSections();
     if (window.erSiteControlRefresh) {
       try { window.erSiteControlRefresh(); } catch (e) {}
     }
@@ -319,6 +498,8 @@
     }
     applyDesign();
     showBars();
+    applyTextsSections();
+    erEditMode();
     /* login-record.js config ke liye; na ho to chup */
     if (!window.erLoginRecordConfigured) {
       var s = document.createElement("script");
