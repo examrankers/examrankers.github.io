@@ -4778,6 +4778,145 @@
         erSpaceState().quiz = null;
         erSpaceRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erDefBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_DEF_TABS = [["bal", "सशस्त्र बल", "Armed Forces"], ["command", "कमान व मुख्यालय", "Commands & Headquarters"], ["hathiyar", "मिसाइल व हथियार", "Missiles & Weapons"], ["abhyaas", "अभ्यास व सम्मान", "Exercises & Honours"]];
+      var ER_DEF = {"bal": [["थल सेना दिवस", "Army Day", "15 जनवरी — 1949 में के. एम. करिअप्पा पहले भारतीय सेनापति बने", "15 January — K. M. Cariappa became the first Indian Commander-in-Chief in 1949"], ["नौसेना दिवस", "Navy Day", "4 दिसंबर — 1971 में ऑपरेशन ट्राइडेंट, कराची बंदरगाह पर हमला", "4 December — Operation Trident attack on Karachi harbour in 1971"], ["वायु सेना दिवस", "Air Force Day", "8 अक्टूबर — 1932 में वायु सेना की स्थापना", "8 October — the Air Force was founded in 1932"], ["थल सेना आदर्श वाक्य", "Army Motto", "सेवा परमो धर्मः — सेवा ही सर्वोच्च धर्म", "Seva Paramo Dharma — service before self"], ["नौसेना आदर्श वाक्य", "Navy Motto", "शं नो वरुणः — वरुण हमारे लिए कल्याणकारी हों", "Sham No Varunah — may Varuna be auspicious for us"], ["वायु सेना आदर्श वाक्य", "Air Force Motto", "नभः स्पृशं दीप्तम् — गौरव से आकाश को छूओ", "Nabhah Sprisham Deeptam — touch the sky with glory"], ["सर्वोच्च सेनापति", "Supreme Commander", "भारत के राष्ट्रपति तीनों सेनाओं के सर्वोच्च सेनापति हैं", "The President of India is Supreme Commander of the armed forces"], ["CDS", "CDS", "चीफ ऑफ डिफेंस स्टाफ — तीनों सेनाओं के बीच तालमेल का प्रमुख", "Chief of Defence Staff — heads coordination among the three services"], ["पहले CDS", "First CDS", "जनरल बिपिन रावत — 2020 में पहले CDS बने", "General Bipin Rawat — became the first CDS in 2020"], ["DRDO", "DRDO", "1958 में स्थापना, मुख्यालय नई दिल्ली — रक्षा अनुसंधान संगठन", "Founded in 1958, headquarters New Delhi — defence research organisation"], ["अग्निपथ योजना", "Agnipath Scheme", "2022 से शुरू — चार वर्ष की सेवा, सैनिक अग्निवीर कहलाते हैं", "Started in 2022 — four-year service, soldiers called Agniveer"], ["NDA", "NDA", "खड़कवासला, पुणे — तीनों सेनाओं का संयुक्त प्रशिक्षण", "Khadakwasla, Pune — joint training academy of the three services"], ["IMA", "IMA", "देहरादून — थल सेना अधिकारियों का प्रशिक्षण", "Dehradun — training academy for Army officers"], ["OTA", "OTA", "चेन्नई — अल्पकालिक सेवा आयोग अधिकारियों का प्रशिक्षण", "Chennai — trains Short Service Commission officers"], ["रक्षा मंत्रालय", "Ministry of Defence", "साउथ ब्लॉक, नई दिल्ली में स्थित", "Located in South Block, New Delhi"]], "command": [["उत्तरी कमान (थल सेना)", "Northern Command (Army)", "मुख्यालय उधमपुर, जम्मू-कश्मीर", "Headquarters Udhampur, Jammu and Kashmir"], ["पश्चिमी कमान (थल सेना)", "Western Command (Army)", "मुख्यालय चंडीमंदिर, हरियाणा", "Headquarters Chandimandir, Haryana"], ["दक्षिण-पश्चिमी कमान (थल सेना)", "South Western Command (Army)", "मुख्यालय जयपुर, राजस्थान", "Headquarters Jaipur, Rajasthan"], ["दक्षिणी कमान (थल सेना)", "Southern Command (Army)", "मुख्यालय पुणे, महाराष्ट्र", "Headquarters Pune, Maharashtra"], ["मध्य कमान (थल सेना)", "Central Command (Army)", "मुख्यालय लखनऊ, उत्तर प्रदेश", "Headquarters Lucknow, Uttar Pradesh"], ["पूर्वी कमान (थल सेना)", "Eastern Command (Army)", "मुख्यालय कोलकाता, पश्चिम बंगाल", "Headquarters Kolkata, West Bengal"], ["ARTRAC", "ARTRAC", "सेना प्रशिक्षण कमान, मुख्यालय शिमला", "Army Training Command, headquarters Shimla"], ["पश्चिमी नौसेना कमान", "Western Naval Command", "मुख्यालय मुंबई, महाराष्ट्र", "Headquarters Mumbai, Maharashtra"], ["पूर्वी नौसेना कमान", "Eastern Naval Command", "मुख्यालय विशाखापत्तनम, आंध्र प्रदेश", "Headquarters Visakhapatnam, Andhra Pradesh"], ["दक्षिणी नौसेना कमान", "Southern Naval Command", "मुख्यालय कोच्चि — नौसेना की प्रशिक्षण कमान", "Headquarters Kochi — the Navy's training command"], ["पश्चिमी वायु कमान", "Western Air Command", "मुख्यालय नई दिल्ली", "Headquarters New Delhi"], ["पूर्वी वायु कमान", "Eastern Air Command", "मुख्यालय शिलांग, मेघालय", "Headquarters Shillong, Meghalaya"], ["मध्य वायु कमान", "Central Air Command", "मुख्यालय प्रयागराज, उत्तर प्रदेश", "Headquarters Prayagraj, Uttar Pradesh"], ["दक्षिणी वायु कमान", "Southern Air Command", "मुख्यालय तिरुवनंतपुरम, केरल", "Headquarters Thiruvananthapuram, Kerala"], ["अंडमान-निकोबार कमान", "Andaman and Nicobar Command", "2001 में बनी त्रि-सेवा कमान, मुख्यालय श्री विजय पुरम", "Tri-service command formed in 2001, headquarters Sri Vijaya Puram"]], "hathiyar": [["पृथ्वी", "Prithvi", "सतह से सतह मारक मिसाइल, मारक क्षमता लगभग 150–350 किमी", "Surface-to-surface missile, range about 150–350 km"], ["अग्नि-V", "Agni-V", "5,000 किमी से अधिक मारक क्षमता वाली बैलिस्टिक मिसाइल", "Ballistic missile with range over 5,000 km"], ["ब्रह्मोस", "BrahMos", "भारत-रूस की सुपरसोनिक क्रूज़ मिसाइल, नाम ब्रह्मपुत्र व मॉस्कवा से", "India–Russia supersonic cruise missile, named after Brahmaputra and Moskva"], ["आकाश", "Akash", "सतह से हवा में मार करने वाली मिसाइल, लगभग 25 किमी", "Surface-to-air missile, range about 25 km"], ["नाग", "Nag", "टैंक-रोधी मिसाइल — दागो और भूल जाओ प्रणाली", "Anti-tank missile with fire-and-forget system"], ["त्रिशूल", "Trishul", "कम दूरी की सतह से हवा मारक मिसाइल", "Short-range surface-to-air missile"], ["पिनाक", "Pinaka", "बहु-नाल रॉकेट प्रणाली, नाम शिव के धनुष पर", "Multi-barrel rocket system named after Shiva's bow"], ["अस्त्र", "Astra", "हवा से हवा में मार करने वाली दृश्य-सीमा से परे मिसाइल", "Air-to-air beyond-visual-range missile"], ["निर्भय", "Nirbhay", "लंबी दूरी की सबसोनिक क्रूज़ मिसाइल", "Long-range subsonic cruise missile"], ["तेजस", "Tejas", "स्वदेशी हल्का लड़ाकू विमान, HAL द्वारा निर्मित", "Indigenous light combat aircraft built by HAL"], ["अर्जुन", "Arjun", "स्वदेशी मुख्य युद्धक टैंक", "Indigenous main battle tank"], ["INS विक्रांत", "INS Vikrant", "2022 में शामिल स्वदेशी विमानवाहक पोत", "Indigenous aircraft carrier commissioned in 2022"], ["INS अरिहंत", "INS Arihant", "भारत की परमाणु पनडुब्बी", "India's nuclear-powered submarine"], ["राफेल", "Rafale", "फ्रांस से लिया गया लड़ाकू विमान", "Fighter aircraft acquired from France"], ["S-400", "S-400", "रूस से ली गई लंबी दूरी की वायु रक्षा प्रणाली", "Long-range air defence system acquired from Russia"]], "abhyaas": [["युद्ध अभ्यास", "Yudh Abhyas", "भारत-अमेरिका थल सेना संयुक्त अभ्यास", "India–USA joint Army exercise"], ["मालाबार", "Malabar", "भारत, अमेरिका, जापान व ऑस्ट्रेलिया का नौसेना अभ्यास", "Naval exercise of India, USA, Japan and Australia"], ["वरुण", "Varuna", "भारत-फ्रांस नौसेना संयुक्त अभ्यास", "India–France joint naval exercise"], ["इंद्र", "Indra", "भारत-रूस त्रि-सेवा संयुक्त अभ्यास", "India–Russia tri-service joint exercise"], ["शक्ति", "Shakti", "भारत-फ्रांस थल सेना संयुक्त अभ्यास", "India–France joint Army exercise"], ["गरुड़", "Garuda", "भारत-फ्रांस वायु सेना संयुक्त अभ्यास", "India–France joint Air Force exercise"], ["वज्र प्रहार", "Vajra Prahar", "भारत-अमेरिका विशेष बल संयुक्त अभ्यास", "India–USA special forces joint exercise"], ["मित्र शक्ति", "Mitra Shakti", "भारत-श्रीलंका थल सेना संयुक्त अभ्यास", "India–Sri Lanka joint Army exercise"], ["सूर्य किरण", "Surya Kiran", "भारत-नेपाल थल सेना संयुक्त अभ्यास", "India–Nepal joint Army exercise"], ["नोमैडिक एलीफेंट", "Nomadic Elephant", "भारत-मंगोलिया थल सेना संयुक्त अभ्यास", "India–Mongolia joint Army exercise"], ["धर्म गार्जियन", "Dharma Guardian", "भारत-जापान थल सेना संयुक्त अभ्यास", "India–Japan joint Army exercise"], ["टाइगर ट्रायम्फ", "Tiger Triumph", "भारत-अमेरिका त्रि-सेवा संयुक्त अभ्यास", "India–USA tri-service joint exercise"], ["परम वीर चक्र", "Param Vir Chakra", "युद्धकाल का सर्वोच्च वीरता सम्मान", "Highest wartime gallantry award"], ["अशोक चक्र", "Ashok Chakra", "शांतिकाल का सर्वोच्च वीरता सम्मान", "Highest peacetime gallantry award"], ["मेजर सोमनाथ शर्मा", "Major Somnath Sharma", "1947 में पहला परम वीर चक्र पाने वाले", "First recipient of the Param Vir Chakra, in 1947"]]};
+      function erDefState() {
+        if (!window.__erDef) window.__erDef = { tab: "bal", quiz: null };
+        return window.__erDef;
+      }
+      function erDefBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erDefBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erDefQuizMake(tab) {
+        var list = ER_DEF[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erDefQuizHtml() {
+        var st = erDefState(), qz = st.quiz;
+        if (!qz) {
+          var best = erDefBest();
+          return '<button type="button" data-def-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-def-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "command"
+          ? erST("इस कमान का सही तथ्य चुनो:", "Choose the correct fact about this command:")
+          : st.tab === "hathiyar"
+          ? erST("इस मिसाइल या हथियार का सही तथ्य चुनो:", "Choose the correct fact about this missile or weapon:")
+          : st.tab === "abhyaas"
+          ? erST("इस अभ्यास या सम्मान का सही तथ्य चुनो:", "Choose the correct fact about this exercise or honour:")
+          : erST("इस सशस्त्र बल तथ्य का सही विवरण चुनो:", "Choose the correct detail for this armed forces fact:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-def-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erDefHtml() {
+        var st = erDefState();
+        var tabs = ER_DEF_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-def-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_DEF[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-def-card" data-home-extra aria-label="' +
+          erST("🛡️ रक्षा केंद्र", "Defence Centre") + '">' +
+          "<h2>" + erST("🛡️ रक्षा केंद्र", "Defence Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में सेना दिवस, कमान मुख्यालय, मिसाइल और सैन्य अभ्यास सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Service days, command headquarters, missiles and military exercises are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-def-quiz" style="margin-top:14px">' +
+          erDefQuizHtml() + "</div></section>";
+      }
+      function erDefRefresh() {
+        var card = document.getElementById("er-def-card");
+        if (card) card.outerHTML = erDefHtml();
+      }
+      function erDefQuizStart() {
+        var st = erDefState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erDefQuizMake(st.tab) };
+        erDefRefresh();
+      }
+      function erDefQuizAnswer(val) {
+        var st = erDefState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erDefBest()) {
+            try {
+              localStorage.setItem("erDefBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erDefQuizMake(st.tab);
+        erDefRefresh();
+      }
+      function erDefQuizStop() {
+        erDefState().quiz = null;
+        erDefRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
