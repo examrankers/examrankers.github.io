@@ -1054,68 +1054,11 @@ queue();})();
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
   /* [vishayHi, vishayEn, sawaalHi, sawaalEn, vikalpHi, vikalpEn,
       sahiIndex, halHi, halEn] */
-  var POOL = [
-    ["राजव्यवस्था","Polity","भारत का संविधान कब लागू हुआ?","When did the Constitution of India come into force?",["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],1,"संविधान 26 नवंबर 1949 को अपनाया गया और 26 जनवरी 1950 से लागू हुआ।","Adopted on 26 November 1949, it came into force on 26 January 1950."],
-    ["गणित","Maths","200 का 15% कितना होगा?","What is 15% of 200?",["20","25","30","35"],["20","25","30","35"],2,"200 × 15/100 = 30।","200 × 15/100 = 30."],
-    ["विज्ञान","Science","पानी का रासायनिक सूत्र क्या है?","What is the chemical formula of water?",["CO₂","H₂O","O₂","NaCl"],["CO₂","H₂O","O₂","NaCl"],1,"पानी में हाइड्रोजन के 2 और ऑक्सीजन का 1 परमाणु होता है।","Water has 2 hydrogen atoms and 1 oxygen atom."],
-    ["भूगोल","Geography","भारत के अंदर बहने वाली सबसे लंबी नदी कौन-सी है?","Which is the longest river flowing within India?",["यमुना","गोदावरी","गंगा","ब्रह्मपुत्र"],["Yamuna","Godavari","Ganga","Brahmaputra"],2,"गंगा भारत में लगभग 2,525 किमी बहती है।","The Ganga flows about 2,525 km within India."],
-    ["गणित","Maths","12 और 18 का लघुत्तम समापवर्त्य (LCM) क्या है?","What is the LCM of 12 and 18?",["24","36","48","72"],["24","36","48","72"],1,"12 = 2²×3, 18 = 2×3², इसलिए LCM = 2²×3² = 36।","12 = 2²×3 and 18 = 2×3², so LCM = 36."],
-    ["इतिहास","History","प्रथम विश्व युद्ध किस वर्ष शुरू हुआ?","In which year did the First World War begin?",["1914","1918","1939","1945"],["1914","1918","1939","1945"],0,"प्रथम विश्व युद्ध 1914 में शुरू होकर 1918 तक चला।","It began in 1914 and lasted until 1918."],
-    ["कंप्यूटर","Computer","CPU का पूरा नाम क्या है?","What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing Unit"],["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing Unit"],0,"CPU कंप्यूटर का मुख्य प्रसंस्करण भाग है।","The CPU is the main processing part of a computer."],
-    ["गणित","Maths","किसी त्रिभुज के तीनों कोणों का योग कितना होता है?","What is the sum of the three angles of a triangle?",["90°","180°","270°","360°"],["90°","180°","270°","360°"],1,"हर त्रिभुज के कोणों का योग 180° होता है।","The angles of every triangle add up to 180°."],
-    ["राजव्यवस्था","Polity","भारत के प्रथम राष्ट्रपति कौन थे?","Who was the first President of India?",["डॉ. सर्वपल्ली राधाकृष्णन","पं. जवाहरलाल नेहरू","डॉ. राजेंद्र प्रसाद","सरदार वल्लभभाई पटेल"],["Dr. Sarvepalli Radhakrishnan","Pt. Jawaharlal Nehru","Dr. Rajendra Prasad","Sardar Vallabhbhai Patel"],2,"डॉ. राजेंद्र प्रसाद 1950 से 1962 तक राष्ट्रपति रहे।","Dr. Rajendra Prasad served from 1950 to 1962."],
-    ["गणित","Maths","एक गाड़ी 2 घंटे में 60 किमी चलती है। उसकी गति क्या है?","A vehicle covers 60 km in 2 hours. What is its speed?",["20 किमी/घंटा","30 किमी/घंटा","40 किमी/घंटा","120 किमी/घंटा"],["20 km/h","30 km/h","40 km/h","120 km/h"],1,"गति = दूरी ÷ समय = 60 ÷ 2 = 30 किमी/घंटा।","Speed = distance ÷ time = 60 ÷ 2 = 30 km/h."],
-    ["विज्ञान","Science","सूर्य के सबसे निकट का ग्रह कौन-सा है?","Which planet is closest to the Sun?",["शुक्र","पृथ्वी","मंगल","बुध"],["Venus","Earth","Mars","Mercury"],3,"बुध सूर्य के सबसे निकट और सबसे छोटा ग्रह है।","Mercury is the closest and smallest planet."],
-    ["रीज़निंग","Reasoning","श्रृंखला पूरी करें: 7, 14, 21, 28, ?","Complete the series: 7, 14, 21, 28, ?",["32","35","42","49"],["32","35","42","49"],1,"हर बार 7 जुड़ रहा है, इसलिए अगला 35 है।","Each term adds 7, so the next is 35."],
-    ["राजव्यवस्था","Polity","लोकसभा का सामान्य कार्यकाल कितना होता है?","What is the normal term of the Lok Sabha?",["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],["4 years","5 years","6 years","7 years"],1,"लोकसभा का कार्यकाल 5 वर्ष का होता है।","The Lok Sabha has a term of 5 years."],
-    ["विज्ञान","Science","विटामिन D का मुख्य प्राकृतिक स्रोत क्या है?","What is the main natural source of Vitamin D?",["बारिश का पानी","सूर्य का प्रकाश","मिट्टी","हवा"],["Rain water","Sunlight","Soil","Air"],1,"त्वचा सूर्य के प्रकाश से विटामिन D बनाती है।","Skin makes Vitamin D from sunlight."],
-    ["गणित","Maths","2⁵ का मान क्या है?","What is the value of 2⁵?",["10","16","32","64"],["10","16","32","64"],2,"2×2×2×2×2 = 32।","2×2×2×2×2 = 32."],
-    ["सामान्य ज्ञान","General Knowledge","पृथ्वी दिवस कब मनाया जाता है?","When is Earth Day observed?",["22 अप्रैल","5 जून","16 सितंबर","1 दिसंबर"],["22 April","5 June","16 September","1 December"],0,"पृथ्वी दिवस हर वर्ष 22 अप्रैल को मनाया जाता है।","Earth Day is observed every year on 22 April."],
-    ["सामान्य ज्ञान","General Knowledge","भारतीय रेलवे बोर्ड का मुख्यालय कहाँ है?","Where is the headquarters of the Railway Board?",["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],["Mumbai","Kolkata","New Delhi","Chennai"],2,"रेलवे बोर्ड का मुख्यालय नई दिल्ली में है।","The Railway Board is headquartered in New Delhi."],
-    ["गणित","Maths","भुजा 9 सेमी वाले वर्ग का क्षेत्रफल कितना होगा?","What is the area of a square with side 9 cm?",["36 वर्ग सेमी","72 वर्ग सेमी","81 वर्ग सेमी","99 वर्ग सेमी"],["36 cm²","72 cm²","81 cm²","99 cm²"],2,"क्षेत्रफल = भुजा × भुजा = 9 × 9 = 81 वर्ग सेमी।","Area = side × side = 9 × 9 = 81 cm²."],
-    ["इतिहास","History","महात्मा गांधी का जन्म किस वर्ष हुआ था?","In which year was Mahatma Gandhi born?",["1869","1885","1905","1920"],["1869","1885","1905","1920"],0,"गांधी जी का जन्म 2 अक्टूबर 1869 को पोरबंदर में हुआ था।","He was born on 2 October 1869 in Porbandar."],
-    ["विज्ञान","Science","ऑक्सीजन का परमाणु क्रमांक क्या है?","What is the atomic number of oxygen?",["6","7","8","16"],["6","7","8","16"],2,"ऑक्सीजन के नाभिक में 8 प्रोटॉन होते हैं।","Oxygen has 8 protons in its nucleus."],
-    ["गणित","Maths","3/4 को प्रतिशत में बदलने पर क्या मिलेगा?","What is 3/4 expressed as a percentage?",["25%","50%","75%","34%"],["25%","50%","75%","34%"],2,"3/4 × 100 = 75%।","3/4 × 100 = 75%."],
-    ["भूगोल","Geography","अरुणाचल प्रदेश की राजधानी कौन-सी है?","What is the capital of Arunachal Pradesh?",["दिसपुर","ईटानगर","कोहिमा","शिलांग"],["Dispur","Itanagar","Kohima","Shillong"],1,"ईटानगर अरुणाचल प्रदेश की राजधानी है।","Itanagar is the capital of Arunachal Pradesh."],
-    ["गणित","Maths","29 के बाद अगली अभाज्य संख्या कौन-सी है?","What is the next prime number after 29?",["30","31","33","37"],["30","31","33","37"],1,"31 केवल 1 और स्वयं से विभाजित होती है।","31 is divisible only by 1 and itself."],
-    ["विज्ञान","Science","DNA का पूरा नाम क्या है?","What does DNA stand for?",["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Nitrogen Acid","Dual Nucleic Acid"],["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Nitrogen Acid","Dual Nucleic Acid"],0,"DNA आनुवंशिक जानकारी रखता है।","DNA carries genetic information."],
-    ["विज्ञान","Science","समुद्र तल पर पानी किस तापमान पर उबलता है?","At what temperature does water boil at sea level?",["90°C","100°C","110°C","120°C"],["90°C","100°C","110°C","120°C"],1,"समुद्र तल पर पानी 100°C पर उबलता है।","Water boils at 100°C at sea level."],
-    ["गणित","Maths","45 का 20% कितना होगा?","What is 20% of 45?",["5","9","15","20"],["5","9","15","20"],1,"45 × 20/100 = 9।","45 × 20/100 = 9."],
-    ["इतिहास","History","प्लासी का युद्ध किस वर्ष हुआ था?","In which year was the Battle of Plassey fought?",["1757","1764","1772","1857"],["1757","1764","1772","1857"],0,"प्लासी का युद्ध 1757 में हुआ था।","The Battle of Plassey was fought in 1757."],
-    ["भूगोल","Geography","विश्व का सबसे बड़ा महासागर कौन-सा है?","Which is the largest ocean in the world?",["अटलांटिक","हिंद","प्रशांत","आर्कटिक"],["Atlantic","Indian","Pacific","Arctic"],2,"प्रशांत महासागर सबसे बड़ा और सबसे गहरा है।","The Pacific is the largest and deepest ocean."],
-    ["गणित","Maths","समकोण कितने डिग्री का होता है?","How many degrees is a right angle?",["45°","90°","180°","360°"],["45°","90°","180°","360°"],1,"समकोण ठीक 90° का होता है।","A right angle is exactly 90°."],
-    ["सामान्य ज्ञान","General Knowledge","भारत का राष्ट्रीय पशु कौन-सा है?","Which is the national animal of India?",["एशियाई हाथी","बंगाल टाइगर","भारतीय गैंडा","मोर"],["Asian elephant","Bengal tiger","Indian rhinoceros","Peacock"],1,"बंगाल टाइगर भारत का राष्ट्रीय पशु है।","The Bengal tiger is India's national animal."],
-    ["गणित","Maths","5 किलोमीटर में कितने मीटर होते हैं?","How many metres are there in 5 kilometres?",["500","5,000","50,000","50"],["500","5,000","50,000","50"],1,"1 किमी = 1,000 मीटर, इसलिए 5 किमी = 5,000 मीटर।","1 km = 1,000 m, so 5 km = 5,000 m."],
-    ["राजव्यवस्था","Polity","संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","Who chaired the Drafting Committee of the Constitution?",["डॉ. राजेंद्र प्रसाद","सरदार पटेल","डॉ. बी. आर. अंबेडकर","पं. नेहरू"],["Dr. Rajendra Prasad","Sardar Patel","Dr. B. R. Ambedkar","Pt. Nehru"],2,"प्रारूप समिति के अध्यक्ष डॉ. बी. आर. अंबेडकर थे।","Dr. B. R. Ambedkar chaired the Drafting Committee."],
-    ["विज्ञान","Science","पौधों में प्रकाश संश्लेषण का हरा वर्णक कौन-सा है?","Which green pigment helps plants in photosynthesis?",["कैरोटीन","क्लोरोफिल","मेलानिन","हीमोग्लोबिन"],["Carotene","Chlorophyll","Melanin","Haemoglobin"],1,"क्लोरोफिल सूर्य का प्रकाश सोखता है।","Chlorophyll absorbs sunlight."],
-    ["रीज़निंग","Reasoning","श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?","Complete the series: 2, 6, 12, 20, 30, ?",["36","40","42","44"],["36","40","42","44"],2,"अंतर 4, 6, 8, 10 बढ़ रहा है; अगला अंतर 12, इसलिए 42।","Differences grow 4, 6, 8, 10; next is 12, giving 42."],
-    ["अर्थव्यवस्था","Economy","भारतीय रिज़र्व बैंक (RBI) की स्थापना किस वर्ष हुई?","In which year was the Reserve Bank of India established?",["1935","1947","1950","1969"],["1935","1947","1950","1969"],0,"RBI की स्थापना 1 अप्रैल 1935 को हुई थी।","The RBI was established on 1 April 1935."],
-    ["गणित","Maths","10, 20 और 30 का औसत क्या है?","What is the average of 10, 20 and 30?",["15","20","25","60"],["15","20","25","60"],1,"(10+20+30) ÷ 3 = 20।","(10+20+30) ÷ 3 = 20."],
-    ["गणित","Maths","7² का मान क्या है?","What is the value of 7²?",["14","42","49","56"],["14","42","49","56"],2,"7 × 7 = 49।","7 × 7 = 49."],
-    ["विज्ञान","Science","बल की SI इकाई कौन-सी है?","What is the SI unit of force?",["जूल","न्यूटन","वाट","पास्कल"],["Joule","Newton","Watt","Pascal"],1,"बल की SI इकाई न्यूटन है।","The SI unit of force is the newton."],
-    ["भूगोल","Geography","क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?","Which is the largest state of India by area?",["मध्य प्रदेश","महाराष्ट्र","राजस्थान","उत्तर प्रदेश"],["Madhya Pradesh","Maharashtra","Rajasthan","Uttar Pradesh"],2,"राजस्थान भारत का सबसे बड़ा राज्य है।","Rajasthan is India's largest state by area."],
-    ["इतिहास","History","'भारत छोड़ो' आंदोलन किस वर्ष शुरू हुआ?","In which year did the Quit India Movement begin?",["1920","1930","1942","1947"],["1920","1930","1942","1947"],2,"भारत छोड़ो आंदोलन अगस्त 1942 में शुरू हुआ।","It began in August 1942."],
-    ["राजव्यवस्था","Polity","राज्यसभा की अधिकतम सदस्य संख्या कितनी है?","What is the maximum strength of the Rajya Sabha?",["245","250","260","300"],["245","250","260","300"],1,"राज्यसभा में अधिकतम 250 सदस्य हो सकते हैं।","The Rajya Sabha can have at most 250 members."],
-    ["कंप्यूटर","Computer","1 KB में कितने बाइट होते हैं?","How many bytes are there in 1 KB?",["100","512","1,000","1,024"],["100","512","1,000","1,024"],3,"1 KB = 1,024 बाइट।","1 KB = 1,024 bytes."],
-    ["रीज़निंग","Reasoning","कौन-सी संख्या बाकियों से अलग है: 2, 3, 5, 9?","Which number is the odd one out: 2, 3, 5, 9?",["2","3","5","9"],["2","3","5","9"],3,"2, 3 और 5 अभाज्य हैं, 9 अभाज्य नहीं है।","2, 3 and 5 are prime; 9 is not."],
-    ["अर्थव्यवस्था","Economy","भारत में GST कब लागू हुआ?","When was GST launched in India?",["1 अप्रैल 2016","1 जुलाई 2017","15 अगस्त 2017","1 जनवरी 2018"],["1 April 2016","1 July 2017","15 August 2017","1 January 2018"],1,"GST 1 जुलाई 2017 से लागू हुआ।","GST came into force on 1 July 2017."],
-    ["गणित","Maths","√144 का मान क्या है?","What is the value of √144?",["11","12","14","16"],["11","12","14","16"],1,"12 × 12 = 144, इसलिए √144 = 12।","12 × 12 = 144, so √144 = 12."],
-    ["विज्ञान","Science","मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?","Which is the largest gland in the human body?",["अग्न्याशय","थायरॉइड","यकृत","पिट्यूटरी"],["Pancreas","Thyroid","Liver","Pituitary"],2,"यकृत (लिवर) शरीर की सबसे बड़ी ग्रंथि है।","The liver is the largest gland."],
-    ["भूगोल","Geography","भारत की सबसे लंबी तटरेखा किस राज्य की है?","Which state has the longest coastline in India?",["तमिलनाडु","गुजरात","आंध्र प्रदेश","केरल"],["Tamil Nadu","Gujarat","Andhra Pradesh","Kerala"],1,"गुजरात की तटरेखा भारत में सबसे लंबी है।","Gujarat has India's longest coastline."],
-    ["इतिहास","History","मोहनजोदड़ो किस नदी के किनारे स्थित था?","On the bank of which river was Mohenjo-daro situated?",["गंगा","यमुना","सिंधु","नर्मदा"],["Ganga","Yamuna","Indus","Narmada"],2,"मोहनजोदड़ो सिंधु नदी के किनारे था।","Mohenjo-daro stood on the Indus."],
-    ["राजव्यवस्था","Polity","लोकसभा के प्रथम अध्यक्ष कौन थे?","Who was the first Speaker of the Lok Sabha?",["जी. वी. मावलंकर","एम. ए. अय्यंगार","हुकम सिंह","न. संजीव रेड्डी"],["G. V. Mavalankar","M. A. Ayyangar","Hukam Singh","N. Sanjiva Reddy"],0,"जी. वी. मावलंकर प्रथम लोकसभा अध्यक्ष थे।","G. V. Mavalankar was the first Speaker."],
-    ["कंप्यूटर","Computer","World Wide Web (WWW) का आविष्कार किसने किया?","Who invented the World Wide Web (WWW)?",["बिल गेट्स","टिम बर्नर्स-ली","स्टीव जॉब्स","एलन ट्यूरिंग"],["Bill Gates","Tim Berners-Lee","Steve Jobs","Alan Turing"],1,"टिम बर्नर्स-ली ने 1989 में WWW बनाया।","Tim Berners-Lee created the WWW in 1989."],
-    ["गणित","Maths","4 : 6 का सरलतम रूप क्या है?","What is the simplest form of 4 : 6?",["1 : 2","2 : 3","3 : 2","4 : 3"],["1 : 2","2 : 3","3 : 2","4 : 3"],1,"दोनों को 2 से भाग देने पर 2 : 3 मिलता है।","Dividing both by 2 gives 2 : 3."],
-    ["विज्ञान","Science","तटस्थ विलयन का pH मान कितना होता है?","What is the pH value of a neutral solution?",["0","1","7","14"],["0","1","7","14"],2,"तटस्थ विलयन का pH 7 होता है।","A neutral solution has pH 7."],
-    ["सामान्य ज्ञान","General Knowledge","ओलंपिक ध्वज में कितने छल्ले होते हैं?","How many rings are there in the Olympic flag?",["4","5","6","7"],["4","5","6","7"],1,"ओलंपिक ध्वज में पाँच छल्ले होते हैं।","The Olympic flag has five rings."],
-    ["भूगोल","Geography","सहारा मरुस्थल किस महाद्वीप में है?","On which continent is the Sahara Desert?",["एशिया","ऑस्ट्रेलिया","अफ्रीका","दक्षिण अमेरिका"],["Asia","Australia","Africa","South America"],2,"सहारा उत्तरी अफ्रीका में स्थित है।","The Sahara lies in northern Africa."],
-    ["इतिहास","History","पानीपत का प्रथम युद्ध किस वर्ष हुआ?","In which year was the First Battle of Panipat fought?",["1526","1556","1761","1857"],["1526","1556","1761","1857"],0,"प्रथम पानीपत युद्ध 1526 में हुआ था।","It was fought in 1526."],
-    ["अर्थव्यवस्था","Economy","भारत में खुदरा मुद्रास्फीति किस सूचकांक से मापी जाती है?","Retail inflation in India is measured by which index?",["WPI","CPI","IIP","GDP"],["WPI","CPI","IIP","GDP"],1,"खुदरा मुद्रास्फीति उपभोक्ता मूल्य सूचकांक (CPI) से मापी जाती है।","Retail inflation is measured by the Consumer Price Index (CPI)."],
-    ["रीज़निंग","Reasoning","यदि CAT = 24 हो, तो DOG = ? (अक्षरों की स्थिति का योग)","If CAT = 24, then DOG = ? (sum of letter positions)",["24","25","26","27"],["24","25","26","27"],2,"D(4) + O(15) + G(7) = 26।","D(4) + O(15) + G(7) = 26."],
-    ["गणित","Maths","₹1,000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?","What is the simple interest on ₹1,000 at 10% per year for 2 years?",["₹100","₹150","₹200","₹210"],["₹100","₹150","₹200","₹210"],2,"ब्याज = 1000 × 10 × 2 ÷ 100 = ₹200।","Interest = 1000 × 10 × 2 ÷ 100 = ₹200."],
-    ["विज्ञान","Science","निर्वात में प्रकाश की गति लगभग कितनी है?","What is the approximate speed of light in vacuum?",["3 × 10⁶ मी/से","3 × 10⁸ मी/से","3 × 10¹⁰ मी/से","3 × 10⁵ मी/से"],["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","3 × 10⁵ m/s"],1,"प्रकाश की गति लगभग 3 × 10⁸ मीटर/सेकंड है।","Light travels at about 3 × 10⁸ m/s."],
-    ["राजव्यवस्था","Polity","पंचायती राज को संवैधानिक दर्जा किस संशोधन से मिला?","Which amendment gave constitutional status to Panchayati Raj?",["52वाँ","61वाँ","73वाँ","86वाँ"],["52nd","61st","73rd","86th"],2,"73वें संशोधन (1992) से पंचायती राज को संवैधानिक दर्जा मिला।","The 73rd Amendment (1992) gave it constitutional status."]
-  ];
+  /* Sawaal sangrah alag file mein hai (90 sawaal) — sirf
+     homepage par lazy load hota hai, baaki page halke rehte
+     hain. [vishayHi, vishayEn, sawaalHi, sawaalEn, vikalpHi,
+     vikalpEn, sahiIndex, halHi, halEn] */
+  function __erQotdInit(POOL) {
   function en() { return window.erUiLangPref === "en"; }
   function todayStr() {
     try {
@@ -1136,7 +1079,7 @@ queue();})();
     var days = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
     /* 14 Dec 2026 se pehle ke din purane 36-sawaal chakr se hi
        banein, taaki aaj aur pichhle sawaal na badlein; uske baad
-       poore 60 sawaal chalein. */
+       poore 90 sawaal chalein. */
     var n = s < "2026-12-14" ? 36 : POOL.length;
     return POOL[((days * 7 + 3) % n + n) % n];
   }
@@ -1266,7 +1209,7 @@ queue();})();
   var archiveOpen = false;
 
   /* Vishay Abhyaas / Subject Practice (13 Dec 2026): aaj-ke-sawaal
-     ke 60-sawaal sangrah se vishay chun kar 5-sawaal ka chhota
+     ke 90-sawaal sangrah se vishay chun kar 5-sawaal ka chhota
      abhyaas — ek-ek sawaal, turant hal, aakhir mein score. Har
      chakr mein agle sawaal aate hain, isliye dohraav kam hota hai.
      Jawaab alag save hota hai — streak/archive par koi asar nahi.
@@ -2211,6 +2154,16 @@ queue();})();
       .observe(app, { childList: true, subtree: true });
   }
   ensure();
+  }
+  if (window.__erQotdPool) __erQotdInit(window.__erQotdPool);
+  else {
+    var __erQotdScript = document.createElement("script");
+    __erQotdScript.src = "assets/qotd-pool.js";
+    __erQotdScript.onload = function () {
+      if (window.__erQotdPool) __erQotdInit(window.__erQotdPool);
+    };
+    document.head.appendChild(__erQotdScript);
+  }
 })();
 
 /* Pariksha Ulti Ginti / Exam Countdown (13 Dec 2026): homepage par
