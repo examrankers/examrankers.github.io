@@ -468,6 +468,32 @@
             el.style.display = keep ? "" : "none";
           });
         }
+        /* Mistake Notebook keval My Study ke andar (13 Dec 2026,
+           user): homepage/search par card band; samooh mein aur
+           kuch na bache to samooh aur uska jump chip bhi band. */
+        var mistCard = document.getElementById("er-mistakes-card");
+        if (mistCard) {
+          var showMist = mode === "sidecard" && erSideOnly === "study";
+          mistCard.style.display = showMist ? "" : "none";
+          var mistGrp = mistCard.closest(".er-study-group");
+          if (mistGrp) {
+            var mistChip = document.querySelector(
+              '[data-er-study-jump="' + mistGrp.id + '"]');
+            if (showMist) {
+              mistGrp.style.display = "";
+              if (mistChip) mistChip.style.display = "";
+            } else {
+              var mistAny = Array.prototype.some.call(mistGrp.children,
+                function (el) {
+                  return el.tagName !== "H3" && el.style.display !== "none";
+                });
+              if (!mistAny) {
+                mistGrp.style.display = "none";
+                if (mistChip) mistChip.style.display = "none";
+              }
+            }
+          }
+        }
         /* adhure tests (Resume) home/search/exam par dikhen jab
            asal adhura test ho; Resume view mein khaali card bhi
            dikhe; baaki side-only hisse mein band rahen */

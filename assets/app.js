@@ -494,9 +494,28 @@
           if (!slot) return;
           slot.outerHTML = erStudyHtml([
             ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + dailyQuizHtml()],
-            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + /* Mistake Notebook homepage se hataya (13 Dec 2026, user) — feature andar waisa hi hai */ bookmarksHtml() + reportsHtml()],
+            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml() /* Mistake Notebook keval My Study mein dikhta hai — homepage par home-search use chhupa deta hai (13 Dec 2026) */],
             ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
           ]);
+          /* Mistake Notebook homepage par nahi (13 Dec 2026):
+             card pehle se chhupa hai; samooh mein aur kuch na
+             ho to samooh/chip bhi band — My Study khulte hi
+             home-search sab wapas dikha deta hai. */
+          if (erSideOnly !== "study") {
+            var mistGrp0 = document.getElementById("er-study-progress");
+            if (mistGrp0) {
+              var mistAny0 = Array.prototype.some.call(mistGrp0.children,
+                function (el) {
+                  return el.tagName !== "H3" && el.id !== "er-mistakes-card";
+                });
+              if (!mistAny0) {
+                mistGrp0.style.display = "none";
+                var mistChip0 = document.querySelector(
+                  '[data-er-study-jump="er-study-progress"]');
+                if (mistChip0) mistChip0.style.display = "none";
+              }
+            }
+          }
           /* khoj/filter laga ho to naya section bhi usi niyam se
              chhupe/dikhe jaise baaki home hisse */
           if (typeof applyHomeSearch === "function" &&

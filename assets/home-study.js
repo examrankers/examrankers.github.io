@@ -132,6 +132,41 @@
         if (/diag|level/.test(p)) return "Level Check Test";
         return "Practice Test";
       }
+      /* Agle 7 din ka revision calendar (13 Dec 2026): galti
+         notebook ke due samay se har din kitne sawal wapas
+         aayenge — spaced revision ki poori tasveer ek jagah.
+         Sirf isi browser ka data, koi nakli ginati nahi. */
+      function mistCalHtml(m) {
+        var DAY = 86400000, now = new Date();
+        var start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        var buckets = [0, 0, 0, 0, 0, 0, 0], later = 0;
+        Object.keys(m).forEach(function (pid) {
+          Object.keys(m[pid]).forEach(function (qi) {
+            var due = (m[pid][qi] || {}).due || 0;
+            var d = Math.floor((due - start) / DAY);
+            if (d < 0) d = 0;
+            if (d < 7) buckets[d]++; else later++;
+          });
+        });
+        var weekTotal = buckets.reduce(function (a, b) { return a + b; }, 0);
+        if (!weekTotal && !later) return "";
+        var max = Math.max.apply(null, buckets.concat([1]));
+        var wd = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
+        var cells = buckets.map(function (n, i) {
+          var dt = new Date(start + i * DAY);
+          var label = i === 0 ? "आज" : i === 1 ? "कल" : wd[dt.getDay()];
+          var h = n ? Math.max(14, Math.round(n * 44 / max)) : 4;
+          return '<div role="listitem" aria-label="' + label + ' ' + dt.getDate() + ' — ' + n + ' सवाल" style="flex:1;min-width:38px;text-align:center;padding:8px 2px;border:1px solid var(--line);border-radius:10px;' + (i === 0 ? 'border-color:var(--tb-cyan,#0891b2);' : '') + '">' +
+            '<div style="font-size:11px;line-height:1.25;color:var(--muted);">' + label + ' <span class="num">' + dt.getDate() + '</span></div>' +
+            '<div aria-hidden="true" style="height:48px;display:flex;align-items:flex-end;justify-content:center;margin:4px 0;"><span style="display:block;width:60%;height:' + h + 'px;border-radius:4px 4px 0 0;background:' + (n ? 'var(--tb-cyan,#0891b2)' : 'var(--line)') + ';"></span></div>' +
+            '<b class="num">' + n + '</b></div>';
+        }).join("");
+        return '<div data-mist-cal="1" style="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;">' +
+          '<b>🗓️ अगले 7 दिन का रिवीजन</b>' +
+          '<div role="list" style="display:flex;gap:6px;margin-top:10px;">' + cells + '</div>' +
+          '<p style="color:var(--muted);margin:8px 0 0;">अगले 7 दिन में <b class="num">' + weekTotal + '</b> सवाल' +
+          (later ? ' · उसके बाद <b class="num">' + later + '</b> सवाल' : '') + '।</p></div>';
+      }
       function mistakesHtml() {
         var c = mistCounts(), m = c.map;
         if (!c.total) return "";
@@ -149,11 +184,11 @@
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-mist-drill="' + esc(pid) + '">फिर से करें</button>' +
             '<button class="outline-cyan-btn" type="button" data-mist-clear="' + esc(pid) + '">हटाएँ</button></div>' + tagSel + '</div>';
         }).join("");
-        return '<section class="tb-card" id="er-mistakes-card" aria-label="मेरी गलती नोटबुक">' +
+        return '<section class="tb-card" id="er-mistakes-card" style="display:none" aria-label="मेरी गलती नोटबुक">' +
           '<h2>📓 मेरी गलती नोटबुक — <span class="num">' + c.total + '</span> सवाल</h2>' +
           '<p>गलत सवाल यहाँ सहेज जाते हैं।</p>' +
           (c.due ? '<div style="margin:10px 0;"><button class="btn btn-primary" type="button" data-mist-due="1">आज का रिवीजन शुरू करें (<span class="num">' + Math.min(c.due, 50) + '</span> सवाल)</button></div>' : '<p style="color:var(--muted);">आज रिवीजन नहीं है।</p>') +
-          mistWhyHtml(m) + rows + '</section>';
+          mistCalHtml(m) + mistWhyHtml(m) + rows + '</section>';
       }
       function mistWhyCounts(m) {
         var counts = {}, untagged = 0, tagged = 0;
