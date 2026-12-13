@@ -1100,3 +1100,21 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 .palette-rail{scroll-padding-bottom:120px}
 .palette-rail .palette-body:last-child{padding-bottom:120px}
 .sec-prog-row{min-height:52px}
+
+/* Mobile poora sawal ek screen — aur compact (13 Dec 2026) */
+@media (max-width:760px){
+  .tb-topbar{padding:3px 10px!important}
+  .tb-sections{padding:4px 10px!important}
+  .tb-sections-right .view-select{min-height:34px!important;font-size:12.5px!important;padding:4px 6px!important}
+  .section-pill{min-height:32px!important;padding:4px 10px!important;font-size:12.5px!important}
+  .q-area{padding:8px 12px 110px!important}
+  .q-head-row{padding-bottom:5px!important;margin-bottom:6px!important;gap:4px 8px!important}
+  .q-tools .tool-btn,.q-tools .tool-text-btn{min-height:36px!important;padding:5px 9px!important;font-size:12.5px!important}
+  .q-text{font-size:15px!important;line-height:1.42!important;margin:0 0 8px!important}
+  .opt-rows{gap:6px!important}
+  .opt-row{padding:8px 10px!important;min-height:42px!important;font-size:14.5px!important;line-height:1.38!important}
+  .elim-btn{min-height:42px!important;width:38px!important}
+  .conf-row{margin-top:8px!important}
+  .conf-pill{min-height:36px!important;padding:5px 10px!important;font-size:13px!important}
+  .player-footer .foot-btn{min-height:42px!important}
+}
