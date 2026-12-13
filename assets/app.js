@@ -1225,8 +1225,76 @@
             });
             attempts.sort(function (a, b) { return b.attemptedAt - a.attemptedAt; });
             attempts = attempts.slice(0, 100);
+            erTabSyncSoon();
+          } else if (e.key === "erNightMode") {
+            if (typeof nightApply === "function")
+              nightApply(e.newValue === "1");
+          } else if (ER_TAB_SYNC_KEYS[e.key]) {
+            if (e.key === "erFavTests") erTabSyncFav();
+            erTabSyncSoon();
           }
         } catch (err) {}
+      });
+      /* Cross-tab live sync (13 Dec 2026): dusre tab ka badlaav
+         bina refresh home par, scroll/khoj bachi, test/type surakshit. */
+      var ER_TAB_SYNC_KEYS = { erFavTests: 1, erBookmarks: 1,
+        erMistakes: 1, erGoal: 1, erDaily: 1, erNotesDone: 1,
+        erVocabDone: 1, erPlan: 1, erSyllabus: 1 };
+      var erTabSyncTimer = 0, erTabSyncPending = false;
+      function erTabSyncFav() {
+        var favs = (typeof erFavLoad === "function") ? erFavLoad() : [];
+        document.querySelectorAll("[data-er-fav]").forEach(function (b) {
+          var on = favs.indexOf(b.getAttribute("data-er-fav")) >= 0;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          var lbl = on ? "पसंदीदा से हटाएँ" : "पसंदीदा में जोड़ें";
+          b.setAttribute("aria-label", lbl);
+          b.setAttribute("title", lbl);
+        });
+        document.querySelectorAll(".cat-card[data-sf-fav]").forEach(function (card) {
+          var btn = card.querySelector("[data-er-fav]");
+          if (btn) card.setAttribute("data-sf-fav",
+            favs.indexOf(btn.getAttribute("data-er-fav")) >= 0 ? "1" : "0");
+        });
+      }
+      function erTabSyncSoon() {
+        erTabSyncPending = true;
+        if (erTabSyncTimer) return;
+        erTabSyncTimer = setTimeout(function () {
+          erTabSyncTimer = 0;
+          erTabSyncRun();
+        }, 400);
+      }
+      function erTabSyncRun() {
+        if (!erTabSyncPending) return;
+        /* chalta test/result/practice screen dobara nahi banti */
+        if (session && !session.finished) return;
+        if (document.body.classList.contains("player") ||
+            document.body.classList.contains("instr")) return;
+        if (!document.getElementById("test-sections") &&
+            !document.getElementById("series-sections") &&
+            !document.getElementById("series-page")) return;
+        var ae = document.activeElement;
+        var tag = ae && ae.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
+            (ae && ae.isContentEditable)) return; /* focus hatne par */
+        erTabSyncPending = false;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var hs = document.getElementById("header-search");
+        var hero = document.getElementById("er-hero-search");
+        var q = hs ? hs.value : "";
+        var hq = hero ? hero.value : "";
+        renderHome(openExamKey, showAllPapers, erSideOnly);
+        var hs2 = document.getElementById("header-search");
+        var hero2 = document.getElementById("er-hero-search");
+        if (hs2 && q) hs2.value = q;
+        if (hero2 && hq) hero2.value = hq;
+        if ((q || hq) && typeof applyHomeSearch === "function")
+          applyHomeSearch();
+        window.scrollTo(0, y);
+      }
+      document.addEventListener("focusout", function () {
+        if (erTabSyncPending) erTabSyncSoon();
       });
       function saveProgress() {
         if (!session || session.finished || !session.test) return;
