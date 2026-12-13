@@ -597,6 +597,172 @@
          Badge asal attempt data se bante hain, nakli ginti nahi.
          Card keval tab dikhta hai jab kam se kam ek test diya ho,
          taaki homepage par bheed na badhe. */
+
+      /* Rozana Reminder + aaj ki sthiti (13 Dec 2026): bade
+         study apps mein daily reminder aam hai, yahaan bilkul
+         nahi tha (sirf calendar file thi). Samay student khud
+         chunta hai; site/app khula ho tab us samay browser
+         notification + page par sandesh aata hai. Band site par
+         bina server ke notification sambhav nahi — card par ye
+         saaf likha hai, jhootha vaada nahi. Aaj ke test/sawal aur
+         streak ki sthiti keval asal attempt data se. */
+      function erReminderLoad() {
+        try {
+          var r = JSON.parse(localStorage.getItem("erReminder") || "null");
+          if (r && typeof r.time === "string" && /^\d{2}:\d{2}$/.test(r.time))
+            return { on: !!r.on, time: r.time, last: r.last || "" };
+        } catch (e) {}
+        return { on: false, time: "07:00", last: "" };
+      }
+      function erReminderSave(r) {
+        try { localStorage.setItem("erReminder", JSON.stringify(r)); } catch (e) {}
+      }
+      function erTodayStats() {
+        var now = new Date();
+        var start = new Date(now.getFullYear(), now.getMonth(),
+          now.getDate()).getTime();
+        var tests = 0, q = 0, daySet = {};
+        (attempts || []).forEach(function (r) {
+          if (!r || !r.attemptedAt) return;
+          var d = new Date(r.attemptedAt); d.setHours(0, 0, 0, 0);
+          daySet[d.getTime()] = 1;
+          if (r.attemptedAt >= start) {
+            tests++;
+            var c = (typeof r.correct === "number") ? r.correct : 0;
+            var w = (typeof r.wrong === "number") ? r.wrong : 0;
+            if (c + w > 0) q += c + w;
+            else if (r.answers) r.answers.forEach(function (a) {
+              if (typeof a === "number" && a >= 0) q++;
+            });
+          }
+        });
+        var streak = 0, t = start;
+        if (!daySet[t]) t -= 86400000;
+        while (daySet[t]) { streak++; t -= 86400000; }
+        return { tests: tests, q: q, streak: streak,
+                 doneToday: !!daySet[start] };
+      }
+      function erReminderFire(testOnly) {
+        var en = window.erUiLangPref === "en";
+        var title = "ExamRankers";
+        var body = en
+          ? "Time for today's practice. Open ExamRankers and give one test."
+          : "आज के अभ्यास का समय हो गया। ExamRankers खोलकर एक टेस्ट दो।";
+        try {
+          if (window.Notification && Notification.permission === "granted") {
+            if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+              navigator.serviceWorker.ready.then(function (reg) {
+                if (reg && reg.showNotification)
+                  reg.showNotification(title, { body: body,
+                    icon: "assets/icon-192.png", tag: "er-reminder" });
+                else new Notification(title, { body: body });
+              }).catch(function () {
+                try { new Notification(title, { body: body }); } catch (e) {}
+              });
+            } else new Notification(title, { body: body });
+          }
+        } catch (e) {}
+        var paint = function () {
+          var box = document.getElementById("er-reminder-msg");
+          if (box) { box.hidden = false; box.textContent = "🔔 " + body; }
+        };
+        paint();
+        /* card abhi render ho raha ho to thodi der baad phir */
+        setTimeout(paint, 900);
+        return true;
+      }
+      function erReminderCheck() {
+        var r = erReminderLoad();
+        if (!r.on) return;
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        var today = now.getFullYear() + "-" + (now.getMonth() + 1) +
+          "-" + now.getDate();
+        if (hh + ":" + mm >= r.time && r.last !== today) {
+          r.last = today; erReminderSave(r);
+          erReminderFire(false);
+        }
+      }
+      function erReminderArm() {
+        if (!window.__erReminderTimer)
+          window.__erReminderTimer = setInterval(erReminderCheck, 30000);
+        erReminderCheck();
+      }
+      function erReminderToggle() {
+        var r = erReminderLoad();
+        var inp = document.getElementById("er-reminder-time");
+        if (inp && /^\d{2}:\d{2}$/.test(inp.value)) r.time = inp.value;
+        r.on = !r.on;
+        if (r.on) {
+          r.last = "";
+          if (window.Notification && Notification.permission === "default") {
+            try { Notification.requestPermission(); } catch (e) {}
+          }
+        }
+        erReminderSave(r);
+        erReminderArm();
+        if (typeof renderHome === "function") renderHome();
+      }
+      function erReminderHtml() {
+        erReminderArm();
+        var r = erReminderLoad();
+        var st = erTodayStats();
+        var perm = (window.Notification) ? Notification.permission : "unsupported";
+        var status;
+        if (st.doneToday)
+          status = erST("आज का अभ्यास हो गया — शाबाश! 🎉",
+                        "Today's practice is done — well done! 🎉");
+        else if (st.streak > 0)
+          status = erST("आज अभी टेस्ट नहीं दिया — ", "No test yet today — ") +
+            '<b class="num">' + st.streak + "</b> " +
+            erST("दिन की streak टूटने से बचाओ!", "day streak is at risk!");
+        else
+          status = erST("आज एक छोटा टेस्ट देकर शुरुआत करो।",
+                        "Start today with one short test.");
+        var permNote = "";
+        if (r.on && perm === "denied")
+          permNote = '<p style="color:var(--muted);margin:8px 0 0;">' +
+            erST("Browser में notification बंद है — Reminder page पर ही दिखेगा। Browser settings से notification चालू कर सकते हो।",
+                 "Notifications are blocked in the browser — the reminder will show on this page only. You can allow notifications in browser settings.") + "</p>";
+        else if (r.on && perm === "unsupported")
+          permNote = '<p style="color:var(--muted);margin:8px 0 0;">' +
+            erST("इस browser में notification नहीं है — Reminder page पर ही दिखेगा।",
+                 "This browser has no notifications — the reminder will show on this page only.") + "</p>";
+        return '<section class="tb-card" id="er-reminder-card" data-home-extra aria-label="' +
+          erST("रोज़ाना Reminder", "Daily Reminder") + '">' +
+          "<h2>🔔 " + erST("रोज़ाना Reminder", "Daily Reminder") +
+          (r.on ? ' — <span class="num">' + r.time + "</span>" : "") + "</h2>" +
+          '<p style="margin:0 0 8px;">' + status + "</p>" +
+          '<p style="margin:0 0 10px;color:var(--muted);">' +
+          erST("आज: ", "Today: ") + '<b class="num">' + st.tests + "</b> " +
+          erST("टेस्ट", "tests") + ' · <b class="num">' + st.q + "</b> " +
+          erST("सवाल", "questions") + ' · Streak <b class="num">' +
+          st.streak + "</b> " + erST("दिन", "days") + "</p>" +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+          '<label style="display:flex;gap:6px;align-items:center;">' +
+          erST("समय", "Time") +
+          ' <input type="time" id="er-reminder-time" value="' + r.time +
+          '" style="min-height:44px;padding:8px 10px;border:1.5px solid var(--line);' +
+          'border-radius:10px;background:var(--card,#fff);color:inherit"></label>' +
+          '<button class="btn btn-primary" type="button" data-reminder-toggle="1">' +
+          (r.on ? erST("Reminder बंद करो", "Turn reminder off")
+                : erST("Reminder चालू करो", "Turn reminder on")) + "</button>" +
+          (r.on
+            ? '<button class="outline-cyan-btn" type="button" data-reminder-test="1">' +
+              erST("अभी Test करो", "Test it now") + "</button>"
+            : "") +
+          "</div>" +
+          '<p id="er-reminder-msg" hidden role="status" style="margin:10px 0 0;' +
+          'border:1px solid var(--accent,#0e7490);border-radius:10px;padding:10px;' +
+          'background:var(--accent-soft,rgba(14,116,144,.08));"></p>' +
+          permNote +
+          '<p style="color:var(--muted);margin:8px 0 0;font-size:13px;">' +
+          erST("Site या app खुला हो तभी Reminder बजेगा।",
+               "The reminder rings while the site or app is open.") + "</p>" +
+          "</section>";
+      }
+
       function erBadgeStats() {
         var st = { tests: 0, q: 0, correct: 0, papers: 0, bestAcc: 0,
                    perfect: 0, streak: 0, bookmarks: 0 };

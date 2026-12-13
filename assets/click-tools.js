@@ -761,6 +761,14 @@
           }
           return;
         }
+        var rmt = t.closest("[data-reminder-toggle]");
+        if (rmt && !rmt.disabled && typeof erReminderToggle === "function") {
+          erReminderToggle(); return;
+        }
+        var rmtest = t.closest("[data-reminder-test]");
+        if (rmtest && !rmtest.disabled && typeof erReminderFire === "function") {
+          erReminderFire(true); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
