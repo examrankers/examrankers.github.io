@@ -79,7 +79,16 @@
         return window.erUiLangPref === "en";
       }
       function erSfL(hi, en) { return erSfEn() ? en : hi; }
+      var erSfRowsCache = {};
       function erSfRowsHtml(scope) {
+        var _ck = scope + "|" + (erSfEn() ? "en" : "hi") + "|" +
+          erFavLoad().length + "|" + (erSfOpenGroup || "");
+        if (erSfRowsCache[_ck]) return erSfRowsCache[_ck];
+        var _html = erSfRowsHtmlBuild(scope);
+        erSfRowsCache[_ck] = _html;
+        return _html;
+      }
+      function erSfRowsHtmlBuild(scope) {
         /* Ginati keval isi page ke tests ki (12 Dec 2026): PYQ
            page par 384 asal paper, search par kul tests.
            Keval naam dikhte hain; click par andar ke options
@@ -277,6 +286,88 @@
         if (sfClearBtn) sfClearBtn.addEventListener("click",
           function () { erSfReset(); applyHomeSearch(); });
       }
+      /* Card cap (13 Dec 2026): PYQ/search mein saare 1,812 card
+         ek saath DOM mein dikhane se kamzor phone par khoj ka har
+         akshar 0.5-1.9 second atak raha tha (87 hazaar DOM node).
+         Ab ek baar mein 60 card dikhte hain; neeche pahunchne par
+         aur 120 apne aap jud jaate hain ("aur dikhao" button bhi
+         hai). Ginati (search-count) kul mile test ki hi rehti hai,
+         koi test chhupta nahi — sirf dikhna tukdon mein hota hai. */
+      var erCardCap = 60, erCapSig = "", erLastSort = null,
+          erMoreIO = null, erMoreBusy = false;
+      function erMoreWrap() {
+        var testSec = document.getElementById("test-sections");
+        if (!testSec) return null;
+        var wrap = document.getElementById("er-more-wrap");
+        if (!wrap) {
+          wrap = document.createElement("div");
+          wrap.id = "er-more-wrap";
+          wrap.style.cssText = "text-align:center;padding:18px 12px 26px";
+          wrap.innerHTML = '<button type="button" class="btn btn-primary" id="er-more-btn"></button>';
+          testSec.appendChild(wrap);
+          wrap.querySelector("#er-more-btn").addEventListener("click", function () {
+            erCardCap += 120;
+            applyHomeSearch();
+          });
+          /* page baad mein lamba ho jaye (neeche ke card judne se)
+             to scroll par bhi jaanch — button paas aate hi aur card */
+          window.addEventListener("scroll", function () {
+            if (wrap.hidden || erMoreBusy) return;
+            if (wrap.getBoundingClientRect().top <
+                window.innerHeight + 900) {
+              erMoreBusy = true;
+              erCardCap += 120;
+              applyHomeSearch();
+              setTimeout(function () { erMoreBusy = false; }, 350);
+            }
+          }, { passive: true });
+          if ("IntersectionObserver" in window) {
+            erMoreIO = new IntersectionObserver(function (entries) {
+              if (entries.some(function (e) {
+                    return e.isIntersecting ||
+                      e.boundingClientRect.top < window.innerHeight + 900;
+                  }) &&
+                  !erMoreBusy && !wrap.hidden) {
+                erMoreBusy = true;
+                erCardCap += 120;
+                applyHomeSearch();
+                setTimeout(function () { erMoreBusy = false; }, 350);
+              }
+            }, { rootMargin: "900px" });
+          }
+        } else if (wrap.parentNode !== testSec) {
+          testSec.appendChild(wrap);
+        }
+        return wrap;
+      }
+      /* Card cache (13 Dec 2026): har akshar par 1,812 card ke
+         10-10 attribute padhne se khoj atakti thi. Pehli baar
+         soochi + attribute yaad kar lo; fav/done/resume taaza
+         attribute se hi padhte hain (woh badal sakte hain).
+         Card dobara banein (renderHome) to cache apne aap naya. */
+      var erCardCache = null;
+      function erCards() {
+        if (erCardCache && erCardCache.length &&
+            erCardCache[0].el.isConnected) return erCardCache;
+        erCardCache = [];
+        app.querySelectorAll(".cat-card[data-search]").forEach(function (card) {
+          erCardCache.push({
+            el: card,
+            hay: card.getAttribute("data-search") || "",
+            pyq: card.getAttribute("data-pyq"),
+            year: card.getAttribute("data-sf-year"),
+            cat: card.getAttribute("data-sf-cat"),
+            min: +card.getAttribute("data-sf-min") || 10,
+            q: +card.getAttribute("data-sf-q") || 0,
+            lang: card.getAttribute("data-sf-lang"),
+            type: card.getAttribute("data-sf-type"),
+            yg: card.getAttribute("data-yg"),
+            blk: card.closest(".exam-block"),
+            sec: card.closest(".cat-block")
+          });
+        });
+        return erCardCache;
+      }
       function applyHomeSearch() {
         var input = document.getElementById("header-search");
         var clearBtn = document.getElementById("header-search-clear");
@@ -415,38 +506,44 @@
         erSfSync();
         var tokens = q ? q.split(/\s+/) : [];
         var visible = 0;
+        var capSig = mode + "|" + q + "|" + JSON.stringify(erSf);
+        if (capSig !== erCapSig) { erCapSig = capSig; erCardCap = 60; }
         if (mode === "search" || mode === "papers") {
           /* ek hi pass: pehle har divider/block ke liye saare card
              dobara khoje jaate the, phone par home atak jata tha */
           var ygSeen = {}, blkSeen = [], secSeen = [];
-          app.querySelectorAll(".cat-card[data-search]").forEach(function (card) {
-            var hay = card.getAttribute("data-search") || "";
+          erCards().forEach(function (cd) {
+            var card = cd.el;
             var show = true;
-            if (mode === "papers" && card.getAttribute("data-pyq") !== "1") show = false;
-            for (var i = 0; i < tokens.length; i++) {
-              if (hay.indexOf(tokens[i]) === -1) { show = false; break; }
+            if (mode === "papers" && cd.pyq !== "1") show = false;
+            for (var i = 0; show && i < tokens.length; i++) {
+              if (cd.hay.indexOf(tokens[i]) === -1) show = false;
             }
-            if (show && erSf.year !== "all" && card.getAttribute("data-sf-year") !== erSf.year) show = false;
-            if (show && erSf.cat !== "all" && card.getAttribute("data-sf-cat") !== erSf.cat) show = false;
-            if (show && erSf.dur !== "all" && erSfDurBucket(+card.getAttribute("data-sf-min") || 10) !== erSf.dur) show = false;
-            if (show && erSf.qty !== "all" && erSfQtyBucket(+card.getAttribute("data-sf-q") || 0) !== erSf.qty) show = false;
-            if (show && erSf.lang !== "all" && card.getAttribute("data-sf-lang") !== erSf.lang) show = false;
-            if (show && erSf.type !== "all" && card.getAttribute("data-sf-type") !== erSf.type) show = false;
-            if (show && erSf.pace !== "all" && erSfPaceBucket(+card.getAttribute("data-sf-min") || 10, +card.getAttribute("data-sf-q") || 0) !== erSf.pace) show = false;
+            if (show && erSf.year !== "all" && cd.year !== erSf.year) show = false;
+            if (show && erSf.cat !== "all" && cd.cat !== erSf.cat) show = false;
+            if (show && erSf.dur !== "all" && erSfDurBucket(cd.min) !== erSf.dur) show = false;
+            if (show && erSf.qty !== "all" && erSfQtyBucket(cd.q) !== erSf.qty) show = false;
+            if (show && erSf.lang !== "all" && cd.lang !== erSf.lang) show = false;
+            if (show && erSf.type !== "all" && cd.type !== erSf.type) show = false;
+            if (show && erSf.pace !== "all" && erSfPaceBucket(cd.min, cd.q) !== erSf.pace) show = false;
             if (show && erSf.status === "done" && card.getAttribute("data-sf-done") !== "1") show = false;
             if (show && erSf.status === "todo" && card.getAttribute("data-sf-done") === "1") show = false;
             if (show && erSf.status === "resume" && card.getAttribute("data-sf-resume") !== "1") show = false;
             if (show && erSf.status === "fav" && card.getAttribute("data-sf-fav") !== "1") show = false;
-            card.style.display = show ? "" : "none";
-            if (show) {
-              visible++;
-              ygSeen[card.getAttribute("data-yg")] = true;
-              var blk = card.closest(".exam-block");
-              if (blk && blkSeen.indexOf(blk) === -1) blkSeen.push(blk);
-              var sec = card.closest(".cat-block");
-              if (sec && secSeen.indexOf(sec) === -1) secSeen.push(sec);
+            if (show) visible++;
+            var disp = (show && visible <= erCardCap) ? "" : "none";
+            if (card._erDisp !== disp) {
+              card.style.display = disp;
+              card._erDisp = disp;
+            }
+            if (disp === "") {
+              ygSeen[cd.yg] = true;
+              if (cd.blk && blkSeen.indexOf(cd.blk) === -1) blkSeen.push(cd.blk);
+              if (cd.sec && secSeen.indexOf(cd.sec) === -1) secSeen.push(cd.sec);
             }
           });
+          if (erSf.sort !== erLastSort) {
+          erLastSort = erSf.sort;
           app.querySelectorAll("#test-sections .cat-grid").forEach(function (grid) {
             var cards = Array.prototype.slice.call(grid.querySelectorAll(".cat-card[data-search]"));
             cards.sort(function (a, b) {
@@ -465,6 +562,7 @@
             });
             cards.forEach(function (c) { grid.appendChild(c); });
           });
+          }
           app.querySelectorAll("#test-sections .year-divider").forEach(function (d) {
             d.style.display = (erSf.sort === "default" && ygSeen[d.getAttribute("data-yg")]) ? "" : "none";
           });
@@ -474,6 +572,19 @@
           app.querySelectorAll("#test-sections .cat-block").forEach(function (sec) {
             sec.style.display = secSeen.indexOf(sec) >= 0 ? "" : "none";
           });
+        }
+        var moreWrap = (mode === "search" || mode === "papers")
+          ? erMoreWrap() : document.getElementById("er-more-wrap");
+        if (moreWrap) {
+          var bache = visible - erCardCap;
+          moreWrap.hidden = !(bache > 0);
+          if (bache > 0) {
+            var moreBtn = moreWrap.querySelector("#er-more-btn");
+            moreBtn.textContent = erSfL(
+              "और टेस्ट दिखाओ · बचे हुए " + bache,
+              "Show more tests · " + bache + " remaining");
+            if (erMoreIO) { erMoreIO.disconnect(); erMoreIO.observe(moreWrap); }
+          } else if (erMoreIO) erMoreIO.disconnect();
         }
         var noResults = document.getElementById("no-results");
         if (noResults) noResults.hidden = !((q || erSfActive()) && visible === 0);
