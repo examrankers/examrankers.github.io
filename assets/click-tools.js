@@ -1020,6 +1020,28 @@
             typeof erGeoQuizStop === "function") {
           erGeoQuizStop(); return;
         }
+        var histTab = t.closest("[data-hist-tab]");
+        if (histTab && !histTab.disabled &&
+            typeof erHistState === "function") {
+          erHistState().tab = histTab.getAttribute("data-hist-tab");
+          erHistState().quiz = null;
+          erHistRefresh(); return;
+        }
+        var histStart = t.closest("[data-hist-quiz-start]");
+        if (histStart && !histStart.disabled &&
+            typeof erHistQuizStart === "function") {
+          erHistQuizStart(); return;
+        }
+        var histOpt = t.closest("[data-hist-opt]");
+        if (histOpt && !histOpt.disabled &&
+            typeof erHistQuizAnswer === "function") {
+          erHistQuizAnswer(histOpt.getAttribute("data-hist-opt")); return;
+        }
+        var histStop = t.closest("[data-hist-quiz-stop]");
+        if (histStop && !histStop.disabled &&
+            typeof erHistQuizStop === "function") {
+          erHistQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

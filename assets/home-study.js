@@ -2963,6 +2963,145 @@
         erGeoState().quiz = null;
         erGeoRefresh();
       }
+      /* Itihaas kendra (14 Dec 2026): SSC / RRB general
+         awareness mein andolan-varsh, yuddh-varsh, vansh-
+         sansthapak aur smarak-nirmata seedhe poochhe jate
+         hain (research: kai sources) — 60 maanak tathya
+         4 samoohon mein + chhipaakar abhyaas (streak, best
+         erHistBest mein). Kisi site se copy nahi. English
+         mode mein angrezi naam, Hindi leak nahi. */
+      var ER_HIST_TABS = [["mov", "आंदोलन व वर्ष", "Movements & Years"], ["bat", "युद्ध व वर्ष", "Battles & Years"], ["dyn", "वंश व संस्थापक", "Dynasties & Founders"], ["mon", "स्मारक व निर्माता", "Monuments & Builders"]];
+      var ER_HIST = {"mov": [["ब्रह्म समाज", "Brahmo Samaj", "1828", "1828"], ["1857 का विद्रोह", "Revolt of 1857", "1857", "1857"], ["सत्यशोधक समाज", "Satyashodhak Samaj", "1873", "1873"], ["आर्य समाज", "Arya Samaj", "1875", "1875"], ["भारतीय राष्ट्रीय कांग्रेस", "Indian National Congress", "1885", "1885"], ["स्वदेशी आंदोलन", "Swadeshi Movement", "1905", "1905"], ["मुस्लिम लीग", "Muslim League", "1906", "1906"], ["होम रूल आंदोलन", "Home Rule Movement", "1916", "1916"], ["चंपारण सत्याग्रह", "Champaran Satyagraha", "1917", "1917"], ["ख़िलाफ़त आंदोलन", "Khilafat Movement", "1919", "1919"], ["असहयोग आंदोलन", "Non-Cooperation Movement", "1920", "1920"], ["बारडोली सत्याग्रह", "Bardoli Satyagraha", "1928", "1928"], ["दांडी यात्रा", "Dandi March", "1930", "1930"], ["व्यक्तिगत सत्याग्रह", "Individual Satyagraha", "1940", "1940"], ["भारत छोड़ो आंदोलन", "Quit India Movement", "1942", "1942"]], "bat": [["झेलम (हाइडस्पेस) युद्ध", "Battle of Hydaspes", "326 ईसा-पूर्व", "326 BCE"], ["कलिंग युद्ध", "Kalinga War", "261 ईसा-पूर्व", "261 BCE"], ["तराइन का दूसरा युद्ध", "Second Battle of Tarain", "1192", "1192"], ["पानीपत का पहला युद्ध", "First Battle of Panipat", "1526", "1526"], ["खानवा का युद्ध", "Battle of Khanwa", "1527", "1527"], ["चौसा का युद्ध", "Battle of Chausa", "1539", "1539"], ["कन्नौज का युद्ध", "Battle of Kannauj", "1540", "1540"], ["पानीपत का दूसरा युद्ध", "Second Battle of Panipat", "1556", "1556"], ["हल्दीघाटी का युद्ध", "Battle of Haldighati", "1576", "1576"], ["वांडीवाश का युद्ध", "Battle of Wandiwash", "1760", "1760"], ["पानीपत का तीसरा युद्ध", "Third Battle of Panipat", "1761", "1761"], ["प्लासी का युद्ध", "Battle of Plassey", "1757", "1757"], ["बक्सर का युद्ध", "Battle of Buxar", "1764", "1764"], ["श्रीरंगपट्टनम का युद्ध", "Battle of Seringapatam", "1799", "1799"], ["अस्साये का युद्ध", "Battle of Assaye", "1803", "1803"]], "dyn": [["मौर्य साम्राज्य", "Maurya Empire", "चंद्रगुप्त मौर्य", "Chandragupta Maurya"], ["सातवाहन वंश", "Satavahana Dynasty", "सिमुक", "Simuka"], ["कुषाण वंश", "Kushan Dynasty", "कुजुल कडफिसेस", "Kujula Kadphises"], ["गुप्त साम्राज्य", "Gupta Empire", "चंद्रगुप्त प्रथम", "Chandragupta I"], ["मराठा साम्राज्य", "Maratha Empire", "छत्रपति शिवाजी", "Chhatrapati Shivaji"], ["राष्ट्रकूट वंश", "Rashtrakuta Dynasty", "दंतिदुर्ग", "Dantidurga"], ["पाल वंश", "Pala Dynasty", "गोपाल", "Gopala"], ["चोल साम्राज्य", "Chola Empire", "विजयालय", "Vijayalaya"], ["ख़लजी वंश", "Khilji Dynasty", "जलालुद्दीन ख़लजी", "Jalaluddin Khilji"], ["तुग़लक़ वंश", "Tughlaq Dynasty", "ग़ियासुद्दीन तुग़लक़", "Ghiyasuddin Tughlaq"], ["सैयद वंश", "Sayyid Dynasty", "ख़िज़्र ख़ाँ", "Khizr Khan"], ["लोदी वंश", "Lodi Dynasty", "बहलोल लोदी", "Bahlol Lodi"], ["विजयनगर साम्राज्य", "Vijayanagara Empire", "हरिहर और बुक्का", "Harihara and Bukka"], ["बहमनी सल्तनत", "Bahmani Sultanate", "अलाउद्दीन बहमन शाह", "Alauddin Bahman Shah"], ["मुग़ल साम्राज्य", "Mughal Empire", "बाबर", "Babur"]], "mon": [["साँची स्तूप", "Sanchi Stupa", "सम्राट अशोक", "Emperor Ashoka"], ["मामल्लपुरम तट मंदिर", "Mahabalipuram Shore Temple", "नरसिंहवर्मन द्वितीय", "Narasimhavarman II"], ["एलोरा कैलास मंदिर", "Ellora Kailasa Temple", "कृष्ण प्रथम", "Krishna I"], ["बृहदीश्वर मंदिर", "Brihadisvara Temple", "राजराज प्रथम", "Rajaraja I"], ["कोणार्क सूर्य मंदिर", "Konark Sun Temple", "नरसिंहदेव प्रथम", "Narasimhadeva I"], ["क़ुतुब मीनार (शुरुआत)", "Qutb Minar (begun by)", "क़ुतुबुद्दीन ऐबक", "Qutb-ud-din Aibak"], ["अलाई दरवाज़ा", "Alai Darwaza", "अलाउद्दीन ख़लजी", "Alauddin Khilji"], ["हुमायूँ का मक़बरा", "Humayun's Tomb", "हाजी बेगम", "Haji Begum"], ["फ़तेहपुर सीकरी", "Fatehpur Sikri", "अकबर", "Akbar"], ["ताज महल", "Taj Mahal", "शाहजहाँ", "Shah Jahan"], ["गोल गुम्बज़", "Gol Gumbaz", "मुहम्मद आदिल शाह", "Muhammad Adil Shah"], ["चारमीनार", "Charminar", "मुहम्मद कुली क़ुतुब शाह", "Muhammad Quli Qutb Shah"], ["हवा महल", "Hawa Mahal", "सवाई प्रताप सिंह", "Sawai Pratap Singh"], ["मैसूर महल (वर्तमान)", "Mysore Palace (present)", "कृष्णराज वाडियार चतुर्थ", "Krishnaraja Wadiyar IV"], ["विक्टोरिया मेमोरियल", "Victoria Memorial", "लॉर्ड कर्ज़न की पहल", "Initiated by Lord Curzon"]]};
+      function erHistState() {
+        if (!window.__erHist) window.__erHist = { tab: "mov", quiz: null };
+        return window.__erHist;
+      }
+      function erHistBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erHistBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erHistQuizMake(tab) {
+        var list = ER_HIST[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erHistQuizHtml() {
+        var st = erHistState(), qz = st.quiz;
+        if (!qz) {
+          var best = erHistBest();
+          return '<button type="button" data-hist-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-hist-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "bat"
+          ? erST("यह युद्ध किस वर्ष हुआ?", "In which year was this battle fought?")
+          : st.tab === "dyn"
+          ? erST("इस वंश का संस्थापक चुनो:", "Choose the founder of this dynasty:")
+          : st.tab === "mon"
+          ? erST("इस स्मारक का निर्माता चुनो:", "Choose the builder of this monument:")
+          : erST("यह किस वर्ष शुरू हुआ?", "In which year did this begin?");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-hist-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erHistHtml() {
+        var st = erHistState();
+        var tabs = ER_HIST_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-hist-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_HIST[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-hist-card" data-home-extra aria-label="' +
+          erST("🏛️ इतिहास केंद्र", "History Centre") + '">' +
+          "<h2>" + erST("🏛️ इतिहास केंद्र", "History Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में आंदोलन, युद्ध, वंश और स्मारक सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Movements, battles, dynasties and monuments are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-hist-quiz" style="margin-top:14px">' +
+          erHistQuizHtml() + "</div></section>";
+      }
+      function erHistRefresh() {
+        var card = document.getElementById("er-hist-card");
+        if (card) card.outerHTML = erHistHtml();
+      }
+      function erHistQuizStart() {
+        var st = erHistState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erHistQuizMake(st.tab) };
+        erHistRefresh();
+      }
+      function erHistQuizAnswer(val) {
+        var st = erHistState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erHistBest()) {
+            try {
+              localStorage.setItem("erHistBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erHistQuizMake(st.tab);
+        erHistRefresh();
+      }
+      function erHistQuizStop() {
+        erHistState().quiz = null;
+        erHistRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
