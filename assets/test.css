@@ -1227,3 +1227,101 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   .player-page .q-text{font-size:15px!important}
   .player-footer .foot-btn{font-size:13px!important}
 }
+
+/* ===== Mobile scroll khatm: poora sawal ek screen (13 Dec 2026) =====
+   User: "scroll nahi chahiye". JS (test-ui.js erFitNoScroll) sawal ki
+   lambai naap kar er-fit-1..5 class lagata hai: chhota sawal aaj ke
+   bade font par, lamba sawal compact, sabse lamba passage ke andar
+   chhota scroll — page scroll nahi, chaaron option hamesha dikhen. */
+@media(max-width:760px){
+  body.er-noscroll:has(.player-page.er-fit){height:100dvh;overflow:hidden}
+  body.er-noscroll:has(.player-page.er-fit) .shell,
+  body.er-noscroll:has(.player-page.er-fit) main.wrap#app{height:100dvh;min-height:0}
+  .player-page.er-fit{height:100dvh;min-height:0;overflow:hidden}
+  .player-page.er-fit .tb-topbar,.player-page.er-fit .q-prog,
+  .player-page.er-fit .tb-sections,.player-page.er-fit .player-footer{flex:0 0 auto}
+  .player-page.er-fit .player-main{flex:1 1 auto;min-height:0;display:block}
+  .player-page.er-fit .q-area{height:100%;box-sizing:border-box;overflow:hidden;
+    display:flex;flex-direction:column;padding:6px 12px 8px!important}
+  .player-page.er-fit .q-head-row,.player-page.er-fit .er-sec-banner,
+  .player-page.er-fit .time-warn-banner,.player-page.er-fit .opt-rows,
+  .player-page.er-fit .elim-hint,.player-page.er-fit .conf-row{flex:0 0 auto}
+  .player-page.er-fit .er-stem{flex:0 0 auto;min-height:0}
+  .player-page.er-fit .feedback,.player-page.er-fit .rough-box,
+  .player-page.er-fit .calc-box{flex:0 1 auto;min-height:0;overflow-y:auto;
+    -webkit-overflow-scrolling:touch}
+  .player-page.er-fit .q-fig{max-height:34dvh;margin-bottom:8px}
+  .player-page.er-fit .opt-img{max-height:120px}
+
+  /* level 1: halka compact */
+  .player-page.er-fit-1 .q-text,.player-page.er-fit-1[data-qfont] .q-text{font-size:14.5px!important;line-height:1.42!important;margin:0 0 6px!important}
+  .player-page.er-fit-1 .opt-row{font-size:14px!important;line-height:1.38!important;padding:6px 10px!important;min-height:40px!important}
+  .player-page.er-fit-1 .q-tools .tool-btn,.player-page.er-fit-1 .q-tools .tool-text-btn,
+  .player-page.er-fit-1 .conf-pill{min-height:38px!important;padding:6px 11px!important}
+  .player-page.er-fit-1 .section-pill{min-height:34px!important;padding:5px 12px!important}
+  .player-page.er-fit-1 .tb-sections-right .view-select{min-height:38px!important}
+  .player-page.er-fit-1 .player-footer .foot-btn{min-height:42px!important}
+
+  /* level 2: aur compact, hint chhupa (feature nahi, sirf line) */
+  .player-page.er-fit-2 .q-text,.player-page.er-fit-2[data-qfont] .q-text{font-size:13.5px!important;line-height:1.36!important;margin:0 0 5px!important}
+  .player-page.er-fit-2 .opt-row{font-size:13.5px!important;line-height:1.34!important;padding:5px 9px!important;min-height:36px!important}
+  .player-page.er-fit-2 .opt-rows{gap:5px!important}
+  .player-page.er-fit-2 .elim-hint{display:none!important}
+  .player-page.er-fit-2 .q-tools .tool-btn,.player-page.er-fit-2 .q-tools .tool-text-btn,
+  .player-page.er-fit-2 .conf-pill{min-height:34px!important;padding:4px 10px!important;font-size:12.5px!important}
+  .player-page.er-fit-2 .conf-row{margin-top:5px!important}
+  .player-page.er-fit-2 .section-pill{min-height:30px!important;padding:3px 10px!important;font-size:12.5px!important}
+  .player-page.er-fit-2 .tb-sections-right .view-select{min-height:34px!important;padding:3px 6px!important}
+  .player-page.er-fit-2 .tb-sections{padding:4px 10px!important;gap:4px!important}
+  .player-page.er-fit-2 .q-head-row{padding-bottom:4px!important;margin-bottom:4px!important}
+  .player-page.er-fit-2 .player-footer .foot-btn{min-height:40px!important}
+  .player-page.er-fit-2 .q-fig{max-height:26dvh}
+  .player-page.er-fit-2 .opt-img{max-height:90px}
+
+  /* level 3: footer ek line side-scroll, jagah bachi */
+  .player-page.er-fit-3 .q-text,.player-page.er-fit-3[data-qfont] .q-text{font-size:13px!important;line-height:1.32!important}
+  .player-page.er-fit-3 .opt-row{font-size:13px!important;line-height:1.3!important;padding:4px 8px!important;min-height:33px!important}
+  .player-page.er-fit-3 .player-footer{display:flex!important;flex-wrap:nowrap!important;
+    overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;
+    grid-template-columns:none!important;padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important}
+  .player-page.er-fit-3 .player-footer::-webkit-scrollbar{display:none}
+  .player-page.er-fit-3 .player-footer .foot-btn{flex:0 0 auto!important;width:auto!important;
+    white-space:nowrap!important;padding:6px 16px!important;min-height:40px!important}
+  .player-page.er-fit-3 .q-tools .tool-btn,.player-page.er-fit-3 .q-tools .tool-text-btn,
+  .player-page.er-fit-3 .conf-pill{min-height:32px!important}
+  .player-page.er-fit-3 .tb-topbar{padding:2px 10px!important;min-height:40px!important}
+
+  /* level 4: section patti ek line, font 12.5 se neeche nahi */
+  .player-page.er-fit-4 .q-text,.player-page.er-fit-4[data-qfont] .q-text{font-size:12.5px!important;line-height:1.3!important}
+  .player-page.er-fit-4 .opt-row{font-size:12.5px!important;line-height:1.28!important;padding:3px 8px!important;min-height:30px!important}
+  .player-page.er-fit-4 .opt-row .radio{width:18px!important;height:18px!important}
+  .player-page.er-fit-4 .elim-btn{width:30px!important;min-height:30px!important}
+  .player-page.er-fit-4 .tb-sections{flex-direction:row!important;align-items:center!important;
+    flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none}
+  .player-page.er-fit-4 .tb-sections::-webkit-scrollbar{display:none}
+  .player-page.er-fit-4 .tb-sections>div:first-child{flex:0 0 auto!important}
+  .player-page.er-fit-4 .tb-sections-right{flex:0 0 auto!important;width:auto!important;margin-left:auto!important}
+  .player-page.er-fit-4 .tb-sections-right .view-select{flex:0 0 auto!important;width:auto!important;max-width:150px!important;min-height:32px!important}
+  .player-page.er-fit-4 .q-fig{max-height:20dvh}
+  .player-page.er-fit-4 .opt-img{max-height:64px}
+  /* head ek line: Question No + timer + tools side-scroll */
+  .player-page.er-fit-4 .q-head-row{flex-wrap:nowrap!important;gap:4px 6px!important}
+  .player-page.er-fit-4 .q-tools{order:0!important;flex:1 1 auto!important;min-width:0}
+  .player-page.er-fit-4 .q-head-meta{display:none!important}
+  .player-page.er-fit-4 .conf-pill{min-height:30px!important;padding:3px 9px!important;font-size:12px!important}
+  .player-page.er-fit-4 .opt-row{min-height:28px!important}
+
+  /* level 5: sabse lamba — passage ke andar chhota scroll, page band */
+  .player-page.er-fit-5 .er-stem{flex:1 1 0;min-height:56px;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    border:1px solid var(--line,#dbe3ee);border-radius:10px;padding:6px 8px;margin-bottom:6px}
+  .player-page.er-fit-5 .opt-rows{flex:0 1 auto;min-height:0;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .player-page[data-night="1"].er-fit-5 .er-stem{border-color:#2c3646}
+  .player-page.er-fit-5 .tb-topbar{min-height:36px!important}
+  .player-page.er-fit-5 .section-pill{min-height:28px!important}
+  .player-page.er-fit-5 .tb-sections-right .view-select{min-height:30px!important}
+  .player-page.er-fit-5 .player-footer .foot-btn{min-height:38px!important}
+  .player-page.er-fit-5 .q-area{padding:4px 10px 6px!important}
+  .player-page.er-fit-5 .er-stem{min-height:40px;padding:4px 6px}
+}

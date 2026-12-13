@@ -308,6 +308,83 @@
         }
       }
 
+
+      /* Mobile scroll khatm (13 Dec 2026): user "scroll nahi chahiye".
+         Sawaal ki lambai naap kar compact level lagao — chhota sawal
+         bade font par, lamba compact, sabse lamba passage ke andar
+         chhota scroll. Page scroll kabhi nahi, option hamesha dikhen.
+         Sirf mobile (<=760px) aur sirf sawal view par. */
+      function erFitNoScroll(view) {
+        try {
+          var page = document.querySelector(".player-page");
+          if (!page) return;
+          var qa = page.querySelector(".q-area");
+          var levels = ["er-fit-1", "er-fit-2", "er-fit-3", "er-fit-4", "er-fit-5"];
+          if (view !== "q" || window.innerWidth > 760 || !qa ||
+              !page.querySelector("[data-opt]")) {
+            document.body.classList.remove("er-noscroll");
+            page.classList.remove("er-fit");
+            levels.forEach(function (c) { page.classList.remove(c); });
+            return;
+          }
+          /* passage (lang-note + q-text + figure) ek dabbe mein, taaki
+             sabse lambe sawal mein sirf wahi andar scroll ho */
+          if (!qa.querySelector(".er-stem")) {
+            var first = qa.querySelector(".lang-note, .q-text, .q-fig");
+            if (first) {
+              var stem = document.createElement("div");
+              stem.className = "er-stem";
+              qa.insertBefore(stem, first);
+              var n = first;
+              while (n && n.classList && (n.classList.contains("lang-note") ||
+                     n.classList.contains("q-text") ||
+                     n.classList.contains("q-fig"))) {
+                var nx = n.nextSibling;
+                stem.appendChild(n);
+                n = nx;
+              }
+            }
+          }
+          document.body.classList.add("er-noscroll");
+          page.classList.add("er-fit");
+          levels.forEach(function (c) { page.classList.remove(c); });
+          function over() {
+            return qa.scrollHeight > qa.clientHeight + 1 ||
+                   page.scrollHeight > window.innerHeight + 1;
+          }
+          for (var li = 0; li < levels.length && over(); li++)
+            page.classList.add(levels[li]);
+          /* figure der se load ho to dobara naapo */
+          qa.querySelectorAll("img").forEach(function (im) {
+            if (!im.complete && !im.__erFitBound) {
+              im.__erFitBound = true;
+              im.addEventListener("load", function () { erFitNoScroll("q"); });
+            }
+          });
+          /* A- / A+ dabane par font badle to dobara fit karo */
+          ["btn-font-dec", "btn-font-inc"].forEach(function (id) {
+            var b = document.getElementById(id);
+            if (b && !b.__erFitBound) {
+              b.__erFitBound = true;
+              b.addEventListener("click", function () {
+                setTimeout(function () { erFitNoScroll("q"); }, 0);
+              });
+            }
+          });
+          if (!window.__erFitResize) {
+            window.__erFitResize = true;
+            var rt = null;
+            window.addEventListener("resize", function () {
+              clearTimeout(rt);
+              rt = setTimeout(function () {
+                if (document.querySelector(".player-page [data-opt]"))
+                  erFitNoScroll("q");
+              }, 120);
+            });
+          }
+        } catch (e) {}
+      }
+
       function renderQuestionImpl(keepScroll) {
         var s = session, t = s.test, i = s.current, q = t.questions[i];
         if (s.secTimer) {
@@ -1011,6 +1088,7 @@
             }
           });
         });
+        erFitNoScroll(s.view);
         saveProgress();
         if (keepScroll) window.scrollTo(0, scrollY); else window.scrollTo(0, 0);
       }
