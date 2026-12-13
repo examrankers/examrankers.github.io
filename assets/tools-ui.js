@@ -108,6 +108,115 @@
               esc(g.drill).replace(/"/g, "&quot;") + _T("\">Practice Test बनाओ</button>", "\">Create a Practice Test</button>")
             : '') + '</div>' + dashBar(g.acc, color) + '</div>';
       }
+
+      /* Taiyaari Score / Exam Readiness (13 Dec 2026): bade
+         mock-test sites jaisa ek saaf score, par sirf apne
+         data se — dusre students se koi tulna nahi. Paanch
+         hisse: Accuracy (35), sawal karne ki dar (15),
+         lagataar abhyaas (20), revision ki haalat (15),
+         hafte ke sawal (15). Galti notebook khaali ho to
+         revision hissa ginati se bahar aur baaki hisso ka
+         bhaar usi anupaat mein — nakli ank nahi. */
+      function erReadinessHtml() {
+        var all = (attempts || []).filter(function (r) { return r && r.attemptedAt; });
+        if (!all.length) return "";
+        var now = Date.now(), DAY = 86400000;
+        var recent = all.filter(function (r) { return r.attemptedAt >= now - 30 * DAY; });
+        var base = recent.length ? recent : all;
+        var correct = 0, wrong = 0, skipped = 0;
+        base.forEach(function (r) {
+          correct += r.correct || 0; wrong += r.wrong || 0; skipped += r.skipped || 0;
+        });
+        var done = correct + wrong;
+        if (!done) return "";
+        var acc = Math.round(correct * 100 / done);
+        var attemptRate = Math.round(done * 100 / Math.max(1, done + skipped));
+        var days = {};
+        all.forEach(function (r) {
+          if (r.attemptedAt >= now - 14 * DAY) {
+            var d = new Date(r.attemptedAt);
+            days[d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate()] = 1;
+          }
+        });
+        var activeDays = Object.keys(days).length;
+        var consistency = Math.min(100, Math.round(activeDays * 100 / 10));
+        var weekQ = 0;
+        all.forEach(function (r) {
+          if (r.attemptedAt >= now - 7 * DAY) weekQ += (r.correct || 0) + (r.wrong || 0);
+        });
+        var dailyGoal = 50;
+        try {
+          var g = JSON.parse(localStorage.getItem("erGoal") || "null");
+          if (g && g.daily) dailyGoal = Math.max(10, Math.min(500, parseInt(g.daily, 10) || 50));
+        } catch (e) {}
+        var volume = Math.min(100, Math.round(weekQ * 100 / (dailyGoal * 7)));
+        var parts = [
+          { key: "acc", w: 35, pct: acc,
+            label: _T("Accuracy", "Accuracy"),
+            note: _T("पिछले 30 दिन: ", "Last 30 days: ") + correct + "/" + done,
+            advice: _T("Accuracy सबसे कम है — कमज़ोर क्षेत्र का अभ्यास और गलती नोटबुक का रिवीजन पहले करो।",
+                       "Accuracy is the weakest part — practise your weak areas and revise the Mistake Notebook first.") },
+          { key: "rate", w: 15, pct: attemptRate,
+            label: _T("सवाल करने की दर", "Attempt Rate"),
+            note: _T("छूटे सवाल: ", "Skipped: ") + skipped,
+            advice: _T("बहुत सवाल छूट रहे हैं — पहले आसान सवाल पूरे करो, कठिन सवाल अंत के लिए छोड़ो।",
+                       "Many questions are being skipped — finish the easy ones first and leave hard ones for the end.") },
+          { key: "cons", w: 20, pct: consistency,
+            label: _T("लगातार अभ्यास", "Consistency"),
+            note: _T("14 दिन में ", "Active ") + activeDays + _T(" दिन अभ्यास (10 दिन = पूरा अंक)", " of 14 days (10 days = full marks)"),
+            advice: _T("अभ्यास में अंतर आ रहा है — रोज़ थोड़ा-थोड़ा टेस्ट देना लंबे अंतर से बेहतर है।",
+                       "Practice has gaps — a little testing every day beats long breaks.") },
+          { key: "vol", w: 15, pct: volume,
+            label: _T("हफ़्ते के सवाल", "Weekly Questions"),
+            note: _T("7 दिन में ", "Last 7 days: ") + weekQ + "/" + (dailyGoal * 7) + _T(" सवाल", " questions"),
+            advice: _T("इस हफ़्ते सवाल कम हुए हैं — रोज़ का लक्ष्य पूरा करने के लिए एक छोटा टेस्ट और जोड़ो।",
+                       "Question volume is low this week — add one short test a day to reach your daily goal.") }
+        ];
+        var mist = (typeof mistCounts === "function") ? mistCounts() : null;
+        if (mist && mist.total > 0) {
+          var rev = Math.round((mist.total - mist.due) * 100 / mist.total);
+          parts.splice(3, 0, { key: "rev", w: 15, pct: rev,
+            label: _T("रिवीजन की हालत", "Revision Health"),
+            note: _T("गलती नोटबुक: ", "Mistake Notebook: ") + mist.due + "/" + mist.total + _T(" आज बाकी", " due today"),
+            advice: _T("रिवीजन बाकी है — आज का रिवीजन पूरा करो, वही सवाल दोबारा गलत होने से बचेंगे।",
+                       "Revision is pending — finish today's revision so the same questions do not go wrong again.") });
+        }
+        var wSum = 0, score = 0, weak = null;
+        parts.forEach(function (x) {
+          wSum += x.w; score += x.pct * x.w;
+          if (!weak || x.pct < weak.pct) weak = x;
+        });
+        score = Math.round(score / wSum);
+        var grade = score >= 80 ? _T("मज़बूत तैयारी", "Strong preparation")
+          : score >= 60 ? _T("अच्छी तैयारी", "Good preparation")
+          : score >= 40 ? _T("तैयारी बढ़ रही है", "Preparation is building up")
+          : _T("शुरुआत का दौर", "Early stage");
+        var color = score >= 60 ? "#15803d" : (score >= 40 ? "#b45309" : "#b91c1c");
+        var rows = parts.map(function (x) {
+          var c = x.pct >= 70 ? "#15803d" : (x.pct >= 45 ? "#b45309" : "#b91c1c");
+          return '<div style="margin-top:12px"><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between">' +
+            '<span><b>' + x.label + '</b> <span style="color:var(--muted)">(' + x.note + ')</span></span>' +
+            '<b class="num">' + x.pct + '%</b></div>' + dashBar(x.pct, c) + '</div>';
+        }).join("");
+        return '<section class="tb-card" data-er-readiness="1" aria-label="' +
+          _T("तैयारी स्कोर", "Exam Readiness Score") + '" style="margin-bottom:16px">' +
+          '<h2>' + _T("🎯 तैयारी स्कोर", "🎯 Exam Readiness Score") + '</h2>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px">' +
+          '<div class="num" style="font-size:44px;font-weight:800;line-height:1;color:' + color + '">' + score +
+          '<span style="font-size:20px;color:var(--muted)">/100</span></div>' +
+          '<div style="flex:1;min-width:200px"><b>' + grade + '</b>' +
+          '<p style="margin:4px 0 0;color:var(--muted)">' +
+          _T("यह स्कोर केवल आपके अपने टेस्ट डेटा से है — किसी और से तुलना नहीं।",
+             "This score uses only your own test data — no comparison with anyone else.") +
+          '</p></div></div>' + rows +
+          (weak && weak.pct < 70
+            ? '<p style="margin-top:14px"><b>' + _T("सबसे पहले सुधारो: ", "Improve first: ") +
+              weak.label + ' (' + weak.pct + '%)</b> — ' + weak.advice + '</p>'
+            : '<p style="margin-top:14px">' +
+              _T("सभी हिस्से अच्छे हैं — इसी लय को बनाए रखो।",
+                 "Every part looks good — keep this rhythm going.") + '</p>') +
+          '</section>';
+      }
       function renderDashboard() {
         erSaveView({ v: "dashboard" });
         if (!erRequireLogin(function () { renderDashboard(); })) return;
@@ -168,7 +277,7 @@
                 'data-dash-drill="' + esc(w0.drill).replace(/"/g, "&quot;") +
                 _T("\">इसी क्षेत्र का टेस्ट बनाओ</button></p>", "\">Create a test for this area</button></p>") : '') + '</section>';
           }
-          body = nextHtml +
+          body = erReadinessHtml() + nextHtml +
             '<section class="tb-card" aria-label="My Progress" style="margin-bottom:16px">' +
             '<h2>My Progress</h2>' +
             '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' +
