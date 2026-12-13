@@ -89,6 +89,24 @@
          (asli answers se) — sirf jab test load ho aur sections hon
          (verified / t.sections); nahi to khaali. */
       function getSections(t) { if (t && Array.isArray(t.sections) && t.sections.length) return t.sections; var d = derivedSectionsFor(t); if (d) return d; return [{ name: "Test", from: 0, to: (t ? t.questions.length - 1 : 0) }]; }
+      /* Section ka dikhane wala naam (13 Dec 2026): aam Hindi section
+         naam English mein dikhte hain (user: itni shuddh Hindi nahi).
+         Sirf display mapping hai — asal data/ID nahi badalta, aur jo
+         naam pehchan mein na aaye woh asal naam hi dikhta hai. */
+      var ER_SEC_DISPLAY = {
+        "अंग्रेज़ी": "English", "रीज़निंग": "Reasoning",
+        "मात्रात्मक योग्यता": "Quantitative Aptitude",
+        "संख्यात्मक योग्यता": "Numerical Aptitude",
+        "सामान्य जागरूकता": "General Awareness",
+        "सामान्य ज्ञान": "General Knowledge",
+        "सामान्य अध्ययन": "General Studies",
+        "गणित": "Maths", "अंकगणित": "Arithmetic",
+        "विज्ञान": "Science", "अंग्रेज़ी/हिंदी": "English/Hindi",
+        "हिंदी": "Hindi", "मिश्रित": "Mixed"
+      };
+      function erSecDisplayName(name) {
+        return ER_SEC_DISPLAY[name] || name;
+      }
       /* single-section paper ka label: mixed exams (NTPC/ALP/Technician/
          JE/Group D) mein "मिश्रित" — sawal mile-jule hain; baaki mein
          purana "Test". getSections fallback nahi badla. */

@@ -19,11 +19,10 @@
         }
         var t = getTest(testId);
         if (!t) { renderHome(); return; }
-        /* Reattempt = practice mode (11 Dec 2026): test pehle diya hai
-           to dobara dena practice/learning ki tarah chalega — har
-           sawal par turant sahi jawab + hal, negative marking nahi,
-           mode dobara nahi poochha jata. Pehla attempt waise hi:
-           Exam / Practice / Exam Hall chunna milta hai. */
+        /* Reattempt bhi pehle attempt jaisa (13 Dec 2026, user ne
+           11 Dec wala sirf-Practice rule badal diya): dobara dene
+           par bhi saare mode choose karne ko milte hain — Exam /
+           Practice / Exam Hall / Section Timer. Default Exam. */
         var priorAttempts = attempts.filter(function (a) { return a.testId === testId; }).length;
         var isReattempt = priorAttempts > 0;
         chosenMode = "exam"; /* reattempt bhi pehle attempt jaisa: saare mode chun sakte hain */
@@ -109,18 +108,17 @@
                 '</ol>' +
               '</section>' +
 
-              ('<section class="instr-panel">' +
-                    '<h2>' + (isReattempt ? 'Reattempt — Mode चुनें / Choose Mode' : 'मोड चुनें / Choose Mode') + '</h2>' +
-                    (isReattempt ? '<p class="lang-note" style="margin:0 0 12px;">दोबारा भी किसी भी Mode में दे सकते हैं — Exam, Practice, Exam Hall या Section Timer।</p>' : '') +
+              '<section class="instr-panel">' +
+                    '<h2>' + (isReattempt ? 'Reattempt — Mode चुनें / Choose Mode' : 'Mode चुनें / Choose Mode') + '</h2>' +
                     '<div class="mode-row" style="margin-bottom:0;">' +
-                      '<button class="mode-card" id="mode-exam" type="button" aria-pressed="true"><b>एग्ज़ाम मोड</b><span>टाइमर + नेगेटिव मार्किंग</span></button>' +
-                      '<button class="mode-card" id="mode-practice" type="button" aria-pressed="false"><b>प्रैक्टिस मोड</b><span>हल तुरंत · नेगेटिव नहीं</span></button>' +
-                      '<button class="mode-card" id="mode-hall" type="button" aria-pressed="false"><b>एग्ज़ाम हॉल मोड</b><span>टाइमर + नेगेटिव · Pause नहीं · Save &amp; Next से ही जवाब save</span></button>' +
+                      '<button class="mode-card" id="mode-exam" type="button" aria-pressed="true"><b>Exam Mode</b><span>Timer + Negative marking</span></button>' +
+                      '<button class="mode-card" id="mode-practice" type="button" aria-pressed="false"><b>Practice Mode</b><span>Solution तुरंत · Negative marking नहीं</span></button>' +
+                      '<button class="mode-card" id="mode-hall" type="button" aria-pressed="false"><b>Exam Hall Mode</b><span>Timer + Negative marking · Pause नहीं</span></button>' +
                       (getSections(t).length >= 2
-                        ? '<button class="mode-card" id="mode-sectional" type="button" aria-pressed="false"><b>सेक्शन टाइमर मोड</b><span>हर सेक्शन का अलग समय · वापस नहीं</span></button>'
+                        ? '<button class="mode-card" id="mode-sectional" type="button" aria-pressed="false"><b>Section Timer Mode</b><span>हर section का अलग time · वापस नहीं</span></button>'
                         : '') +
                     '</div>' +
-                  '</section>') +
+                  '</section>' +
 
               '<section class="instr-panel">' +
                 '<h2>Marking Scheme</h2>' +
@@ -453,7 +451,7 @@
           secProgHtml = '<div class="sec-prog-head">SECTIONS — Progress</div><div class="sec-prog">' + _secs.map(function (sec, k) {
             var c = secProgCounts(sec);
             return '<button class="sec-prog-row' + (k === _curSec ? ' is-current' : '') + '" type="button" data-sec-jump="' + k + '">' +
-              '<b>' + esc(sec.name) + '</b><span>Answered <span class="num">' + c.answered + '/' + c.total + '</span> · Not visited <span class="num">' + c.notVisited + '</span></span></button>';
+              '<b>' + esc(erSecDisplayName(sec.name)) + '</b><span>Answered <span class="num">' + c.answered + '/' + c.total + '</span> · Not visited <span class="num">' + c.notVisited + '</span></span></button>';
           }).join("") + '</div>';
         }
         var palHtml = t.questions.map(function (_, pi) {
@@ -570,7 +568,7 @@
 
         app.innerHTML =
           '<div class="player-page' + (s.palHidden ? ' pal-hidden' : '') + '" data-qfont="' + qFontGet() + '" data-night="' + (nightGet() ? '1' : '0') + '">' +
-          playerTopbarHtml(t, s.rating, s.mode === "practice" ? "प्रैक्टिस मोड" : (s.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "एग्ज़ाम मोड")) +
+          playerTopbarHtml(t, s.rating, s.mode === "practice" ? "Practice Mode" : (s.mode === "hall" ? "Exam Hall Mode" : (s.mode === "sectional" ? "Section Timer Mode" : "Exam Mode"))) +
           '<div class="q-prog" role="progressbar" aria-label="Answered ' + ansCount + ' of ' + t.questions.length + ' questions" aria-valuemin="0" aria-valuemax="' + t.questions.length + '" aria-valuenow="' + ansCount + '" title="Answered ' + ansCount + '/' + t.questions.length + '"><span style="width:' + ansPct + '%"></span></div>' +
           sectionsStripHtml(lang, t.langLock, s.filter, [
             ["all", "Filter: All"], ["answered", "Filter: Answered"], ["not-answered", "Filter: Not Answered"],
@@ -580,7 +578,7 @@
           '<div class="player-main">' +
             '<section class="q-area">' + leftHtml + '</section>' +
             '<aside class="palette-rail" aria-label="Question palette">' +
-              '<div class="palette-head"><span>SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</span>' +'<button class="pal-dots" type="button" data-pal-dots aria-label="Side panel chhupayein / Hide side panel" title="Panel chhupayein">⋮</button><button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
+              '<div class="palette-head"><span>SECTION: ' + esc(erSecDisplayName(getSections(t)[sectionIndexOf(t, i)].name)) + '</span>' +'<button class="pal-dots" type="button" data-pal-dots aria-label="Side panel chhupayein / Hide side panel" title="Panel chhupayein">⋮</button><button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
               '<div class="palette-body">' +
                 '<div class="legend-grid">' +
                   legendItem("answered") + legendItem("marked") +

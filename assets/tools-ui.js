@@ -4286,7 +4286,7 @@
           solSecProgHtml = '<div class="sec-prog-head">SECTIONS — Result</div><div class="sec-prog">' + _solSecs.map(function (sec, k) {
             var c = solSecCounts(sec);
             return '<button class="sec-prog-row' + (k === _solCur ? ' is-current' : '') + '" type="button" data-sol-sec="' + k + '">' +
-              '<b>' + esc(sec.name) + '</b><span>सही <span class="num">' + c.correct + '/' + c.total + '</span> · गलत <span class="num">' + c.wrong + '</span> · छूटे <span class="num">' + c.skipped + '</span></span></button>';
+              '<b>' + esc(erSecDisplayName(sec.name)) + '</b><span>Correct <span class="num">' + c.correct + '/' + c.total + '</span> · Wrong <span class="num">' + c.wrong + '</span> · Skipped <span class="num">' + c.skipped + '</span></span></button>';
           }).join("") + '</div>';
         }
         var palHtml = t.questions.map(function (_, pi) {
@@ -4373,7 +4373,7 @@
                   '<span class="row"><span class="speed-dot-lg spd-ontime-wrong"></span>On Time but not Correct</span>' +
                 '</div>' +
               '</div>' +
-              '<div class="palette-head"><span>SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</span>' +'<button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
+              '<div class="palette-head"><span>SECTION: ' + esc(erSecDisplayName(getSections(t)[sectionIndexOf(t, i)].name)) + '</span>' +'<button class="pal-close" type="button" data-pal-close aria-label="Question list band karein / Close question list">✕</button></div>' +
               '<div class="palette-body">' + solSecProgHtml + '<div class="pal-grid2">' + palHtml + '</div></div>' +
             '</aside>' +
           '</div>' +
@@ -4391,7 +4391,7 @@
             '<div class="modal-card">' +
               '<div class="modal-head-cyan">Summary</div>' +
               '<div class="modal-body">' +
-                '<p style="margin:0 0 4px;font-weight:800;color:#123a6d;">SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</p>' +
+                '<p style="margin:0 0 4px;font-weight:800;color:#123a6d;">SECTION: ' + esc(erSecDisplayName(getSections(t)[sectionIndexOf(t, i)].name)) + '</p>' +
                 '<p style="margin:0 0 14px;color:var(--muted);font-weight:600;">1 Test, <span class="num">' + t.questions.length + '</span> Questions · Time Taken: <b class="num" style="color:#111827;">' + fmtClock(r.timeUsed) + '</b></p>' +
                 '<table class="tb-table resp-table"><thead><tr>' +
                   '<th>S. No.</th><th>Section</th><th>Total Questions</th><th>Correct</th><th>Incorrect</th><th>Unattempted</th><th>Total Marks</th>' +

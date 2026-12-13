@@ -229,7 +229,7 @@
         return rows.slice(0, 3);
       }
       function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx) {
-        var langOpts = [["both", "View in Bilingual (हिंदी + English)"], ["hi", "View in केवल हिंदी"], ["en", "View in केवल English"]].map(function (o) {
+        var langOpts = [["both", "View in Hindi + English"], ["hi", "View in Hindi"], ["en", "View in English"]].map(function (o) {
           return '<option value="' + o[0] + '"' + (lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join("");
         var fOpts = filterOpts.map(function (o) {
@@ -238,7 +238,7 @@
         var secs = getSections(t);
         var curSec = sectionIndexOf(t, currentIdx || 0);
         var pills = secs.map(function (sec, k) {
-          return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0">' + esc(sec.name) + '</span>';
+          return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0">' + esc(erSecDisplayName(sec.name)) + '</span>';
         }).join("");
         return '<div class="tb-sections">' +
           '<div><span class="sections-label">SECTIONS</span>' + pills +
