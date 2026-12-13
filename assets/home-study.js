@@ -3661,6 +3661,146 @@
         erMetalState().quiz = null;
         erMetalRefresh();
       }
+      /* Nadi-baandh kendra (14 Dec 2026): SSC / RRB
+         general awareness mein baandh-nadi jodi, nadi
+         udgama, nadi tathya aur jheel-jalprapaat seedhe
+         poochhe jate hain (research: kai sources) — 60
+         maanak tathya 4 samoohon mein + chhipaakar abhyaas
+         (streak, best erRiverBest mein). Kisi site se
+         copy nahi. English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_RIVER_TABS = [["dam", "बाँध व नदी", "Dams & Rivers"], ["origin", "नदी व उद्गम", "Rivers & Origins"], ["fact", "नदी व तथ्य", "Rivers & Facts"], ["lake", "झील-जलप्रपात व स्थान", "Lakes, Falls & Places"]];
+      var ER_RIVER = {"dam": [["भाखड़ा बाँध", "Bhakra Dam", "सतलुज", "Sutlej"], ["हीराकुड बाँध", "Hirakud Dam", "महानदी", "Mahanadi"], ["टिहरी बाँध", "Tehri Dam", "भागीरथी", "Bhagirathi"], ["सरदार सरोवर बाँध", "Sardar Sarovar Dam", "नर्मदा", "Narmada"], ["नागार्जुन सागर बाँध", "Nagarjuna Sagar Dam", "कृष्णा", "Krishna"], ["तुंगभद्रा बाँध", "Tungabhadra Dam", "तुंगभद्रा", "Tungabhadra"], ["मेट्टूर बाँध", "Mettur Dam", "कावेरी", "Kaveri"], ["कोयना बाँध", "Koyna Dam", "कोयना", "Koyna"], ["इडुक्की बाँध", "Idukki Dam", "पेरियार", "Periyar"], ["राणा प्रताप सागर बाँध", "Rana Pratap Sagar Dam", "चंबल", "Chambal"], ["सलाल बाँध", "Salal Dam", "चिनाब", "Chenab"], ["उड़ी बाँध", "Uri Dam", "झेलम", "Jhelum"], ["रिहंद बाँध", "Rihand Dam", "रिहंद", "Rihand"], ["पंचेत बाँध", "Panchet Dam", "दामोदर", "Damodar"], ["मैथन बाँध", "Maithon Dam", "बराकर", "Barakar"]], "origin": [["गंगा", "Ganga", "गंगोत्री हिमनद", "Gangotri Glacier"], ["यमुना", "Yamuna", "यमुनोत्री हिमनद", "Yamunotri Glacier"], ["ब्रह्मपुत्र", "Brahmaputra", "आंग्सी हिमनद, तिब्बत", "Angsi Glacier, Tibet"], ["सिंधु", "Indus", "मानसरोवर के पास, तिब्बत", "Near Mansarovar, Tibet"], ["गोदावरी", "Godavari", "त्र्यंबकेश्वर, नाशिक", "Trimbakeshwar, Nashik"], ["कृष्णा", "Krishna", "महाबलेश्वर, महाराष्ट्र", "Mahabaleshwar, Maharashtra"], ["कावेरी", "Kaveri", "तलकावेरी, कर्नाटक", "Talakaveri, Karnataka"], ["नर्मदा", "Narmada", "अमरकंटक, मध्य प्रदेश", "Amarkantak, Madhya Pradesh"], ["महानदी", "Mahanadi", "सिहावा, छत्तीसगढ़", "Sihawa, Chhattisgarh"], ["तापी", "Tapi", "मुलताई, मध्य प्रदेश", "Multai, Madhya Pradesh"], ["साबरमती", "Sabarmati", "अरावली, राजस्थान (देबर झील)", "Aravalli, Rajasthan (Dhebar Lake)"], ["लूनी", "Luni", "नाग पहाड़, अजमेर के पास", "Nag Pahar, near Ajmer"], ["चंबल", "Chambal", "जानापाव पहाड़ी, मध्य प्रदेश", "Janapav Hill, Madhya Pradesh"], ["बेतवा", "Betwa", "रायसेन, मध्य प्रदेश", "Raisen, Madhya Pradesh"], ["दामोदर", "Damodar", "छोटा नागपुर पठार", "Chota Nagpur Plateau"]], "fact": [["गंगा", "Ganga", "भारत की सबसे लंबी नदी", "Longest river in India"], ["गोदावरी", "Godavari", "दक्षिण गंगा, प्रायद्वीपीय सबसे लंबी", "Dakshin Ganga; longest peninsular river"], ["ब्रह्मपुत्र", "Brahmaputra", "तिब्बत में सांगपो कहलाती है", "Called Tsangpo in Tibet"], ["सिंधु", "Indus", "भारत का नाम इसी से जुड़ा है", "India's name is linked to this river"], ["नर्मदा", "Narmada", "पश्चिम बहने वाली सबसे बड़ी प्रायद्वीपीय नदी", "Largest west-flowing peninsular river"], ["कोसी", "Kosi", "बिहार का शोक", "Sorrow of Bihar"], ["दामोदर", "Damodar", "बंगाल का शोक (पुराना नाम)", "Sorrow of Bengal (old name)"], ["लूनी", "Luni", "कच्छ के रण में लुप्त होती है", "Disappears in the Rann of Kutch"], ["चंबल", "Chambal", "बीहड़ (खड्ड) के लिए प्रसिद्ध", "Famous for its ravines"], ["झेलम", "Jhelum", "वुलर झील से होकर बहती है", "Flows through Wular Lake"], ["महानदी", "Mahanadi", "हीराकुड बाँध इसी पर है", "Hirakud Dam is on this river"], ["कावेरी", "Kaveri", "शिवसमुद्रम जलप्रपात इसी पर है", "Shivanasamudra Falls is on this river"], ["कृष्णा", "Krishna", "तुंगभद्रा इसकी प्रमुख सहायक नदी है", "Tungabhadra is its major tributary"], ["साबरमती", "Sabarmati", "अहमदाबाद इसी के किनारे है", "Ahmedabad stands on its bank"], ["तापी", "Tapi", "नर्मदा के समानांतर पश्चिम बहती है", "Flows west, parallel to the Narmada"]], "lake": [["वुलर झील", "Wular Lake", "बांडीपोरा, जम्मू-कश्मीर", "Bandipora, Jammu & Kashmir"], ["डल झील", "Dal Lake", "श्रीनगर", "Srinagar"], ["चिलिका झील", "Chilika Lake", "ओडिशा तट, खारे पानी की झील", "Odisha coast; brackish lagoon"], ["लोकटक झील", "Loktak Lake", "मणिपुर, तैरते द्वीप", "Manipur; floating islands"], ["सांभर झील", "Sambhar Lake", "राजस्थान, नमक की झील", "Rajasthan; salt lake"], ["लोनार झील", "Lonar Lake", "महाराष्ट्र, उल्का गड्ढा झील", "Maharashtra; meteor crater lake"], ["वेम्बनाड झील", "Vembanad Lake", "केरल, सबसे लंबी झील", "Kerala; longest lake"], ["पुलिकट झील", "Pulicat Lake", "आंध्र प्रदेश–तमिलनाडु सीमा", "Andhra Pradesh-Tamil Nadu border"], ["कोल्लेरू झील", "Kolleru Lake", "आंध्र प्रदेश, कृष्णा–गोदावरी के बीच", "Andhra Pradesh, between Krishna and Godavari"], ["जोग जलप्रपात", "Jog Falls", "शरावती नदी, कर्नाटक", "Sharavati River, Karnataka"], ["दूधसागर जलप्रपात", "Dudhsagar Falls", "मांडवी नदी, गोवा", "Mandovi River, Goa"], ["चित्रकोट जलप्रपात", "Chitrakoot Falls", "इंद्रावती नदी, छत्तीसगढ़", "Indravati River, Chhattisgarh"], ["अथिरापल्ली जलप्रपात", "Athirappilly Falls", "चालकुडी नदी, केरल", "Chalakudy River, Kerala"], ["धुआँधार जलप्रपात", "Dhuandhar Falls", "नर्मदा नदी, भेड़ाघाट", "Narmada River, Bhedaghat"], ["नोहकालिकाई जलप्रपात", "Nohkalikai Falls", "मेघालय, चेरापूँजी के पास", "Meghalaya, near Cherrapunji"]]};
+      function erRiverState() {
+        if (!window.__erRiver) window.__erRiver = { tab: "dam", quiz: null };
+        return window.__erRiver;
+      }
+      function erRiverBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erRiverBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erRiverQuizMake(tab) {
+        var list = ER_RIVER[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erRiverQuizHtml() {
+        var st = erRiverState(), qz = st.quiz;
+        if (!qz) {
+          var best = erRiverBest();
+          return '<button type="button" data-river-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-river-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "origin"
+          ? erST("इस नदी का उद्गम चुनो:", "Choose the origin of this river:")
+          : st.tab === "fact"
+          ? erST("इस नदी का सही तथ्य चुनो:", "Choose the correct fact about this river:")
+          : st.tab === "lake"
+          ? erST("इसका स्थान चुनो:", "Choose its location:")
+          : erST("यह बाँध किस नदी पर है?", "On which river is this dam?");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-river-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erRiverHtml() {
+        var st = erRiverState();
+        var tabs = ER_RIVER_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-river-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_RIVER[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-river-card" data-home-extra aria-label="' +
+          erST("🌊 नदी-बाँध केंद्र", "Rivers & Dams Centre") + '">' +
+          "<h2>" + erST("🌊 नदी-बाँध केंद्र", "Rivers & Dams Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में बाँध-नदी जोड़ी, नदी उद्गम, नदी तथ्य और झील-जलप्रपात सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Dam-river pairs, river origins, river facts and lakes and falls are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-river-quiz" style="margin-top:14px">' +
+          erRiverQuizHtml() + "</div></section>";
+      }
+      function erRiverRefresh() {
+        var card = document.getElementById("er-river-card");
+        if (card) card.outerHTML = erRiverHtml();
+      }
+      function erRiverQuizStart() {
+        var st = erRiverState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erRiverQuizMake(st.tab) };
+        erRiverRefresh();
+      }
+      function erRiverQuizAnswer(val) {
+        var st = erRiverState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erRiverBest()) {
+            try {
+              localStorage.setItem("erRiverBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erRiverQuizMake(st.tab);
+        erRiverRefresh();
+      }
+      function erRiverQuizStop() {
+        erRiverState().quiz = null;
+        erRiverRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
