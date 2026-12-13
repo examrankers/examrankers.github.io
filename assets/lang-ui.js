@@ -1,9 +1,9 @@
 /* Interface bhasha — bhaari hissa (13 Dec 2026, lazy file):
-   English dictionary load/apply, login/logout par pref watcher
-   aur pehli baar aane par language chunav. extras.js ka stub
-   switch button banata hai aur is file ko English pref par
-   turant, pehli baar 700ms par, warna idle samay mein load
-   karta hai. */
+   English dictionary load/apply aur pehli baar aane par
+   language chunav. extras.js ka stub switch button banata
+   hai, pref watcher wahi sambhalta hai, aur is file ko sirf
+   English pref par turant ya pehli baar 700ms par load karta
+   hai — returning Hindi user ise download nahi karta. */
 (function () {
   if (window.__erLangUi) return;
   window.__erLangUi = 1;
@@ -47,20 +47,14 @@
     });
   }
   window.__erLangApplyEn = applyEn;
-  /* login/logout par pref bahar se badle to interface bhi badle */
-  var last = pref();
-  setInterval(function () {
-    var p = pref();
-    if (p !== last) {
-      last = p;
-      window.erUiLangPref = p;
-      paint();
-      if (p === "en") applyEn();
-      else location.reload();
-    }
-  }, 1200);
+  /* pref watcher extras stub mein hai (wahi login/logout aur
+     dusre tab ka badlaav pakadta hai) */
   /* pehli baar aane par chhota language chunav — ek tap mein band,
      dobara pareshan nahi karta; band karne par default Hindi */
+  var askTimer = null;
+  function stopAsk() {
+    if (askTimer) { clearInterval(askTimer); askTimer = null; }
+  }
   function busyScreen() {
     return !!document.querySelector(
       ".player-page, #begin-test, .modal-overlay:not([hidden])");
@@ -84,6 +78,7 @@
     document.body.appendChild(box);
     function done() {
       try { localStorage.setItem("erUiLangAsked", "1"); } catch (e) {}
+      stopAsk();
       box.remove();
     }
     box.querySelector(".x").addEventListener("click", done);
@@ -94,14 +89,21 @@
         if (v === "en" && window.__erSetUiLang) window.__erSetUiLang("en");
         else {
           try { localStorage.setItem(KEY, "hi"); } catch (e) {}
-          window.erUiLangPref = "hi"; last = "hi"; paint();
+          window.erUiLangPref = "hi"; paint();
         }
       });
     });
   }
   maybeAsk();
-  setInterval(function () {
+  askTimer = setInterval(function () {
     var box = document.getElementById("er-lang-ask");
-    if (box && busyScreen()) { box.remove(); setTimeout(maybeAsk, 1500); }
+    if (!box) {
+      try {
+        if (localStorage.getItem(KEY) ||
+            localStorage.getItem("erUiLangAsked")) stopAsk();
+      } catch (e) { stopAsk(); }
+      return;
+    }
+    if (busyScreen()) { box.remove(); setTimeout(maybeAsk, 1500); }
   }, 1000);
 })();

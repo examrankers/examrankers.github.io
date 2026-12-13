@@ -291,8 +291,10 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
 /* Interface bhasha: header mein हिंदी | English switch, default
    Hindi, chunav erUiLang mein (logout par stash, wahi account
    par wapas). Bhaari hissa assets/lang-ui.js mein hai — English
-   pref par turant, pehli baar 700ms par, warna idle mein load;
-   dictionary sirf English par. Switch stub yahin rehta hai. */
+   pref par turant, pehli baar 700ms par load; returning
+   Hindi user par load NAHI hota — pref watcher (login/
+   logout/dusra tab) isi stub mein hai. Dictionary sirf
+   English par. Switch stub yahin rehta hai. */
 (function () {
   var KEY = "erUiLang";
   function pref() {
@@ -324,8 +326,27 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     });
   }
   window.__erLangPaint = paint;
+  /* pref bahar se badle (login/logout par stash wapas, ya
+     dusra tab) to interface bhi badle — ye halka watcher
+     stub mein hai, isliye returning Hindi user ko sirf iske
+     liye lang-ui.js idle mein load nahi karna padta */
+  var last = pref();
+  function watch() {
+    var p = pref();
+    if (p === last) return;
+    last = p;
+    window.erUiLangPref = p;
+    paint();
+    if (p === "en") loadLang(function () {
+      if (window.__erLangApplyEn) window.__erLangApplyEn();
+    });
+    else location.reload();
+  }
+  setInterval(watch, 1200);
+  window.addEventListener("storage", watch);
   function setLang(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
+    last = v;
     window.erUiLangPref = v;
     paint();
     if (v === "en") loadLang(function () {
@@ -365,9 +386,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       if (window.__erLangApplyEn) window.__erLangApplyEn();
     });
     else if (firstVisit()) setTimeout(function () { loadLang(); }, 700);
-    else if (window.requestIdleCallback)
-      requestIdleCallback(function () { loadLang(); }, { timeout: 2500 });
-    else setTimeout(function () { loadLang(); }, 1200);
+    /* returning Hindi user: lang-ui load nahi — watcher upar hai */
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);
