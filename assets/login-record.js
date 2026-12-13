@@ -70,6 +70,41 @@
   /* Google login ke baad bulaya jata hai. Access token se Firebase
      mein sign-in karke apna record likhta hai. Fail ho to chup —
      login/test kabhi nahi rukta. */
+
+  function erWriteRecord(user, name, email) {
+    var db = firebase.firestore();
+    var ref = db.collection("users").doc(user.uid);
+    var em = String(email || user.email || "").trim().toLowerCase();
+    function blind() {
+      var data = {
+        name: name || user.displayName || "",
+        email: em,
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+        loginCount: firebase.firestore.FieldValue.increment(1)
+      };
+      var key = "erFirstLoginDone:" + em, seen = false;
+      try { seen = !!localStorage.getItem(key); } catch (e) {}
+      if (!seen) {
+        data.firstLogin = firebase.firestore.FieldValue.serverTimestamp();
+      }
+      return ref.set(data, { merge: true }).then(function () {
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+      });
+    }
+    return ref.get().then(function (snap) {
+      var data = {
+        name: name || user.displayName || "",
+        email: em,
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+        loginCount: firebase.firestore.FieldValue.increment(1)
+      };
+      if (!snap.exists) {
+        data.firstLogin = firebase.firestore.FieldValue.serverTimestamp();
+      }
+      return ref.set(data, { merge: true });
+    }).catch(function () { return blind(); });
+  }
+
   window.erRecordLogin = function (profile, accessToken, report) {
     if (!configured() || !profile || !profile.email || !accessToken) {
       return report ? Promise.reject(new Error("not-configured")) : undefined;
@@ -78,21 +113,7 @@
       var cred = fb.auth.GoogleAuthProvider.credential(null, accessToken);
       return fb.auth().signInWithCredential(cred);
     }).then(function (res) {
-      var user = res.user;
-      var db = firebase.firestore();
-      var ref = db.collection("users").doc(user.uid);
-      return ref.get().then(function (snap) {
-        var data = {
-          name: profile.name || user.displayName || "",
-          email: String(profile.email).trim().toLowerCase(),
-          lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
-          loginCount: firebase.firestore.FieldValue.increment(1)
-        };
-        if (!snap.exists) {
-          data.firstLogin = firebase.firestore.FieldValue.serverTimestamp();
-        }
-        return ref.set(data, { merge: true });
-      });
+      return erWriteRecord(res.user, profile.name, profile.email);
     }).catch(function (e) {
       /* record fail = site login phir bhi chale; panel maange to batao */
       if (report) throw e;
@@ -142,18 +163,7 @@
     return t.fail;
   }
   function erWriteUserRecord(user, name, email) {
-    var db = firebase.firestore();
-    var ref = db.collection("users").doc(user.uid);
-    return ref.get().then(function (snap) {
-      var data = {
-        name: name || user.displayName || "",
-        email: String(email || user.email || "").trim().toLowerCase(),
-        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
-        loginCount: firebase.firestore.FieldValue.increment(1)
-      };
-      if (!snap.exists) data.firstLogin = firebase.firestore.FieldValue.serverTimestamp();
-      return ref.set(data, { merge: true });
-    }).catch(function () {});
+    return erWriteRecord(user, name, email).catch(function () {});
   }
   window.erEmailLoginUI = function () {
     if (!configured()) return;
@@ -243,19 +253,29 @@
           if (String(user.email || "").trim().toLowerCase() !== ER_ADMIN_EMAIL) {
             reject(new Error("not-admin")); return;
           }
-          firebase.firestore().collection("users")
-            .orderBy("lastLogin", "desc").limit(500).get()
+          firebase.firestore().collection("users").limit(1000).get()
             .then(function (snap) {
-              var rows = [];
+              var byEmail = {}, rows = [];
               snap.forEach(function (doc) {
                 var d = doc.data() || {};
-                rows.push({
-                  name: d.name || "",
-                  email: d.email || "",
-                  loginCount: d.loginCount || 1,
-                  firstLogin: d.firstLogin && d.firstLogin.toDate ? d.firstLogin.toDate() : null,
-                  lastLogin: d.lastLogin && d.lastLogin.toDate ? d.lastLogin.toDate() : null
-                });
+                var em = String(d.email || "").trim().toLowerCase();
+                var first = d.firstLogin && d.firstLogin.toDate ? d.firstLogin.toDate() : null;
+                var last = d.lastLogin && d.lastLogin.toDate ? d.lastLogin.toDate() : null;
+                if (!first) first = last;
+                if (!last) last = first;
+                var row = byEmail[em];
+                if (!row) {
+                  row = { name: d.name || "", email: em, loginCount: 0,
+                          firstLogin: first, lastLogin: last };
+                  byEmail[em] = row; rows.push(row);
+                }
+                if (d.name && !row.name) row.name = d.name;
+                row.loginCount += Number(d.loginCount) || 1;
+                if (first && (!row.firstLogin || first < row.firstLogin)) row.firstLogin = first;
+                if (last && (!row.lastLogin || last > row.lastLogin)) row.lastLogin = last;
+              });
+              rows.sort(function (a, b) {
+                return (b.lastLogin || 0) - (a.lastLogin || 0);
               });
               resolve(rows);
             }).catch(reject);

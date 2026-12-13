@@ -546,7 +546,12 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       '<div class="stat"><b>' + allRows.length + '</b><span>कुल लोग login हुए</span></div>' +
       '<div class="stat"><b>' + totalLogins + '</b><span>कुल Login (बार)</span></div>' +
       (q ? '<div class="stat"><b>' + rows.length + '</b><span>खोज में मिले</span></div>' : "") +
-      "</div>";
+      "</div>" +
+      '<div class="note">Login record <b>12 December 2026</b> से बनना ' +
+      "शुरू हुआ है। उससे पहले के login का कोई record नहीं बना था, " +
+      "इसलिए पहले के लोग इस list में नहीं आ सकते। अब जो भी site पर " +
+      "login करेगा — Google या Email से — उसका नाम, email, पहला और " +
+      "आख़िरी login यहीं दिखेगा।</div>";
     if (!allRows.length) {
       html += '<div class="note">अभी कोई login record नहीं है। ' +
         "जब कोई site पर login करेगा, उसका नाम और email यहाँ दिखेगा।</div>";
