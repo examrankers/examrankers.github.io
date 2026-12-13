@@ -306,7 +306,24 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         };
 
         var checkIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        /* Resume khaali haalat (13 Dec 2026): koi adhura test na
+           ho to bhi Resume view mein saaf empty card dikhe —
+           homepage par ye chhupa rehta hai (data-empty), sirf
+           sidebar Resume click par applyHomeSearch dikhata hai */
         var adhureHtml = "";
+        if (!savedList.length) {
+          adhureHtml =
+            '<section class="resume-section" id="adhure-tests" data-empty="1" style="display:none" aria-label="Resume Tests">' +
+              '<div class="resume-head"><h2>Resume Tests</h2></div>' +
+              '<p class="card-sub">' +
+              (window.erUiLangPref === "en"
+                ? "No test is in progress. Start a test and leave it midway — it will appear here to resume."
+                : "अभी कोई अधूरा टेस्ट नहीं है। कोई टेस्ट शुरू करके बीच में छोड़ोगे तो वह यहाँ जारी करने के लिए आएगा।") +
+              '</p>' +
+              '<button class="btn btn-primary" type="button" data-er-scroll="series-sections">' +
+              (window.erUiLangPref === "en" ? "View Test Series" : "टेस्ट सूची देखें") +
+              '</button></section>';
+        }
         if (savedList.length) {
           adhureHtml =
             '<section class="resume-section" id="adhure-tests" aria-label="Resume Tests">' +

@@ -288,9 +288,17 @@
            (12 Dec 2026): pehle koi bhi filter lagte hi mode
            "search" ho jata tha aur practice/chapter test PYQ
            page mein ghus aate the. */
+        /* Sidebar ka chuna hissa hi khule (13 Dec 2026): Resume/
+           Practice/My Study/Doubt apna section dikhayein — pehle ye
+           chaaron "seriesonly" mein gir kar Test Series dikha dete
+           the aur asli section chhup jata tha. Khoj/chhantai lage to
+           search mode pehle jaisa hi aage rahega. */
+        var sideCard = ["resume", "practice", "study", "doubt"]
+          .indexOf(erSideOnly) !== -1;
         var mode = (showAllPapers || erSideOnly === "papers") ? "papers"
           : ((q || erSfActive()) ? "search"
-            : (openExamKey ? "exam" : (erSideOnly ? "seriesonly" : "series")));
+            : (sideCard ? "sidecard"
+              : (openExamKey ? "exam" : (erSideOnly ? "seriesonly" : "series"))));
         if ((mode === "search" || mode === "papers") && ensureTestSections) ensureTestSections();
         var seriesSec = document.getElementById("series-sections");
         var testSec = document.getElementById("test-sections");
@@ -303,15 +311,83 @@
         if (howWrap) howWrap.style.display = mode === "series" ? "" : "none";
         /* keval wahi khule: side-only mode mein home ke baaki hisse
            (hero, category grid, study, why, FAQ, footer) band;
-           seriesonly mein sirf category pills + series hissa */
+           seriesonly mein sirf category pills + series hissa;
+           sidecard mein sirf chuna section (Resume/Practice/
+           My Study/Doubt), baaki sab band */
+        var sideTargetId = { resume: "adhure-tests",
+          practice: "er-hub-card", study: "er-my-study",
+          doubt: "er-reports-card" }[erSideOnly] || null;
+        var sideTarget = sideTargetId
+          ? document.getElementById(sideTargetId) : null;
+        /* khaali haalat: doubt/practice/study ka card hi na bane
+           (koi report nahi) to saaf empty card — study chain load
+           hote samay slot placeholder dikhega, empty card nahi */
+        var sideEmpty = document.querySelector("[data-side-empty]");
+        if (mode === "sidecard" && erSideOnly !== "resume" &&
+            !sideTarget && !document.getElementById("er-study-slot")) {
+          var emptyInfo = {
+            practice: ["Practice Centre",
+              erSfL("अभ्यास अभी खुल नहीं पाया। फिर कोशिश करो।",
+                    "Practice could not open. Please try again.")],
+            study: ["My Study",
+              erSfL("अभी यहाँ कुछ नहीं है। एक टेस्ट शुरू करो, प्रगति यहाँ दिखेगी।",
+                    "Nothing here yet. Start a test and your progress will show here.")],
+            doubt: ["Doubt List",
+              erSfL("अभी कोई doubt नहीं है। टेस्ट में किसी सवाल पर Report करोगे तो वह यहाँ आएगा।",
+                    "No doubts yet. Report a question in a test and it will appear here.")]
+          }[erSideOnly];
+          if (emptyInfo && !sideEmpty) {
+            sideEmpty = document.createElement("section");
+            sideEmpty.className = "tb-card";
+            sideEmpty.id = sideTargetId;
+            sideEmpty.setAttribute("data-side-empty", "1");
+            sideEmpty.innerHTML = "<h2>" + emptyInfo[0] + "</h2>" +
+              '<p class="card-sub">' + emptyInfo[1] + "</p>" +
+              '<button class="btn btn-primary" type="button" data-er-scroll="series-sections">' +
+              erSfL("टेस्ट सूची देखें", "View Test Series") + "</button>";
+            var homeWrap = app.querySelector(".tb-home") || app;
+            homeWrap.appendChild(sideEmpty);
+          }
+          sideTarget = sideEmpty;
+        } else if (sideEmpty && (mode !== "sidecard" ||
+                   (sideTarget && sideTarget !== sideEmpty))) {
+          sideEmpty.remove();
+          sideEmpty = null;
+        }
         app.querySelectorAll("[data-home-extra]").forEach(function (el) {
           var pills = el.classList && el.classList.contains("er-cat-pills");
-          el.style.display = (mode === "series" || (mode === "seriesonly" && pills)) ? "" : "none";
+          if (mode === "sidecard") {
+            var show = (sideTarget &&
+                        (el === sideTarget || el.contains(sideTarget))) ||
+              (el.id === "er-study-slot" && erSideOnly !== "resume");
+            el.style.display = show ? "" : "none";
+          } else {
+            el.style.display = (mode === "series" || (mode === "seriesonly" && pills)) ? "" : "none";
+          }
         });
-        /* adhure tests (Resume) home/search/exam par dikhen; sidebar
-           ke side-only hisse mein baaki sab ke saath band rahen */
+        /* My Study ke andar Practice/Doubt par sirf wahi card —
+           baaki samooh, heading aur jump chip band; My Study/home
+           par sab wapas */
+        var studySec = document.getElementById("er-my-study");
+        if (studySec) {
+          var narrow = mode === "sidecard" && sideTarget &&
+            studySec.contains(sideTarget) && erSideOnly !== "study";
+          studySec.querySelectorAll(
+            ".er-sec-head,.er-study-jumps,.er-study-group,.er-study-group > *"
+          ).forEach(function (el) {
+            if (!narrow) { el.style.display = ""; return; }
+            var keep = el === sideTarget || el.contains(sideTarget);
+            el.style.display = keep ? "" : "none";
+          });
+        }
+        /* adhure tests (Resume) home/search/exam par dikhen jab
+           asal adhura test ho; Resume view mein khaali card bhi
+           dikhe; baaki side-only hisse mein band rahen */
         if (adhureSec) adhureSec.style.display =
-          (mode === "seriesonly" || mode === "papers") ? "none" : "";
+          mode === "sidecard"
+            ? (erSideOnly === "resume" ? "" : "none")
+            : (mode === "seriesonly" || mode === "papers" ||
+               adhureSec.getAttribute("data-empty") ? "none" : "");
         if (mode === "seriesonly" && seriesSec) {
           var wantCat = erSideOnly && erSideOnly.indexOf("cat:") === 0
             ? erSideOnly.slice(4) : null;
