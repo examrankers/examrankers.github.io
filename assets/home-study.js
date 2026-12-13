@@ -6297,6 +6297,141 @@
         erCmpState().quiz = null;
         erCmpRefresh();
       }
+      /* Railway kendra (14 Dec 2026): RRB NTPC / ALP /
+         Group D mein zone-mukhyalaya, rail
+         itihaas, pramukh train aur takneek-
+         record ke sawal seedhe aate hain
+         (research: kai sources) — 63 tathya
+         4 samoohon mein + chhipaakar abhyaas
+         (streak, best erRailBest mein). Kisi
+         site se copy nahi. English mode mein
+         angrezi, Hindi leak nahi. */
+      var ER_RAIL_TABS = [["zone", "Zone व मुख्यालय", "Zones & Headquarters"], ["hist", "इतिहास व पहले", "History & Firsts"], ["train", "प्रमुख ट्रेन", "Major Trains"], ["tech", "तकनीक व रिकॉर्ड", "Technology & Records"]];
+      var ER_RAIL = {"zone": [["Northern Railway (NR)", "Northern Railway (NR)", "मुख्यालय दिल्ली", "Headquarters at Delhi"], ["Central Railway (CR)", "Central Railway (CR)", "मुख्यालय मुंबई CSMT", "Headquarters at Mumbai CSMT"], ["Western Railway (WR)", "Western Railway (WR)", "मुख्यालय मुंबई Churchgate", "Headquarters at Mumbai Churchgate"], ["Eastern Railway (ER)", "Eastern Railway (ER)", "मुख्यालय कोलकाता", "Headquarters at Kolkata"], ["South Eastern Railway (SER)", "South Eastern Railway (SER)", "मुख्यालय कोलकाता Garden Reach", "Headquarters at Kolkata Garden Reach"], ["Southern Railway (SR)", "Southern Railway (SR)", "मुख्यालय चेन्नई", "Headquarters at Chennai"], ["South Central Railway (SCR)", "South Central Railway (SCR)", "मुख्यालय सिकंदराबाद", "Headquarters at Secunderabad"], ["North Eastern Railway (NER)", "North Eastern Railway (NER)", "मुख्यालय गोरखपुर", "Headquarters at Gorakhpur"], ["Northeast Frontier Railway (NFR)", "Northeast Frontier Railway (NFR)", "मुख्यालय मालीगाँव, गुवाहाटी", "Headquarters at Maligaon, Guwahati"], ["East Central Railway (ECR)", "East Central Railway (ECR)", "मुख्यालय हाजीपुर", "Headquarters at Hajipur"], ["East Coast Railway (ECoR)", "East Coast Railway (ECoR)", "मुख्यालय भुवनेश्वर", "Headquarters at Bhubaneswar"], ["North Central Railway (NCR)", "North Central Railway (NCR)", "मुख्यालय प्रयागराज", "Headquarters at Prayagraj"], ["North Western Railway (NWR)", "North Western Railway (NWR)", "मुख्यालय जयपुर", "Headquarters at Jaipur"], ["South East Central Railway (SECR)", "South East Central Railway (SECR)", "मुख्यालय बिलासपुर", "Headquarters at Bilaspur"], ["South Western Railway (SWR)", "South Western Railway (SWR)", "मुख्यालय हुब्बल्ली", "Headquarters at Hubballi"], ["West Central Railway (WCR)", "West Central Railway (WCR)", "मुख्यालय जबलपुर", "Headquarters at Jabalpur"], ["Metro Railway, कोलकाता", "Metro Railway, Kolkata", "कोलकाता Metro चलाने वाला zone", "Zone that runs the Kolkata Metro"], ["South Coast Railway (SCoR)", "South Coast Railway (SCoR)", "मुख्यालय विशाखापत्तनम, सबसे नया zone", "Headquarters at Visakhapatnam, the newest zone"]], "hist": [["पहली passenger train", "First passenger train", "16 अप्रैल 1853, मुंबई से ठाणे, 34 km", "16 April 1853, Mumbai to Thane, 34 km"], ["पूर्व की पहली train", "First train in the east", "1854, हावड़ा से हुगली", "1854, Howrah to Hooghly"], ["Darjeeling Himalayan Railway", "Darjeeling Himalayan Railway", "1881 में खुली, UNESCO विश्व धरोहर", "Opened in 1881, a UNESCO World Heritage line"], ["Railway Board", "Railway Board", "1905 में गठन हुआ", "Formed in 1905"], ["अलग Railway Budget", "Separate Railway Budget", "1924 से अलग, 2017 में आम budget में मिला", "Separate from 1924, merged into the general budget in 2017"], ["पहली electric train", "First electric train", "1925, मुंबई VT से कुर्ला", "1925, Mumbai VT to Kurla"], ["पहला zone", "First zone", "Southern Railway, 1951 में बना", "Southern Railway, formed in 1951"], ["रेल शताब्दी", "Railway centenary", "1953 में भारतीय रेल के 100 वर्ष पूरे", "100 years of Indian Railways completed in 1953"], ["पहली Rajdhani", "First Rajdhani", "1969, हावड़ा से नई दिल्ली", "1969, Howrah to New Delhi"], ["कोलकाता Metro", "Kolkata Metro", "1984, भारत की पहली Metro सेवा", "1984, India's first Metro service"], ["Computerised reservation", "Computerised reservation", "1986, नई दिल्ली से शुरुआत", "1986, started from New Delhi"], ["पहली Shatabdi", "First Shatabdi", "1988, नई दिल्ली से झाँसी", "1988, New Delhi to Jhansi"], ["Konkan Railway", "Konkan Railway", "1998 में पूरा मार्ग चालू, मुंबई से मंगलुरु", "Full route opened in 1998, Mumbai to Mangaluru"], ["Delhi Metro", "Delhi Metro", "2002 में पहली सेवा शुरू", "First service started in 2002"], ["पहली Vande Bharat", "First Vande Bharat", "2019, नई दिल्ली से वाराणसी", "2019, New Delhi to Varanasi"]], "train": [["Rajdhani Express", "Rajdhani Express", "राजधानी को जोड़ने वाली तेज़ AC सेवा", "Fast AC service connecting the national capital"], ["Shatabdi Express", "Shatabdi Express", "दिन में जाकर लौटने वाली तेज़ सेवा", "Fast daytime service that returns the same day"], ["Vande Bharat Express", "Vande Bharat Express", "स्वचालित semi-high-speed train", "Self-propelled semi-high-speed train"], ["Gatimaan Express", "Gatimaan Express", "2016, दिल्ली से आगरा, 160 km/h तक", "2016, Delhi to Agra, up to 160 km/h"], ["Tejas Express", "Tejas Express", "2017, मुंबई से गोवा पहली सेवा", "2017, first service from Mumbai to Goa"], ["Duronto Express", "Duronto Express", "लंबी दूरी की बिना रुके चलने वाली सेवा", "Long-distance non-stop service"], ["Garib Rath", "Garib Rath", "कम किराये वाली AC सेवा", "Low-fare AC service"], ["Humsafar Express", "Humsafar Express", "पूरी तरह 3AC वाली सेवा", "Fully 3AC service"], ["Antyodaya Express", "Antyodaya Express", "बिना reservation वाली superfast सेवा", "Unreserved superfast service"], ["Amrit Bharat Express", "Amrit Bharat Express", "2023 से push-pull non-AC सेवा", "Push-pull non-AC service since 2023"], ["Namo Bharat", "Namo Bharat", "Delhi-Meerut RRTS की regional rapid सेवा", "Regional rapid service on the Delhi-Meerut RRTS"], ["Vivek Express", "Vivek Express", "डिब्रूगढ़ से कन्याकुमारी, सबसे लंबा मार्ग", "Dibrugarh to Kanyakumari, the longest route"], ["Himsagar Express", "Himsagar Express", "जम्मू से कन्याकुमारी तक चलती है", "Runs from Jammu to Kanyakumari"], ["Palace on Wheels", "Palace on Wheels", "राजस्थान की शाही luxury train", "Royal luxury train of Rajasthan"], ["Maharajas' Express", "Maharajas' Express", "भारत की प्रमुख luxury train", "India's leading luxury train"]], "tech": [["Broad gauge", "Broad gauge", "पटरियों के बीच दूरी 1,676 mm", "Distance between rails is 1,676 mm"], ["Metre gauge", "Metre gauge", "पटरियों के बीच दूरी 1,000 mm", "Distance between rails is 1,000 mm"], ["Kavach", "Kavach", "स्वदेशी Automatic Train Protection प्रणाली", "Indigenous Automatic Train Protection system"], ["LHB coach", "LHB coach", "सुरक्षित, टकराव में एक-दूसरे पर न चढ़ने वाले coach", "Safer coaches that do not climb over each other in a crash"], ["ICF, चेन्नई", "ICF, Chennai", "Integral Coach Factory, coach बनाने का कारखाना", "Integral Coach Factory, makes coaches"], ["CLW, चित्तरंजन", "CLW, Chittaranjan", "Chittaranjan Locomotive Works, engine कारखाना", "Chittaranjan Locomotive Works, locomotive factory"], ["BLW, वाराणसी", "BLW, Varanasi", "Banaras Locomotive Works", "Banaras Locomotive Works at Varanasi"], ["RCF, कपूरथला", "RCF, Kapurthala", "Rail Coach Factory, पंजाब में", "Rail Coach Factory in Punjab"], ["RDSO, लखनऊ", "RDSO, Lucknow", "रेलवे का अनुसंधान व मानक संगठन", "Railway research and standards organisation"], ["IRCTC", "IRCTC", "online ticket, catering व पर्यटन की कंपनी", "Company for online tickets, catering and tourism"], ["CRIS", "CRIS", "रेलवे की IT प्रणाली बनाने वाली संस्था", "Body that builds railway IT systems"], ["Chenab पुल", "Chenab bridge", "नदी से 359 m ऊँचा, विश्व का सबसे ऊँचा रेल arch पुल", "359 m above the river, the world's highest railway arch bridge"], ["Bogibeel पुल", "Bogibeel bridge", "असम में 4.94 km लंबा रेल-सड़क पुल", "4.94 km rail-cum-road bridge in Assam"], ["हुब्बल्ली platform", "Hubballi platform", "1,507 m, विश्व का सबसे लंबा platform", "1,507 m, the longest platform in the world"], ["घूम station", "Ghum station", "2,258 m ऊँचाई, भारत का सबसे ऊँचा station", "At 2,258 m, India's highest station"]]};
+      function erRailState() {
+        if (!window.__erRail) window.__erRail = { tab: "zone", quiz: null };
+        return window.__erRail;
+      }
+      function erRailBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erRailBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erRailQuizMake(tab) {
+        var list = ER_RAIL[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erRailQuizHtml() {
+        var st = erRailState(), qz = st.quiz;
+        if (!qz) {
+          var best = erRailBest();
+          return '<button type="button" data-rail-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-rail-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-rail-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erRailHtml() {
+        var st = erRailState();
+        var tabs = ER_RAIL_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-rail-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_RAIL[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-rail-card" data-home-extra aria-label="' +
+          erST("🚆 रेलवे केंद्र", "Railway Centre") + '">' +
+          "<h2>" + erST("🚆 रेलवे केंद्र", "Railway Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("RRB NTPC, ALP और Group D में zone के मुख्यालय, रेल इतिहास और प्रमुख train के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Zone headquarters, railway history and major trains are asked directly in RRB NTPC, ALP and Group D — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-rail-quiz" style="margin-top:14px">' +
+          erRailQuizHtml() + "</div></section>";
+      }
+      function erRailRefresh() {
+        var card = document.getElementById("er-rail-card");
+        if (card) card.outerHTML = erRailHtml();
+      }
+      function erRailQuizStart() {
+        var st = erRailState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erRailQuizMake(st.tab) };
+        erRailRefresh();
+      }
+      function erRailQuizAnswer(val) {
+        var st = erRailState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erRailBest()) {
+            try {
+              localStorage.setItem("erRailBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erRailQuizMake(st.tab);
+        erRailRefresh();
+      }
+      function erRailQuizStop() {
+        erRailState().quiz = null;
+        erRailRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7077,7 +7212,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card"];
+        "er-din-card","er-cmp-card","er-rail-card"];
       window.__erKendraOpen = window.__erKendraOpen || {};
       function erKendraApply(card) {
         if (!card || ER_KENDRA_IDS.indexOf(card.id) < 0) return;
