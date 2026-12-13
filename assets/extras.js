@@ -1266,3 +1266,387 @@ queue();})();
   }
   ensure();
 })();
+
+/* Pariksha Ulti Ginti / Exam Countdown (13 Dec 2026): homepage par
+   aaj-ke-sawaal card ke neeche. Chhatra apni pariksha ka naam aur
+   tareekh khud daalta hai (koi nakli tareekh nahi), card roz bache
+   din, hafte aur roz-ke-lakshya se kul abhyaas ka hisaab dikhata
+   hai. Sab kuch usi ke browser mein save rehta hai. Hindi mode
+   Devanagari, English mode poora English. Personal jaankari nahi. */
+(function () {
+  if (window.__erCountdown) return;
+  window.__erCountdown = 1;
+  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  var PRESETS = ["SSC CGL", "SSC CHSL", "SSC GD", "SSC MTS", "RRB NTPC",
+    "RRB ALP", "RRB Group D", "IBPS PO", "IBPS Clerk", "NDA", "CDS",
+    "AFCAT", "UP Police", "BPSC"];
+  function en() { return window.erUiLangPref === "en"; }
+  function todayStr() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata",
+        year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) +
+        "-" + ("0" + d.getDate()).slice(-2);
+    }
+  }
+  function dayNum(s) {
+    var p = s.split("-");
+    return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem("erExamCountdown") || "null"); }
+    catch (e) { return null; }
+  }
+  function save(st) {
+    try {
+      if (st) localStorage.setItem("erExamCountdown", JSON.stringify(st));
+      else localStorage.removeItem("erExamCountdown");
+    } catch (e) {}
+  }
+  function fmtDate(s, lang) {
+    var p = s.split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    try {
+      return new Intl.DateTimeFormat(lang === "en" ? "en-IN" : "hi-IN",
+        { timeZone: "UTC", day: "numeric", month: "long", year: "numeric",
+          weekday: "long" }).format(d);
+    } catch (e) { return s; }
+  }
+  function num(n, lang) {
+    try { return n.toLocaleString(lang === "en" ? "en-IN" : "hi-IN"); }
+    catch (e) { return String(n); }
+  }
+  __erExtrasStyle("er-countdown-css",
+    ".er-cd{margin:16px 0;padding:18px;border-radius:18px;color:#fff;" +
+    "background:linear-gradient(135deg,#431407,#7c2d12 45%,#0c1a36);" +
+    "box-shadow:0 10px 28px rgba(12,26,54,.28)}" +
+    ".er-cd-title{font:800 18px/1.3 system-ui,sans-serif}" +
+    ".er-cd-sub{margin:6px 0 0;font:600 14px/1.55 system-ui,sans-serif;" +
+    "color:rgba(255,255,255,.88)}" +
+    ".er-cd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}" +
+    ".er-cd-chip{background:rgba(255,255,255,.12);color:#fff;" +
+    "border:1.5px solid rgba(255,255,255,.4);border-radius:999px;" +
+    "padding:8px 14px;cursor:pointer;font:700 14px/1 system-ui,sans-serif;" +
+    "min-height:40px}" +
+    ".er-cd-chip.on{background:#f59e0b;color:#1c1207;border-color:#f59e0b}" +
+    ".er-cd-chip:focus-visible,.er-cd-btn:focus-visible," +
+    ".er-cd input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-cd-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}" +
+    ".er-cd input{flex:1 1 160px;min-height:48px;border-radius:12px;" +
+    "border:1.5px solid rgba(255,255,255,.4);padding:10px 14px;" +
+    "background:rgba(255,255,255,.95);color:#141a24;" +
+    "font:600 16px/1.4 system-ui,sans-serif}" +
+    ".er-cd label{display:block;font:700 13px/1.4 system-ui,sans-serif;" +
+    "margin-bottom:6px;color:rgba(255,255,255,.9)}" +
+    ".er-cd-field{flex:1 1 160px}.er-cd-field input{width:100%;box-sizing:border-box}" +
+    ".er-cd-btn{background:#f59e0b;color:#1c1207;border:0;border-radius:999px;" +
+    "padding:12px 22px;cursor:pointer;font:800 15px/1 system-ui,sans-serif;" +
+    "min-height:48px}" +
+    ".er-cd-btn.ghost{background:rgba(255,255,255,.14);color:#fff;" +
+    "border:1.5px solid rgba(255,255,255,.45)}" +
+    ".er-cd-err{margin-top:10px;font:700 14px/1.5 system-ui,sans-serif;" +
+    "color:#fecaca}" +
+    ".er-cd-big{display:flex;flex-wrap:wrap;gap:16px;align-items:center;" +
+    "margin-top:10px}" +
+    ".er-cd-days{font:900 64px/1 system-ui,sans-serif;color:#fbbf24}" +
+    ".er-cd-days small{display:block;font:800 15px/1.3 system-ui,sans-serif;" +
+    "color:#fff;margin-top:4px}" +
+    ".er-cd-tiles{display:grid;grid-template-columns:repeat(auto-fit," +
+    "minmax(130px,1fr));gap:10px;margin-top:14px}" +
+    ".er-cd-tile{background:rgba(255,255,255,.12);border-radius:14px;" +
+    "padding:12px 14px;font:600 14px/1.5 system-ui,sans-serif}" +
+    ".er-cd-tile b{display:block;font:800 20px/1.3 system-ui,sans-serif;" +
+    "color:#fbbf24}" +
+    ".er-cd-bar{height:12px;border-radius:999px;margin-top:14px;" +
+    "background:rgba(255,255,255,.18);overflow:hidden}" +
+    ".er-cd-bar i{display:block;height:100%;border-radius:999px;" +
+    "background:linear-gradient(90deg,#f59e0b,#f97316)}" +
+    ".er-cd-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}");
+  var editing = false;
+  function sig() {
+    var st = load();
+    return (en() ? "en" : "hi") + "|" + todayStr() + "|" +
+      (editing ? "edit" : "view") + "|" + JSON.stringify(st || null);
+  }
+  function render(card) {
+    var lang = en() ? "en" : "hi", st = load(), today = todayStr();
+    card.setAttribute("data-sig", sig());
+    card.innerHTML = "";
+    var title = document.createElement("div");
+    title.className = "er-cd-title";
+    title.textContent = lang === "en" ? "⏳ Exam Countdown" :
+      "⏳ परीक्षा उलटी गिनती";
+    card.appendChild(title);
+    if (!st || editing) { renderForm(card, lang, st, today); return; }
+    var left = dayNum(st.date) - dayNum(today);
+    var sub = document.createElement("p"); sub.className = "er-cd-sub";
+    sub.textContent = st.name + " · " + fmtDate(st.date, lang);
+    card.appendChild(sub);
+    var big = document.createElement("div"); big.className = "er-cd-big";
+    var days = document.createElement("div"); days.className = "er-cd-days";
+    if (left > 0) {
+      days.textContent = num(left, lang);
+      var sm = document.createElement("small");
+      sm.textContent = lang === "en" ?
+        (left === 1 ? "day to go" : "days to go") :
+        (left === 1 ? "दिन बाकी" : "दिन बाकी");
+      days.appendChild(sm);
+    } else if (left === 0) {
+      days.textContent = lang === "en" ? "Today!" : "आज ही है!";
+      var sm2 = document.createElement("small");
+      sm2.textContent = lang === "en" ? "All the best 🎯" :
+        "शुभकामनाएँ 🎯";
+      days.appendChild(sm2);
+    } else {
+      days.textContent = lang === "en" ? "Done" : "हो गई";
+      var sm3 = document.createElement("small");
+      sm3.textContent = lang === "en" ?
+        "Set your next exam date" : "अगली परीक्षा की तारीख़ डालें";
+      days.appendChild(sm3);
+    }
+    big.appendChild(days);
+    card.appendChild(big);
+    if (left > 0) {
+      var daily = st.daily || 50;
+      var tiles = document.createElement("div"); tiles.className = "er-cd-tiles";
+      var weeks = Math.floor(left / 7), rem = left % 7;
+      var t1 = document.createElement("div"); t1.className = "er-cd-tile";
+      var b1 = document.createElement("b");
+      b1.textContent = lang === "en" ?
+        weeks + (weeks === 1 ? " week" : " weeks") +
+          (rem ? " " + rem + (rem === 1 ? " day" : " days") : "") :
+        weeks + " सप्ताह" + (rem ? " " + rem + " दिन" : "");
+      t1.appendChild(b1);
+      t1.appendChild(document.createTextNode(lang === "en" ?
+        "time left" : "समय बाकी"));
+      tiles.appendChild(t1);
+      var t2 = document.createElement("div"); t2.className = "er-cd-tile";
+      var b2 = document.createElement("b");
+      b2.textContent = num(daily, lang);
+      t2.appendChild(b2);
+      t2.appendChild(document.createTextNode(lang === "en" ?
+        "questions a day (your target)" : "सवाल रोज़ (आपका लक्ष्य)"));
+      tiles.appendChild(t2);
+      var t3 = document.createElement("div"); t3.className = "er-cd-tile";
+      var b3 = document.createElement("b");
+      b3.textContent = num(daily * left, lang);
+      t3.appendChild(b3);
+      t3.appendChild(document.createTextNode(lang === "en" ?
+        "questions you can still practise" :
+        "सवाल अभी अभ्यास हो सकते हैं"));
+      tiles.appendChild(t3);
+      card.appendChild(tiles);
+      if (st.setOn && dayNum(st.date) > dayNum(st.setOn)) {
+        var total = dayNum(st.date) - dayNum(st.setOn);
+        var done = Math.min(total, Math.max(0, dayNum(today) - dayNum(st.setOn)));
+        var bar = document.createElement("div"); bar.className = "er-cd-bar";
+        bar.setAttribute("role", "progressbar");
+        bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", "100");
+        var pct = Math.round(done * 100 / total);
+        bar.setAttribute("aria-valuenow", String(pct));
+        bar.setAttribute("aria-label", lang === "en" ?
+          "Preparation time used" : "तैयारी का समय बीता");
+        var fill = document.createElement("i");
+        fill.style.width = pct + "%";
+        bar.appendChild(fill);
+        card.appendChild(bar);
+        var note = document.createElement("p"); note.className = "er-cd-sub";
+        note.textContent = lang === "en" ?
+          pct + "% of your preparation time is used — make every day count." :
+          "तैयारी के समय का " + pct + "% बीत गया — हर दिन काम का बनाएँ।";
+        card.appendChild(note);
+      }
+    }
+    var foot = document.createElement("div"); foot.className = "er-cd-foot";
+    var edit = document.createElement("button");
+    edit.type = "button"; edit.className = "er-cd-btn ghost";
+    edit.textContent = lang === "en" ? "✏️ Change" : "✏️ बदलें";
+    edit.addEventListener("click", function () { editing = true; render(card); });
+    foot.appendChild(edit);
+    var share = document.createElement("button");
+    share.type = "button"; share.className = "er-cd-btn";
+    share.textContent = lang === "en" ? "📤 Share" : "📤 साझा करें";
+    share.addEventListener("click", function () {
+      var text = left > 0 ?
+        (en() ? "⏳ " + left + " days left for " + st.name +
+          " — practising daily on ExamRankers (100% Free Right Now) " :
+          "⏳ " + st.name + " में " + left +
+          " दिन बाकी — रोज़ अभ्यास ExamRankers पर (अभी 100% फ्री) ") +
+          "https://examrankers.github.io/" :
+        "ExamRankers https://examrankers.github.io/";
+      if (navigator.share) {
+        navigator.share({ title: "ExamRankers", text: text }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (window.erAnnounce) window.erAnnounce(en() ?
+            "Countdown copied" : "उलटी गिनती कॉपी हो गई");
+        }).catch(function () {});
+      }
+    });
+    foot.appendChild(share);
+    card.appendChild(foot);
+  }
+  function draft() {
+    try { return JSON.parse(sessionStorage.getItem("erCdDraft") || "null") || {}; }
+    catch (e) { return {}; }
+  }
+  function setDraft(d) {
+    try {
+      if (d) sessionStorage.setItem("erCdDraft", JSON.stringify(d));
+      else sessionStorage.removeItem("erCdDraft");
+    } catch (e) {}
+  }
+  function renderForm(card, lang, st, today) {
+    var dr = draft();
+    var sub = document.createElement("p"); sub.className = "er-cd-sub";
+    sub.textContent = lang === "en" ?
+      "Pick your exam and its date — see the days left and your daily plan every time you open this page." :
+      "अपनी परीक्षा और उसकी तारीख़ चुनें — हर बार पेज खोलने पर बचे दिन और रोज़ की योजना दिखेगी।";
+    card.appendChild(sub);
+    var chips = document.createElement("div"); chips.className = "er-cd-chips";
+    var nameInput, dateInput, daily = dr.daily || (st && st.daily) || 50;
+    PRESETS.forEach(function (name) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "er-cd-chip";
+      if ((dr.name || (st && st.name)) === name) c.classList.add("on");
+      c.textContent = name;
+      c.addEventListener("click", function () {
+        nameInput.value = name;
+        var d0 = draft(); d0.name = name; setDraft(d0);
+        chips.querySelectorAll(".er-cd-chip").forEach(function (x) {
+          x.classList.toggle("on", x === c);
+        });
+      });
+      chips.appendChild(c);
+    });
+    card.appendChild(chips);
+    var row = document.createElement("div"); row.className = "er-cd-row";
+    var f1 = document.createElement("div"); f1.className = "er-cd-field";
+    var l1 = document.createElement("label");
+    l1.textContent = lang === "en" ? "Exam name" : "परीक्षा का नाम";
+    nameInput = document.createElement("input");
+    nameInput.type = "text"; nameInput.maxLength = 60;
+    nameInput.placeholder = lang === "en" ? "e.g. SSC CGL" : "जैसे SSC CGL";
+    nameInput.value = dr.name || (st ? st.name : "");
+    nameInput.addEventListener("input", function () {
+      var d1 = draft(); d1.name = nameInput.value; setDraft(d1);
+    });
+    l1.htmlFor = nameInput.id = "er-cd-name";
+    f1.appendChild(l1); f1.appendChild(nameInput);
+    row.appendChild(f1);
+    var f2 = document.createElement("div"); f2.className = "er-cd-field";
+    var l2 = document.createElement("label");
+    l2.textContent = lang === "en" ? "Exam date" : "परीक्षा की तारीख़";
+    dateInput = document.createElement("input");
+    dateInput.type = "date"; dateInput.min = today;
+    dateInput.value = dr.date || (st ? st.date : "");
+    dateInput.addEventListener("change", function () {
+      var d2 = draft(); d2.date = dateInput.value; setDraft(d2);
+    });
+    l2.htmlFor = dateInput.id = "er-cd-date";
+    f2.appendChild(l2); f2.appendChild(dateInput);
+    row.appendChild(f2);
+    card.appendChild(row);
+    var dlabel = document.createElement("p"); dlabel.className = "er-cd-sub";
+    dlabel.textContent = lang === "en" ? "Daily question target:" :
+      "रोज़ कितने सवाल का लक्ष्य?";
+    card.appendChild(dlabel);
+    var dchips = document.createElement("div"); dchips.className = "er-cd-chips";
+    [25, 50, 100, 200].forEach(function (n) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "er-cd-chip" + (n === daily ? " on" : "");
+      c.textContent = String(n);
+      c.setAttribute("data-cd-daily", String(n));
+      c.addEventListener("click", function () {
+        daily = n;
+        var d3 = draft(); d3.daily = n; setDraft(d3);
+        dchips.querySelectorAll(".er-cd-chip").forEach(function (x) {
+          x.classList.toggle("on", x === c);
+        });
+      });
+      dchips.appendChild(c);
+    });
+    card.appendChild(dchips);
+    var err = document.createElement("div"); err.className = "er-cd-err";
+    err.setAttribute("aria-live", "polite");
+    var foot = document.createElement("div"); foot.className = "er-cd-foot";
+    var ok = document.createElement("button");
+    ok.type = "button"; ok.className = "er-cd-btn";
+    ok.textContent = lang === "en" ? "⏳ Start countdown" :
+      "⏳ उलटी गिनती शुरू करें";
+    ok.addEventListener("click", function () {
+      var name = nameInput.value.trim(), date = dateInput.value;
+      if (!name) {
+        err.textContent = lang === "en" ? "Please enter the exam name." :
+          "कृपया परीक्षा का नाम लिखें।";
+        nameInput.focus(); return;
+      }
+      if (!date || dayNum(date) < dayNum(today)) {
+        err.textContent = lang === "en" ?
+          "Please pick today or a future date." :
+          "कृपया आज या आगे की तारीख़ चुनें।";
+        dateInput.focus(); return;
+      }
+      var onChip = dchips.querySelector(".er-cd-chip.on");
+      if (onChip) daily = +onChip.getAttribute("data-cd-daily") || daily;
+      save({ name: name, date: date, daily: daily,
+        setOn: (st && st.setOn && st.date === date) ? st.setOn : today });
+      setDraft(null);
+      editing = false; render(card);
+      if (window.erAnnounce) window.erAnnounce(en() ?
+        "Exam countdown saved" : "परीक्षा उलटी गिनती save हो गई");
+    });
+    foot.appendChild(ok);
+    if (st) {
+      var cancel = document.createElement("button");
+      cancel.type = "button"; cancel.className = "er-cd-btn ghost";
+      cancel.textContent = lang === "en" ? "Cancel" : "रद्द करें";
+      cancel.addEventListener("click", function () {
+        editing = false; render(card);
+      });
+      foot.appendChild(cancel);
+      var remove = document.createElement("button");
+      remove.type = "button"; remove.className = "er-cd-btn ghost";
+      remove.textContent = lang === "en" ? "🗑 Remove" : "🗑 हटाएँ";
+      remove.addEventListener("click", function () {
+        save(null); setDraft(null); editing = false; render(card);
+        if (window.erAnnounce) window.erAnnounce(en() ?
+          "Exam countdown removed" : "परीक्षा उलटी गिनती हट गई");
+      });
+      foot.appendChild(remove);
+    }
+    card.appendChild(err);
+    card.appendChild(foot);
+  }
+  function ensure() {
+    var home = document.querySelector(".tb-home");
+    if (!home) return;
+    var card = home.querySelector(".er-cd");
+    if (card) {
+      if (card.getAttribute("data-sig") !== sig()) render(card);
+      return;
+    }
+    var anchor = home.querySelector(".er-qotd") ||
+      home.querySelector(".er-hero");
+    if (!anchor) return;
+    card = document.createElement("section");
+    card.className = "er-cd";
+    card.setAttribute("aria-label", en() ? "Exam Countdown" :
+      "परीक्षा उलटी गिनती");
+    anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    render(card);
+  }
+  var app = document.getElementById("app");
+  if (app && window.MutationObserver) {
+    new MutationObserver(function () { ensure(); })
+      .observe(app, { childList: true, subtree: true });
+  }
+  ensure();
+  setInterval(ensure, 1000);
+  document.addEventListener("click", function () {
+    setTimeout(ensure, 60);
+  }, true);
+})();
