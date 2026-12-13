@@ -5056,6 +5056,145 @@
         erCenState().quiz = null;
         erCenRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erEnvBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_ENV_TABS = [["divas", "पर्यावरण दिवस", "Environment Days"], ["samjhauta", "समझौते व सम्मेलन", "Agreements & Summits"], ["pradushan", "प्रदूषण व जलवायु", "Pollution & Climate"], ["sanrakshan", "संरक्षण व कानून", "Conservation & Law"]];
+      var ER_ENV = {"divas": [["विश्व पर्यावरण दिवस", "World Environment Day", "5 जून — 1972 के स्टॉकहोम सम्मेलन की याद में", "5 June — marking the 1972 Stockholm Conference"], ["विश्व आर्द्रभूमि दिवस", "World Wetlands Day", "2 फरवरी — 1971 के रामसर समझौते की तिथि", "2 February — date of the 1971 Ramsar Convention"], ["विश्व जल दिवस", "World Water Day", "22 मार्च", "22 March"], ["पृथ्वी दिवस", "Earth Day", "22 अप्रैल", "22 April"], ["अंतरराष्ट्रीय जैव विविधता दिवस", "International Day for Biological Diversity", "22 मई", "22 May"], ["विश्व महासागर दिवस", "World Oceans Day", "8 जून", "8 June"], ["विश्व मरुस्थलीकरण रोकथाम दिवस", "Desertification Day", "17 जून — मरुस्थलीकरण व सूखा रोकथाम दिवस", "17 June — Day to Combat Desertification and Drought"], ["ओज़ोन परत संरक्षण दिवस", "Ozone Layer Day", "16 सितंबर — मॉन्ट्रियल प्रोटोकॉल की याद में", "16 September — marking the Montreal Protocol"], ["विश्व वन्यजीव दिवस", "World Wildlife Day", "3 मार्च", "3 March"], ["अंतरराष्ट्रीय वन दिवस", "International Day of Forests", "21 मार्च", "21 March"], ["विश्व मौसम विज्ञान दिवस", "World Meteorological Day", "23 मार्च", "23 March"], ["अंतरराष्ट्रीय बाघ दिवस", "International Tiger Day", "29 जुलाई", "29 July"], ["विश्व हाथी दिवस", "World Elephant Day", "12 अगस्त", "12 August"], ["विश्व मृदा दिवस", "World Soil Day", "5 दिसंबर", "5 December"], ["राष्ट्रीय प्रदूषण नियंत्रण दिवस", "National Pollution Control Day", "2 दिसंबर — भोपाल गैस त्रासदी की याद में", "2 December — in memory of the Bhopal gas tragedy"]], "samjhauta": [["रामसर समझौता", "Ramsar Convention", "1971, रामसर (ईरान) — आर्द्रभूमियों के संरक्षण के लिए", "1971, Ramsar (Iran) — for wetland conservation"], ["स्टॉकहोम सम्मेलन", "Stockholm Conference", "1972 — पर्यावरण पर पहला विश्व सम्मेलन, UNEP बना", "1972 — first world conference on environment, UNEP created"], ["CITES समझौता", "CITES", "1973, वाशिंगटन — संकटग्रस्त प्रजातियों के व्यापार पर नियंत्रण", "1973, Washington — controls trade in endangered species"], ["मॉन्ट्रियल प्रोटोकॉल", "Montreal Protocol", "1987 — ओज़ोन परत को नुकसान पहुँचाने वाले पदार्थों पर रोक", "1987 — phases out ozone-depleting substances"], ["बेसल समझौता", "Basel Convention", "1989 — खतरनाक अपशिष्ट के सीमा-पार आवागमन पर नियंत्रण", "1989 — controls transboundary movement of hazardous waste"], ["पृथ्वी शिखर सम्मेलन", "Earth Summit", "1992, रियो डी जेनेरो — एजेंडा 21 अपनाया गया", "1992, Rio de Janeiro — Agenda 21 adopted"], ["UNFCCC", "UNFCCC", "1992 — जलवायु परिवर्तन पर संयुक्त राष्ट्र ढाँचा समझौता", "1992 — UN Framework Convention on Climate Change"], ["जैव विविधता समझौता", "Convention on Biological Diversity", "1992, रियो — जैव विविधता संरक्षण के लिए", "1992, Rio — for conservation of biological diversity"], ["क्योटो प्रोटोकॉल", "Kyoto Protocol", "1997 — विकसित देशों पर बाध्यकारी उत्सर्जन कटौती लक्ष्य", "1997 — binding emission cuts for developed countries"], ["पेरिस समझौता", "Paris Agreement", "2015 — ताप वृद्धि 2°C से काफी नीचे रखने का लक्ष्य", "2015 — keep warming well below 2°C"], ["मिनामाता समझौता", "Minamata Convention", "2013 — पारे (मरकरी) के उपयोग पर नियंत्रण", "2013 — controls the use of mercury"], ["किगाली संशोधन", "Kigali Amendment", "2016 — मॉन्ट्रियल प्रोटोकॉल में HFC घटाने का संशोधन", "2016 — amendment to phase down HFCs"], ["UNEP मुख्यालय", "UNEP Headquarters", "नैरोबी, केन्या", "Nairobi, Kenya"], ["IPCC स्थापना", "IPCC Founded", "1988 — WMO और UNEP ने मिलकर बनाई", "1988 — created by WMO and UNEP"], ["सतत विकास लक्ष्य", "Sustainable Development Goals", "2015 में 17 लक्ष्य अपनाए गए, अवधि 2030 तक", "17 goals adopted in 2015, to be met by 2030"]], "pradushan": [["ग्रीनहाउस गैसें", "Greenhouse Gases", "कार्बन डाइऑक्साइड, मीथेन, नाइट्रस ऑक्साइड प्रमुख हैं", "Carbon dioxide, methane and nitrous oxide are the main ones"], ["सबसे अधिक ग्रीनहाउस गैस", "Most Abundant Greenhouse Gas", "जलवाष्प — वायुमंडल में सबसे अधिक मात्रा में", "Water vapour — most abundant in the atmosphere"], ["ओज़ोन परत का स्थान", "Ozone Layer Location", "समताप मंडल (स्ट्रैटोस्फीयर) में पाई जाती है", "Found in the stratosphere"], ["ओज़ोन छिद्र", "Ozone Hole", "अंटार्कटिका के ऊपर सबसे अधिक देखा गया", "Seen most prominently over Antarctica"], ["अम्ल वर्षा का कारण", "Cause of Acid Rain", "सल्फर डाइऑक्साइड और नाइट्रोजन ऑक्साइड गैसें", "Sulphur dioxide and nitrogen oxide gases"], ["AQI का पूरा नाम", "AQI Full Form", "वायु गुणवत्ता सूचकांक (Air Quality Index)", "Air Quality Index"], ["PM2.5", "PM2.5", "2.5 माइक्रोमीटर या उससे छोटे सूक्ष्म कण", "Fine particles of 2.5 micrometres or smaller"], ["यूट्रोफिकेशन", "Eutrophication", "जल में पोषक तत्व बढ़ने से शैवाल की अत्यधिक वृद्धि", "Excess algae growth from nutrient enrichment in water"], ["BOD", "BOD", "जैव रासायनिक ऑक्सीजन माँग — जल प्रदूषण का माप", "Biochemical Oxygen Demand — a measure of water pollution"], ["मिनामाता रोग", "Minamata Disease", "पारे (मरकरी) के प्रदूषण से होने वाला रोग", "Disease caused by mercury pollution"], ["इटाई-इटाई रोग", "Itai-Itai Disease", "कैडमियम प्रदूषण से होने वाला रोग", "Disease caused by cadmium pollution"], ["भोपाल गैस त्रासदी", "Bhopal Gas Tragedy", "1984 — मिथाइल आइसोसाइनेट गैस का रिसाव", "1984 — leak of methyl isocyanate gas"], ["ध्वनि प्रदूषण की इकाई", "Unit of Sound", "डेसीबल (dB) में मापा जाता है", "Measured in decibels (dB)"], ["कार्बन पदचिह्न", "Carbon Footprint", "किसी गतिविधि से कुल ग्रीनहाउस गैस उत्सर्जन का माप", "Measure of total greenhouse gas emissions from an activity"], ["एल नीनो", "El Nino", "प्रशांत महासागर के जल का असामान्य गर्म होना", "Unusual warming of Pacific Ocean waters"]], "sanrakshan": [["पर्यावरण संरक्षण अधिनियम", "Environment Protection Act", "1986 — भोपाल त्रासदी के बाद बना", "1986 — enacted after the Bhopal tragedy"], ["वन्यजीव संरक्षण अधिनियम", "Wildlife Protection Act", "1972 — वन्यजीवों के संरक्षण का कानून", "1972 — law for protection of wildlife"], ["वन संरक्षण अधिनियम", "Forest Conservation Act", "1980 — वनों की कटाई पर नियंत्रण", "1980 — controls diversion of forest land"], ["जल प्रदूषण अधिनियम", "Water Pollution Act", "1974 — जल प्रदूषण रोकथाम व नियंत्रण", "1974 — prevention and control of water pollution"], ["वायु प्रदूषण अधिनियम", "Air Pollution Act", "1981 — वायु प्रदूषण रोकथाम व नियंत्रण", "1981 — prevention and control of air pollution"], ["राष्ट्रीय हरित अधिकरण", "National Green Tribunal", "2010 में स्थापित, मुख्यालय नई दिल्ली", "Established in 2010, headquarters New Delhi"], ["चिपको आंदोलन", "Chipko Movement", "1973, उत्तराखंड — पेड़ों से लिपटकर कटाई रोकी गई", "1973, Uttarakhand — hugging trees to stop felling"], ["प्रोजेक्ट टाइगर", "Project Tiger", "1973 में शुरू — बाघ संरक्षण कार्यक्रम", "Launched in 1973 — tiger conservation programme"], ["प्रोजेक्ट एलिफेंट", "Project Elephant", "1992 में शुरू — हाथी संरक्षण कार्यक्रम", "Launched in 1992 — elephant conservation programme"], ["भारत का पहला राष्ट्रीय उद्यान", "India's First National Park", "जिम कॉर्बेट राष्ट्रीय उद्यान, 1936 में स्थापित", "Jim Corbett National Park, established in 1936"], ["सबसे बड़ा राष्ट्रीय उद्यान", "Largest National Park", "हेमिस राष्ट्रीय उद्यान, लद्दाख", "Hemis National Park, Ladakh"], ["चिल्का झील", "Chilika Lake", "ओडिशा — भारत की सबसे बड़ी तटीय लैगून झील", "Odisha — India's largest coastal lagoon"], ["पश्चिमी घाट", "Western Ghats", "विश्व जैव विविधता हॉटस्पॉटों में से एक", "One of the world's biodiversity hotspots"], ["राष्ट्रीय वन नीति लक्ष्य", "National Forest Policy Target", "देश के 33% भूभाग पर वन व वृक्ष आवरण का लक्ष्य", "Target of 33% forest and tree cover of land area"], ["अनुच्छेद 48A", "Article 48A", "पर्यावरण संरक्षण राज्य के नीति निदेशक तत्वों में है", "Environment protection is in the Directive Principles"]]};
+      function erEnvState() {
+        if (!window.__erEnv) window.__erEnv = { tab: "divas", quiz: null };
+        return window.__erEnv;
+      }
+      function erEnvBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erEnvBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erEnvQuizMake(tab) {
+        var list = ER_ENV[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erEnvQuizHtml() {
+        var st = erEnvState(), qz = st.quiz;
+        if (!qz) {
+          var best = erEnvBest();
+          return '<button type="button" data-env-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-env-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "samjhauta"
+          ? erST("इस समझौते या सम्मेलन का सही विवरण चुनो:", "Choose the correct detail for this agreement or summit:")
+          : st.tab === "pradushan"
+          ? erST("इस प्रदूषण या जलवायु तथ्य का सही विवरण चुनो:", "Choose the correct detail for this pollution or climate fact:")
+          : st.tab === "sanrakshan"
+          ? erST("इस संरक्षण तथ्य का सही विवरण चुनो:", "Choose the correct detail for this conservation fact:")
+          : erST("इस पर्यावरण दिवस की सही तिथि या विवरण चुनो:", "Choose the correct date or detail for this environment day:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-env-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erEnvHtml() {
+        var st = erEnvState();
+        var tabs = ER_ENV_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-env-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_ENV[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-env-card" data-home-extra aria-label="' +
+          erST("🌿 पर्यावरण केंद्र", "Environment Centre") + '">' +
+          "<h2>" + erST("🌿 पर्यावरण केंद्र", "Environment Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में पर्यावरण दिवस, रामसर-क्योटो-पेरिस समझौते और संरक्षण कानून सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Environment days, the Ramsar, Kyoto and Paris agreements and conservation laws are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-env-quiz" style="margin-top:14px">' +
+          erEnvQuizHtml() + "</div></section>";
+      }
+      function erEnvRefresh() {
+        var card = document.getElementById("er-env-card");
+        if (card) card.outerHTML = erEnvHtml();
+      }
+      function erEnvQuizStart() {
+        var st = erEnvState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erEnvQuizMake(st.tab) };
+        erEnvRefresh();
+      }
+      function erEnvQuizAnswer(val) {
+        var st = erEnvState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erEnvBest()) {
+            try {
+              localStorage.setItem("erEnvBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erEnvQuizMake(st.tab);
+        erEnvRefresh();
+      }
+      function erEnvQuizStop() {
+        erEnvState().quiz = null;
+        erEnvRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
