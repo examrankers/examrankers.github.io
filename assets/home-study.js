@@ -4917,6 +4917,145 @@
         erDefState().quiz = null;
         erDefRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erCenBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_CEN_TABS = [["mool", "मूल आँकड़े 2011", "Key Figures 2011"], ["rajya", "राज्य क्रम", "State Rankings"], ["jila", "जिला व नगर", "Districts & Cities"], ["itihas", "इतिहास व व्यवस्था", "History & System"]];
+      var ER_CEN = {"mool": [["कुल जनसंख्या", "Total Population", "121.02 करोड़ — 2011 की जनगणना में गिनी गई", "121.02 crore — counted in Census 2011"], ["दशकीय वृद्धि", "Decadal Growth", "17.64% — 2001 से 2011 के बीच की वृद्धि", "17.64% — growth between 2001 and 2011"], ["जनसंख्या घनत्व", "Population Density", "382 व्यक्ति प्रति वर्ग किमी (2011)", "382 persons per sq km (2011)"], ["लिंगानुपात", "Sex Ratio", "943 — प्रति 1,000 पुरुषों पर महिलाएँ (2011)", "943 — females per 1,000 males (2011)"], ["बाल लिंगानुपात", "Child Sex Ratio", "919 — 0 से 6 वर्ष आयु वर्ग में (2011)", "919 — in the 0 to 6 age group (2011)"], ["साक्षरता दर", "Literacy Rate", "74.04% — 7 वर्ष व उससे अधिक आयु में (2011)", "74.04% — age 7 and above (2011)"], ["पुरुष साक्षरता", "Male Literacy", "82.14% (2011)", "82.14% (2011)"], ["महिला साक्षरता", "Female Literacy", "65.46% (2011)", "65.46% (2011)"], ["ग्रामीण जनसंख्या", "Rural Population", "68.84% — गाँवों में रहने वाली जनसंख्या (2011)", "68.84% — population living in villages (2011)"], ["शहरी जनसंख्या", "Urban Population", "31.16% — नगरों में रहने वाली जनसंख्या (2011)", "31.16% — population living in towns and cities (2011)"], ["जनगणना क्रम", "Census Number", "2011 की जनगणना भारत की 15वीं जनगणना थी", "Census 2011 was India's 15th census"], ["आदर्श वाक्य 2011", "Motto 2011", "हमारी जनगणना, हमारा भविष्य", "Our Census, Our Future"], ["जिले 2011", "Districts 2011", "640 जिलों में जनगणना हुई थी", "The census covered 640 districts"], ["गाँव 2011", "Villages 2011", "6 लाख से अधिक गाँव गिने गए", "More than 6 lakh villages were counted"], ["विश्व में हिस्सा", "Share of World", "विश्व जनसंख्या का लगभग 17.5% भारत में (2011)", "About 17.5% of world population lived in India (2011)"]], "rajya": [["सबसे अधिक जनसंख्या", "Most Populous State", "उत्तर प्रदेश — लगभग 19.98 करोड़ (2011)", "Uttar Pradesh — about 19.98 crore (2011)"], ["सबसे कम जनसंख्या", "Least Populous State", "सिक्किम — लगभग 6.11 लाख (2011)", "Sikkim — about 6.11 lakh (2011)"], ["दूसरा स्थान जनसंख्या", "Second in Population", "महाराष्ट्र — लगभग 11.24 करोड़ (2011)", "Maharashtra — about 11.24 crore (2011)"], ["तीसरा स्थान जनसंख्या", "Third in Population", "बिहार — लगभग 10.41 करोड़ (2011)", "Bihar — about 10.41 crore (2011)"], ["सर्वाधिक घनत्व राज्य", "Densest State", "बिहार — 1,106 व्यक्ति प्रति वर्ग किमी (2011)", "Bihar — 1,106 persons per sq km (2011)"], ["न्यूनतम घनत्व राज्य", "Least Dense State", "अरुणाचल प्रदेश — 17 व्यक्ति प्रति वर्ग किमी (2011)", "Arunachal Pradesh — 17 persons per sq km (2011)"], ["सर्वाधिक लिंगानुपात", "Highest Sex Ratio", "केरल — 1,084 (2011)", "Kerala — 1,084 (2011)"], ["न्यूनतम लिंगानुपात राज्य", "Lowest Sex Ratio (State)", "हरियाणा — 879 (2011)", "Haryana — 879 (2011)"], ["सर्वाधिक साक्षरता", "Highest Literacy", "केरल — 94% (2011)", "Kerala — 94% (2011)"], ["न्यूनतम साक्षरता", "Lowest Literacy", "बिहार — 61.8% (2011)", "Bihar — 61.8% (2011)"], ["दिल्ली घनत्व", "Delhi Density", "11,320 व्यक्ति प्रति वर्ग किमी — सभी राज्यों व केंद्रशासित प्रदेशों में सर्वाधिक (2011)", "11,320 persons per sq km — highest among all States and UTs (2011)"], ["सर्वाधिक शहरी राज्य", "Most Urbanised State", "गोवा — 62.17% शहरी जनसंख्या (2011)", "Goa — 62.17% urban population (2011)"], ["न्यूनतम शहरी राज्य", "Least Urbanised State", "हिमाचल प्रदेश — लगभग 10% शहरी जनसंख्या (2011)", "Himachal Pradesh — about 10% urban population (2011)"], ["ऋणात्मक वृद्धि राज्य", "Negative Growth State", "नागालैंड — 2001 से 2011 में जनसंख्या घटी", "Nagaland — population declined between 2001 and 2011"], ["सर्वाधिक वृद्धि राज्य", "Highest Growth State", "मेघालय — 27.95% दशकीय वृद्धि (2011)", "Meghalaya — 27.95% decadal growth (2011)"]], "jila": [["सर्वाधिक जनसंख्या जिला", "Most Populous District", "ठाणे, महाराष्ट्र — लगभग 1.10 करोड़ (2011)", "Thane, Maharashtra — about 1.10 crore (2011)"], ["न्यूनतम जनसंख्या जिला", "Least Populous District", "दिबांग घाटी, अरुणाचल प्रदेश (2011)", "Dibang Valley, Arunachal Pradesh (2011)"], ["सबसे बड़ा जिला क्षेत्रफल", "Largest District by Area", "कच्छ, गुजरात", "Kachchh, Gujarat"], ["सर्वाधिक लिंगानुपात जिला", "Highest Sex Ratio District", "माहे, पुडुचेरी — 1,176 (2011)", "Mahe, Puducherry — 1,176 (2011)"], ["सर्वाधिक घनत्व जिला", "Densest District", "उत्तर-पूर्वी दिल्ली (2011)", "North East Delhi (2011)"], ["सर्वाधिक जनसंख्या नगर", "Most Populous City", "मुंबई — नगर सीमा में सबसे अधिक जनसंख्या (2011)", "Mumbai — highest population within city limits (2011)"], ["दूसरा नगर", "Second City", "दिल्ली — नगर जनसंख्या में दूसरा स्थान (2011)", "Delhi — second in city population (2011)"], ["तीसरा नगर", "Third City", "बेंगलुरु — नगर जनसंख्या में तीसरा स्थान (2011)", "Bengaluru — third in city population (2011)"], ["मेगा सिटी", "Mega Cities", "2011 में 10 लाख से अधिक जनसंख्या वाले 53 नगर थे", "In 2011 there were 53 cities with over 10 lakh population"], ["सर्वाधिक साक्षर जिला", "Most Literate District", "सेरछिप, मिज़ोरम (2011)", "Serchhip, Mizoram (2011)"], ["न्यूनतम साक्षर जिला", "Least Literate District", "अलीराजपुर, मध्य प्रदेश (2011)", "Alirajpur, Madhya Pradesh (2011)"], ["उत्तर 24 परगना", "North 24 Parganas", "पश्चिम बंगाल — जनसंख्या में दूसरा बड़ा जिला (2011)", "West Bengal — second most populous district (2011)"], ["सर्वाधिक अनुसूचित जनजाति", "Highest ST Share", "मिज़ोरम — जनसंख्या में अनुसूचित जनजाति का हिस्सा सबसे अधिक", "Mizoram — highest share of Scheduled Tribes in population"], ["सर्वाधिक अनुसूचित जाति", "Highest SC Share", "पंजाब — जनसंख्या में अनुसूचित जाति का हिस्सा सबसे अधिक", "Punjab — highest share of Scheduled Castes in population"], ["सर्वाधिक ईसाई हिस्सा", "Highest Christian Share", "नागालैंड — जनसंख्या में ईसाइयों का प्रतिशत सबसे अधिक", "Nagaland — highest percentage of Christians in population"]], "itihas": [["पहली जनगणना", "First Census", "1872 — लॉर्ड मेयो के समय पहली जनगणना हुई", "1872 — first census held under Lord Mayo"], ["नियमित जनगणना", "Regular Census", "1881 — लॉर्ड रिपन के समय से हर 10 वर्ष में नियमित", "1881 — regular every 10 years from Lord Ripon's time"], ["जनगणना अधिनियम", "Census Act", "1948 — जनगणना का कानूनी आधार", "1948 — legal basis of the census"], ["महालेखा पंजीयक", "Registrar General", "भारत के महालेखा पंजीयक व जनगणना आयुक्त जनगणना कराते हैं", "Registrar General and Census Commissioner conducts the census"], ["गृह मंत्रालय", "Home Ministry", "जनगणना गृह मंत्रालय के अधीन होती है", "The census is conducted under the Ministry of Home Affairs"], ["संविधान सूची", "Constitution List", "जनगणना संघ सूची का विषय है", "Census is a subject of the Union List"], ["दो चरण 2011", "Two Phases 2011", "मकान सूचीकरण और जनसंख्या गणना — दो चरणों में हुई", "House listing and population enumeration — done in two phases"], ["संदर्भ तिथि", "Reference Date", "1 मार्च 2011 की मध्यरात्रि संदर्भ समय था", "Midnight of 1 March 2011 was the reference time"], ["1931 की विशेषता", "1931 Special", "जाति आधारित गणना अंतिम बार 1931 में हुई थी", "Caste-based enumeration was last done in 1931"], ["2021 जनगणना", "Census 2021", "कोरोना महामारी के कारण स्थगित हुई", "Postponed due to the Corona pandemic"], ["साक्षर की परिभाषा", "Definition of Literate", "7 वर्ष व अधिक आयु का व्यक्ति जो पढ़-लिख सके", "A person aged 7 or above who can read and write"], ["लिंगानुपात परिभाषा", "Sex Ratio Definition", "प्रति 1,000 पुरुषों पर महिलाओं की संख्या", "Number of females per 1,000 males"], ["घनत्व परिभाषा", "Density Definition", "प्रति वर्ग किमी क्षेत्र में रहने वाले व्यक्तियों की संख्या", "Number of persons living per sq km of area"], ["हिंदी भाषी", "Hindi Speakers", "43.63% — सबसे अधिक बोली जाने वाली भाषा हिंदी (2011)", "43.63% — Hindi is the most spoken language (2011)"], ["हिंदू जनसंख्या", "Hindu Population", "79.8% — सबसे बड़ा धार्मिक समूह (2011)", "79.8% — largest religious group (2011)"]]};
+      function erCenState() {
+        if (!window.__erCen) window.__erCen = { tab: "mool", quiz: null };
+        return window.__erCen;
+      }
+      function erCenBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erCenBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erCenQuizMake(tab) {
+        var list = ER_CEN[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erCenQuizHtml() {
+        var st = erCenState(), qz = st.quiz;
+        if (!qz) {
+          var best = erCenBest();
+          return '<button type="button" data-cen-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-cen-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "rajya"
+          ? erST("इस राज्य क्रम का सही तथ्य चुनो:", "Choose the correct fact about this state ranking:")
+          : st.tab === "jila"
+          ? erST("इस जिला या नगर तथ्य का सही विवरण चुनो:", "Choose the correct detail for this district or city fact:")
+          : st.tab === "itihas"
+          ? erST("इस जनगणना इतिहास तथ्य का सही विवरण चुनो:", "Choose the correct detail for this census history fact:")
+          : erST("इस मूल आँकड़े का सही विवरण चुनो:", "Choose the correct detail for this key figure:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-cen-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erCenHtml() {
+        var st = erCenState();
+        var tabs = ER_CEN_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-cen-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_CEN[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-cen-card" data-home-extra aria-label="' +
+          erST("👥 जनगणना केंद्र", "Census Centre") + '">' +
+          "<h2>" + erST("👥 जनगणना केंद्र", "Census Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में जनगणना 2011 के आँकड़े — जनसंख्या, घनत्व, लिंगानुपात, साक्षरता — सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Census 2011 figures — population, density, sex ratio, literacy — are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-cen-quiz" style="margin-top:14px">' +
+          erCenQuizHtml() + "</div></section>";
+      }
+      function erCenRefresh() {
+        var card = document.getElementById("er-cen-card");
+        if (card) card.outerHTML = erCenHtml();
+      }
+      function erCenQuizStart() {
+        var st = erCenState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erCenQuizMake(st.tab) };
+        erCenRefresh();
+      }
+      function erCenQuizAnswer(val) {
+        var st = erCenState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erCenBest()) {
+            try {
+              localStorage.setItem("erCenBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erCenQuizMake(st.tab);
+        erCenRefresh();
+      }
+      function erCenQuizStop() {
+        erCenState().quiz = null;
+        erCenRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
