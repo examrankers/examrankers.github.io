@@ -495,7 +495,7 @@
           slot.outerHTML = erStudyHtml([
             ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + erReminderHtml() + erExamKitHtml() + dailyQuizHtml()],
             ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + erBadgesHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml() /* Mistake Notebook keval My Study mein dikhta hai — homepage par home-search use chhupa deta hai (13 Dec 2026) */],
-            ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + erTimetableHtml() + erTablesHtml() + erFormulaHtml() + erIdiomHtml() + erSynHtml() + erSsHtml() + erUpHtml() + erChemHtml() + erPhysHtml() + erBioHtml() + erGeoHtml() + erHistHtml() + erPolHtml() + erEcoHtml() + practiceHubHtml()]
+            ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + erTimetableHtml() + erTablesHtml() + erFormulaHtml() + erIdiomHtml() + erSynHtml() + erSsHtml() + erUpHtml() + erChemHtml() + erPhysHtml() + erBioHtml() + erGeoHtml() + erHistHtml() + erPolHtml() + erEcoHtml() + erSportHtml() + practiceHubHtml()]
           ]);
           /* Mistake Notebook homepage par nahi (13 Dec 2026):
              card pehle se chhupa hai; samooh mein aur kuch na
@@ -2439,7 +2439,7 @@
          pehle ka data leak nahi hota. */
       var ER_PERSONAL_KEYS = ["test-book-attempts-v1", "test-book-progress-v1",
         "erBookmarks", "erMistakes", "erGoal", "erFavTests", "erFocus", "erDaily",
-        "erNightMode", "erQFont", "erCustomCfg", "erSyllabus", "erPlan", "erNotesDone", "erVocabDone", "erReminder", "erExamKit", "erTimetable", "erTablesBest", "erFormulaBest", "erIdiomBest", "erSynBest", "erSandhiBest", "erUpsargBest", "erChemBest", "erPhysBest", "erBioBest", "erGeoBest", "erHistBest", "erPolBest", "erEcoBest", "erDrillBest", "erDrillHist", "erTypeBest", "erTypeHist", "erReasonBest", "erReasonHist", "erMathBest", "erMathHist", "erGramBest", "erGramHist", "erCompBest", "erCompHist", "erGkBest", "erGkHist", "erSciBest", "erSciHist", "erHinBest", "erHinHist", "erDiBest", "erDiHist", "erQsSaved", "erQsRecent", "erDiag", "erDiagCfg", "erUiLang", "erUiLangAsked", "erInstallDismissed"];
+        "erNightMode", "erQFont", "erCustomCfg", "erSyllabus", "erPlan", "erNotesDone", "erVocabDone", "erReminder", "erExamKit", "erTimetable", "erTablesBest", "erFormulaBest", "erIdiomBest", "erSynBest", "erSandhiBest", "erUpsargBest", "erChemBest", "erPhysBest", "erBioBest", "erGeoBest", "erHistBest", "erPolBest", "erEcoBest", "erSportBest", "erDrillBest", "erDrillHist", "erTypeBest", "erTypeHist", "erReasonBest", "erReasonHist", "erMathBest", "erMathHist", "erGramBest", "erGramHist", "erCompBest", "erCompHist", "erGkBest", "erGkHist", "erSciBest", "erSciHist", "erHinBest", "erHinHist", "erDiBest", "erDiHist", "erQsSaved", "erQsRecent", "erDiag", "erDiagCfg", "erUiLang", "erUiLangAsked", "erInstallDismissed"];
       /* Pragati ki prati (11 Dec 2026): saari pragati sirf isi browser
          me hai — ek file me sahej lo, dusre device par wapas la lo.
          Profile/email prati me nahi jata. */

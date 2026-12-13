@@ -1086,6 +1086,28 @@
             typeof erEcoQuizStop === "function") {
           erEcoQuizStop(); return;
         }
+        var sportTab = t.closest("[data-sport-tab]");
+        if (sportTab && !sportTab.disabled &&
+            typeof erSportState === "function") {
+          erSportState().tab = sportTab.getAttribute("data-sport-tab");
+          erSportState().quiz = null;
+          erSportRefresh(); return;
+        }
+        var sportStart = t.closest("[data-sport-quiz-start]");
+        if (sportStart && !sportStart.disabled &&
+            typeof erSportQuizStart === "function") {
+          erSportQuizStart(); return;
+        }
+        var sportOpt = t.closest("[data-sport-opt]");
+        if (sportOpt && !sportOpt.disabled &&
+            typeof erSportQuizAnswer === "function") {
+          erSportQuizAnswer(sportOpt.getAttribute("data-sport-opt")); return;
+        }
+        var sportStop = t.closest("[data-sport-quiz-stop]");
+        if (sportStop && !sportStop.disabled &&
+            typeof erSportQuizStop === "function") {
+          erSportQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

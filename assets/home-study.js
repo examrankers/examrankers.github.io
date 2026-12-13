@@ -3381,6 +3381,146 @@
         erEcoState().quiz = null;
         erEcoRefresh();
       }
+      /* Khel kendra (14 Dec 2026): SSC / RRB general
+         awareness mein trophy-cup, stadium-shahar, bade
+         aayojan ke pehle varsh aur khel shabd seedhe
+         poochhe jate hain (research: kai sources) — 60
+         maanak tathya 4 samoohon mein + chhipaakar abhyaas
+         (streak, best erSportBest mein). Badalte vijeta /
+         record nahi diye gaye. Kisi site se copy nahi.
+         English mode mein angrezi naam, Hindi leak nahi. */
+      var ER_SPORT_TABS = [["trophy", "ट्रॉफी व कप", "Trophies & Cups"], ["stadium", "स्टेडियम व शहर", "Stadiums & Cities"], ["event", "आयोजन व पहला वर्ष", "Events & First Year"], ["term", "शब्द व अर्थ", "Terms & Meanings"]];
+      var ER_SPORT = {"trophy": [["रणजी ट्रॉफी", "Ranji Trophy", "भारत की घरेलू प्रथम श्रेणी क्रिकेट", "India's domestic first-class cricket"], ["दुरंड कप", "Durand Cup", "एशिया का सबसे पुराना फुटबॉल टूर्नामेंट", "Asia's oldest football tournament"], ["संतोष ट्रॉफी", "Santosh Trophy", "भारत की राष्ट्रीय फुटबॉल चैंपियनशिप", "India's national football championship"], ["थॉमस कप", "Thomas Cup", "पुरुष बैडमिंटन विश्व टीम चैंपियनशिप", "Men's badminton world team championship"], ["उबर कप", "Uber Cup", "महिला बैडमिंटन विश्व टीम चैंपियनशिप", "Women's badminton world team championship"], ["सुदिरमन कप", "Sudirman Cup", "मिश्रित बैडमिंटन विश्व टीम चैंपियनशिप", "Mixed badminton world team championship"], ["डेविस कप", "Davis Cup", "पुरुष टेनिस विश्व टीम प्रतियोगिता", "Men's tennis world team competition"], ["बिली जीन किंग कप", "Billie Jean King Cup", "महिला टेनिस विश्व टीम प्रतियोगिता", "Women's tennis world team competition"], ["बीटन कप", "Beighton Cup", "भारत का सबसे पुराना हॉकी टूर्नामेंट", "India's oldest hockey tournament"], ["एज़रा कप", "Ezra Cup", "दुनिया का सबसे पुराना पोलो टूर्नामेंट", "World's oldest polo tournament"], ["दुलीप ट्रॉफी", "Duleep Trophy", "क्षेत्रीय टीमों की प्रथम श्रेणी क्रिकेट", "First-class cricket of zonal teams"], ["ईरानी कप", "Irani Cup", "रणजी विजेता बनाम शेष भारत", "Ranji winners versus Rest of India"], ["विजय हज़ारे ट्रॉफी", "Vijay Hazare Trophy", "घरेलू 50 ओवर क्रिकेट", "Domestic 50-over cricket"], ["सैयद मुश्ताक़ अली ट्रॉफी", "Syed Mushtaq Ali Trophy", "घरेलू T20 क्रिकेट", "Domestic T20 cricket"], ["सुब्रतो कप", "Subroto Cup", "अंतर-विद्यालय फुटबॉल टूर्नामेंट", "Inter-school football tournament"]], "stadium": [["ईडन गार्डन्स", "Eden Gardens", "कोलकाता", "Kolkata"], ["वानखेड़े स्टेडियम", "Wankhede Stadium", "मुंबई", "Mumbai"], ["एम. चिन्नास्वामी स्टेडियम", "M. Chinnaswamy Stadium", "बेंगलुरु", "Bengaluru"], ["एम. ए. चिदंबरम स्टेडियम", "M. A. Chidambaram Stadium", "चेन्नई", "Chennai"], ["अरुण जेटली स्टेडियम", "Arun Jaitley Stadium", "नई दिल्ली", "New Delhi"], ["नरेंद्र मोदी स्टेडियम", "Narendra Modi Stadium", "अहमदाबाद", "Ahmedabad"], ["राजीव गांधी स्टेडियम", "Rajiv Gandhi Stadium", "हैदराबाद", "Hyderabad"], ["एकाना स्टेडियम", "Ekana Stadium", "लखनऊ", "Lucknow"], ["होलकर स्टेडियम", "Holkar Stadium", "इंदौर", "Indore"], ["सवाई मानसिंह स्टेडियम", "Sawai Mansingh Stadium", "जयपुर", "Jaipur"], ["ग्रीन पार्क", "Green Park", "कानपुर", "Kanpur"], ["बाराबती स्टेडियम", "Barabati Stadium", "कटक", "Cuttack"], ["बरसापारा स्टेडियम", "Barsapara Stadium", "गुवाहाटी", "Guwahati"], ["HPCA स्टेडियम", "HPCA Stadium", "धर्मशाला", "Dharamshala"], ["JSCA स्टेडियम", "JSCA Stadium", "रांची", "Ranchi"]], "event": [["विंबलडन", "Wimbledon", "1877 में शुरू", "Began in 1877"], ["US ओपन (टेनिस)", "US Open (Tennis)", "1881 में शुरू", "Began in 1881"], ["फ्रेंच ओपन", "French Open", "1891 में शुरू", "Began in 1891"], ["आधुनिक ओलंपिक", "Modern Olympics", "1896 में शुरू", "Began in 1896"], ["टूर डी फ्रांस", "Tour de France", "1903 में शुरू", "Began in 1903"], ["ऑस्ट्रेलियन ओपन", "Australian Open", "1905 में शुरू", "Began in 1905"], ["शतरंज ओलंपियाड", "Chess Olympiad", "1927 में शुरू", "Began in 1927"], ["FIFA विश्व कप", "FIFA World Cup", "1930 में शुरू", "Began in 1930"], ["मास्टर्स (गोल्फ़)", "Masters (Golf)", "1934 में शुरू", "Began in 1934"], ["एशियाई खेल", "Asian Games", "1951 में शुरू", "Began in 1951"], ["पैरालंपिक खेल", "Paralympic Games", "1960 में शुरू", "Began in 1960"], ["सुपर बाउल", "Super Bowl", "1967 में शुरू", "Began in 1967"], ["हॉकी विश्व कप", "Hockey World Cup", "1971 में शुरू", "Began in 1971"], ["क्रिकेट विश्व कप", "Cricket World Cup", "1975 में शुरू", "Began in 1975"], ["युवा ओलंपिक", "Youth Olympic Games", "2010 में शुरू", "Began in 2010"]], "term": [["यॉर्कर", "Yorker", "बल्लेबाज़ के पैर के पास टप्पा खाने वाली गेंद", "Ball pitching near the batter's feet"], ["गुगली", "Googly", "लेग-स्पिनर की धोखा देने वाली गेंद", "Deceptive ball by a leg-spinner"], ["हैट्रिक", "Hat-trick", "लगातार तीन बार सफलता", "Success three times in a row"], ["चेकमेट", "Checkmate", "राजा का बचाव असंभव, शतरंज समाप्त", "King cannot escape; chess game ends"], ["नॉकआउट", "Knockout", "मुक्केबाज़ का गिरकर समय पर उठ न पाना", "Boxer falls and cannot rise in time"], ["पेनल्टी कॉर्नर", "Penalty Corner", "हॉकी में गोल के सामने विशेष अवसर", "Special scoring chance in hockey"], ["ड्रिबल", "Dribble", "गेंद को नियंत्रण में आगे बढ़ाना", "Moving the ball forward under control"], ["स्मैश", "Smash", "ज़ोरदार नीचे की ओर प्रहार", "Powerful downward shot"], ["ड्यूस", "Deuce", "टेनिस में 40-40 का स्कोर", "A 40-40 score in tennis"], ["बर्डी", "Birdie", "गोल्फ़ में पार से एक स्ट्रोक कम", "One stroke under par in golf"], ["ऑफसाइड", "Offside", "फुटबॉल में नियम-विरुद्ध आगे की स्थिति", "Illegally advanced position in football"], ["स्लैम डंक", "Slam Dunk", "बास्केटबॉल में ज़ोर से गेंद डालना", "Forcefully putting the ball through the hoop"], ["लोना", "Lona", "कबड्डी में पूरी टीम आउट करने का बोनस", "Bonus for getting the whole kabaddi team out"], ["बुली", "Bully", "हॉकी में खेल फिर शुरू करने का तरीका", "Way to restart play in hockey"], ["टाई-ब्रेकर", "Tie-breaker", "बराबरी तोड़ने का निर्णायक खेल", "Deciding play to break a tie"]]};
+      function erSportState() {
+        if (!window.__erSport) window.__erSport = { tab: "trophy", quiz: null };
+        return window.__erSport;
+      }
+      function erSportBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSportBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erSportQuizMake(tab) {
+        var list = ER_SPORT[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erSportQuizHtml() {
+        var st = erSportState(), qz = st.quiz;
+        if (!qz) {
+          var best = erSportBest();
+          return '<button type="button" data-sport-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-sport-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "stadium"
+          ? erST("यह स्टेडियम किस शहर में है?", "Which city is this stadium in?")
+          : st.tab === "event"
+          ? erST("यह आयोजन कब शुरू हुआ?", "When did this event begin?")
+          : st.tab === "term"
+          ? erST("इस शब्द का अर्थ चुनो:", "Choose the meaning of this term:")
+          : erST("इस ट्रॉफी से जुड़ा खेल चुनो:", "Choose what this trophy is for:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-sport-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erSportHtml() {
+        var st = erSportState();
+        var tabs = ER_SPORT_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-sport-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_SPORT[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-sport-card" data-home-extra aria-label="' +
+          erST("🏆 खेल केंद्र", "Sports Centre") + '">' +
+          "<h2>" + erST("🏆 खेल केंद्र", "Sports Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में ट्रॉफी, स्टेडियम, बड़े आयोजन और खेल शब्द सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Trophies, stadiums, major events and sports terms are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-sport-quiz" style="margin-top:14px">' +
+          erSportQuizHtml() + "</div></section>";
+      }
+      function erSportRefresh() {
+        var card = document.getElementById("er-sport-card");
+        if (card) card.outerHTML = erSportHtml();
+      }
+      function erSportQuizStart() {
+        var st = erSportState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erSportQuizMake(st.tab) };
+        erSportRefresh();
+      }
+      function erSportQuizAnswer(val) {
+        var st = erSportState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erSportBest()) {
+            try {
+              localStorage.setItem("erSportBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erSportQuizMake(st.tab);
+        erSportRefresh();
+      }
+      function erSportQuizStop() {
+        erSportState().quiz = null;
+        erSportRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
