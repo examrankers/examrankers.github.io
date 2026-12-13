@@ -1793,3 +1793,26 @@ h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.1
 .player-page[data-night="1"] .modal-foot{background:#111c44;border-top-color:#24365e}
 .player-page[data-night="1"] .q-prog{background:#24365e}
 @media(prefers-reduced-motion:reduce){.cat-card,.series-card,.er-cat-card,.btn,.side-item,.opt,.opt-row{transition:none}.cat-card:hover,.series-card:hover,.er-cat-card:hover,.side-item:hover{transform:none}}
+
+/* ===== Mobile research (13 Dec 2026): "mobile wale ke liye research karo, detailed mein" =====
+   Seekha: tap target kam se kam 44px (Apple/WCAG), primary 48px (Material);
+   input font 16px se kam ho to iPhone zoom kar deta hai; primary button
+   neeche thumb zone mein; bottom nav 5 se zyada nahi; body font 16px,
+   line-height 1.5; sheet neeche se, gol upar kinare. */
+@media(max-width:760px){
+  button,[role="button"],select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  input,select,textarea{font-size:16px!important}
+  .btn{min-height:48px}
+  .btn-sm{min-height:44px}
+  .er-cta-primary,.er-cta-secondary{min-height:52px}
+  .er-hero-pop button{min-height:44px;padding:8px 16px}
+  .er-cat-pill,.er-sec-chip,.er-year-chip{min-height:44px;padding:9px 15px}
+  .side-item{min-height:48px;font-size:15px}
+  .er-mnav-btn{min-height:56px}
+  .cat-card,.series-card,.er-cat-card{padding:16px}
+  .modal-overlay{align-items:flex-end;padding:0}
+  .modal-card{border-radius:22px 22px 0 0;max-height:92dvh}
+  .er-login-card{border-radius:22px 22px 0 0}
+  main.wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  body.player main.wrap,body.instr main.wrap{padding-bottom:18px}
+}
