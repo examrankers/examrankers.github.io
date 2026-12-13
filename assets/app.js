@@ -2681,7 +2681,6 @@
           '</div>' +
           '<div class="side-group"><p class="side-label">TESTS</p>' +
             '<button class="side-item" type="button" data-side="series" id="side-series">' + SHELL_ICONS.grid + '<span>Test Series</span><span class="side-count num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</span></button>' +
-            '<button class="side-item" type="button" data-side="papers" id="side-papers">' + SHELL_ICONS.file + '<span>Previous Year Papers</span><span class="side-count num">' + (CATEGORIES.length ? erPyqCount() : "\u2026") + '</span></button>' +
             '<button class="side-item" type="button" data-side="results" id="side-results">' + SHELL_ICONS.chart + '<span>Attempted Tests</span></button>' +
           '</div>' +
           '<div class="side-group"><p class="side-label">MISCELLANEOUS</p>' +

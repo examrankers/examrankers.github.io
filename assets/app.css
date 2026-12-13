@@ -1650,3 +1650,28 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
   .er-login-btn{min-height:44px!important}
   footer a[href*="privacy"],a[href$="privacy.html"]{display:inline-block;padding:10px 4px}
 }
+
+/* ===== Sidebar decorate (13 Dec 2026) =====
+   Gehra navy-baingani gradient, narangi active nishaan, icon chip,
+   saaf spacing, logo ke rang. Sirf sajawat, layout waisa hi. */
+.sidebar{background:linear-gradient(180deg,#0b1230 0%,#141b45 46%,#1d1650 100%)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.07),8px 0 28px rgba(8,12,40,.18);scrollbar-width:thin;scrollbar-color:rgba(255,145,40,.55) transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,145,40,.5);border-radius:99px}
+.side-brand{border-bottom:1px solid rgba(255,255,255,.09)}
+.sidebar .brand-mark{box-shadow:0 6px 18px rgba(255,122,26,.35),0 0 0 1px rgba(255,255,255,.14)}
+.sidebar .brand-text span{color:#ffb066!important;letter-spacing:.14em;text-transform:uppercase}
+.side-label{color:#8f9bd8!important;letter-spacing:.16em}
+.side-label::after{content:"";display:block;height:1px;margin-top:6px;background:linear-gradient(90deg,rgba(255,145,40,.55),rgba(255,255,255,0))}
+.side-item{position:relative;border:1px solid transparent;color:#dbe1f5!important}
+.side-item svg{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:5px;box-sizing:content-box;color:#aeb9e8!important;transition:all .18s ease}
+.side-item:hover{background:linear-gradient(90deg,rgba(124,92,255,.22),rgba(255,255,255,.05))!important;border-color:rgba(255,255,255,.1);color:#fff!important}
+.side-item:hover svg{background:rgba(255,145,40,.18);border-color:rgba(255,145,40,.45);color:#ffb066!important}
+.side-item.active{background:linear-gradient(90deg,rgba(255,122,26,.30),rgba(124,92,255,.20))!important;border-color:rgba(255,145,40,.45);color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.side-item.active::before{content:"";position:absolute;left:-12px;top:20%;height:60%;width:4px;border-radius:0 4px 4px 0;background:#ff8a1e;box-shadow:0 0 12px rgba(255,138,30,.8)}
+.side-item.active svg{background:#ff8a1e;border-color:#ff8a1e;color:#fff!important}
+.side-count{background:rgba(255,145,40,.16)!important;border-color:rgba(255,145,40,.4)!important;color:#ffcf9e!important}
+.side-sub{border-left:1px solid rgba(255,145,40,.35)!important}
+.side-stats{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(124,92,255,.12))!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.side-free{color:#ffb066!important}
+@media(max-width:1023px){.sidebar{box-shadow:18px 0 44px rgba(8,12,40,.45)}}
+@media(prefers-reduced-motion:reduce){.side-item svg{transition:none}}
