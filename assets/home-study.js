@@ -2824,6 +2824,145 @@
         erBioState().quiz = null;
         erBioRefresh();
       }
+      /* Bhugol kendra (14 Dec 2026): SSC / RRB general
+         awareness mein nadi-udgam, bandh-nadi, jheel aur
+         darre seedhe poochhe jate hain (research: kai
+         sources) — 60 maanak tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best erGeoBest mein).
+         Kisi site se copy nahi. English mode mein angrezi
+         naam, Hindi leak nahi. */
+      var ER_GEO_TABS = [["riv", "नदी व उद्गम", "Rivers & Origins"], ["dam", "बाँध व नदी", "Dams & Rivers"], ["lake", "झील व स्थान", "Lakes & Places"], ["pass", "दर्रे व क्षेत्र", "Passes & Regions"]];
+      var ER_GEO = {"riv": [["गंगा", "Ganga", "गंगोत्री हिमनद (भागीरथी)", "Gangotri glacier (Bhagirathi)"], ["यमुना", "Yamuna", "यमुनोत्री हिमनद", "Yamunotri glacier"], ["ब्रह्मपुत्र", "Brahmaputra", "तिब्बत, मानसरोवर के पूर्व", "Tibet, east of Lake Mansarovar"], ["सिंधु", "Indus", "तिब्बत, मानसरोवर के पास", "Tibet, near Lake Mansarovar"], ["सतलुज", "Sutlej", "राकस झील, तिब्बत", "Rakas Lake, Tibet"], ["ब्यास", "Beas", "ब्यास कुंड, रोहतांग दर्रा", "Beas Kund, Rohtang Pass"], ["चेनाब", "Chenab", "बारालाचा ला (चंद्रा-भागा)", "Baralacha La (Chandra-Bhaga)"], ["झेलम", "Jhelum", "वेरीनाग झरना", "Verinag spring"], ["रावी", "Ravi", "कुल्लू पहाड़ियाँ, हिमाचल", "Kullu hills, Himachal Pradesh"], ["नर्मदा", "Narmada", "अमरकंटक पठार", "Amarkantak plateau"], ["ताप्ती", "Tapi", "मुलताई, सतपुड़ा", "Multai, Satpura range"], ["गोदावरी", "Godavari", "त्र्यंबकेश्वर, नाशिक", "Trimbakeshwar, Nashik"], ["कृष्णा", "Krishna", "महाबलेश्वर", "Mahabaleshwar"], ["कावेरी", "Kaveri", "तलकावेरी, कोडगु", "Talacauvery, Kodagu"], ["महानदी", "Mahanadi", "सिहावा, दंडकारण्य", "Sihawa, Dandakaranya"]], "dam": [["भाखड़ा बाँध", "Bhakra Dam", "सतलुज", "Sutlej"], ["टिहरी बाँध", "Tehri Dam", "भागीरथी", "Bhagirathi"], ["हीराकुड बाँध", "Hirakud Dam", "महानदी", "Mahanadi"], ["सरदार सरोवर", "Sardar Sarovar", "नर्मदा", "Narmada"], ["नागार्जुन सागर", "Nagarjuna Sagar", "कृष्णा", "Krishna"], ["मेट्टूर बाँध", "Mettur Dam", "कावेरी", "Kaveri"], ["तुंगभद्रा बाँध", "Tungabhadra Dam", "तुंगभद्रा", "Tungabhadra"], ["इडुक्की बाँध", "Idukki Dam", "पेरियार", "Periyar"], ["रिहंद बाँध", "Rihand Dam", "रिहंद", "Rihand"], ["कोयना बाँध", "Koyna Dam", "कोयना", "Koyna"], ["गांधी सागर", "Gandhi Sagar", "चंबल", "Chambal"], ["उकाई बाँध", "Ukai Dam", "ताप्ती", "Tapi"], ["पोंग बाँध", "Pong Dam", "ब्यास", "Beas"], ["रणजीत सागर", "Ranjit Sagar", "रावी", "Ravi"], ["सलाल बाँध", "Salal Dam", "चेनाब", "Chenab"]], "lake": [["चिलिका झील", "Chilika Lake", "ओडिशा तट", "Odisha coast"], ["वुलर झील", "Wular Lake", "जम्मू-कश्मीर", "Jammu & Kashmir"], ["डल झील", "Dal Lake", "श्रीनगर", "Srinagar"], ["लोकटक झील", "Loktak Lake", "मणिपुर", "Manipur"], ["सांभर झील", "Sambhar Lake", "राजस्थान", "Rajasthan"], ["पुलिकट झील", "Pulicat Lake", "आंध्र प्रदेश–तमिलनाडु सीमा", "Andhra Pradesh–Tamil Nadu border"], ["वेम्बनाड झील", "Vembanad Lake", "केरल", "Kerala"], ["कोल्लेरु झील", "Kolleru Lake", "आंध्र प्रदेश", "Andhra Pradesh"], ["पैंगोंग झील", "Pangong Lake", "लद्दाख", "Ladakh"], ["त्सोंगमो झील", "Tsongmo Lake", "सिक्किम", "Sikkim"], ["नैनीताल झील", "Nainital Lake", "उत्तराखंड", "Uttarakhand"], ["हुसैन सागर", "Hussain Sagar", "तेलंगाना (हैदराबाद)", "Telangana (Hyderabad)"], ["भोजताल", "Bhojtal", "मध्य प्रदेश (भोपाल)", "Madhya Pradesh (Bhopal)"], ["लोनार झील", "Lonar Lake", "महाराष्ट्र", "Maharashtra"], ["रेणुका झील", "Renuka Lake", "हिमाचल प्रदेश", "Himachal Pradesh"]], "pass": [["नाथू ला", "Nathu La", "सिक्किम–तिब्बत", "Sikkim–Tibet"], ["ज़ोजिला", "Zoji La", "कश्मीर–लद्दाख", "Kashmir–Ladakh"], ["खारदुंग ला", "Khardung La", "लेह–नुब्रा घाटी", "Leh–Nubra valley"], ["बनिहाल दर्रा", "Banihal Pass", "जम्मू–कश्मीर घाटी", "Jammu–Kashmir valley"], ["रोहतांग दर्रा", "Rohtang Pass", "कुल्लू–लाहौल-स्पीति", "Kullu–Lahaul-Spiti"], ["शिपकी ला", "Shipki La", "हिमाचल–तिब्बत", "Himachal Pradesh–Tibet"], ["लिपुलेख दर्रा", "Lipulekh Pass", "उत्तराखंड–तिब्बत", "Uttarakhand–Tibet"], ["बोमडी ला", "Bomdi La", "अरुणाचल, तवांग मार्ग", "Arunachal Pradesh, Tawang route"], ["दिफू दर्रा", "Diphu Pass", "अरुणाचल–म्यांमार", "Arunachal Pradesh–Myanmar"], ["पालक्काड अंतराल", "Palakkad Gap", "केरल–तमिलनाडु", "Kerala–Tamil Nadu"], ["थाल घाट", "Thal Ghat", "मुंबई–नाशिक", "Mumbai–Nashik"], ["भोर घाट", "Bhor Ghat", "मुंबई–पुणे", "Mumbai–Pune"], ["काराकोरम दर्रा", "Karakoram Pass", "लद्दाख–शिनजियांग", "Ladakh–Xinjiang"], ["चांग ला", "Chang La", "लेह–पैंगोंग", "Leh–Pangong"], ["जलेप ला", "Jelep La", "सिक्किम, चुंबी घाटी", "Sikkim, Chumbi valley"]]};
+      function erGeoState() {
+        if (!window.__erGeo) window.__erGeo = { tab: "riv", quiz: null };
+        return window.__erGeo;
+      }
+      function erGeoBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erGeoBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erGeoQuizMake(tab) {
+        var list = ER_GEO[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erGeoQuizHtml() {
+        var st = erGeoState(), qz = st.quiz;
+        if (!qz) {
+          var best = erGeoBest();
+          return '<button type="button" data-geo-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-geo-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "dam"
+          ? erST("यह बाँध किस नदी पर है?", "On which river is this dam?")
+          : st.tab === "lake"
+          ? erST("यह झील कहाँ है?", "Where is this lake?")
+          : st.tab === "pass"
+          ? erST("यह दर्रा किन क्षेत्रों को जोड़ता है?", "Which regions does this pass connect?")
+          : erST("इस नदी का उद्गम चुनो:", "Choose the origin of this river:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-geo-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erGeoHtml() {
+        var st = erGeoState();
+        var tabs = ER_GEO_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-geo-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_GEO[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-geo-card" data-home-extra aria-label="' +
+          erST("🗺️ भूगोल केंद्र", "Geography Centre") + '">' +
+          "<h2>" + erST("🗺️ भूगोल केंद्र", "Geography Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में नदी, बाँध, झील और दर्रे सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Rivers, dams, lakes and passes are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-geo-quiz" style="margin-top:14px">' +
+          erGeoQuizHtml() + "</div></section>";
+      }
+      function erGeoRefresh() {
+        var card = document.getElementById("er-geo-card");
+        if (card) card.outerHTML = erGeoHtml();
+      }
+      function erGeoQuizStart() {
+        var st = erGeoState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erGeoQuizMake(st.tab) };
+        erGeoRefresh();
+      }
+      function erGeoQuizAnswer(val) {
+        var st = erGeoState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erGeoBest()) {
+            try {
+              localStorage.setItem("erGeoBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erGeoQuizMake(st.tab);
+        erGeoRefresh();
+      }
+      function erGeoQuizStop() {
+        erGeoState().quiz = null;
+        erGeoRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
