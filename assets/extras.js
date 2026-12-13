@@ -489,3 +489,39 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     }
   } catch (e) { setTimeout(load, 1800); }
 })();
+
+/* Wake Lock (13 Dec 2026): test player khula ho to phone ki
+   screen band na ho — lambe test mein baar-baar unlock nahi.
+   Player band hote hi lock chhoot jata hai; tab wapas dikhne
+   par dobara lag jata hai. Browser support na ho to chup. */
+(function () {
+  if (!("wakeLock" in navigator)) return;
+  var lock = null, want = false;
+  window.__erWakeLock = "off";
+  function acquire() {
+    if (lock || !want || document.visibilityState !== "visible") return;
+    navigator.wakeLock.request("screen").then(function (l) {
+      lock = l; window.__erWakeLock = "on";
+      l.addEventListener("release", function () {
+        if (lock === l) { lock = null; window.__erWakeLock = "off"; }
+      });
+      if (!want) release();
+    }).catch(function () { window.__erWakeLock = "denied"; });
+  }
+  function release() {
+    if (lock) { var l = lock; lock = null; l.release().catch(function () {}); }
+    window.__erWakeLock = "off";
+  }
+  function check() {
+    var inTest = !!document.querySelector(".player-page");
+    if (inTest === want) { if (inTest) acquire(); return; }
+    want = inTest;
+    if (want) acquire(); else release();
+  }
+  new MutationObserver(check).observe(document.documentElement,
+    { childList: true, subtree: true });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") check();
+  });
+  check();
+})();
