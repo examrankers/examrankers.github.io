@@ -5195,6 +5195,145 @@
         erEnvState().quiz = null;
         erEnvRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erAgrBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_AGR_TABS = [["fasal", "फसल ऋतुएँ", "Crop Seasons"], ["kranti", "कृषि क्रांतियाँ", "Farm Revolutions"], ["yojana", "किसान योजनाएँ", "Farmer Schemes"], ["sanstha", "संस्थाएँ व तथ्य", "Institutes & Facts"]];
+      var ER_AGR = {"fasal": [["खरीफ़ फसलें", "Kharif Crops", "मानसून में बोई जाती हैं (जून-जुलाई), कटाई सितंबर-अक्टूबर", "Sown with the monsoon (June-July), harvested September-October"], ["रबी फसलें", "Rabi Crops", "सर्दी में बोई जाती हैं (अक्टूबर-दिसंबर), कटाई मार्च-अप्रैल", "Sown in winter (October-December), harvested March-April"], ["ज़ायद फसलें", "Zaid Crops", "रबी और खरीफ़ के बीच की गर्मी की फसलें (मार्च-जून)", "Summer crops between rabi and kharif (March-June)"], ["धान", "Paddy", "खरीफ़ की मुख्य फसल, अधिक पानी चाहिए", "Main kharif crop, needs plenty of water"], ["गेहूँ", "Wheat", "रबी की मुख्य फसल, पंजाब-हरियाणा प्रमुख उत्पादक", "Main rabi crop, Punjab and Haryana are leading producers"], ["कपास", "Cotton", "खरीफ़ की नकदी फसल, काली मिट्टी उपयुक्त", "Kharif cash crop, black soil suits it best"], ["गन्ना", "Sugarcane", "उत्तर प्रदेश सबसे बड़ा उत्पादक राज्य", "Uttar Pradesh is the largest producing state"], ["चाय", "Tea", "असम सबसे बड़ा उत्पादक, ढलान वाली भूमि चाहिए", "Assam is the largest producer, needs sloping land"], ["कॉफ़ी", "Coffee", "कर्नाटक सबसे बड़ा उत्पादक राज्य", "Karnataka is the largest producing state"], ["जूट", "Jute", "पश्चिम बंगाल प्रमुख उत्पादक, 'सुनहरा रेशा' कहलाता है", "West Bengal leads, called the golden fibre"], ["मूँगफली", "Groundnut", "खरीफ़ तिलहन, गुजरात प्रमुख उत्पादक", "Kharif oilseed, Gujarat is a leading producer"], ["सोयाबीन", "Soybean", "मध्य प्रदेश प्रमुख उत्पादक, खरीफ़ तिलहन", "Madhya Pradesh leads, a kharif oilseed"], ["सरसों", "Mustard", "रबी तिलहन, राजस्थान प्रमुख उत्पादक", "Rabi oilseed, Rajasthan is the leading producer"], ["आम", "Mango", "भारत का राष्ट्रीय फल, उत्तर प्रदेश प्रमुख उत्पादक", "National fruit of India, Uttar Pradesh leads production"], ["केला", "Banana", "तमिलनाडु और आंध्र प्रदेश प्रमुख उत्पादक राज्य", "Tamil Nadu and Andhra Pradesh are leading producers"]], "kranti": [["हरित क्रांति", "Green Revolution", "1960 के दशक में उच्च उपज वाले बीजों से गेहूँ-धान उत्पादन बढ़ा", "1960s rise in wheat and rice output from high-yielding seeds"], ["एम. एस. स्वामीनाथन", "M. S. Swaminathan", "भारत में हरित क्रांति के जनक कहलाते हैं", "Called the father of India's Green Revolution"], ["नॉर्मन बोरलॉग", "Norman Borlaug", "हरित क्रांति के विश्व जनक, नोबेल शांति पुरस्कार मिला", "Father of the Green Revolution worldwide, Nobel Peace Prize winner"], ["श्वेत क्रांति", "White Revolution", "दुग्ध उत्पादन बढ़ाने का अभियान, ऑपरेशन फ्लड 1970 से शुरू", "Campaign to raise milk output, Operation Flood began in 1970"], ["वर्गीज़ कुरियन", "Verghese Kurien", "भारत के 'मिल्कमैन', अमूल सहकारी मॉडल के निर्माता", "India's Milkman, builder of the Amul cooperative model"], ["नीली क्रांति", "Blue Revolution", "मत्स्य पालन और मछली उत्पादन से जुड़ी है", "Linked to fisheries and fish production"], ["पीली क्रांति", "Yellow Revolution", "तिलहन उत्पादन बढ़ाने से जुड़ी है", "Linked to raising oilseed production"], ["गुलाबी क्रांति", "Pink Revolution", "प्याज़ और झींगा उत्पादन से जुड़ी है", "Linked to onion and prawn production"], ["लाल क्रांति", "Red Revolution", "टमाटर और मांस उत्पादन से जुड़ी है", "Linked to tomato and meat production"], ["रजत क्रांति", "Silver Revolution", "अंडा उत्पादन बढ़ाने से जुड़ी है", "Linked to raising egg production"], ["सुनहरी क्रांति", "Golden Revolution", "फल और शहद उत्पादन से जुड़ी है", "Linked to fruit and honey production"], ["भूरी क्रांति", "Brown Revolution", "चमड़ा और कोको उत्पादन से जुड़ी है", "Linked to leather and cocoa production"], ["काली क्रांति", "Black Revolution", "पेट्रोलियम उत्पादन से जुड़ी है", "Linked to petroleum production"], ["सदाबहार क्रांति", "Evergreen Revolution", "टिकाऊ कृषि उत्पादन का लक्ष्य, स्वामीनाथन ने शब्द दिया", "Goal of sustainable farm output, term given by Swaminathan"], ["ऑपरेशन फ्लड", "Operation Flood", "1970 में NDDB द्वारा शुरू दुग्ध विकास कार्यक्रम", "Milk development programme launched by NDDB in 1970"]], "yojana": [["PM-KISAN", "PM-KISAN", "2019 से किसान परिवारों को सालाना ₹6,000 तीन किस्तों में", "Since 2019, ₹6,000 a year to farm families in three instalments"], ["प्रधानमंत्री फसल बीमा योजना", "PM Fasal Bima Yojana", "2016 से फसल बीमा, खरीफ़ प्रीमियम 2 प्रतिशत", "Crop insurance since 2016, kharif premium 2 percent"], ["किसान क्रेडिट कार्ड", "Kisan Credit Card", "1998 से किसानों को अल्पकालिक ऋण सुविधा", "Short-term crop credit facility for farmers since 1998"], ["मृदा स्वास्थ्य कार्ड", "Soil Health Card", "2015 से मिट्टी की जाँच कर उर्वरक सलाह दी जाती है", "Since 2015, soil testing with fertiliser advice"], ["e-NAM", "e-NAM", "2016 से मंडियों को जोड़ने वाला ऑनलाइन व्यापार पोर्टल", "Online trading portal linking mandis since 2016"], ["PM कृषि सिंचाई योजना", "PM Krishi Sinchayee Yojana", "'हर खेत को पानी' और 'प्रति बूंद अधिक फसल' इसका लक्ष्य है", "Aims at water to every field and more crop per drop"], ["न्यूनतम समर्थन मूल्य", "Minimum Support Price", "सरकार द्वारा घोषित मूल्य जिस पर फसल खरीदी जाती है", "Government-announced price at which crops are procured"], ["CACP", "CACP", "कृषि लागत एवं मूल्य आयोग MSP की सिफ़ारिश करता है", "Commission for Agricultural Costs and Prices recommends MSP"], ["राष्ट्रीय खाद्य सुरक्षा अधिनियम", "National Food Security Act", "2013 का कानून, पात्र व्यक्ति को प्रति माह 5 किलो अनाज", "2013 law, 5 kg grain per eligible person per month"], ["किसान सम्मान निधि किस्त", "PM-KISAN Instalment", "हर किस्त ₹2,000 की, साल में तीन बार सीधे खाते में", "Each instalment is ₹2,000, thrice a year directly to the account"], ["परंपरागत कृषि विकास योजना", "Paramparagat Krishi Vikas Yojana", "जैविक खेती को बढ़ावा देने की योजना", "Scheme promoting organic farming"], ["राष्ट्रीय कृषि विकास योजना", "Rashtriya Krishi Vikas Yojana", "2007 से राज्यों को कृषि विकास हेतु सहायता", "Since 2007, support to states for farm development"], ["प्रधानमंत्री किसान मानधन योजना", "PM Kisan Maandhan Yojana", "छोटे किसानों के लिए 60 वर्ष बाद पेंशन योजना", "Pension scheme for small farmers after age 60"], ["कृषि उड़ान योजना", "Krishi Udan Scheme", "हवाई मार्ग से कृषि उपज ढुलाई में सहायता", "Support for moving farm produce by air"], ["SMAM योजना", "SMAM Scheme", "कृषि यंत्रीकरण पर उप-मिशन, मशीनों पर अनुदान", "Sub-mission on agricultural mechanisation, subsidy on machines"]], "sanstha": [["ICAR", "ICAR", "भारतीय कृषि अनुसंधान परिषद, मुख्यालय नई दिल्ली", "Indian Council of Agricultural Research, headquarters New Delhi"], ["NABARD", "NABARD", "1982 में स्थापित, कृषि व ग्रामीण ऋण का शीर्ष बैंक", "Set up in 1982, apex bank for farm and rural credit"], ["FCI", "FCI", "भारतीय खाद्य निगम, 1965 में स्थापित", "Food Corporation of India, established in 1965"], ["NDDB", "NDDB", "राष्ट्रीय डेयरी विकास बोर्ड, मुख्यालय आनंद (गुजरात)", "National Dairy Development Board, headquarters Anand, Gujarat"], ["IARI", "IARI", "भारतीय कृषि अनुसंधान संस्थान, पूसा (नई दिल्ली)", "Indian Agricultural Research Institute, Pusa, New Delhi"], ["कृषि गणना", "Agriculture Census", "हर 5 वर्ष में होती है, पहली 1970-71 में हुई", "Held every 5 years, the first was in 1970-71"], ["भूदान आंदोलन", "Bhoodan Movement", "1951 में विनोबा भावे ने पोचमपल्ली से शुरू किया", "Started by Vinoba Bhave in 1951 from Pochampally"], ["सहकारी आंदोलन शुरुआत", "Cooperative Movement Start", "भारत में 1904 के सहकारी ऋण समिति अधिनियम से शुरू", "Began in India with the Cooperative Credit Societies Act of 1904"], ["कृषि दिवस", "National Farmers Day", "23 दिसंबर, चौधरी चरण सिंह के जन्मदिन पर", "23 December, on Chaudhary Charan Singh's birthday"], ["विश्व खाद्य दिवस", "World Food Day", "16 अक्टूबर को मनाया जाता है", "Observed on 16 October"], ["FAO मुख्यालय", "FAO Headquarters", "रोम, इटली में स्थित है", "Located in Rome, Italy"], ["भारत का सबसे बड़ा दुग्ध उत्पादक", "Largest Milk Producer", "भारत विश्व का सबसे बड़ा दुग्ध उत्पादक देश है", "India is the world's largest milk producing country"], ["सबसे अधिक सिंचित राज्य", "Most Irrigated State", "पंजाब में सिंचित क्षेत्र का प्रतिशत सबसे अधिक है", "Punjab has the highest share of irrigated area"], ["काली मिट्टी", "Black Soil", "कपास के लिए सर्वोत्तम, दक्कन पठार में मिलती है", "Best for cotton, found in the Deccan plateau"], ["जलोढ़ मिट्टी", "Alluvial Soil", "नदियों द्वारा लाई गई सबसे उपजाऊ मिट्टी", "Most fertile soil brought by rivers"]]};
+      function erAgrState() {
+        if (!window.__erAgr) window.__erAgr = { tab: "fasal", quiz: null };
+        return window.__erAgr;
+      }
+      function erAgrBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erAgrBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erAgrQuizMake(tab) {
+        var list = ER_AGR[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erAgrQuizHtml() {
+        var st = erAgrState(), qz = st.quiz;
+        if (!qz) {
+          var best = erAgrBest();
+          return '<button type="button" data-agr-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-agr-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "kranti"
+          ? erST("इस कृषि क्रांति या व्यक्ति का सही विवरण चुनो:", "Choose the correct detail for this farm revolution or person:")
+          : st.tab === "yojana"
+          ? erST("इस किसान योजना का सही विवरण चुनो:", "Choose the correct detail for this farmer scheme:")
+          : st.tab === "sanstha"
+          ? erST("इस संस्था या तथ्य का सही विवरण चुनो:", "Choose the correct detail for this institute or fact:")
+          : erST("इस फसल का सही विवरण चुनो:", "Choose the correct detail for this crop:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-agr-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erAgrHtml() {
+        var st = erAgrState();
+        var tabs = ER_AGR_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-agr-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_AGR[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-agr-card" data-home-extra aria-label="' +
+          erST("🌾 कृषि केंद्र", "Agriculture Centre") + '">' +
+          "<h2>" + erST("🌾 कृषि केंद्र", "Agriculture Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में फसल ऋतुएँ, हरित-श्वेत क्रांति और PM-KISAN जैसी योजनाएँ सीधे पूछी जाती हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Crop seasons, the Green and White Revolutions and schemes like PM-KISAN are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-agr-quiz" style="margin-top:14px">' +
+          erAgrQuizHtml() + "</div></section>";
+      }
+      function erAgrRefresh() {
+        var card = document.getElementById("er-agr-card");
+        if (card) card.outerHTML = erAgrHtml();
+      }
+      function erAgrQuizStart() {
+        var st = erAgrState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erAgrQuizMake(st.tab) };
+        erAgrRefresh();
+      }
+      function erAgrQuizAnswer(val) {
+        var st = erAgrState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erAgrBest()) {
+            try {
+              localStorage.setItem("erAgrBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erAgrQuizMake(st.tab);
+        erAgrRefresh();
+      }
+      function erAgrQuizStop() {
+        erAgrState().quiz = null;
+        erAgrRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
