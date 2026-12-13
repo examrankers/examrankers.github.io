@@ -2057,6 +2057,223 @@
         erSynRefresh();
       }
 
+      /* Sandhi-Samaas kendra (13 Dec 2026): SSC GD Hindi
+         syllabus mein sandhi-vichhed aur samaas-vigrah dono
+         seedhe diye hain, IBPS RRB mein milakar 3-6 sawal
+         (research: kai sources) — 60 maanak shabd 4 samoohon
+         mein + chhipaakar abhyaas (streak, best erSandhiBest
+         mein). Kisi site se copy nahi. English mode mein
+         angrezi roop + arth, Hindi leak nahi. */
+      var ER_SS_TABS = [
+        ["swar", "स्वर संधि", "Vowel Sandhi", "sandhi"],
+        ["vyanjan", "व्यंजन-विसर्ग संधि", "Consonant-Visarga", "sandhi"],
+        ["samas1", "समास · तत्पुरुष आदि", "Samas · Tatpurush etc.", "samas"],
+        ["samas2", "समास · अव्ययीभाव आदि", "Samas · Avyayibhav etc.", "samas"]
+      ];
+      var ER_SS = {
+        swar: [
+          ["विद्यालय", "Vidyalaya", "विद्या + आलय · दीर्घ", "Vidya + Aalaya · Dirgha"],
+          ["हिमालय", "Himalaya", "हिम + आलय · दीर्घ", "Him + Aalaya · Dirgha"],
+          ["रवींद्र", "Ravindra", "रवि + इंद्र · दीर्घ", "Ravi + Indra · Dirgha"],
+          ["परीक्षा", "Pariksha", "परि + ईक्षा · दीर्घ", "Pari + Iksha · Dirgha"],
+          ["देवेंद्र", "Devendra", "देव + इंद्र · गुण", "Dev + Indra · Guna"],
+          ["गणेश", "Ganesh", "गण + ईश · गुण", "Gan + Ish · Guna"],
+          ["महोत्सव", "Mahotsav", "महा + उत्सव · गुण", "Maha + Utsav · Guna"],
+          ["सूर्योदय", "Suryodaya", "सूर्य + उदय · गुण", "Surya + Udaya · Guna"],
+          ["सदैव", "Sadaiv", "सदा + एव · वृद्धि", "Sada + Ev · Vriddhi"],
+          ["एकैक", "Ekaik", "एक + एक · वृद्धि", "Ek + Ek · Vriddhi"],
+          ["इत्यादि", "Ityadi", "इति + आदि · यण", "Iti + Aadi · Yan"],
+          ["अत्यधिक", "Atyadhik", "अति + अधिक · यण", "Ati + Adhik · Yan"],
+          ["प्रत्येक", "Pratyek", "प्रति + एक · यण", "Prati + Ek · Yan"],
+          ["स्वागत", "Swagat", "सु + आगत · यण", "Su + Aagat · Yan"],
+          ["नायक", "Nayak", "नै + अक · अयादि", "Nai + Ak · Ayadi"]
+        ],
+        vyanjan: [
+          ["दिग्गज", "Diggaj", "दिक् + गज · व्यंजन", "Dik + Gaj · Consonant"],
+          ["सज्जन", "Sajjan", "सत् + जन · व्यंजन", "Sat + Jan · Consonant"],
+          ["उज्ज्वल", "Ujjwal", "उत् + ज्वल · व्यंजन", "Ut + Jwal · Consonant"],
+          ["उच्चारण", "Uchcharan", "उत् + चारण · व्यंजन", "Ut + Charan · Consonant"],
+          ["संतोष", "Santosh", "सम् + तोष · व्यंजन", "Sam + Tosh · Consonant"],
+          ["संयोग", "Sanyog", "सम् + योग · व्यंजन", "Sam + Yog · Consonant"],
+          ["अहंकार", "Ahankar", "अहम् + कार · व्यंजन", "Aham + Kar · Consonant"],
+          ["जगन्नाथ", "Jagannath", "जगत् + नाथ · व्यंजन", "Jagat + Nath · Consonant"],
+          ["वागीश", "Vagish", "वाक् + ईश · व्यंजन", "Vak + Ish · Consonant"],
+          ["निश्चल", "Nishchal", "निः + चल · विसर्ग", "Nih + Chal · Visarga"],
+          ["निर्धन", "Nirdhan", "निः + धन · विसर्ग", "Nih + Dhan · Visarga"],
+          ["दुर्बल", "Durbal", "दुः + बल · विसर्ग", "Duh + Bal · Visarga"],
+          ["मनोहर", "Manohar", "मनः + हर · विसर्ग", "Manah + Har · Visarga"],
+          ["नमस्कार", "Namaskar", "नमः + कार · विसर्ग", "Namah + Kar · Visarga"],
+          ["निराशा", "Nirasha", "निः + आशा · विसर्ग", "Nih + Aasha · Visarga"]
+        ],
+        samas1: [
+          ["राजमहल", "Rajmahal", "राजा का महल · तत्पुरुष", "King's palace · Tatpurush"],
+          ["हस्तलिखित", "Hastlikhit", "हाथ से लिखित · तत्पुरुष", "Written by hand · Tatpurush"],
+          ["रसोईघर", "Rasoighar", "रसोई के लिए घर · तत्पुरुष", "Room for cooking · Tatpurush"],
+          ["देशभक्ति", "Deshbhakti", "देश की भक्ति · तत्पुरुष", "Devotion to country · Tatpurush"],
+          ["ग्रामगत", "Gramgat", "ग्राम को गया · तत्पुरुष", "Gone to the village · Tatpurush"],
+          ["नीलकमल", "Neelkamal", "नीला कमल · कर्मधारय", "Blue lotus · Karmadharay"],
+          ["महात्मा", "Mahatma", "महान आत्मा · कर्मधारय", "Great soul · Karmadharay"],
+          ["महापुरुष", "Mahapurush", "महान पुरुष · कर्मधारय", "Great man · Karmadharay"],
+          ["चंद्रमुख", "Chandramukh", "चंद्र जैसा मुख · कर्मधारय", "Moon-like face · Karmadharay"],
+          ["त्रिलोक", "Trilok", "तीन लोकों का समूह · द्विगु", "Group of three worlds · Dvigu"],
+          ["नवरात्र", "Navratra", "नौ रात्रियों का समूह · द्विगु", "Group of nine nights · Dvigu"],
+          ["चौराहा", "Chauraha", "चार राहों का समूह · द्विगु", "Group of four roads · Dvigu"],
+          ["सप्ताह", "Saptah", "सात दिनों का समूह · द्विगु", "Group of seven days · Dvigu"],
+          ["त्रिभुज", "Tribhuj", "तीन भुजाओं का समूह · द्विगु", "Group of three sides · Dvigu"],
+          ["दोपहर", "Dopahar", "दो पहरों का समूह · द्विगु", "Group of two pahars · Dvigu"]
+        ],
+        samas2: [
+          ["यथाशक्ति", "Yathashakti", "शक्ति के अनुसार · अव्ययीभाव", "As per capacity · Avyayibhav"],
+          ["प्रतिदिन", "Pratidin", "हर दिन · अव्ययीभाव", "Every day · Avyayibhav"],
+          ["आजीवन", "Aajivan", "जीवन भर · अव्ययीभाव", "Lifelong · Avyayibhav"],
+          ["यथासंभव", "Yathasambhav", "जैसा संभव हो · अव्ययीभाव", "As far as possible · Avyayibhav"],
+          ["भरपेट", "Bharpet", "पेट भरकर · अव्ययीभाव", "To one's fill · Avyayibhav"],
+          ["माता-पिता", "Mata-Pita", "माता और पिता · द्वंद्व", "Mother and father · Dvandva"],
+          ["दाल-रोटी", "Dal-Roti", "दाल और रोटी · द्वंद्व", "Dal and roti · Dvandva"],
+          ["सुख-दुःख", "Sukh-Dukh", "सुख और दुःख · द्वंद्व", "Joy and sorrow · Dvandva"],
+          ["रात-दिन", "Raat-Din", "रात और दिन · द्वंद्व", "Night and day · Dvandva"],
+          ["दशानन", "Dashanan", "दस आनन हैं जिसके · बहुव्रीहि", "One with ten faces · Bahuvrihi"],
+          ["चतुर्भुज", "Chaturbhuj", "चार भुजाएँ हैं जिसकी · बहुव्रीहि", "One with four arms · Bahuvrihi"],
+          ["त्रिनेत्र", "Trinetra", "तीन नेत्र हैं जिसके · बहुव्रीहि", "One with three eyes · Bahuvrihi"],
+          ["पीतांबर", "Pitambar", "पीला अंबर है जिसका · बहुव्रीहि", "One with yellow garment · Bahuvrihi"],
+          ["लंबोदर", "Lambodar", "लंबा उदर है जिसका · बहुव्रीहि", "One with a large belly · Bahuvrihi"],
+          ["चक्रपाणि", "Chakrapani", "चक्र है पाणि में जिसके · बहुव्रीहि", "One with a discus in hand · Bahuvrihi"]
+        ]
+      };
+      function erSsState() {
+        if (!window.__erSs)
+          window.__erSs = { tab: "swar", quiz: null };
+        return window.__erSs;
+      }
+      function erSsKind(tab) {
+        for (var i = 0; i < ER_SS_TABS.length; i++)
+          if (ER_SS_TABS[i][0] === tab) return ER_SS_TABS[i][3];
+        return "sandhi";
+      }
+      function erSsBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSandhiBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erSsQuizMake(tab) {
+        var list = ER_SS[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { kind: erSsKind(tab), nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erSsQuizHtml() {
+        var st = erSsState(), qz = st.quiz;
+        if (!qz) {
+          var best = erSsBest();
+          return '<button type="button" data-ss-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var opts = (erST("hi", "en") === "en" ? qz.cur.optsEn
+          : qz.cur.optsHi).map(function (o) {
+          return '<button type="button" data-ss-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left">' + esc(o) + "</button>";
+        }).join("");
+        var ask = qz.cur.kind === "samas"
+          ? erST("इसका सही समास-विग्रह चुनो:", "Choose the correct expansion:")
+          : erST("इसका सही संधि-विच्छेद चुनो:", "Choose the correct split:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-ss-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erSsHtml() {
+        var st = erSsState();
+        var tabs = ER_SS_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-ss-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_SS[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' +
+            esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-ss-card" data-home-extra aria-label="' +
+          erST("संधि-समास केंद्र", "Sandhi-Samas Centre") + '">' +
+          "<h2>🧩 " + erST("संधि-समास केंद्र", "Sandhi-Samas Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC GD की Hindi में संधि-विच्छेद और समास-विग्रह सीधे syllabus में हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Sandhi splits and samas expansions are named in the SSC GD Hindi syllabus — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-ss-quiz" style="margin-top:14px">' +
+          erSsQuizHtml() + "</div></section>";
+      }
+      function erSsRefresh() {
+        var card = document.getElementById("er-ss-card");
+        if (card) card.outerHTML = erSsHtml();
+      }
+      function erSsQuizStart() {
+        var st = erSsState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erSsQuizMake(st.tab) };
+        erSsRefresh();
+      }
+      function erSsQuizAnswer(val) {
+        var st = erSsState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erSsBest()) {
+            try {
+              localStorage.setItem("erSandhiBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erSsQuizMake(st.tab);
+        erSsRefresh();
+      }
+      function erSsQuizStop() {
+        erSsState().quiz = null;
+        erSsRefresh();
+      }
+
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
