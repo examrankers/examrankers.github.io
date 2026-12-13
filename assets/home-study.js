@@ -4220,6 +4220,146 @@
         erTransportState().quiz = null;
         erTransportRefresh();
       }
+      /* Urja kendra (14 Dec 2026): SSC / RRB general awareness
+         mein parmanu sanyantra, tap vidyut kendra, saur park
+         aur urja sansthan-yojana seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erEnergyBest mein). Kisi site se copy nahi.
+         Badalte record jaan-boojhkar seemit rakhe.
+         English mode mein angrezi, Hindi leak nahi. */
+      var ER_ENERGY_TABS = [["atomic", "परमाणु ऊर्जा", "Atomic Energy"], ["thermal", "ताप विद्युत", "Thermal Power"], ["solar", "सौर ऊर्जा", "Solar Energy"], ["org", "संस्थान व योजना", "Institutions & Schemes"]];
+      var ER_ENERGY = {"atomic": [["तारापुर परमाणु संयंत्र", "Tarapur Atomic Power Station", "महाराष्ट्र — भारत का पहला परमाणु विद्युत संयंत्र (1969)", "Maharashtra — India's first nuclear power plant (1969)"], ["रावतभाटा परमाणु संयंत्र", "Rawatbhata Atomic Power Station", "राजस्थान — राणा प्रताप सागर के पास", "Rajasthan — near Rana Pratap Sagar"], ["कलपक्कम परमाणु संयंत्र", "Kalpakkam Atomic Power Station", "तमिलनाडु — मद्रास परमाणु विद्युत केंद्र", "Tamil Nadu — Madras Atomic Power Station"], ["नरोरा परमाणु संयंत्र", "Narora Atomic Power Station", "उत्तर प्रदेश — गंगा तट पर", "Uttar Pradesh — on the banks of the Ganga"], ["काकरापार परमाणु संयंत्र", "Kakrapara Atomic Power Station", "गुजरात — तापी नदी के पास", "Gujarat — near the Tapi river"], ["कैगा परमाणु संयंत्र", "Kaiga Atomic Power Station", "कर्नाटक — काली नदी के पास", "Karnataka — near the Kali river"], ["कुडनकुलम परमाणु संयंत्र", "Kudankulam Nuclear Power Plant", "तमिलनाडु — भारत का सबसे बड़ा परमाणु संयंत्र", "Tamil Nadu — India's largest nuclear power plant"], ["पोखरण", "Pokhran", "राजस्थान — पहला परमाणु परीक्षण (1974)", "Rajasthan — first nuclear test (1974)"], ["अप्सरा रिएक्टर", "Apsara Reactor", "ट्रॉम्बे, मुंबई — भारत का पहला शोध रिएक्टर", "Trombay, Mumbai — India's first research reactor"], ["भाभा परमाणु अनुसंधान केंद्र (BARC)", "Bhabha Atomic Research Centre (BARC)", "मुंबई — परमाणु अनुसंधान का मुख्य केंद्र", "Mumbai — main centre for atomic research"], ["भारतीय नाभिकीय विद्युत निगम (NPCIL)", "Nuclear Power Corporation of India (NPCIL)", "मुंबई — परमाणु संयंत्र चलाने वाली कंपनी", "Mumbai — company that operates nuclear plants"], ["इंदिरा गांधी परमाणु अनुसंधान केंद्र (IGCAR)", "Indira Gandhi Centre for Atomic Research (IGCAR)", "कलपक्कम — फास्ट ब्रीडर रिएक्टर शोध", "Kalpakkam — fast breeder reactor research"], ["राजा रमन्ना प्रगत प्रौद्योगिकी केंद्र (RRCAT)", "Raja Ramanna Centre for Advanced Technology (RRCAT)", "इंदौर, मध्य प्रदेश", "Indore, Madhya Pradesh"], ["परिवर्ती ऊर्जा साइक्लोट्रॉन केंद्र (VECC)", "Variable Energy Cyclotron Centre (VECC)", "कोलकाता, पश्चिम बंगाल", "Kolkata, West Bengal"], ["परमाणु ऊर्जा नियामक बोर्ड (AERB)", "Atomic Energy Regulatory Board (AERB)", "मुंबई — परमाणु सुरक्षा नियामक", "Mumbai — nuclear safety regulator"]], "thermal": [["विंध्याचल ताप विद्युत केंद्र", "Vindhyachal Thermal Power Station", "मध्य प्रदेश — भारत का सबसे बड़ा ताप विद्युत केंद्र", "Madhya Pradesh — India's largest thermal power station"], ["मुंद्रा ताप विद्युत केंद्र", "Mundra Thermal Power Station", "गुजरात — कच्छ तट पर", "Gujarat — on the Kutch coast"], ["तालचेर ताप विद्युत केंद्र", "Talcher Thermal Power Station", "ओडिशा — अंगुल ज़िले में", "Odisha — in Angul district"], ["कोरबा ताप विद्युत केंद्र", "Korba Thermal Power Station", "छत्तीसगढ़ — हसदेव नदी के पास", "Chhattisgarh — near the Hasdeo river"], ["सीपत ताप विद्युत केंद्र", "Sipat Thermal Power Station", "छत्तीसगढ़ — बिलासपुर के पास", "Chhattisgarh — near Bilaspur"], ["बाढ़ ताप विद्युत केंद्र", "Barh Thermal Power Station", "बिहार — पटना ज़िले में", "Bihar — in Patna district"], ["कहलगाँव ताप विद्युत केंद्र", "Kahalgaon Thermal Power Station", "बिहार — भागलपुर के पास", "Bihar — near Bhagalpur"], ["फरक्का ताप विद्युत केंद्र", "Farakka Thermal Power Station", "पश्चिम बंगाल — गंगा के पास", "West Bengal — near the Ganga"], ["रामागुंडम ताप विद्युत केंद्र", "Ramagundam Thermal Power Station", "तेलंगाना — गोदावरी के पास", "Telangana — near the Godavari"], ["सिंगरौली ताप विद्युत केंद्र", "Singrauli Thermal Power Station", "उत्तर प्रदेश — सोनभद्र क्षेत्र", "Uttar Pradesh — Sonbhadra region"], ["रिहंद ताप विद्युत केंद्र", "Rihand Thermal Power Station", "उत्तर प्रदेश — रिहंद जलाशय के पास", "Uttar Pradesh — near Rihand reservoir"], ["नेवेली ताप विद्युत केंद्र", "Neyveli Thermal Power Station", "तमिलनाडु — लिग्नाइट आधारित", "Tamil Nadu — lignite based"], ["एन्नोर ताप विद्युत केंद्र", "Ennore Thermal Power Station", "तमिलनाडु — चेन्नई के पास", "Tamil Nadu — near Chennai"], ["बोकारो ताप विद्युत केंद्र", "Bokaro Thermal Power Station", "झारखंड — दामोदर घाटी क्षेत्र", "Jharkhand — Damodar valley region"], ["दुर्गापुर ताप विद्युत केंद्र", "Durgapur Thermal Power Station", "पश्चिम बंगाल — दामोदर नदी के पास", "West Bengal — near the Damodar river"]], "solar": [["भड़ला सौर पार्क", "Bhadla Solar Park", "राजस्थान — भारत का सबसे बड़ा सौर पार्क", "Rajasthan — India's largest solar park"], ["पावागड़ा सौर पार्क", "Pavagada Solar Park", "कर्नाटक — तुमकुर ज़िले में", "Karnataka — in Tumakuru district"], ["कुरनूल सौर पार्क", "Kurnool Solar Park", "आंध्र प्रदेश — अल्ट्रा मेगा सौर पार्क", "Andhra Pradesh — ultra mega solar park"], ["रीवा सौर परियोजना", "Rewa Solar Project", "मध्य प्रदेश — प्रसिद्ध सौर परियोजना", "Madhya Pradesh — well-known solar project"], ["चारणका सौर पार्क", "Charanka Solar Park", "गुजरात — पाटन ज़िले में", "Gujarat — in Patan district"], ["कामुथी सौर परियोजना", "Kamuthi Solar Project", "तमिलनाडु — रामनाथपुरम ज़िले में", "Tamil Nadu — in Ramanathapuram district"], ["मोढेरा", "Modhera", "गुजरात — भारत का पहला सौर ग्राम", "Gujarat — India's first solar village"], ["कोचीन हवाई अड्डा", "Cochin Airport", "केरल — पूर्ण सौर ऊर्जा वाला पहला हवाई अड्डा", "Kerala — first fully solar-powered airport"], ["भारतीय सौर ऊर्जा निगम (SECI)", "Solar Energy Corporation of India (SECI)", "नई दिल्ली — सौर परियोजनाओं की कंपनी", "New Delhi — company for solar projects"], ["पीएम सूर्य घर योजना", "PM Surya Ghar Scheme", "घरों की छत पर सौर पैनल की योजना", "Scheme for rooftop solar panels on homes"], ["पीएम-कुसुम योजना", "PM-KUSUM Scheme", "किसानों के लिए सौर पंप की योजना", "Scheme for solar pumps for farmers"], ["अंतरराष्ट्रीय सौर गठबंधन (ISA)", "International Solar Alliance (ISA)", "गुरुग्राम, हरियाणा — मुख्यालय", "Gurugram, Haryana — headquarters"], ["राष्ट्रीय सौर मिशन", "National Solar Mission", "जवाहरलाल नेहरू राष्ट्रीय सौर मिशन (2010)", "Jawaharlal Nehru National Solar Mission (2010)"], ["कडप्पा सौर पार्क", "Kadapa Solar Park", "आंध्र प्रदेश — गालीवीडु क्षेत्र", "Andhra Pradesh — Galiveedu region"], ["मंदसौर सौर पार्क", "Mandsaur Solar Park", "मध्य प्रदेश — मंदसौर ज़िले में", "Madhya Pradesh — in Mandsaur district"]], "org": [["एनटीपीसी (NTPC)", "NTPC", "नई दिल्ली — ताप विद्युत की सबसे बड़ी कंपनी", "New Delhi — largest thermal power company"], ["एनएचपीसी (NHPC)", "NHPC", "फरीदाबाद, हरियाणा — जल विद्युत कंपनी", "Faridabad, Haryana — hydropower company"], ["एसजेवीएन (SJVN)", "SJVN", "शिमला, हिमाचल प्रदेश — जल विद्युत कंपनी", "Shimla, Himachal Pradesh — hydropower company"], ["पावर ग्रिड कॉर्पोरेशन (PGCIL)", "Power Grid Corporation (PGCIL)", "गुरुग्राम, हरियाणा — विद्युत पारेषण कंपनी", "Gurugram, Haryana — power transmission company"], ["इरेडा (IREDA)", "IREDA", "नई दिल्ली — नवीकरणीय ऊर्जा वित्त कंपनी", "New Delhi — renewable energy finance company"], ["नवीन व नवीकरणीय ऊर्जा मंत्रालय (MNRE)", "Ministry of New and Renewable Energy (MNRE)", "नई दिल्ली — सौर-पवन ऊर्जा का मंत्रालय", "New Delhi — ministry for solar and wind energy"], ["केंद्रीय विद्युत प्राधिकरण (CEA)", "Central Electricity Authority (CEA)", "नई दिल्ली — विद्युत क्षेत्र का प्राधिकरण", "New Delhi — authority for the power sector"], ["ग्रिड-इंडिया", "Grid-India", "नई दिल्ली — राष्ट्रीय भार प्रेषण केंद्र", "New Delhi — national load dispatch centre"], ["ओएनजीसी (ONGC)", "ONGC", "नई दिल्ली — तेल व गैस खोज कंपनी", "New Delhi — oil and gas exploration company"], ["कोल इंडिया", "Coal India", "कोलकाता — कोयला उत्पादन की सबसे बड़ी कंपनी", "Kolkata — largest coal producing company"], ["गेल (GAIL)", "GAIL", "नई दिल्ली — प्राकृतिक गैस कंपनी", "New Delhi — natural gas company"], ["इंडियन ऑयल (IOCL)", "Indian Oil (IOCL)", "नई दिल्ली — पेट्रोलियम कंपनी", "New Delhi — petroleum company"], ["हिंदुस्तान पेट्रोलियम (HPCL)", "Hindustan Petroleum (HPCL)", "मुंबई — पेट्रोलियम कंपनी", "Mumbai — petroleum company"], ["भारत पेट्रोलियम (BPCL)", "Bharat Petroleum (BPCL)", "मुंबई — पेट्रोलियम व गैस कंपनी", "Mumbai — petroleum and gas company"], ["प्रधानमंत्री उज्ज्वला योजना", "Pradhan Mantri Ujjwala Yojana", "गरीब परिवारों को LPG कनेक्शन की योजना", "Scheme for LPG connections to poor families"]]};
+      function erEnergyState() {
+        if (!window.__erEnergy) window.__erEnergy = { tab: "atomic", quiz: null };
+        return window.__erEnergy;
+      }
+      function erEnergyBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erEnergyBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erEnergyQuizMake(tab) {
+        var list = ER_ENERGY[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erEnergyQuizHtml() {
+        var st = erEnergyState(), qz = st.quiz;
+        if (!qz) {
+          var best = erEnergyBest();
+          return '<button type="button" data-energy-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-energy-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "thermal"
+          ? erST("यह ताप विद्युत केंद्र कहाँ है या इसका तथ्य चुनो:", "Where is this thermal power station, or choose its fact:")
+          : st.tab === "solar"
+          ? erST("इसका सही स्थान या तथ्य चुनो:", "Choose the correct place or fact:")
+          : st.tab === "org"
+          ? erST("इस संस्थान या योजना का सही तथ्य चुनो:", "Choose the correct fact about this institution or scheme:")
+          : erST("इसका सही स्थान या तथ्य चुनो:", "Choose the correct place or fact:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-energy-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erEnergyHtml() {
+        var st = erEnergyState();
+        var tabs = ER_ENERGY_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-energy-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_ENERGY[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-energy-card" data-home-extra aria-label="' +
+          erST("⚡ ऊर्जा केंद्र", "Energy Centre") + '">' +
+          "<h2>" + erST("⚡ ऊर्जा केंद्र", "Energy Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में परमाणु संयंत्र, ताप विद्युत केंद्र, सौर पार्क और ऊर्जा संस्थान सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Atomic plants, thermal power stations, solar parks and energy institutions are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-energy-quiz" style="margin-top:14px">' +
+          erEnergyQuizHtml() + "</div></section>";
+      }
+      function erEnergyRefresh() {
+        var card = document.getElementById("er-energy-card");
+        if (card) card.outerHTML = erEnergyHtml();
+      }
+      function erEnergyQuizStart() {
+        var st = erEnergyState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erEnergyQuizMake(st.tab) };
+        erEnergyRefresh();
+      }
+      function erEnergyQuizAnswer(val) {
+        var st = erEnergyState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erEnergyBest()) {
+            try {
+              localStorage.setItem("erEnergyBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erEnergyQuizMake(st.tab);
+        erEnergyRefresh();
+      }
+      function erEnergyQuizStop() {
+        erEnergyState().quiz = null;
+        erEnergyRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
