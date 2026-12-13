@@ -311,7 +311,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           adhureHtml =
             '<section class="resume-section" id="adhure-tests" aria-label="Resume Tests">' +
               '<div class="resume-head"><h2>Resume Tests</h2><span class="resume-count num">' + savedList.length + '</span>' +
-              '<p>Resume Test Resume।</p></div>' +
+              '<p>अधूरे टेस्ट जहाँ छोड़े थे, वहीं से जारी करो।</p></div>' +
               '<div class="resume-list">' +
               savedList.map(function (p) {
                 return '<div class="resume-row"><div class="resume-main"><b>' + esc(p.name) + '</b>' +
