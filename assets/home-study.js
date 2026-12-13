@@ -7353,6 +7353,7 @@
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
       var ER_KENDRA_GROUPS = [
         ["all", "सभी", "All"],
+        ["fav", "पसंदीदा", "Favourites"],
         ["padhai", "पढ़ाई-योजना", "Study Plan"],
         ["bhasha", "भाषा-गणित", "Language-Maths"],
         ["vigyan", "विज्ञान", "Science"],
@@ -7381,6 +7382,46 @@
         "er-org-card": "samanya", "er-yoj-card": "samanya",
         "er-din-card": "samanya"};
       window.__erKendraGroup = window.__erKendraGroup || "all";
+      /* Pasandida kendra (14 Dec 2026): star dabane par kendra
+         sabse upar pin ho jata hai aur "Pasandida" samooh mein
+         alag dikhta hai — 37 kendraon mein roz wale turant
+         milen. Pasand erKendraPins mein sahji rehti hai
+         (ER_PERSONAL_KEYS mein hai, logout par stash). */
+      function erKendraPins() {
+        try {
+          var a = JSON.parse(localStorage.getItem("erKendraPins") || "[]");
+          return Array.isArray(a) ? a.filter(function (id) {
+            return ER_KENDRA_IDS.indexOf(id) >= 0; }) : [];
+        } catch (e) { return []; }
+      }
+      function erKendraPinSave(a) {
+        try { localStorage.setItem("erKendraPins", JSON.stringify(a)); }
+        catch (e) {}
+      }
+      function erKendraSort() {
+        var sec = document.getElementById("er-kendra-search-card");
+        if (!sec || !sec.parentNode) return;
+        var pins = erKendraPins();
+        var cards = erKendraCards().slice().sort(function (a, b) {
+          var pa = pins.indexOf(a.id), pb = pins.indexOf(b.id);
+          if (pa >= 0 || pb >= 0) {
+            if (pa < 0) return 1;
+            if (pb < 0) return -1;
+            return pa - pb;
+          }
+          return ER_KENDRA_IDS.indexOf(a.id) -
+            ER_KENDRA_IDS.indexOf(b.id);
+        });
+        var anchor = sec;
+        cards.forEach(function (c) {
+          anchor.parentNode.insertBefore(c, anchor.nextSibling);
+          anchor = c;
+        });
+        var chip = document.querySelector(
+          '[data-er-kendra-group="fav"]');
+        if (chip) chip.textContent =
+          erST("पसंदीदा", "Favourites") + " (" + pins.length + ")";
+      }
       window.__erKendraOpen = window.__erKendraOpen || {};
       function erKendraApply(card) {
         if (!card || ER_KENDRA_IDS.indexOf(card.id) < 0) return;
@@ -7396,6 +7437,20 @@
           btn.setAttribute("data-er-kendra-toggle", card.id);
           h.appendChild(btn);
         }
+        var pin = h.querySelector("[data-er-kendra-pin]");
+        if (!pin) {
+          pin = document.createElement("button");
+          pin.type = "button";
+          pin.className = "er-kendra-pin";
+          pin.setAttribute("data-er-kendra-pin", card.id);
+          h.appendChild(pin);
+        }
+        var pinned = erKendraPins().indexOf(card.id) >= 0;
+        pin.setAttribute("aria-pressed", pinned ? "true" : "false");
+        pin.setAttribute("aria-label", erST(
+          pinned ? "पसंदीदा से हटाओ" : "पसंदीदा में रखो",
+          pinned ? "Remove from favourites" : "Add to favourites"));
+        pin.textContent = pinned ? "\u2605" : "\u2606";
         btn.setAttribute("aria-expanded", open ? "true" : "false");
         btn.textContent = (open ? "\u25b4 " : "\u25be ") +
           erST(open ? "बंद करो" : "खोलो", open ? "Close" : "Open");
@@ -7417,6 +7472,8 @@
             (c.getAttribute("aria-label") || "")).toLowerCase();
           var grp = window.__erKendraGroup || "all";
           var hit = (grp === "all" ||
+              (grp === "fav" &&
+                erKendraPins().indexOf(c.id) >= 0) ||
               ER_KENDRA_GROUP_OF[c.id] === grp) &&
             (!q || name.indexOf(q) >= 0);
           c.style.display = hit ? "" : "none";
@@ -7439,6 +7496,12 @@
             "padding:8px 14px;margin-left:8px;border-radius:999px;" +
             "border:1.5px solid #f97316;background:rgba(249,115,22,.12);" +
             "color:inherit;font-weight:700;cursor:pointer}" +
+            ".er-kendra-pin{float:right;min-width:44px;min-height:44px;" +
+            "margin-left:8px;border-radius:999px;cursor:pointer;" +
+            "border:1.5px solid var(--line);background:transparent;" +
+            "color:#f97316;font-size:1.15rem;line-height:1}" +
+            ".er-kendra-pin[aria-pressed='true']{" +
+            "border-color:#f97316;background:rgba(249,115,22,.16)}" +
             ".er-kendra-chip{min-height:44px;padding:8px 14px;" +
             "border-radius:999px;border:1.5px solid var(--line);" +
             "background:transparent;color:inherit;font-weight:700;" +
@@ -7471,6 +7534,7 @@
               erST("केंद्र समूह", "Centre groups") + '">' +
               ER_KENDRA_GROUPS.map(function (g) {
                 var n = g[0] === "all" ? ER_KENDRA_IDS.length :
+                  g[0] === "fav" ? erKendraPins().length :
                   ER_KENDRA_IDS.filter(function (id) {
                     return ER_KENDRA_GROUP_OF[id] === g[0];
                   }).length;
@@ -7497,6 +7561,7 @@
           }
         }
         erKendraCards().forEach(erKendraApply);
+        erKendraSort();
         erKendraFilter();
         if (window.__erKendraObs) window.__erKendraObs.disconnect();
         if (window.MutationObserver) {
@@ -7511,6 +7576,17 @@
           document.addEventListener("click", function (e) {
             var t = e.target && e.target.closest ? e.target : null;
             if (!t) return;
+            var pinBtn = t.closest("[data-er-kendra-pin]");
+            if (pinBtn) {
+              var pid = pinBtn.getAttribute("data-er-kendra-pin");
+              var pins = erKendraPins(), at = pins.indexOf(pid);
+              if (at >= 0) pins.splice(at, 1); else pins.push(pid);
+              erKendraPinSave(pins);
+              erKendraCards().forEach(erKendraApply);
+              erKendraSort();
+              erKendraFilter();
+              return;
+            }
             var tg = t.closest("[data-er-kendra-toggle]");
             if (tg) {
               var id = tg.getAttribute("data-er-kendra-toggle");
