@@ -172,7 +172,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               type: erTestType(c).key,
               q: c.questions.length, min: c.minutes || 10,
               cat: erCatOfExam(def.key),
-              pyq: /original paper/i.test(c.en || "") && !/similar/i.test(c.en || "") ? "1" : "0"
+              pyq: erIsPyq(c) ? "1" : "0"
             };
           }
           var hay = st.hay;
@@ -277,7 +277,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               (function () {
                 var nP = 0, nF = 0;
                 items.forEach(function (it) {
-                  if (/original paper/i.test(it.c.en || "") && !/similar/i.test(it.c.en || "")) nP++; else nF++;
+                  if (erIsPyq(it.c)) nP++; else nF++;
                 });
                 var parts = [];
                 if (isBookExam(def.key)) parts.push("Chapter-wise " + items.length);

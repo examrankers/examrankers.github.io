@@ -180,7 +180,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
                   '<button class="btn btn-primary btn-sm" type="button" data-series-jump="chapter" data-jump-target="yct-sub-' + sd[0] + '">Chapter-wise Test देखें</button></div>';
               }).join("") + '</div>';
           } else {
-            pyqItems = items.filter(function (it) { return /original paper/i.test(it.c.en || "") && !/similar/i.test(it.c.en || ""); });
+            pyqItems = items.filter(function (it) { return erIsPyq(it.c); });
             fullItems = items.filter(function (it) { return pyqItems.indexOf(it) === -1; });
             nPyq = pyqItems.length; nFull = fullItems.length;
             function yearRows(list) {

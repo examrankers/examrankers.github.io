@@ -61,10 +61,7 @@
       function erSfPaceSec(min, q) { return q > 0 ? (min || 10) * 60 / q : 999; }
       function erSfPaceBucket(min, q) { var s = erSfPaceSec(min, q); return s < 40 ? "p40" : s < 60 ? "p60" : "p61"; }
       var erSfMoreOpen = false;
-      function erSfIsPyq(c) {
-        return /original paper/i.test(c.en || "") &&
-          !/similar/i.test(c.en || "");
-      }
+      function erSfIsPyq(c) { return erIsPyq(c); }
       function erSfExtraActive() {
         return erSf.dur !== "all" || erSf.qty !== "all" ||
           erSf.pace !== "all" || erSf.status !== "all" ||

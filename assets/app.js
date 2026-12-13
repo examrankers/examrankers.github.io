@@ -232,6 +232,83 @@
           requestIdleCallback(go, { timeout: 3000 });
         else setTimeout(go, 1500);
       })();
+      /* Catalog split (13 Dec 2026): English naam
+         assets/catalog-en.js mein lazy hain — pehla catalog
+         ~9 KB gzip halka. Naam idle par, pehle pointer/key par,
+         khoj/series se pehle (chain mein) aur English pref par
+         preload se aate hain. Tab tak label/PYQ/kram flags aur
+         sortKey se sahi rehte hain (catalog-index header dekho). */
+      var ER_CATALOG_EN_LOADED = false, ER_CATALOG_EN_LOADING = null;
+      var ER_CATALOG_EN_FAILED = false;
+      window.__erApplyCatalogEn = function () {
+        var names = window.__erCatalogEn;
+        if (!names) return;
+        ER_CATALOG_EN_LOADED = true;
+        var rows = window.__ER_CATALOG || [];
+        var byId = {};
+        for (var i = 0; i < rows.length && i < names.length; i++) {
+          if (!rows[i][2]) rows[i][2] = names[i];
+          byId[rows[i][0]] = names[i];
+        }
+        if (typeof CATEGORIES !== "undefined")
+          CATEGORIES.forEach(function (c) {
+            if (!c.en && byId[c.id]) c.en = byId[c.id];
+          });
+        /* khoj-card ki sthir jaankari en ke bina bani ho to
+           taaza bane — aam taur par khoj chain en ka intezaar
+           karti hai, ye sirf suraksha hai */
+        if (window.__erCardStatic) window.__erCardStatic = {};
+      };
+      function erLoadCatalogEn(cb) {
+        if (ER_CATALOG_EN_LOADED || window.__erCatalogEn) {
+          window.__erApplyCatalogEn();
+          if (cb) cb(true);
+          return;
+        }
+        if (!window.__ER_CATALOG || ER_CATALOG_EN_FAILED) {
+          if (cb) cb(false);
+          return;
+        }
+        if (ER_CATALOG_EN_LOADING) {
+          if (cb) ER_CATALOG_EN_LOADING.push(cb);
+          return;
+        }
+        ER_CATALOG_EN_LOADING = cb ? [cb] : [];
+        var s = document.createElement("script");
+        s.src = "assets/catalog-en.js";
+        s.async = true;
+        s.onload = function () {
+          window.__erApplyCatalogEn();
+          var q = ER_CATALOG_EN_LOADING; ER_CATALOG_EN_LOADING = null;
+          q.forEach(function (f) { f(true); });
+        };
+        s.onerror = function () {
+          /* en naam na aaye to bhi site chale: label/PYQ/kram
+             flags se sahi hain, khoj Hindi naam se chalegi */
+          ER_CATALOG_EN_FAILED = true;
+          var q = ER_CATALOG_EN_LOADING; ER_CATALOG_EN_LOADING = null;
+          q.forEach(function (f) { f(false); });
+        };
+        document.head.appendChild(s);
+      }
+      window.erLoadCatalogEn = erLoadCatalogEn;
+      (function () {
+        try {
+          var c = navigator.connection;
+          if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")))
+            return;
+        } catch (e) {}
+        var go = function () { erLoadCatalogEn(function () {}); };
+        if (window.requestIdleCallback)
+          requestIdleCallback(go, { timeout: 3000 });
+        else setTimeout(go, 1500);
+      })();
+      document.addEventListener("pointerdown", function () {
+        erLoadCatalogEn(function () {});
+      }, { once: true });
+      document.addEventListener("keydown", function () {
+        erLoadCatalogEn(function () {});
+      }, { once: true });
       /* app-lazy se pehle ka click yaad rakhkar load ke baad
          dobara; guard asli handler jaisa (andar ka data-*
          button test shuru nahi karta). */
@@ -589,12 +666,16 @@
          catalog defer load hota hai, initShell usse pehle 0 ginati
          se sidebar bana deta hai — catalog aate hi asal ginati
          bhar do, warna 0 atka rehta hai. */
+      /* PYQ pehchan: catalog flags se __type (en naam lazy hai),
+         purane page-data row par en naam se wahi niyam. */
+      function erIsPyq(c) {
+        if (c && c.__type) return c.__type === "original";
+        return /original paper/i.test((c && c.en) || "") &&
+          !/similar/i.test((c && c.en) || "");
+      }
       function erPyqCount() {
         var n = 0;
-        CATEGORIES.forEach(function (c) {
-          if (/original paper/i.test(c.en || "") &&
-              !/similar/i.test(c.en || "")) n++;
-        });
+        CATEGORIES.forEach(function (c) { if (erIsPyq(c)) n++; });
         return n;
       }
       function erRefreshShellCounts() {
@@ -652,6 +733,7 @@
           try { CATEGORIES = window.erSiteControlCatalog(CATEGORIES); } catch (e) {}
         }
         attempts = loadAttempts();
+        if (window.__erCatalogEn) window.__erApplyCatalogEn();
         erRefreshShellCounts();
         var appEl = document.getElementById("app");
         if (appEl && appEl.querySelector(".tb-loading"))
@@ -711,6 +793,9 @@
         if (r[5] != null) c.negLabel = r[5];
         if (r[6] != null) c.marksEach = r[6];
         if (r[7] != null) c.sortKey = r[7];
+        var _tc = (r[8] >> 4) & 15;
+        if (_tc) c.__type = ["memory", "original", "mock",
+          "practice-set", "practice", "solved", "chapter"][_tc - 1];
         if (r[8] & 1) c.enOnly = true;
         if (r[8] & 2) c.hiOnly = true;
         if (r[8] & 4) c.langLock = "hi";
@@ -788,6 +873,7 @@
                 full.__eff = old.__eff;
                 full.__opts = old.__opts;
                 full.__lang = old.__lang;
+                if (!full.__type && old.__type) full.__type = old.__type;
                 if (!full.theme && old.theme) full.theme = old.theme;
                 if (!full.sections && old.sections) full.sections = old.sections;
                 if (full.marksEach == null && old.marksEach != null) full.marksEach = old.marksEach;
@@ -876,6 +962,14 @@
          sirf wahi jiske en mein saaf "Original Paper" hai — practice/
          mock/chapter test ko Original Paper kabhi mat likho. */
       function erTestType(c) {
+        if (c && c.__type) {
+          var _labels = { memory: "MEMORY-BASED", original: "ORIGINAL PAPER",
+            mock: "MOCK TEST", "practice-set": "PRACTICE SET",
+            practice: "PRACTICE TEST", solved: "SOLVED PAPER",
+            chapter: "CHAPTER TEST" };
+          var _key = c.__type === "practice-set" ? "practice" : c.__type;
+          return { key: _key, label: _labels[c.__type] || "CHAPTER TEST" };
+        }
         var en = (c.en || "").toLowerCase(), nm = (c.name || "").toLowerCase();
         var t = en + " " + nm;
         if (/similar|memory-based|memory based/.test(t)) return { key: "memory", label: "MEMORY-BASED" };
@@ -1820,6 +1914,9 @@
           }
           /* YCT: chapter (grp) -> part (shift) ka order pehle se sahi hai */
           if (c.id && (c.id.indexOf("yct-") === 0 || erChapterKindOf(c.id))) return base;
+          /* en naam lazy hai: sortKey mein asal taarikh/shift
+             pakki likhi hai, wahi kram rakho */
+          if (!c.en) return base;
           var parsed = paperDateFromText(c);
           if (parsed && parsed.date) {
             return { grp: base.grp || 0, year: base.year || 0, date: parsed.date, shift: (parsed.shift != null ? parsed.shift : (base.shift || 0)), label: base.label || "" };
@@ -2107,6 +2204,10 @@
          function stub ki jagah le leta hai. */
       var ER_SEARCH_LOADED = false, ER_SEARCH_LOADING = null;
       function erLoadHomeSearch(cb) {
+        if (!ER_CATALOG_EN_LOADED && !ER_CATALOG_EN_FAILED && window.__ER_CATALOG) {
+          erLoadCatalogEn(function () { erLoadHomeSearch(cb); });
+          return;
+        }
         if (!ER_SECTION_LOADED) { erLoadSectionTools(function (ok) {
           if (ok) erLoadHomeSearch(cb); else cb(false);
         }); return; }
@@ -2182,6 +2283,10 @@
          file mein karo, yahan nahi. */
       var ER_SERIES_LOADED = false, ER_SERIES_LOADING = null;
       function erLoadHomeSeries(cb) {
+        if (!ER_CATALOG_EN_LOADED && !ER_CATALOG_EN_FAILED && window.__ER_CATALOG) {
+          erLoadCatalogEn(function () { erLoadHomeSeries(cb); });
+          return;
+        }
         if (!ER_PROGRESS_LOADED) { erLoadProgressTools(function (ok) {
           if (ok) erLoadHomeSeries(cb); else cb(false);
         }); return; }
