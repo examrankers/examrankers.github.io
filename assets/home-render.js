@@ -403,14 +403,11 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           '</section>'; /* trust strip hatayi (11 Dec): wahi counts/free/login hero mein pehle se hain */
         var erCatDefs = [
           { title: "SSC", exams: "CGL · CHSL · GD Constable · MTS", icon: catIcons.ssc, counts: erCountCat("ssc"), bm: bmCountCat("ssc"), attr: 'data-er-scroll="cat-ssc"' },
-          { title: "Railway", exams: "RRB ALP · NTPC · Group D · JE · Technician", icon: catIcons.railway, counts: erCountCat("railway"), bm: bmCountCat("railway"), attr: 'data-er-scroll="cat-railway"' },
+          { title: "Railway", exams: "RRB ALP · NTPC · Group D · JE · RPF SI · Technician", icon: catIcons.railway, counts: erCountCat("railway"), bm: bmCountCat("railway"), attr: 'data-er-scroll="cat-railway"' },
           { title: "Subject-wise Test", exams: "सामान्य विज्ञान · GK · कंप्यूटर · English Tests", icon: catIcons.yct, counts: erCountCat("yct"), bm: bmCountCat("yct"), attr: 'data-er-scroll="cat-yct"' },
           { title: "Defence", exams: "CDS · NDA · AFCAT · Agniveer", icon: catIcons.defence, counts: erCountCat("defence"), bm: bmCountCat("defence"), attr: 'data-er-scroll="cat-defence"' },
           { title: "Banking", exams: "IBPS Clerk · IBPS PO", icon: catIcons.banking, counts: erCountCat("banking"), bm: bmCountCat("banking"), attr: 'data-er-scroll="cat-banking"' },
-          { title: "BPSC", exams: "BPSC CCE Prelims", icon: catIcons.state, counts: erCountCat("state"), bm: bmCountCat("state"), attr: 'data-er-scroll="cat-state"' },
-          { title: "AFCAT", exams: "Air Force Common Admission Test", icon: (byExam.afcat && byExam.afcat[0] ? byExam.afcat[0].c.icon : catIcons.defence), counts: erCountExam("afcat"), bm: bmCountKeys(["afcat"]), attr: 'data-open-exam="afcat"' },
-          { title: "RPF SI", exams: "Railway Protection Force SI", icon: (byExam.rpfsi && byExam.rpfsi[0] ? byExam.rpfsi[0].c.icon : catIcons.railway), counts: erCountExam("rpfsi"), bm: bmCountKeys(["rpfsi"]), attr: 'data-open-exam="rpfsi"' },
-          { title: "All Exams", exams: "All Tests · Previous Year Papers", icon: bookIc, counts: { t: erTotalTests, q: erTotalQ }, bm: bmTotal(), attr: "data-er-allpapers" }
+          { title: "BPSC", exams: "BPSC CCE Prelims", icon: catIcons.state, counts: erCountCat("state"), bm: bmCountCat("state"), attr: 'data-er-scroll="cat-state"' }
         ];
         var erCatHtml =
           '<section data-home-extra aria-label="परीक्षा श्रेणियाँ">' +
