@@ -1094,3 +1094,9 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 .q-tools::-webkit-scrollbar{display:none}
 .q-text,.opt-row,.sol-text,.solution-text{font-family:"Mukta","Hind",system-ui,sans-serif!important;letter-spacing:normal!important;word-spacing:normal!important}
 .q-area{padding-bottom:118px!important}
+
+/* Re-attempt fresh + bottom bar ke peeche content na kate (13 Dec 2026) */
+.player-main .q-area{padding-bottom:120px}
+.palette-rail{scroll-padding-bottom:120px}
+.palette-rail .palette-body:last-child{padding-bottom:120px}
+.sec-prog-row{min-height:52px}

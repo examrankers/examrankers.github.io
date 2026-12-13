@@ -4007,6 +4007,12 @@
         var lang = t.langLock || r.lang || "both";
         var mine = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
         var state = q.del ? "deleted" : (mine === -1 ? "skip" : (mine === q.a ? "ok" : "bad"));
+        /* Re-attempt fresh (13 Dec 2026): toggle ON par purana
+           sahi/galat rang, badge, marks, solution sab chhupe;
+           naya jawab chunne ke baad hi dikhe. */
+        var reChoice = (solState.reattemptOn && r.reattempt[i] != null) ? r.reattempt[i] : null;
+        var reFresh = solState.reattemptOn && reChoice == null;
+        var reDone = solState.reattemptOn && reChoice != null;
         var enQ = qEn(q), enOpts = qEnOpts(q), enExp = qEnExp(q);
         var hasEn = !!enQ;
         var enList = enOpts ? enOpts.map(function (x, oi) {
@@ -4014,25 +4020,36 @@
         }) : q.o;
         var qTime = (r.qTimes && r.qTimes[i]) || 0;
         var negTxt = q.neg != null ? String(q.neg) : (t.negLabel || "0.25");
-        var marksPill = state === "ok"
-          ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
-          : state === "bad"
-            ? '<span class="meta-pill pill-bad">Marks ' + (r.mode === "exam" && negTxt !== "0" ? "−" + negTxt : "0") + '</span>'
-            : '<span class="meta-pill pill-ok">Marks +' + fmtMark(t.marksEach) + '</span>';
-        var statePill = state === "ok" ? '<span class="meta-pill pill-ok">Correct</span>'
-          : state === "bad" ? '<span class="meta-pill pill-bad">Incorrect</span>'
-          : state === "deleted" ? '<span class="meta-pill pill-ok">Correct</span>'
-          : '<span class="meta-pill pill-skip">Unattempted</span>';
+        var marksPill = reFresh ? ""
+          : reDone
+            ? (reChoice === q.a && !q.del
+              ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
+              : '<span class="meta-pill pill-bad">Marks 0</span>')
+            : state === "ok"
+              ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
+              : state === "bad"
+                ? '<span class="meta-pill pill-bad">Marks ' + (r.mode === "exam" && negTxt !== "0" ? "−" + negTxt : "0") + '</span>'
+                : '<span class="meta-pill pill-ok">Marks +' + fmtMark(t.marksEach) + '</span>';
+        var statePill = reFresh ? ""
+          : reDone
+            ? (reChoice === q.a && !q.del
+              ? '<span class="meta-pill pill-ok">Correct</span>'
+              : '<span class="meta-pill pill-bad">Incorrect</span>')
+            : state === "ok" ? '<span class="meta-pill pill-ok">Correct</span>'
+              : state === "bad" ? '<span class="meta-pill pill-bad">Incorrect</span>'
+              : state === "deleted" ? '<span class="meta-pill pill-ok">Correct</span>'
+              : '<span class="meta-pill pill-skip">Unattempted</span>';
 
         function solOpts(list, enBilingual, figLang) {
           return '<div class="opt-rows">' + list.map(function (opt, oi) {
             var cls = "opt-row", inner = '<span class="dot"></span>';
-            if (!q.del && oi === q.a) { cls += " right"; inner = TB_ICONS.tick; }
-            else if (!q.del && mine === oi && mine !== q.a) { cls += " wrong"; inner = TB_ICONS.cross; }
-            if (solState.reattemptOn && r.reattempt[i] === oi) cls += " re-chosen";
-            var optLabel = 'विकल्प ' + letters[oi] + ': ' + optTextLabel(q, oi, figLang || lang) +
-              (!q.del && oi === q.a ? ' — सही उत्तर' :
-               (!q.del && mine === oi && mine !== q.a) ? ' — आपका गलत जवाब' : '');
+            if (!reFresh && !q.del && oi === q.a) { cls += " right"; inner = TB_ICONS.tick; }
+            else if (!reFresh && !q.del && (reDone ? reChoice : mine) === oi && (reDone ? reChoice : mine) !== q.a) { cls += " wrong"; inner = TB_ICONS.cross; }
+            if (reDone && reChoice === oi) cls += " re-chosen";
+            var optLabel = 'Option ' + letters[oi] + ': ' + optTextLabel(q, oi, figLang || lang) +
+              (reFresh ? '' :
+               !q.del && oi === q.a ? ' — Correct answer' :
+               (!q.del && (reDone ? reChoice : mine) === oi && (reDone ? reChoice : mine) !== q.a) ? ' — Your incorrect answer' : '');
             return '<button class="' + cls + '" data-reopt="' + oi + '" type="button" aria-label="' + esc(optLabel).replace(/"/g, "&quot;") + '"' + (solState.reattemptOn ? "" : " disabled") + '>' +
               '<span class="radio" aria-hidden="true">' + inner + '</span>' +
               '<span class="opt-letter num">' + letters[oi] + '</span>' +
@@ -4046,7 +4063,7 @@
         } else if (lang === "en" && hasEn) {
           bodyHtml = '<p class="q-text">' + esc(enQ) + '</p>' + stemFigHtml(q, "en") + solOpts(enList, null, "en");
         } else if (lang === "hi" || !hasEn) {
-          bodyHtml = (lang === "en" ? '<p class="lang-note">English उपलब्ध नहीं है — यह सवाल हिंदी में दिखाया गया है।</p>' : '') +
+          bodyHtml = ((lang === "en" && /[\u0900-\u097F]/.test(q.q || "")) ? '<p class="lang-note">English is not available for this question — it is shown in Hindi.</p>' : '') +
             '<p class="q-text">' + esc(q.q) + '</p>' + stemFigHtml(q, "hi") + solOpts(q.o, null, "hi");
         } else {
           bodyHtml = qBothStemHtml(q.q, enQ) + stemFigHtml(q, "both") +
@@ -4062,7 +4079,7 @@
         var isCalc = /=/.test(q.e || "") && /[0-9]/.test(q.e || "");
         var correctLine = "";
         if (!q.del) {
-          if (lang === "en" && hasEn) correctLine = "The correct answer is (" + letters[q.a] + ") " + esc(optTextLabel(q, q.a, "en"));
+          if (lang === "en") correctLine = "The correct answer is (" + letters[q.a] + ") " + esc(optTextLabel(q, q.a, "en"));
           else if (lang === "hi" || !hasEn) correctLine = "सही उत्तर है — विकल्प (" + letters[q.a] + "): " + esc(optTextLabel(q, q.a, "hi"));
           else correctLine = "सही उत्तर है — विकल्प (" + letters[q.a] + "): " + esc(optTextLabel(q, q.a, "hi")) + (enOpts && !sameLangText(q.o[q.a], enList[q.a]) ? " / The correct answer is (" + letters[q.a] + ") " + esc(enList[q.a]) : "");
         }
@@ -4292,10 +4309,13 @@
         var palHtml = t.questions.map(function (_, pi) {
           if (pi < _solRange.from || pi > _solRange.to) return "";
           var st = qState(pi);
-          var cls = "pal-tile " + (st === "ok" ? "st-correct" : st === "bad" ? "st-incorrect" : "st-unattempted");
+          var reSt = !solState.reattemptOn ? st
+            : (r.reattempt[pi] == null ? "skip"
+              : (r.reattempt[pi] === t.questions[pi].a && !t.questions[pi].del ? "ok" : "bad"));
+          var cls = "pal-tile " + (reSt === "ok" ? "st-correct" : reSt === "bad" ? "st-incorrect" : "st-unattempted");
           if (pi === i) cls += " is-current";
           if (!solFilterMatch(st, pi)) cls += " dim";
-          var spd = speedCls(pi);
+          var spd = solState.reattemptOn ? "" : speedCls(pi);
           return '<button class="' + cls + '" data-pal="' + pi + '" type="button" aria-label="Question ' + (pi + 1) + '">' +
             (spd ? '<span class="spd-dot ' + spd + '" aria-hidden="true"></span>' : '') +
             '<span class="num">' + (pi + 1) + '</span></button>';
@@ -4316,7 +4336,7 @@
           leftHtml =
             '<div class="q-head-row">' +
               '<span class="q-no">Question No.<span class="num">' + (i + 1) + '</span> ' + statePill + solFilterPill +
-                '<span class="meta-pill pill-time">' + TB_ICONS.clock + 'You: <span class="num">' + fmtTime(qTime) + '</span></span> ' + marksPill + '</span>' +
+                (reFresh ? '' : '<span class="meta-pill pill-time">' + TB_ICONS.clock + 'You: <span class="num">' + fmtTime(qTime) + '</span></span> ') + marksPill + '</span>' +
               '<span class="q-tools">' +
                 '<button class="tool-btn' + (_bk2On ? ' is-on' : '') + '" id="btn-save-q" type="button">' + TB_ICONS.bookmark + (_bk2On ? 'Saved' : 'Save') + '</button>' +
                 '<button class="tool-btn" id="btn-report-q" type="button">' + TB_ICONS.flag + (r.reports[i] ? 'Reported' : 'Report') + '</button>' +
@@ -4324,11 +4344,13 @@
             '</div>' +
 
             bodyHtml +
-            (solState.reattemptOn && r.reattempt[i] != null
-              ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + (r.reattempt[i] === q.a && !q.del ? 'सही जवाब ✓' : 'गलत जवाब — सही विकल्प हरा (green) दिखाया गया है।') + '</p>'
-              : '') +
-            solHtml +
-            roughSolHtml(r, i, lang === "en" || window.erUiLangPref === "en");
+            (reFresh
+              ? '<p class="lang-note" style="margin-top:14px;">Practice mode — option चुनो, फिर सही जवाब और Solution दिखेगा।</p>'
+              : reDone
+                ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + (reChoice === q.a && !q.del ? 'Correct ✓' : 'Incorrect — सही option green में दिखाया है।') + '</p>'
+                : '') +
+            (reFresh ? '' : solHtml +
+            roughSolHtml(r, i, lang === "en" || window.erUiLangPref === "en"));
         }
 
         var solFilterOpts = [["all", "Filter: All"], ["correct", "Filter: Correct"], ["incorrect", "Filter: Incorrect"], ["unattempted", "Filter: Unattempted"]];
@@ -4510,6 +4532,7 @@
         });
         document.getElementById("reattempt-toggle").addEventListener("click", function () {
           solState.reattemptOn = !solState.reattemptOn;
+          if (solState.reattemptOn) { r.reattempt = {}; storeAttempts(); }
           renderSolutions(r, t, true);
         });
         document.getElementById("sol-qpaper").addEventListener("click", function () {

@@ -83,8 +83,8 @@
       function confPillsHtml(s, i, locked) {
         if (locked) return "";
         var cur = (s.conf && s.conf[i]) || 0;
-        return '<div class="conf-row" role="group" aria-label="जवाब कितना पक्का है">' +
-          '<span class="conf-q">कितना पक्का है?</span>' +
+        return '<div class="conf-row" role="group" aria-label="How sure are you?">' +
+          '<span class="conf-q">How sure?</span>' +
           [1, 2, 3].map(function (v) {
             return '<button class="conf-pill' + (cur === v ? " is-on" : "") +
               '" data-conf="' + v + '" type="button" aria-pressed="' + (cur === v) + '">' +
@@ -970,7 +970,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
          "andaaza par sahi" alag dikhta hai. 1=pakka, 2=thoda shak,
          3=andaaza, 0=nahi bataya. Sirf apne attempt ke aankde. */
       var ER_CONF = 1;
-      var CONF_LBL = { 1: "✅ पक्का", 2: "🤔 थोड़ा शक", 3: "🎲 अंदाज़ा" };
+      var CONF_LBL = { 1: "✅ Sure", 2: "🤔 Some Doubt", 3: "🎲 Guess" };
       var timerId = null;
       /* Screen Wake Lock (13 Dec 2026): test chalte samay phone ki
          screen apne aap na soye. Pause/finish/exit par chhoot jata
