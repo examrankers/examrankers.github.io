@@ -1040,3 +1040,229 @@ queue();})();
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Aaj ka Sawaal / Question of the Day (13 Dec 2026): homepage par
+   hero ke neeche roz ek naya sawaal (IST tareekh se chuna hua,
+   sabke liye ek hi). Jawaab tap karte hi sahi/galat rang, chhota
+   hal, lagatar dinon ki ginati (streak) aur share. Jawaab usi
+   din ke liye save rehta hai — page dobara kholne par wahi
+   sthiti dikhti hai. Hindi mode Devanagari, English mode poora
+   English. Koi personal jaankari nahi. */
+(function () {
+  if (window.__erQotd) return;
+  window.__erQotd = 1;
+  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  /* [vishayHi, vishayEn, sawaalHi, sawaalEn, vikalpHi, vikalpEn,
+      sahiIndex, halHi, halEn] */
+  var POOL = [
+    ["राजव्यवस्था","Polity","भारत का संविधान कब लागू हुआ?","When did the Constitution of India come into force?",["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],1,"संविधान 26 नवंबर 1949 को अपनाया गया और 26 जनवरी 1950 से लागू हुआ।","Adopted on 26 November 1949, it came into force on 26 January 1950."],
+    ["गणित","Maths","200 का 15% कितना होगा?","What is 15% of 200?",["20","25","30","35"],["20","25","30","35"],2,"200 × 15/100 = 30।","200 × 15/100 = 30."],
+    ["विज्ञान","Science","पानी का रासायनिक सूत्र क्या है?","What is the chemical formula of water?",["CO₂","H₂O","O₂","NaCl"],["CO₂","H₂O","O₂","NaCl"],1,"पानी में हाइड्रोजन के 2 और ऑक्सीजन का 1 परमाणु होता है।","Water has 2 hydrogen atoms and 1 oxygen atom."],
+    ["भूगोल","Geography","भारत के अंदर बहने वाली सबसे लंबी नदी कौन-सी है?","Which is the longest river flowing within India?",["यमुना","गोदावरी","गंगा","ब्रह्मपुत्र"],["Yamuna","Godavari","Ganga","Brahmaputra"],2,"गंगा भारत में लगभग 2,525 किमी बहती है।","The Ganga flows about 2,525 km within India."],
+    ["गणित","Maths","12 और 18 का लघुत्तम समापवर्त्य (LCM) क्या है?","What is the LCM of 12 and 18?",["24","36","48","72"],["24","36","48","72"],1,"12 = 2²×3, 18 = 2×3², इसलिए LCM = 2²×3² = 36।","12 = 2²×3 and 18 = 2×3², so LCM = 36."],
+    ["इतिहास","History","प्रथम विश्व युद्ध किस वर्ष शुरू हुआ?","In which year did the First World War begin?",["1914","1918","1939","1945"],["1914","1918","1939","1945"],0,"प्रथम विश्व युद्ध 1914 में शुरू होकर 1918 तक चला।","It began in 1914 and lasted until 1918."],
+    ["कंप्यूटर","Computer","CPU का पूरा नाम क्या है?","What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing Unit"],["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing Unit"],0,"CPU कंप्यूटर का मुख्य प्रसंस्करण भाग है।","The CPU is the main processing part of a computer."],
+    ["गणित","Maths","किसी त्रिभुज के तीनों कोणों का योग कितना होता है?","What is the sum of the three angles of a triangle?",["90°","180°","270°","360°"],["90°","180°","270°","360°"],1,"हर त्रिभुज के कोणों का योग 180° होता है।","The angles of every triangle add up to 180°."],
+    ["राजव्यवस्था","Polity","भारत के प्रथम राष्ट्रपति कौन थे?","Who was the first President of India?",["डॉ. सर्वपल्ली राधाकृष्णन","पं. जवाहरलाल नेहरू","डॉ. राजेंद्र प्रसाद","सरदार वल्लभभाई पटेल"],["Dr. Sarvepalli Radhakrishnan","Pt. Jawaharlal Nehru","Dr. Rajendra Prasad","Sardar Vallabhbhai Patel"],2,"डॉ. राजेंद्र प्रसाद 1950 से 1962 तक राष्ट्रपति रहे।","Dr. Rajendra Prasad served from 1950 to 1962."],
+    ["गणित","Maths","एक गाड़ी 2 घंटे में 60 किमी चलती है। उसकी गति क्या है?","A vehicle covers 60 km in 2 hours. What is its speed?",["20 किमी/घंटा","30 किमी/घंटा","40 किमी/घंटा","120 किमी/घंटा"],["20 km/h","30 km/h","40 km/h","120 km/h"],1,"गति = दूरी ÷ समय = 60 ÷ 2 = 30 किमी/घंटा।","Speed = distance ÷ time = 60 ÷ 2 = 30 km/h."],
+    ["विज्ञान","Science","सूर्य के सबसे निकट का ग्रह कौन-सा है?","Which planet is closest to the Sun?",["शुक्र","पृथ्वी","मंगल","बुध"],["Venus","Earth","Mars","Mercury"],3,"बुध सूर्य के सबसे निकट और सबसे छोटा ग्रह है।","Mercury is the closest and smallest planet."],
+    ["रीज़निंग","Reasoning","श्रृंखला पूरी करें: 7, 14, 21, 28, ?","Complete the series: 7, 14, 21, 28, ?",["32","35","42","49"],["32","35","42","49"],1,"हर बार 7 जुड़ रहा है, इसलिए अगला 35 है।","Each term adds 7, so the next is 35."],
+    ["राजव्यवस्था","Polity","लोकसभा का सामान्य कार्यकाल कितना होता है?","What is the normal term of the Lok Sabha?",["4 वर्ष","5 वर्ष","6 वर्ष","7 वर्ष"],["4 years","5 years","6 years","7 years"],1,"लोकसभा का कार्यकाल 5 वर्ष का होता है।","The Lok Sabha has a term of 5 years."],
+    ["विज्ञान","Science","विटामिन D का मुख्य प्राकृतिक स्रोत क्या है?","What is the main natural source of Vitamin D?",["बारिश का पानी","सूर्य का प्रकाश","मिट्टी","हवा"],["Rain water","Sunlight","Soil","Air"],1,"त्वचा सूर्य के प्रकाश से विटामिन D बनाती है।","Skin makes Vitamin D from sunlight."],
+    ["गणित","Maths","2⁵ का मान क्या है?","What is the value of 2⁵?",["10","16","32","64"],["10","16","32","64"],2,"2×2×2×2×2 = 32।","2×2×2×2×2 = 32."],
+    ["सामान्य ज्ञान","General Knowledge","पृथ्वी दिवस कब मनाया जाता है?","When is Earth Day observed?",["22 अप्रैल","5 जून","16 सितंबर","1 दिसंबर"],["22 April","5 June","16 September","1 December"],0,"पृथ्वी दिवस हर वर्ष 22 अप्रैल को मनाया जाता है।","Earth Day is observed every year on 22 April."],
+    ["सामान्य ज्ञान","General Knowledge","भारतीय रेलवे बोर्ड का मुख्यालय कहाँ है?","Where is the headquarters of the Railway Board?",["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],["Mumbai","Kolkata","New Delhi","Chennai"],2,"रेलवे बोर्ड का मुख्यालय नई दिल्ली में है।","The Railway Board is headquartered in New Delhi."],
+    ["गणित","Maths","भुजा 9 सेमी वाले वर्ग का क्षेत्रफल कितना होगा?","What is the area of a square with side 9 cm?",["36 वर्ग सेमी","72 वर्ग सेमी","81 वर्ग सेमी","99 वर्ग सेमी"],["36 cm²","72 cm²","81 cm²","99 cm²"],2,"क्षेत्रफल = भुजा × भुजा = 9 × 9 = 81 वर्ग सेमी।","Area = side × side = 9 × 9 = 81 cm²."],
+    ["इतिहास","History","महात्मा गांधी का जन्म किस वर्ष हुआ था?","In which year was Mahatma Gandhi born?",["1869","1885","1905","1920"],["1869","1885","1905","1920"],0,"गांधी जी का जन्म 2 अक्टूबर 1869 को पोरबंदर में हुआ था।","He was born on 2 October 1869 in Porbandar."],
+    ["विज्ञान","Science","ऑक्सीजन का परमाणु क्रमांक क्या है?","What is the atomic number of oxygen?",["6","7","8","16"],["6","7","8","16"],2,"ऑक्सीजन के नाभिक में 8 प्रोटॉन होते हैं।","Oxygen has 8 protons in its nucleus."],
+    ["गणित","Maths","3/4 को प्रतिशत में बदलने पर क्या मिलेगा?","What is 3/4 expressed as a percentage?",["25%","50%","75%","34%"],["25%","50%","75%","34%"],2,"3/4 × 100 = 75%।","3/4 × 100 = 75%."],
+    ["भूगोल","Geography","अरुणाचल प्रदेश की राजधानी कौन-सी है?","What is the capital of Arunachal Pradesh?",["दिसपुर","ईटानगर","कोहिमा","शिलांग"],["Dispur","Itanagar","Kohima","Shillong"],1,"ईटानगर अरुणाचल प्रदेश की राजधानी है।","Itanagar is the capital of Arunachal Pradesh."],
+    ["गणित","Maths","29 के बाद अगली अभाज्य संख्या कौन-सी है?","What is the next prime number after 29?",["30","31","33","37"],["30","31","33","37"],1,"31 केवल 1 और स्वयं से विभाजित होती है।","31 is divisible only by 1 and itself."],
+    ["विज्ञान","Science","DNA का पूरा नाम क्या है?","What does DNA stand for?",["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Nitrogen Acid","Dual Nucleic Acid"],["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Nitrogen Acid","Dual Nucleic Acid"],0,"DNA आनुवंशिक जानकारी रखता है।","DNA carries genetic information."],
+    ["विज्ञान","Science","समुद्र तल पर पानी किस तापमान पर उबलता है?","At what temperature does water boil at sea level?",["90°C","100°C","110°C","120°C"],["90°C","100°C","110°C","120°C"],1,"समुद्र तल पर पानी 100°C पर उबलता है।","Water boils at 100°C at sea level."],
+    ["गणित","Maths","45 का 20% कितना होगा?","What is 20% of 45?",["5","9","15","20"],["5","9","15","20"],1,"45 × 20/100 = 9।","45 × 20/100 = 9."],
+    ["इतिहास","History","प्लासी का युद्ध किस वर्ष हुआ था?","In which year was the Battle of Plassey fought?",["1757","1764","1772","1857"],["1757","1764","1772","1857"],0,"प्लासी का युद्ध 1757 में हुआ था।","The Battle of Plassey was fought in 1757."],
+    ["भूगोल","Geography","विश्व का सबसे बड़ा महासागर कौन-सा है?","Which is the largest ocean in the world?",["अटलांटिक","हिंद","प्रशांत","आर्कटिक"],["Atlantic","Indian","Pacific","Arctic"],2,"प्रशांत महासागर सबसे बड़ा और सबसे गहरा है।","The Pacific is the largest and deepest ocean."],
+    ["गणित","Maths","समकोण कितने डिग्री का होता है?","How many degrees is a right angle?",["45°","90°","180°","360°"],["45°","90°","180°","360°"],1,"समकोण ठीक 90° का होता है।","A right angle is exactly 90°."],
+    ["सामान्य ज्ञान","General Knowledge","भारत का राष्ट्रीय पशु कौन-सा है?","Which is the national animal of India?",["एशियाई हाथी","बंगाल टाइगर","भारतीय गैंडा","मोर"],["Asian elephant","Bengal tiger","Indian rhinoceros","Peacock"],1,"बंगाल टाइगर भारत का राष्ट्रीय पशु है।","The Bengal tiger is India's national animal."],
+    ["गणित","Maths","5 किलोमीटर में कितने मीटर होते हैं?","How many metres are there in 5 kilometres?",["500","5,000","50,000","50"],["500","5,000","50,000","50"],1,"1 किमी = 1,000 मीटर, इसलिए 5 किमी = 5,000 मीटर।","1 km = 1,000 m, so 5 km = 5,000 m."],
+    ["राजव्यवस्था","Polity","संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","Who chaired the Drafting Committee of the Constitution?",["डॉ. राजेंद्र प्रसाद","सरदार पटेल","डॉ. बी. आर. अंबेडकर","पं. नेहरू"],["Dr. Rajendra Prasad","Sardar Patel","Dr. B. R. Ambedkar","Pt. Nehru"],2,"प्रारूप समिति के अध्यक्ष डॉ. बी. आर. अंबेडकर थे।","Dr. B. R. Ambedkar chaired the Drafting Committee."],
+    ["विज्ञान","Science","पौधों में प्रकाश संश्लेषण का हरा वर्णक कौन-सा है?","Which green pigment helps plants in photosynthesis?",["कैरोटीन","क्लोरोफिल","मेलानिन","हीमोग्लोबिन"],["Carotene","Chlorophyll","Melanin","Haemoglobin"],1,"क्लोरोफिल सूर्य का प्रकाश सोखता है।","Chlorophyll absorbs sunlight."],
+    ["रीज़निंग","Reasoning","श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?","Complete the series: 2, 6, 12, 20, 30, ?",["36","40","42","44"],["36","40","42","44"],2,"अंतर 4, 6, 8, 10 बढ़ रहा है; अगला अंतर 12, इसलिए 42।","Differences grow 4, 6, 8, 10; next is 12, giving 42."],
+    ["अर्थव्यवस्था","Economy","भारतीय रिज़र्व बैंक (RBI) की स्थापना किस वर्ष हुई?","In which year was the Reserve Bank of India established?",["1935","1947","1950","1969"],["1935","1947","1950","1969"],0,"RBI की स्थापना 1 अप्रैल 1935 को हुई थी।","The RBI was established on 1 April 1935."],
+    ["गणित","Maths","10, 20 और 30 का औसत क्या है?","What is the average of 10, 20 and 30?",["15","20","25","60"],["15","20","25","60"],1,"(10+20+30) ÷ 3 = 20।","(10+20+30) ÷ 3 = 20."]
+  ];
+  function en() { return window.erUiLangPref === "en"; }
+  function todayStr() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata",
+        year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) +
+        "-" + ("0" + d.getDate()).slice(-2);
+    }
+  }
+  function shiftDay(s, delta) {
+    var p = s.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + delta));
+    return d.toISOString().slice(0, 10);
+  }
+  function pick(s) {
+    var p = s.split("-");
+    var days = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+    return POOL[((days * 7 + 3) % POOL.length + POOL.length) % POOL.length];
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem("erQotd") || "null") || {}; }
+    catch (e) { return {}; }
+  }
+  function save(st) {
+    try { localStorage.setItem("erQotd", JSON.stringify(st)); } catch (e) {}
+  }
+  __erExtrasStyle("er-qotd-css",
+    ".er-qotd{margin:16px 0;padding:18px;border-radius:18px;color:#fff;" +
+    "background:linear-gradient(135deg,#0c1a36,#2b2a72 60%,#4c1d95);" +
+    "box-shadow:0 10px 28px rgba(12,26,54,.28)}" +
+    ".er-qotd-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;" +
+    "justify-content:space-between}" +
+    ".er-qotd-title{font:800 18px/1.3 system-ui,sans-serif}" +
+    ".er-qotd-chip{background:#f59e0b;color:#1c1207;border-radius:999px;" +
+    "padding:3px 12px;font:700 13px/1.6 system-ui,sans-serif}" +
+    ".er-qotd-streak{background:rgba(255,255,255,.16);border-radius:999px;" +
+    "padding:3px 12px;font:700 13px/1.6 system-ui,sans-serif}" +
+    ".er-qotd-q{margin:12px 0 14px;font:700 19px/1.55 system-ui,sans-serif}" +
+    ".er-qotd-opts{display:grid;grid-template-columns:1fr;gap:10px}" +
+    "@media(min-width:560px){.er-qotd-opts{grid-template-columns:1fr 1fr}}" +
+    ".er-qotd-opt{min-height:52px;text-align:left;border:2px solid " +
+    "rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;" +
+    "border-radius:14px;padding:12px 14px;cursor:pointer;" +
+    "font:600 16px/1.45 system-ui,sans-serif}" +
+    ".er-qotd-opt:hover:not(:disabled){border-color:#f59e0b}" +
+    ".er-qotd-opt:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-opt:disabled{cursor:default;opacity:.92}" +
+    ".er-qotd-opt.is-right{background:#15803d;border-color:#4ade80}" +
+    ".er-qotd-opt.is-wrong{background:#b91c1c;border-color:#f87171}" +
+    ".er-qotd-note{margin-top:14px;background:rgba(255,255,255,.12);" +
+    "border-left:4px solid #f59e0b;border-radius:10px;padding:12px 14px;" +
+    "font:600 15px/1.6 system-ui,sans-serif}" +
+    ".er-qotd-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;" +
+    "justify-content:space-between;margin-top:14px;" +
+    "font:600 14px/1.5 system-ui,sans-serif}" +
+    ".er-qotd-share{background:#f59e0b;color:#1c1207;border:0;" +
+    "border-radius:999px;padding:10px 18px;cursor:pointer;" +
+    "font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-share:focus-visible{outline:3px solid #fff;outline-offset:2px}");
+  function render(card) {
+    var lang = en() ? "en" : "hi", day = todayStr(), q = pick(day), st = load();
+    var answered = st.d === day && typeof st.choice === "number";
+    card.setAttribute("data-lang", lang);
+    card.setAttribute("data-day", day);
+    card.innerHTML = "";
+    var top = document.createElement("div"); top.className = "er-qotd-top";
+    var title = document.createElement("span"); title.className = "er-qotd-title";
+    title.textContent = lang === "en" ? "🌟 Question of the Day" : "🌟 आज का सवाल";
+    var chip = document.createElement("span"); chip.className = "er-qotd-chip";
+    chip.textContent = lang === "en" ? q[1] : q[0];
+    top.appendChild(title); top.appendChild(chip);
+    if (st.streak > 0) {
+      var sk = document.createElement("span"); sk.className = "er-qotd-streak";
+      sk.textContent = "🔥 " + st.streak + (lang === "en" ?
+        (st.streak === 1 ? " day streak" : " days streak") :
+        " दिन लगातार");
+      top.appendChild(sk);
+    }
+    card.appendChild(top);
+    var qp = document.createElement("p"); qp.className = "er-qotd-q";
+    qp.textContent = lang === "en" ? q[3] : q[2];
+    card.appendChild(qp);
+    var opts = document.createElement("div"); opts.className = "er-qotd-opts";
+    (lang === "en" ? q[5] : q[4]).forEach(function (text, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "er-qotd-opt";
+      b.textContent = "ABCD".charAt(i) + ". " + text;
+      if (answered) {
+        b.disabled = true;
+        if (i === q[6]) b.classList.add("is-right");
+        else if (i === st.choice) b.classList.add("is-wrong");
+      }
+      b.addEventListener("click", function () {
+        var cur = load();
+        if (cur.d === day && typeof cur.choice === "number") return;
+        cur.streak = (cur.lastDay === shiftDay(day, -1)) ?
+          (cur.streak || 0) + 1 : 1;
+        cur.lastDay = day; cur.d = day; cur.choice = i;
+        cur.total = (cur.total || 0) + 1;
+        if (i === q[6]) cur.correct = (cur.correct || 0) + 1;
+        save(cur); render(card);
+        if (window.erAnnounce) window.erAnnounce(i === q[6] ?
+          (en() ? "Correct answer" : "सही जवाब") :
+          (en() ? "Wrong answer" : "गलत जवाब"));
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    var foot = document.createElement("div"); foot.className = "er-qotd-foot";
+    if (answered) {
+      var note = document.createElement("div"); note.className = "er-qotd-note";
+      note.setAttribute("aria-live", "polite");
+      note.textContent = (st.choice === q[6] ?
+        (lang === "en" ? "✅ Correct! " : "✅ सही जवाब! ") :
+        (lang === "en" ? "❌ Not quite. " : "❌ गलत जवाब। ")) +
+        (lang === "en" ? q[8] : q[7]);
+      card.appendChild(note);
+      var stat = document.createElement("span");
+      stat.textContent = (lang === "en" ? "So far: " : "अब तक: ") +
+        (st.correct || 0) + "/" + (st.total || 0) +
+        (lang === "en" ? " correct · New question tomorrow" :
+          " सही · कल नया सवाल आएगा");
+      foot.appendChild(stat);
+    } else {
+      var hint = document.createElement("span");
+      hint.textContent = lang === "en" ?
+        "Tap an option — a new question every day" :
+        "एक विकल्प चुनें — रोज़ नया सवाल";
+      foot.appendChild(hint);
+    }
+    var share = document.createElement("button");
+    share.type = "button"; share.className = "er-qotd-share";
+    share.textContent = lang === "en" ? "📤 Share" : "📤 साझा करें";
+    share.addEventListener("click", function () {
+      var text = (en() ? "🌟 Question of the Day: " : "🌟 आज का सवाल: ") +
+        (en() ? q[3] : q[2]) + " https://examrankers.github.io/";
+      if (navigator.share) {
+        navigator.share({ title: "ExamRankers", text: text }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (window.erAnnounce) window.erAnnounce(en() ?
+            "Question copied" : "सवाल कॉपी हो गया");
+        }).catch(function () {});
+      }
+    });
+    foot.appendChild(share);
+    card.appendChild(foot);
+  }
+  function ensure() {
+    var home = document.querySelector(".tb-home");
+    if (!home) return;
+    var card = home.querySelector(".er-qotd");
+    if (card) {
+      if (card.getAttribute("data-lang") !== (en() ? "en" : "hi") ||
+          card.getAttribute("data-day") !== todayStr()) render(card);
+      return;
+    }
+    var hero = home.querySelector(".er-hero");
+    if (!hero) return;
+    card = document.createElement("section");
+    card.className = "er-qotd";
+    card.setAttribute("aria-label", en() ?
+      "Question of the Day" : "आज का सवाल");
+    hero.parentNode.insertBefore(card, hero.nextSibling);
+    render(card);
+  }
+  var app = document.getElementById("app");
+  if (app && window.MutationObserver) {
+    new MutationObserver(function () { ensure(); })
+      .observe(app, { childList: true, subtree: true });
+  }
+  ensure();
+})();
