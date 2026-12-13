@@ -5612,6 +5612,145 @@
         erWldState().quiz = null;
         erWldRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erOrgBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_ORG_TABS = [["mukhyalaya", "संगठन व मुख्यालय", "Organisations & Headquarters"], ["sthapna", "स्थापना वर्ष", "Year Founded"], ["bharat", "भारत से जुड़े समूह", "Groupings with India"], ["rashtriya", "राष्ट्रीय संस्थान", "National Institutions"]];
+      var ER_ORG = {"mukhyalaya": [["संयुक्त राष्ट्र", "United Nations", "मुख्यालय न्यूयॉर्क, अमेरिका में है", "Headquarters is in New York, USA"], ["यूनेस्को", "UNESCO", "मुख्यालय पेरिस, फ़्रांस में है", "Headquarters is in Paris, France"], ["खाद्य एवं कृषि संगठन", "FAO", "मुख्यालय रोम, इटली में है", "Headquarters is in Rome, Italy"], ["अंतरराष्ट्रीय न्यायालय", "International Court of Justice", "मुख्यालय हेग, नीदरलैंड में है", "Headquarters is in The Hague, Netherlands"], ["संयुक्त राष्ट्र पर्यावरण कार्यक्रम", "UNEP", "मुख्यालय नैरोबी, केन्या में है", "Headquarters is in Nairobi, Kenya"], ["एशियाई विकास बैंक", "Asian Development Bank", "मुख्यालय मनीला, फ़िलीपींस में है", "Headquarters is in Manila, Philippines"], ["सार्क", "SAARC", "मुख्यालय काठमांडू, नेपाल में है", "Headquarters is in Kathmandu, Nepal"], ["आसियान", "ASEAN", "मुख्यालय जकार्ता, इंडोनेशिया में है", "Headquarters is in Jakarta, Indonesia"], ["इंटरपोल", "Interpol", "मुख्यालय ल्योन, फ़्रांस में है", "Headquarters is in Lyon, France"], ["अंतरराष्ट्रीय परमाणु ऊर्जा एजेंसी", "IAEA", "मुख्यालय वियना, ऑस्ट्रिया में है", "Headquarters is in Vienna, Austria"], ["विश्व पर्यटन संगठन", "UN Tourism", "मुख्यालय मैड्रिड, स्पेन में है", "Headquarters is in Madrid, Spain"], ["अंतरराष्ट्रीय नागरिक उड्डयन संगठन", "ICAO", "मुख्यालय मॉन्ट्रियल, कनाडा में है", "Headquarters is in Montreal, Canada"], ["अंतरराष्ट्रीय समुद्री संगठन", "IMO", "मुख्यालय लंदन, ब्रिटेन में है", "Headquarters is in London, United Kingdom"], ["विश्व मौसम विज्ञान संगठन", "WMO", "मुख्यालय जेनेवा, स्विट्ज़रलैंड में है", "Headquarters is in Geneva, Switzerland"], ["अंतरराष्ट्रीय मुद्रा कोष", "IMF", "मुख्यालय वॉशिंगटन डीसी, अमेरिका में है", "Headquarters is in Washington DC, USA"]], "sthapna": [["रेड क्रॉस समिति", "Red Cross Committee", "स्थापना 1863 में हुई, सबसे पुराने संगठनों में", "Founded in 1863, among the oldest organisations"], ["अंतरराष्ट्रीय श्रम संगठन", "ILO", "स्थापना 1919 में हुई, संयुक्त राष्ट्र से भी पुराना", "Founded in 1919, older than the United Nations"], ["विश्व बैंक", "World Bank", "स्थापना 1944 में ब्रेटन वुड्स सम्मेलन से हुई", "Founded in 1944 through the Bretton Woods conference"], ["संयुक्त राष्ट्र", "United Nations", "स्थापना 24 अक्टूबर 1945 को हुई, यही संयुक्त राष्ट्र दिवस है", "Founded on 24 October 1945, observed as United Nations Day"], ["यूनिसेफ", "UNICEF", "स्थापना 1946 में बच्चों के लिए हुई", "Founded in 1946 for children"], ["विश्व स्वास्थ्य संगठन", "WHO", "स्थापना 7 अप्रैल 1948 को हुई, यही विश्व स्वास्थ्य दिवस है", "Founded on 7 April 1948, observed as World Health Day"], ["नाटो", "NATO", "स्थापना 1949 में सैन्य गठबंधन के रूप में हुई", "Founded in 1949 as a military alliance"], ["ओपेक", "OPEC", "स्थापना 1960 में तेल निर्यातक देशों ने की", "Founded in 1960 by oil-exporting countries"], ["गुटनिरपेक्ष आंदोलन", "Non-Aligned Movement", "पहला सम्मेलन 1961 में बेलग्रेड में हुआ", "First summit was held in Belgrade in 1961"], ["आसियान", "ASEAN", "स्थापना 1967 में बैंकॉक घोषणा से हुई", "Founded in 1967 through the Bangkok Declaration"], ["सार्क", "SAARC", "स्थापना 1985 में ढाका में हुई", "Founded in 1985 in Dhaka"], ["यूरोपीय संघ", "European Union", "मास्ट्रिख़्ट संधि 1993 से अस्तित्व में आया", "Came into existence through the Maastricht Treaty in 1993"], ["विश्व व्यापार संगठन", "WTO", "स्थापना 1 जनवरी 1995 को गैट के स्थान पर हुई", "Founded on 1 January 1995, replacing GATT"], ["जी-20", "G20", "स्थापना 1999 में वित्त मंत्रियों के समूह के रूप में हुई", "Founded in 1999 as a group of finance ministers"], ["शंघाई सहयोग संगठन", "SCO", "स्थापना 2001 में शंघाई में हुई", "Founded in 2001 in Shanghai"]], "bharat": [["सार्क", "SAARC", "भारत सदस्य है, कुल आठ दक्षिण एशियाई देश हैं", "India is a member; eight South Asian countries in all"], ["ब्रिक्स", "BRICS", "भारत संस्थापक सदस्य है, पहला शिखर सम्मेलन 2009 में हुआ", "India is a founding member; first summit was in 2009"], ["शंघाई सहयोग संगठन", "SCO", "भारत 2017 में पूर्ण सदस्य बना", "India became a full member in 2017"], ["जी-20", "G20", "भारत सदस्य है, 2023 का शिखर सम्मेलन नई दिल्ली में हुआ", "India is a member; the 2023 summit was in New Delhi"], ["क्वाड", "Quad", "भारत, अमेरिका, जापान और ऑस्ट्रेलिया का समूह है", "Grouping of India, USA, Japan and Australia"], ["बिम्सटेक", "BIMSTEC", "भारत सदस्य है, मुख्यालय ढाका में है", "India is a member; headquarters is in Dhaka"], ["राष्ट्रमंडल", "Commonwealth", "भारत सदस्य है, प्रमुख ब्रिटेन के सम्राट हैं", "India is a member; its head is the British monarch"], ["गुटनिरपेक्ष आंदोलन", "Non-Aligned Movement", "भारत संस्थापक सदस्य है, नेहरू इसके प्रमुख नेता थे", "India is a founding member; Nehru was a leading figure"], ["हिंद महासागर रिम संघ", "IORA", "भारत सदस्य है, मुख्यालय मॉरीशस में है", "India is a member; headquarters is in Mauritius"], ["आसियान", "ASEAN", "भारत सदस्य नहीं, संवाद साझेदार है", "India is not a member but a dialogue partner"], ["एपेक", "APEC", "भारत सदस्य नहीं है, पर्यवेक्षक का दर्जा माँगता रहा है", "India is not a member and has sought observer status"], ["ओपेक", "OPEC", "भारत सदस्य नहीं है, तेल आयातक देश है", "India is not a member; it is an oil-importing country"], ["जी-7", "G7", "भारत सदस्य नहीं है, अतिथि के रूप में बुलाया जाता है", "India is not a member; it is invited as a guest"], ["पूर्वी एशिया शिखर सम्मेलन", "East Asia Summit", "भारत सदस्य है, आसियान के नेतृत्व में होता है", "India is a member; it is led by ASEAN"], ["आई2यू2", "I2U2", "भारत, इज़राइल, अमेरिका और यूएई का समूह है", "Grouping of India, Israel, USA and UAE"]], "rashtriya": [["भारतीय रिज़र्व बैंक", "Reserve Bank of India", "मुख्यालय मुंबई में है, स्थापना 1935 में हुई", "Headquarters in Mumbai; founded in 1935"], ["सेबी", "SEBI", "मुख्यालय मुंबई में है, 1992 में वैधानिक दर्जा मिला", "Headquarters in Mumbai; statutory status in 1992"], ["इसरो", "ISRO", "मुख्यालय बेंगलुरु में है, स्थापना 1969 में हुई", "Headquarters in Bengaluru; founded in 1969"], ["डीआरडीओ", "DRDO", "मुख्यालय नई दिल्ली में है, स्थापना 1958 में हुई", "Headquarters in New Delhi; founded in 1958"], ["सीएसआईआर", "CSIR", "मुख्यालय नई दिल्ली में है, स्थापना 1942 में हुई", "Headquarters in New Delhi; founded in 1942"], ["आईसीएआर", "ICAR", "मुख्यालय नई दिल्ली में है, स्थापना 1929 में हुई", "Headquarters in New Delhi; founded in 1929"], ["विश्वविद्यालय अनुदान आयोग", "UGC", "मुख्यालय नई दिल्ली में है, स्थापना 1956 में हुई", "Headquarters in New Delhi; founded in 1956"], ["एनसीईआरटी", "NCERT", "मुख्यालय नई दिल्ली में है, स्थापना 1961 में हुई", "Headquarters in New Delhi; founded in 1961"], ["नीति आयोग", "NITI Aayog", "मुख्यालय नई दिल्ली में है, 2015 में योजना आयोग के स्थान पर बना", "Headquarters in New Delhi; replaced the Planning Commission in 2015"], ["चुनाव आयोग", "Election Commission", "मुख्यालय नई दिल्ली में है, स्थापना 25 जनवरी 1950 को हुई", "Headquarters in New Delhi; founded on 25 January 1950"], ["नाबार्ड", "NABARD", "मुख्यालय मुंबई में है, स्थापना 1982 में हुई", "Headquarters in Mumbai; founded in 1982"], ["सिडबी", "SIDBI", "मुख्यालय लखनऊ में है, स्थापना 1990 में हुई", "Headquarters in Lucknow; founded in 1990"], ["आईआरडीएआई", "IRDAI", "मुख्यालय हैदराबाद में है, बीमा नियामक है", "Headquarters in Hyderabad; it is the insurance regulator"], ["ट्राई", "TRAI", "मुख्यालय नई दिल्ली में है, दूरसंचार नियामक है", "Headquarters in New Delhi; it is the telecom regulator"], ["भारतीय राष्ट्रीय राजमार्ग प्राधिकरण", "NHAI", "मुख्यालय नई दिल्ली में है, स्थापना 1988 में हुई", "Headquarters in New Delhi; founded in 1988"]]};
+      function erOrgState() {
+        if (!window.__erOrg) window.__erOrg = { tab: "mukhyalaya", quiz: null };
+        return window.__erOrg;
+      }
+      function erOrgBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erOrgBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erOrgQuizMake(tab) {
+        var list = ER_ORG[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erOrgQuizHtml() {
+        var st = erOrgState(), qz = st.quiz;
+        if (!qz) {
+          var best = erOrgBest();
+          return '<button type="button" data-org-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-org-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "sthapna"
+          ? erST("इस संगठन की स्थापना का सही विवरण चुनो:", "Choose the correct founding detail for this organisation:")
+          : st.tab === "bharat"
+          ? erST("भारत से इस समूह के संबंध का सही विवरण चुनो:", "Choose the correct detail about this grouping and India:")
+          : st.tab === "rashtriya"
+          ? erST("इस राष्ट्रीय संस्थान का सही विवरण चुनो:", "Choose the correct detail for this national institution:")
+          : erST("इस संगठन के मुख्यालय का सही विवरण चुनो:", "Choose the correct headquarters detail for this organisation:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-org-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erOrgHtml() {
+        var st = erOrgState();
+        var tabs = ER_ORG_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-org-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_ORG[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-org-card" data-home-extra aria-label="' +
+          erST("🏛️ संगठन केंद्र", "Organisation Centre") + '">' +
+          "<h2>" + erST("🏛️ संगठन केंद्र", "Organisation Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में संगठन-मुख्यालय, स्थापना वर्ष और भारत से जुड़े समूह सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Organisation headquarters, founding years and groupings with India are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-org-quiz" style="margin-top:14px">' +
+          erOrgQuizHtml() + "</div></section>";
+      }
+      function erOrgRefresh() {
+        var card = document.getElementById("er-org-card");
+        if (card) card.outerHTML = erOrgHtml();
+      }
+      function erOrgQuizStart() {
+        var st = erOrgState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erOrgQuizMake(st.tab) };
+        erOrgRefresh();
+      }
+      function erOrgQuizAnswer(val) {
+        var st = erOrgState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erOrgBest()) {
+            try {
+              localStorage.setItem("erOrgBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erOrgQuizMake(st.tab);
+        erOrgRefresh();
+      }
+      function erOrgQuizStop() {
+        erOrgState().quiz = null;
+        erOrgRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
