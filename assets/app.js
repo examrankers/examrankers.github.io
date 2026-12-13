@@ -24,6 +24,7 @@
          jodne hon to usi file mein jodo, yahan nahi. */
       var ER_PRACTICE_LOADED = false, ER_PRACTICE_LOADING = null;
       function erLoadPractice(cb) {
+        if (window.__erLoadI18nLazy) window.__erLoadI18nLazy();
         if (ER_PRACTICE_LOADED) { cb(true); return; }
         if (ER_PRACTICE_LOADING) { ER_PRACTICE_LOADING.push(cb); return; }
         ER_PRACTICE_LOADING = [cb];
@@ -179,6 +180,7 @@
          card bante hain). Naya section sudhaar usi file mein. */
       var ER_SECTION_LOADED = false, ER_SECTION_LOADING = null;
       function erLoadSectionTools(cb) {
+        if (window.__erLoadI18nLazy) window.__erLoadI18nLazy();
         if (ER_SECTION_LOADED) { cb(true); return; }
         if (ER_SECTION_LOADING) { ER_SECTION_LOADING.push(cb); return; }
         ER_SECTION_LOADING = [cb];

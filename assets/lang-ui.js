@@ -30,6 +30,35 @@
     s.onerror = function () { queue = null; };
     document.head.appendChild(s);
   }
+  /* Dictionary split (13 Dec 2026): lazy hissa idle par, ya
+     pehli lazy screen (test/practice/study) khulne par turant
+     — __erLoadI18nLazy app.js/extras.js ke loader bulate hain.
+     Judte hi erI18nAdd poora page dobara translate karta hai. */
+  var lazyQueue = null, lazyDone = false;
+  function loadLazyDict(cb) {
+    if (lazyDone) { if (cb) cb(); return; }
+    if (lazyQueue) { if (cb) lazyQueue.push(cb); return; }
+    lazyQueue = cb ? [cb] : [];
+    var s = document.createElement("script");
+    s.src = "assets/i18n-en-lazy.js";
+    s.async = true;
+    s.onload = function () {
+      lazyDone = true;
+      var q = lazyQueue; lazyQueue = null;
+      q.forEach(function (f) { f(); });
+    };
+    s.onerror = function () { lazyQueue = null; };
+    document.head.appendChild(s);
+  }
+  window.__erLoadI18nLazy = function () {
+    if (pref() === "en") loadLazyDict();
+  };
+  function scheduleLazyDict() {
+    if (window.requestIdleCallback)
+      requestIdleCallback(function () { loadLazyDict(); },
+                          { timeout: 2500 });
+    else setTimeout(loadLazyDict, 1200);
+  }
   function setInstrLangEn() {
     ["instr-lang", "instr-lang-top", "instr-lang-declare"].forEach(function (id) {
       var el = document.getElementById(id);
@@ -44,6 +73,7 @@
     loadDict(function () {
       if (window.erI18nApply) window.erI18nApply();
       setInstrLangEn();
+      scheduleLazyDict();
     });
   }
   window.__erLangApplyEn = applyEn;

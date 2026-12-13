@@ -685,6 +685,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (io) io.disconnect();
     if (mo) mo.disconnect();
     window.removeEventListener("scroll", onScroll);
+    if (window.__erLoadI18nLazy) window.__erLoadI18nLazy();
     var s = document.createElement("script");
     s.src = "assets/home-cards.js";
     s.async = true;
