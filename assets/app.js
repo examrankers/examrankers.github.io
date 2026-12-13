@@ -289,7 +289,7 @@
           if (!slot) return;
           slot.outerHTML = erStudyHtml([
             ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + dailyQuizHtml()],
-            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml()],
+            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + /* Mistake Notebook homepage se hataya (13 Dec 2026, user) — feature andar waisa hi hai */ bookmarksHtml() + reportsHtml()],
             ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
           ]);
           /* khoj/filter laga ho to naya section bhi usi niyam se
