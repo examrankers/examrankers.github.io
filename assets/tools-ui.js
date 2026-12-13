@@ -3781,7 +3781,78 @@
         });
         window.scrollTo(0, 0);
       }
-      function renderAttempts() {
+      /* Attempted Tests khoj/chhantai/kram + CSV (13 Dec 2026):
+         bahut saare attempt ho jaane par purana test dhoondhna
+         mushkil tha — naam khoj, mode filter, score/accuracy/
+         tareekh kram aur chhanti hui soochi ki CSV download.
+         Data sirf apna attempt data hai, kisi aur ka nahi. */
+      var erAttView = { q: "", mode: "all", sort: "new" };
+      function attPct(r) {
+        return r && r.max > 0 ? Math.round(r.score / r.max * 100) : 0;
+      }
+      function attFiltered() {
+        var q = erAttView.q.trim().toLowerCase();
+        var list = (attempts || []).map(function (r, ri) {
+          return { r: r, ri: ri };
+        }).filter(function (x) {
+          if (erAttView.mode !== "all" &&
+              (x.r.mode || "practice") !== erAttView.mode) return false;
+          if (q && String(x.r.name || "").toLowerCase().indexOf(q) < 0)
+            return false;
+          return true;
+        });
+        list.sort(function (a, b) {
+          if (erAttView.sort === "old")
+            return (a.r.attemptedAt || 0) - (b.r.attemptedAt || 0);
+          if (erAttView.sort === "score")
+            return attPct(b.r) - attPct(a.r) ||
+              (b.r.attemptedAt || 0) - (a.r.attemptedAt || 0);
+          if (erAttView.sort === "scoreLow")
+            return attPct(a.r) - attPct(b.r) ||
+              (b.r.attemptedAt || 0) - (a.r.attemptedAt || 0);
+          if (erAttView.sort === "acc")
+            return (b.r.accuracy || 0) - (a.r.accuracy || 0) ||
+              (b.r.attemptedAt || 0) - (a.r.attemptedAt || 0);
+          return (b.r.attemptedAt || 0) - (a.r.attemptedAt || 0);
+        });
+        return list;
+      }
+      function attCsvCell(v) {
+        var t = String(v == null ? "" : v);
+        if (/^[=+\-@]/.test(t)) t = "'" + t;
+        return '"' + t.replace(/"/g, '""') + '"';
+      }
+      function attDownloadCsv() {
+        var list = attFiltered();
+        if (!list.length) return;
+        var head = [_T("तारीख़", "Date"), _T("टेस्ट", "Test"),
+          _T("मोड", "Mode"), _T("स्कोर", "Score"),
+          _T("कुल अंक", "Max Marks"), "Score %",
+          _T("सही", "Correct"), _T("गलत", "Wrong"),
+          _T("छूटे", "Skipped"), "Accuracy %",
+          _T("समय (सेकंड)", "Time (seconds)")];
+        var lines = [head.map(attCsvCell).join(",")];
+        list.forEach(function (x) {
+          var r = x.r, d = r.attemptedAt ? new Date(r.attemptedAt) : null;
+          var ds = d ? d.getFullYear() + "-" +
+            String(d.getMonth() + 1).padStart(2, "0") + "-" +
+            String(d.getDate()).padStart(2, "0") : "";
+          lines.push([ds, r.name || "", r.mode || "practice",
+            r.score, r.max, attPct(r), r.correct, r.wrong,
+            r.skipped, r.accuracy, r.timeUsed || 0]
+            .map(attCsvCell).join(","));
+        });
+        var blob = new Blob(["\ufeff" + lines.join("\r\n")],
+          { type: "text/csv;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "examrankers-attempts.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      }
+      function renderAttempts(keepScroll) {
         erSaveView({ v: "attempts" });
         clearLastResult();
         if (!erRequireLogin(function () { renderAttempts(); })) return;
@@ -3818,7 +3889,66 @@
           window.scrollTo(0, 0);
           return;
         }
-        var rows = attempts.map(function (r, ri) {
+        var attList = attFiltered();
+        var attSel = 'style="min-height:44px;padding:8px 10px;' +
+          'border:1.5px solid var(--line);border-radius:10px;' +
+          'background:var(--card,#fff);color:inherit;max-width:100%"';
+        function attOpt(v, label, cur) {
+          return '<option value="' + v + '"' +
+            (cur === v ? " selected" : "") + '>' + label + '</option>';
+        }
+        var attTools =
+          '<section class="tb-card" data-er-att-tools="1" aria-label="' +
+          _T("Attempted Tests खोज और छँटाई",
+             "Attempted Tests search and filter") +
+          '" style="margin:12px 0;padding:14px">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;' +
+          'align-items:center">' +
+          '<input id="er-att-search" type="search" value="' +
+          esc(erAttView.q).replace(/"/g, "&quot;") +
+          '" placeholder="' +
+          _T("टेस्ट का नाम खोजो", "Search test name") +
+          '" aria-label="' +
+          _T("टेस्ट का नाम खोजो", "Search test name") +
+          '" style="flex:1 1 220px;min-height:44px;padding:8px 12px;' +
+          'border:1.5px solid var(--line);border-radius:10px;' +
+          'background:var(--card,#fff);color:inherit">' +
+          '<select id="er-att-mode" aria-label="' +
+          _T("Mode चुनो", "Choose mode") + '" ' + attSel + '>' +
+          attOpt("all", _T("सभी Mode", "All Modes"), erAttView.mode) +
+          attOpt("exam", "Exam mode", erAttView.mode) +
+          attOpt("practice", "Practice mode", erAttView.mode) +
+          attOpt("hall", "Exam Hall mode", erAttView.mode) +
+          '</select>' +
+          '<select id="er-att-sort" aria-label="' +
+          _T("क्रम चुनो", "Choose order") + '" ' + attSel + '>' +
+          attOpt("new", _T("सबसे नया पहले", "Newest first"),
+            erAttView.sort) +
+          attOpt("old", _T("सबसे पुराना पहले", "Oldest first"),
+            erAttView.sort) +
+          attOpt("score", _T("Score ज़्यादा पहले", "Highest score"),
+            erAttView.sort) +
+          attOpt("scoreLow", _T("Score कम पहले", "Lowest score"),
+            erAttView.sort) +
+          attOpt("acc", _T("Accuracy ज़्यादा पहले",
+            "Highest accuracy"), erAttView.sort) +
+          '</select>' +
+          '<button class="btn btn-ghost" type="button" ' +
+          'data-att-csv' + (attList.length ? "" : " disabled") +
+          '>CSV Download</button>' +
+          ((erAttView.q || erAttView.mode !== "all" ||
+            erAttView.sort !== "new")
+            ? '<button class="btn btn-ghost" type="button" ' +
+              'data-att-clear>' + _T("साफ़ करो", "Clear") +
+              '</button>' : '') +
+          '</div>' +
+          '<p aria-live="polite" style="margin:10px 0 0;' +
+          'color:var(--muted)"><span class="num">' + attList.length +
+          '</span> / <span class="num">' + attempts.length +
+          '</span> ' + _T("टेस्ट दिख रहे हैं", "tests shown") +
+          '</p></section>';
+        var rows = attList.map(function (x) {
+          var r = x.r, ri = x.ri;
           var t = getTest(r.testId);
           var totalQ = r.totalQ != null ? r.totalQ : (t ? t.questions.length : (r.correct + r.wrong + r.skipped));
           var mins = r.minutes != null ? r.minutes : (t ? t.minutes : 0);
@@ -3852,7 +3982,38 @@
           '<p class="section-sub">दिए गए टेस्ट (सबसे नया सबसे ऊपर)।</p>' +
           '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-dash-open>My Progress देखो</button>' +
           '<button class="btn btn-ghost" type="button" data-plan-open>Study Plan</button></p>' +
-          adhureHtml + rows + '</div>';
+          adhureHtml + attTools +
+          (rows || '<div class="empty-note">' +
+            _T("इस खोज/छँटाई में कोई टेस्ट नहीं मिला।",
+               "No test matches this search/filter.") +
+            '</div>') + '</div>';
+        var attSearch = document.getElementById("er-att-search");
+        if (attSearch) attSearch.addEventListener("input", function () {
+          erAttView.q = attSearch.value;
+          var pos = attSearch.selectionStart, y = window.scrollY;
+          renderAttempts(true);
+          var again = document.getElementById("er-att-search");
+          if (again) {
+            again.focus();
+            try { again.setSelectionRange(pos, pos); } catch (e) {}
+          }
+          window.scrollTo(0, y);
+        });
+        var attMode = document.getElementById("er-att-mode");
+        if (attMode) attMode.addEventListener("change", function () {
+          erAttView.mode = attMode.value; renderAttempts(true);
+        });
+        var attSort = document.getElementById("er-att-sort");
+        if (attSort) attSort.addEventListener("change", function () {
+          erAttView.sort = attSort.value; renderAttempts(true);
+        });
+        var attCsv = app.querySelector("[data-att-csv]");
+        if (attCsv) attCsv.addEventListener("click", attDownloadCsv);
+        var attClear = app.querySelector("[data-att-clear]");
+        if (attClear) attClear.addEventListener("click", function () {
+          erAttView = { q: "", mode: "all", sort: "new" };
+          renderAttempts(true);
+        });
         app.querySelectorAll("[data-att-reattempt]").forEach(function (b) {
           b.addEventListener("click", function () {
             renderInstructions(attempts[parseInt(b.getAttribute("data-att-reattempt"), 10)].testId);
@@ -3870,7 +4031,7 @@
             withTestData(r.testId, function () { openSolutions(r, getTest(r.testId), 0); });
           });
         });
-        window.scrollTo(0, 0);
+        if (!keepScroll) window.scrollTo(0, 0);
       }
 
       /* ===== Speed split 5 (12 Dec 2026): Analysis aur
