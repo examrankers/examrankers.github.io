@@ -29,5 +29,25 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshot-mobile.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "ExamRankers — फ्री मॉक टेस्ट, हिंदी व English"
+    },
+    {
+      "src": "assets/screenshot-desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "ExamRankers — SSC, Railway, Banking के फ्री मॉक टेस्ट"
+    }
   ]
 }
