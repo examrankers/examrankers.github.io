@@ -493,7 +493,7 @@
           var slot = document.getElementById("er-study-slot");
           if (!slot) return;
           slot.outerHTML = erStudyHtml([
-            ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + erReminderHtml() + dailyQuizHtml()],
+            ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + erReminderHtml() + erExamKitHtml() + dailyQuizHtml()],
             ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + erBadgesHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml() /* Mistake Notebook keval My Study mein dikhta hai — homepage par home-search use chhupa deta hai (13 Dec 2026) */],
             ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
           ]);
@@ -1513,7 +1513,7 @@
          bina refresh home par, scroll/khoj bachi, test/type surakshit. */
       var ER_TAB_SYNC_KEYS = { erFavTests: 1, erBookmarks: 1,
         erMistakes: 1, erGoal: 1, erDaily: 1, erNotesDone: 1,
-        erVocabDone: 1, erPlan: 1, erSyllabus: 1 };
+        erVocabDone: 1, erPlan: 1, erSyllabus: 1, erExamKit: 1 };
       var erTabSyncTimer = 0, erTabSyncPending = false;
       function erTabSyncFav() {
         var favs = (typeof erFavLoad === "function") ? erFavLoad() : [];
@@ -2439,7 +2439,7 @@
          pehle ka data leak nahi hota. */
       var ER_PERSONAL_KEYS = ["test-book-attempts-v1", "test-book-progress-v1",
         "erBookmarks", "erMistakes", "erGoal", "erFavTests", "erFocus", "erDaily",
-        "erNightMode", "erQFont", "erCustomCfg", "erSyllabus", "erPlan", "erNotesDone", "erVocabDone", "erDrillBest", "erDrillHist", "erTypeBest", "erTypeHist", "erReasonBest", "erReasonHist", "erMathBest", "erMathHist", "erGramBest", "erGramHist", "erCompBest", "erCompHist", "erGkBest", "erGkHist", "erSciBest", "erSciHist", "erHinBest", "erHinHist", "erDiBest", "erDiHist", "erQsSaved", "erQsRecent", "erDiag", "erDiagCfg", "erUiLang", "erUiLangAsked", "erInstallDismissed"];
+        "erNightMode", "erQFont", "erCustomCfg", "erSyllabus", "erPlan", "erNotesDone", "erVocabDone", "erReminder", "erExamKit", "erDrillBest", "erDrillHist", "erTypeBest", "erTypeHist", "erReasonBest", "erReasonHist", "erMathBest", "erMathHist", "erGramBest", "erGramHist", "erCompBest", "erCompHist", "erGkBest", "erGkHist", "erSciBest", "erSciHist", "erHinBest", "erHinHist", "erDiBest", "erDiHist", "erQsSaved", "erQsRecent", "erDiag", "erDiagCfg", "erUiLang", "erUiLangAsked", "erInstallDismissed"];
       /* Pragati ki prati (11 Dec 2026): saari pragati sirf isi browser
          me hai — ek file me sahej lo, dusre device par wapas la lo.
          Profile/email prati me nahi jata. */

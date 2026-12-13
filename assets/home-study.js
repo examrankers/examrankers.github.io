@@ -704,6 +704,246 @@
         erReminderArm();
         if (typeof renderHome === "function") renderHome();
       }
+
+      /* परीक्षा-दिवस तैयारी (13 Dec 2026): bade mock sites par
+         exam-day checklist aur attempt/accuracy yojna aam hai, yahan
+         bilkul nahi thi. Checklist tick browser mein sahajta hai;
+         lakshya-ank calculator negative marking ke saath sahi hisaab
+         deta hai — kitne sahi chahiye, kitni galti chalegi, kitni
+         accuracy chahiye. Koi nakli data nahi; antim niyam admit
+         card ke nirdesh hi hain, ye saaf likha hai. */
+      var ER_EXAMKIT_ITEMS = [
+        ["admit", "Admit card का print (2 copy) — नाम, photo, shift, centre जाँच लिया",
+                  "Admit card printout (2 copies) — name, photo, shift, centre checked"],
+        ["id", "असली photo ID (Aadhaar / PAN / Voter ID / Passport)",
+               "Original photo ID (Aadhaar / PAN / Voter ID / Passport)"],
+        ["photo", "Passport size photo (2) — admit card पर माँगा हो तो",
+                  "Passport-size photos (2) — if the admit card asks for them"],
+        ["pen", "Pen (नीला/काला) — निर्देश के हिसाब से",
+                "Pen (blue/black) — as per instructions"],
+        ["route", "Centre का पता और रास्ता पहले से देखा",
+                  "Centre address and route checked in advance"],
+        ["report", "Reporting time note किया — 60 minute पहले पहुँचना है",
+                   "Reporting time noted — reach 60 minutes early"],
+        ["water", "पानी की bottle (पारदर्शी) — अनुमति हो तो",
+                  "Water bottle (transparent) — if allowed"],
+        ["sleep", "पिछली रात पूरी नींद और सुबह का alarm",
+                  "Full sleep the night before and a morning alarm"]
+      ];
+      function erExamKitLoad() {
+        try {
+          var s = JSON.parse(localStorage.getItem("erExamKit") || "null");
+          if (s && typeof s === "object")
+            return { done: Array.isArray(s.done) ? s.done : [],
+                     calc: (s.calc && typeof s.calc === "object") ? s.calc : null };
+        } catch (e) {}
+        return { done: [], calc: null };
+      }
+      function erExamKitSave(st) {
+        try { localStorage.setItem("erExamKit", JSON.stringify(st)); } catch (e) {}
+      }
+      function erExamKitProgress(done) {
+        var n = ER_EXAMKIT_ITEMS.filter(function (it) {
+          return done.indexOf(it[0]) >= 0;
+        }).length;
+        var pct = Math.round(n * 100 / ER_EXAMKIT_ITEMS.length);
+        return { n: n, pct: pct };
+      }
+      function erExamKitProgressHtml(done) {
+        var p = erExamKitProgress(done);
+        return '<b><span class="num">' + p.n + " / " + ER_EXAMKIT_ITEMS.length +
+          "</span> " + erST("तैयार", "ready") + " · " +
+          '<span class="num">' + p.pct + "%</span></b>" +
+          (p.pct >= 100
+            ? " " + erST("— सब तैयार, शुभकामनाएँ! 🎉",
+                         "— all set, best of luck! 🎉")
+            : "");
+      }
+      function erExamKitToggle(id, checked) {
+        var st = erExamKitLoad();
+        var i = st.done.indexOf(id);
+        if (checked && i < 0) st.done.push(id);
+        if (!checked && i >= 0) st.done.splice(i, 1);
+        erExamKitSave(st);
+        var el = document.getElementById("er-examkit-progress");
+        if (el) el.innerHTML = erExamKitProgressHtml(st.done);
+        var bar = document.getElementById("er-examkit-bar");
+        if (bar) {
+          var p = erExamKitProgress(st.done);
+          bar.style.width = p.pct + "%";
+          bar.parentNode.setAttribute("aria-valuenow", p.pct);
+        }
+      }
+      function erExamKitReset() {
+        var st = erExamKitLoad();
+        st.done = [];
+        erExamKitSave(st);
+        document.querySelectorAll("[data-examkit-item]").forEach(function (c) {
+          c.checked = false;
+        });
+        var el = document.getElementById("er-examkit-progress");
+        if (el) el.innerHTML = erExamKitProgressHtml(st.done);
+        var bar = document.getElementById("er-examkit-bar");
+        if (bar) { bar.style.width = "0%"; bar.parentNode.setAttribute("aria-valuenow", 0); }
+      }
+      function erExamKitNum(v, lo, hi, dflt) {
+        var n = parseFloat(v);
+        if (!isFinite(n)) return dflt;
+        return Math.max(lo, Math.min(hi, n));
+      }
+      function erExamKitResultHtml(c) {
+        if (!c) return "";
+        var total = Math.round(erExamKitNum(c.total, 1, 500, 100));
+        var marks = erExamKitNum(c.marks, 0.25, 10, 2);
+        var neg = erExamKitNum(c.neg, 0, 5, 0.5);
+        var target = erExamKitNum(c.target, 1, 5000, 140);
+        var attempt = Math.round(erExamKitNum(c.attempt, 1, total, total));
+        var maxScore = total * marks;
+        var fmt = function (x) {
+          return (Math.round(x * 100) / 100).toString();
+        };
+        if (target > maxScore)
+          return '<p style="margin:8px 0 0;color:#c0392b;">' +
+            erST("लक्ष्य कुल अंकों से ज़्यादा है — इस paper में अधिकतम ",
+                 "Target is above the total marks — maximum in this paper is ") +
+            '<b class="num">' + fmt(maxScore) + "</b> " +
+            erST("अंक ही मिल सकते हैं। लक्ष्य कम रखो।",
+                 "marks. Lower the target.") + "</p>";
+        var need = Math.ceil((target + attempt * neg) / (marks + neg) - 1e-9);
+        var minAttempt = Math.ceil(target / marks - 1e-9);
+        if (need > attempt)
+          return '<p style="margin:8px 0 0;color:#c0392b;">' +
+            erST("इतने attempt में लक्ष्य नहीं बनता — सारे सही हों तब भी ",
+                 "This many attempts cannot reach the target — even all correct gives ") +
+            '<b class="num">' + fmt(attempt * marks) + "</b> " +
+            erST("अंक। कम से कम ", "marks. Attempt at least ") +
+            '<b class="num">' + minAttempt + "</b> " +
+            erST("सवाल सही करने होंगे।", "questions correctly.") + "</p>";
+        var wrong = attempt - need;
+        var acc = Math.round(need * 1000 / attempt) / 10;
+        var score = need * marks - wrong * neg;
+        var rows = [0.7, 0.85, 1].map(function (f) {
+          var a = Math.max(1, Math.round(total * f));
+          var nd = Math.ceil((target + a * neg) / (marks + neg) - 1e-9);
+          if (nd > a) return "";
+          return "<tr><td class=\"num\">" + a + "</td><td class=\"num\">" + nd +
+            "</td><td class=\"num\">" + (a - nd) + "</td><td class=\"num\">" +
+            (Math.round(nd * 1000 / a) / 10) + "%</td></tr>";
+        }).join("");
+        return '<p style="margin:10px 0 0;">' +
+          erST("लक्ष्य के लिए: ", "For the target: ") +
+          '<b class="num">' + need + "</b> " +
+          erST("सही, ज़्यादा से ज़्यादा ", "correct, at most ") +
+          '<b class="num">' + wrong + "</b> " +
+          erST("गलत — accuracy ", "wrong — accuracy ") +
+          '<b class="num">' + acc + "%</b> " +
+          erST("चाहिए (score ", "needed (score ") +
+          '<span class="num">' + fmt(score) + "</span>).</p>" +
+          (rows
+            ? '<div style="overflow-x:auto;margin-top:8px;"><table style="border-collapse:collapse;min-width:320px;">' +
+              "<thead><tr>" +
+              ["Attempt", erST("सही चाहिए", "Correct needed"),
+               erST("गलत चलेगी", "Wrong allowed"), "Accuracy"]
+                .map(function (h) {
+                  return '<th style="text-align:left;padding:6px 10px;border-bottom:2px solid var(--line);">' + h + "</th>";
+                }).join("") +
+              "</tr></thead><tbody>" +
+              rows.replace(/<td /g, '<td style="padding:6px 10px;border-bottom:1px solid var(--line);" ') +
+              "</tbody></table></div>"
+            : "") +
+          '<p style="margin:8px 0 0;color:var(--muted);">' +
+          erST("Negative marking में अंदाज़ा तभी लगाओ जब 2 option पक्के तौर पर कट जाएँ।",
+               "With negative marking, guess only when you can surely eliminate 2 options.") +
+          "</p>";
+      }
+      function erExamKitCalc() {
+        var get = function (id) {
+          var el = document.getElementById(id);
+          return el ? el.value : "";
+        };
+        var st = erExamKitLoad();
+        st.calc = { total: get("er-ek-total"), marks: get("er-ek-marks"),
+                    neg: get("er-ek-neg"), target: get("er-ek-target"),
+                    attempt: get("er-ek-attempt") };
+        erExamKitSave(st);
+        var out = document.getElementById("er-examkit-result");
+        if (out) out.innerHTML = erExamKitResultHtml(st.calc);
+      }
+      function erExamKitHtml() {
+        var st = erExamKitLoad();
+        var c = st.calc || { total: 100, marks: 2, neg: 0.5, target: 140, attempt: 90 };
+        var p = erExamKitProgress(st.done);
+        var when = "";
+        try {
+          var g = (typeof goalLoad === "function") ? goalLoad() : null;
+          if (g && g.date) {
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            var days = Math.round((new Date(g.date + "T00:00:00") - today) / 86400000);
+            if (days > 1)
+              when = '<p style="margin:0 0 8px;">' + esc(g.name || "") + " — " +
+                '<b><span class="num">' + days + "</span> " +
+                erST("दिन बचे हैं।", "days to go.") + "</b></p>";
+            else if (days === 1)
+              when = '<p style="margin:0 0 8px;"><b>' +
+                erST("कल परीक्षा है — आज checklist पूरी करो!",
+                     "Exam is tomorrow — finish the checklist today!") + "</b></p>";
+            else if (days === 0)
+              when = '<p style="margin:0 0 8px;"><b>' +
+                erST("आज ही परीक्षा है — शुभकामनाएँ!",
+                     "Exam is today — best of luck!") + "</b></p>";
+          }
+        } catch (e) {}
+        var inp = 'style="width:100%;min-height:44px;padding:8px 10px;' +
+          'border:1.5px solid var(--line);border-radius:10px;' +
+          'background:var(--card,#fff);color:inherit"';
+        var field = function (id, label, val, step) {
+          return '<label style="flex:1 1 110px;">' + label +
+            '<br><input type="number" id="' + id + '" value="' + esc(String(val)) +
+            '" step="' + step + '" min="0" ' + inp + "></label>";
+        };
+        return '<section class="tb-card" id="er-examkit-card" data-home-extra aria-label="' +
+          erST("परीक्षा-दिवस तैयारी", "Exam Day Preparation") + '">' +
+          "<h2>🧳 " + erST("परीक्षा-दिवस तैयारी", "Exam Day Preparation") + "</h2>" +
+          when +
+          '<p id="er-examkit-progress" style="margin:0 0 6px;" aria-live="polite">' +
+          erExamKitProgressHtml(st.done) + "</p>" +
+          '<div role="progressbar" aria-valuenow="' + p.pct +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
+          erST("Checklist progress", "Checklist progress") +
+          '" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:0 0 10px;">' +
+          '<div id="er-examkit-bar" style="height:100%;width:' + p.pct +
+          '%;background:var(--accent,#0e7490);border-radius:6px;"></div></div>' +
+          '<div style="display:grid;gap:6px;">' +
+          ER_EXAMKIT_ITEMS.map(function (it) {
+            var on = st.done.indexOf(it[0]) >= 0;
+            return '<label style="display:flex;gap:10px;align-items:flex-start;' +
+              'padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;">' +
+              '<input type="checkbox" data-examkit-item="' + it[0] + '"' +
+              (on ? " checked" : "") +
+              ' style="width:20px;height:20px;margin-top:1px;flex:none;">' +
+              "<span>" + erST(it[1], it[2]) + "</span></label>";
+          }).join("") +
+          "</div>" +
+          '<p style="margin:8px 0 0;color:var(--muted);">' +
+          erST("अंतिम नियम admit card के निर्देश ही हैं — वही सबसे ऊपर रखो।",
+               "The admit card instructions are the final rules — follow those first.") +
+          "</p>" +
+          '<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px;">' +
+          "<h3 style=\"margin:0 0 8px;\">🎯 " +
+          erST("लक्ष्य-अंक calculator", "Target Marks Calculator") + "</h3>" +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;">' +
+          field("er-ek-total", erST("कुल सवाल", "Total questions"), c.total, "1") +
+          field("er-ek-marks", erST("सही पर अंक", "Marks per correct"), c.marks, "0.25") +
+          field("er-ek-neg", erST("गलत पर negative", "Negative per wrong"), c.neg, "0.25") +
+          field("er-ek-target", erST("लक्ष्य अंक", "Target marks"), c.target, "1") +
+          field("er-ek-attempt", erST("Attempt योजना", "Planned attempts"), c.attempt, "1") +
+          '<button class="btn btn-primary" type="button" data-examkit-calc="1">' +
+          erST("हिसाब करो", "Calculate") + "</button></div>" +
+          '<div id="er-examkit-result" aria-live="polite">' +
+          erExamKitResultHtml(st.calc) + "</div></div>" +
+          '<p style="margin:12px 0 0;"><button class="outline-cyan-btn" type="button" data-examkit-reset="1">' +
+          erST("Checklist reset करो", "Reset checklist") + "</button></p></section>";
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();

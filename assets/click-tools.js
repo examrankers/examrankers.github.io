@@ -769,6 +769,18 @@
         if (rmtest && !rmtest.disabled && typeof erReminderFire === "function") {
           erReminderFire(true); return;
         }
+        var ekItem = t.closest("[data-examkit-item]");
+        if (ekItem && typeof erExamKitToggle === "function") {
+          erExamKitToggle(ekItem.getAttribute("data-examkit-item"), ekItem.checked); return;
+        }
+        var ekCalc = t.closest("[data-examkit-calc]");
+        if (ekCalc && !ekCalc.disabled && typeof erExamKitCalc === "function") {
+          erExamKitCalc(); return;
+        }
+        var ekReset = t.closest("[data-examkit-reset]");
+        if (ekReset && !ekReset.disabled && typeof erExamKitReset === "function") {
+          erExamKitReset(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
