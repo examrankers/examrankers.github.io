@@ -61,6 +61,62 @@
         el.className = "q-pace " + p.cls;
         el.title = p.title;
       }
+      /* Anumaan ranneeti / Guess strategy (13 Dec 2026):
+         negative marking mein anumaan kab faaydemand hai, iska
+         seedha hisaab. Break-even accuracy = neg/(marks+neg):
+         isse zyada sahi hone ki ummeed ho tabhi anumaan ausat
+         mein ank deta hai. EV = ausat ank prati anumaan.
+         Sirf salah hai — scoring bilkul nahi badalta. */
+      function erGuessMath(t) {
+        if (!t || !t.questions || t.questions.length < 8) return null;
+        var marks = t.marksEach || 0, neg = t.negEach || 0;
+        if (!(marks > 0)) return null;
+        var counts = {}, n = 4, best = 0;
+        t.questions.slice(0, 60).forEach(function (q) {
+          var c = q ? ((q.o || q.options || []).length) : 0;
+          if (c >= 2 && c <= 6) counts[c] = (counts[c] || 0) + 1;
+        });
+        Object.keys(counts).forEach(function (k) {
+          if (counts[k] > best) { best = counts[k]; n = +k; }
+        });
+        function ev(left) { return marks / left - neg * (left - 1) / left; }
+        return { marks: marks, neg: neg, options: n,
+          breakEven: neg > 0 ? Math.round(neg / (marks + neg) * 100) : 0,
+          evRandom: ev(n),
+          evElim1: n > 2 ? ev(n - 1) : null,
+          evElim2: n > 3 ? ev(n - 2) : null };
+      }
+      function erEvText(v) {
+        var r = Math.round(v * 100) / 100;
+        return (r > 0 ? "+" : "") + r;
+      }
+      /* Result par faisla: aapki accuracy break-even se upar thi
+         ya neeche, aur chhode sawalon par andhaa anumaan ausat
+         mein kya deta (anumaanit, pakka nahi). */
+      function erGuessVerdictHtml(r, t) {
+        var g = erGuessMath(t);
+        if (!g || g.neg <= 0 || r.mode === "practice") return "";
+        var acc = r.accuracy || 0, good = acc >= g.breakEven;
+        var html = '<p class="guess-line ' + (good ? "guess-good" : "guess-bad") + '">' +
+          _T('अनुमान रणनीति: ', 'Guess strategy: ') +
+          _T('इस टेस्ट में अनुमान तभी फ़ायदेमंद है जब सही होने की उम्मीद <b class="num">',
+             'In this test a guess pays off only when your chance of being right is above <b class="num">') +
+          g.breakEven + '%</b>' +
+          _T(' से ज़्यादा हो। आपकी Accuracy <b class="num">', '. Your accuracy was <b class="num">') +
+          acc + '%</b> — ' +
+          (good
+            ? _T('अनुमान लगाने से औसतन फ़ायदा हुआ।', 'guessing worked in your favour on average.')
+            : _T('अगली बार सिर्फ़ पक्के जवाब दें, बाकी छोड़ दें।', 'next time answer only the sure ones and skip the rest.'));
+        if (r.skipped > 0) {
+          var gain = Math.round(r.skipped * g.evRandom * 100) / 100;
+          html += ' ' + _T('छोड़े हुए <b class="num">', 'Guessing blindly on the <b class="num">') +
+            r.skipped + '</b>' +
+            _T(' सवालों पर अंधा अनुमान औसतन <b class="num">', ' skipped questions would have given about <b class="num">') +
+            erEvText(gain) + '</b>' +
+            _T(' अंक देता (अनुमानित)।', ' marks on average (estimated).');
+        }
+        return html + '</p>';
+      }
       function saveLastResult(r) {
         try { sessionStorage.setItem(LAST_RESULT_KEY, JSON.stringify({ testId: r.testId, attemptedAt: r.attemptedAt })); } catch (e) {}
       }

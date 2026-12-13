@@ -146,6 +146,28 @@
                   '<div class="marking-grid">' + cells + '</div>' +
                 '</section>';
               })() +
+              (function () {
+                var g = (typeof erGuessMath === "function") ? erGuessMath(t) : null;
+                if (!g) return '';
+                if (g.neg <= 0)
+                  return '<section class="instr-panel">' +
+                    '<h2>' + _T('अनुमान रणनीति (Guess Strategy)', 'Guess Strategy') + '</h2>' +
+                    '<p class="pace-plan-line">' + _T('इस टेस्ट में कोई नेगेटिव मार्किंग नहीं है — <b>हर सवाल का जवाब ज़रूर दें</b>, खाली छोड़ने से कोई फ़ायदा नहीं।', 'This test has no negative marking — <b>answer every question</b>; leaving one blank gains nothing.') + '</p></section>';
+                function cell(v, hi, en) {
+                  if (v == null) return '';
+                  return '<div class="marking-cell"><b class="num ' + (v >= 0 ? 'plus' : 'minus') + '">' + erEvText(v) + '</b><span>' + _T(hi, en) + '</span></div>';
+                }
+                return '<section class="instr-panel">' +
+                  '<h2>' + _T('अनुमान रणनीति (Guess Strategy)', 'Guess Strategy') + '</h2>' +
+                  '<p class="pace-plan-line">' +
+                    _T('सही होने की उम्मीद <b class="num">', 'Guess only when your chance of being right is above <b class="num">') + g.breakEven + '%</b>' +
+                    _T(' से ज़्यादा हो तभी अनुमान लगाएँ, वरना सवाल छोड़ दें — छोड़ने पर 0 अंक कटता है। विकल्प हटाने से अनुमान का औसत फ़ायदा बढ़ता है:', ' — otherwise skip the question; skipping costs 0. Eliminating options raises the average gain of a guess:') + '</p>' +
+                  '<div class="marking-grid">' +
+                    cell(g.evRandom, 'अंधा अनुमान (औसत अंक)', 'Blind guess (avg marks)') +
+                    cell(g.evElim1, '1 विकल्प हटाकर (औसत अंक)', 'After removing 1 option (avg marks)') +
+                    cell(g.evElim2, '2 विकल्प हटाकर (औसत अंक)', 'After removing 2 options (avg marks)') +
+                  '</div></section>';
+              })() +
 
               '<section class="instr-panel">' +
                 '<h2>Question Palette</h2>' +
@@ -1209,6 +1231,7 @@
               barRow("Skipped", r.skipped, "#94a3b8") +
             '</div>' +
             (_negLost > 0 ? '<p class="neg-line">' + _T('सही जवाब से ', 'Correct answers gave ') + '<b class="num">+' + _gross + '</b> ' + _T('अंक मिले, नेगेटिव मार्किंग से ', 'marks, negative marking deducted ') + '<b class="num">−' + _negLost + '</b> ' + _T('अंक कटे (', 'marks (') + '<span class="num">' + r.wrong + '</span> ' + _T('गलत जवाब', 'wrong answers') + ')</p>' : '') +
+            ((typeof erGuessVerdictHtml === "function") ? erGuessVerdictHtml(r, t) : '') +
           '</section>' +
 
           prevAttemptHtml(r) +

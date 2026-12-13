@@ -1566,4 +1566,8 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 .q-pace.pace-ok{background:#eef4ff;border-color:#b9cdf5;color:#1d4e9e}
 .q-pace.pace-behind{background:#fff1e6;border-color:#f5c48f;color:#9a4a00}
 .pace-plan-line{margin:0 0 12px;color:#334155;font-size:15px;line-height:1.55}
+.guess-line{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.55;color:#334155;border:1.5px solid var(--line);background:#f7fafc}
+.guess-line.guess-good{background:#e7f7ee;border-color:#9fd8b4}
+.guess-line.guess-bad{background:#fff1e6;border-color:#f5c48f}
+.guess-line b{color:#0f172a}
 @media (max-width:560px){.q-pace{font-size:11.5px;padding:3px 7px}}
