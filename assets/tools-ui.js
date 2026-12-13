@@ -2107,6 +2107,121 @@
           (i === todayIdx ? ";outline:2px solid var(--accent,#0e7490)" : "") +
           '"><h3 style="margin:0 0 6px">' + label + "</h3>" + inner + "</section>";
       }
+
+      /* Study Plan Calendar/Print (13 Dec 2026): योजना फोन के
+         Calendar में .ics से उतरे (रोज़ सुबह 7 बजे, 15 मिनट पहले
+         याद दिलाए) और साफ़ Print भी हो — कोई server नहीं। */
+      function erPlanIcsEsc(t) {
+        return String(t == null ? "" : t).replace(/\\/g, "\\\\")
+          .replace(/;/g, "\\;").replace(/,/g, "\\,")
+          .replace(/\r?\n/g, "\\n");
+      }
+      function erPlanIcsFold(line) {
+        var out = [];
+        while (line.length > 40) {
+          out.push(line.slice(0, 40)); line = " " + line.slice(40);
+        }
+        out.push(line); return out.join("\r\n");
+      }
+      function erPlanDayLines(p, i) {
+        if (planIsRevDay(p, i))
+          return [_T("दोहराव का दिन — कमज़ोर क्षेत्र का अभ्यास करो।",
+            "Revision day - practise your weak areas.")];
+        var ids = p.plan[i] || [];
+        if (!ids.length)
+          return [_T("हल्का दिन — पुराने टेस्ट दोहरा लो।",
+            "Light day - revise old tests.")];
+        return ids.map(function (id) {
+          var c = findCat(id); if (!c) return "";
+          var q = c.__eff != null ? c.__eff : (c.questions || []).length;
+          return c.name + " (" + q + " " +
+            _T("सवाल", "questions") + ", " + (c.minutes || 30) + " " +
+            _T("मिनट", "minutes") + ")" +
+            (planRowDone(p, id, false) ? " ✓" : "");
+        }).filter(Boolean);
+      }
+      function erPlanIcsText(p) {
+        function dt(d, hh, mm) {
+          return d.getFullYear() +
+            String(d.getMonth() + 1).padStart(2, "0") +
+            String(d.getDate()).padStart(2, "0") + "T" +
+            String(hh).padStart(2, "0") +
+            String(mm).padStart(2, "0") + "00";
+        }
+        var lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
+          "PRODID:-//ExamRankers//Study Plan//HI",
+          "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+        p.plan.forEach(function (_ids, i) {
+          var d = planDayDate(p.start, i);
+          var endMin = 7 * 60 + Math.max(15, p.per || 60);
+          lines.push("BEGIN:VEVENT");
+          lines.push("UID:examrankers-plan-" + p.start + "-" + i +
+            "@examrankers.github.io");
+          lines.push("DTSTAMP:" + dt(new Date(),
+            new Date().getHours(), new Date().getMinutes()));
+          lines.push("DTSTART:" + dt(d, 7, 0));
+          lines.push("DTEND:" + dt(d, Math.floor(endMin / 60) % 24,
+            endMin % 60));
+          lines.push(erPlanIcsFold("SUMMARY:" + erPlanIcsEsc(
+            "ExamRankers Study Plan — " + (p.title || "") + " · " +
+            _T("दिन", "Day") + " " + (i + 1))));
+          lines.push(erPlanIcsFold("DESCRIPTION:" + erPlanIcsEsc(
+            erPlanDayLines(p, i).join("\n") +
+            "\nhttps://examrankers.github.io/")));
+          lines.push("URL:https://examrankers.github.io/");
+          lines.push("BEGIN:VALARM", "TRIGGER:-PT15M",
+            "ACTION:DISPLAY",
+            erPlanIcsFold("DESCRIPTION:" + erPlanIcsEsc(
+              _T("आज की पढ़ाई का समय हो गया!",
+                "Time for today's study!"))),
+            "END:VALARM", "END:VEVENT");
+        });
+        lines.push("END:VCALENDAR");
+        return lines.join("\r\n") + "\r\n";
+      }
+      function erPlanDownloadIcs() {
+        var p = planLoad(); if (!p) return;
+        var blob = new Blob([erPlanIcsText(p)],
+          { type: "text/calendar;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "examrankers-study-plan.ics";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href); a.remove();
+        }, 800);
+      }
+      function erPlanPrint() {
+        var p = planLoad(); if (!p) return;
+        var rows = p.plan.map(function (_ids, i) {
+          var d = planDayDate(p.start, i);
+          return "<tr><td>" + _T("दिन", "Day") + " " + (i + 1) +
+            "<br>" + d.getDate() + "/" + (d.getMonth() + 1) + "/" +
+            d.getFullYear() + "</td><td>" +
+            erPlanDayLines(p, i).map(function (x) {
+              return esc(x);
+            }).join("<br>") + "</td><td style='width:34px'></td></tr>";
+        }).join("");
+        var w = window.open("", "_blank");
+        if (!w) { window.print(); return; }
+        w.document.write("<!doctype html><html lang='" +
+          (window.erUiLangPref === "en" ? "en" : "hi") +
+          "'><head><meta charset='utf-8'><title>ExamRankers Study Plan</title>" +
+          "<style>body{font-family:system-ui,sans-serif;margin:24px;color:#111}" +
+          "h1{font-size:20px}table{border-collapse:collapse;width:100%}" +
+          "td{border:1px solid #999;padding:8px;vertical-align:top}" +
+          "@media print{button{display:none}}</style></head><body>" +
+          "<h1>ExamRankers — Study Plan · " + esc(p.title || "") +
+          "</h1><p>" + p.days + " " + _T("दिन", "days") + " · " +
+          _T("रोज़", "daily") + " " + p.per + " " +
+          _T("मिनट", "minutes") +
+          " · https://examrankers.github.io/</p>" +
+          "<table>" + rows + "</table>" +
+          "<p><button onclick='window.print()'>" +
+          _T("Print करो", "Print") + "</button></p></body></html>");
+        w.document.close();
+      }
+
       function renderPlan() {
         erSaveView({ v: "plan" });
         if (!erRequireLogin(function () { renderPlan(); })) return;
@@ -2218,8 +2333,17 @@
             '<p style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button type="button" class="btn btn-ghost" data-plan-shift>' +
             "आज से फिर शुरू करो</button>" +
+            '<button type="button" class="btn btn-ghost" data-plan-ics>' +
+            _T("📅 Calendar में डालो", "📅 Add to Calendar") +
+            '</button>' +
+            '<button type="button" class="btn btn-ghost" data-plan-print>' +
+            _T("🖨️ Print Plan", "🖨️ Print Plan") + '</button>' +
             '<button type="button" class="btn btn-ghost" data-plan-clear>' +
-            "योजना बदलो</button></p></section>" + missedHtml +
+            "योजना बदलो</button></p>" +
+            "<p style=\"color:var(--muted)\">" +
+            _T("Calendar file डाउनलोड होगी — उसे खोलते ही रोज़ सुबह 7 बजे की पढ़ाई और 15 मिनट पहले का reminder फोन में लग जाएगा।",
+              "A calendar file will download - open it to add daily 7 AM study events with a 15-minute reminder.") +
+            "</p></section>" + missedHtml +
             order.map(function (i) {
               return planDayHtml(p, i, todayIdx);
             }).join("");

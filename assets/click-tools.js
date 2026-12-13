@@ -178,6 +178,8 @@
         var plo = t.closest("[data-plan-open]");
         if (plo && !plo.disabled) { renderPlan(); return; }
         if (t.closest("[data-plan-back]")) { renderHome(); return; }
+        if (t.closest("[data-plan-ics]")) { erPlanDownloadIcs(); return; }
+        if (t.closest("[data-plan-print]")) { erPlanPrint(); return; }
         var plc = t.closest("[data-plan-chip]");
         if (plc) {
           var pp = String(plc.getAttribute("data-plan-chip")).split(":");
