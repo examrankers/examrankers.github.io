@@ -70,9 +70,11 @@
   /* Google login ke baad bulaya jata hai. Access token se Firebase
      mein sign-in karke apna record likhta hai. Fail ho to chup —
      login/test kabhi nahi rukta. */
-  window.erRecordLogin = function (profile, accessToken) {
-    if (!configured() || !profile || !profile.email || !accessToken) return;
-    loadSdk().then(function (fb) {
+  window.erRecordLogin = function (profile, accessToken, report) {
+    if (!configured() || !profile || !profile.email || !accessToken) {
+      return report ? Promise.reject(new Error("not-configured")) : undefined;
+    }
+    return loadSdk().then(function (fb) {
       var cred = fb.auth.GoogleAuthProvider.credential(null, accessToken);
       return fb.auth().signInWithCredential(cred);
     }).then(function (res) {
@@ -91,7 +93,10 @@
         }
         return ref.set(data, { merge: true });
       });
-    }).catch(function () { /* record fail = login phir bhi chale */ });
+    }).catch(function (e) {
+      /* record fail = site login phir bhi chale; panel maange to batao */
+      if (report) throw e;
+    });
   };
 
   /* Admin page ke liye list. Sirf admin email par; asal rok

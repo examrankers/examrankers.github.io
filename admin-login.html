@@ -78,6 +78,25 @@ table{font-size:14px}
 th{position:sticky;top:0;background:#111b35;color:#fff}
 :focus-visible{outline:0;box-shadow:0 0 0 3px rgba(81,70,200,.35)}
 @media(max-width:760px){button,.btn{min-height:48px}input,select,textarea{font-size:16px}}
+
+/* Login list saaf display (13 Dec 2026) */
+.login-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+.login-tools input{flex:1 1 220px;margin:0}
+.login-tools .btn{margin:0}
+.login-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.login-stats .stat b{font-size:26px}
+.login-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.login-user{border:1px solid #e3e7f7;border-radius:14px;padding:14px;background:#fbfcff;min-width:0}
+.login-user .lu-top{display:flex;gap:10px;align-items:center;min-width:0}
+.login-user .lu-ava{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:linear-gradient(140deg,#3b2fb0,#ff8a1e);font-size:17px}
+.login-user .lu-name{font-weight:800;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.login-user .lu-email{color:#4a5578;font-size:14px;line-height:1.4;overflow-wrap:anywhere;word-break:break-all}
+.login-user .lu-rows{margin-top:10px;border-top:1px solid #e3e7f7;padding-top:8px;display:grid;gap:5px;font-size:14px}
+.login-user .lu-rows div{display:flex;justify-content:space-between;gap:12px}
+.login-user .lu-rows span{color:#4a5578;flex:0 0 auto}
+.login-user .lu-rows b{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.login-user .lu-count{color:#3b2fb0}
+@media(max-width:520px){.login-grid{grid-template-columns:1fr}.login-tools .btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -156,8 +175,12 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
 
     <section class="card tabpage hidden" id="tab-login">
       <h2>Login हुए लोग</h2>
-      <input type="search" id="login-search" placeholder="नाम या email खोजो">
-      <button class="btn ghost" type="button" id="login-export">Login list file download करो</button>
+      <div class="login-tools">
+        <input type="search" id="login-search" placeholder="नाम या email खोजो" aria-label="Login list में नाम या email खोजो">
+        <button class="btn" type="button" id="login-google">Google login फिर करो</button>
+        <button class="btn ghost" type="button" id="login-refresh">Refresh करो</button>
+        <button class="btn ghost" type="button" id="login-export">Login list file download करो</button>
+      </div>
       <div id="login-box"><p>देख रहे हैं…</p></div>
     </section>
 
@@ -496,14 +519,59 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   renderStats();
 
   /* ---------- login list ---------- */
-  function renderLogin() {
+  var loginRowsCache = null;
+  function loginInitial(r) {
+    var t = String(r.name || r.email || "?").trim();
+    return esc((t.charAt(0) || "?").toUpperCase());
+  }
+  function paintLogin() {
+    var box = $("login-box");
+    var allRows = loginRowsCache || [];
+    var q = ($("login-search").value || "").trim().toLowerCase();
+    var rows = allRows.filter(function (r) {
+      return !q || (String(r.name || "") + " " + String(r.email || ""))
+        .toLowerCase().indexOf(q) >= 0;
+    });
+    var totalLogins = allRows.reduce(function (a, r) {
+      return a + (Number(r.loginCount) || 1);
+    }, 0);
+    var html = '<div class="login-stats">' +
+      '<div class="stat"><b>' + allRows.length + '</b><span>कुल लोग login हुए</span></div>' +
+      '<div class="stat"><b>' + totalLogins + '</b><span>कुल Login (बार)</span></div>' +
+      (q ? '<div class="stat"><b>' + rows.length + '</b><span>खोज में मिले</span></div>' : "") +
+      "</div>";
+    if (!allRows.length) {
+      html += '<div class="note">अभी कोई login record नहीं है। ' +
+        "जब कोई site पर login करेगा, उसका नाम और email यहाँ दिखेगा।</div>";
+    } else if (!rows.length) {
+      html += '<div class="note">इस खोज में कोई नहीं मिला। ' +
+        "नाम या email ठीक लिखकर फिर देखो, या खोज खाली कर दो।</div>";
+    } else {
+      html += '<div class="login-grid">';
+      rows.forEach(function (r) {
+        html += '<div class="login-user"><div class="lu-top">' +
+          '<div class="lu-ava" aria-hidden="true">' + loginInitial(r) + "</div>" +
+          '<div style="min-width:0"><div class="lu-name">' +
+          esc(r.name || "नाम नहीं लिखा") + '</div><div class="lu-email">' +
+          esc(r.email || "—") + "</div></div></div>" +
+          '<div class="lu-rows">' +
+          "<div><span>आख़िरी login</span><b>" + esc(fmtDate(r.lastLogin)) + "</b></div>" +
+          "<div><span>पहला login</span><b>" + esc(fmtDate(r.firstLogin)) + "</b></div>" +
+          '<div><span>कितनी बार</span><b class="lu-count">' +
+          esc(r.loginCount || 1) + " बार</b></div>" +
+          "</div></div>";
+      });
+      html += "</div>";
+    }
+    box.innerHTML = html;
+  }
+  function renderLogin(force) {
     var box = $("login-box");
     if (!window.erLoginRecordConfigured || !window.erLoginRecordConfigured()) {
       box.innerHTML =
         '<div class="note"><b>Setup अभी बाकी है।</b> Login record का ' +
         "setup पूरा नहीं हुआ है, इसलिए अभी कोई list नहीं है और कोई " +
-        "झूठा data नहीं दिखाया जा रहा। अभी site पर सिर्फ़ तुम्हारा " +
-        "email login हो सकता है।</div>" +
+        "झूठा data नहीं दिखाया जा रहा।</div>" +
         "<p>Setup के step <b>Save / Live करो</b> में लिखे हैं। Setup " +
         "पूरा होते ही यहाँ दिखेगा: कुल कितने लोग, कौन-कौन email, " +
         "पहला और आख़िरी login, और कितनी बार login हुआ।</p>" +
@@ -511,47 +579,37 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       $("login-goto-save").addEventListener("click", function () { showTab("save"); });
       return;
     }
+    if (loginRowsCache && !force) { paintLogin(); return; }
     box.innerHTML = "<p>List आ रही है…</p>";
     window.erLoginRecordList().then(function (allRows) {
+      loginRowsCache = allRows;
       window.__erLoginRows = allRows;
-      var q = ($("login-search").value || "").trim().toLowerCase();
-      var rows = allRows.filter(function (r) {
-        return !q || (String(r.name || "") + " " + String(r.email || ""))
-          .toLowerCase().indexOf(q) >= 0;
-      });
-      var html = "<p><b>कुल " + allRows.length + " लोग login हुए हैं।</b>" +
-        (q ? " खोज में " + rows.length + " मिले।" : "") + "</p>";
-      if (!rows.length) {
-        html += "<p>अभी कोई login record नहीं है।</p>";
-      } else {
-        html += '<div class="tablewrap"><table><thead><tr><th>नाम</th>' +
-          "<th>Email</th><th>आख़िरी login</th><th>पहला login</th>" +
-          "<th>कितनी बार</th></tr></thead><tbody>";
-        rows.forEach(function (r) {
-          html += "<tr><td>" + esc(r.name || "—") + "</td><td>" +
-            esc(r.email || "—") + "</td><td>" + esc(fmtDate(r.lastLogin)) +
-            "</td><td>" + esc(fmtDate(r.firstLogin)) + "</td><td>" +
-            esc(r.loginCount || 1) + "</td></tr>";
-        });
-        html += "</tbody></table></div>";
-      }
-      box.innerHTML = html;
+      paintLogin();
     }).catch(function (err) {
       var m = err && err.message;
-      box.innerHTML = '<div class="note">' + esc(
-        m === "not-logged-in" ? "Record देखने के लिए site पर admin email से एक बार फिर Google login करो।" :
-        m === "not-admin" ? "इस account को login list देखने की अनुमति नहीं है।" :
-        "List नहीं आ पाई। Internet जाँचकर page दोबारा खोलो।") + "</div>";
+      box.innerHTML = '<div class="note"><b>List अभी नहीं दिख रही।</b> ' + esc(
+        m === "not-logged-in" ? "इस browser में Google/Firebase session नहीं है, इसलिए list पढ़ी नहीं जा सकती। ऊपर “Google login फिर करो” दबाकर अपना admin account चुनो — list यहीं खुल जाएगी।" :
+        m === "not-admin" ? "इस account को login list देखने की अनुमति नहीं है। Admin email से login करो।" :
+        m === "permission-denied" ? "Server ने अनुमति नहीं दी। ऊपर “Google login फिर करो” दबाकर admin account से फिर login करो।" :
+        "List नहीं आ पाई। Internet जाँचकर “Google login फिर करो” या Refresh करो दबाओ।") +
+        (m ? ' <span class="muted">(गलती: ' + esc(m) + ")</span>" : "") + "</div>" +
+        '<button class="btn" type="button" id="login-retry">फिर कोशिश करो</button>';
+      $("login-retry").addEventListener("click", function () { renderLogin(true); });
     });
   }
   renderLogin();
-  $("login-search").addEventListener("input", renderLogin);
+  $("login-search").addEventListener("input", function () {
+    if (loginRowsCache) paintLogin(); else renderLogin();
+  });
+  $("login-refresh").addEventListener("click", function () { renderLogin(true); });
   $("login-export").addEventListener("click", function () {
     var rows = window.__erLoginRows || [];
     if (!rows.length) {
-      $("login-box").insertAdjacentHTML("afterbegin",
-        '<div class="note">अभी कोई login record नहीं है, ' +
-        "इसलिए file खाली नहीं बनाई गई।</div>");
+      if (!$("login-empty-note")) {
+        $("login-box").insertAdjacentHTML("afterbegin",
+          '<div class="note" id="login-empty-note">अभी कोई login record नहीं है, ' +
+          "इसलिए file खाली नहीं बनाई गई।</div>");
+      }
       return;
     }
     var csv = "नाम,Email,आख़िरी login,पहला login,कितनी बार\n" +
@@ -563,6 +621,60 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       }).join("\n");
     download("examrankers-login-list.csv", "\ufeff" + csv, "text/csv;charset=utf-8");
     logActivity("Login list file download की");
+  });
+  /* Panel se hi Google login: purana site-login bana ho par
+     Firebase session na ho to list nahi khulti thi. Yahin token
+     lekar Firebase sign-in + apna record, phir list dobara. */
+  $("login-google").addEventListener("click", function () {
+    var box = $("login-box");
+    box.innerHTML = "<p>Google login खुल रहा है…</p>";
+    function fail(msg) {
+      box.innerHTML = '<div class="note"><b>Google login नहीं हो पाया।</b> ' +
+        esc(msg) + "</div>" +
+        '<button class="btn" type="button" id="login-retry2">फिर कोशिश करो</button>';
+      $("login-retry2").addEventListener("click", function () {
+        $("login-google").click();
+      });
+    }
+    function start() {
+      try {
+        var tc = google.accounts.oauth2.initTokenClient({
+          client_id: "58868598197-gj1h5e97k4rt7g5nslv1ednicl6300qr.apps.googleusercontent.com",
+          scope: "openid email profile",
+          callback: function (resp) {
+            if (!resp || !resp.access_token) { fail("Account नहीं चुना गया।"); return; }
+            fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+              headers: { Authorization: "Bearer " + resp.access_token }
+            }).then(function (r) { return r.json(); }).then(function (u) {
+              var em = String((u && u.email) || "").trim().toLowerCase();
+              if (em !== admin) {
+                fail("ये admin email नहीं है (" + em + ")। अपना admin account चुनो।");
+                return;
+              }
+              box.innerHTML = "<p>Login हो गया, list आ रही है…</p>";
+              var p = window.erRecordLogin(
+                { name: u.name || em, email: em }, resp.access_token, true);
+              Promise.resolve(p).then(function () { renderLogin(true); })
+                .catch(function (e) {
+                  fail("Record/session नहीं बना (" +
+                    ((e && (e.code || e.message)) || "unknown") +
+                    ")। एक बार फिर कोशिश करो।");
+                });
+            }).catch(function () { fail("Google से जानकारी नहीं आई।"); });
+          },
+          error_callback: function () { fail("Login window बंद हो गई या रुक गई।"); }
+        });
+        tc.requestAccessToken({ prompt: "select_account" });
+      } catch (e) { fail("Google login load नहीं हुआ। Internet जाँचो।"); }
+    }
+    if (window.google && google.accounts && google.accounts.oauth2) start();
+    else {
+      var sc = document.createElement("script");
+      sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+      sc.onload = start;
+      sc.onerror = function () { fail("Google login load नहीं हुआ। Internet जाँचो।"); };
+      document.head.appendChild(sc);
+    }
   });
 
   /* ---------- test search / open / edit ---------- */
