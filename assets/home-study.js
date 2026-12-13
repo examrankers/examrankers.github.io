@@ -6025,6 +6025,142 @@
         erYojState().quiz = null;
         erYojRefresh();
       }
+      /* Din-vishesh kendra (14 Dec 2026): SSC / RRB /
+         Banking general awareness mein rashtriya
+         aur vishwa divas ki tareekhein seedhe
+         poochhi jati hain (research: kai sources)
+         — 60 maanak tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best erDinBest
+         mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_DIN_TABS = [["rashtriya", "राष्ट्रीय दिवस", "National Days"], ["vishwa1", "विश्व दिवस: जन–जून", "World Days: Jan-Jun"], ["vishwa2", "विश्व दिवस: जुल–दिस", "World Days: Jul-Dec"], ["vyakti", "व्यक्ति से जुड़े दिवस", "Person-Linked Days"]];
+      var ER_DIN = {"rashtriya": [["प्रवासी भारतीय दिवस", "Pravasi Bharatiya Divas", "9 जनवरी, गांधी जी के दक्षिण अफ्रीका से लौटने की याद", "9 January, marking Gandhi's return from South Africa"], ["राष्ट्रीय युवा दिवस", "National Youth Day", "12 जनवरी, स्वामी विवेकानंद का जन्मदिन", "12 January, birth anniversary of Swami Vivekananda"], ["सेना दिवस", "Army Day", "15 जनवरी, भारतीय सेना का दिवस", "15 January, day of the Indian Army"], ["राष्ट्रीय बालिका दिवस", "National Girl Child Day", "24 जनवरी, बालिका सशक्तीकरण के लिए", "24 January, for empowerment of the girl child"], ["राष्ट्रीय मतदाता दिवस", "National Voters' Day", "25 जनवरी, चुनाव आयोग की स्थापना की याद", "25 January, marking the founding of the Election Commission"], ["गणतंत्र दिवस", "Republic Day", "26 जनवरी, संविधान 1950 में लागू हुआ", "26 January, the Constitution came into force in 1950"], ["शहीद दिवस", "Martyrs' Day", "30 जनवरी, महात्मा गांधी की पुण्यतिथि", "30 January, death anniversary of Mahatma Gandhi"], ["राष्ट्रीय विज्ञान दिवस", "National Science Day", "28 फरवरी, रमन प्रभाव की खोज की याद", "28 February, marking the discovery of the Raman effect"], ["राष्ट्रीय पंचायती राज दिवस", "National Panchayati Raj Day", "24 अप्रैल, पंचायती राज व्यवस्था का दिवस", "24 April, day of the Panchayati Raj system"], ["राष्ट्रीय चिकित्सक दिवस", "National Doctors' Day", "1 जुलाई, डॉ. बिधान चंद्र रॉय का जन्मदिन", "1 July, birth anniversary of Dr Bidhan Chandra Roy"], ["स्वतंत्रता दिवस", "Independence Day", "15 अगस्त, भारत 1947 में स्वतंत्र हुआ", "15 August, India became independent in 1947"], ["राष्ट्रीय खेल दिवस", "National Sports Day", "29 अगस्त, मेजर ध्यानचंद का जन्मदिन", "29 August, birth anniversary of Major Dhyan Chand"], ["शिक्षक दिवस", "Teachers' Day", "5 सितंबर, डॉ. सर्वपल्ली राधाकृष्णन का जन्मदिन", "5 September, birth anniversary of Dr S. Radhakrishnan"], ["हिंदी दिवस", "Hindi Diwas", "14 सितंबर, हिंदी को राजभाषा का दर्जा मिला", "14 September, Hindi was adopted as an official language"], ["संविधान दिवस", "Constitution Day", "26 नवंबर, संविधान 1949 में अंगीकृत हुआ", "26 November, the Constitution was adopted in 1949"]], "vishwa1": [["विश्व हिंदी दिवस", "World Hindi Day", "10 जनवरी, हिंदी भाषा का विश्व दिवस", "10 January, world day of the Hindi language"], ["विश्व आर्द्रभूमि दिवस", "World Wetlands Day", "2 फरवरी, आर्द्रभूमियों के संरक्षण के लिए", "2 February, for the conservation of wetlands"], ["विश्व कैंसर दिवस", "World Cancer Day", "4 फरवरी, कैंसर जागरूकता के लिए", "4 February, for cancer awareness"], ["अंतरराष्ट्रीय मातृभाषा दिवस", "International Mother Language Day", "21 फरवरी, भाषाई विविधता के लिए", "21 February, for linguistic diversity"], ["विश्व वन्यजीव दिवस", "World Wildlife Day", "3 मार्च, वन्यजीव संरक्षण के लिए", "3 March, for wildlife conservation"], ["अंतरराष्ट्रीय महिला दिवस", "International Women's Day", "8 मार्च, महिला अधिकारों का दिवस", "8 March, day of women's rights"], ["विश्व जल दिवस", "World Water Day", "22 मार्च, जल संरक्षण के लिए", "22 March, for water conservation"], ["विश्व स्वास्थ्य दिवस", "World Health Day", "7 अप्रैल, WHO की स्थापना की याद", "7 April, marking the founding of the WHO"], ["पृथ्वी दिवस", "Earth Day", "22 अप्रैल, पर्यावरण संरक्षण के लिए", "22 April, for environmental protection"], ["अंतरराष्ट्रीय श्रमिक दिवस", "International Labour Day", "1 मई, श्रमिकों के सम्मान का दिवस", "1 May, day honouring workers"], ["विश्व प्रेस स्वतंत्रता दिवस", "World Press Freedom Day", "3 मई, प्रेस की स्वतंत्रता के लिए", "3 May, for freedom of the press"], ["विश्व पर्यावरण दिवस", "World Environment Day", "5 जून, पर्यावरण जागरूकता के लिए", "5 June, for environmental awareness"], ["विश्व महासागर दिवस", "World Oceans Day", "8 जून, महासागरों के संरक्षण के लिए", "8 June, for the conservation of oceans"], ["अंतरराष्ट्रीय योग दिवस", "International Day of Yoga", "21 जून, भारत के प्रस्ताव पर UN ने घोषित किया", "21 June, declared by the UN on India's proposal"], ["अंतरराष्ट्रीय ओलंपिक दिवस", "International Olympic Day", "23 जून, ओलंपिक आंदोलन का दिवस", "23 June, day of the Olympic movement"]], "vishwa2": [["विश्व जनसंख्या दिवस", "World Population Day", "11 जुलाई, जनसंख्या जागरूकता के लिए", "11 July, for population awareness"], ["विश्व युवा कौशल दिवस", "World Youth Skills Day", "15 जुलाई, युवाओं के कौशल के लिए", "15 July, for the skills of young people"], ["अंतरराष्ट्रीय बाघ दिवस", "International Tiger Day", "29 जुलाई, बाघ संरक्षण के लिए", "29 July, for tiger conservation"], ["विश्व आदिवासी दिवस", "World Tribal Day", "9 अगस्त, आदिवासी समुदायों का दिवस", "9 August, day of indigenous communities"], ["अंतरराष्ट्रीय साक्षरता दिवस", "International Literacy Day", "8 सितंबर, साक्षरता बढ़ाने के लिए", "8 September, for promoting literacy"], ["विश्व ओज़ोन दिवस", "World Ozone Day", "16 सितंबर, ओज़ोन परत की रक्षा के लिए", "16 September, for protecting the ozone layer"], ["विश्व पर्यटन दिवस", "World Tourism Day", "27 सितंबर, पर्यटन जागरूकता के लिए", "27 September, for tourism awareness"], ["अंतरराष्ट्रीय अहिंसा दिवस", "International Day of Non-Violence", "2 अक्टूबर, गांधी जी का जन्मदिन", "2 October, birth anniversary of Mahatma Gandhi"], ["अंतरराष्ट्रीय बालिका दिवस", "International Day of the Girl Child", "11 अक्टूबर, बालिकाओं के अधिकारों के लिए", "11 October, for the rights of girl children"], ["विश्व खाद्य दिवस", "World Food Day", "16 अक्टूबर, खाद्य सुरक्षा के लिए", "16 October, for food security"], ["संयुक्त राष्ट्र दिवस", "United Nations Day", "24 अक्टूबर, UN चार्टर 1945 में लागू हुआ", "24 October, the UN Charter came into force in 1945"], ["विश्व मधुमेह दिवस", "World Diabetes Day", "14 नवंबर, मधुमेह जागरूकता के लिए", "14 November, for diabetes awareness"], ["विश्व बाल दिवस", "World Children's Day", "20 नवंबर, बच्चों के अधिकारों का दिवस", "20 November, day of children's rights"], ["विश्व एड्स दिवस", "World AIDS Day", "1 दिसंबर, HIV/एड्स जागरूकता के लिए", "1 December, for HIV/AIDS awareness"], ["मानव अधिकार दिवस", "Human Rights Day", "10 दिसंबर, मानव अधिकार घोषणा की याद", "10 December, marking the Universal Declaration of Human Rights"]], "vyakti": [["स्वामी विवेकानंद", "Swami Vivekananda", "12 जनवरी को राष्ट्रीय युवा दिवस मनता है", "National Youth Day is observed on 12 January"], ["सुभाष चंद्र बोस", "Subhas Chandra Bose", "23 जनवरी को पराक्रम दिवस मनता है", "Parakram Diwas is observed on 23 January"], ["सी. वी. रमन", "C. V. Raman", "28 फरवरी को राष्ट्रीय विज्ञान दिवस मनता है", "National Science Day is observed on 28 February"], ["बी. आर. अंबेडकर", "B. R. Ambedkar", "14 अप्रैल को अंबेडकर जयंती मनती है", "Ambedkar Jayanti is observed on 14 April"], ["राजीव गांधी", "Rajiv Gandhi", "20 अगस्त को सद्भावना दिवस मनता है", "Sadbhavana Diwas is observed on 20 August"], ["मेजर ध्यानचंद", "Major Dhyan Chand", "29 अगस्त को राष्ट्रीय खेल दिवस मनता है", "National Sports Day is observed on 29 August"], ["सर्वपल्ली राधाकृष्णन", "S. Radhakrishnan", "5 सितंबर को शिक्षक दिवस मनता है", "Teachers' Day is observed on 5 September"], ["महात्मा गांधी", "Mahatma Gandhi", "2 अक्टूबर को गांधी जयंती मनती है", "Gandhi Jayanti is observed on 2 October"], ["लाल बहादुर शास्त्री", "Lal Bahadur Shastri", "2 अक्टूबर को शास्त्री जयंती भी मनती है", "Shastri Jayanti is also observed on 2 October"], ["ए. पी. जे. अब्दुल कलाम", "A. P. J. Abdul Kalam", "15 अक्टूबर को विश्व विद्यार्थी दिवस मनता है", "World Students' Day is observed on 15 October"], ["सरदार वल्लभभाई पटेल", "Sardar Vallabhbhai Patel", "31 अक्टूबर को राष्ट्रीय एकता दिवस मनता है", "National Unity Day is observed on 31 October"], ["मौलाना अबुल कलाम आज़ाद", "Maulana Abul Kalam Azad", "11 नवंबर को राष्ट्रीय शिक्षा दिवस मनता है", "National Education Day is observed on 11 November"], ["जवाहरलाल नेहरू", "Jawaharlal Nehru", "14 नवंबर को बाल दिवस मनता है", "Children's Day is observed on 14 November"], ["चौधरी चरण सिंह", "Chaudhary Charan Singh", "23 दिसंबर को किसान दिवस मनता है", "Kisan Diwas is observed on 23 December"], ["अटल बिहारी वाजपेयी", "Atal Bihari Vajpayee", "25 दिसंबर को सुशासन दिवस मनता है", "Good Governance Day is observed on 25 December"]]};
+      function erDinState() {
+        if (!window.__erDin) window.__erDin = { tab: "rashtriya", quiz: null };
+        return window.__erDin;
+      }
+      function erDinBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erDinBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erDinQuizMake(tab) {
+        var list = ER_DIN[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erDinQuizHtml() {
+        var st = erDinState(), qz = st.quiz;
+        if (!qz) {
+          var best = erDinBest();
+          return '<button type="button" data-din-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-din-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "vyakti"
+          ? erST("इस व्यक्ति से जुड़े दिवस का सही विवरण चुनो:", "Choose the correct day linked to this person:")
+          : erST("इस दिवस की सही तारीख़ व विवरण चुनो:", "Choose the correct date and detail for this day:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-din-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erDinHtml() {
+        var st = erDinState();
+        var tabs = ER_DIN_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-din-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_DIN[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-din-card" data-home-extra aria-label="' +
+          erST("📅 दिन-विशेष केंद्र", "Important Days Centre") + '">' +
+          "<h2>" + erST("📅 दिन-विशेष केंद्र", "Important Days Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, RRB और Banking में राष्ट्रीय व विश्व दिवस की तारीख़ें सीधे पूछी जाती हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "National and world day dates are asked directly in SSC, RRB and Banking — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-din-quiz" style="margin-top:14px">' +
+          erDinQuizHtml() + "</div></section>";
+      }
+      function erDinRefresh() {
+        var card = document.getElementById("er-din-card");
+        if (card) card.outerHTML = erDinHtml();
+      }
+      function erDinQuizStart() {
+        var st = erDinState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erDinQuizMake(st.tab) };
+        erDinRefresh();
+      }
+      function erDinQuizAnswer(val) {
+        var st = erDinState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erDinBest()) {
+            try {
+              localStorage.setItem("erDinBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erDinQuizMake(st.tab);
+        erDinRefresh();
+      }
+      function erDinQuizStop() {
+        erDinState().quiz = null;
+        erDinRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
