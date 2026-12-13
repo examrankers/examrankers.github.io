@@ -5473,6 +5473,145 @@
         erArtState().quiz = null;
         erArtRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erWldBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_WLD_TABS = [["rajdhani", "देश व राजधानी", "Countries & Capitals"], ["mudra", "देश व मुद्रा", "Countries & Currencies"], ["sansad", "देश व संसद", "Countries & Parliaments"], ["rekha", "सीमा रेखा व जलसंधि", "Boundary Lines & Straits"]];
+      var ER_WLD = {"rajdhani": [["ऑस्ट्रेलिया", "Australia", "राजधानी कैनबरा है, सिडनी नहीं", "Capital is Canberra, not Sydney"], ["कनाडा", "Canada", "राजधानी ओटावा है, टोरंटो नहीं", "Capital is Ottawa, not Toronto"], ["ब्राज़ील", "Brazil", "राजधानी ब्रासीलिया है, रियो नहीं", "Capital is Brasilia, not Rio de Janeiro"], ["तुर्की", "Turkey", "राजधानी अंकारा है, इस्तांबुल नहीं", "Capital is Ankara, not Istanbul"], ["नाइजीरिया", "Nigeria", "राजधानी अबुजा है, लागोस नहीं", "Capital is Abuja, not Lagos"], ["म्यांमार", "Myanmar", "राजधानी नेपीडॉ है, यांगून नहीं", "Capital is Naypyidaw, not Yangon"], ["कज़ाख़स्तान", "Kazakhstan", "राजधानी अस्ताना है, अल्माटी नहीं", "Capital is Astana, not Almaty"], ["स्विट्ज़रलैंड", "Switzerland", "वास्तविक राजधानी बर्न है, ज़्यूरिख़ नहीं", "De facto capital is Bern, not Zurich"], ["न्यूज़ीलैंड", "New Zealand", "राजधानी वेलिंगटन है, ऑकलैंड नहीं", "Capital is Wellington, not Auckland"], ["दक्षिण अफ़्रीका", "South Africa", "प्रशासनिक राजधानी प्रिटोरिया, कुल तीन राजधानियाँ", "Administrative capital Pretoria; three capitals in all"], ["श्रीलंका", "Sri Lanka", "विधायी राजधानी श्री जयवर्धनेपुरा कोट्टे है", "Legislative capital is Sri Jayawardenepura Kotte"], ["मलेशिया", "Malaysia", "प्रशासनिक राजधानी पुत्रजाया है, कुआलालंपुर नहीं", "Administrative capital is Putrajaya, not Kuala Lumpur"], ["बोलीविया", "Bolivia", "संवैधानिक राजधानी सुक्रे, सरकार ला पाज़ में", "Constitutional capital Sucre; government sits in La Paz"], ["नीदरलैंड", "Netherlands", "संवैधानिक राजधानी एम्स्टर्डम, सरकार हेग में", "Constitutional capital Amsterdam; government sits in The Hague"], ["मोरक्को", "Morocco", "राजधानी रबात है, कासाब्लांका नहीं", "Capital is Rabat, not Casablanca"]], "mudra": [["जापान", "Japan", "मुद्रा येन है", "Currency is the Yen"], ["चीन", "China", "मुद्रा युआन या रेनमिनबी है", "Currency is the Yuan or Renminbi"], ["रूस", "Russia", "मुद्रा रूबल है", "Currency is the Ruble"], ["ब्रिटेन", "United Kingdom", "मुद्रा पाउंड स्टर्लिंग है", "Currency is the Pound Sterling"], ["बांग्लादेश", "Bangladesh", "मुद्रा टका है", "Currency is the Taka"], ["भूटान", "Bhutan", "मुद्रा न्गुल्ट्रम है", "Currency is the Ngultrum"], ["म्यांमार", "Myanmar", "मुद्रा क्यात है", "Currency is the Kyat"], ["थाईलैंड", "Thailand", "मुद्रा बाह्ट है", "Currency is the Baht"], ["इंडोनेशिया", "Indonesia", "मुद्रा रुपिया है", "Currency is the Rupiah"], ["मलेशिया", "Malaysia", "मुद्रा रिंग्गित है", "Currency is the Ringgit"], ["मालदीव", "Maldives", "मुद्रा रुफ़िया है", "Currency is the Rufiyaa"], ["ईरान", "Iran", "मुद्रा रियाल है", "Currency is the Rial"], ["इराक़", "Iraq", "मुद्रा दीनार है", "Currency is the Dinar"], ["इज़राइल", "Israel", "मुद्रा शेकेल है", "Currency is the Shekel"], ["दक्षिण कोरिया", "South Korea", "मुद्रा वॉन है", "Currency is the Won"]], "sansad": [["जापान", "Japan", "संसद को डाइट कहते हैं", "Parliament is called the Diet"], ["इज़राइल", "Israel", "संसद को नेसेट कहते हैं", "Parliament is called the Knesset"], ["रूस", "Russia", "निचला सदन स्टेट ड्यूमा है", "Lower house is the State Duma"], ["जर्मनी", "Germany", "संसद को बुंडेस्टाग कहते हैं", "Parliament is called the Bundestag"], ["ईरान", "Iran", "संसद को मजलिस कहते हैं", "Parliament is called the Majlis"], ["बांग्लादेश", "Bangladesh", "संसद को जातीय संसद कहते हैं", "Parliament is called the Jatiya Sangsad"], ["अमेरिका", "United States", "विधायिका को कांग्रेस कहते हैं", "Legislature is called the Congress"], ["ब्रिटेन", "United Kingdom", "संसद वेस्टमिंस्टर में बैठती है", "Parliament sits at Westminster"], ["चीन", "China", "विधायिका नेशनल पीपल्स कांग्रेस है", "Legislature is the National People's Congress"], ["म्यांमार", "Myanmar", "संसद को पियीडांगसु ह्लुट्टॉ कहते हैं", "Parliament is called the Pyidaungsu Hluttaw"], ["मंगोलिया", "Mongolia", "संसद स्टेट ग्रेट ख़ुराल है", "Parliament is the State Great Khural"], ["आइसलैंड", "Iceland", "अल्थिंग सबसे पुरानी संसदों में है, 930 ईस्वी से", "Althing is among the oldest parliaments, from 930 CE"], ["स्पेन", "Spain", "संसद को कोर्टेस जनरालेस कहते हैं", "Parliament is called the Cortes Generales"], ["स्वीडन", "Sweden", "संसद को रिक्सदाग कहते हैं", "Parliament is called the Riksdag"], ["नॉर्वे", "Norway", "संसद को स्टॉर्टिंग कहते हैं", "Parliament is called the Storting"]], "rekha": [["रैडक्लिफ़ रेखा", "Radcliffe Line", "भारत और पाकिस्तान के बीच की सीमा रेखा", "Boundary line between India and Pakistan"], ["मैकमोहन रेखा", "McMahon Line", "भारत और चीन के बीच की सीमा रेखा", "Boundary line between India and China"], ["डूरंड रेखा", "Durand Line", "पाकिस्तान और अफ़ग़ानिस्तान के बीच की सीमा", "Boundary between Pakistan and Afghanistan"], ["38वीं समानांतर रेखा", "38th Parallel", "उत्तर और दक्षिण कोरिया के बीच की रेखा", "Line between North and South Korea"], ["49वीं समानांतर रेखा", "49th Parallel", "अमेरिका और कनाडा के बीच की सीमा का हिस्सा", "Part of the border between the USA and Canada"], ["ओडर-नीसे रेखा", "Oder-Neisse Line", "जर्मनी और पोलैंड के बीच की सीमा रेखा", "Boundary line between Germany and Poland"], ["मैजिनो रेखा", "Maginot Line", "फ़्रांस की जर्मनी की ओर किलेबंदी रेखा", "French fortification line facing Germany"], ["हिंडनबर्ग रेखा", "Hindenburg Line", "जर्मनी और पोलैंड की पुरानी सीमा रेखा", "Old boundary line between Germany and Poland"], ["मैनरहाइम रेखा", "Mannerheim Line", "फ़िनलैंड की सोवियत संघ की ओर रक्षा रेखा", "Finnish defence line facing the Soviet Union"], ["कर्ज़न रेखा", "Curzon Line", "पोलैंड और सोवियत संघ के बीच प्रस्तावित रेखा", "Proposed line between Poland and the Soviet Union"], ["17वीं समानांतर रेखा", "17th Parallel", "उत्तर और दक्षिण वियतनाम की पुरानी रेखा", "Old line between North and South Vietnam"], ["पाक जलसंधि", "Palk Strait", "भारत और श्रीलंका के बीच की जलसंधि", "Strait between India and Sri Lanka"], ["मलक्का जलसंधि", "Malacca Strait", "मलेशिया और इंडोनेशिया के बीच की जलसंधि", "Strait between Malaysia and Indonesia"], ["होर्मुज़ जलसंधि", "Strait of Hormuz", "ईरान और ओमान के बीच की जलसंधि", "Strait between Iran and Oman"], ["बेरिंग जलसंधि", "Bering Strait", "रूस और अलास्का के बीच की जलसंधि", "Strait between Russia and Alaska"]]};
+      function erWldState() {
+        if (!window.__erWld) window.__erWld = { tab: "rajdhani", quiz: null };
+        return window.__erWld;
+      }
+      function erWldBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erWldBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erWldQuizMake(tab) {
+        var list = ER_WLD[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erWldQuizHtml() {
+        var st = erWldState(), qz = st.quiz;
+        if (!qz) {
+          var best = erWldBest();
+          return '<button type="button" data-wld-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-wld-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "mudra"
+          ? erST("इस देश की मुद्रा का सही विवरण चुनो:", "Choose the correct currency detail for this country:")
+          : st.tab === "sansad"
+          ? erST("इस देश की संसद का सही विवरण चुनो:", "Choose the correct parliament detail for this country:")
+          : st.tab === "rekha"
+          ? erST("इस रेखा या जलसंधि का सही विवरण चुनो:", "Choose the correct detail for this line or strait:")
+          : erST("इस देश की राजधानी का सही विवरण चुनो:", "Choose the correct capital detail for this country:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-wld-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erWldHtml() {
+        var st = erWldState();
+        var tabs = ER_WLD_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-wld-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_WLD[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-wld-card" data-home-extra aria-label="' +
+          erST("🌍 विश्व केंद्र", "World Centre") + '">' +
+          "<h2>" + erST("🌍 विश्व केंद्र", "World Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में देश-राजधानी, देश-मुद्रा, संसद के नाम और सीमा रेखाएँ सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Country-capitals, country-currencies, parliament names and boundary lines are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-wld-quiz" style="margin-top:14px">' +
+          erWldQuizHtml() + "</div></section>";
+      }
+      function erWldRefresh() {
+        var card = document.getElementById("er-wld-card");
+        if (card) card.outerHTML = erWldHtml();
+      }
+      function erWldQuizStart() {
+        var st = erWldState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erWldQuizMake(st.tab) };
+        erWldRefresh();
+      }
+      function erWldQuizAnswer(val) {
+        var st = erWldState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erWldBest()) {
+            try {
+              localStorage.setItem("erWldBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erWldQuizMake(st.tab);
+        erWldRefresh();
+      }
+      function erWldQuizStop() {
+        erWldState().quiz = null;
+        erWldRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
