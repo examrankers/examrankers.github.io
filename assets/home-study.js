@@ -3241,6 +3241,146 @@
         erPolState().quiz = null;
         erPolRefresh();
       }
+      /* Arthavyavastha kendra (14 Dec 2026): SSC / RRB
+         general awareness mein RBI ki darein, sanstha-
+         sthapna varsh, yojanaein aur arthik shabd seedhe
+         poochhe jate hain (research: kai sources) — 60
+         maanak tathya 4 samoohon mein + chhipaakar abhyaas
+         (streak, best erEcoBest mein). Badalti darein nahi
+         di gayi, sirf paribhasha. Kisi site se copy nahi.
+         English mode mein angrezi naam, Hindi leak nahi. */
+      var ER_ECO_TABS = [["rate", "RBI दरें व उपकरण", "RBI Rates & Tools"], ["org", "संस्था व स्थापना", "Institutions & Years"], ["scheme", "योजना व उद्देश्य", "Schemes & Aims"], ["term", "शब्द व अर्थ", "Terms & Meanings"]];
+      var ER_ECO = {"rate": [["रेपो दर", "Repo Rate", "RBI बैंकों को अल्पकालिक ऋण देता है", "RBI lends short-term to banks"], ["रिवर्स रेपो दर", "Reverse Repo Rate", "RBI बैंकों से उधार लेता है", "RBI borrows from banks"], ["CRR", "CRR", "जमा का हिस्सा नकद रूप में RBI के पास", "Share of deposits kept as cash with RBI"], ["SLR", "SLR", "जमा का हिस्सा तरल परिसंपत्ति में बैंक के पास", "Share of deposits held in liquid assets by the bank"], ["बैंक दर", "Bank Rate", "बिना पुनर्खरीद समझौते के RBI का ऋण दर", "RBI lending rate without a repurchase agreement"], ["MSF", "MSF", "आपातकालीन रातभर उधार की सुविधा", "Emergency overnight borrowing facility"], ["SDF", "SDF", "बिना प्रतिभूति अतिरिक्त धन RBI में रखना", "Parking surplus funds with RBI without collateral"], ["MCLR", "MCLR", "बैंक ऋण की न्यूनतम लागत-आधारित दर", "Minimum cost-based lending rate of banks"], ["आधार दर", "Base Rate", "MCLR से पहले की न्यूनतम ऋण दर", "Minimum lending rate before MCLR"], ["कॉल मनी दर", "Call Money Rate", "बैंकों के बीच रातभर उधार की दर", "Overnight borrowing rate between banks"], ["ट्रेज़री बिल", "Treasury Bill", "एक वर्ष से कम अवधि की सरकारी प्रतिभूति", "Government security of under one year"], ["G-Sec", "G-Sec", "सरकार द्वारा जारी ऋण प्रतिभूति", "Debt security issued by the government"], ["OMO", "OMO", "RBI द्वारा प्रतिभूतियों की खरीद-बिक्री", "RBI buying and selling of securities"], ["LAF", "LAF", "तरलता समायोजन की दैनिक सुविधा", "Daily liquidity adjustment facility"], ["प्राथमिकता क्षेत्र ऋण", "Priority Sector Lending", "कृषि व छोटे उद्यमों को अनिवार्य ऋण हिस्सा", "Mandatory lending share for agriculture and small business"]], "org": [["RBI", "RBI", "1935 में स्थापित", "Established in 1935"], ["SBI", "SBI", "1955 में स्थापित", "Established in 1955"], ["LIC", "LIC", "1956 में स्थापित", "Established in 1956"], ["ECGC", "ECGC", "1957 में स्थापित", "Established in 1957"], ["UTI", "UTI", "1964 में स्थापित", "Established in 1964"], ["DICGC", "DICGC", "1978 में स्थापित", "Established in 1978"], ["NABARD", "NABARD", "1982 में स्थापित", "Established in 1982"], ["SEBI", "SEBI", "1988 में स्थापित", "Established in 1988"], ["SIDBI", "SIDBI", "1990 में स्थापित", "Established in 1990"], ["IRDAI", "IRDAI", "1999 में स्थापित", "Established in 1999"], ["PFRDA", "PFRDA", "2003 में स्थापित", "Established in 2003"], ["NPCI", "NPCI", "2008 में स्थापित", "Established in 2008"], ["UIDAI", "UIDAI", "2009 में स्थापित", "Established in 2009"], ["नीति आयोग", "NITI Aayog", "2015 में स्थापित", "Established in 2015"], ["IFSCA", "IFSCA", "2020 में स्थापित", "Established in 2020"]], "scheme": [["जन धन योजना", "Jan Dhan Yojana", "हर परिवार का बैंक खाता", "A bank account for every household"], ["मुद्रा योजना", "Mudra Yojana", "छोटे उद्यमों को ऋण", "Loans for small enterprises"], ["अटल पेंशन योजना", "Atal Pension Yojana", "असंगठित क्षेत्र के लिए पेंशन", "Pension for the unorganised sector"], ["PMJJBY", "PMJJBY", "जीवन बीमा सुरक्षा", "Life insurance cover"], ["PMSBY", "PMSBY", "दुर्घटना बीमा सुरक्षा", "Accident insurance cover"], ["सुकन्या समृद्धि", "Sukanya Samriddhi", "बेटी के भविष्य की बचत", "Savings for a daughter's future"], ["किसान क्रेडिट कार्ड", "Kisan Credit Card", "किसानों को अल्पकालिक ऋण", "Short-term credit for farmers"], ["PM-KISAN", "PM-KISAN", "किसानों को वार्षिक आय सहायता", "Annual income support for farmers"], ["उज्ज्वला योजना", "Ujjwala Yojana", "मुफ्त LPG कनेक्शन", "Free LPG connection"], ["आयुष्मान भारत", "Ayushman Bharat", "परिवारों को स्वास्थ्य बीमा", "Health insurance for families"], ["स्वच्छ भारत", "Swachh Bharat", "स्वच्छता और शौचालय", "Cleanliness and toilets"], ["मेक इन इंडिया", "Make in India", "विनिर्माण को बढ़ावा", "Boost to manufacturing"], ["स्टार्टअप इंडिया", "Startup India", "नए उद्यमों को प्रोत्साहन", "Encouragement for new ventures"], ["डिजिटल इंडिया", "Digital India", "डिजिटल सेवाओं का विस्तार", "Expansion of digital services"], ["GST", "GST", "एक देश, एक अप्रत्यक्ष कर", "One nation, one indirect tax"]], "term": [["मुद्रास्फीति", "Inflation", "कीमतों के स्तर में लगातार वृद्धि", "Continuous rise in the price level"], ["अपस्फीति", "Deflation", "कीमतों के स्तर में लगातार गिरावट", "Continuous fall in the price level"], ["GDP", "GDP", "देश की सीमा के भीतर कुल उत्पादन मूल्य", "Total output value within the country"], ["GNP", "GNP", "GDP और विदेश से शुद्ध आय का योग", "GDP plus net income from abroad"], ["राजकोषीय घाटा", "Fiscal Deficit", "कुल व्यय और उधार-रहित प्राप्तियों का अंतर", "Gap between total spending and non-borrowed receipts"], ["राजस्व घाटा", "Revenue Deficit", "राजस्व व्यय और राजस्व प्राप्तियों का अंतर", "Gap between revenue spending and revenue receipts"], ["प्राथमिक घाटा", "Primary Deficit", "राजकोषीय घाटा घटा ब्याज भुगतान", "Fiscal deficit minus interest payments"], ["चालू खाता", "Current Account", "वस्तु, सेवा और आय का बाहरी प्रवाह", "External flow of goods, services and income"], ["व्यापार संतुलन", "Balance of Trade", "निर्यात और आयात का अंतर", "Difference between exports and imports"], ["NPA", "NPA", "90 दिन से अधिक बकाया ऋण", "Loan overdue for over 90 days"], ["बुल मार्केट", "Bull Market", "शेयर कीमतों में तेज़ी का दौर", "Period of rising share prices"], ["बेयर मार्केट", "Bear Market", "शेयर कीमतों में गिरावट का दौर", "Period of falling share prices"], ["डिमैट खाता", "Demat Account", "प्रतिभूतियाँ इलेक्ट्रॉनिक रूप में रखने का खाता", "Account holding securities electronically"], ["म्यूचुअल फंड", "Mutual Fund", "कई निवेशकों का सामूहिक निवेश", "Pooled investment of many investors"], ["विनिवेश", "Disinvestment", "सरकारी हिस्सेदारी की बिक्री", "Sale of government stake"]]};
+      function erEcoState() {
+        if (!window.__erEco) window.__erEco = { tab: "rate", quiz: null };
+        return window.__erEco;
+      }
+      function erEcoBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erEcoBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erEcoQuizMake(tab) {
+        var list = ER_ECO[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erEcoQuizHtml() {
+        var st = erEcoState(), qz = st.quiz;
+        if (!qz) {
+          var best = erEcoBest();
+          return '<button type="button" data-eco-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-eco-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "org"
+          ? erST("यह संस्था कब स्थापित हुई?", "When was this institution established?")
+          : st.tab === "scheme"
+          ? erST("इस योजना का उद्देश्य चुनो:", "Choose the aim of this scheme:")
+          : st.tab === "term"
+          ? erST("इस शब्द का अर्थ चुनो:", "Choose the meaning of this term:")
+          : erST("इसका सही अर्थ चुनो:", "Choose the correct meaning:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-eco-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erEcoHtml() {
+        var st = erEcoState();
+        var tabs = ER_ECO_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-eco-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_ECO[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-eco-card" data-home-extra aria-label="' +
+          erST("💰 अर्थव्यवस्था केंद्र", "Economy Centre") + '">' +
+          "<h2>" + erST("💰 अर्थव्यवस्था केंद्र", "Economy Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में RBI की दरें, संस्थाएँ, योजनाएँ और आर्थिक शब्द सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "RBI rates, institutions, schemes and economic terms are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-eco-quiz" style="margin-top:14px">' +
+          erEcoQuizHtml() + "</div></section>";
+      }
+      function erEcoRefresh() {
+        var card = document.getElementById("er-eco-card");
+        if (card) card.outerHTML = erEcoHtml();
+      }
+      function erEcoQuizStart() {
+        var st = erEcoState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erEcoQuizMake(st.tab) };
+        erEcoRefresh();
+      }
+      function erEcoQuizAnswer(val) {
+        var st = erEcoState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erEcoBest()) {
+            try {
+              localStorage.setItem("erEcoBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erEcoQuizMake(st.tab);
+        erEcoRefresh();
+      }
+      function erEcoQuizStop() {
+        erEcoState().quiz = null;
+        erEcoRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
