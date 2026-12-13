@@ -451,7 +451,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           '<div id="series-sections">' + seriesHtml + '</div>' +
           '<div id="test-sections"></div>' +
           '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
-          (openExamKey ? "" : '<div id="er-study-slot" data-home-extra></div>') +
+          (openExamKey ? "" : '<div id="er-study-slot" data-home-extra aria-hidden="true" style="min-height:700px"></div>') +
           erHowHtml +
           '<footer class="site-foot" data-home-extra><div class="foot-line"><span class="foot-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4-2-7.5-2v14c3.5 0 5.7.5 7.5 2 1.8-1.5 4-2 7.5-2V4c-3.5 0-5.7.5-7.5 2z"/><path d="M12 6v14"/></svg></span></div>' +
           '<b>ExamRankers</b> · अभी 100% फ्री।<br>' +
@@ -514,7 +514,8 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         /* header search ka filter (applyHomeSearch shell code mein hai) */
         document.getElementById("no-results-clear").addEventListener("click", function () { clearHomeSearch(true); });
         erSfBind();
-        applyHomeSearch();
+        if (typeof erHomeSearchNeeded !== "function" || erHomeSearchNeeded())
+          applyHomeSearch();
         erFillHomeStudy();
         erFillInstall();
         /* series page ka code (home-series.js,

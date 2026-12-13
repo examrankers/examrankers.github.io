@@ -695,7 +695,8 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     var de = document.documentElement;
     var h = Math.max(de.scrollHeight, document.body ?
       document.body.scrollHeight : 0);
-    return h - (window.scrollY + window.innerHeight) < 1600;
+    return window.scrollY > 300 &&
+      h - (window.scrollY + window.innerHeight) < 900;
   }
   function onScroll() { if (nearBottom()) load(); }
   function watch() {
@@ -705,10 +706,9 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(function (es) {
         if (es.some(function (e) { return e.isIntersecting; })) load();
-      }, { rootMargin: "1200px 0px" });
+      }, { rootMargin: "700px 0px" });
       io.observe(anchor);
     }
-    if (nearBottom()) load();
     return true;
   }
   function start() {
@@ -720,7 +720,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       mo.observe(document.body, { childList: true, subtree: true });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    if (nearBottom()) load();
+    if (window.scrollY > 300 && nearBottom()) load();
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);

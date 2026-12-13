@@ -281,7 +281,34 @@
         };
         document.head.appendChild(s);
       }
-      function erFillHomeStudy() {
+      var ER_STUDY_IO = null;
+      function erFillHomeStudy(force) {
+        var slot = document.getElementById("er-study-slot");
+        if (!slot) return;
+        /* Speed: My Study chain (~116 KB) slot paas aane par hi
+           load ho; sidebar/link intent par turant. */
+        var intent = force || ER_STUDY_LOADED ||
+          ["study", "practice", "doubt", "resume"].indexOf(erSideOnly) !== -1 ||
+          /^#(my-study|practice-centre|resume-tests|doubt-list)$/.test(window.location.hash || "");
+        if (!intent) {
+          var r = slot.getBoundingClientRect();
+          if (r.top < (window.innerHeight || 800) + 900) intent = true;
+        }
+        if (intent) { erFillHomeStudyNow(); return; }
+        if (ER_STUDY_IO) ER_STUDY_IO.disconnect();
+        if (window.IntersectionObserver) {
+          ER_STUDY_IO = new IntersectionObserver(function (es) {
+            if (es.some(function (e) { return e.isIntersecting; }))
+              erFillHomeStudyNow();
+          }, { rootMargin: "900px 0px" });
+          ER_STUDY_IO.observe(slot);
+        } else {
+          erFillHomeStudyNow();
+        }
+      }
+      window.__erFillHomeStudyNow = function () { erFillHomeStudy(true); };
+      function erFillHomeStudyNow() {
+        if (ER_STUDY_IO) { ER_STUDY_IO.disconnect(); ER_STUDY_IO = null; }
         if (!document.getElementById("er-study-slot")) return;
         erLoadHomeStudy(function (ok) {
           if (!ok) return;
@@ -294,7 +321,9 @@
           ]);
           /* khoj/filter laga ho to naya section bhi usi niyam se
              chhupe/dikhe jaise baaki home hisse */
-          if (typeof applyHomeSearch === "function") applyHomeSearch();
+          if (typeof applyHomeSearch === "function" &&
+              (typeof erHomeSearchNeeded !== "function" || erHomeSearchNeeded()))
+            applyHomeSearch();
         });
       }
       var ER_SHARED_LOADED = false, ER_SHARED_LOADING = null;
@@ -2008,6 +2037,20 @@
           'aria-label="Filter tests" data-sf-scope="" hidden></section>';
       }
       function erSfBind() { /* pankti bante hi asli bind chal jata hai */ }
+      /* Plain homepage par home-search load nahi; khoj focus/
+         type, side-only/papers/exam par turant. */
+      function erHomeSearchNeeded() {
+        if (ER_SEARCH_LOADED || showAllPapers || erSideOnly || openExamKey)
+          return true;
+        var hs = document.getElementById("header-search");
+        var hero = document.getElementById("er-hero-search");
+        return !!((hs && hs.value.trim()) || (hero && hero.value.trim()));
+      }
+      document.addEventListener("focusin", function (e) {
+        if (e.target && (e.target.id === "header-search" ||
+            e.target.id === "er-hero-search"))
+          erLoadHomeSearch(function () {});
+      });
       function applyHomeSearch() {
         erLoadHomeSearch(function (ok) {
           if (ok && window.applyHomeSearch !== erApplyHomeSearchStub)
