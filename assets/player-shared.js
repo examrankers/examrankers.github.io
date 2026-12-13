@@ -671,6 +671,19 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
       function solStepsOf(eText) {
         var raw = String(eText || "").trim();
         if (!raw) return [];
+        /* UI pehle hi sahi-uttar line aur Key Points heading
+           dikhata hai; hal ke shuru ka wahi dohra prefix
+           ("sahi uttar vikalp (C) hai. mukhya bindu:" /
+           "The correct answer is option (C). Key Points:")
+           hatao, taaki har hal saaf pehle asli kadam se
+           shuru ho. Sirf shuru ka prefix, beech ka text nahi. */
+        for (var pi = 0; pi < 3; pi++) {
+          var before = raw;
+          raw = raw.replace(/^(?:सही उत्तर(?:\s+विकल्प)?|The correct answer(?:\s+is\s+option)?|Correct [Aa]nswer)\s*[:：]?\s*(?:\([A-Ea-e]\)[^।.\n]{0,40}|[^।.\n]{0,30})[।.]\s*/, "");
+          raw = raw.replace(/^(?:मुख्य बिंदु|Key Points)\s*[:：]\s*/, "");
+          if (raw === before) break;
+        }
+        if (!raw) return [];
         var steps = [];
         raw.split(/\s*→\s*/).forEach(function (part) {
           part.split(/\s*;\s*/).forEach(function (seg) {
@@ -678,7 +691,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
               /* English solution ke vakya bhi alag step banein;
                  dashamlav (2.5) par nahi tootta */
               s.split(/\.\s+(?=[A-Z(])/).forEach(function (t) {
-                t = t.trim().replace(/\.$/, "");
+                t = t.trim().replace(/^[-•]\s+/, "").replace(/\.$/, "");
                 if (t) steps.push(t);
               });
             });
