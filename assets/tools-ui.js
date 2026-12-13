@@ -2657,7 +2657,7 @@
         if (rf) {
           var parts = [];
           if (rf.prevAcc != null)
-            parts.push('सटीकता <span class="num">' + rf.prevAcc +
+            parts.push(_T("सटीकता <span class=\"num\">", "Accuracy <span class=\"num\">") + rf.prevAcc +
               '%</span> → <span class="num">' + rf.acc + '%</span>');
           if (rf.graduated && rf.graduated.length)
             parts.push("मज़बूत हो गए: <b>" +
@@ -4674,7 +4674,7 @@
         return _T("<section class=\"tb-card\"><h2>पहला आधा बनाम दूसरा आधा — थकान का विश्लेषण</h2>", "<section class=\"tb-card\"><h2>First Half vs Second Half — Fatigue Analysis</h2>") +
           row(_T("पहला आधा", "First half"), first) + row(_T("दूसरा आधा", "Second half"), second) + quarters +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* samay kahan gaya (11 Dec 2026): sahi, galat aur chhoote sawalon
          par kul samay, hissa aur ausat — apne hi qTimes se. */
@@ -4724,7 +4724,7 @@
         return _T("<section class=\"tb-card\"><h2>समय कहाँ गया — सही, गलत और छूटे सवाल</h2>", "<section class=\"tb-card\"><h2>Where the Time Went — Correct, Wrong and Skipped</h2>") +
           row(g.ok) + row(g.bad) + row(g.skip) +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* ank ki pragati (11 Dec 2026): har block ke baad jama ank aur
          us block ka net fayda/nuksan — apne hi jawabon se. */
@@ -4763,32 +4763,32 @@
         var rows = blocks.map(function (b) {
           var pct = totalMax > 0 ? Math.max(0, Math.min(100, Math.round(b.cum / totalMax * 100))) : 0;
           var col = b.net < 0 ? "#e23b3b" : (b.net === 0 ? "#f2b705" : "#12a150");
-          return '<div class="half-q"><span class="half-lbl" style="flex-basis:84px">सवाल ' +
+          return _T("<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:84px\">सवाल ", "<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:84px\">Questions ") +
             '<span class="num">' + b.from + "–" + b.to + '</span></span>' +
             '<span class="half-track"><span class="half-fill" style="display:block;width:' +
             pct + '%;background:' + col + '"></span></span>' +
             '<span class="half-val num">' + (b.net > 0 ? "+" : "") + fm(b.net) +
-            " अंक · जमा " + fm(b.cum) + "</span></div>";
+            _T(" अंक · जमा ", " marks · total ") + fm(b.cum) + "</span></div>";
         }).join("");
         var lines = [];
-        lines.push("सबसे अच्छा हिस्सा: सवाल <b class=\"num\">" + best.from + "–" + best.to +
-          "</b> (<b class=\"num\">+" + fm(best.net) + "</b> अंक)।");
+        lines.push(_T("सबसे अच्छा हिस्सा: सवाल <b class=\"num\">", "Best part: Questions <b class=\\\"num\\\">") + best.from + "–" + best.to +
+          "</b> (<b class=\"num\">+" + fm(best.net) + _T("</b> अंक)।", "</b> marks)."));
         if (worst.net < 0)
           lines.push(_T("⚠️ सवाल <b class=\"num\">", "⚠️ Questions <b class=\"num\">") + worst.from + "–" + worst.to +
-            "</b> में अंक घटे (<b class=\"num\">" + fm(worst.net) +
-            "</b>) — इस हिस्से के गलत सवाल सबसे पहले देखें; वहाँ अंदाज़ा लगाने से बचना ही अंक बचाएगा।");
+            _T("</b> में अंक घटे (<b class=\"num\">", "</b> marks fell (<b class=\\\"num\\\">") + fm(worst.net) +
+            _T("</b>) — इस हिस्से के गलत सवाल सबसे पहले देखें; वहाँ अंदाज़ा लगाने से बचना ही अंक बचाएगा।", "</b>) — look at the wrong questions in this part first; avoiding guesses there will save marks."));
         else if (worst !== best)
-          lines.push("सबसे कमज़ोर हिस्सा: सवाल <b class=\"num\">" + worst.from + "–" + worst.to +
-            "</b> (सिर्फ़ <b class=\"num\">+" + fm(worst.net) + "</b> अंक) — सुधार की सबसे बड़ी गुंजाइश यहीं है।");
+          lines.push(_T("सबसे कमज़ोर हिस्सा: सवाल <b class=\"num\">", "Weakest part: Questions <b class=\\\"num\\\">") + worst.from + "–" + worst.to +
+            _T("</b> (सिर्फ़ <b class=\"num\">+", "</b> (only <b class=\\\"num\\\">+") + fm(worst.net) + _T("</b> अंक) — सुधार की सबसे बड़ी गुंजाइश यहीं है।", "</b> marks) — the biggest scope for improvement is here."));
         if (negBlocks >= 2)
-          lines.push(_T("कुल <b class=\"num\">", "Out of <b class=\"num\">") + negBlocks + "</b> हिस्सों में अंक घटे — कठिन सवाल छोड़कर आगे बढ़ने की आदत इन घटतों को रोकेगी।");
+          lines.push(_T("कुल <b class=\"num\">", "Marks fell in <b class=\"num\">") + negBlocks + _T("</b> हिस्सों में अंक घटे — कठिन सवाल छोड़कर आगे बढ़ने की आदत इन घटतों को रोकेगी।", "</b> parts — the habit of skipping hard questions and moving on will stop these losses."));
         var last = blocks[blocks.length - 1];
         if (last.net >= best.net && last.net > 0 && blocks.length > 2)
-          lines.push("अंत सबसे मज़बूत रहा — यही लय पूरे पेपर में रखनी है।");
-        return '<section class="tb-card"><h2>अंक की Progress — हर ' +
-          '<span class="num">' + bs + "</span> सवाल पर जमा अंक</h2>" + rows +
+          lines.push(_T("अंत सबसे मज़बूत रहा — यही लय पूरे पेपर में रखनी है।", "The end was the strongest — keep this rhythm through the whole paper."));
+        return _T("<section class=\"tb-card\"><h2>अंक की Progress — हर ", "<section class=\"tb-card\"><h2>Marks Progress — total marks after every ") +
+          '<span class="num">' + bs + _T("</span> सवाल पर जमा अंक</h2>", "</span> questions</h2>") + rows +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* gati banam sateekta (11 Dec 2026): jawab diye sawalon ko samay
          ke beech-wale ank (median) se tez/dheeme me baant kar dono ki
@@ -4824,31 +4824,31 @@
           return '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' + label +
             '</span><span class="half-track"><span class="half-fill" style="display:block;width:' +
             st.acc + '%;background:' + col + '"></span></span>' +
-            '<span class="half-val num">' + st.ok + "/" + st.n + " सही · " + st.acc +
-            "% · औसत " + st.avg + " सेकंड</span></div>";
+            '<span class="half-val num">' + st.ok + "/" + st.n + _T(" सही · ", " correct · ") + st.acc +
+            _T("% · औसत ", "% · average ") + st.avg + _T(" सेकंड</span></div>", " seconds</span></div>");
         }
         var lines = [];
         if (f.acc + 15 <= s.acc)
-          lines.push("⚠️ तेज़ जवाबों की सटीकता धीमे जवाबों से <b class=\"num\">" + (s.acc - f.acc) +
-            "</b> अंक कम है — जल्दी में अंदाज़ा लग रहा है; हर सवाल को थोड़ा और पढ़कर जवाब दें, अंक बढ़ेंगे।");
+          lines.push(_T("⚠️ तेज़ जवाबों की सटीकता धीमे जवाबों से <b class=\"num\">", "⚠️ Accuracy of fast answers is <b class=\\\"num\\\">") + (s.acc - f.acc) +
+            _T("</b> अंक कम है — जल्दी में अंदाज़ा लग रहा है; हर सवाल को थोड़ा और पढ़कर जवाब दें, अंक बढ़ेंगे।", "</b> points lower than slow answers — you are guessing in a hurry; read each question a little more before answering and marks will rise."));
         else if (s.acc + 15 <= f.acc)
-          lines.push("⚠️ धीमे जवाबों की सटीकता तेज़ जवाबों से <b class=\"num\">" + (f.acc - s.acc) +
-            "</b> अंक कम है — ज़्यादा देर सोचने से फ़ायदा नहीं हो रहा; अटके सवाल को छोड़कर आगे बढ़ें, अंत में लौटें।");
+          lines.push(_T("⚠️ धीमे जवाबों की सटीकता तेज़ जवाबों से <b class=\"num\">", "⚠️ Accuracy of slow answers is <b class=\\\"num\\\">") + (f.acc - s.acc) +
+            _T("</b> अंक कम है — ज़्यादा देर सोचने से फ़ायदा नहीं हो रहा; अटके सवाल को छोड़कर आगे बढ़ें, अंत में लौटें।", "</b> points lower than fast answers — thinking longer is not helping; leave a stuck question, move on, and return at the end."));
         else if (f.acc >= 80 && s.acc >= 80)
-          lines.push("गति और सटीकता दोनों मज़बूत हैं — यही संतुलन असली परीक्षा में रखना है।");
+          lines.push(_T("गति और सटीकता दोनों मज़बूत हैं — यही संतुलन असली परीक्षा में रखना है।", "Speed and accuracy are both strong — keep this balance in the real exam."));
         else if (f.acc < 50 && s.acc < 50)
-          lines.push("दोनों तरफ़ सटीकता कम है — पहले धीरे-धीरे सही करना सीखें, गति अपने आप आएगी।");
+          lines.push(_T("दोनों तरफ़ सटीकता कम है — पहले धीरे-धीरे सही करना सीखें, गति अपने आप आएगी।", "Accuracy is low on both sides — first learn to get it right slowly; speed will come on its own."));
         else
-          lines.push("गति और सटीकता का संतुलन ठीक है — किसी एक तरफ़ बड़ी कमज़ोरी नहीं दिख रही।");
+          lines.push(_T("गति और सटीकता का संतुलन ठीक है — किसी एक तरफ़ बड़ी कमज़ोरी नहीं दिख रही।", "The balance of speed and accuracy is fine — no big weakness on either side."));
         if (veryFastWrong >= 3)
-          lines.push("<b class=\"num\">" + veryFastWrong + "</b> सवाल <b class=\"num\">10</b> सेकंड के अंदर गलत हुए — ये पढ़े बिना लगाए अंदाज़े लगते हैं; इतनी जल्दी जवाब देने से बचें।");
+          lines.push("<b class=\"num\">" + veryFastWrong + _T("</b> सवाल <b class=\"num\">10</b> सेकंड के अंदर गलत हुए — ये पढ़े बिना लगाए अंदाज़े लगते हैं; इतनी जल्दी जवाब देने से बचें।", "</b> questions went wrong within <b class=\\\"num\\\">10</b> seconds — these look like guesses without reading; avoid answering this fast."));
         if (verySlowOk >= 3)
-          lines.push("<b class=\"num\">" + verySlowOk + "</b> सवाल बहुत देर लगाकर सही हुए — इनके छोटे तरीके (shortcut) सीखने से समय बचेगा।");
-        return '<section class="tb-card"><h2>गति बनाम सटीकता — तेज़ जवाब और धीमे जवाब</h2>' +
-          rowHtml('तेज़ जवाब (<span class="num">' + med + "</span> सेकंड तक)", f) +
-          rowHtml('धीमे जवाब (<span class="num">' + med + "</span> सेकंड से ज़्यादा)", s) +
+          lines.push("<b class=\"num\">" + verySlowOk + _T("</b> सवाल बहुत देर लगाकर सही हुए — इनके छोटे तरीके (shortcut) सीखने से समय बचेगा।", "</b> questions became correct after a long time — learning shortcuts for these will save time."));
+        return _T("<section class=\"tb-card\"><h2>गति बनाम सटीकता — तेज़ जवाब और धीमे जवाब</h2>", "<section class=\"tb-card\"><h2>Speed vs Accuracy — Fast Answers and Slow Answers</h2>") +
+          rowHtml(_T("तेज़ जवाब (<span class=\"num\">", "Fast answers (up to <span class=\"num\">") + med + _T("</span> सेकंड तक)", "</span> seconds)"), f) +
+          rowHtml(_T("धीमे जवाब (<span class=\"num\">", "Slow answers (over <span class=\"num\">") + med + _T("</span> सेकंड से ज़्यादा)", "</span> seconds)"), s) +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* chhode hue sawalon ka hisab (11 Dec 2026): dekhkar chhode vs
          dekhe hi nahi, un par gaya samay, section-wise chhute sawal —
@@ -4909,7 +4909,7 @@
           lines.push(_T("छोड़े सवाल कम हैं — attempt की आदत अच्छी है, अब सटीकता पर ध्यान दें।", "Few questions were skipped — the attempting habit is good; now focus on accuracy."));
         return _T("<section class=\"tb-card\"><h2>छोड़े हुए सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Account of Skipped Questions</h2>") + rows +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* lagataar sahi-galat ki lay (11 Dec 2026): sawal-kram me sabse
          lambi sahi/galat ladi aur galat ladi ke baad wapsi — apne hi
@@ -4976,7 +4976,7 @@
           lines.push(_T("सही की लंबी लड़ी बनी ही नहीं — शुरुआत में आसान सवाल पहले चुनें ताकि लय बने, फिर कठिन सवालों पर जाएँ।", "No long correct streak formed — pick easy questions first to build rhythm, then move to hard ones."));
         return _T("<section class=\"tb-card\"><h2>लगातार सही-गलत की लय</h2>", "<section class=\"tb-card\"><h2>Correct and Wrong Streaks</h2>") + rows +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* ank prati minute (11 Dec 2026): kul aur section-wise marks
          per minute, galat sawalon par gaya samay/negative ka asar —
@@ -5019,12 +5019,12 @@
             Math.max(pct, 3) + '%;background:' + col + '"></span></span>' +
             '<span class="half-val num">' + valTxt + "</span></div>";
         }
-        rows += bar("आपकी गति", Math.max(mpm, 0), Math.max(fullPace, mpm, 0.01),
+        rows += bar(_T("आपकी गति", "Your pace"), Math.max(mpm, 0), Math.max(fullPace, mpm, 0.01),
           mpm <= 0 ? "#e23b3b" : "#12a150",
-          fm(mpm) + " अंक/मिनट");
+          fm(mpm) + _T(" अंक/मिनट", " marks/minute"));
         if (fullPace > 0)
-          rows += bar("पूरे अंक की गति", fullPace, Math.max(fullPace, mpm, 0.01),
-            "#94a3b8", fm(fullPace) + " अंक/मिनट");
+          rows += bar(_T("पूरे अंक की गति", "Full-marks pace"), fullPace, Math.max(fullPace, mpm, 0.01),
+            "#94a3b8", fm(fullPace) + _T(" अंक/मिनट", " marks/minute"));
         var secs = (typeof getSections === "function") ? getSections(t) : [];
         var secRows = [], bestSec = null, worstSec = null;
         if (secs && secs.length >= 2) {
@@ -5054,37 +5054,37 @@
           secRows.forEach(function (x) {
             rows += bar(esc(x.name), Math.max(x.mpm, 0), maxSec,
               x.mpm <= 0 ? "#e23b3b" : (worstSec && x.name === worstSec.name ? "#f2b705" : "#12a150"),
-              fm(x.mpm) + " अंक/मिनट · " + fm(x.net) + " अंक");
+              fm(x.mpm) + _T(" अंक/मिनट · ", " marks/minute · ") + fm(x.net) + _T(" अंक", " marks"));
           });
         }
         var lines = [];
-        lines.push("कुल <b class=\"num\">" + fmtClock(timeAll) + "</b> में शुद्ध <b class=\"num\">" +
-          fm(net) + "</b> अंक — यानी हर मिनट <b class=\"num\">" + fm(mpm) +
-          "</b> अंक। असली लक्ष्य ज़्यादा attempt नहीं, हर मिनट ज़्यादा अंक है।");
+        lines.push(_T("कुल <b class=\"num\">", "In <b class=\"num\">") + fmtClock(timeAll) + _T("</b> में शुद्ध <b class=\"num\">", "</b> you scored a net <b class=\\\"num\\\">") +
+          fm(net) + _T("</b> अंक — यानी हर मिनट <b class=\"num\">", "</b> marks — that is <b class=\\\"num\\\">") + fm(mpm) +
+          _T("</b> अंक। असली लक्ष्य ज़्यादा attempt नहीं, हर मिनट ज़्यादा अंक है।", "</b> marks every minute. The real goal is not more attempts, but more marks per minute."));
         if (fullPace > 0 && mpm > 0)
-          lines.push("पूरे अंक के लिए <b class=\"num\">" + fm(fullPace) +
-            "</b> अंक/मिनट चाहिए; आप उस गति के <b class=\"num\">" +
-            Math.round(mpm / fullPace * 100) + "%</b> पर हैं।");
+          lines.push(_T("पूरे अंक के लिए <b class=\"num\">", "Full marks need <b class=\\\"num\\\">") + fm(fullPace) +
+            _T("</b> अंक/मिनट चाहिए; आप उस गति के <b class=\"num\">", "</b> marks/minute; you are at <b class=\\\"num\\\">") +
+            Math.round(mpm / fullPace * 100) + _T("%</b> पर हैं।", "%</b> of that pace."));
         if (wrong >= 3 && timeWrong > 0) {
           var wrongPct = Math.round(timeWrong / timeAll * 100);
-          lines.push("गलत सवालों पर <b class=\"num\">" + fmtClock(timeWrong) +
-            "</b> (" + wrongPct + "% समय) गया" +
-            (negLost > 0 ? " और नेगेटिव में <b class=\"num\">" + fm(negLost) + "</b> अंक कटे" : "") +
-            " — वही सवाल छोड़ देते तो गति <b class=\"num\">" +
+          lines.push(_T("गलत सवालों पर <b class=\"num\">", "Wrong questions took <b class=\\\"num\\\">") + fmtClock(timeWrong) +
+            "</b> (" + wrongPct + _T("% समय) गया", "% of the time)") +
+            (negLost > 0 ? _T(" और नेगेटिव में <b class=\"num\">", " and <b class=\\\"num\\\">") + fm(negLost) + _T("</b> अंक कटे", "</b> marks were cut in negative marking") : "") +
+            _T(" — वही सवाल छोड़ देते तो गति <b class=\"num\">", " — had you skipped those questions, the pace would have been <b class=\\\"num\\\">") +
             fm(gross / Math.max((timeAll - timeWrong) / 60, 0.01)) +
-            "</b> अंक/मिनट होती। अंदाज़ा तभी लगाएँ जब दो विकल्प काट पाएँ।");
+            _T("</b> अंक/मिनट होती। अंदाज़ा तभी लगाएँ जब दो विकल्प काट पाएँ।", "</b> marks/minute. Guess only when you can cut two options."));
         }
         if (bestSec && worstSec && bestSec.name !== worstSec.name &&
             bestSec.mpm > 0 && worstSec.mpm < bestSec.mpm * 0.5)
-          lines.push("⚠️ <b>" + esc(worstSec.name) + "</b> में गति सबसे कम है (<b class=\"num\">" +
-            fm(worstSec.mpm) + "</b> अंक/मिनट), जबकि <b>" + esc(bestSec.name) +
-            "</b> में <b class=\"num\">" + fm(bestSec.mpm) +
-            "</b> है — अगले टेस्ट में कम गति वाले हिस्से को समय कम और तैयारी ज़्यादा दें।");
+          lines.push("⚠️ <b>" + esc(worstSec.name) + _T("</b> में गति सबसे कम है (<b class=\"num\">", "</b> has the lowest pace (<b class=\\\"num\\\">") +
+            fm(worstSec.mpm) + _T("</b> अंक/मिनट), जबकि <b>", "</b> marks/minute), while <b>") + esc(bestSec.name) +
+            _T("</b> में <b class=\"num\">", "</b> has <b class=\\\"num\\\">") + fm(bestSec.mpm) +
+            _T("</b> है — अगले टेस्ट में कम गति वाले हिस्से को समय कम और तैयारी ज़्यादा दें।", "</b> — in the next test, give the low-pace part less time and more preparation."));
         if (mpm <= 0)
-          lines.push("⚠️ शुद्ध अंक शून्य या उससे कम हैं — पहले सटीकता बढ़ाएँ, गति बाद में अपने आप आएगी।");
-        return '<section class="tb-card"><h2>अंक प्रति मिनट — समय का असली फ़ायदा</h2>' + rows +
+          lines.push(_T("⚠️ शुद्ध अंक शून्य या उससे कम हैं — पहले सटीकता बढ़ाएँ, गति बाद में अपने आप आएगी।", "⚠️ Net marks are zero or less — raise accuracy first; speed will come on its own later."));
+        return _T("<section class=\"tb-card\"><h2>अंक प्रति मिनट — समय का असली फ़ायदा</h2>", "<section class=\"tb-card\"><h2>Marks per Minute — The Real Value of Time</h2>") + rows +
           '<p class="yct-note">' + lines.join("<br>") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* dohraav yojana (11 Dec 2026): galat/chhode sawalon ko
          1-3-7-14-30 din par dohraane ki taareekh-wali yojana —
@@ -5174,13 +5174,13 @@
           var lost = st.wrong * (marks + (penalise ? neg : 0)) + st.skipped * marks;
           var maxLost = st.q * marks;
           var lostPct = maxLost > 0 ? Math.round(lost / maxLost * 100) : 0;
-          var grade, col, salah;
-          if (lost <= 0) { grade = "मज़बूत"; col = "#12a150"; salah = "इसे बनाए रखें — सिर्फ़ हल्का दोहराव काफ़ी है।"; }
-          else if (st.acc < 50 || lostPct >= 40) { grade = "गंभीर"; col = "#e23b3b"; salah = "पहले यही ठीक करें — अवधारणा साफ़ करके फिर अभ्यास करें।"; }
-          else if (st.acc < 75 || lostPct >= 20) { grade = "मध्यम"; col = "#f2b705"; salah = "अभ्यास से सुधरेगा — गलत सवाल दोबारा हल करें।"; }
-          else { grade = "हल्की"; col = "#3b82f6"; salah = "करीब है — दोहराव से अंक पक्के होंगे।"; }
+          var grade, col, salah, gradeEn, salahEn;
+          if (lost <= 0) { grade = "मज़बूत"; gradeEn = "Strong"; col = "#12a150"; salah = "इसे बनाए रखें — सिर्फ़ हल्का दोहराव काफ़ी है।"; salahEn = "Keep it up — only light revision is enough."; }
+          else if (st.acc < 50 || lostPct >= 40) { grade = "गंभीर"; gradeEn = "Serious"; col = "#e23b3b"; salah = "पहले यही ठीक करें — अवधारणा साफ़ करके फिर अभ्यास करें।"; salahEn = "Fix this first — clear the concept, then practise."; }
+          else if (st.acc < 75 || lostPct >= 20) { grade = "मध्यम"; gradeEn = "Medium"; col = "#f2b705"; salah = "अभ्यास से सुधरेगा — गलत सवाल दोबारा हल करें।"; salahEn = "Practice will improve it — solve the wrong questions again."; }
+          else { grade = "हल्की"; gradeEn = "Light"; col = "#3b82f6"; salah = "करीब है — दोहराव से अंक पक्के होंगे।"; salahEn = "Close — revision will make the marks certain."; }
           rows.push({ name: sec.name, st: st, lost: Math.round(lost * 100) / 100,
-            lostPct: lostPct, grade: grade, col: col, salah: salah });
+            lostPct: lostPct, grade: grade, gradeEn: gradeEn, col: col, salah: salah, salahEn: salahEn });
         });
         if (rows.length < 2) return "";
         var needRows = rows.filter(function (x) { return x.grade === "गंभीर" || x.grade === "मध्यम"; });
@@ -5192,17 +5192,18 @@
         rows.forEach(function (x, i) {
           body += '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' +
             (i + 1) + ". " + esc(x.name) + "</span>" +
-            '<span style="flex:1"><b style="color:' + x.col + '">' + x.grade +
-            " कमज़ोरी</b> · " + x.salah + "</span>" +
-            '<span class="half-val num">सटीकता ' + x.st.acc + "% · खोए " +
+            '<span style="flex:1"><b style="color:' + x.col + '">' +
+            _T(x.grade + " कमज़ोरी", x.gradeEn + " weakness") + "</b> · " +
+            _T(x.salah, x.salahEn) + "</span>" +
+            _T("<span class=\"half-val num\">सटीकता ", "<span class=\"half-val num\">Accuracy ") + x.st.acc + _T("% · खोए ", "% · lost ") +
             x.lost + _T(" अंक</span></div>", " marks</span></div>");
         });
-        return '<section class="tb-card"><h2>कमज़ोरी की गंभीरता — पहले क्या ठीक करें</h2>' +
-          '<p class="yct-note">हर Section को खोए अंकों के क्रम में रखा है — ' +
-          'कुल <b class="num">' + totalLost + '</b> अंक इन्हीं Section में गए। ' +
-          'ऊपर वाला पहले ठीक करें, नीचे वाले बाद में।</p>' + body +
-          '<p class="yct-note">गंभीर = सटीकता 50% से कम या 40%+ अंक खोए · ' +
-          'मध्यम = सटीकता 75% से कम या 20%+ अंक खोए।</p></section>';
+        return _T("<section class=\"tb-card\"><h2>कमज़ोरी की गंभीरता — पहले क्या ठीक करें</h2>", "<section class=\"tb-card\"><h2>Weakness Severity — What to Fix First</h2>") +
+          _T("<p class=\"yct-note\">हर Section को खोए अंकों के क्रम में रखा है — ", "<p class=\"yct-note\">Every section is placed in order of marks lost — ") +
+          _T("कुल <b class=\"num\">", "a total of <b class=\"num\">") + totalLost + _T("</b> अंक इन्हीं Section में गए। ", "</b> marks went in these sections. ") +
+          _T("ऊपर वाला पहले ठीक करें, नीचे वाले बाद में।</p>", "Fix the top one first, the lower ones later.</p>") + body +
+          _T("<p class=\"yct-note\">गंभीर = सटीकता 50% से कम या 40%+ अंक खोए · ", "<p class=\"yct-note\">Serious = accuracy below 50% or 40%+ marks lost · ") +
+          _T("मध्यम = सटीकता 75% से कम या 20%+ अंक खोए।</p></section>", "Medium = accuracy below 75% or 20%+ marks lost.</p></section>");
       }
       /* haath ke paas wale ank (11 Dec 2026): jaldbaazi me galat,
          andaaze se galat aur samay dekar chhoote sawalon se kul
@@ -5363,17 +5364,17 @@
         if (haveTime && first.mpm === last.mpm && first.st.acc === last.st.acc) return "";
         if (!haveTime && first.st.acc === last.st.acc) return "";
         var list = rows.map(function (x, i) {
-          var rate = haveTime ? ('<span class="num">' + x.mpm + '</span> अंक/मिनट · ') : "";
-          return '<div class="half-q"><span class="half-lbl" style="flex-basis:64px">क्रम ' +
+          var rate = haveTime ? ('<span class="num">' + x.mpm + _T("</span> अंक/मिनट · ", "</span> marks/minute · ")) : "";
+          return _T("<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:64px\">क्रम ", "<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:64px\">Order ") +
             '<span class="num">' + (i + 1) + "</span></span>" +
             '<span style="flex:1"><b>' + esc(x.name) + "</b> — " + rate +
-            'सटीकता <span class="num">' + x.st.acc + '%</span> · समय <span class="num">' +
+            _T("सटीकता <span class=\"num\">", "Accuracy <span class=\"num\">") + x.st.acc + _T("%</span> · समय <span class=\"num\">", "%</span> · Time <span class=\"num\">") +
             fmtClock(x.st.time) + "</span></span></div>";
         }).join("");
-        return '<section class="tb-card"><h2>अगले टेस्ट में सेक्शन का क्रम</h2>' + list +
-          '<p class="yct-note">पहले <b>' + esc(first.name) + "</b> करें — वहाँ कम समय में " +
-          "ज़्यादा अंक मिले। <b>" + esc(last.name) + "</b> आख़िर में रखें और उसमें समय की " +
-          "सीमा पहले से तय करें। क्रम आपके ही इस attempt से बना है।</p></section>";
+        return _T("<section class=\"tb-card\"><h2>अगले टेस्ट में सेक्शन का क्रम</h2>", "<section class=\"tb-card\"><h2>Section Order for the Next Test</h2>") + list +
+          _T("<p class=\"yct-note\">पहले <b>", "<p class=\"yct-note\">Do <b>") + esc(first.name) + _T("</b> करें — वहाँ कम समय में ", "</b> first — there, more marks came in less time. ") +
+          _T("ज़्यादा अंक मिले। <b>", "Keep <b>") + esc(last.name) + _T("</b> आख़िर में रखें और उसमें समय की ", "</b> at the end and fix its time ") +
+          _T("सीमा पहले से तय करें। क्रम आपके ही इस attempt से बना है।</p></section>", "limit in advance. This order is made from your own attempt.</p></section>");
       }
       /* vikalp-pattern (11 Dec 2026): apne hi attempt se A/B/C/D
          chunne ki aadat + har vikalp par sateekta. Sirf apne aankde. */
@@ -5401,28 +5402,28 @@
           if (keyCount[k] >= 4 && picked[k] * 2 < keyCount[k] &&
               (missed < 0 || keyCount[k] - picked[k] > keyCount[missed] - picked[missed])) missed = k;
           var acc = picked[k] ? Math.round(right[k] / picked[k] * 100) : 0;
-          rows += '<div class="half-q"><span class="half-lbl" style="flex-basis:64px">विकल्प ' +
+          rows += _T("<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:64px\">विकल्प ", "<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:64px\">Option ") +
             '<span class="num">' + letters[k] + "</span></span>" +
-            '<span style="flex:1">चुना <span class="num">' + picked[k] + "</span> बार · सही " +
-            '<span class="num">' + right[k] + '</span> · सटीकता <span class="num">' + acc +
-            '%</span> · सही जवाब इसमें <span class="num">' + keyCount[k] + "</span> बार था</span></div>";
+            _T("<span style=\"flex:1\">चुना <span class=\"num\">", "<span style=\"flex:1\">Picked <span class=\"num\">") + picked[k] + _T("</span> बार · सही ", "</span> times · Correct ") +
+            '<span class="num">' + right[k] + _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + acc +
+            _T("%</span> · सही जवाब इसमें <span class=\"num\">", "%</span> · The correct answer was here <span class=\"num\">") + keyCount[k] + _T("</span> बार था</span></div>", "</span> times</span></div>");
         }
         var mostAcc = picked[most] ? Math.round(right[most] / picked[most] * 100) : 0;
         var note;
         if (picked[most] >= 5 && mostAcc <= overall - 15) {
-          note = "विकल्प <b>" + letters[most] + "</b> सबसे ज़्यादा चुना, पर वहाँ सटीकता सिर्फ़ " +
+          note = _T("विकल्प <b>", "Option <b>") + letters[most] + _T("</b> सबसे ज़्यादा चुना, पर वहाँ सटीकता सिर्फ़ ", "</b> was picked the most, but accuracy there was only ") +
             '<span class="num">' + mostAcc + '%</span> रही (कुल <span class="num">' + overall +
-            "%</span>)। अंदाज़ा लगाते समय एक ही विकल्प बार-बार न चुनें — पहले ग़लत विकल्प हटाएँ।";
+            _T("%</span>)। अंदाज़ा लगाते समय एक ही विकल्प बार-बार न चुनें — पहले ग़लत विकल्प हटाएँ।", "%</span>). While guessing, do not pick the same option again and again — first remove the wrong options.");
         } else if (missed >= 0) {
-          note = "सही जवाब विकल्प <b>" + letters[missed] + '</b> में <span class="num">' +
-            keyCount[missed] + '</span> बार था, पर आपने उसे सिर्फ़ <span class="num">' +
-            picked[missed] + "</span> बार चुना। उस विकल्प को बिना पढ़े ख़ारिज न करें।";
+          note = _T("सही जवाब विकल्प <b>", "The correct answer was in option <b>") + letters[missed] + _T("</b> में <span class=\"num\">", "</b> <span class=\"num\">") +
+            keyCount[missed] + _T("</span> बार था, पर आपने उसे सिर्फ़ <span class=\"num\">", "</span> times, but you picked it only <span class=\"num\">") +
+            picked[missed] + _T("</span> बार चुना। उस विकल्प को बिना पढ़े ख़ारिज न करें।", "</span> times. Do not reject that option without reading it.");
         } else {
-          note = "विकल्प चुनने का ढंग संतुलित है — किसी एक विकल्प की तरफ़ झुकाव नहीं दिखा।";
+          note = _T("विकल्प चुनने का ढंग संतुलित है — किसी एक विकल्प की तरफ़ झुकाव नहीं दिखा।", "Your option-picking pattern is balanced — no tilt towards any one option.");
         }
-        return '<section class="tb-card"><h2>विकल्प चुनने का ढंग — A, B, C, D का हिसाब</h2>' +
+        return _T("<section class=\"tb-card\"><h2>विकल्प चुनने का ढंग — A, B, C, D का हिसाब</h2>", "<section class=\"tb-card\"><h2>Option-Picking Pattern — The A, B, C, D Account</h2>") +
           rows + '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* lambe-vikalp-jhukav (11 Dec 2026): apne hi attempt se
          sabse lamba vikalp chunne ki aadat + wahan sateekta. */
@@ -5454,24 +5455,24 @@
         var keyPct = Math.round(keyLong / elig * 100);
         var note;
         if (picked >= 5 && pickAcc <= overall - 15) {
-          note = "सबसे लंबा विकल्प चुनने पर सटीकता सिर्फ़ " +
+          note = _T("सबसे लंबा विकल्प चुनने पर सटीकता सिर्फ़ ", "On picking the longest option, accuracy was only ") +
             '<span class="num">' + pickAcc + '%</span> रही (कुल <span class="num">' + overall +
-            "%</span>)। लंबाई देखकर न चुनें — हर विकल्प का अर्थ पढ़कर तय करें।";
+            _T("%</span>)। लंबाई देखकर न चुनें — हर विकल्प का अर्थ पढ़कर तय करें।", "%</span>). Do not pick by length — read the meaning of every option and then decide.");
         } else if (pickPct >= 60 && keyPct <= 40) {
-          note = "आपने ज़्यादातर सबसे लंबा विकल्प ही चुना, जबकि सही जवाब उतनी बार सबसे लंबा नहीं था। अंदाज़े में लंबाई को संकेत न मानें।";
+          note = _T("आपने ज़्यादातर सबसे लंबा विकल्प ही चुना, जबकि सही जवाब उतनी बार सबसे लंबा नहीं था। अंदाज़े में लंबाई को संकेत न मानें।", "You mostly picked the longest option, while the correct answer was not the longest that often. Do not treat length as a hint while guessing.");
         } else {
-          note = "सबसे लंबे विकल्प की तरफ़ कोई साफ़ झुकाव नहीं दिखा — चुनाव संतुलित है।";
+          note = _T("सबसे लंबे विकल्प की तरफ़ कोई साफ़ झुकाव नहीं दिखा — चुनाव संतुलित है।", "No clear tilt towards the longest option — your picking is balanced.");
         }
-        return '<section class="tb-card"><h2>सबसे लंबे विकल्प का झुकाव</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल जिनमें एक विकल्प बाक़ी से साफ़ लंबा था: <span class="num">' +
-          elig + '</span> · आपने सबसे लंबा विकल्प चुना <span class="num">' + picked +
-          '</span> बार (<span class="num">' + pickPct + '%</span>)</span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pickedRight +
-          '</span> · सटीकता <span class="num">' + pickAcc +
-          '%</span> · सही जवाब सबसे लंबा था <span class="num">' + keyLong +
-          '</span> बार (<span class="num">' + keyPct + '%</span>)</span></div>' +
+        return _T("<section class=\"tb-card\"><h2>सबसे लंबे विकल्प का झुकाव</h2>", "<section class=\"tb-card\"><h2>Tilt Towards the Longest Option</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल जिनमें एक विकल्प बाक़ी से साफ़ लंबा था: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions where one option was clearly longer than the rest: <span class=\"num\">") +
+          elig + _T("</span> · आपने सबसे लंबा विकल्प चुना <span class=\"num\">", "</span> · You picked the longest option <span class=\"num\">") + picked +
+          _T("</span> बार (<span class=\"num\">", "</span> times (<span class=\"num\">") + pickPct + '%</span>)</span></div>' +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pickedRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pickAcc +
+          _T("%</span> · सही जवाब सबसे लंबा था <span class=\"num\">", "%</span> · The correct answer was the longest <span class=\"num\">") + keyLong +
+          _T("</span> बार (<span class=\"num\">", "</span> times (<span class=\"num\">") + keyPct + '%</span>)</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* ulte-sawal (11 Dec 2026): "sahi nahi hai / NOT" wale sawalon
          par sateekta banam baaki sawal — apne hi attempt se. */
@@ -5510,12 +5511,12 @@
           '<div class="half-q"><span style="flex:1">\u2018सही नहीं है\u2019 / NOT जैसे उल्टे ढंग से पूछे गए सवाल: <span class="num">' +
           negTotal + '</span> · किए <span class="num">' + negAtt +
           '</span> · छोड़े <span class="num">' + negSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + negRight +
-          '</span> · सटीकता <span class="num">' + negAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + negRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + negAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* kathan-sawal (11 Dec 2026): kathan/abhikathan/nishkarsh/
          sumelit wale sawalon par sateekta banam baaki — apne attempt se. */
@@ -5554,12 +5555,12 @@
           '<div class="half-q"><span style="flex:1">कथन / अभिकथन / निष्कर्ष / सुमेलित जैसे कई हिस्सों वाले सवाल: <span class="num">' +
           sTotal + '</span> · किए <span class="num">' + sAtt +
           '</span> · छोड़े <span class="num">' + sSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + sRight +
-          '</span> · सटीकता <span class="num">' + sAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + sRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + sAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* ganana-sawal (11 Dec 2026): sankhya-vikalp wale sawalon par
          sateekta banam baaki — apne attempt se. */
@@ -5606,12 +5607,12 @@
           '<div class="half-q"><span style="flex:1">जिनके विकल्प संख्या हैं ऐसे सवाल: <span class="num">' +
           cTotal + '</span> · किए <span class="num">' + cAtt +
           '</span> · छोड़े <span class="num">' + cSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + cRight +
-          '</span> · सटीकता <span class="num">' + cAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + cRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + cAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* allnone (11 Dec 2026): 'sabhi / koi nahi' vikalp wale
          sawalon par sateekta banam baaki — apne attempt se. */
@@ -5660,15 +5661,15 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           aTotal + '</span> · किए <span class="num">' + aAtt +
           '</span> · छोड़े <span class="num">' + aSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + aRight +
-          '</span> · सटीकता <span class="num">' + aAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + aRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + aAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<div class="half-q"><span style="flex:1">‘सभी / कोई नहीं’ वाला विकल्प आपने चुना <span class="num">' +
           choseAN + '</span> बार · वह सही जवाब था <span class="num">' + anCorrect +
           '</span> सवालों में</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* dateq (11 Dec 2026): tarikh/saal wale sawalon par sateekta
          banam baaki — apne attempt se. */
@@ -5723,12 +5724,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           dTotal + '</span> · किए <span class="num">' + dAtt +
           '</span> · छोड़े <span class="num">' + dSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + dRight +
-          '</span> · सटीकता <span class="num">' + dAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + dRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + dAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* placeq (11 Dec 2026): sthan/bhugol wale sawalon par sateekta
          banam baaki — apne attempt se. */
@@ -5773,12 +5774,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* abbrq (11 Dec 2026): sankshipt naam / purn roop wale sawalon
          par sateekta banam baaki — apne attempt se. */
@@ -5823,12 +5824,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* matchq (11 Dec 2026): sumelit / sahi yugm wale sawalon
          par sateekta banam baaki — apne attempt se. */
@@ -5873,12 +5874,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* orderq (11 Dec 2026): kram me lagane wale sawalon
          par sateekta banam baaki — apne attempt se. */
@@ -5923,12 +5924,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* figq (11 Dec 2026): aakriti wale sawalon par
          sateekta banam baaki — apne attempt se. */
@@ -5977,12 +5978,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* tableq (11 Dec 2026): talika/aalekh wale sawalon par
          sateekta banam baaki — apne attempt se. */
@@ -6027,12 +6028,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* passageq (11 Dec 2026): gadyansh wale sawalon par
          sateekta banam baaki — apne attempt se. */
@@ -6077,12 +6078,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       /* vocabq (11 Dec 2026): shabd-arth wale sawalon par
          sateekta banam baaki — apne attempt se. */
@@ -6127,12 +6128,12 @@
           '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
           pTotal + '</span> · किए <span class="num">' + pAtt +
           '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
-          '<div class="half-q"><span style="flex:1">वहाँ सही <span class="num">' + pRight +
-          '</span> · सटीकता <span class="num">' + pAcc +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
+          _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
           '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
-          " ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>";
+          _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
       function ansChangeHtml(r, t) {
         if (!Array.isArray(r.firstAns) || !Array.isArray(r.changes)) return "";
@@ -6154,7 +6155,7 @@
           '<div class="yct-weak-row"><span>जिन सवालों में जवाब बदला</span><span><b class="num">' + changed + '</b> सवाल · कुल <span class="num">' + totalChanges + '</span> बार</span></div>' +
           '<div class="yct-weak-row"><span>बदलकर सही हुआ</span><b class="num c-green">' + gain + '</b></div>' +
           '<div class="yct-weak-row"><span>पहला जवाब सही था, बदलकर गलत/छूट गया</span><b class="num c-red">' + loss + '</b></div>' +
-          '<p class="yct-note">' + verdict + ' सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>';
+          '<p class="yct-note">' + verdict + _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* ================= TEST ENGINE ================= */
       function attemptSectionLineHtml(r, t) {
