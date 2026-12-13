@@ -4639,6 +4639,145 @@
         erCommState().quiz = null;
         erCommRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erSpaceBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_SPACE_TABS = [["mission", "प्रमुख मिशन", "Major Missions"], ["yaan", "प्रक्षेपण यान", "Launch Vehicles"], ["kendra", "ISRO केंद्र", "ISRO Centres"], ["vyakti", "व्यक्ति व पहले", "People & Firsts"]];
+      var ER_SPACE = {"mission": [["आर्यभट्ट", "Aryabhata", "1975 — भारत का पहला उपग्रह, सोवियत रॉकेट से छोड़ा गया", "1975 — India's first satellite, launched by a Soviet rocket"], ["भास्कर-I", "Bhaskara-I", "1979 — भारत का पहला प्रयोगात्मक सुदूर-संवेदन उपग्रह", "1979 — India's first experimental remote-sensing satellite"], ["रोहिणी RS-1", "Rohini RS-1", "1980 — भारतीय यान SLV-3 से छोड़ा गया पहला उपग्रह", "1980 — first satellite launched by an Indian vehicle, SLV-3"], ["चंद्रयान-1", "Chandrayaan-1", "22 अक्टूबर 2008, PSLV-C11 — चंद्रमा पर पानी के संकेत मिले", "22 October 2008, PSLV-C11 — signs of water found on the Moon"], ["मंगलयान (MOM)", "Mangalyaan (MOM)", "5 नवंबर 2013 — पहले ही प्रयास में मंगल कक्षा में पहुँचा", "5 November 2013 — reached Mars orbit on the first attempt"], ["एस्ट्रोसैट", "AstroSat", "2015 — भारत की पहली समर्पित खगोल-विज्ञान वेधशाला", "2015 — India's first dedicated astronomy observatory"], ["चंद्रयान-2", "Chandrayaan-2", "22 जुलाई 2019 — ऑर्बिटर काम करता रहा, लैंडर उतर नहीं सका", "22 July 2019 — orbiter kept working, lander could not land"], ["चंद्रयान-3", "Chandrayaan-3", "23 अगस्त 2023 — चंद्रमा के दक्षिणी ध्रुव के पास सफल लैंडिंग", "23 August 2023 — successful landing near the Moon's south pole"], ["आदित्य-L1", "Aditya-L1", "2 सितंबर 2023 — सूर्य अध्ययन का पहला भारतीय मिशन", "2 September 2023 — India's first mission to study the Sun"], ["XPoSat", "XPoSat", "1 जनवरी 2024 — एक्स-रे ध्रुवीकरण मापने वाला उपग्रह", "1 January 2024 — satellite measuring X-ray polarisation"], ["SpaDeX", "SpaDeX", "जनवरी 2025 — अंतरिक्ष डॉकिंग में भारत चौथा देश बना", "January 2025 — India became the fourth country with space docking"], ["NISAR", "NISAR", "30 जुलाई 2025 — NASA व ISRO का संयुक्त रडार उपग्रह", "30 July 2025 — joint NASA and ISRO radar satellite"], ["गगनयान", "Gaganyaan", "भारत का मानव अंतरिक्ष उड़ान कार्यक्रम, रोबोट व्योममित्र", "India's human spaceflight programme, robot Vyommitra"], ["NavIC (IRNSS)", "NavIC (IRNSS)", "भारत की अपनी उपग्रह नौवहन प्रणाली, सात उपग्रह", "India's own satellite navigation system, seven satellites"], ["चंद्रयान-4", "Chandrayaan-4", "2024 में स्वीकृत — चंद्रमा से नमूना लाने का मिशन", "Approved in 2024 — mission to bring samples from the Moon"]], "yaan": [["SLV-3", "SLV-3", "1980 — रोहिणी उपग्रह छोड़ने वाला पहला भारतीय यान", "1980 — first Indian vehicle to launch the Rohini satellite"], ["ASLV", "ASLV", "संवर्धित उपग्रह प्रक्षेपण यान, SLV के बाद विकसित", "Augmented Satellite Launch Vehicle, developed after SLV"], ["PSLV", "PSLV", "ISRO का कार्यवाहक यान, चंद्रयान-1 व मंगलयान इसी से गए", "ISRO's workhorse vehicle, carried Chandrayaan-1 and Mangalyaan"], ["PSLV-C37", "PSLV-C37", "2017 — एक साथ 104 उपग्रह छोड़ने का रिकॉर्ड", "2017 — record of launching 104 satellites at once"], ["GSLV", "GSLV", "भू-तुल्यकालिक उपग्रहों के लिए क्रायोजेनिक चरण वाला यान", "Vehicle with cryogenic stage for geosynchronous satellites"], ["LVM3", "LVM3", "ISRO का सबसे भारी यान, चंद्रयान-2 व 3 इसी से गए", "ISRO's heaviest vehicle, carried Chandrayaan-2 and 3"], ["SSLV", "SSLV", "छोटे उपग्रहों के लिए लघु प्रक्षेपण यान", "Small Satellite Launch Vehicle for small satellites"], ["रोहिणी साउंडिंग रॉकेट", "Rohini Sounding Rocket", "वायुमंडल अध्ययन के लिए छोटे अनुसंधान रॉकेट", "Small research rockets for studying the atmosphere"], ["विकास इंजन", "Vikas Engine", "PSLV व GSLV में प्रयुक्त तरल ईंधन इंजन", "Liquid-fuel engine used in PSLV and GSLV"], ["CE-20", "CE-20", "LVM3 का स्वदेशी क्रायोजेनिक इंजन", "Indigenous cryogenic engine of LVM3"], ["S200 बूस्टर", "S200 Booster", "LVM3 के ठोस ईंधन वाले बड़े बूस्टर", "Large solid-fuel boosters of LVM3"], ["RLV-TD", "RLV-TD", "2016 — पुनः उपयोगी प्रक्षेपण यान का प्रौद्योगिकी प्रदर्शन", "2016 — technology demonstrator of a reusable launch vehicle"], ["पुष्पक", "Pushpak", "पुनः उपयोगी यान की स्वचालित लैंडिंग का परीक्षण वाहन", "Test vehicle for autonomous landing of a reusable vehicle"], ["HLVM3", "HLVM3", "गगनयान के लिए मानव-योग्य बनाया गया LVM3 रूप", "Human-rated version of LVM3 for Gaganyaan"], ["SCE-200", "SCE-200", "विकासाधीन अर्ध-क्रायोजेनिक इंजन", "Semi-cryogenic engine under development"]], "kendra": [["ISRO मुख्यालय", "ISRO Headquarters", "बेंगलुरु — 15 अगस्त 1969 को स्थापना", "Bengaluru — founded on 15 August 1969"], ["VSSC", "VSSC", "तिरुवनंतपुरम — प्रक्षेपण यानों का विकास केंद्र", "Thiruvananthapuram — launch vehicle development centre"], ["SDSC-SHAR", "SDSC-SHAR", "श्रीहरिकोटा — भारत का मुख्य प्रक्षेपण केंद्र", "Sriharikota — India's main launch centre"], ["URSC", "URSC", "बेंगलुरु — उपग्रह बनाने का केंद्र", "Bengaluru — centre that builds satellites"], ["SAC", "SAC", "अहमदाबाद — अंतरिक्ष उपयोग केंद्र", "Ahmedabad — Space Applications Centre"], ["NRSC", "NRSC", "हैदराबाद — राष्ट्रीय सुदूर संवेदन केंद्र", "Hyderabad — National Remote Sensing Centre"], ["LPSC", "LPSC", "तरल प्रणोदन प्रणाली केंद्र, वलियमाला व बेंगलुरु", "Liquid Propulsion Systems Centre, Valiamala and Bengaluru"], ["HSFC", "HSFC", "बेंगलुरु — मानव अंतरिक्ष उड़ान केंद्र", "Bengaluru — Human Space Flight Centre"], ["IPRC", "IPRC", "महेंद्रगिरि — प्रणोदन परीक्षण परिसर", "Mahendragiri — propulsion test complex"], ["IISU", "IISU", "तिरुवनंतपुरम — जड़त्व प्रणाली इकाई", "Thiruvananthapuram — Inertial Systems Unit"], ["MCF", "MCF", "हासन — मुख्य नियंत्रण सुविधा, उपग्रह नियंत्रण", "Hassan — Master Control Facility for satellite control"], ["ISTRAC", "ISTRAC", "बेंगलुरु — उपग्रह ट्रैकिंग व नियंत्रण नेटवर्क केंद्र", "Bengaluru — satellite tracking and command network centre"], ["IIST", "IIST", "तिरुवनंतपुरम — भारतीय अंतरिक्ष विज्ञान व प्रौद्योगिकी संस्थान", "Thiruvananthapuram — Indian Institute of Space Science and Technology"], ["PRL", "PRL", "अहमदाबाद — भौतिक अनुसंधान प्रयोगशाला", "Ahmedabad — Physical Research Laboratory"], ["NARL", "NARL", "गदांकी — राष्ट्रीय वायुमंडलीय अनुसंधान प्रयोगशाला", "Gadanki — National Atmospheric Research Laboratory"]], "vyakti": [["विक्रम साराभाई", "Vikram Sarabhai", "भारतीय अंतरिक्ष कार्यक्रम के जनक", "Father of the Indian space programme"], ["सतीश धवन", "Satish Dhawan", "ISRO के पूर्व अध्यक्ष, श्रीहरिकोटा केंद्र उनके नाम पर", "Former ISRO chairman, Sriharikota centre named after him"], ["राकेश शर्मा", "Rakesh Sharma", "1984 — अंतरिक्ष जाने वाले पहले भारतीय, सोयुज़ T-11", "1984 — first Indian in space, Soyuz T-11"], ["कल्पना चावला", "Kalpana Chawla", "भारतीय मूल की पहली महिला अंतरिक्ष यात्री", "First woman astronaut of Indian origin"], ["सुनीता विलियम्स", "Sunita Williams", "भारतीय मूल की अंतरिक्ष यात्री, लंबे मिशनों के लिए प्रसिद्ध", "Astronaut of Indian origin, known for long missions"], ["शुभांशु शुक्ला", "Shubhanshu Shukla", "2025 — अंतरराष्ट्रीय अंतरिक्ष स्टेशन जाने वाले पहले भारतीय", "2025 — first Indian to visit the International Space Station"], ["ए. पी. जे. अब्दुल कलाम", "A. P. J. Abdul Kalam", "SLV-3 परियोजना के निदेशक रहे", "Was project director of SLV-3"], ["यू. आर. राव", "U. R. Rao", "भारतीय उपग्रह प्रौद्योगिकी के अग्रदूत", "Pioneer of Indian satellite technology"], ["के. सिवन", "K. Sivan", "चंद्रयान-2 के समय ISRO अध्यक्ष", "ISRO chairman at the time of Chandrayaan-2"], ["एस. सोमनाथ", "S. Somanath", "चंद्रयान-3 की सफलता के समय ISRO अध्यक्ष", "ISRO chairman during Chandrayaan-3 success"], ["मायलस्वामी अन्नादुरै", "Mylswamy Annadurai", "चंद्रयान-1 के परियोजना निदेशक", "Project director of Chandrayaan-1"], ["रितु करिधल", "Ritu Karidhal", "मंगलयान मिशन की उप संचालन निदेशक रहीं", "Was deputy operations director of the Mangalyaan mission"], ["यूरी गागरिन", "Yuri Gagarin", "1961 — अंतरिक्ष जाने वाले पहले मनुष्य", "1961 — first human in space"], ["नील आर्मस्ट्रांग", "Neil Armstrong", "1969 — चंद्रमा पर कदम रखने वाले पहले मनुष्य", "1969 — first human to step on the Moon"], ["स्पुतनिक-1", "Sputnik-1", "1957 — विश्व का पहला कृत्रिम उपग्रह, सोवियत संघ", "1957 — world's first artificial satellite, Soviet Union"]]};
+      function erSpaceState() {
+        if (!window.__erSpace) window.__erSpace = { tab: "mission", quiz: null };
+        return window.__erSpace;
+      }
+      function erSpaceBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSpaceBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erSpaceQuizMake(tab) {
+        var list = ER_SPACE[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erSpaceQuizHtml() {
+        var st = erSpaceState(), qz = st.quiz;
+        if (!qz) {
+          var best = erSpaceBest();
+          return '<button type="button" data-space-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-space-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "yaan"
+          ? erST("इस प्रक्षेपण यान का सही तथ्य चुनो:", "Choose the correct fact about this launch vehicle:")
+          : st.tab === "kendra"
+          ? erST("इस केंद्र का सही तथ्य चुनो:", "Choose the correct fact about this centre:")
+          : st.tab === "vyakti"
+          ? erST("इस व्यक्ति या पहले का सही तथ्य चुनो:", "Choose the correct fact about this person or first:")
+          : erST("इस मिशन का सही तथ्य चुनो:", "Choose the correct fact about this mission:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-space-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erSpaceHtml() {
+        var st = erSpaceState();
+        var tabs = ER_SPACE_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-space-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_SPACE[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-space-card" data-home-extra aria-label="' +
+          erST("🚀 अंतरिक्ष केंद्र", "Space Centre") + '">' +
+          "<h2>" + erST("🚀 अंतरिक्ष केंद्र", "Space Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में ISRO मिशन, प्रक्षेपण यान, केंद्र और अंतरिक्ष व्यक्ति सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "ISRO missions, launch vehicles, centres and space personalities are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-space-quiz" style="margin-top:14px">' +
+          erSpaceQuizHtml() + "</div></section>";
+      }
+      function erSpaceRefresh() {
+        var card = document.getElementById("er-space-card");
+        if (card) card.outerHTML = erSpaceHtml();
+      }
+      function erSpaceQuizStart() {
+        var st = erSpaceState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erSpaceQuizMake(st.tab) };
+        erSpaceRefresh();
+      }
+      function erSpaceQuizAnswer(val) {
+        var st = erSpaceState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erSpaceBest()) {
+            try {
+              localStorage.setItem("erSpaceBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erSpaceQuizMake(st.tab);
+        erSpaceRefresh();
+      }
+      function erSpaceQuizStop() {
+        erSpaceState().quiz = null;
+        erSpaceRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
