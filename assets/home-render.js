@@ -426,43 +426,14 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
            wahi 6 pehle paper series catalogue mein neeche pehle se hain.
            Sirf PYQ wali do strips rakhi hain — id="popular-tests" wahi hai,
            kyunki "Start Free Test" button yahin scroll karta hai. */
-        var erPopularHtml =
-          '<section data-home-extra id="popular-tests" aria-label="PYQ Analysis और Question Bank">' +
-            '<div class="er-pyq-strip"><b>Previous-Year Papers</b><span><span class="num">' + erFmt(erTotalTests) + '</span> पेपर</span>' +
-            '<button class="btn btn-primary btn-sm" type="button" data-er-allpapers>View All Papers</button></div>' +
-            '<div class="er-pyq-strip"><b>PYQ Analysis</b>' +
-            '<span class="er-pyq-actions"><button class="btn btn-primary btn-sm" type="button" data-pyq-analysis>View Analysis</button><button class="btn btn-ghost btn-sm" type="button" data-pyq-bank>Question Bank देखें</button></span></div>' +
-          '</section>';
-        var erWhyHtml =
-          '<section data-home-extra aria-label="ExamRankers क्यों">' +
-            '<div class="er-sec-head"><h2>अभी फ्री, बिना किसी छिपी शर्त के</h2></div>' +
-            '<div class="er-free-banner"><span class="er-zero">₹0<small>अभी बिल्कुल फ्री</small></span>' +
-              '<ul><li>लॉगिन के बाद सभी <span class="num">' + erFmt(erTotalTests) + '</span> टेस्ट, बिना रोक</li>' +
-              '<li>हर सवाल का पूरा हल — Key Points के साथ</li>' +
-              '<li>सेक्शन-वार एनालिसिस और Progress</li>' +
-              '<li>हिंदी + English दोनों मोड</li></ul></div>' + '</section>';
-        /* "रिज़ल्ट ऐसा दिखेगा" section hataya (homepage clean, 11 Dec 2026) —
-           wahi namuna (132.5/200) hero ke rank card mein pehle se hai. */
-        var erFaqHtml =
-          '<section data-home-extra aria-label="आम सवाल">' +
-            '<div class="er-sec-head"><h2>आम सवाल</h2></div><div class="er-faq">' +
-            '<details><summary>क्या सच में फ्री है?</summary><p>हाँ, अभी 100% फ्री।</p></details>' +
-            '<details><summary>Google लॉगिन क्यों ज़रूरी है?</summary><p>टेस्ट और Progress एक जगह रखने के लिए।</p></details>' +
-            '<details><summary>हिंदी में टेस्ट दे सकता हूँ?</summary><p>हाँ — हिंदी, English या दोनों।</p></details>' +
-            '<details><summary>Previous-Year Papers कहाँ से आए?</summary><p>असली पेपर के कार्ड पर ORIGINAL PAPER लिखा है। Practice, Mock और Chapter Test पर उनका अपना नाम लिखा है।</p></details>' +
-            '<details><summary>Resume Test फिर से मिलेगा?</summary><p>हाँ, Resume Tests से जारी रख सकते हो।</p></details>' +
-            '</div></section>';
-        var erFinalHtml =
-          '<section class="er-final-cta" data-home-extra>' +
-            '<h2>सभी ' + erFmt(erTotalTests) + ' टेस्ट अभी बिल्कुल फ्री हैं</h2>' +
-            
-            '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
-          '</section>';
+        /* Homepage duplicate/galti wale hisse hataye
+           (13 Dec 2026): PYQ strip (galat 1,812 paper
+           ginati), why-free, FAQ, final CTA — wahi baat
+           hero/sidebar/topnav par pehle se hai. */
 
         app.innerHTML =
           '<div class="view-in tb-home">' +
           erHeroHtml +
-          (openExamKey ? "" : erInstallHtml()) +
           adhureHtml +
           '<p class="search-count num" id="search-count" aria-live="polite"></p>' +
           erSfBarHtml() +
@@ -478,12 +449,8 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           '<div id="series-sections">' + seriesHtml + '</div>' +
           '<div id="test-sections"></div>' +
           '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
-          erPopularHtml +
           (openExamKey ? "" : '<div id="er-study-slot" data-home-extra></div>') +
           erHowHtml +
-          erWhyHtml +
-          erFaqHtml +
-          erFinalHtml +
           '<footer class="site-foot" data-home-extra><div class="foot-line"><span class="foot-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4-2-7.5-2v14c3.5 0 5.7.5 7.5 2 1.8-1.5 4-2 7.5-2V4c-3.5 0-5.7.5-7.5 2z"/><path d="M12 6v14"/></svg></span></div>' +
           '<b>ExamRankers</b> · अभी 100% फ्री।<br>' +
           'किसी सरकारी संस्था से जुड़ा नहीं है।</footer>' +

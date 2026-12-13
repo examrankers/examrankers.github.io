@@ -1675,3 +1675,28 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .side-free{color:#ffb066!important}
 @media(max-width:1023px){.sidebar{box-shadow:18px 0 44px rgba(8,12,40,.45)}}
 @media(prefers-reduced-motion:reduce){.side-item svg{transition:none}}
+
+/* ===== Sidebar compact (13 Dec 2026): "sidebar ko kam karo" =====
+   30 exam-link wali duplicate list sidebar se hati (wahi exam
+   Exams group + homepage par hain); chaudaai/item/gap kam. */
+.exam-links{display:none!important}
+@media(min-width:1024px){.shell{grid-template-columns:248px minmax(0,1fr)}}
+.sidebar{padding:16px 12px 18px}
+.side-brand{padding:0 4px 12px;margin-bottom:12px}
+.sidebar .brand-mark{width:38px;height:38px;border-radius:11px}
+.sidebar .brand-text b{font-size:19px}
+.sidebar .brand-text span{font-size:10.5px}
+.side-group{margin-bottom:14px}
+.side-label{margin:0 8px 6px;font-size:10.5px}
+.side-item{min-height:42px;padding:8px 10px;font-size:14.5px;gap:10px;border-radius:10px}
+.side-item svg{width:18px;height:18px}
+.side-item.active::before{left:-12px}
+.side-sub{margin:2px 0 4px 16px;padding-left:10px}
+.side-sub .side-item{min-height:38px;font-size:13.5px;padding:7px 9px}
+.side-stats{padding:11px 13px;border-radius:13px}
+.side-stats .row{padding:2px 0}
+.side-stats .row span{font-size:12.5px}
+.side-stats .row b{font-size:15.5px}
+.side-free{margin-top:7px;padding-top:7px;font-size:12.5px}
+@media(max-width:1023px){.sidebar{width:min(84vw,280px)}}
+@media(max-width:760px){#sidebar,.sidebar{width:min(84vw,280px)!important;max-width:84vw}}

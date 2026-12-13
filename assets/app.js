@@ -490,10 +490,9 @@
           set("#side-series .side-count", examTotal);
           set("#side-papers .side-count", erPyqCount());
           var rows = document.querySelectorAll(".side-stats .row b");
-          if (rows.length >= 3) {
+          if (rows.length >= 2) {
             rows[0].textContent = CATEGORIES.length;
             rows[1].textContent = totalQuestions();
-            rows[2].textContent = examTotal;
           }
           var ps = document.getElementById("profile-stats");
           if (ps) ps.textContent = window.erUiLangPref === "en"
@@ -2683,11 +2682,9 @@
             '<button class="side-item" type="button" data-side="series" id="side-series">' + SHELL_ICONS.grid + '<span>Test Series</span><span class="side-count num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</span></button>' +
             '<button class="side-item" type="button" data-side="results" id="side-results">' + SHELL_ICONS.chart + '<span>Attempted Tests</span></button>' +
           '</div>' +
-          '<div class="side-group"><p class="side-label">MISCELLANEOUS</p>' +
+          '<div class="side-group">' +
             '<button class="side-item" type="button" id="side-exams-toggle" aria-expanded="false">' + SHELL_ICONS.other + '<span>Exams</span>' + SHELL_ICONS.chev + '</button>' +
             '<div class="side-sub" id="side-exams-sub" hidden>' + learnHtml + '</div>' +
-          '</div>' +
-          '<div class="side-group"><p class="side-label">MORE</p>' +
             '<button class="side-item" type="button" id="side-install" data-er-install-side>' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>' +
             '<span class="er-install-side-label">Install App</span>' +
@@ -2695,10 +2692,15 @@
             '<div class="side-stats">' +
               '<div class="row"><span>Total Tests</span><b class="num">' + (CATEGORIES.length || "\u2026") + '</b></div>' +
               '<div class="row"><span>Total Questions</span><b class="num">' + (CATEGORIES.length ? totalQuestions() : "\u2026") + '</b></div>' +
-              '<div class="row"><span>Exams</span><b class="num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</b></div>' +
               '<div class="side-free">अभी 100% फ्री · Google लॉगिन के बाद टेस्ट</div>' +
             '</div>' +
           '</div>';
+
+        /* Sidebar compact (13 Dec 2026): 30 exam-link wali
+           duplicate list hati — wahi exam Exams group aur
+           homepage series card par pehle se hain. */
+        var erExamLinks = document.querySelector(".sidebar .exam-links");
+        if (erExamLinks) erExamLinks.remove();
 
         document.getElementById("profile-stats").textContent = CATEGORIES.length
           ? CATEGORIES.length + " टेस्ट · " + totalQuestions() + " सवाल" : "…";
