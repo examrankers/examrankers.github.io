@@ -107,13 +107,13 @@ function __erExtrasStyle(id, css) {
       window.__erPwa = { version: 1 };
     })();
     
-/* er-offline lazy (13 Dec 2026): offline pack/series/size ka poora
-   code ab assets/offline-ui.js mein hai — pehle page ke saath
-   ~43 KB (~9 KB gzip) har baar download/parse hota tha, jabki
-   panel/button pehle paint ke baad hi kaam ke hain. Ab page
-   khulne ke baad idle samay mein load hota hai; offline page
-   refresh par app.js erLoadOffline se turant mangta hai.
-   Naya offline sudhaar offline-ui.js mein karo, yahan nahi. */
+/* er-offline lazy (13 Dec 2026): offline pack/series/size ka
+   poora code assets/offline-ui.js mein hai aur ab sirf saved
+   pack / series-exams-instructions page / us taraf ke sanket
+   (hover/focus/click) / homepage scroll / profile sanket par
+   load hota hai — aam homepage session use download/parse
+   nahi karta. Offline page refresh par app.js erLoadOffline
+   se turant mangta hai. Sudhaar offline-ui.js mein karo. */
 (function () {
   var loading = null;
   window.erLoadOffline = function (cb) {
@@ -136,14 +136,69 @@ function __erExtrasStyle(id, css) {
     };
     document.head.appendChild(s);
   };
-  function idleLoad() {
-    if (window.requestIdleCallback)
-      requestIdleCallback(function () { window.erLoadOffline(); },
-                          { timeout: 2500 });
-    else setTimeout(function () { window.erLoadOffline(); }, 1200);
+  /* idle load band: sirf zaroorat par load (neeche ke sanket) */
+  var wanted = false;
+  function load() {
+    if (wanted) return;
+    wanted = true;
+    window.erLoadOffline();
   }
-  if (document.readyState === "complete") idleLoad();
-  else window.addEventListener("load", idleLoad);
+  function savedPacks() {
+    try {
+      var m = JSON.parse(localStorage.getItem("erOfflinePacks") || "{}");
+      return !!(m && Object.keys(m).length);
+    } catch (e) { return false; }
+  }
+  function hashWanted() {
+    var h = location.hash || "";
+    return h === "#test-series" || h === "#exams" ||
+      h.indexOf("#exams-") === 0 ||
+      h === "#previous-year-papers" ||
+      h.indexOf("#/exam/") === 0 ||
+      h.indexOf("#/pyq-bank") === 0 ||
+      h === "#/offline" ||
+      /^#\/test\/[^/]+$/.test(h);
+  }
+  function check() { if (savedPacks() || hashWanted()) load(); }
+  /* category page seedha series dikhata hai — wahan turant */
+  var page = (location.pathname.split("/").pop() || "");
+  if (page && page !== "index.html" && /\.html$/.test(page)) load();
+  else check();
+  window.addEventListener("hashchange", check);
+  /* series/exam/test/profile ki taraf sanket milte hi load,
+     taaki panel/button page khulne tak taiyaar rahein */
+  var SEL = "#profile-btn,[data-side='series']," +
+    "[data-side='papers'],[data-side^='cat:'],[data-examlink]," +
+    "[data-open-exam],[data-nav-cat],[data-start],[data-resume]," +
+    "[data-fresh],[data-series-tab],[data-series-jump]," +
+    "[data-pyq-bank],[data-er-allpapers]";
+  ["pointerover", "focusin", "click"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var t = ev.target;
+      if (!wanted && t && t.closest && t.closest(SEL)) load();
+    }, true);
+  });
+  /* homepage par neeche scroll: home card discoverability
+     bani rahe — hub card viewport ke paas aate hi load */
+  function onScroll() {
+    if (!wanted && (window.scrollY || 0) > 700) load();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        load();
+      }
+    }, { rootMargin: "600px" });
+    var tries = 0;
+    (function findHub() {
+      if (wanted) return;
+      var hub = document.getElementById("er-hub-card");
+      if (hub) { io.observe(hub); return; }
+      if (++tries < 24) setTimeout(findHub, 500);
+    })();
+  }
 })();
 
 /* er-settings lazy (13 Dec 2026): kam-data + padhne-suvidha ka
