@@ -4080,6 +4080,146 @@
         erAuthorState().quiz = null;
         erAuthorRefresh();
       }
+      /* Parivahan kendra (14 Dec 2026): SSC / RRB general
+         awareness mein rail zone-mukhyalaya, rajmaarg-pul,
+         bandargah aur hawai adda seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erTransportBest mein). Kisi site se copy nahi.
+         Badalte record jaan-boojhkar seemit rakhe.
+         English mode mein angrezi, Hindi leak nahi. */
+      var ER_TRANSPORT_TABS = [["rail", "रेल ज़ोन व मुख्यालय", "Railway Zones & Headquarters"], ["road", "सड़क, पुल व सुरंग", "Roads, Bridges & Tunnels"], ["port", "बंदरगाह", "Ports"], ["air", "हवाई अड्डे", "Airports"]];
+      var ER_TRANSPORT = {"rail": [["उत्तर रेलवे", "Northern Railway", "नई दिल्ली", "New Delhi"], ["पश्चिम रेलवे", "Western Railway", "मुंबई (चर्चगेट)", "Mumbai (Churchgate)"], ["पूर्व रेलवे", "Eastern Railway", "कोलकाता", "Kolkata"], ["दक्षिण रेलवे", "Southern Railway", "चेन्नई", "Chennai"], ["मध्य रेलवे", "Central Railway", "मुंबई (सीएसएमटी)", "Mumbai (CSMT)"], ["पूर्व मध्य रेलवे", "East Central Railway", "हाजीपुर", "Hajipur"], ["पूर्व तट रेलवे", "East Coast Railway", "भुवनेश्वर", "Bhubaneswar"], ["उत्तर मध्य रेलवे", "North Central Railway", "प्रयागराज", "Prayagraj"], ["पूर्वोत्तर रेलवे", "North Eastern Railway", "गोरखपुर", "Gorakhpur"], ["पूर्वोत्तर सीमा रेलवे", "Northeast Frontier Railway", "मालीगाँव (गुवाहाटी)", "Maligaon (Guwahati)"], ["उत्तर पश्चिम रेलवे", "North Western Railway", "जयपुर", "Jaipur"], ["दक्षिण मध्य रेलवे", "South Central Railway", "सिकंदराबाद", "Secunderabad"], ["दक्षिण पश्चिम रेलवे", "South Western Railway", "हुब्बल्ली", "Hubballi"], ["पश्चिम मध्य रेलवे", "West Central Railway", "जबलपुर", "Jabalpur"], ["दक्षिण तट रेलवे", "South Coast Railway", "विशाखापत्तनम", "Visakhapatnam"]], "road": [["NH-44", "NH-44", "श्रीनगर से कन्याकुमारी — सबसे लंबा राष्ट्रीय राजमार्ग", "Srinagar to Kanyakumari — longest National Highway"], ["NH-27", "NH-27", "पोरबंदर से सिलचर", "Porbandar to Silchar"], ["NH-48", "NH-48", "दिल्ली से चेन्नई", "Delhi to Chennai"], ["स्वर्णिम चतुर्भुज", "Golden Quadrilateral", "दिल्ली–मुंबई–चेन्नई–कोलकाता", "Delhi–Mumbai–Chennai–Kolkata"], ["अटल सुरंग", "Atal Tunnel", "रोहतांग दर्रा, हिमाचल प्रदेश", "Rohtang Pass, Himachal Pradesh"], ["भूपेन हजारिका सेतु", "Bhupen Hazarika Setu", "लोहित नदी, असम — सबसे लंबा नदी पुल", "Lohit river, Assam — longest river bridge"], ["अटल सेतु", "Atal Setu", "मुंबई ट्रांस हार्बर — सबसे लंबा समुद्री पुल", "Mumbai Trans Harbour — longest sea bridge"], ["उमलिंग ला", "Umling La", "लद्दाख — सबसे ऊँची मोटर योग्य सड़क", "Ladakh — highest motorable road"], ["बोगीबील पुल", "Bogibeel Bridge", "ब्रह्मपुत्र नदी, असम — रेल-सड़क पुल", "Brahmaputra river, Assam — rail-cum-road bridge"], ["चिनाब पुल", "Chenab Bridge", "जम्मू-कश्मीर — सबसे ऊँचा रेल पुल", "Jammu & Kashmir — highest railway bridge"], ["बांद्रा-वर्ली सी लिंक", "Bandra-Worli Sea Link", "मुंबई, महाराष्ट्र", "Mumbai, Maharashtra"], ["यमुना एक्सप्रेसवे", "Yamuna Expressway", "ग्रेटर नोएडा से आगरा", "Greater Noida to Agra"], ["मुंबई-पुणे एक्सप्रेसवे", "Mumbai-Pune Expressway", "महाराष्ट्र का पहला एक्सप्रेसवे", "First expressway of Maharashtra"], ["पूर्वांचल एक्सप्रेसवे", "Purvanchal Expressway", "लखनऊ से गाज़ीपुर", "Lucknow to Ghazipur"], ["विवेक एक्सप्रेस", "Vivek Express", "डिब्रूगढ़ से कन्याकुमारी — सबसे लंबा रेल मार्ग", "Dibrugarh to Kanyakumari — longest train route"]], "port": [["दीनदयाल बंदरगाह (कांडला)", "Deendayal Port (Kandla)", "गुजरात — ज्वारीय बंदरगाह", "Gujarat — tidal port"], ["जवाहरलाल नेहरू बंदरगाह", "Jawaharlal Nehru Port", "महाराष्ट्र — सबसे बड़ा कंटेनर बंदरगाह", "Maharashtra — largest container port"], ["मुंबई बंदरगाह", "Mumbai Port", "महाराष्ट्र — प्राकृतिक बंदरगाह", "Maharashtra — natural harbour"], ["मोरमुगाओ बंदरगाह", "Mormugao Port", "गोवा — लौह अयस्क निर्यात", "Goa — iron ore export"], ["न्यू मैंगलोर बंदरगाह", "New Mangalore Port", "कर्नाटक", "Karnataka"], ["कोचीन बंदरगाह", "Cochin Port", "केरल — प्राकृतिक बंदरगाह", "Kerala — natural harbour"], ["चेन्नई बंदरगाह", "Chennai Port", "तमिलनाडु — सबसे पुराना कृत्रिम बंदरगाह", "Tamil Nadu — oldest artificial port"], ["कामराजार बंदरगाह (एन्नोर)", "Kamarajar Port (Ennore)", "तमिलनाडु — पहला कॉर्पोरेट बंदरगाह", "Tamil Nadu — first corporate port"], ["वी. ओ. चिदंबरनार बंदरगाह", "V. O. Chidambaranar Port", "तूतीकोरिन, तमिलनाडु", "Tuticorin, Tamil Nadu"], ["विशाखापत्तनम बंदरगाह", "Visakhapatnam Port", "आंध्र प्रदेश — सबसे गहरा स्थलरुद्ध बंदरगाह", "Andhra Pradesh — deepest landlocked port"], ["पारादीप बंदरगाह", "Paradip Port", "ओडिशा", "Odisha"], ["कोलकाता बंदरगाह", "Kolkata Port", "पश्चिम बंगाल — नदी बंदरगाह", "West Bengal — riverine port"], ["हल्दिया बंदरगाह", "Haldia Port", "पश्चिम बंगाल — हुगली नदी", "West Bengal — Hooghly river"], ["मुंद्रा बंदरगाह", "Mundra Port", "गुजरात — सबसे बड़ा निजी बंदरगाह", "Gujarat — largest private port"], ["पोर्ट ब्लेयर बंदरगाह", "Port Blair Port", "अंडमान और निकोबार द्वीप समूह", "Andaman and Nicobar Islands"]], "air": [["इंदिरा गांधी अंतरराष्ट्रीय हवाई अड्डा", "Indira Gandhi International Airport", "दिल्ली — सबसे व्यस्त हवाई अड्डा", "Delhi — busiest airport"], ["छत्रपति शिवाजी महाराज हवाई अड्डा", "Chhatrapati Shivaji Maharaj Airport", "मुंबई", "Mumbai"], ["केम्पेगौड़ा अंतरराष्ट्रीय हवाई अड्डा", "Kempegowda International Airport", "बेंगलुरु", "Bengaluru"], ["राजीव गांधी अंतरराष्ट्रीय हवाई अड्डा", "Rajiv Gandhi International Airport", "हैदराबाद", "Hyderabad"], ["चेन्नई अंतरराष्ट्रीय हवाई अड्डा", "Chennai International Airport", "चेन्नई", "Chennai"], ["नेताजी सुभाष चंद्र बोस हवाई अड्डा", "Netaji Subhas Chandra Bose Airport", "कोलकाता", "Kolkata"], ["सरदार वल्लभभाई पटेल हवाई अड्डा", "Sardar Vallabhbhai Patel Airport", "अहमदाबाद", "Ahmedabad"], ["कोचीन अंतरराष्ट्रीय हवाई अड्डा", "Cochin International Airport", "कोच्चि — पूर्ण सौर ऊर्जा वाला पहला हवाई अड्डा", "Kochi — first fully solar-powered airport"], ["मनोहर अंतरराष्ट्रीय हवाई अड्डा", "Manohar International Airport", "गोवा (मोपा)", "Goa (Mopa)"], ["पुणे हवाई अड्डा", "Pune Airport", "पुणे", "Pune"], ["जयपुर अंतरराष्ट्रीय हवाई अड्डा", "Jaipur International Airport", "जयपुर", "Jaipur"], ["चौधरी चरण सिंह हवाई अड्डा", "Chaudhary Charan Singh Airport", "लखनऊ", "Lucknow"], ["लोकप्रिय गोपीनाथ बोरदोलोई हवाई अड्डा", "Lokpriya Gopinath Bordoloi Airport", "गुवाहाटी", "Guwahati"], ["कुशोक बकुला रिम्पोचे हवाई अड्डा", "Kushok Bakula Rimpochee Airport", "लेह — सबसे ऊँचा हवाई अड्डा", "Leh — highest airport"], ["तिरुवनंतपुरम अंतरराष्ट्रीय हवाई अड्डा", "Thiruvananthapuram International Airport", "तिरुवनंतपुरम", "Thiruvananthapuram"]]};
+      function erTransportState() {
+        if (!window.__erTransport) window.__erTransport = { tab: "rail", quiz: null };
+        return window.__erTransport;
+      }
+      function erTransportBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erTransportBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erTransportQuizMake(tab) {
+        var list = ER_TRANSPORT[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erTransportQuizHtml() {
+        var st = erTransportState(), qz = st.quiz;
+        if (!qz) {
+          var best = erTransportBest();
+          return '<button type="button" data-transport-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-transport-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "road"
+          ? erST("इसका सही मार्ग या तथ्य चुनो:", "Choose the correct route or fact:")
+          : st.tab === "port"
+          ? erST("यह बंदरगाह कहाँ है या इसका तथ्य चुनो:", "Where is this port, or choose its fact:")
+          : st.tab === "air"
+          ? erST("यह हवाई अड्डा किस शहर में है?", "This airport is in which city?")
+          : erST("इस रेल ज़ोन का मुख्यालय चुनो:", "Choose the headquarters of this railway zone:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-transport-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erTransportHtml() {
+        var st = erTransportState();
+        var tabs = ER_TRANSPORT_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-transport-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_TRANSPORT[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-transport-card" data-home-extra aria-label="' +
+          erST("🚆 परिवहन केंद्र", "Transport Centre") + '">' +
+          "<h2>" + erST("🚆 परिवहन केंद्र", "Transport Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में रेल ज़ोन-मुख्यालय, राजमार्ग-पुल, बंदरगाह और हवाई अड्डे सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Railway zone headquarters, highways and bridges, ports and airports are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-transport-quiz" style="margin-top:14px">' +
+          erTransportQuizHtml() + "</div></section>";
+      }
+      function erTransportRefresh() {
+        var card = document.getElementById("er-transport-card");
+        if (card) card.outerHTML = erTransportHtml();
+      }
+      function erTransportQuizStart() {
+        var st = erTransportState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erTransportQuizMake(st.tab) };
+        erTransportRefresh();
+      }
+      function erTransportQuizAnswer(val) {
+        var st = erTransportState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erTransportBest()) {
+            try {
+              localStorage.setItem("erTransportBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erTransportQuizMake(st.tab);
+        erTransportRefresh();
+      }
+      function erTransportQuizStop() {
+        erTransportState().quiz = null;
+        erTransportRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
