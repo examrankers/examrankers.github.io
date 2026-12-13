@@ -2415,6 +2415,138 @@
         erUpState().quiz = null;
         erUpRefresh();
       }
+
+      /* Rasayan sutra kendra (13 Dec 2026): SSC GD / RRB NTPC
+         general science mein aam naam <-> sutra, aml-kshar-
+         lavan aur tatva sanket seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak sutra 4 samoohon
+         mein + chhipaakar abhyaas (streak, best erChemBest
+         mein). Kisi site se copy nahi. English mode mein
+         angrezi naam, Hindi leak nahi. */
+      var ER_CHEM_TABS = [["daily", "रोज़मर्रा यौगिक", "Everyday Compounds"], ["acids", "अम्ल", "Acids"], ["salts", "क्षार व लवण", "Bases & Salts"], ["elem", "तत्व संकेत", "Element Symbols"]];
+      var ER_CHEM = {"daily": [["पानी", "Water", "H₂O"], ["साधारण नमक", "Common salt", "NaCl"], ["बेकिंग सोडा", "Baking soda", "NaHCO₃"], ["धोने का सोडा", "Washing soda", "Na₂CO₃·10H₂O"], ["ब्लीचिंग पाउडर", "Bleaching powder", "CaOCl₂"], ["प्लास्टर ऑफ़ पेरिस", "Plaster of Paris", "CaSO₄·½H₂O"], ["जिप्सम", "Gypsum", "CaSO₄·2H₂O"], ["बिना बुझा चूना", "Quicklime", "CaO"], ["बुझा चूना", "Slaked lime", "Ca(OH)₂"], ["चूना पत्थर", "Limestone", "CaCO₃"], ["सूखी बर्फ़", "Dry ice", "CO₂"], ["हँसाने वाली गैस", "Laughing gas", "N₂O"], ["ग्लूकोज़", "Glucose", "C₆H₁₂O₆"], ["चीनी (सुक्रोज़)", "Sucrose (sugar)", "C₁₂H₂₂O₁₁"], ["यूरिया", "Urea", "CO(NH₂)₂"]], "acids": [["हाइड्रोक्लोरिक अम्ल", "Hydrochloric acid", "HCl"], ["सल्फ्यूरिक अम्ल", "Sulphuric acid", "H₂SO₄"], ["नाइट्रिक अम्ल", "Nitric acid", "HNO₃"], ["एसिटिक अम्ल (सिरका)", "Acetic acid (vinegar)", "CH₃COOH"], ["सिट्रिक अम्ल (नींबू)", "Citric acid (lemon)", "C₆H₈O₇"], ["ऑक्सैलिक अम्ल (टमाटर)", "Oxalic acid (tomato)", "H₂C₂O₄"], ["लैक्टिक अम्ल (दही)", "Lactic acid (curd)", "C₃H₆O₃"], ["फ़ॉर्मिक अम्ल (चींटी)", "Formic acid (ant)", "HCOOH"], ["टार्टरिक अम्ल (इमली)", "Tartaric acid (tamarind)", "C₄H₆O₆"], ["कार्बोनिक अम्ल", "Carbonic acid", "H₂CO₃"], ["फ़ॉस्फ़ोरिक अम्ल", "Phosphoric acid", "H₃PO₄"], ["एस्कॉर्बिक अम्ल (विटामिन C)", "Ascorbic acid (vitamin C)", "C₆H₈O₆"], ["मैलिक अम्ल (सेब)", "Malic acid (apple)", "C₄H₆O₅"], ["बेंजोइक अम्ल", "Benzoic acid", "C₇H₆O₂"], ["बोरिक अम्ल", "Boric acid", "H₃BO₃"]], "salts": [["कास्टिक सोडा", "Caustic soda", "NaOH"], ["कास्टिक पोटाश", "Caustic potash", "KOH"], ["मिल्क ऑफ़ मैग्नीशिया", "Milk of magnesia", "Mg(OH)₂"], ["अमोनियम हाइड्रॉक्साइड", "Ammonium hydroxide", "NH₄OH"], ["नीला थोथा", "Blue vitriol", "CuSO₄·5H₂O"], ["हरा कसीस", "Green vitriol", "FeSO₄·7H₂O"], ["एप्सम नमक", "Epsom salt", "MgSO₄·7H₂O"], ["पोटैशियम परमैंगनेट", "Potassium permanganate", "KMnO₄"], ["शोरा (पोटैशियम नाइट्रेट)", "Saltpetre (potassium nitrate)", "KNO₃"], ["नौसादर (अमोनियम क्लोराइड)", "Ammonium chloride", "NH₄Cl"], ["कैल्शियम क्लोराइड", "Calcium chloride", "CaCl₂"], ["ज़िंक सल्फ़ेट", "Zinc sulphate", "ZnSO₄"], ["सिल्वर नाइट्रेट", "Silver nitrate", "AgNO₃"], ["सोडियम सल्फ़ेट", "Sodium sulphate", "Na₂SO₄"], ["पोटैशियम क्लोराइड", "Potassium chloride", "KCl"]], "elem": [["हाइड्रोजन", "Hydrogen", "H"], ["ऑक्सीजन", "Oxygen", "O"], ["कार्बन", "Carbon", "C"], ["नाइट्रोजन", "Nitrogen", "N"], ["सोडियम", "Sodium", "Na"], ["पोटैशियम", "Potassium", "K"], ["कैल्शियम", "Calcium", "Ca"], ["लोहा", "Iron", "Fe"], ["ताँबा", "Copper", "Cu"], ["चाँदी", "Silver", "Ag"], ["सोना", "Gold", "Au"], ["पारा", "Mercury", "Hg"], ["सीसा", "Lead", "Pb"], ["टिन", "Tin", "Sn"], ["क्लोरीन", "Chlorine", "Cl"]]};
+      function erChemState() {
+        if (!window.__erChem) window.__erChem = { tab: "daily", quiz: null };
+        return window.__erChem;
+      }
+      function erChemBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erChemBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erChemQuizMake(tab) {
+        var list = ER_CHEM[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1], ans: item[2],
+          opts: opts.map(function (o) { return o[2]; }) };
+      }
+      function erChemQuizHtml() {
+        var st = erChemState(), qz = st.quiz;
+        if (!qz) {
+          var best = erChemBest();
+          return '<button type="button" data-chem-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var opts = qz.cur.opts.map(function (o) {
+          return '<button type="button" data-chem-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "elem"
+          ? erST("इस तत्व का संकेत चुनो:", "Choose the symbol of this element:")
+          : erST("इसका रासायनिक सूत्र चुनो:", "Choose its chemical formula:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-chem-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erChemHtml() {
+        var st = erChemState();
+        var tabs = ER_CHEM_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-chem-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_CHEM[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(r[2]) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-chem-card" data-home-extra aria-label="' +
+          erST("रसायन सूत्र केंद्र", "Chemistry Formula Centre") + '">' +
+          "<h2>🧪 " + erST("रसायन सूत्र केंद्र", "Chemistry Formula Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC GD और RRB NTPC की General Science में आम नाम और सूत्र सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Everyday names and formulas are asked directly in SSC GD and RRB NTPC General Science — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-chem-quiz" style="margin-top:14px">' +
+          erChemQuizHtml() + "</div></section>";
+      }
+      function erChemRefresh() {
+        var card = document.getElementById("er-chem-card");
+        if (card) card.outerHTML = erChemHtml();
+      }
+      function erChemQuizStart() {
+        var st = erChemState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erChemQuizMake(st.tab) };
+        erChemRefresh();
+      }
+      function erChemQuizAnswer(val) {
+        var st = erChemState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        if (val === qz.cur.ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erChemBest()) {
+            try {
+              localStorage.setItem("erChemBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(qz.cur.ans) + "</b>";
+        }
+        qz.cur = erChemQuizMake(st.tab);
+        erChemRefresh();
+      }
+      function erChemQuizStop() {
+        erChemState().quiz = null;
+        erChemRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
