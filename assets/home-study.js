@@ -7348,6 +7348,39 @@
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
         "er-din-card","er-cmp-card","er-rail-card","er-bank-card"];
+      /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
+         bheed kam lage. Chip dabane par keval usi samooh ke
+         kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
+      var ER_KENDRA_GROUPS = [
+        ["all", "सभी", "All"],
+        ["padhai", "पढ़ाई-योजना", "Study Plan"],
+        ["bhasha", "भाषा-गणित", "Language-Maths"],
+        ["vigyan", "विज्ञान", "Science"],
+        ["bharat", "भारत", "India"],
+        ["arth", "अर्थ-सेवा", "Economy-Services"],
+        ["samanya", "सामान्य", "General"]];
+      var ER_KENDRA_GROUP_OF = {
+        "er-timetable-card": "padhai", "er-tables-card": "padhai",
+        "er-formula-card": "bhasha", "er-idiom-card": "bhasha",
+        "er-syn-card": "bhasha", "er-ss-card": "bhasha",
+        "er-up-card": "bhasha",
+        "er-chem-card": "vigyan", "er-phys-card": "vigyan",
+        "er-bio-card": "vigyan", "er-metal-card": "vigyan",
+        "er-space-card": "vigyan", "er-cmp-card": "vigyan",
+        "er-env-card": "vigyan",
+        "er-geo-card": "bharat", "er-hist-card": "bharat",
+        "er-pol-card": "bharat", "er-river-card": "bharat",
+        "er-maha-card": "bharat", "er-cen-card": "bharat",
+        "er-art-card": "bharat", "er-author-card": "bharat",
+        "er-eco-card": "arth", "er-transport-card": "arth",
+        "er-energy-card": "arth", "er-agri-card": "arth",
+        "er-comm-card": "arth", "er-agr-card": "arth",
+        "er-rail-card": "arth", "er-bank-card": "arth",
+        "er-sport-card": "samanya", "er-award-card": "samanya",
+        "er-def-card": "samanya", "er-wld-card": "samanya",
+        "er-org-card": "samanya", "er-yoj-card": "samanya",
+        "er-din-card": "samanya"};
+      window.__erKendraGroup = window.__erKendraGroup || "all";
       window.__erKendraOpen = window.__erKendraOpen || {};
       function erKendraApply(card) {
         if (!card || ER_KENDRA_IDS.indexOf(card.id) < 0) return;
@@ -7382,7 +7415,10 @@
           var h = c.querySelector("h2");
           var name = ((h ? h.textContent : "") + " " +
             (c.getAttribute("aria-label") || "")).toLowerCase();
-          var hit = !q || name.indexOf(q) >= 0;
+          var grp = window.__erKendraGroup || "all";
+          var hit = (grp === "all" ||
+              ER_KENDRA_GROUP_OF[c.id] === grp) &&
+            (!q || name.indexOf(q) >= 0);
           c.style.display = hit ? "" : "none";
           if (hit) shown++;
         });
@@ -7403,6 +7439,12 @@
             "padding:8px 14px;margin-left:8px;border-radius:999px;" +
             "border:1.5px solid #f97316;background:rgba(249,115,22,.12);" +
             "color:inherit;font-weight:700;cursor:pointer}" +
+            ".er-kendra-chip{min-height:44px;padding:8px 14px;" +
+            "border-radius:999px;border:1.5px solid var(--line);" +
+            "background:transparent;color:inherit;font-weight:700;" +
+            "cursor:pointer}" +
+            ".er-kendra-chip[aria-pressed='true']{border-color:#f97316;" +
+            "background:rgba(249,115,22,.16)}" +
             "#er-kendra-search-card input{width:100%;box-sizing:border-box;" +
             "min-height:48px;padding:10px 14px;border-radius:12px;" +
             "border:1.5px solid var(--line);background:transparent;" +
@@ -7424,6 +7466,20 @@
               erST("सारे केंद्र बंद रहते हैं ताकि page छोटा रहे — नाम लिखो, फिर खोलो दबाओ।",
                    "All centres stay closed so the page stays short — type a name, then tap Open.") +
               "</p>" +
+              '<p style="display:flex;flex-wrap:wrap;gap:8px;' +
+              'margin:0 0 12px" role="group" aria-label="' +
+              erST("केंद्र समूह", "Centre groups") + '">' +
+              ER_KENDRA_GROUPS.map(function (g) {
+                var n = g[0] === "all" ? ER_KENDRA_IDS.length :
+                  ER_KENDRA_IDS.filter(function (id) {
+                    return ER_KENDRA_GROUP_OF[id] === g[0];
+                  }).length;
+                var on = (window.__erKendraGroup || "all") === g[0];
+                return '<button type="button" class="er-kendra-chip" ' +
+                  'data-er-kendra-group="' + g[0] +
+                  '" aria-pressed="' + (on ? "true" : "false") + '">' +
+                  erST(g[1], g[2]) + " (" + n + ")</button>";
+              }).join("") + "</p>" +
               '<input type="search" data-er-kendra-search placeholder="' +
               erST("केंद्र का नाम — जैसे नदी, योजना, दिन",
                    "Centre name — like River, Schemes, Days") +
@@ -7460,6 +7516,18 @@
               var id = tg.getAttribute("data-er-kendra-toggle");
               window.__erKendraOpen[id] = !window.__erKendraOpen[id];
               erKendraApply(document.getElementById(id));
+              return;
+            }
+            var grpBtn = t.closest("[data-er-kendra-group]");
+            if (grpBtn) {
+              window.__erKendraGroup =
+                grpBtn.getAttribute("data-er-kendra-group");
+              document.querySelectorAll("[data-er-kendra-group]")
+                .forEach(function (b) {
+                  b.setAttribute("aria-pressed",
+                    b === grpBtn ? "true" : "false");
+                });
+              erKendraFilter();
               return;
             }
             var all = t.closest("[data-er-kendra-all]");
