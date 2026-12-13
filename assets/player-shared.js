@@ -5,6 +5,62 @@
    (erLoadPlayerShared), pehla page halka rehta hai.
    Naya test/tools helper yahan jodo; home/shell ka code app.js mein. */
       function _T(h, e) { return window.erUiLangPref === "en" ? e : h; }
+      /* Pacing coach (13 Dec 2026): kul samay ka 10% aakhiri
+         review ke liye bachakar, bache samay ko sawalon mein
+         baanto. Instructions mein checkpoint plan, test ke
+         beech timer ke saath live "aage/peeche" chip. Sirf
+         salah hai — timer/scoring bilkul nahi badalta. */
+      function erPacePlan(t) {
+        if (!t || !t.minutes || !t.questions || t.questions.length < 8) return null;
+        var total = t.minutes * 60, n = t.questions.length;
+        var buffer = Math.round(total * 0.10), usable = total - buffer;
+        return { total: total, buffer: buffer, usable: usable, perQ: usable / n,
+          checks: [0.25, 0.5, 0.75].map(function (f) {
+            return { min: Math.round(total * f / 60),
+                     q: Math.min(n, Math.round(n * (total * f) / usable)) };
+          }) };
+      }
+      function erPacePerQText(plan) {
+        var sec = Math.round(plan.perQ);
+        if (sec >= 90) {
+          var m = Math.floor(sec / 60), r = sec % 60;
+          return _T("हर सवाल ~" + m + " मिनट" + (r ? " " + r + " सेकंड" : ""),
+                    "~" + m + " min" + (r ? " " + r + " sec" : "") + " per question");
+        }
+        return _T("हर सवाल ~" + sec + " सेकंड", "~" + sec + " sec per question");
+      }
+      function erPaceLabel(s) {
+        var plan = s && erPacePlan(s.test);
+        if (!plan) return null;
+        var n = s.test.questions.length;
+        var answered = 0;
+        (s.answers || []).forEach(function (a) { if (a >= 0) answered++; });
+        var expected = Math.min(n, (s.elapsed || 0) / plan.usable * n);
+        var diff = Math.round(answered - expected);
+        var title = _T("गति योजना: अभी तक ~" + Math.round(expected) + " सवाल होने चाहिए थे, हुए " + answered + "। " + erPacePerQText(plan) + " (आख़िरी " + Math.max(1, Math.round(plan.buffer / 60)) + " मिनट review के लिए)।",
+                       "Pacing plan: about " + Math.round(expected) + " questions should be done by now, " + answered + " done. " + erPacePerQText(plan) + " (last " + Math.max(1, Math.round(plan.buffer / 60)) + " min kept for review).");
+        if ((s.elapsed || 0) < 30)
+          return { cls: "pace-plan", text: erPacePerQText(plan), title: title };
+        if (diff >= 1)
+          return { cls: "pace-ahead", text: _T("गति आगे +" + diff, "Ahead +" + diff), title: title };
+        if (diff <= -1)
+          return { cls: "pace-behind", text: _T("गति पीछे −" + (-diff), "Behind −" + (-diff)), title: title };
+        return { cls: "pace-ok", text: _T("गति ठीक है", "On pace"), title: title };
+      }
+      function erPaceChipHtml(s) {
+        var p = erPaceLabel(s);
+        if (!p) return "";
+        return '<span class="q-pace ' + p.cls + '" id="pace-chip" title="' + esc(p.title) + '">' + esc(p.text) + "</span>";
+      }
+      function erPacePaint(s) {
+        var el = document.getElementById("pace-chip");
+        if (!el) return;
+        var p = erPaceLabel(s);
+        if (!p) { el.remove(); return; }
+        if (el.textContent !== p.text) el.textContent = p.text;
+        el.className = "q-pace " + p.cls;
+        el.title = p.title;
+      }
       function saveLastResult(r) {
         try { sessionStorage.setItem(LAST_RESULT_KEY, JSON.stringify({ testId: r.testId, attemptedAt: r.attemptedAt })); } catch (e) {}
       }
@@ -1097,6 +1153,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           if (el) el.textContent = fmtHMS(Math.max(0, session.timeLeft));
           var fel = document.getElementById("footer-time-val");
           if (fel) fel.textContent = fmtClock(Math.max(0, session.timeLeft));
+          erPacePaint(session);
           var qel = document.getElementById("q-time-val");
           if (qel) qel.textContent = fmtTime(session.qTimes[session.current] || 0);
           var tbox = document.getElementById("timer-box");

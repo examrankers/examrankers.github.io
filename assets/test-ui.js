@@ -131,6 +131,22 @@
                 '</div>' +
               '</section>' +
 
+              (function () {
+                var plan = (typeof erPacePlan === "function") ? erPacePlan(t) : null;
+                if (!plan) return '';
+                var cells = plan.checks.map(function (c) {
+                  return '<div class="marking-cell"><b class="num">' + c.min + _T(' मिनट', ' min') + '</b><span>' +
+                    _T('तक ~', 'by then ~') + '<b class="num">' + c.q + '</b>' + _T(' सवाल पूरे', ' questions done') + '</span></div>';
+                }).join('');
+                return '<section class="instr-panel">' +
+                  '<h2>' + _T('गति योजना (Pacing Plan)', 'Pacing Plan') + '</h2>' +
+                  '<p class="pace-plan-line">' + _T('हर सवाल के लिए औसतन ', 'On average ') + '<b>' + esc(erPacePerQText(plan).replace(/^हर सवाल /, '').replace(/ per question$/, '')) + '</b>' +
+                    _T(' रखें और आख़िरी ', ' per question, and keep the last ') + '<b class="num">' + Math.max(1, Math.round(plan.buffer / 60)) + _T(' मिनट</b> review के लिए बचाएँ। टेस्ट के बीच timer के साथ आपकी गति (आगे / पीछे) दिखती रहेगी — कठिन सवाल पर अटकें तो Mark करके आगे बढ़ें।',
+                    ' minutes</b> for review. During the test your pace (ahead / behind) shows beside the timer — if a hard question holds you up, mark it and move on.') + '</p>' +
+                  '<div class="marking-grid">' + cells + '</div>' +
+                '</section>';
+              })() +
+
               '<section class="instr-panel">' +
                 '<h2>Question Palette</h2>' +
                 '<div class="pal-legend-rows">' +
@@ -609,6 +625,7 @@
                 (s.mode === "hall" ? '' : '<span class="q-per-timer num" title="इस सवाल पर लगा समय / Time on this question">' + TB_ICONS.clock + '<span id="q-time-val">' + fmtTime(s.qTimes[i] || 0) + '</span></span>') +
               '</span>' +
               '<span class="q-timer num' + (s.timeLeft <= 60 ? ' low' : (s.timeLeft <= 300 && t.minutes * 60 > 300 ? ' warn' : '')) + '" id="timer-box">' + TB_ICONS.clock + 'Time Left: <span id="timer-val">' + fmtHMS(s.timeLeft) + '</span></span>' +
+              (typeof erPaceChipHtml === "function" ? erPaceChipHtml(s) : '') +
               '<span class="q-tools">' +
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-pause" type="button">' + TB_ICONS.pause + 'Pause</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.marked[i] ? ' is-on' : '') + '" id="btn-mark" type="button">' + TB_ICONS.flag + (s.marked[i] ? 'Marked for Review' : 'Mark for Review') + '</button>') +
