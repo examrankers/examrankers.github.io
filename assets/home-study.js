@@ -2685,6 +2685,145 @@
         erPhysState().quiz = null;
         erPhysRefresh();
       }
+      /* Jeev-vigyaan kendra (14 Dec 2026): RRB NTPC / SSC GD
+         general science mein vitamin-kami, rog ke karak,
+         hormone aur koshika seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erBioBest mein). Kisi site se copy nahi. English
+         mode mein angrezi naam, Hindi leak nahi. */
+      var ER_BIO_TABS = [["vit", "विटामिन व कमी रोग", "Vitamins & Deficiency"], ["dis", "रोग व कारक", "Diseases & Causes"], ["horm", "ग्रंथि व हार्मोन", "Glands & Hormones"], ["cell", "कोशिका व कार्य", "Cell & Functions"]];
+      var ER_BIO = {"vit": [["विटामिन A", "Vitamin A", "रतौंधी", "Night blindness"], ["विटामिन B1", "Vitamin B1", "बेरीबेरी", "Beriberi"], ["विटामिन B2", "Vitamin B2", "कोणीय मुखशोथ", "Angular cheilitis"], ["विटामिन B3", "Vitamin B3", "पेलाग्रा", "Pellagra"], ["विटामिन B6", "Vitamin B6", "तंत्रिका संबंधी लक्षण", "Nerve symptoms"], ["विटामिन B7", "Vitamin B7", "त्वचा व बालों की समस्या", "Skin and hair problems"], ["विटामिन B9", "Vitamin B9", "भ्रूण में तंत्रिका नली दोष", "Neural tube defects in the foetus"], ["विटामिन B12", "Vitamin B12", "घातक रक्ताल्पता", "Pernicious anaemia"], ["विटामिन C", "Vitamin C", "स्कर्वी", "Scurvy"], ["विटामिन D", "Vitamin D", "बच्चों में रिकेट्स", "Rickets in children"], ["विटामिन E", "Vitamin E", "मांसपेशी कमज़ोरी", "Muscle weakness"], ["विटामिन K", "Vitamin K", "रक्त का थक्का देर से बनना", "Delayed blood clotting"], ["आयोडीन", "Iodine", "गलगंड", "Goitre"], ["लोहा (Iron)", "Iron", "रक्ताल्पता", "Anaemia"], ["प्रोटीन", "Protein", "क्वाशियोरकॉर", "Kwashiorkor"]], "dis": [["क्षय रोग (TB)", "Tuberculosis (TB)", "माइकोबैक्टीरियम ट्यूबरकुलोसिस", "Mycobacterium tuberculosis"], ["हैजा", "Cholera", "विब्रियो कॉलेरी", "Vibrio cholerae"], ["टाइफ़ाइड", "Typhoid", "साल्मोनेला टाइफ़ी", "Salmonella Typhi"], ["टेटनस", "Tetanus", "क्लॉस्ट्रिडियम टेटनी", "Clostridium tetani"], ["डिप्थीरिया", "Diphtheria", "कोरिनेबैक्टीरियम डिप्थीरिया", "Corynebacterium diphtheriae"], ["कुष्ठ रोग", "Leprosy", "माइकोबैक्टीरियम लेप्री", "Mycobacterium leprae"], ["मलेरिया", "Malaria", "प्लाज़्मोडियम", "Plasmodium"], ["कालाज़ार", "Kala-azar", "लीशमैनिया", "Leishmania"], ["अमीबिक पेचिश", "Amoebic dysentery", "एंटअमीबा हिस्टोलिटिका", "Entamoeba histolytica"], ["पोलियो", "Polio", "पोलियोवायरस", "Poliovirus"], ["रेबीज़", "Rabies", "रेबीज़ वायरस", "Rabies virus"], ["डेंगू", "Dengue", "डेंगू वायरस", "Dengue virus"], ["खसरा", "Measles", "खसरा वायरस", "Measles virus"], ["एड्स", "AIDS", "HIV", "HIV"], ["दाद", "Ringworm", "कवक (डर्मेटोफाइट)", "Fungus (dermatophyte)"]], "horm": [["पीयूष ग्रंथि", "Pituitary gland", "वृद्धि हार्मोन", "Growth hormone"], ["थायरॉइड ग्रंथि", "Thyroid gland", "थायरॉक्सिन", "Thyroxine"], ["पैराथायरॉइड ग्रंथि", "Parathyroid gland", "पैराथार्मोन", "Parathormone"], ["अधिवृक्क ग्रंथि", "Adrenal gland", "एड्रेनालिन", "Adrenaline"], ["अग्न्याशय (लैंगरहैंस द्वीप)", "Pancreas (islets of Langerhans)", "इंसुलिन", "Insulin"], ["अंडाशय", "Ovary", "एस्ट्रोजन", "Estrogen"], ["वृषण", "Testis", "टेस्टोस्टेरोन", "Testosterone"], ["पीनियल ग्रंथि", "Pineal gland", "मेलाटोनिन", "Melatonin"], ["थाइमस ग्रंथि", "Thymus gland", "थाइमोसिन", "Thymosin"], ["हाइपोथैलेमस", "Hypothalamus", "विमोचक हार्मोन", "Releasing hormones"], ["पेट (जठर)", "Stomach", "गैस्ट्रिन", "Gastrin"], ["आंत", "Intestine", "सीक्रेटिन", "Secretin"], ["गुर्दा", "Kidney", "एरिथ्रोपोइटिन", "Erythropoietin"], ["हृदय", "Heart", "एट्रियल नैट्रियुरेटिक पेप्टाइड", "Atrial natriuretic peptide"], ["प्लेसेंटा", "Placenta", "मानव कोरियोनिक गोनाडोट्रॉपिन", "Human chorionic gonadotropin"]], "cell": [["माइटोकॉन्ड्रिया", "Mitochondria", "ऊर्जा (ATP) बनाना", "Makes energy (ATP)"], ["राइबोसोम", "Ribosome", "प्रोटीन बनाना", "Protein synthesis"], ["केंद्रक", "Nucleus", "DNA रखना व कोशिका नियंत्रण", "Holds DNA and controls the cell"], ["गॉल्जी उपकरण", "Golgi apparatus", "पैकिंग व भेजना", "Packaging and dispatch"], ["अंतर्द्रव्यी जालिका", "Endoplasmic reticulum", "प्रोटीन व लिपिड परिवहन", "Protein and lipid transport"], ["लाइसोसोम", "Lysosome", "पाचन व सफ़ाई", "Digestion and cleanup"], ["हरितलवक", "Chloroplast", "प्रकाश संश्लेषण", "Photosynthesis"], ["रिक्तिका", "Vacuole", "भंडारण", "Storage"], ["कोशिका झिल्ली", "Cell membrane", "आना-जाना नियंत्रित करना", "Controls entry and exit"], ["कोशिका भित्ति", "Cell wall", "आकार व सुरक्षा", "Shape and protection"], ["साइटोप्लाज़्म", "Cytoplasm", "रासायनिक क्रियाओं का स्थान", "Site of chemical reactions"], ["सेंट्रोसोम", "Centrosome", "कोशिका विभाजन में मदद", "Helps cell division"], ["क्रोमोसोम", "Chromosome", "आनुवंशिक जानकारी रखना", "Carries genetic information"], ["ज़ाइलम", "Xylem", "जल व खनिज ऊपर ले जाना", "Carries water and minerals up"], ["फ्लोएम", "Phloem", "भोजन ले जाना", "Carries food"]]};
+      function erBioState() {
+        if (!window.__erBio) window.__erBio = { tab: "vit", quiz: null };
+        return window.__erBio;
+      }
+      function erBioBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erBioBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erBioQuizMake(tab) {
+        var list = ER_BIO[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erBioQuizHtml() {
+        var st = erBioState(), qz = st.quiz;
+        if (!qz) {
+          var best = erBioBest();
+          return '<button type="button" data-bio-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-bio-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "dis"
+          ? erST("इसका कारक चुनो:", "Choose its cause:")
+          : st.tab === "horm"
+          ? erST("इसका हार्मोन चुनो:", "Choose its hormone:")
+          : st.tab === "cell"
+          ? erST("इसका कार्य चुनो:", "Choose its function:")
+          : erST("कमी से होने वाला रोग चुनो:", "Choose the deficiency disease:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-bio-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erBioHtml() {
+        var st = erBioState();
+        var tabs = ER_BIO_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-bio-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_BIO[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-bio-card" data-home-extra aria-label="' +
+          erST("🧬 जीव-विज्ञान केंद्र", "Biology Centre") + '">' +
+          "<h2>" + erST("🧬 जीव-विज्ञान केंद्र", "Biology Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("RRB NTPC और SSC GD की General Science में विटामिन, रोग, हार्मोन और कोशिका सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Vitamins, diseases, hormones and the cell are asked directly in RRB NTPC and SSC GD General Science — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-bio-quiz" style="margin-top:14px">' +
+          erBioQuizHtml() + "</div></section>";
+      }
+      function erBioRefresh() {
+        var card = document.getElementById("er-bio-card");
+        if (card) card.outerHTML = erBioHtml();
+      }
+      function erBioQuizStart() {
+        var st = erBioState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erBioQuizMake(st.tab) };
+        erBioRefresh();
+      }
+      function erBioQuizAnswer(val) {
+        var st = erBioState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erBioBest()) {
+            try {
+              localStorage.setItem("erBioBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erBioQuizMake(st.tab);
+        erBioRefresh();
+      }
+      function erBioQuizStop() {
+        erBioState().quiz = null;
+        erBioRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
