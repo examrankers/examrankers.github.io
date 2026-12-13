@@ -245,7 +245,7 @@
           '<p>आज का लक्ष्य: <b><span class="num">' + done.q + '</span> / <span class="num">' + daily + '</span> सवाल</b>' +
           (done.tests ? ' · आज <span class="num">' + done.tests + '</span> टेस्ट दिए' : '') +
           (pct >= 100 ? ' · <b>आज का लक्ष्य पूरा! 🎉</b>' : ' · <span class="num">' + Math.max(0, daily - done.q) + '</span> सवाल और') + '</p>' +
-          '<div role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="आज के लक्ष्य की प्रगति" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0;"><div style="height:100%;width:' + pct + '%;background:var(--accent,#0e7490);border-radius:6px;"></div></div>' +
+          '<div role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="आज के लक्ष्य की Progress" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0;"><div style="height:100%;width:' + pct + '%;background:var(--accent,#0e7490);border-radius:6px;"></div></div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="outline-cyan-btn" type="button" data-goal-edit="1">लक्ष्य बदलें</button>' +
           '<button class="outline-cyan-btn" type="button" data-goal-clear="1">हटाएँ</button></div></section>';
       }
@@ -329,8 +329,8 @@
         }
         var timeTxt = cur.time >= 3600 ? (Math.floor(cur.time / 3600) + " घंटे " + Math.round((cur.time % 3600) / 60) + " मिनट")
           : Math.max(1, Math.round(cur.time / 60)) + " मिनट";
-        return '<section class="tb-card" id="er-weekly-card" aria-label="पिछले 7 दिन की प्रगति">' +
-          '<h2>📈 पिछले 7 दिन की प्रगति</h2>' +
+        return '<section class="tb-card" id="er-weekly-card" aria-label="पिछले 7 दिन की Progress">' +
+          '<h2>📈 पिछले 7 दिन की Progress</h2>' +
           '<p><b><span class="num">' + cur.tests + '</span> टेस्ट</b> · <b><span class="num">' + cur.q + '</span> सवाल</b> · Accuracy <b><span class="num">' + acc + '%</span></b>' +
           (cur.time ? ' · कुल समय <b>' + timeTxt + '</b>' : '') + cmp + '</p>' +
           '<div style="display:flex;align-items:end;gap:6px;margin-top:10px;">' + bars + '</div>' +
@@ -367,13 +367,13 @@
         var today = s.done && s.done[pick.key];
         var streak = (s.streak || 0);
         var statusLine = today
-          ? '<p>आज का क्विज़ पूरा ✓ — <span class="num">' + today.correct + '/' + today.total + '</span> सही' + (streak >= 2 ? ' · लगातार <span class="num">' + streak + '</span> दिन की स्ट्रीक' : '') + '</p>'
+          ? '<p>Daily Quiz पूरा ✓ — <span class="num">' + today.correct + '/' + today.total + '</span> सही' + (streak >= 2 ? ' · लगातार <span class="num">' + streak + '</span> दिन की स्ट्रीक' : '') + '</p>'
           : (streak >= 2 ? '<p>स्ट्रीक: <span class="num">' + streak + '</span> दिन</p>' : '');
-        return '<section class="tb-card" id="er-daily-card" data-home-extra aria-label="आज का क्विज़">' +
-          '<h2>आज का क्विज़ — ' + dailyQuizDateLabel(pick.key) + '</h2>' +
+        return '<section class="tb-card" id="er-daily-card" data-home-extra aria-label="Daily Quiz">' +
+          '<h2>Daily Quiz — ' + dailyQuizDateLabel(pick.key) + '</h2>' +
           '<p><span class="num">10</span> सवाल · <span class="num">10</span> मिनट · <b>' + esc(cat ? cat.name : "") + '</b></p>' +
           statusLine +
-          '<p><button class="btn btn-primary" type="button" data-daily>' + (today ? "फिर से खेलें" : "आज का क्विज़ शुरू करें") + '</button></p>' +
+          '<p><button class="btn btn-primary" type="button" data-daily>' + (today ? "फिर से खेलें" : "Daily Quiz शुरू करें") + '</button></p>' +
           '</section>';
       }
       function customCardHtml() {
@@ -396,9 +396,9 @@
             '<span class="num">' + s.doing + '</span> चल रहे · ' +
             '<span class="num">' + s.revise + '</span> दोहराने हैं</p>' + sylBar(s.pct)
           : '<p>हर अध्याय पर निशान करो — क्या बाकी है, क्या हो गया, क्या दोहराना है।</p>';
-        return '<section class="tb-card" id="er-syllabus-card" aria-label="अध्याय-वार पढ़ाई प्रगति">' +
-          '<h2>अध्याय-वार पढ़ाई प्रगति</h2>' + line +
-          '<p><button class="btn btn-primary" type="button" data-syllabus-open>प्रगति देखो</button></p>' +
+        return '<section class="tb-card" id="er-syllabus-card" aria-label="अध्याय-वार पढ़ाई Progress">' +
+          '<h2>अध्याय-वार पढ़ाई Progress</h2>' + line +
+          '<p><button class="btn btn-primary" type="button" data-syllabus-open>Progress देखो</button></p>' +
           '</section>';
       }
 
@@ -469,7 +469,7 @@
       function sylBar(pct) {
         return '<div style="height:10px;border-radius:99px;background:var(--line);' +
           'overflow:hidden;margin:8px 0" role="progressbar" aria-valuenow="' + pct +
-          '" aria-valuemin="0" aria-valuemax="100" aria-label="प्रगति ' + pct + '%">' +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="Progress ' + pct + '%">' +
           '<div style="height:100%;width:' + pct + '%;background:var(--accent,#2563eb);' +
           'border-radius:99px"></div></div>';
       }

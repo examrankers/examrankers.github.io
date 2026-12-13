@@ -7,7 +7,7 @@
    bhi hain, dono jagah ek jaisa rakho. */
 
       /* सूत्र और शॉर्ट नोट्स (11 Dec 2026): ६ विषय, मूल नोट्स,
-         खोज, याद-निशान और प्रगति — सब इसी browser में। */
+         खोज, याद-निशान और Progress — सब इसी browser में। */
       var ER_NOTES = 1;
       var ER_NOTE_SUBJECTS = ["गणित", "तर्कशक्ति", "English Grammar",
         "सामान्य विज्ञान", "कंप्यूटर", "संविधान और GK"];
@@ -172,7 +172,7 @@
         erNoteView.q = "";
         renderNotes();
       }
-      /* शब्दावली (12 Dec 2026): ६० शब्द, हिंदी अर्थ, पर्यायवाची,
+      /* Vocabulary (12 Dec 2026): ६० शब्द, हिंदी अर्थ, पर्यायवाची,
          विलोम, उदाहरण और अर्थ-पहचान अभ्यास — सब इसी browser में। */
       var ER_VOCAB = 1;
       var ER_VOCAB_CATS = ["रोज़ के शब्द", "क्रिया (Verbs)",
@@ -208,9 +208,9 @@
           ? '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
             '<span class="num">' + p.done + ' / ' + p.total + '</span> शब्द</p>'
           : '<p>English शब्द, हिंदी अर्थ, पर्यायवाची और उदाहरण — अर्थ-पहचान अभ्यास के साथ।</p>';
-        return '<section class="tb-card" id="er-vocab-card" aria-label="शब्दावली">' +
-          '<h2>शब्दावली (Vocabulary)</h2>' + line +
-          '<p><button class="btn btn-primary" type="button" data-vocab-open>शब्दावली खोलो</button></p>' +
+        return '<section class="tb-card" id="er-vocab-card" aria-label="Vocabulary">' +
+          '<h2>Vocabulary (Vocabulary)</h2>' + line +
+          '<p><button class="btn btn-primary" type="button" data-vocab-open>Vocabulary खोलो</button></p>' +
           '</section>';
       }
       function erVocabChip(group, value, label, active) {
@@ -308,8 +308,8 @@
           '<div class="wrap" style="max-width:980px;margin:0 auto;padding:16px">' +
           '<p><button class="btn btn-ghost" type="button" data-vocab-back>← वापस जाएँ</button></p>' +
           erVocabQuizHtml() +
-          '<section class="tb-card" aria-label="शब्दावली">' +
-          "<h2>शब्दावली (Vocabulary)</h2>" +
+          '<section class="tb-card" aria-label="Vocabulary">' +
+          "<h2>Vocabulary (Vocabulary)</h2>" +
           '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
           '<span class="num">' + p.done + " / " + p.total + "</span> शब्द</p>" +
           '<div class="er-note-bar" role="progressbar" aria-valuenow="' + p.pct +
@@ -1689,10 +1689,10 @@
           var count = 6 - Math.abs(7 - s);
           return erReasonMake(cat,
             "दो पासे एक साथ फेंके जाते हैं। योग " + s +
-            " आने के कितने परिणाम संभव हैं?",
+            " आने के कितने Result संभव हैं?",
             erReasonNumOpts(count, 1), count,
             "योग " + s + " के जोड़ " + count + " प्रकार से बनते हैं, " +
-            "इसलिए परिणामों की संख्या " + count + " है।");
+            "इसलिए Resultों की संख्या " + count + " है।");
         }
         if (kind === 2) {
           var n = erReasonRnd(3, 8);
@@ -1742,8 +1742,8 @@
             " आने की प्रायिकता कितनी है?",
             erReasonOpts(ansF, [frac(c4 + 1, 36), frac(Math.max(1, c4 - 1), 36),
               frac(c4, 12), frac(c4 + 2, 36)]), ansF,
-            "कुल परिणाम 36 हैं और योग " + s4 + " के " + c4 +
-            " परिणाम हैं, इसलिए प्रायिकता " + c4 + "/36 = " + ansF + " है।");
+            "कुल Result 36 हैं और योग " + s4 + " के " + c4 +
+            " Result हैं, इसलिए प्रायिकता " + c4 + "/36 = " + ansF + " है।");
         }
         if (kind === 5) {
           var pool = [
@@ -1769,11 +1769,11 @@
             ["दोनों पर एक ही संख्या", 6,
               "जोड़े (1,1) से (6,6) तक कुल 6 हैं।"],
             ["योग सम संख्या", 18,
-              "सम-सम 9 और विषम-विषम 9, कुल 18 परिणामों में योग सम आता है।"]];
+              "सम-सम 9 और विषम-विषम 9, कुल 18 Resultों में योग सम आता है।"]];
           var item6 = erReasonPick(pool6);
           return erReasonMake(cat,
             "दो पासे एक साथ फेंके जाते हैं। " + item6[0] +
-            " आने के कितने परिणाम संभव हैं?",
+            " आने के कितने Result संभव हैं?",
             erReasonNumOpts(item6[1], 3), item6[1],
             item6[2] + " इसलिए उत्तर " + item6[1] + " है।");
         }
@@ -2759,15 +2759,15 @@
         }
         if (kind === 1) {
           var ev = erMathPick([
-            ["दोनों सिक्कों पर चित", 1, "केवल चित-चित एक ही परिणाम अनुकूल है"],
-            ["दोनों सिक्कों पर पट", 1, "केवल पट-पट एक ही परिणाम अनुकूल है"],
+            ["दोनों सिक्कों पर चित", 1, "केवल चित-चित एक ही Result अनुकूल है"],
+            ["दोनों सिक्कों पर पट", 1, "केवल पट-पट एक ही Result अनुकूल है"],
             ["कम से कम एक सिक्के पर चित", 3,
-              "चित-चित, चित-पट और पट-चित — तीन परिणाम अनुकूल हैं"]]);
+              "चित-चित, चित-पट और पट-चित — तीन Result अनुकूल हैं"]]);
           return erMathMake(cat,
             "दो सिक्के एक साथ उछालने पर " + ev[0] +
             " आने की प्रायिकता प्रतिशत में कितनी है?",
             ev[1] * 25, "%",
-            "चरण 1: कुल परिणाम 4 हैं और " + ev[2] +
+            "चरण 1: कुल Result 4 हैं और " + ev[2] +
             "। चरण 2: प्रायिकता = " + ev[1] + "/4 × 100 = " +
             (ev[1] * 25) + "%।");
         }

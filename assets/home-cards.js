@@ -229,7 +229,7 @@
           "after you submit." :
         total + " सवाल (" + fmtDay(items[0][0], lang) + " – " +
           fmtDay(items[total - 1][0], lang) + ")। परीक्षा वाला ढंग: " +
-          "जवाब बदला जा सकता है, परिणाम और हल जमा करने के बाद दिखेंगे।") +
+          "जवाब बदला जा सकता है, Result और हल जमा करने के बाद दिखेंगे।") +
         (st.best ? (lang === "en" ?
           " Best so far: " + st.best.score + "/" + total + "." :
           " अब तक का सबसे अच्छा: " + total + " में से " + st.best.score + "।") : "");
@@ -414,7 +414,7 @@
       weekSave(cur); render(card);
       if (window.erAnnounce) window.erAnnounce(lang === "en" ?
         "Weekly quiz submitted. Score " + sc + " of " + total :
-        "साप्ताहिक क्विज़ जमा हो गया। स्कोर " + total + " में से " + sc);
+        "Weekly Quiz जमा हो गया। स्कोर " + total + " में से " + sc);
     }));
     panel.appendChild(foot);
     card.appendChild(panel);
@@ -440,7 +440,7 @@
       today: ["आज का सवाल", "Question of the Day"],
       past: ["पिछले सवाल", "Past questions"],
       drill: ["विषय अभ्यास", "Subject practice"],
-      week: ["साप्ताहिक क्विज़", "Weekly quiz"]
+      week: ["Weekly Quiz", "Weekly quiz"]
     };
     var v = m[code] || m.today;
     return lang === "en" ? v[1] : v[0];
@@ -505,7 +505,7 @@
           "daily question, past questions, subject practice or the " +
           "weekly quiz will collect here for another try." :
           "अभी कोई गलत सवाल नहीं है। आज के सवाल, पिछले सवाल, विषय " +
-          "अभ्यास या साप्ताहिक क्विज़ में जो सवाल गलत होगा, वह यहाँ " +
+          "अभ्यास या Weekly Quiz में जो सवाल गलत होगा, वह यहाँ " +
           "इकट्ठा होकर फिर से अभ्यास के लिए आएगा।") +
           (st.mastered ? (lang === "en" ?
             " Mastered so far: " + st.mastered + "." :
@@ -1476,7 +1476,7 @@
       setDraft(null);
       editing = false; render(card);
       if (window.erAnnounce) window.erAnnounce(en() ?
-        "Exam countdown saved" : "परीक्षा उलटी गिनती save हो गई");
+        "Exam countdown saved" : "Exam Countdown save हो गई");
     });
     foot.appendChild(ok);
     if (st) {
@@ -1493,7 +1493,7 @@
       remove.addEventListener("click", function () {
         save(null); setDraft(null); editing = false; render(card);
         if (window.erAnnounce) window.erAnnounce(en() ?
-          "Exam countdown removed" : "परीक्षा उलटी गिनती हट गई");
+          "Exam countdown removed" : "Exam Countdown हट गई");
       });
       foot.appendChild(remove);
     }

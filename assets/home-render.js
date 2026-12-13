@@ -153,7 +153,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               '<p class="resume-info"><span class="num">' + prog.answered + '/' + prog.total + '</span> सवाल, <span class="num">' + fmtTime(prog.timeLeft) + '</span> बचा · ' + (prog.mode === "practice" ? "Practice mode" : "Exam mode") + '</p>' +
               '<span class="resume-track" aria-hidden="true"><span style="width:' + pctDone + '%"></span></span>' +
               '<span class="card-foot card-foot-resume">' +
-                '<button class="btn btn-primary btn-sm" type="button" data-resume="' + c.id + '">जारी रखें</button>' +
+                '<button class="btn btn-primary btn-sm" type="button" data-resume="' + c.id + '">Resume</button>' +
                 '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + c.id + '">नए सिरे से शुरू करें</button>' +
                 
               '</span></article>';
@@ -307,15 +307,15 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         var adhureHtml = "";
         if (savedList.length) {
           adhureHtml =
-            '<section class="resume-section" id="adhure-tests" aria-label="अधूरे टेस्ट">' +
-              '<div class="resume-head"><h2>अधूरे टेस्ट</h2><span class="resume-count num">' + savedList.length + '</span>' +
-              '<p>अधूरा टेस्ट जारी रखें।</p></div>' +
+            '<section class="resume-section" id="adhure-tests" aria-label="Resume Tests">' +
+              '<div class="resume-head"><h2>Resume Tests</h2><span class="resume-count num">' + savedList.length + '</span>' +
+              '<p>Resume Test Resume।</p></div>' +
               '<div class="resume-list">' +
               savedList.map(function (p) {
                 return '<div class="resume-row"><div class="resume-main"><b>' + esc(p.name) + '</b>' +
                   '<span><span class="num">' + p.answered + '/' + p.total + '</span> सवाल, <span class="num">' + fmtTime(p.timeLeft) + '</span> बचा · ' + (p.mode === "practice" ? "Practice mode" : "Exam mode") + '</span></div>' +
                   '<div class="resume-actions">' +
-                    '<button class="btn btn-primary btn-sm" type="button" data-resume="' + p.testId + '">जारी रखें</button>' +
+                    '<button class="btn btn-primary btn-sm" type="button" data-resume="' + p.testId + '">Resume</button>' +
                     '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + p.testId + '">नए सिरे से शुरू करें</button>' +
                   '</div></div>';
               }).join("") +
@@ -376,7 +376,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         var erHeroHtml =
           '<section class="er-hero" data-home-extra aria-label="ExamRankers">' +
             '<div class="er-hero-main">' +
-            '<span class="er-free-pill">SSC · रेलवे · डिफेंस — सभी टेस्ट बिल्कुल फ्री</span>' +
+            '<span class="er-free-pill">SSC · रेलवे · डिफेंस — All Tests बिल्कुल फ्री</span>' +
             '<h1>परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span></h1>' +
             '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · पिछले साल के असली पेपर (PYQ) · हर सवाल का विस्तृत हल। टेस्ट देने के लिए Google से लॉगिन करो — लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
             '<div class="er-hero-ctas">' +
@@ -430,11 +430,11 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
            Sirf PYQ wali do strips rakhi hain — id="popular-tests" wahi hai,
            kyunki "Start Free Test" button yahin scroll karta hai. */
         var erPopularHtml =
-          '<section data-home-extra id="popular-tests" aria-label="PYQ Analysis और प्रश्न बैंक">' +
+          '<section data-home-extra id="popular-tests" aria-label="PYQ Analysis और Question Bank">' +
             '<div class="er-pyq-strip"><b>Previous-Year Papers</b><span><span class="num">' + erFmt(erTotalTests) + '</span> पेपर</span>' +
-            '<button class="btn btn-primary btn-sm" type="button" data-er-allpapers>सारे पेपर देखें</button></div>' +
+            '<button class="btn btn-primary btn-sm" type="button" data-er-allpapers>View All Papers</button></div>' +
             '<div class="er-pyq-strip"><b>PYQ Analysis</b>' +
-            '<span class="er-pyq-actions"><button class="btn btn-primary btn-sm" type="button" data-pyq-analysis>एनालिसिस देखें</button><button class="btn btn-ghost btn-sm" type="button" data-pyq-bank>प्रश्न बैंक देखें</button></span></div>' +
+            '<span class="er-pyq-actions"><button class="btn btn-primary btn-sm" type="button" data-pyq-analysis>View Analysis</button><button class="btn btn-ghost btn-sm" type="button" data-pyq-bank>Question Bank देखें</button></span></div>' +
           '</section>';
         var erWhyHtml =
           '<section data-home-extra aria-label="ExamRankers क्यों">' +
@@ -442,7 +442,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
             '<div class="er-free-banner"><span class="er-zero">₹0<small>अभी बिल्कुल फ्री</small></span>' +
               '<ul><li>लॉगिन के बाद सभी <span class="num">' + erFmt(erTotalTests) + '</span> टेस्ट, बिना रोक</li>' +
               '<li>हर सवाल का पूरा हल — Key Points के साथ</li>' +
-              '<li>सेक्शन-वार एनालिसिस और प्रगति</li>' +
+              '<li>सेक्शन-वार एनालिसिस और Progress</li>' +
               '<li>हिंदी + English दोनों मोड</li></ul></div>' + '</section>';
         /* "रिज़ल्ट ऐसा दिखेगा" section hataya (homepage clean, 11 Dec 2026) —
            wahi namuna (132.5/200) hero ke rank card mein pehle se hai. */
@@ -450,10 +450,10 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           '<section data-home-extra aria-label="आम सवाल">' +
             '<div class="er-sec-head"><h2>आम सवाल</h2></div><div class="er-faq">' +
             '<details><summary>क्या सच में फ्री है?</summary><p>हाँ, अभी 100% फ्री।</p></details>' +
-            '<details><summary>Google लॉगिन क्यों ज़रूरी है?</summary><p>टेस्ट और प्रगति एक जगह रखने के लिए।</p></details>' +
+            '<details><summary>Google लॉगिन क्यों ज़रूरी है?</summary><p>टेस्ट और Progress एक जगह रखने के लिए।</p></details>' +
             '<details><summary>हिंदी में टेस्ट दे सकता हूँ?</summary><p>हाँ — हिंदी, English या दोनों।</p></details>' +
             '<details><summary>Previous-Year Papers कहाँ से आए?</summary><p>असली पेपर के कार्ड पर ORIGINAL PAPER लिखा है। Practice, Mock और Chapter Test पर उनका अपना नाम लिखा है।</p></details>' +
-            '<details><summary>अधूरा टेस्ट फिर से मिलेगा?</summary><p>हाँ, अधूरे टेस्ट से जारी रख सकते हो।</p></details>' +
+            '<details><summary>Resume Test फिर से मिलेगा?</summary><p>हाँ, Resume Tests से जारी रख सकते हो।</p></details>' +
             '</div></section>';
         var erFinalHtml =
           '<section class="er-final-cta" data-home-extra>' +

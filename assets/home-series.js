@@ -45,7 +45,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
               '<p class="resume-info"><span class="num">' + prog.answered + '/' + prog.total + '</span> सवाल, <span class="num">' + fmtTime(prog.timeLeft) + '</span> बचा · ' + (prog.mode === "practice" ? "Practice mode" : "Exam mode") + '</p>' +
               '<span class="resume-track" aria-hidden="true"><span style="width:' + pctDone + '%"></span></span></div>' +
               '<div class="test-row-actions">' +
-                '<button class="btn btn-primary btn-sm" type="button" data-resume="' + c.id + '">जारी रखें</button>' +
+                '<button class="btn btn-primary btn-sm" type="button" data-resume="' + c.id + '">Resume</button>' +
                 '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + c.id + '">नए सिरे से शुरू करें</button>' +
                 erFavBtnHtml(c.id) +
               '</div></article>';
@@ -328,7 +328,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
                 .filter(function (tc) { return typeCounts[tc[0]]; })
                 .map(function (tc) { return chip(tc[0], tc[1], typeCounts[tc[0]]); }).join("");
               return '<div class="series-filter" role="group" aria-label="टेस्ट छाँटें">' +
-                chip("all", "सभी टेस्ट", items.length) + typeChips +
+                chip("all", "All Tests", items.length) + typeChips +
                 chip("done", "किए हुए", done) + chip("todo", "बाकी", items.length - done) +
                 '</div>';
             })() +

@@ -1,12 +1,12 @@
 /* ExamRankers tools code (12 Dec 2026 speed split 2).
-   मेरी प्रगति (dashboard), अध्ययन योजना (plan), सवाल खोज
+   My Progress (dashboard), Study Plan (plan), सवाल खोज
    (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js
    mein tha aur har page par load hota tha. Ab pehli baar inmein
    se koi page khulne par hi load hota hai (erLoadTools).
    Naya sudhaar yahin karo; planLoad/planSave app.js mein bhi
    hain (diag ke liye), dono jagah ek jaisa rakho. */
 
-      /* मेरी प्रगति (11 Dec 2026): सारे अपने attempts जोड़कर
+      /* My Progress (11 Dec 2026): सारे अपने attempts जोड़कर
          Accuracy, score trend, कमज़ोर/मज़बूत क्षेत्र और अगला कदम।
          सिर्फ़ अपना डेटा — दूसरों का कोई आँकड़ा नहीं। */
       var ER_DASHBOARD = 1;
@@ -104,7 +104,7 @@
           '</span> · Accuracy <b class="num">' + g.acc + '%</b></div>' +
           (weak && g.drill
             ? '<button type="button" class="btn btn-primary" data-dash-drill="' +
-              esc(g.drill).replace(/"/g, "&quot;") + '">अभ्यास टेस्ट बनाओ</button>'
+              esc(g.drill).replace(/"/g, "&quot;") + '">Practice Test बनाओ</button>'
             : '') + '</div>' + dashBar(g.acc, color) + '</div>';
       }
       function renderDashboard() {
@@ -124,8 +124,8 @@
         }).join("");
         var body;
         if (!list.length) {
-          body = '<section class="tb-card" aria-label="मेरी प्रगति">' +
-            '<h2>मेरी प्रगति</h2>' +
+          body = '<section class="tb-card" aria-label="My Progress">' +
+            '<h2>My Progress</h2>' +
             '<p>इस समय में कोई टेस्ट नहीं दिया गया है। टेस्ट देने के बाद ' +
             'यहाँ Accuracy, कमज़ोर क्षेत्र और अगला कदम दिखेगा।</p>' +
             '<p><button class="btn btn-primary" type="button" data-dash-home>' +
@@ -168,8 +168,8 @@
                 '">इसी क्षेत्र का टेस्ट बनाओ</button></p>' : '') + '</section>';
           }
           body = nextHtml +
-            '<section class="tb-card" aria-label="मेरी प्रगति" style="margin-bottom:16px">' +
-            '<h2>मेरी प्रगति</h2>' +
+            '<section class="tb-card" aria-label="My Progress" style="margin-bottom:16px">' +
+            '<h2>My Progress</h2>' +
             '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' +
             dashKpi("टेस्ट दिए", '<span class="num">' + st.tests + '</span>') +
             dashKpi("सवाल किए", '<span class="num">' + st.done + '</span>') +
@@ -217,7 +217,7 @@
         customCfgSave();
         renderCustomBuilder();
       }
-      /* अध्ययन योजना (11 Dec 2026): परीक्षा + दिन + रोज़ का समय
+      /* Study Plan (11 Dec 2026): परीक्षा + दिन + रोज़ का समय
          चुनो, असली टेस्टों से दिन-वार योजना बनती है। सिर्फ़ अपना
          डेटा — दूसरों का कोई आँकड़ा नहीं। */
       var ER_PLAN = 1;
@@ -315,7 +315,7 @@
           inner = "<p>दोहराव का दिन — नया टेस्ट नहीं। कमज़ोर क्षेत्र देखकर " +
             "उन्हीं का अभ्यास करो।</p>" +
             '<p><button type="button" class="btn btn-primary" data-dash-open>' +
-            "मेरी प्रगति देखो</button></p>";
+            "My Progress देखो</button></p>";
         } else if (!ids.length) {
           inner = "<p>इस दिन के लिए टेस्ट नहीं बचा — हल्का दिन, पुराने " +
             "टेस्ट दोहरा लो।</p>";
@@ -352,8 +352,8 @@
                 '">' + v + suffix + "</button>";
             }).join("");
           }
-          body = '<section class="tb-card" aria-label="अध्ययन योजना बनाओ">' +
-            "<h2>अध्ययन योजना बनाओ</h2>" +
+          body = '<section class="tb-card" aria-label="Study Plan बनाओ">' +
+            "<h2>Study Plan बनाओ</h2>" +
             "<p>परीक्षा, दिन और रोज़ का समय चुनो — रोज़ का काम तय हो जाएगा। " +
             "बिना दिए टेस्ट पहले आएँगे, हर सातवाँ दिन दोहराव का होगा।</p>" +
             '<label style="display:block;margin:14px 0 6px;font-weight:700" ' +
@@ -383,14 +383,14 @@
           for (var i = 0; i < p.plan.length; i++) {
             if (i !== todayIdx) order.push(i);
           }
-          body = '<section class="tb-card" aria-label="मेरी अध्ययन योजना" ' +
-            'style="margin-bottom:16px"><h2>मेरी अध्ययन योजना</h2>' +
+          body = '<section class="tb-card" aria-label="मेरी Study Plan" ' +
+            'style="margin-bottom:16px"><h2>मेरी Study Plan</h2>' +
             "<p><b>" + esc(p.title) + "</b> · " + p.days + " दिन · रोज़ " +
             p.per + " मिनट · आज दिन " + (todayIdx + 1) + "</p>" +
             '<div style="height:10px;border-radius:99px;background:var(--line);' +
             'overflow:hidden;margin:8px 0" role="progressbar" aria-valuenow="' +
             pct + '" aria-valuemin="0" aria-valuemax="100" ' +
-            'aria-label="योजना की प्रगति ' + pct + '%">' +
+            'aria-label="योजना की Progress ' + pct + '%">' +
             '<div style="height:100%;width:' + pct +
             '%;background:var(--accent,#0e7490);border-radius:99px"></div></div>' +
             "<p>" + doneN + " / " + total + " टेस्ट हो गए (" + pct + "%)</p>" +
@@ -407,14 +407,14 @@
         window.scrollTo(0, 0);
       }
       /* सवाल खोज (11 Dec 2026): परीक्षा चुनो, शब्द लिखो — उस परीक्षा
-         के सभी टेस्टों के सवालों में खोज। सूची assets/qs/<exam>.js से
+         के All Testsों के सवालों में खोज। सूची assets/qs/<exam>.js से
          सिर्फ़ चुनी परीक्षा की आती है, पेज हल्का रहता है। */
       var ER_QSEARCH = 1;
       var erQsState = { exam: "cgl", q: "", sec: "", yr: "", sort: "", typ: "", mine: "", where: "", loading: {}, failed: {}, declined: {}, okData: {}, dl: {}, shown: 50, seq: 0 };
       function qsIndex(exam) { return window["__ER_QS_" + exam] || null; }
-      /* खोज डेटा-समझदार (12 Dec 2026): सवाल सूची कई MB की है —
+      /* खोज डेटा-समझदार (12 Dec 2026): Question List कई MB की है —
          आकार पहले दिखे, कम डेटा मोड में पुष्टि के बाद ही खुले,
-         डाउनलोड की प्रगति और रद्द करने का बटन रहे। */
+         डाउनलोड की Progress और रद्द करने का बटन रहे। */
       var ER_QSDATA = 1;
       var QS_SIZES = {"rlypractice":145725,"afcat":1035719,"agniveer":82258,"alp":1821565,"bookshin":8328162,"bpsc":1453521,"cds":729746,"cgl":1536355,"chsl":1273298,"gd":1034491,"groupd":188484,"ibps":96118,"ibpspo":778922,"je":904544,"lekhpal":1621184,"mppsc":656875,"mts":1244358,"nda":577033,"ntpc":6014699,"pcsgs":19216678,"reasoning":3474158,"rpfsi":1060787,"secctl":927076,"technician":1387270,"upsi":4591014,"ycteng":12529961,"ycthin":7308422,"railsubj":5809830};
       function qsSize(key) { return QS_SIZES[key] || 0; }
@@ -473,7 +473,7 @@
           return true;
         if (!qsLowData()) return true;
         var msg = "कम डेटा मोड चालू है।\n\n\"" + qsExamTitle(key) +
-          "\" की सवाल सूची लगभग " + qsFmtSize(bytes) + " की है। " +
+          "\" की Question List लगभग " + qsFmtSize(bytes) + " की है। " +
           qsEtaText(bytes) + "\n\nफिर भी खोलें?";
         if (window.confirm(msg)) {
           erQsState.okData[key] = 1;
@@ -506,7 +506,7 @@
         });
         if (active.length) {
           var k = active[0], d = erQsState.dl[k];
-          return '<p style="margin:6px 0">सवाल सूची खुल रही है — ' +
+          return '<p style="margin:6px 0">Question List खुल रही है — ' +
             esc(qsExamTitle(k)) +
             (d.parts > 1
               ? ' · हिस्सा <b class="num">' + d.part + "/" +
@@ -526,7 +526,7 @@
           : (erQsState.declined[erQsState.exam]
               ? erQsState.exam : "");
         if (declinedKey && remain) {
-          return '<p style="margin:6px 0"><b>सवाल सूची नहीं खोली ' +
+          return '<p style="margin:6px 0"><b>Question List नहीं खोली ' +
             "गई</b> — लगभग " + qsFmtSize(remain) +
             " डेटा लगेगा। " + qsEtaText(remain) +
             ' <button type="button" class="btn btn-primary" ' +
@@ -534,7 +534,7 @@
             '">फिर भी खोलो</button></p>';
         }
         if (!remain && exams.length) {
-          return '<p style="margin:6px 0">✓ सवाल सूची तैयार है — ' +
+          return '<p style="margin:6px 0">✓ Question List तैयार है — ' +
             "दोबारा डेटा नहीं लगेगा।</p>";
         }
         if (remain) {
@@ -543,7 +543,7 @@
               ? "<b class=\"num\">" + loaded.length + "/" +
                 exams.length + "</b> परीक्षा की सूची तैयार है। " +
                 "बाकी सूची लगभग " + qsFmtSize(remain) + " की है।"
-              : "इस परीक्षा की सवाल सूची लगभग " +
+              : "इस परीक्षा की Question List लगभग " +
                 qsFmtSize(remain) + " की है।") +
             (qsLowData()
               ? " कम डेटा मोड चालू है — खोलने से पहले पूछा जाएगा।"
@@ -693,7 +693,7 @@
         if (remainBytes >= 262144 && !erQsState.okData.__all &&
             qsLowData()) {
           var msg = "कम डेटा मोड चालू है।\n\nसभी परीक्षाओं की " +
-            "सवाल सूची लगभग " + qsFmtSize(remainBytes) +
+            "Question List लगभग " + qsFmtSize(remainBytes) +
             " की है। " + qsEtaText(remainBytes) +
             "\n\nफिर भी खोलें?";
           if (!window.confirm(msg)) {
@@ -751,7 +751,7 @@
         }
         return qsYrCache[testId];
       }
-      /* खोज से अभ्यास टेस्ट (12 Dec 2026) */
+      /* खोज से Practice Test (12 Dec 2026) */
       var ER_QSPRAC = 1;
       function qsStartPractice(n) {
         var pool = (erQsState.viewHits || []).slice();
@@ -1254,13 +1254,13 @@
             : (erQsState.declined[erQsState.exam]
                 ? erQsState.exam : "");
           if (dk) {
-            return "<p><b>सवाल सूची नहीं खोली गई</b> — कम डेटा " +
+            return "<p><b>Question List नहीं खोली गई</b> — कम डेटा " +
               "मोड में डेटा बचाया गया है।</p>" +
               '<p><button type="button" class="btn btn-primary" ' +
               'data-qs-force="' + esc(dk) +
-              '">सवाल सूची खोलो</button></p>';
+              '">Question List खोलो</button></p>';
           }
-          return "<p>सवाल सूची खुल रही है, थोड़ा इंतज़ार करो…</p>";
+          return "<p>Question List खुल रही है, थोड़ा इंतज़ार करो…</p>";
         }
         var hits = [], seen = {}, perExam = {};
         exams.forEach(function (e) {
@@ -1424,7 +1424,7 @@
           });
           if (!pracBtns.length) pracBtns = [view.length];
           html += '<p style="display:flex;gap:6px;flex-wrap:wrap;' +
-            'align-items:center"><b>इन सवालों से अभ्यास टेस्ट:</b>' +
+            'align-items:center"><b>इन सवालों से Practice Test:</b>' +
             pracBtns.map(function (n) {
               return '<button type="button" class="btn btn-primary" ' +
                 'data-qs-practice="' + n + '">' +
@@ -1622,9 +1622,9 @@
           '<div class="wrap" style="max-width:820px;margin:0 auto;padding:16px">' +
           '<p><button class="btn btn-ghost" type="button" data-qs-back>' +
           "← वापस जाएँ</button></p>" +
-          '<section class="tb-card" aria-label="सवाल खोजो">' +
-          "<h2>सवाल खोजो</h2>" +
-          "<p>सभी परीक्षा या एक परीक्षा चुनो और शब्द लिखो — सभी टेस्टों के " +
+          '<section class="tb-card" aria-label="Search Questions">' +
+          "<h2>Search Questions</h2>" +
+          "<p>सभी परीक्षा या एक परीक्षा चुनो और शब्द लिखो — All Testsों के " +
           "सवालों, उनके विकल्पों और हल के शब्दों में खोज होगी। " +
           "Hindi शब्द लिखो तो " +
           "English वाले सवाल भी मिलेंगे और English शब्द से Hindi वाले भी — " +
@@ -1805,7 +1805,7 @@
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
         return true;
       }
-      /* अध्ययन योजना — कमज़ोर क्षेत्र पहले (11 Dec 2026):
+      /* Study Plan — कमज़ोर क्षेत्र पहले (11 Dec 2026):
          असली attempts की Accuracy से योजना का क्रम तय होता है।
          सिर्फ़ अपना डेटा — दूसरों का कोई आँकड़ा नहीं। */
       var ER_PLAN2 = 1;
@@ -1974,7 +1974,7 @@
           inner = "<p>दोहराव का दिन — नया टेस्ट नहीं। कमज़ोर क्षेत्र देखकर " +
             "उन्हीं का अभ्यास करो।</p>" +
             '<p><button type="button" class="btn btn-primary" data-dash-open>' +
-            "मेरी प्रगति देखो</button></p>";
+            "My Progress देखो</button></p>";
         } else if (!ids.length) {
           inner = "<p>इस दिन के लिए टेस्ट नहीं बचा — हल्का दिन, पुराने " +
             "टेस्ट दोहरा लो।</p>";
@@ -1988,7 +1988,7 @@
             }).join("") +
             (isRev
               ? '<p><button type="button" class="btn btn-ghost" data-dash-open>' +
-                "मेरी प्रगति देखो</button></p>"
+                "My Progress देखो</button></p>"
               : "");
         }
         inner += planDiagRowHtml(p, i, isRev);
@@ -2044,8 +2044,8 @@
             : "<p>टेस्ट देने के बाद कमज़ोर क्षेत्र अपने आप योजना में " +
               "पहले आने लगेगा।</p>";
           weakNote += diagPlanFormNote(erPlanDraft.exam);
-          body = '<section class="tb-card" aria-label="अध्ययन योजना बनाओ">' +
-            "<h2>अध्ययन योजना बनाओ</h2>" +
+          body = '<section class="tb-card" aria-label="Study Plan बनाओ">' +
+            "<h2>Study Plan बनाओ</h2>" +
             "<p>परीक्षा, दिन और रोज़ का समय चुनो — रोज़ का काम तय हो जाएगा। " +
             "हर सातवाँ दिन दोहराव का होगा।</p>" + weakNote +
             '<label style="display:block;margin:14px 0 6px;font-weight:700" ' +
@@ -2091,8 +2091,8 @@
                 return planTestRow(p, m.id, m.isRev);
               }).join("") + "</section>"
             : "";
-          body = '<section class="tb-card" aria-label="मेरी अध्ययन योजना" ' +
-            'style="margin-bottom:16px"><h2>मेरी अध्ययन योजना</h2>' +
+          body = '<section class="tb-card" aria-label="मेरी Study Plan" ' +
+            'style="margin-bottom:16px"><h2>मेरी Study Plan</h2>' +
             "<p><b>" + esc(p.title) + "</b> · " + p.days + " दिन · रोज़ " +
             p.per + " मिनट · " + esc(planFocusLabel(p.focus)) +
             " · आज दिन " + (todayIdx + 1) + "</p>" +
@@ -2100,7 +2100,7 @@
             '<div style="height:10px;border-radius:99px;background:var(--line);' +
             'overflow:hidden;margin:8px 0" role="progressbar" aria-valuenow="' +
             pct + '" aria-valuemin="0" aria-valuemax="100" ' +
-            'aria-label="योजना की प्रगति ' + pct + '%">' +
+            'aria-label="योजना की Progress ' + pct + '%">' +
             '<div style="height:100%;width:' + pct +
             '%;background:var(--accent,#0e7490);border-radius:99px"></div></div>' +
             "<p>" + doneN + " / " + total + " टेस्ट हो गए (" + pct + "%) · " +
@@ -2127,7 +2127,7 @@
       }
 
       /* ===== Speed split 3 (12 Dec 2026): अपना टेस्ट खुद
-         बनाओ, स्तर जाँच, अध्याय-वार पढ़ाई प्रगति — app.js se
+         बनाओ, स्तर जाँच, अध्याय-वार पढ़ाई Progress — app.js se
          yahan aaya, erLoadTools par load hota hai. Homepage
          card ke sahayak (customSubjectList, sylSummary aadi)
          app.js mein hain. ===== */
@@ -2472,7 +2472,7 @@
       function diagHistSave(h) {
         try { localStorage.setItem("erDiag", JSON.stringify(h.slice(0, 30))); } catch (e) {}
       }
-      /* स्तर जाँच -> अध्ययन योजना (12 Dec 2026): जाँच के कमज़ोर
+      /* स्तर जाँच -> Study Plan (12 Dec 2026): जाँच के कमज़ोर
          खंड योजना में रोज़ के अभ्यास बनकर अपने आप जुड़ते हैं। */
       var ER_DIAGPLAN = 1;
       function diagLatest(exam) {
@@ -2632,7 +2632,7 @@
             "अभ्यास योजना से हट गया।");
         return '<p role="status" style="margin-top:12px;padding:10px;' +
           'border:1px solid var(--line);border-radius:8px">' +
-          '✓ <b>अध्ययन योजना अपने आप ताज़ा हो गई।</b> ' +
+          '✓ <b>Study Plan अपने आप ताज़ा हो गई।</b> ' +
           parts.join(" · ") + '</p>';
       }
       function diagRecheckDue(exam) {
@@ -3123,14 +3123,14 @@
           '<p style="display:flex;gap:8px;flex-wrap:wrap">' +
           '<button type="button" class="btn btn-primary" data-diag-plan="' +
           esc(e.exam).replace(/"/g, "&quot;") +
-          '">इससे अध्ययन योजना बनाओ</button>' +
+          '">इससे Study Plan बनाओ</button>' +
           '<button type="button" class="btn btn-ghost" data-diag-open>' +
           'फिर स्तर जाँच करो</button></p>' +
           '</section>';
       }
-      /* अध्याय-वार पढ़ाई प्रगति (11 Dec 2026): हर अध्याय की स्थिति
+      /* अध्याय-वार पढ़ाई Progress (11 Dec 2026): हर अध्याय की स्थिति
          खुद निशान करो — बाकी / चल रहा है / हो गया / दोहराना है।
-         अध्याय वही हैं जो साइट के टेस्टों में सच में हैं; प्रगति
+         अध्याय वही हैं जो साइट के टेस्टों में सच में हैं; Progress
          सिर्फ़ अपने निशानों से बनती है। */
       var ER_SYLLABUS = 1;
       var ER_SYL_STATES = ["बाकी है", "चल रहा है", "हो गया", "दोहराना है"];
@@ -3232,8 +3232,8 @@
           '<div class="wrap" style="max-width:760px;margin:0 auto;padding:16px">' +
           '<p><button class="btn btn-ghost" type="button" data-syl-back>← वापस जाएँ</button></p>' +
           queueHtml +
-          '<section class="tb-card" aria-label="अध्याय-वार पढ़ाई प्रगति">' +
-          '<h2>अध्याय-वार पढ़ाई प्रगति</h2>' +
+          '<section class="tb-card" aria-label="अध्याय-वार पढ़ाई Progress">' +
+          '<h2>अध्याय-वार पढ़ाई Progress</h2>' +
           '<p>कुल <b><span class="num">' + sum.pct + '%</span> हो गया</b> · ' +
           '<span class="num">' + sum.done + ' / ' + sum.total + '</span> अध्याय · ' +
           '<span class="num">' + sum.doing + '</span> चल रहे · ' +
@@ -3289,7 +3289,7 @@
       }
 
       /* ===== Speed split 4 (12 Dec 2026): फ्लैशकार्ड,
-         बुकमार्क ड्रिल, सेक्शन टेस्ट, आज का क्विज़ — app.js
+         बुकमार्क ड्रिल, सेक्शन टेस्ट, Daily Quiz — app.js
          se yahan aaya, erLoadTools par load hota hai.
          Homepage card ke sahayak (dailyQuizHtml,
          bookmarksHtml aadi) app.js mein hain. ===== */
@@ -3583,8 +3583,8 @@
           id: "daily-" + pick.key,
           questions: qs,
           minutes: 10,
-          sections: [{ name: "आज का क्विज़", from: 0, to: qs.length - 1 }],
-          name: "आज का क्विज़ — " + dailyQuizDateLabel(pick.key),
+          sections: [{ name: "Daily Quiz", from: 0, to: qs.length - 1 }],
+          name: "Daily Quiz — " + dailyQuizDateLabel(pick.key),
           en: "Daily Quiz · " + pick.key,
           retryOnly: true,
           dailyKey: pick.key,
@@ -3628,7 +3628,7 @@
           var acts = "";
           if (ex.mock) acts += '<button class="btn btn-primary btn-sm" type="button" data-pyq-mock="' + ex.mock + '" data-pyq-file="' + ex.file + '">Mixed Mock दो</button>';
           if (ex.rep) acts += '<button class="btn btn-primary btn-sm" type="button" data-pyq-mock="' + ex.rep + '" data-pyq-file="' + ex.file + '">Most Repeated दो</button>';
-          acts += '<button class="btn btn-ghost btn-sm" type="button" data-pyq-papers="' + ex.key + '" data-pyq-file="' + ex.file + '">सारे पेपर देखें</button>';
+          acts += '<button class="btn btn-ghost btn-sm" type="button" data-pyq-papers="' + ex.key + '" data-pyq-file="' + ex.file + '">View All Papers</button>';
           return '<div class="pyq-card"><h3>' + esc(ex.title) + '</h3>' +
             '<p class="pyq-meta">' + erFmt(ex.papers) + ' पेपर' + (yrTxt ? ' · ' + yrTxt : '') + ' · ' + esc(ex.qpp) + ' सवाल/पेपर · ' + ex.minutes + ' मिनट · नेगेटिव ' + esc(ex.neg) + '</p>' +
             bars +
@@ -3640,7 +3640,7 @@
         app.innerHTML =
           '<div class="view-in">' +
           '<div class="pyq-top-row"><button class="btn btn-ghost btn-sm" type="button" id="pyq-back">← वापस</button>' +
-          '<button class="btn btn-primary btn-sm" type="button" data-pyq-bank>प्रश्न बैंक देखें</button></div>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-pyq-bank>Question Bank देखें</button></div>' +
           '<h2 class="section-title" style="margin-top:10px;">PYQ Analysis — पिछले प्रश्न-पत्रों का विश्लेषण</h2>' +
           
           '<div class="pyq-sum">' +
@@ -3686,15 +3686,15 @@
         var adhureHtml = "";
         if (adhure.length) {
           adhureHtml =
-            '<section class="resume-section" aria-label="अधूरे टेस्ट">' +
-              '<div class="resume-head"><h2>अधूरे टेस्ट</h2><span class="resume-count num">' + adhure.length + '</span>' +
-              '<p>अधूरा टेस्ट जारी रखें।</p></div>' +
+            '<section class="resume-section" aria-label="Resume Tests">' +
+              '<div class="resume-head"><h2>Resume Tests</h2><span class="resume-count num">' + adhure.length + '</span>' +
+              '<p>Resume Test Resume।</p></div>' +
               '<div class="resume-list">' +
               adhure.map(function (p) {
                 return '<div class="resume-row"><div class="resume-main"><b>' + esc(p.name) + '</b>' +
                   '<span><span class="num">' + p.answered + '/' + p.total + '</span> सवाल, <span class="num">' + fmtTime(p.timeLeft) + '</span> बचा · ' + (p.mode === "practice" ? "Practice mode" : "Exam mode") + '</span></div>' +
                   '<div class="resume-actions">' +
-                    '<button class="btn btn-primary btn-sm" type="button" data-resume="' + p.testId + '">जारी रखें</button>' +
+                    '<button class="btn btn-primary btn-sm" type="button" data-resume="' + p.testId + '">Resume</button>' +
                     '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + p.testId + '">नए सिरे से शुरू करें</button>' +
                   '</div></div>';
               }).join("") +
@@ -3740,8 +3740,8 @@
         }).join("");
         app.innerHTML = '<div class="view-in"><h2 class="section-title">Attempted Tests</h2>' +
           '<p class="section-sub">दिए गए टेस्ट (सबसे नया सबसे ऊपर)।</p>' +
-          '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-dash-open>मेरी प्रगति देखो</button>' +
-          '<button class="btn btn-ghost" type="button" data-plan-open>अध्ययन योजना</button></p>' +
+          '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-dash-open>My Progress देखो</button>' +
+          '<button class="btn btn-ghost" type="button" data-plan-open>Study Plan</button></p>' +
           adhureHtml + rows + '</div>';
         app.querySelectorAll("[data-att-reattempt]").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -3956,7 +3956,7 @@
             '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">' +
               '<button class="cyan-btn" id="btn-solutions2" type="button">Solutions</button>' +
               '<button class="outline-cyan-btn" id="btn-retry" type="button">Reattempt</button>' +
-              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">गलत सवाल फिर से <span class="num">(' + r.wrong + ')</span></button>' : '') + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
+              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
               '<button class="outline-cyan-btn" id="btn-attempted" type="button">Attempted Tests</button>' +
             '</div>' +
           '</section>' +
@@ -4303,7 +4303,7 @@
 
         var solMatch = solMatchList();
         var solMatchPos = solMatch.indexOf(i) + 1;
-        var solFilterLabel = { correct: "सही", incorrect: "गलत", unattempted: "छूटे", saved: "Saved", rough: (lang === "en" || window.erUiLangPref === "en") ? "Rough Work" : "रफ काम वाले" }[solState.filter] || "";
+        var solFilterLabel = { correct: "सही", incorrect: "गलत", unattempted: "छूटे", saved: "Saved", rough: (lang === "en" || window.erUiLangPref === "en") ? "Rough Work" : "Rough Work वाले" }[solState.filter] || "";
         var solFilterPill = "";
         if (solState.filter !== "all" && solFilterLabel) {
           solFilterPill = '<span class="meta-pill">फ़िल्टर: ' + solFilterLabel + ' · <span class="num">' + (solMatchPos > 0 ? solMatchPos + " / " + solMatch.length : solMatch.length + " सवाल") + '</span></span> ';
@@ -4420,7 +4420,7 @@
                   '<option>सवाल में गलती है</option><option>सही उत्तर गलत लग रहा है</option>' +
                   '<option>हल (Solution) समझ नहीं आया</option><option>आकृति / तालिका नहीं दिख रही</option><option>विकल्प टूटा या दोहरा है</option><option>अन्य</option>' +
                 '</select>' +
-                '<p style="color:var(--muted);font-weight:600;font-size:14px;">यह नोट आपकी संदेह सूची में रहेगा (प्रगति और दोहराव में) — कहीं भेजा नहीं जाएगा, सूची copy करके खुद भेज सकते हो।</p>' +
+                '<p style="color:var(--muted);font-weight:600;font-size:14px;">यह नोट आपकी Doubt List में रहेगा (Progress और दोहराव में) — कहीं भेजा नहीं जाएगा, सूची copy करके खुद भेज सकते हो।</p>' +
                 '<div class="modal-actions">' +
                   '<button class="outline-cyan-btn" id="report-cancel" type="button">Close</button>' +
                   '<button class="cyan-btn" id="report-save" type="button">नोट करें</button>' +
@@ -4761,7 +4761,7 @@
         var last = blocks[blocks.length - 1];
         if (last.net >= best.net && last.net > 0 && blocks.length > 2)
           lines.push("अंत सबसे मज़बूत रहा — यही लय पूरे पेपर में रखनी है।");
-        return '<section class="tb-card"><h2>अंक की प्रगति — हर ' +
+        return '<section class="tb-card"><h2>अंक की Progress — हर ' +
           '<span class="num">' + bs + "</span> सवाल पर जमा अंक</h2>" + rows +
           '<p class="yct-note">' + lines.join("<br>") +
           " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
@@ -5269,7 +5269,7 @@
         var steps = [];
         if (wrong > 0) steps.push({
           txt: "<b class=\"num\">" + wrong + "</b> गलत सवालों के हल पढ़ें, फिर वही सवाल दोबारा करें — गलती दोहराने से ही छूटती है।",
-          btn: "गलत सवाल फिर से", act: "wrong" });
+          btn: "Mistake Practice", act: "wrong" });
         if (skipped > 0) steps.push({
           txt: "<b class=\"num\">" + skipped + "</b> छूटे सवाल बिना समय-दबाव के करें — पता चलेगा कि जानकारी नहीं थी या समय कम पड़ा।",
           btn: "छूटे सवाल फिर से", act: "skipped" });
@@ -6166,9 +6166,9 @@
           ? r.roughDraw[i] : [];
         if (!txt && !strokes.length) return "";
         return '<section class="sol-rough" aria-label="' +
-          (en ? "My rough work" : "मेरा रफ काम") + '">' +
+          (en ? "My rough work" : "मेरा Rough Work") + '">' +
           '<h3 class="sol-rough-head">✏️ ' +
-          (en ? "My Rough Work" : "मेरा रफ काम") + '</h3>' +
+          (en ? "My Rough Work" : "मेरा Rough Work") + '</h3>' +
           '<p class="sol-rough-note">' + (en
             ? "Compare it with the solution above — where did your working differ?"
             : "ऊपर के हल से मिलाकर देखें — आपका हिसाब कहाँ अलग हुआ?") + '</p>' +

@@ -289,7 +289,7 @@
           if (!slot) return;
           slot.outerHTML = erStudyHtml([
             ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + dailyQuizHtml()],
-            ["er-study-progress", "प्रगति और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml()],
+            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml()],
             ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
           ]);
           /* khoj/filter laga ho to naya section bhi usi niyam se
@@ -358,7 +358,7 @@
         });
       }
 
-      /* Speed split 2 (12 Dec 2026): मेरी प्रगति (dashboard), अध्ययन
+      /* Speed split 2 (12 Dec 2026): My Progress (dashboard), अध्ययन
          योजना (plan), सवाल खोज (qsearch) aur प्रश्न-पत्र प्रिंट ka
          poora code ab assets/tools-ui.js mein hai — pehli baar inmein
          se koi page khulne par hi load hota hai, pehla page halka
@@ -2049,11 +2049,11 @@
         return {};
       }
 
-      /* अभ्यास केंद्र (12 Dec 2026): homepage ke 10 abhyaas card
+      /* Practice Centre (12 Dec 2026): homepage ke 10 abhyaas card
          ek hi section ki tile mein. Tile wahi purane data-*-open
          handler se wahi abhyaas page kholti hai; sthiti sirf
          user ke apne local data se hai, nakli data NAHI. */
-      /* मेरी पढ़ाई (12 Dec 2026): homepage card 3 samoohon mein.
+      /* My Study (12 Dec 2026): homepage card 3 samoohon mein.
          Jo samooh khaali ho (naye user ke paas pragati/galti/
          bookmark nahi) woh samooh aur uska chip dono nahi dikhte —
          khaali heading ya bekaar button nahi. */
@@ -2710,8 +2710,8 @@
           document.getElementById("bell-menu").innerHTML =
             '<p class="menu-label">नोटिफ़िकेशन</p>' +
             (n
-              ? '<p class="menu-note">आपके <b>' + n + ' अधूरे टेस्ट</b> जारी रखने के लिए तैयार हैं।</p>' +
-                '<button class="menu-item" type="button" id="bell-resume"><span>अधूरे टेस्ट देखें</span></button>'
+              ? '<p class="menu-note">आपके <b>' + n + ' Resume Tests</b> जारी रखने के लिए तैयार हैं।</p>' +
+                '<button class="menu-item" type="button" id="bell-resume"><span>Resume Tests देखें</span></button>'
               : '<p class="menu-note">कोई नया नोटिफ़िकेशन नहीं है।</p>') +
             '<p class="menu-note">कुल <b>' + CATEGORIES.length + ' टेस्ट</b> · <b>' + totalQuestions() + ' सवाल</b> — सभी बिल्कुल मुफ़्त (FREE)।</p>';
           var rb = document.getElementById("bell-resume");
@@ -2935,7 +2935,7 @@
       }
 
       /* Resume/Fresh/Pause ke saare click ek hi jagah se — home ke
-         card, series row, अधूरे टेस्ट aur pause modal, sab par
+         card, series row, Resume Tests aur pause modal, sab par
          hamesha kaam kare, chahe page kitni baar re-render ho.
          Tap par button turant "खुल रहा है…" dikhata hai, phir
          test khulta hai, taaki dheere phone par bhi tap ka asar
@@ -3175,12 +3175,12 @@
          bhi tabhi dikhta hai jab drill asal mein ban sake. */
 
       /* Result screen par bookmark drill: is paper ke bookmark kiye
-         sawal dobara — "गलत सवाल फिर से" ke bagal me shortcut. Drill
+         sawal dobara — "Mistake Practice" ke bagal me shortcut. Drill
          wahi hai jo Home ke "Mere Bookmark" card se chalti hai
          (retryOnly — history me nahi jati). __srcId se drill ke result
          par bhi asal paper ki ginti milti hai. 0 bookmark ho to button
          dikhta hi nahi. */
-      /* आज का क्विज़: रोज़ 10 सवाल, 10 मिनट — तारीख से तय सेट, हर दिन
+      /* Daily Quiz: रोज़ 10 सवाल, 10 मिनट — तारीख से तय सेट, हर दिन
          नया; वही तारीख सबके लिए वही सवाल। सवाल असली पेपर्स से, इसी पेज
          के पेपरों में से एक पेपर (seeded) से चुने जाते हैं; सिर्फ़
          verified जवाब वाले सवाल (del/unv बाहर)। Practice-mode drill
@@ -3249,7 +3249,7 @@
       }
       var recordMistakesStub = recordMistakes;
       function mistCounts() { return { total: 0, due: 0, map: {} }; }
-      /* मेरी संदेह सूची (12 Dec 2026): Report से नोट किए सवाल पहले
+      /* My Doubt List (12 Dec 2026): Report से नोट किए सवाल पहले
          सिर्फ़ attempt/progress के अंदर बंद रहते थे — कहीं दिखते
          नहीं थे, copy भी नहीं होते थे। अब सारी रिपोर्ट एक सूची
          में: टेस्ट, प्रश्न, कारण; सवाल खोलो, सूची copy करो,
@@ -3332,7 +3332,7 @@
          attempts se — dusro ka data nahi. */
 
       /* Speed split 4 (12 Dec 2026): फ्लैशकार्ड, बुकमार्क
-         ड्रिल, सेक्शन टेस्ट aur आज का क्विज़ ka bhaari code ab
+         ड्रिल, सेक्शन टेस्ट aur Daily Quiz ka bhaari code ab
          assets/tools-ui.js mein hai — pehli baar inmein se koi
          shuru hone par hi load hota hai, pehla page halka
          khulta hai. Naya sudhaar usi file mein karo. Neeche
@@ -3375,7 +3375,7 @@
          dikhta, koi andaza/ausat nahi. */
 
       /* Speed split 3 (12 Dec 2026): अपना टेस्ट खुद बनाओ,
-         स्तर जाँच aur अध्याय-वार पढ़ाई प्रगति ka poora code ab
+         स्तर जाँच aur अध्याय-वार पढ़ाई Progress ka poora code ab
          assets/tools-ui.js mein hai — pehli baar inmein se koi
          page khulne par hi load hota hai, pehla page halka
          khulta hai. Naya sudhaar usi file mein karo. Neeche

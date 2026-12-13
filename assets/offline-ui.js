@@ -689,7 +689,7 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
         });
       }
       function estimateText(r) {
-        if (!r.left) return "सभी टेस्ट सहेजे हैं ✓";
+        if (!r.left) return "All Tests सहेजे हैं ✓";
         var t = "अनुमानित आकार: लगभग " + fmt(r.bytes) +
           " (" + r.left + " टेस्ट" +
           (r.files && r.files !== r.left

@@ -535,7 +535,7 @@
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-pause" type="button">' + TB_ICONS.pause + 'Pause</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.marked[i] ? ' is-on' : '') + '" id="btn-mark" type="button">' + TB_ICONS.flag + (s.marked[i] ? 'Marked for Review' : 'Mark for Review') + '</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn' + (_bkOn ? ' is-on' : '') + '" id="btn-bookmark" type="button">' + TB_ICONS.bookmark + (_bkOn ? 'Bookmark ✓' : 'Bookmark') + '</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn' + (roughHas(s, i) ? ' is-on' : '') + '" id="btn-rough" type="button" aria-expanded="' + (!!s.roughOpen) + '" title="इस सवाल के लिए रफ काम — लिखें या बनाएँ">✏️ Rough Work' + (roughHas(s, i) ? ' ✓' : '') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (roughHas(s, i) ? ' is-on' : '') + '" id="btn-rough" type="button" aria-expanded="' + (!!s.roughOpen) + '" title="इस सवाल के लिए Rough Work — लिखें या बनाएँ">✏️ Rough Work' + (roughHas(s, i) ? ' ✓' : '') + '</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.calcOpen ? ' is-on' : '') + '" id="btn-calc" type="button" aria-expanded="' + (!!s.calcOpen) + '" title="अभ्यास के लिए कैलकुलेटर">🧮 Calculator</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' is-on' : '') + '" id="btn-highlight" type="button" title="Select करके दबाएँ — highlight होगा।">🖍️ Highlight' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' ✓' + s.hl[i].length : '') + '</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak" type="button" aria-pressed="false" title="सवाल, विकल्प और हल आवाज़ में सुनें">🔊 Listen</button>') +
@@ -576,7 +576,7 @@
           '<div class="player-main">' +
             '<section class="q-area">' + leftHtml + '</section>' +
             '<aside class="palette-rail" aria-label="Question palette">' +
-              '<div class="palette-head"><span>SECTION: ' + esc(erSecDisplayName(getSections(t)[sectionIndexOf(t, i)].name)) + '</span>' +'<button class="pal-dots" type="button" data-pal-dots aria-label="Side panel chhupayein / Hide side panel" title="Panel chhupayein">⋮</button><button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
+              '<div class="palette-head"><span>SECTION: ' + esc(erSecDisplayName(getSections(t)[sectionIndexOf(t, i)].name)) + '</span>' +'<button class="pal-dots" type="button" data-pal-dots aria-label="Side panel chhupayein / Hide side panel" title="Panel chhupayein">⋮</button><button class="pal-close" type="button" data-pal-close aria-label="Question List बंद करें">✕</button></div>' +
               '<div class="palette-body">' +
                 '<div class="legend-grid">' +
                   legendItem("answered") + legendItem("marked") +
@@ -667,7 +667,7 @@
                   '<option>सवाल में गलती है</option><option>सही उत्तर गलत लग रहा है</option>' +
                   '<option>हल (Solution) समझ नहीं आया</option><option>आकृति / तालिका नहीं दिख रही</option><option>विकल्प टूटा या दोहरा है</option><option>अन्य</option>' +
                 '</select>' +
-                '<p style="color:var(--muted);font-weight:600;font-size:14px;">यह नोट आपकी संदेह सूची में रहेगा (प्रगति और दोहराव में) — कहीं भेजा नहीं जाएगा, सूची copy करके खुद भेज सकते हो।</p>' +
+                '<p style="color:var(--muted);font-weight:600;font-size:14px;">यह नोट आपकी Doubt List में रहेगा (Progress और दोहराव में) — कहीं भेजा नहीं जाएगा, सूची copy करके खुद भेज सकते हो।</p>' +
                 '<div class="modal-actions">' +
                   '<button class="outline-cyan-btn" id="test-report-cancel" type="button">Close</button>' +
                   '<button class="cyan-btn" id="test-report-save" type="button">नोट करें</button>' +
@@ -1094,7 +1094,7 @@
               '<button class="cyan-btn" id="btn-analysis" type="button">Analysis</button>' +
               '<button class="outline-cyan-btn" id="btn-solutions" type="button">Solutions</button>' +
               '<button class="outline-cyan-btn" id="btn-retry" type="button">Reattempt</button>' +
-              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">गलत सवाल फिर से <span class="num">(' + r.wrong + ')</span></button>' : '') + mistResultNoteHtml(r) + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
+              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + mistResultNoteHtml(r) + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
               '<button class="outline-cyan-btn" id="btn-to-home" type="button">टेस्ट सूची</button>' +
             '</div>' +
           '</section>' +
@@ -1205,7 +1205,7 @@
           }
           if (!chLabel) chLabel = chapter;
         }
-        var crumb = '<div class="crumb"><button type="button" data-pyq-bank-nav="">प्रश्न बैंक</button>';
+        var crumb = '<div class="crumb"><button type="button" data-pyq-bank-nav="">Question Bank</button>';
         if (ex) crumb += '<span class="sep">›</span><button type="button" data-pyq-bank-nav="' + ex.key + (year ? '||' + year : '') + '">' + esc(ex.title) + '</button>';
         if (subject) crumb += '<span class="sep">›</span><button type="button" data-pyq-bank-nav="' + ex.key + '|' + subject + (year ? '|' + year : '') + '">' + esc(subName) + '</button>';
         if (chapter) crumb += '<span class="sep">›</span><span aria-current="true">' + esc(chLabel) + '</span>';
@@ -1324,8 +1324,8 @@
         app.innerHTML =
           '<div class="view-in">' +
           '<div class="pyq-top-row"><button class="btn btn-ghost btn-sm" type="button" id="pyq-bank-back">← वापस</button>' +
-          '<button class="btn btn-primary btn-sm" type="button" data-pyq-analysis>एनालिसिस देखें</button></div>' +
-          '<h2 class="section-title" style="margin-top:10px;">प्रश्न बैंक — पिछले साल के पेपर</h2>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-pyq-analysis>View Analysis</button></div>' +
+          '<h2 class="section-title" style="margin-top:10px;">Question Bank — पिछले साल के पेपर</h2>' +
           '<p class="section-sub">Analysis में आँकड़े हैं; यहाँ सवालों तक पहुँचो — परीक्षा → विषय → पेपर चुनो। पेपर खोलने पर टेस्ट Google लॉगिन के बाद खुलेगा। सवाल-दर-सवाल टॉपिक गिनती बैंक में नहीं है।</p>' +
           crumb + body + '</div>';
         document.getElementById("pyq-bank-back").addEventListener("click", function () { renderHome(); });
@@ -1402,7 +1402,7 @@
         return '<div class="rough-box" id="rough-box">' +
           '<div class="rough-head"><span class="rough-title">✏️ Rough Work — सवाल ' +
             (i + 1) + '</span>' +
-            '<span class="rough-tabs" role="tablist" aria-label="रफ काम का तरीका">' +
+            '<span class="rough-tabs" role="tablist" aria-label="Rough Work का तरीका">' +
               '<button class="rough-tab' + (tab === "text" ? ' is-on' : '') +
                 '" type="button" role="tab" data-rough-tab="text" aria-selected="' +
                 (tab === "text") + '">✍️ लिखें</button>' +
@@ -1413,9 +1413,9 @@
             '</span></div>' +
           '<div class="rough-pane" id="rough-pane-text"' +
             (tab === "text" ? '' : ' hidden') + '>' +
-            '<label for="rough-text" class="rough-sr">रफ काम — सवाल ' + (i + 1) + '</label>' +
-            '<textarea id="rough-text" maxlength="4000" placeholder="यहाँ रफ काम लिखें… जैसे: 25 × 4 = 100"></textarea>' +
-            '<button class="rough-clear" id="rough-clear" type="button">रफ काम साफ़ करें</button>' +
+            '<label for="rough-text" class="rough-sr">Rough Work — सवाल ' + (i + 1) + '</label>' +
+            '<textarea id="rough-text" maxlength="4000" placeholder="यहाँ Rough Work लिखें… जैसे: 25 × 4 = 100"></textarea>' +
+            '<button class="rough-clear" id="rough-clear" type="button">Rough Work साफ़ करें</button>' +
           '</div>' +
           '<div class="rough-pane" id="rough-pane-draw"' +
             (tab === "draw" ? '' : ' hidden') + '>' +

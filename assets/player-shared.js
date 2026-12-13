@@ -1155,7 +1155,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         startTimer();
       }
       /* paused modal ka 'Tests' button — progress save karke test
-         list (home) par wapas; test अधूरे टेस्ट se resume hoga */
+         list (home) par wapas; test Resume Tests se resume hoga */
       function exitPausedToTests() {
         if (!session) return;
         saveProgress();

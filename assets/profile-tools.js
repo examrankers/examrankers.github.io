@@ -163,7 +163,7 @@
       function erBackupSave() {
         var pack = erBackupCollect();
         if (!pack.count) {
-          erBackupStatus("अभी सहेजने के लिए कोई प्रगति नहीं है — पहले एक टेस्ट दें, फिर प्रति सहेजें।");
+          erBackupStatus("अभी सहेजने के लिए कोई Progress नहीं है — पहले एक टेस्ट दें, फिर प्रति सहेजें।");
           return false;
         }
         try {
@@ -183,7 +183,7 @@
           erBackupStatus("प्रति सहेजी नहीं जा सकी — फिर से कोशिश करें।");
           return false;
         }
-        erBackupStatus("प्रति सहेजी गई ✓ फ़ाइल को सुरक्षित जगह रखें — दूसरे फ़ोन/लैपटॉप पर यही फ़ाइल चुनकर प्रगति वापस मिल जाएगी।");
+        erBackupStatus("प्रति सहेजी गई ✓ फ़ाइल को सुरक्षित जगह रखें — दूसरे फ़ोन/लैपटॉप पर यही फ़ाइल चुनकर Progress वापस मिल जाएगी।");
         return true;
       }
       function erBackupApply(text) {
@@ -193,7 +193,7 @@
             pack.kind !== "progress-backup" ||
             !pack.data || typeof pack.data !== "object" ||
             Array.isArray(pack.data)) {
-          erBackupStatus("यह ExamRankers की प्रगति-प्रति वाली फ़ाइल नहीं लगी — कुछ नहीं बदला। सही फ़ाइल चुनकर फिर कोशिश करें।");
+          erBackupStatus("यह ExamRankers की Progress-प्रति वाली फ़ाइल नहीं लगी — कुछ नहीं बदला। सही फ़ाइल चुनकर फिर कोशिश करें।");
           return false;
         }
         var clean = {}, n = 0;
@@ -207,17 +207,17 @@
           clean[k] = v; n++;
         }
         if (!n) {
-          erBackupStatus("इस प्रति में कोई प्रगति नहीं मिली — कुछ नहीं बदला।");
+          erBackupStatus("इस प्रति में कोई Progress नहीं मिली — कुछ नहीं बदला।");
           return false;
         }
         var when = pack.savedAt ? String(pack.savedAt).slice(0, 10) : "";
         var ok = true;
         try {
           ok = window.confirm("सहेजी प्रति" + (when ? " (" + when + ")" : "") +
-            " से प्रगति वापस लाएँ?\n\nइस ब्राउज़र की मौजूदा प्रगति उस प्रति से बदल जाएगी।");
+            " से Progress वापस लाएँ?\n\nइस ब्राउज़र की मौजूदा Progress उस प्रति से बदल जाएगी।");
         } catch (e) { ok = true; }
         if (!ok) {
-          erBackupStatus("वापस लाना रद्द किया — मौजूदा प्रगति वैसी की वैसी है।");
+          erBackupStatus("वापस लाना रद्द किया — मौजूदा Progress वैसी की वैसी है।");
           return false;
         }
         ER_PERSONAL_KEYS.forEach(function (key) {
@@ -234,13 +234,13 @@
         try { window.dispatchEvent(new Event("er-lang-pref-check")); } catch (e) {}
         try { closeDropdowns(); } catch (e) {}
         try { renderHome(); } catch (e) {}
-        erBackupStatus("प्रगति वापस आ गई ✓");
+        erBackupStatus("Progress वापस आ गई ✓");
         return true;
       }
       function erBackupLoadFile(file) {
         if (!file) return;
         if (file.size > 5000000) {
-          erBackupStatus("फ़ाइल बहुत बड़ी है — यह प्रगति-प्रति नहीं लगी, कुछ नहीं बदला।");
+          erBackupStatus("फ़ाइल बहुत बड़ी है — यह Progress-प्रति नहीं लगी, कुछ नहीं बदला।");
           return;
         }
         var reader = new FileReader();

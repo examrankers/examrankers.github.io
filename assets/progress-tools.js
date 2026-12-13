@@ -156,7 +156,7 @@
       }
       function reportsCopyText() {
         var list = reportsList();
-        var lines = ["ExamRankers — मेरी संदेह सूची (" + list.length + " सवाल)"];
+        var lines = ["ExamRankers — My Doubt List (" + list.length + " सवाल)"];
         list.forEach(function (e, n) {
           lines.push((n + 1) + ". " + e.name + " — प्रश्न " + (e.qi + 1) +
             " — कारण: " + e.reason + " [" + e.testId + "]");
