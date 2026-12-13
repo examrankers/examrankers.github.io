@@ -276,7 +276,11 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
    isliye logout par stash, wahi account login par wapas, dusra
    account fresh (Hindi) dekhta hai. Sawal/solution ki samagri nahi
    badalti — woh pehle se dono language mein hai; English interface
-   par test ke sawalon ki default bhasha English ho jati hai. */
+   par test ke sawalon ki default bhasha English ho jati hai.
+   Bhaari hissa (13 Dec 2026) assets/lang-ui.js mein hai: English
+   apply, login/logout watcher aur pehli-baar language chunav —
+   English pref par turant, pehli baar 700ms par, warna idle samay
+   mein load hota hai. Switch button ka stub yahin rehta hai. */
 (function () {
   var KEY = "erUiLang";
   function pref() {
@@ -284,21 +288,21 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     catch (e) { return "hi"; }
   }
   window.erUiLangPref = pref();
-  var queue = null;
-  function loadDict(cb) {
-    if (window.ER_I18N_EN) { cb(); return; }
-    if (queue) { queue.push(cb); return; }
-    queue = [cb];
+  var loading = null;
+  function loadLang(cb) {
+    if (window.__erLangUi) { if (cb) cb(); return; }
+    if (loading) { if (cb) loading.push(cb); return; }
+    loading = cb ? [cb] : [];
     var s = document.createElement("script");
-    s.src = "assets/i18n-en.js";
-    s.async = true;
+    s.src = "assets/lang-ui.js"; s.async = true;
     s.onload = function () {
-      var q = queue; queue = null;
+      var q = loading; loading = null;
       q.forEach(function (f) { f(); });
     };
-    s.onerror = function () { queue = null; };
+    s.onerror = function () { loading = null; };
     document.head.appendChild(s);
   }
+  window.__erLoadLangUi = loadLang;
   function paint() {
     var p = pref();
     document.querySelectorAll("#er-ui-lang button").forEach(function (b) {
@@ -307,30 +311,17 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
-  function setInstrLangEn() {
-    ["instr-lang", "instr-lang-top", "instr-lang-declare"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el && !el.disabled && el.value !== "en") {
-        el.value = "en";
-        el.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    });
-  }
-  function applyEn() {
-    document.documentElement.lang = "en";
-    loadDict(function () {
-      if (window.erI18nApply) window.erI18nApply();
-      setInstrLangEn();
-    });
-  }
+  window.__erLangPaint = paint;
   function setLang(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     window.erUiLangPref = v;
-    last = v;
     paint();
-    if (v === "en") applyEn();
+    if (v === "en") loadLang(function () {
+      if (window.__erLangApplyEn) window.__erLangApplyEn();
+    });
     else location.reload();
   }
+  window.__erSetUiLang = setLang;
   function build() {
     if (document.getElementById("er-ui-lang")) { paint(); return; }
     var host = document.querySelector(".top-icons");
@@ -350,77 +341,53 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     });
     paint();
   }
-  /* login/logout par pref bahar se badle to interface bhi badle */
-  var last = pref();
-  setInterval(function () {
-    var p = pref();
-    if (p !== last) {
-      last = p;
-      window.erUiLangPref = p;
-      paint();
-      if (p === "en") applyEn();
-      else location.reload();
-    }
-  }, 1200);
-  /* pehli baar aane par chhota language chunav — ek tap mein band,
-     dobara pareshan nahi karta; band karne par default Hindi */
-  function maybeAsk() {
+  function firstVisit() {
     try {
-      if (localStorage.getItem(KEY) || localStorage.getItem("erUiLangAsked"))
-        return;
-    } catch (e) { return; }
-    if (document.getElementById("er-lang-ask")) return;
-    var box = document.createElement("div");
-    box.className = "er-lang-ask";
-    box.id = "er-lang-ask";
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", "भाषा चुनें / Choose your language");
-    box.innerHTML = '<button type="button" class="x" aria-label="बंद करें / Close">✕</button>' +
-      '<p>भाषा चुनें / Choose your language</p>' +
-      '<div class="row"><button type="button" data-ask-lang="hi">हिंदी</button>' +
-      '<button type="button" data-ask-lang="en">English</button></div>';
-    document.body.appendChild(box);
-    function done() {
-      try { localStorage.setItem("erUiLangAsked", "1"); } catch (e) {}
-      box.remove();
-    }
-    box.querySelector(".x").addEventListener("click", done);
-    box.querySelectorAll("[data-ask-lang]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var v = btn.getAttribute("data-ask-lang");
-        done();
-        if (v === "en") setLang("en");
-        else {
-          try { localStorage.setItem(KEY, "hi"); } catch (e) {}
-          window.erUiLangPref = "hi"; last = "hi"; paint();
-        }
-      });
+      return !localStorage.getItem(KEY) &&
+        !localStorage.getItem("erUiLangAsked");
+    } catch (e) { return false; }
+  }
+  function start() {
+    build();
+    if (pref() === "en") loadLang(function () {
+      if (window.__erLangApplyEn) window.__erLangApplyEn();
     });
+    else if (firstVisit()) setTimeout(function () { loadLang(); }, 700);
+    else if (window.requestIdleCallback)
+      requestIdleCallback(function () { loadLang(); }, { timeout: 2500 });
+    else setTimeout(function () { loadLang(); }, 1200);
   }
   if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", function () {
-      build(); setTimeout(maybeAsk, 700);
-    });
-  else { build(); setTimeout(maybeAsk, 700); }
-  if (pref() === "en") applyEn();
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
-/* er-img-zoom: figure par tap/click se badi image */
-(function(){if(window.__erImgZoom)return;window.__erImgZoom=1;
-document.addEventListener("click",function(e){var t=e.target;
-if(!t||!t.classList||!(t.classList.contains("q-fig")||t.classList.contains("opt-img")))return;
-e.preventDefault();e.stopPropagation();
-var o=document.createElement("div");o.className="er-img-zoom";
-o.setAttribute("role","dialog");o.setAttribute("aria-label",t.alt||"आकृति");
-var im=document.createElement("img");im.src=t.currentSrc||t.src;im.alt=t.alt||"";
-var b=document.createElement("button");b.type="button";
-b.className="er-img-zoom-close";b.textContent="✕";
-b.setAttribute("aria-label","बंद करो");
-o.appendChild(im);o.appendChild(b);
-function close(){o.remove();document.removeEventListener("keydown",kd);}
-function kd(ev){if(ev.key==="Escape")close();}
-o.addEventListener("click",close);
-document.addEventListener("keydown",kd);
-document.body.appendChild(o);},true);})();
+/* Figure zoom lazy (13 Dec 2026): badi image ka poora code
+   assets/img-zoom.js mein hai aur sirf pehli figure click par
+   load hota hai — bina figure wale page use download/parse
+   nahi karte. Loader pehli click rok kar yaad rakhta hai aur
+   load hote hi wahi click dobara chala deta hai, isliye pehli
+   baar bhi figure badi khulti hai aur option galti se nahi
+   chunta. */
+(function () {
+  if (window.__erZoomLoader || window.__erImgZoom) return;
+  window.__erZoomLoader = 1;
+  var loading = false;
+  document.addEventListener("click", function (e) {
+    if (window.__erImgZoom) return;
+    var t = e.target;
+    if (!t || !t.classList ||
+        !(t.classList.contains("q-fig") ||
+          t.classList.contains("opt-img"))) return;
+    e.preventDefault(); e.stopPropagation();
+    window.__erZoomSeed = t;
+    if (loading) return;
+    loading = true;
+    var s = document.createElement("script");
+    s.src = "assets/img-zoom.js";
+    s.onerror = function () { loading = false; };
+    document.head.appendChild(s);
+  }, true);
+})();
 
 /* Keyboard lazy (13 Dec 2026): shortcut madad ka poora code
    assets/keyboard.js mein hai aur sirf pehli shortcut kunji
