@@ -1840,6 +1840,223 @@
         erIdiomRefresh();
       }
 
+      /* Paryaayvaachi-Vilom kendra (13 Dec 2026): SSC GD Hindi
+         mein paryaayvaachi 2-4 aur vilom 1-2 sawal har shift
+         (research: SSC GD Hindi weightage, kai sources) —
+         60 maanak shabd 4 samoohon mein + chhipaakar abhyaas
+         (streak, best erSynBest mein). Kisi site se copy nahi.
+         English mode mein angrezi shabd + arth/vilom, Hindi
+         leak nahi. */
+      var ER_SYN_TABS = [
+        ["syn1", "पर्यायवाची · प्रकृति", "Synonyms · Nature", "syn"],
+        ["syn2", "पर्यायवाची · सामान्य", "Synonyms · General", "syn"],
+        ["ant1", "विलोम · 1", "Antonyms · 1", "ant"],
+        ["ant2", "विलोम · 2", "Antonyms · 2", "ant"]
+      ];
+      var ER_SYN = {
+        syn1: [
+          ["सूर्य", "Sun", "रवि", "Star at the centre of our system"],
+          ["चंद्रमा", "Moon", "शशि", "Earth's natural satellite"],
+          ["कमल", "Lotus", "सरोज", "Pink flower that grows in ponds"],
+          ["समुद्र", "Ocean", "सागर", "Vast body of salt water"],
+          ["नदी", "River", "सरिता", "Natural stream flowing to the sea"],
+          ["पर्वत", "Mountain", "गिरि", "Very high landform"],
+          ["वन", "Forest", "कानन", "Large area full of trees"],
+          ["वायु", "Wind", "समीर", "Moving air"],
+          ["अग्नि", "Fire", "अनल", "Flames that give heat and light"],
+          ["जल", "Water", "नीर", "Liquid we drink"],
+          ["पृथ्वी", "Earth", "धरा", "Planet we live on"],
+          ["आकाश", "Sky", "गगन", "Space above the earth"],
+          ["बादल", "Cloud", "मेघ", "Mass of water vapour in the sky"],
+          ["बिजली", "Lightning", "विद्युत", "Flash of light in a storm"],
+          ["वृक्ष", "Tree", "तरु", "Tall plant with a trunk"]
+        ],
+        syn2: [
+          ["राजा", "King", "नरेश", "Male ruler of a kingdom"],
+          ["मित्र", "Friend", "सखा", "Person one likes and trusts"],
+          ["शत्रु", "Enemy", "रिपु", "Person who opposes or harms"],
+          ["घर", "Home", "गृह", "Place where one lives"],
+          ["विद्यालय", "School", "पाठशाला", "Place where children study"],
+          ["शिक्षक", "Teacher", "गुरु", "Person who teaches"],
+          ["विद्यार्थी", "Student", "छात्र", "Person who studies"],
+          ["धन", "Wealth", "संपत्ति", "Money and valuable property"],
+          ["सोना", "Gold", "स्वर्ण", "Precious yellow metal"],
+          ["चाँदी", "Silver", "रजत", "Precious white metal"],
+          ["आँख", "Eye", "नेत्र", "Organ used for seeing"],
+          ["हाथ", "Hand", "कर", "Part at the end of the arm"],
+          ["सिर", "Head", "मस्तक", "Top part of the body"],
+          ["शरीर", "Body", "काया", "Whole physical form of a person"],
+          ["मन", "Mind", "चित्त", "Part that thinks and feels"]
+        ],
+        ant1: [
+          ["दिन", "Day", "रात", "Night"],
+          ["सुख", "Happiness", "दुःख", "Sorrow"],
+          ["लाभ", "Profit", "हानि", "Loss"],
+          ["जय", "Victory", "पराजय", "Defeat"],
+          ["आदि", "Beginning", "अंत", "End"],
+          ["उदय", "Rise", "अस्त", "Set"],
+          ["उत्थान", "Uplift", "पतन", "Fall"],
+          ["आस्तिक", "Believer", "नास्तिक", "Non-believer"],
+          ["साकार", "With form", "निराकार", "Formless"],
+          ["सगुण", "With qualities", "निर्गुण", "Without qualities"],
+          ["उपकार", "Favour", "अपकार", "Harm"],
+          ["स्वतंत्र", "Independent", "परतंत्र", "Dependent"],
+          ["स्वाधीन", "Self-reliant", "पराधीन", "Subordinate"],
+          ["अनुकूल", "Favourable", "प्रतिकूल", "Adverse"],
+          ["संयोग", "Union", "वियोग", "Separation"]
+        ],
+        ant2: [
+          ["नवीन", "New", "प्राचीन", "Ancient"],
+          ["सरल", "Simple", "कठिन", "Difficult"],
+          ["कठोर", "Hard", "कोमल", "Soft"],
+          ["मधुर", "Sweet", "कटु", "Bitter"],
+          ["प्रकाश", "Light", "अंधकार", "Darkness"],
+          ["जन्म", "Birth", "मरण", "Death"],
+          ["जीवन", "Life", "मृत्यु", "Demise"],
+          ["प्रश्न", "Question", "उत्तर", "Answer"],
+          ["आरोह", "Ascent", "अवरोह", "Descent"],
+          ["आय", "Income", "व्यय", "Expenditure"],
+          ["क्रय", "Purchase", "विक्रय", "Sale"],
+          ["स्थूल", "Gross", "सूक्ष्म", "Subtle"],
+          ["जड़", "Inert", "चेतन", "Conscious"],
+          ["गुप्त", "Hidden", "प्रकट", "Revealed"],
+          ["हर्ष", "Joy", "शोक", "Grief"]
+        ]
+      };
+      function erSynState() {
+        if (!window.__erSyn)
+          window.__erSyn = { tab: "syn1", quiz: null };
+        return window.__erSyn;
+      }
+      function erSynKind(tab) {
+        for (var i = 0; i < ER_SYN_TABS.length; i++)
+          if (ER_SYN_TABS[i][0] === tab) return ER_SYN_TABS[i][3];
+        return "syn";
+      }
+      function erSynBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSynBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erSynQuizMake(tab) {
+        var list = ER_SYN[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { kind: erSynKind(tab), nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erSynQuizHtml() {
+        var st = erSynState(), qz = st.quiz;
+        if (!qz) {
+          var best = erSynBest();
+          return '<button type="button" data-wd-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var opts = (erST("hi", "en") === "en" ? qz.cur.optsEn
+          : qz.cur.optsHi).map(function (o) {
+          return '<button type="button" data-wd-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left">' + esc(o) + "</button>";
+        }).join("");
+        var ask = qz.cur.kind === "ant"
+          ? erST("इसका सही विलोम चुनो:", "Choose the correct antonym:")
+          : erST("इसका सही पर्यायवाची चुनो:", "Choose the correct meaning:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-wd-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erSynHtml() {
+        var st = erSynState();
+        var tabs = ER_SYN_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-wd-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_SYN[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' +
+            esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-syn-card" data-home-extra aria-label="' +
+          erST("पर्यायवाची-विलोम केंद्र", "Synonyms-Antonyms Centre") + '">' +
+          "<h2>🔤 " + erST("पर्यायवाची-विलोम केंद्र", "Synonyms-Antonyms Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC GD, MTS और CGL की Hindi में पर्यायवाची-विलोम से हर shift 3-6 सवाल आते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Synonyms and antonyms bring 3-6 questions in every SSC Hindi shift — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-syn-quiz" style="margin-top:14px">' +
+          erSynQuizHtml() + "</div></section>";
+      }
+      function erSynRefresh() {
+        var card = document.getElementById("er-syn-card");
+        if (card) card.outerHTML = erSynHtml();
+      }
+      function erSynQuizStart() {
+        var st = erSynState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erSynQuizMake(st.tab) };
+        erSynRefresh();
+      }
+      function erSynQuizAnswer(val) {
+        var st = erSynState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erSynBest()) {
+            try {
+              localStorage.setItem("erSynBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erSynQuizMake(st.tab);
+        erSynRefresh();
+      }
+      function erSynQuizStop() {
+        erSynState().quiz = null;
+        erSynRefresh();
+      }
+
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();

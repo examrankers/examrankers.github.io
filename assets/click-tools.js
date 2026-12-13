@@ -864,6 +864,29 @@
             typeof erIdiomQuizStop === "function") {
           erIdiomQuizStop(); return;
         }
+
+        var wdTab = t.closest("[data-wd-tab]");
+        if (wdTab && !wdTab.disabled &&
+            typeof erSynState === "function") {
+          erSynState().tab = wdTab.getAttribute("data-wd-tab");
+          erSynState().quiz = null;
+          erSynRefresh(); return;
+        }
+        var wdStart = t.closest("[data-wd-quiz-start]");
+        if (wdStart && !wdStart.disabled &&
+            typeof erSynQuizStart === "function") {
+          erSynQuizStart(); return;
+        }
+        var wdOpt = t.closest("[data-wd-opt]");
+        if (wdOpt && !wdOpt.disabled &&
+            typeof erSynQuizAnswer === "function") {
+          erSynQuizAnswer(wdOpt.getAttribute("data-wd-opt")); return;
+        }
+        var wdStop = t.closest("[data-wd-quiz-stop]");
+        if (wdStop && !wdStop.disabled &&
+            typeof erSynQuizStop === "function") {
+          erSynQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
