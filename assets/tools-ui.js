@@ -105,7 +105,7 @@
           '</span> · Accuracy <b class="num">' + g.acc + '%</b></div>' +
           (weak && g.drill
             ? '<button type="button" class="btn btn-primary" data-dash-drill="' +
-              esc(g.drill).replace(/"/g, "&quot;") + '">Practice Test बनाओ</button>'
+              esc(g.drill).replace(/"/g, "&quot;") + _T("\">Practice Test बनाओ</button>", "\">Create a Practice Test</button>")
             : '') + '</div>' + dashBar(g.acc, color) + '</div>';
       }
       function renderDashboard() {
@@ -166,7 +166,7 @@
               '<b class="num">' + w0.acc + '%</b>। पहले इसी का अभ्यास करो।</p>' +
               (w0.drill ? '<p><button class="btn btn-primary" type="button" ' +
                 'data-dash-drill="' + esc(w0.drill).replace(/"/g, "&quot;") +
-                '">इसी क्षेत्र का टेस्ट बनाओ</button></p>' : '') + '</section>';
+                _T("\">इसी क्षेत्र का टेस्ट बनाओ</button></p>", "\">Create a test for this area</button></p>") : '') + '</section>';
           }
           body = nextHtml +
             '<section class="tb-card" aria-label="My Progress" style="margin-bottom:16px">' +
@@ -178,7 +178,7 @@
             dashKpi("औसत स्कोर", '<span class="num">' + st.avgPct + '%</span>') +
             dashKpi("सबसे अच्छा स्कोर", st.best
               ? '<span class="num">' + st.best.pct + '%</span>' : "—") +
-            dashKpi("छूटे सवाल", '<span class="num">' + st.skipped + '</span>') +
+            dashKpi(_T("छूटे सवाल", "Skipped Questions"), '<span class="num">' + st.skipped + '</span>') +
             dashKpi("कुल समय", '<span class="num">' + fmtClock(st.time) + '</span>') +
             dashKpi("औसत समय / सवाल", st.done
               ? '<span class="num">' + Math.round(st.time / st.done) + '</span> सेकंड' : "—") +
@@ -4576,31 +4576,31 @@
           if (!st.n) return "";
           var acc = Math.round(st.ok / st.n * 100);
           return '<div class="yct-weak-row"><span>' + CONF_LBL[v] + "</span>" +
-            '<span><b class="num">' + st.ok + "/" + st.n + '</b> सही · सटीकता <b class="num">' +
+            '<span><b class="num">' + st.ok + "/" + st.n + _T("</b> सही · सटीकता <b class=\"num\">", "</b> correct · Accuracy <b class=\"num\">") +
             acc + "%</b>" + (note ? " — " + note : "") + "</span></div>";
         }
         var pakkaGalat = stat[1].n - stat[1].ok;
         var andaazaSahi = stat[3].ok;
         var lines = [];
         if (pakkaGalat > 0) lines.push("⚠️ <b class=\"num\">" + pakkaGalat +
-          "</b> सवाल पक्के भरोसे से गलत हुए — यही सबसे ख़तरनाक हैं, इनके हल सबसे पहले पढ़ें।");
-        if (andaazaSahi > 0) lines.push("🎲 अंदाज़े से <b class=\"num\">" + andaazaSahi +
-          "</b> सही हुए — ये तुक्के हैं, इन्हें भी पढ़कर पक्का करें।");
+          _T("</b> सवाल पक्के भरोसे से गलत हुए — यही सबसे ख़तरनाक हैं, इनके हल सबसे पहले पढ़ें।", "</b> questions went wrong with full confidence — these are the most dangerous; read their solutions first."));
+        if (andaazaSahi > 0) lines.push(_T("🎲 अंदाज़े से <b class=\"num\">", "🎲 <b class=\"num\">") + andaazaSahi +
+          _T("</b> सही हुए — ये तुक्के हैं, इन्हें भी पढ़कर पक्का करें।", "</b> came right by guessing — these are flukes; study them and make them certain."));
         if (stat[3].n >= 3) {
           var gAcc = Math.round(stat[3].ok / stat[3].n * 100);
           lines.push(gAcc >= 40
-            ? "अंदाज़े वाली सटीकता ठीक है — दो विकल्प काट पाएँ तो अंदाज़ा लगाना फ़ायदेमंद रह सकता है।"
-            : "अंदाज़े ज़्यादातर गलत हो रहे हैं — नेगेटिव मार्किंग में ऐसे सवाल छोड़ना बेहतर रहेगा।");
+            ? _T("अंदाज़े वाली सटीकता ठीक है — दो विकल्प काट पाएँ तो अंदाज़ा लगाना फ़ायदेमंद रह सकता है।", "Your guessing accuracy is fine — when you can cut two options, guessing can pay off.")
+            : _T("अंदाज़े ज़्यादातर गलत हो रहे हैं — नेगेटिव मार्किंग में ऐसे सवाल छोड़ना बेहतर रहेगा।", "Guesses are mostly going wrong — with negative marking, leaving such questions is better."));
         }
-        if (!lines.length) lines.push("भरोसा और नतीजा साथ-साथ चल रहे हैं — यही सही पहचान है।");
-        return '<section class="tb-card"><h2>पक्का या अंदाज़ा — आत्मविश्वास का विश्लेषण</h2>' +
+        if (!lines.length) lines.push(_T("भरोसा और नतीजा साथ-साथ चल रहे हैं — यही सही पहचान है।", "Confidence and result are moving together — that is the right judgement."));
+        return _T("<section class=\"tb-card\"><h2>पक्का या अंदाज़ा — आत्मविश्वास का विश्लेषण</h2>", "<section class=\"tb-card\"><h2>Sure or Guessing — Confidence Analysis</h2>") +
           row(1) + row(2) + row(3) +
           '<p class="yct-note">' + lines.join("<br>") +
           (tagged < answered
-            ? "<br>आपने <b class=\"num\">" + tagged + "/" + answered +
-              "</b> जवाबों पर भरोसा बताया — हर सवाल पर बताएँगे तो विश्लेषण और साफ़ होगा।"
+            ? _T("<br>आपने <b class=\"num\">", "<br>You marked confidence on <b class=\"num\">") + tagged + "/" + answered +
+              _T("</b> जवाबों पर भरोसा बताया — हर सवाल पर बताएँगे तो विश्लेषण और साफ़ होगा।", "</b> answers — marking it on every question will make this analysis clearer.")
             : "") +
-          " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
+          _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from this attempt of yours only.</p></section>");
       }
       /* pehla aadha banam dusra aadha (11 Dec 2026): test ke kram me
          sateekta girti hai (thakan) ya sudharti hai (dheemi shuruaat),
@@ -4631,10 +4631,10 @@
         if (first.att + second.att < 6) return "";
         function row(lbl, st) {
           return '<div class="yct-weak-row"><span>' + lbl + "</span><span>" +
-            '<b class="num">' + st.ok + "/" + st.att + '</b> सही · सटीकता <b class="num">' +
-            (st.acc === null ? "—" : st.acc + "%") + "</b> · छूटे <b class=\"num\">" +
+            '<b class="num">' + st.ok + "/" + st.att + _T("</b> सही · सटीकता <b class=\"num\">", "</b> correct · Accuracy <b class=\"num\">") +
+            (st.acc === null ? "—" : st.acc + "%") + _T("</b> · छूटे <b class=\"num\">", "</b> · Skipped <b class=\"num\">") +
             (st.total - st.att) + "/" + st.total + "</b>" +
-            (st.avg !== null ? ' · औसत <b class="num">' + st.avg + "</b> सेकंड/सवाल" : "") +
+            (st.avg !== null ? _T(" · औसत <b class=\"num\">", " · Average <b class=\"num\">") + st.avg + _T("</b> सेकंड/सवाल", "</b> seconds/question") : "") +
             "</span></div>";
         }
         var quarters = "";
@@ -4643,7 +4643,7 @@
           var to = Math.floor(idx.length * (k + 1) / 4);
           var qs = stat(idx.slice(from, to));
           var w = qs.acc === null ? 0 : qs.acc;
-          quarters += '<div class="half-q"><span class="half-lbl">हिस्सा ' + (k + 1) +
+          quarters += _T("<div class=\"half-q\"><span class=\"half-lbl\">हिस्सा ", "<div class=\"half-q\"><span class=\"half-lbl\">Part ") + (k + 1) +
             '</span><span class="half-track"><span class="half-fill' +
             (qs.acc !== null && qs.acc < 50 ? " low" : "") +
             '" style="display:block;width:' + w + '%"></span></span>' +
@@ -4654,25 +4654,25 @@
         var lines = [];
         if (first.acc !== null && second.acc !== null && first.att >= 5 && second.att >= 5) {
           if (first.acc - second.acc >= 15)
-            lines.push("⚠️ दूसरे आधे में सटीकता <b class=\"num\">" + (first.acc - second.acc) +
-              "</b> अंक गिरी — यह थकान या समय की घबराहट का संकेत है। अगले test में बीच में एक छोटा ठहराव लें और आख़िरी हिस्से के लिए समय बचाकर रखें।");
+            lines.push(_T("⚠️ दूसरे आधे में सटीकता <b class=\"num\">", "⚠️ Accuracy fell by <b class=\"num\">") + (first.acc - second.acc) +
+              _T("</b> अंक गिरी — यह थकान या समय की घबराहट का संकेत है। अगले test में बीच में एक छोटा ठहराव लें और आख़िरी हिस्से के लिए समय बचाकर रखें।", "</b> points in the second half — a sign of fatigue or time pressure. In the next test, take a short pause in the middle and keep time aside for the last part."));
           else if (second.acc - first.acc >= 15)
-            lines.push("🌅 दूसरा आधा पहले से <b class=\"num\">" + (second.acc - first.acc) +
-              "</b> अंक बेहतर रहा — शायद शुरुआत में घबराहट रही। test से पहले 2–3 आसान सवालों से अभ्यास करके बैठें।");
+            lines.push(_T("🌅 दूसरा आधा पहले से <b class=\"num\">", "🌅 The second half was <b class=\"num\">") + (second.acc - first.acc) +
+              _T("</b> अंक बेहतर रहा — शायद शुरुआत में घबराहट रही। test से पहले 2–3 आसान सवालों से अभ्यास करके बैठें।", "</b> points better than the first — perhaps nerves at the start. Warm up with 2–3 easy questions before the test."));
           else
-            lines.push("दोनों आधों की सटीकता लगभग एक-सी रही — लय पूरे test में बनी रही, यही अच्छी बात है।");
+            lines.push(_T("दोनों आधों की सटीकता लगभग एक-सी रही — लय पूरे test में बनी रही, यही अच्छी बात है।", "Accuracy stayed almost the same in both halves — your rhythm held through the test, which is a good sign."));
         }
         var skip2 = second.total - second.att, skip1 = first.total - first.att;
         if (skip2 >= 3 && skip2 >= skip1 * 2 + 2)
-          lines.push("दूसरे आधे में <b class=\"num\">" + skip2 +
-            "</b> सवाल छूटे — समय आख़िर में कम पड़ रहा है; कठिन सवाल पर अटकने के बजाय आगे बढ़कर बाद में लौटें।");
+          lines.push(_T("दूसरे आधे में <b class=\"num\">", "<b class=\"num\">") + skip2 +
+            _T("</b> सवाल छूटे — समय आख़िर में कम पड़ रहा है; कठिन सवाल पर अटकने के बजाय आगे बढ़कर बाद में लौटें।", "</b> questions were skipped in the second half — time is running short at the end; move past hard questions and return later."));
         if (first.avg !== null && second.avg !== null && first.timed >= 5 && second.timed >= 5 &&
             second.avg >= first.avg * 1.5 && second.avg - first.avg >= 15)
-          lines.push("दूसरे आधे में हर सवाल पर समय बहुत बढ़ गया (औसत <b class=\"num\">" +
+          lines.push(_T("दूसरे आधे में हर सवाल पर समय बहुत बढ़ गया (औसत <b class=\"num\">", "Time per question rose a lot in the second half (average <b class=\"num\">") +
             first.avg + "</b> → <b class=\"num\">" + second.avg +
-            "</b> सेकंड) — थकान में सवाल धीरे पढ़े जाते हैं, छोटे ठहराव से मदद मिलेगी।");
-        return '<section class="tb-card"><h2>पहला आधा बनाम दूसरा आधा — थकान का विश्लेषण</h2>' +
-          row("पहला आधा", first) + row("दूसरा आधा", second) + quarters +
+            _T("</b> सेकंड) — थकान में सवाल धीरे पढ़े जाते हैं, छोटे ठहराव से मदद मिलेगी।", "</b> seconds) — tired eyes read slowly; short pauses will help."));
+        return _T("<section class=\"tb-card\"><h2>पहला आधा बनाम दूसरा आधा — थकान का विश्लेषण</h2>", "<section class=\"tb-card\"><h2>First Half vs Second Half — Fatigue Analysis</h2>") +
+          row(_T("पहला आधा", "First half"), first) + row(_T("दूसरा आधा", "Second half"), second) + quarters +
           '<p class="yct-note">' + lines.join("<br>") +
           " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
       }
@@ -4682,8 +4682,8 @@
       function timeSplitHtml(r, t) {
         if (!r || !t || !Array.isArray(t.questions) || !Array.isArray(r.qTimes)) return "";
         var g = {
-          ok: { n: 0, time: 0, lbl: "सही सवाल", col: "#12a150" },
-          bad: { n: 0, time: 0, lbl: "गलत सवाल", col: "#e23b3b" },
+          ok: { n: 0, time: 0, lbl: _T("सही सवाल", "Correct Questions"), col: "#12a150" },
+          bad: { n: 0, time: 0, lbl: _T("गलत सवाल", "Wrong Questions"), col: "#e23b3b" },
           skip: { n: 0, time: 0, lbl: "छूटे सवाल", col: "#f2b705" }
         };
         var timed = 0;
@@ -4703,25 +4703,25 @@
           return '<div class="half-q"><span class="half-lbl" style="flex-basis:84px">' + x.lbl +
             '</span><span class="half-track"><span class="half-fill" style="display:block;width:' +
             pct + '%;background:' + x.col + '"></span></span>' +
-            '<span class="half-val num">' + x.n + " सवाल · " + fmtClock(x.time) +
-            " · " + pct + "%" + (avg(x) !== null ? " · औसत " + avg(x) + " सेकंड" : "") +
+            '<span class="half-val num">' + x.n + _T(" सवाल · ", " questions · ") + fmtClock(x.time) +
+            " · " + pct + "%" + (avg(x) !== null ? _T(" · औसत ", " · average ") + avg(x) + _T(" सेकंड", " seconds") : "") +
             "</span></div>";
         }
         var lines = [];
         var aOk = avg(g.ok), aBad = avg(g.bad), aSkip = avg(g.skip);
         var badPct = Math.round(g.bad.time / total * 100);
         if (g.bad.n >= 3 && badPct >= 40)
-          lines.push("⚠️ कुल समय का <b class=\"num\">" + badPct + "%</b> गलत सवालों पर गया — ये सबसे महँगा समय है; कठिन सवाल पर अटकने के बजाय निशान लगाकर आगे बढ़ें और अंत में लौटें।");
+          lines.push(_T("⚠️ कुल समय का <b class=\"num\">", "⚠️ <b class=\"num\">") + badPct + _T("%</b> गलत सवालों पर गया — ये सबसे महँगा समय है; कठिन सवाल पर अटकने के बजाय निशान लगाकर आगे बढ़ें और अंत में लौटें।", "%</b> of total time went on wrong questions — this is the costliest time; mark a hard question, move ahead and return at the end."));
         if (aOk !== null && aBad !== null && g.ok.n >= 3 && g.bad.n >= 3 && aBad >= aOk * 1.5 && aBad - aOk >= 20)
-          lines.push("गलत सवालों पर औसतन <b class=\"num\">" + aBad + "</b> सेकंड लगे, सही पर <b class=\"num\">" + aOk + "</b> सेकंड — जहाँ समय खिंच रहा है, वहीं अक्सर जवाब भी बिगड़ रहा है; अपने लिए एक समय-सीमा तय करें।");
+          lines.push(_T("गलत सवालों पर औसतन <b class=\"num\">", "Wrong questions took <b class=\"num\">") + aBad + _T("</b> सेकंड लगे, सही पर <b class=\"num\">", "</b> seconds on average, correct ones <b class=\"num\">") + aOk + _T("</b> सेकंड — जहाँ समय खिंच रहा है, वहीं अक्सर जवाब भी बिगड़ रहा है; अपने लिए एक समय-सीमा तय करें।", "</b> seconds — where time stretches, the answer often goes wrong too; set yourself a time limit."));
         if (g.skip.n >= 3 && aSkip !== null && aSkip >= 45)
-          lines.push("छूटे सवालों को पढ़ने में ही औसतन <b class=\"num\">" + aSkip + "</b> सेकंड गए — सवाल देखते ही तय करें: आता है तो करें, नहीं तो तुरंत आगे बढ़ें।");
+          lines.push(_T("छूटे सवालों को पढ़ने में ही औसतन <b class=\"num\">", "Just reading skipped questions took <b class=\"num\">") + aSkip + _T("</b> सेकंड गए — सवाल देखते ही तय करें: आता है तो करें, नहीं तो तुरंत आगे बढ़ें।", "</b> seconds on average — decide at first sight: attempt it if you know it, else move on at once."));
         if (!lines.length)
-          lines.push("समय का बँटवारा संतुलित रहा — ज़्यादातर समय सही सवालों पर गया, यही अच्छी लय है।");
+          lines.push(_T("समय का बँटवारा संतुलित रहा — ज़्यादातर समय सही सवालों पर गया, यही अच्छी लय है।", "Time was well balanced — most of it went on correct questions, which is a good rhythm."));
         var per10 = total >= 60 ? Math.round(g.ok.n / (total / 600) * 10) / 10 : null;
         if (per10 !== null)
-          lines.push("गति: हर <b class=\"num\">10</b> मिनट में औसतन <b class=\"num\">" + per10 + "</b> सही सवाल।");
-        return '<section class="tb-card"><h2>समय कहाँ गया — सही, गलत और छूटे सवाल</h2>' +
+          lines.push(_T("गति: हर <b class=\"num\">10</b> मिनट में औसतन <b class=\"num\">", "Pace: <b class=\"num\">") + per10 + _T("</b> सही सवाल।", "</b> correct questions every 10 minutes on average."));
+        return _T("<section class=\"tb-card\"><h2>समय कहाँ गया — सही, गलत और छूटे सवाल</h2>", "<section class=\"tb-card\"><h2>Where the Time Went — Correct, Wrong and Skipped</h2>") +
           row(g.ok) + row(g.bad) + row(g.skip) +
           '<p class="yct-note">' + lines.join("<br>") +
           " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
@@ -4774,14 +4774,14 @@
         lines.push("सबसे अच्छा हिस्सा: सवाल <b class=\"num\">" + best.from + "–" + best.to +
           "</b> (<b class=\"num\">+" + fm(best.net) + "</b> अंक)।");
         if (worst.net < 0)
-          lines.push("⚠️ सवाल <b class=\"num\">" + worst.from + "–" + worst.to +
+          lines.push(_T("⚠️ सवाल <b class=\"num\">", "⚠️ Questions <b class=\"num\">") + worst.from + "–" + worst.to +
             "</b> में अंक घटे (<b class=\"num\">" + fm(worst.net) +
             "</b>) — इस हिस्से के गलत सवाल सबसे पहले देखें; वहाँ अंदाज़ा लगाने से बचना ही अंक बचाएगा।");
         else if (worst !== best)
           lines.push("सबसे कमज़ोर हिस्सा: सवाल <b class=\"num\">" + worst.from + "–" + worst.to +
             "</b> (सिर्फ़ <b class=\"num\">+" + fm(worst.net) + "</b> अंक) — सुधार की सबसे बड़ी गुंजाइश यहीं है।");
         if (negBlocks >= 2)
-          lines.push("कुल <b class=\"num\">" + negBlocks + "</b> हिस्सों में अंक घटे — कठिन सवाल छोड़कर आगे बढ़ने की आदत इन घटतों को रोकेगी।");
+          lines.push(_T("कुल <b class=\"num\">", "Out of <b class=\"num\">") + negBlocks + "</b> हिस्सों में अंक घटे — कठिन सवाल छोड़कर आगे बढ़ने की आदत इन घटतों को रोकेगी।");
         var last = blocks[blocks.length - 1];
         if (last.net >= best.net && last.net > 0 && blocks.length > 2)
           lines.push("अंत सबसे मज़बूत रहा — यही लय पूरे पेपर में रखनी है।");
@@ -4885,29 +4885,29 @@
             rows += '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' +
               esc(sec.name) + '</span><span class="half-track"><span class="half-fill" style="display:block;width:' +
               pct + '%;background:' + col + '"></span></span>' +
-              '<span class="half-val num">' + st.skipped + "/" + st.q + " छोड़े · " + pct + "%</span></div>";
+              '<span class="half-val num">' + st.skipped + "/" + st.q + _T(" छोड़े · ", " skipped · ") + pct + "%</span></div>";
           });
         }
         var lines = [];
-        lines.push("कुल <b class=\"num\">" + total + "</b> सवालों में से <b class=\"num\">" + skipped +
-          "</b> छोड़े (<b class=\"num\">" + skipPct + "%</b>) — देखकर छोड़े <b class=\"num\">" + seenSkip +
-          "</b>, देखे ही नहीं <b class=\"num\">" + unseen + "</b>।");
+        lines.push("कुल <b class=\"num\">" + total + _T("</b> सवालों में से <b class=\"num\">", "</b> questions, <b class=\"num\">") + skipped +
+          _T("</b> छोड़े (<b class=\"num\">", "</b> were skipped (<b class=\"num\">") + skipPct + _T("%</b>) — देखकर छोड़े <b class=\"num\">", "%</b>) — seen and skipped <b class=\"num\">") + seenSkip +
+          _T("</b>, देखे ही नहीं <b class=\"num\">", "</b>, never seen <b class=\"num\">") + unseen + "</b>।");
         if (seenSkip > 0)
-          lines.push("देखकर छोड़े सवालों पर कुल <b class=\"num\">" + skipTime +
-            "</b> सेकंड गए (औसत <b class=\"num\">" + avgSkip + "</b> सेकंड प्रति सवाल)।");
+          lines.push(_T("देखकर छोड़े सवालों पर कुल <b class=\"num\">", "Seen-and-skipped questions took <b class=\"num\">") + skipTime +
+            _T("</b> सेकंड गए (औसत <b class=\"num\">", "</b> seconds in total (average <b class=\"num\">") + avgSkip + _T("</b> सेकंड प्रति सवाल)।", "</b> seconds per question)."));
         if (unseen >= 3)
-          lines.push("⚠️ <b class=\"num\">" + unseen + "</b> सवाल देखे ही नहीं गए — समय की योजना ऐसी रखें कि हर सवाल कम से कम एक बार दिखे; आसान सवाल अंत में छूट जाते हैं।");
+          lines.push("⚠️ <b class=\"num\">" + unseen + _T("</b> सवाल देखे ही नहीं गए — समय की योजना ऐसी रखें कि हर सवाल कम से कम एक बार दिखे; आसान सवाल अंत में छूट जाते हैं।", "</b> questions were never seen — plan time so every question is seen at least once; easy questions get left at the end."));
         if (avgSkip >= 60 && seenSkip >= 3)
-          lines.push("⚠️ छोड़े सवालों पर औसत <b class=\"num\">" + avgSkip + "</b> सेकंड अटके रहे — अटका सवाल जल्दी छोड़कर आगे बढ़ें, समय बचे तो अंत में लौटें।");
+          lines.push(_T("⚠️ छोड़े सवालों पर औसत <b class=\"num\">", "⚠️ You stayed stuck on skipped questions for <b class=\"num\">") + avgSkip + _T("</b> सेकंड अटके रहे — अटका सवाल जल्दी छोड़कर आगे बढ़ें, समय बचे तो अंत में लौटें।", "</b> seconds on average — leave a stuck question quickly and return at the end if time remains."));
         if (worstSec && worstSec.skipped >= 3 && worstSec.pct >= 30)
-          lines.push("सबसे ज़्यादा सवाल <b>" + esc(worstSec.name) + "</b> में छूटे (<b class=\"num\">" +
-            worstSec.skipped + "/" + worstSec.q + "</b>) — इस हिस्से की तैयारी और गति दोनों पर ध्यान दें।");
+          lines.push(_T("सबसे ज़्यादा सवाल <b>", "Most questions were skipped in <b>") + esc(worstSec.name) + _T("</b> में छूटे (<b class=\"num\">", "</b> (<b class=\"num\">") +
+            worstSec.skipped + "/" + worstSec.q + _T("</b>) — इस हिस्से की तैयारी और गति दोनों पर ध्यान दें।", "</b>) — work on both preparation and speed for this part."));
         if (skipPct >= 30)
-          lines.push("छोड़े सवाल <b class=\"num\">" + skipPct + "%</b> हैं — अगर इनमें से आधे भी सही होते तो लगभग <b class=\"num\">+" +
-            fm(Math.floor(skipped / 2) * marks) + "</b> अंक और मिलते; attempt बढ़ाना सबसे बड़ा फ़ायदा देगा।");
+          lines.push(_T("छोड़े सवाल <b class=\"num\">", "Skipped questions are <b class=\"num\">") + skipPct + _T("%</b> हैं — अगर इनमें से आधे भी सही होते तो लगभग <b class=\"num\">+", "%</b> — if even half of these were correct, about <b class=\"num\">+") +
+            fm(Math.floor(skipped / 2) * marks) + _T("</b> अंक और मिलते; attempt बढ़ाना सबसे बड़ा फ़ायदा देगा।", "</b> more marks would come; attempting more will help the most."));
         else if (skipPct <= 10)
-          lines.push("छोड़े सवाल कम हैं — attempt की आदत अच्छी है, अब सटीकता पर ध्यान दें।");
-        return '<section class="tb-card"><h2>छोड़े हुए सवालों का हिसाब</h2>' + rows +
+          lines.push(_T("छोड़े सवाल कम हैं — attempt की आदत अच्छी है, अब सटीकता पर ध्यान दें।", "Few questions were skipped — the attempting habit is good; now focus on accuracy."));
+        return _T("<section class=\"tb-card\"><h2>छोड़े हुए सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Account of Skipped Questions</h2>") + rows +
           '<p class="yct-note">' + lines.join("<br>") +
           " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
       }
@@ -4954,27 +4954,27 @@
           return '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' + lbl +
             '</span><span class="half-track"><span class="half-fill" style="display:block;width:' +
             Math.max(pct, 4) + '%;background:' + col + '"></span></span>' +
-            '<span class="half-val num">' + len + " सवाल (सवाल " + (from + 1) + "–" + (to + 1) + ")</span></div>";
+            '<span class="half-val num">' + len + _T(" सवाल (सवाल ", " questions (Q.") + (from + 1) + "–" + (to + 1) + ")</span></div>";
         }
         var rows = "";
-        if (bestC.len > 0) rows += bar("सबसे लंबी सही लड़ी", bestC.len, bestC.from, bestC.to, "#12a150");
-        if (bestW.len > 0) rows += bar("सबसे लंबी गलत लड़ी", bestW.len, bestW.from, bestW.to, "#e23b3b");
+        if (bestC.len > 0) rows += bar(_T("सबसे लंबी सही लड़ी", "Longest correct streak"), bestC.len, bestC.from, bestC.to, "#12a150");
+        if (bestW.len > 0) rows += bar(_T("सबसे लंबी गलत लड़ी", "Longest wrong streak"), bestW.len, bestW.from, bestW.to, "#e23b3b");
         var lines = [];
-        lines.push("जवाब दिए <b class=\"num\">" + att + "</b> सवालों में सही <b class=\"num\">" +
-          correct + "</b>, गलत <b class=\"num\">" + wrong + "</b> — सवालों के क्रम में लड़ी गिनी गई है, छोड़ा सवाल लड़ी तोड़ देता है।");
+        lines.push(_T("जवाब दिए <b class=\"num\">", "Of <b class=\"num\">") + att + _T("</b> सवालों में सही <b class=\"num\">", "</b> answered questions, <b class=\"num\">") +
+          correct + _T("</b>, गलत <b class=\"num\">", "</b> were correct and <b class=\"num\">") + wrong + _T("</b> — सवालों के क्रम में लड़ी गिनी गई है, छोड़ा सवाल लड़ी तोड़ देता है।", "</b> wrong — streaks follow question order; a skipped question breaks a streak."));
         if (bestW.len >= 4)
           lines.push("⚠️ सवाल <b class=\"num\">" + (bestW.from + 1) + "–" + (bestW.to + 1) +
-            "</b> में लगातार <b class=\"num\">" + bestW.len +
-            "</b> गलत हुए — यहीं लय टूटी। दो गलत लगातार हों तो अगला आसान सवाल चुनकर लय वापस लाएँ, कठिन सवाल पर अटके न रहें।");
+            _T("</b> में लगातार <b class=\"num\">", "</b> had <b class=\"num\">") + bestW.len +
+            _T("</b> गलत हुए — यहीं लय टूटी। दो गलत लगातार हों तो अगला आसान सवाल चुनकर लय वापस लाएँ, कठिन सवाल पर अटके न रहें।", "</b> wrong in a row — that is where rhythm broke. After two wrong in a row, pick an easy question to get rhythm back instead of staying stuck."));
         else if (bestW.len <= 2 && bestC.len >= 5)
-          lines.push("गलत लड़ी छोटी रही और सही लड़ी लंबी — लय पूरे पेपर में बनी रही, यही आदत बनाए रखें।");
+          lines.push(_T("गलत लड़ी छोटी रही और सही लड़ी लंबी — लय पूरे पेपर में बनी रही, यही आदत बनाए रखें।", "The wrong streak stayed short and the correct streak long — rhythm held through the paper; keep this habit."));
         if (wrongRuns2 >= 1)
-          lines.push("<b class=\"num\">" + wrongRuns2 + "</b> बार दो या ज़्यादा गलत लगातार हुए, उनमें से <b class=\"num\">" +
-            recoveries + "</b> बार अगले ही जवाब से सही की वापसी हुई" +
-            (recoveries >= wrongRuns2 ? " — वापसी की आदत मज़बूत है।" : " — गलत के बाद तुरंत वापसी का अभ्यास करें।"));
+          lines.push("<b class=\"num\">" + wrongRuns2 + _T("</b> बार दो या ज़्यादा गलत लगातार हुए, उनमें से <b class=\"num\">", "</b> times two or more went wrong in a row; in <b class=\"num\">") +
+            recoveries + _T("</b> बार अगले ही जवाब से सही की वापसी हुई", "</b> of those, the very next answer was correct again") +
+            (recoveries >= wrongRuns2 ? _T(" — वापसी की आदत मज़बूत है।", " — your recovery habit is strong.") : _T(" — गलत के बाद तुरंत वापसी का अभ्यास करें।", " — practise recovering right after a mistake.")));
         if (bestC.len < 3 && att >= 15)
-          lines.push("सही की लंबी लड़ी बनी ही नहीं — शुरुआत में आसान सवाल पहले चुनें ताकि लय बने, फिर कठिन सवालों पर जाएँ।");
-        return '<section class="tb-card"><h2>लगातार सही-गलत की लय</h2>' + rows +
+          lines.push(_T("सही की लंबी लड़ी बनी ही नहीं — शुरुआत में आसान सवाल पहले चुनें ताकि लय बने, फिर कठिन सवालों पर जाएँ।", "No long correct streak formed — pick easy questions first to build rhythm, then move to hard ones."));
+        return _T("<section class=\"tb-card\"><h2>लगातार सही-गलत की लय</h2>", "<section class=\"tb-card\"><h2>Correct and Wrong Streaks</h2>") + rows +
           '<p class="yct-note">' + lines.join("<br>") +
           " सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>";
       }
@@ -5106,8 +5106,11 @@
         var base = (typeof r.attemptedAt === "number" && r.attemptedAt > 0)
           ? new Date(r.attemptedAt) : new Date();
         var today = new Date(); today.setHours(0, 0, 0, 0);
-        var months = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून",
-          "जुलाई", "अगस्त", "सितंबर", "अक्तूबर", "नवंबर", "दिसंबर"];
+        var months = (window.erUiLangPref === "en"
+          ? ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"]
+          : ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून",
+            "जुलाई", "अगस्त", "सितंबर", "अक्तूबर", "नवंबर", "दिसंबर"]);
         function stageDate(days) {
           var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
           return d;
@@ -5116,40 +5119,40 @@
           return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
         }
         var stages = [
-          { days: 1, title: "पहला दोहराव", mins: Math.max(5, need * 2),
+          { days: 1, title: _T("पहला दोहराव", "First revision"), mins: Math.max(5, need * 2),
             what: wrong > 0
-              ? "गलत <b class=\"num\">" + wrong + "</b> सवालों के हल ध्यान से पढ़ें — कहाँ चूक हुई, वही नोट करें।"
-              : "छोड़े <b class=\"num\">" + skipped + "</b> सवालों के हल पढ़ें।" },
-          { days: 3, title: "बिना हल देखे", mins: Math.max(5, Math.round(need * 1.5)),
-            what: "वही <b class=\"num\">" + need + "</b> सवाल बिना हल देखे फिर हल करें। जो फिर गलत हो, उसे अलग चिह्नित करें।" },
-          { days: 7, title: "मिला-जुला अभ्यास", mins: Math.max(5, need),
+              ? _T("गलत <b class=\"num\">", "Read the solutions of the <b class=\"num\">") + wrong + _T("</b> सवालों के हल ध्यान से पढ़ें — कहाँ चूक हुई, वही नोट करें।", "</b> wrong questions carefully — note down where you went wrong.")
+              : _T("छोड़े <b class=\"num\">", "Read the solutions of the <b class=\"num\">") + skipped + _T("</b> सवालों के हल पढ़ें।", "</b> skipped questions.") },
+          { days: 3, title: _T("बिना हल देखे", "Without seeing the solution"), mins: Math.max(5, Math.round(need * 1.5)),
+            what: _T("वही <b class=\"num\">", "Solve the same <b class=\"num\">") + need + _T("</b> सवाल बिना हल देखे फिर हल करें। जो फिर गलत हो, उसे अलग चिह्नित करें।", "</b> questions again without looking at the solutions. Mark separately any that you get wrong again.") },
+          { days: 7, title: _T("मिला-जुला अभ्यास", "Mixed practice"), mins: Math.max(5, need),
             what: (skipped > 0
-              ? "छोड़े <b class=\"num\">" + skipped + "</b> सवालों को समय लगाकर हल करें, फिर बचे गलत सवाल दोहराएँ।"
-              : "बचे गलत सवाल समय लगाकर हल करें।") },
-          { days: 14, title: "पूरा टेस्ट फिर से", mins: (typeof t.minutes === "number" && t.minutes > 0) ? t.minutes : Math.max(10, total),
-            what: "यही पूरा टेस्ट Reattempt से फिर दें और इस बार के अंक से तुलना करें।" },
-          { days: 30, title: "आख़िरी जाँच", mins: Math.max(5, Math.round(need / 2)),
-            what: "सिर्फ़ वे सवाल देखें जो अब भी गलत होते हैं — बाकी याद पक्की समझें।" }
+              ? _T("छोड़े <b class=\"num\">", "Solve the <b class=\"num\">") + skipped + _T("</b> सवालों को समय लगाकर हल करें, फिर बचे गलत सवाल दोहराएँ।", "</b> skipped questions with time, then revise the remaining wrong questions.")
+              : _T("बचे गलत सवाल समय लगाकर हल करें।", "Solve the remaining wrong questions with time.")) },
+          { days: 14, title: _T("पूरा टेस्ट फिर से", "Retake the full test"), mins: (typeof t.minutes === "number" && t.minutes > 0) ? t.minutes : Math.max(10, total),
+            what: _T("यही पूरा टेस्ट Reattempt से फिर दें और इस बार के अंक से तुलना करें।", "Take this whole test again with Reattempt and compare with this time’s marks.") },
+          { days: 30, title: _T("आख़िरी जाँच", "Final check"), mins: Math.max(5, Math.round(need / 2)),
+            what: _T("सिर्फ़ वे सवाल देखें जो अब भी गलत होते हैं — बाकी याद पक्की समझें।", "Look only at the questions you still get wrong — consider the rest firmly learnt.") }
         ];
         var rows = "";
         stages.forEach(function (s) {
           var d = stageDate(s.days);
           var due = d.getTime() <= today.getTime();
           rows += '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' +
-            s.title + " · " + s.days + " दिन बाद</span>" +
+            s.title + " · " + s.days + _T(" दिन बाद</span>", (s.days === 1 ? " day later</span>" : " days later</span>")) +
             '<span style="flex:1">' + s.what + "</span>" +
             '<span class="half-val num">' + fmtDate(d) +
-            (due ? " · आज ही करें" : "") + " · ~" + s.mins + " मिनट</span></div>";
+            (due ? _T(" · आज ही करें", " · do it today") : "") + " · ~" + s.mins + _T(" मिनट</span></div>", " minutes</span></div>");
         });
-        return '<section class="tb-card"><h2>दोहराव योजना — भूलने से पहले दोहराएँ</h2>' +
-          '<p class="yct-note">इस टेस्ट में <b class="num">' + wrong +
-          '</b> गलत और <b class="num">' + skipped +
-          '</b> छोड़े सवाल हैं। पढ़ा हुआ पहले दिन तेज़ी से भूलता है, ' +
-          'इसलिए इन्हीं <b class="num">' + need +
-          '</b> सवालों को नीचे की तारीख़ों पर दोहराएँ — हर बार अंतर बढ़ेगा, याद पक्की होगी।</p>' +
+        return _T("<section class=\"tb-card\"><h2>दोहराव योजना — भूलने से पहले दोहराएँ</h2>", "<section class=\"tb-card\"><h2>Revision Plan — Revise Before You Forget</h2>") +
+          _T("<p class=\"yct-note\">इस टेस्ट में <b class=\"num\">", "<p class=\"yct-note\">This test has <b class=\"num\">") + wrong +
+          _T("</b> गलत और <b class=\"num\">", "</b> wrong and <b class=\"num\">") + skipped +
+          _T("</b> छोड़े सवाल हैं। पढ़ा हुआ पहले दिन तेज़ी से भूलता है, ", "</b> skipped questions. What you study is forgotten fastest on the first day, ") +
+          _T("इसलिए इन्हीं <b class=\"num\">", "so revise these <b class=\"num\">") + need +
+          _T("</b> सवालों को नीचे की तारीख़ों पर दोहराएँ — हर बार अंतर बढ़ेगा, याद पक्की होगी।</p>", "</b> questions on the dates below — the gap grows each time and memory becomes firm.</p>") +
           rows +
-          '<p class="yct-note">तारीख़ इस attempt के दिन से गिनी गई है। ' +
-          'गलत/छोड़े सवाल नीचे के बटन से फिर हल कर सकते हैं।</p></section>';
+          _T("<p class=\"yct-note\">तारीख़ इस attempt के दिन से गिनी गई है। ", "<p class=\"yct-note\">Dates are counted from the day of this attempt. ") +
+          _T("गलत/छोड़े सवाल नीचे के बटन से फिर हल कर सकते हैं।</p></section>", "Wrong and skipped questions can be solved again with the buttons below.</p></section>");
       }
       /* kamzori ki gambhirta (11 Dec 2026): har section ko khoye
          ank aur sateekta se gambhir/madhyam/halki/mazboot me
@@ -5192,7 +5195,7 @@
             '<span style="flex:1"><b style="color:' + x.col + '">' + x.grade +
             " कमज़ोरी</b> · " + x.salah + "</span>" +
             '<span class="half-val num">सटीकता ' + x.st.acc + "% · खोए " +
-            x.lost + " अंक</span></div>";
+            x.lost + _T(" अंक</span></div>", " marks</span></div>");
         });
         return '<section class="tb-card"><h2>कमज़ोरी की गंभीरता — पहले क्या ठीक करें</h2>' +
           '<p class="yct-note">हर Section को खोए अंकों के क्रम में रखा है — ' +
@@ -5234,41 +5237,41 @@
         if (totalGain <= 0) return "";
         function qList(list) {
           var shown = list.slice(0, 12).join(", ");
-          return "सवाल <span class=\"num\">" + shown + "</span>" +
+          return _T("सवाल <span class=\"num\">", "Questions <span class=\"num\">") + shown + "</span>" +
             (list.length > 12 ? " …" : "");
         }
         function row(lbl, list, gain, salah) {
           if (!list.length) return "";
           return '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' +
             lbl + '</span><span style="flex:1"><b class="num">' + list.length +
-            "</b> सवाल · " + qList(list) + " — " + salah + "</span>" +
+            _T("</b> सवाल · ", "</b> questions · ") + qList(list) + " — " + salah + "</span>" +
             '<span class="half-val num">+' + gain + " अंक</span></div>";
         }
         var body =
-          row("जल्दबाज़ी में गलत", hasty, hastyGain,
-            "20 सेकंड से कम में जवाब दिया; सवाल पूरा पढ़कर विकल्प जाँचने की आदत डालें।") +
-          row("अंदाज़े से गलत", guess, guessGain,
-            "इन्हें छोड़ देते तो नेगेटिव मार्किंग का इतना नुकसान बचता; दो विकल्प न कटें तो छोड़ना बेहतर है।") +
-          row("समय देकर छूटे", longSkip, skipGain,
-            "इन पर 1 मिनट से ज़्यादा समय गया फिर भी जवाब नहीं हुआ; ऐसे सवाल चिह्नित करके आगे बढ़ें, समय बचे तो लौटें।");
+          row(_T("जल्दबाज़ी में गलत", "Wrong in a hurry"), hasty, hastyGain,
+            _T("20 सेकंड से कम में जवाब दिया; सवाल पूरा पढ़कर विकल्प जाँचने की आदत डालें।", "Answered in under 20 seconds; build the habit of reading the full question and checking options.")) +
+          row(_T("अंदाज़े से गलत", "Wrong by guessing"), guess, guessGain,
+            _T("इन्हें छोड़ देते तो नेगेटिव मार्किंग का इतना नुकसान बचता; दो विकल्प न कटें तो छोड़ना बेहतर है।", "Leaving these would have saved this much negative marking; if two options cannot be cut, leaving is better.")) +
+          row(_T("समय देकर छूटे", "Skipped after time"), longSkip, skipGain,
+            _T("इन पर 1 मिनट से ज़्यादा समय गया फिर भी जवाब नहीं हुआ; ऐसे सवाल चिह्नित करके आगे बढ़ें, समय बचे तो लौटें।", "Over 1 minute went on these with no answer; mark such questions, move ahead, and return if time remains."));
         var scoreLine = "";
         if (typeof r.score === "number" && typeof r.max === "number" && r.max > 0) {
           var could = Math.min(r.max, r2(r.score + totalGain));
-          scoreLine = " आपका स्कोर <b class=\"num\">" + r.score + " / " + r.max +
-            "</b> था — सिर्फ़ ये आदतें सुधरतीं तो लगभग <b class=\"num\">" +
-            could + "</b> तक जा सकता था।";
+          scoreLine = _T(" आपका स्कोर <b class=\"num\">", " Your score was <b class=\"num\">") + r.score + " / " + r.max +
+            _T("</b> था — सिर्फ़ ये आदतें सुधरतीं तो लगभग <b class=\"num\">", "</b> — with just these habits fixed it could have reached about <b class=\"num\">") +
+            could + _T("</b> तक जा सकता था।", "</b>.");
         }
         var slowLine = slowRight.length
-          ? "<br>सही पर बहुत समय लेने वाले <b class=\"num\">" + slowRight.length +
-            "</b> सवाल (" + qList(slowRight) + ") — इनका छोटा तरीका सीखने से बाकी सवालों को समय मिलेगा।"
+          ? _T("<br>सही पर बहुत समय लेने वाले <b class=\"num\">", "<br><b class=\"num\">") + slowRight.length +
+            _T("</b> सवाल (", "</b> correct questions took very long (") + qList(slowRight) + _T(") — इनका छोटा तरीका सीखने से बाकी सवालों को समय मिलेगा।", ") — learning a shorter method for these will give time to the rest.")
           : "";
-        return '<section class="tb-card"><h2>हाथ के पास वाले अंक — कहाँ से वापस मिल सकते थे</h2>' +
-          '<p class="yct-note">इस attempt में <b class="num">' + flagged +
-          '</b> सवाल ऐसे थे जिनसे कुल <b class="num">' + totalGain +
-          "</b> अंक वापस मिल सकते थे।" + scoreLine + "</p>" + body +
-          '<p class="yct-note">गिनती सिर्फ़ आपके समय, भरोसे और जवाबों से है — ' +
-          "जल्दबाज़ी = 20 सेकंड से कम में गलत · अंदाज़ा = भरोसा सबसे कम बताया था · " +
-          "समय देकर छूटे = 1 मिनट से ज़्यादा देकर भी जवाब नहीं।" + slowLine +
+        return _T("<section class=\"tb-card\"><h2>हाथ के पास वाले अंक — कहाँ से वापस मिल सकते थे</h2>", "<section class=\"tb-card\"><h2>Marks Within Reach — Where They Could Have Been Won Back</h2>") +
+          _T("<p class=\"yct-note\">इस attempt में <b class=\"num\">", "<p class=\"yct-note\">In this attempt, <b class=\"num\">") + flagged +
+          _T("</b> सवाल ऐसे थे जिनसे कुल <b class=\"num\">", "</b> questions were such that <b class=\"num\">") + totalGain +
+          _T("</b> अंक वापस मिल सकते थे।", "</b> marks in total could have been recovered.") + scoreLine + "</p>" + body +
+          _T("<p class=\"yct-note\">गिनती सिर्फ़ आपके समय, भरोसे और जवाबों से है — ", "<p class=\"yct-note\">This count is based only on your time, confidence and answers — ") +
+          _T("जल्दबाज़ी = 20 सेकंड से कम में गलत · अंदाज़ा = भरोसा सबसे कम बताया था · ", "hurry = wrong in under 20 seconds · guess = lowest confidence marked · ") +
+          _T("समय देकर छूटे = 1 मिनट से ज़्यादा देकर भी जवाब नहीं।", "skipped after time = over 1 minute spent, still no answer.") + slowLine +
           "</p></section>";
       }
       /* agla kadam (11 Dec 2026): analysis ke upar prathmikta wali
@@ -5292,36 +5295,36 @@
         try { bm = pid ? ((bmLoad()[pid] || []).length) : 0; } catch (e) { bm = 0; }
         var steps = [];
         if (wrong > 0) steps.push({
-          txt: "<b class=\"num\">" + wrong + "</b> गलत सवालों के हल पढ़ें, फिर वही सवाल दोबारा करें — गलती दोहराने से ही छूटती है।",
+          txt: "<b class=\"num\">" + wrong + _T("</b> गलत सवालों के हल पढ़ें, फिर वही सवाल दोबारा करें — गलती दोहराने से ही छूटती है।", "</b> wrong questions: read their solutions, then do the same questions again — that is how a mistake is fixed."),
           btn: "Mistake Practice", act: "wrong" });
         if (skipped > 0) steps.push({
-          txt: "<b class=\"num\">" + skipped + "</b> छूटे सवाल बिना समय-दबाव के करें — पता चलेगा कि जानकारी नहीं थी या समय कम पड़ा।",
-          btn: "छूटे सवाल फिर से", act: "skipped" });
+          txt: "<b class=\"num\">" + skipped + _T("</b> छूटे सवाल बिना समय-दबाव के करें — पता चलेगा कि जानकारी नहीं थी या समय कम पड़ा।", "</b> skipped questions without time pressure — you will find out whether you lacked the knowledge or ran short of time."),
+          btn: _T("छूटे सवाल फिर से", "Skipped Questions Again"), act: "skipped" });
         if (bm > 0) steps.push({
-          txt: "बुकमार्क किए <b class=\"num\">" + bm + "</b> सवाल दोहराएँ — ये आपने खुद चुने थे, इन्हें पक्का करना सबसे आसान अंक है।",
-          btn: "बुकमार्क वाले सवाल", act: "bm" });
+          txt: _T("बुकमार्क किए <b class=\"num\">", "Revise the <b class=\"num\">") + bm + _T("</b> सवाल दोहराएँ — ये आपने खुद चुने थे, इन्हें पक्का करना सबसे आसान अंक है।", "</b> bookmarked questions — you chose these yourself; making them certain is the easiest marks."),
+          btn: _T("बुकमार्क वाले सवाल", "Bookmarked Questions"), act: "bm" });
         if (hasty >= 2) steps.push({
-          txt: "<b class=\"num\">" + hasty + "</b> सवाल 20 सेकंड से कम में गलत हुए — अगली बार सवाल पूरा पढ़कर ही विकल्प चुनें।",
+          txt: "<b class=\"num\">" + hasty + _T("</b> सवाल 20 सेकंड से कम में गलत हुए — अगली बार सवाल पूरा पढ़कर ही विकल्प चुनें।", "</b> questions went wrong in under 20 seconds — next time, read the question fully before choosing an option."),
           btn: "", act: "" });
         steps = steps.slice(0, 3);
         if (!steps.length) {
-          return '<section class="tb-card"><h2>अगला कदम</h2>' +
-            '<p class="yct-note">इस टेस्ट में कोई गलत या छूटा सवाल नहीं — बहुत बढ़िया। ' +
-            'अब इसी परीक्षा का अगला टेस्ट दें या यही टेस्ट एग्ज़ाम मोड में दोहराकर समय भी जाँचें।</p>' +
+          return _T("<section class=\"tb-card\"><h2>अगला कदम</h2>", "<section class=\"tb-card\"><h2>Next Step</h2>") +
+            _T("<p class=\"yct-note\">इस टेस्ट में कोई गलत या छूटा सवाल नहीं — बहुत बढ़िया। ", "<p class=\"yct-note\">No wrong or skipped questions in this test — excellent. ") +
+            _T("अब इसी परीक्षा का अगला टेस्ट दें या यही टेस्ट एग्ज़ाम मोड में दोहराकर समय भी जाँचें।</p>", "Now take the next test of this exam, or repeat this one in Exam Mode to check your time too.</p>") +
             '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">' +
-            '<button class="outline-cyan-btn er-next-btn" data-act="home" type="button">टेस्ट सूची</button>' +
+            _T("<button class=\"outline-cyan-btn er-next-btn\" data-act=\"home\" type=\"button\">टेस्ट सूची</button>", "<button class=\"outline-cyan-btn er-next-btn\" data-act=\"home\" type=\"button\">Test List</button>") +
             "</div></section>";
         }
         var rows = steps.map(function (s, i) {
-          return '<div class="half-q"><span class="half-lbl" style="flex-basis:64px">कदम ' +
+          return _T("<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:64px\">कदम ", "<div class=\"half-q\"><span class=\"half-lbl\" style=\"flex-basis:64px\">Step ") +
             '<span class="num">' + (i + 1) + "</span></span>" +
             '<span style="flex:1">' + s.txt + "</span>" +
             (s.btn ? '<button class="outline-cyan-btn er-next-btn" data-act="' + s.act +
               '" type="button">' + s.btn + "</button>" : "") + "</div>";
         }).join("");
-        return '<section class="tb-card"><h2>अगला कदम — पहले ये करें</h2>' + rows +
-          '<p class="yct-note">क्रम आपके ही इस attempt से बना है — सबसे ज़्यादा अंक जहाँ से ' +
-          "वापस मिल सकते हैं, वह कदम पहले है।</p></section>";
+        return _T("<section class=\"tb-card\"><h2>अगला कदम — पहले ये करें</h2>", "<section class=\"tb-card\"><h2>Next Step — Do These First</h2>") + rows +
+          _T("<p class=\"yct-note\">क्रम आपके ही इस attempt से बना है — सबसे ज़्यादा अंक जहाँ से ", "<p class=\"yct-note\">The order is based on your own attempt — ") +
+          _T("वापस मिल सकते हैं, वह कदम पहले है।</p></section>", "the step that can win back the most marks comes first.</p></section>");
       }
       function bindNextStep(r, t) {
         var btns = document.querySelectorAll(".er-next-btn");

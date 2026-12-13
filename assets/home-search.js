@@ -404,9 +404,12 @@
         var searchCount = document.getElementById("search-count");
         if (searchCount) {
           searchCount.textContent = q
-            ? ("\u201c" + input.value.trim() + "\u201d के लिए " + visible + " टेस्ट मिले")
-            : (erSfActive() ? ("छँटाई के बाद " + visible + " टेस्ट मिले")
-              : (mode === "papers" ? ("Previous Year Papers — " + visible + " पेपर") : ""));
+            ? (erSfL("\u201c" + input.value.trim() + "\u201d के लिए " + visible + " टेस्ट मिले",
+                     visible + " tests found for \u201c" + input.value.trim() + "\u201d"))
+            : (erSfActive() ? erSfL("छँटाई के बाद " + visible + " टेस्ट मिले",
+                                    visible + " tests after filtering")
+              : (mode === "papers" ? erSfL("Previous Year Papers — " + visible + " पेपर",
+                                           "Previous Year Papers — " + visible + " papers") : ""));
         }
       }
       function clearHomeSearch(focusIt) {
