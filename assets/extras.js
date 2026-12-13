@@ -598,14 +598,28 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       "You are back online", false]);
     load();
   });
-  /* test ki ghadi dikhte hi load — samay padav na chhoote */
-  var poll = setInterval(function () {
-    if (window.__erStatusToast) { clearInterval(poll); return; }
-    if (document.getElementById("timer-val")) {
-      clearInterval(poll);
-      load();
+  /* test ki ghadi dikhte hi load — samay padav na chhoote.
+     Poll nahi: MutationObserver, ghadi milte hi band, taaki
+     homepage par hamesha timer na chale. */
+  var obs = null, queued = false;
+  function checkTimer() {
+    queued = false;
+    if (window.__erStatusToast || document.getElementById("timer-val")) {
+      if (obs) { obs.disconnect(); obs = null; }
+      if (!window.__erStatusToast) load();
+      return true;
     }
-  }, 250);
+    return false;
+  }
+  if (!checkTimer() && window.MutationObserver) {
+    obs = new MutationObserver(function () {
+      if (queued) return; queued = true;
+      if (window.requestAnimationFrame) requestAnimationFrame(checkTimer);
+      else setTimeout(checkTimer, 0);
+    });
+    obs.observe(document.documentElement,
+      { childList: true, subtree: true });
+  }
 })();
 
 /* Result Card lazy: poora code assets/result-card.js mein,
