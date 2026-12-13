@@ -3521,6 +3521,146 @@
         erSportState().quiz = null;
         erSportRefresh();
       }
+      /* Dhaatu-ayask kendra (14 Dec 2026): SSC / RRB
+         general science mein mishradhaatu ki banawat,
+         ayask-dhaatu, dhaatu tathya aur prakriya seedhe
+         poochhe jate hain (research: kai sources) — 60
+         maanak tathya 4 samoohon mein + chhipaakar abhyaas
+         (streak, best erMetalBest mein). Kisi site se
+         copy nahi. English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_METAL_TABS = [["alloy", "मिश्रधातु व बनावट", "Alloys & Composition"], ["ore", "अयस्क व धातु", "Ores & Metals"], ["metal", "धातु व तथ्य", "Metals & Facts"], ["process", "प्रक्रिया व अर्थ", "Processes & Meanings"]];
+      var ER_METAL = {"alloy": [["पीतल (Brass)", "Brass", "ताँबा + जस्ता", "Copper + Zinc"], ["काँसा (Bronze)", "Bronze", "ताँबा + टिन", "Copper + Tin"], ["इस्पात (Steel)", "Steel", "लोहा + कार्बन", "Iron + Carbon"], ["स्टेनलेस स्टील", "Stainless Steel", "लोहा + क्रोमियम + निकेल + कार्बन", "Iron + Chromium + Nickel + Carbon"], ["जर्मन सिल्वर", "German Silver", "ताँबा + जस्ता + निकेल (चाँदी नहीं)", "Copper + Zinc + Nickel (no silver)"], ["सोल्डर (Solder)", "Solder", "सीसा + टिन", "Lead + Tin"], ["ड्यूरालुमिन", "Duralumin", "एल्युमिनियम + ताँबा + मैग्नीशियम + मैंगनीज़", "Aluminium + Copper + Magnesium + Manganese"], ["गन मेटल", "Gun Metal", "ताँबा + टिन + जस्ता", "Copper + Tin + Zinc"], ["घंटा धातु (Bell Metal)", "Bell Metal", "ताँबा + अधिक टिन", "Copper + higher Tin"], ["नाइक्रोम", "Nichrome", "निकेल + क्रोमियम", "Nickel + Chromium"], ["मैग्नालियम", "Magnalium", "एल्युमिनियम + मैग्नीशियम", "Aluminium + Magnesium"], ["इनवार (Invar)", "Invar", "लोहा + निकेल", "Iron + Nickel"], ["एल्निको (Alnico)", "Alnico", "एल्युमिनियम + निकेल + कोबाल्ट + लोहा", "Aluminium + Nickel + Cobalt + Iron"], ["टाइप मेटल", "Type Metal", "सीसा + एंटिमनी + टिन", "Lead + Antimony + Tin"], ["कॉन्स्टेंटन", "Constantan", "ताँबा + निकेल", "Copper + Nickel"]], "ore": [["हेमेटाइट", "Hematite", "लोहा (Fe)", "Iron (Fe)"], ["बॉक्साइट", "Bauxite", "एल्युमिनियम (Al)", "Aluminium (Al)"], ["कॉपर पाइराइट्स", "Copper Pyrites", "ताँबा (Cu)", "Copper (Cu)"], ["जिंक ब्लेंड", "Zinc Blende", "जस्ता (Zn)", "Zinc (Zn)"], ["गैलेना", "Galena", "सीसा (Pb)", "Lead (Pb)"], ["सिनेबार", "Cinnabar", "पारा (Hg)", "Mercury (Hg)"], ["कैसिटेराइट", "Cassiterite", "टिन (Sn)", "Tin (Sn)"], ["क्रोमाइट", "Chromite", "क्रोमियम (Cr)", "Chromium (Cr)"], ["पाइरोलुसाइट", "Pyrolusite", "मैंगनीज़ (Mn)", "Manganese (Mn)"], ["मोनाज़ाइट", "Monazite", "थोरियम (Th)", "Thorium (Th)"], ["पिचब्लेंड", "Pitchblende", "यूरेनियम (U)", "Uranium (U)"], ["अर्जेंटाइट", "Argentite", "चाँदी (Ag)", "Silver (Ag)"], ["रूटाइल", "Rutile", "टाइटेनियम (Ti)", "Titanium (Ti)"], ["वोल्फ्रामाइट", "Wolframite", "टंगस्टन (W)", "Tungsten (W)"], ["पेंटलैंडाइट", "Pentlandite", "निकेल (Ni)", "Nickel (Ni)"]], "metal": [["लिथियम (Li)", "Lithium (Li)", "सबसे हल्की धातु", "Lightest metal"], ["पारा (Hg)", "Mercury (Hg)", "कमरे के तापमान पर तरल धातु", "Liquid metal at room temperature"], ["चाँदी (Ag)", "Silver (Ag)", "बिजली की सबसे अच्छी चालक धातु", "Best conductor of electricity"], ["सोना (Au)", "Gold (Au)", "सबसे अधिक तन्य धातु", "Most ductile metal"], ["टंगस्टन (W)", "Tungsten (W)", "सबसे ऊँचा गलनांक, बल्ब का तंतु", "Highest melting point; bulb filament"], ["एल्युमिनियम (Al)", "Aluminium (Al)", "भूपर्पटी में सबसे अधिक धातु", "Most abundant metal in Earth's crust"], ["सोडियम (Na)", "Sodium (Na)", "मिट्टी के तेल में रखा जाता है", "Stored in kerosene"], ["मैग्नीशियम (Mg)", "Magnesium (Mg)", "चमकीली सफ़ेद लौ से जलता है", "Burns with a bright white flame"], ["जस्ता (Zn)", "Zinc (Zn)", "गैल्वनीकरण में लोहे पर परत", "Coating on iron in galvanisation"], ["टिन (Sn)", "Tin (Sn)", "डिब्बों पर परत चढ़ाने में", "Coating food cans"], ["क्रोमियम (Cr)", "Chromium (Cr)", "स्टेनलेस स्टील को जंग-रोधी बनाता है", "Makes stainless steel rust-proof"], ["टाइटेनियम (Ti)", "Titanium (Ti)", "हलकी व मज़बूत, विमान में", "Light and strong; used in aircraft"], ["लोहा (Fe)", "Iron (Fe)", "चुंबक से आकर्षित, सबसे ज़्यादा उपयोग", "Attracted by magnet; most widely used"], ["ताँबा (Cu)", "Copper (Cu)", "बिजली के तारों में सबसे आम", "Most common in electric wires"], ["सीसा (Pb)", "Lead (Pb)", "बैटरी की प्लेटों में", "Plates in lead-acid batteries"]], "process": [["भर्जन (Roasting)", "Roasting", "सल्फ़ाइड अयस्क को हवा में गर्म करना", "Heating sulphide ore in air"], ["निस्तापन (Calcination)", "Calcination", "कार्बोनेट अयस्क को बिना हवा गर्म करना", "Heating carbonate ore without air"], ["प्रगलन (Smelting)", "Smelting", "अयस्क को गलाकर धातु निकालना", "Extracting metal by melting the ore"], ["फेन प्लवन", "Froth Flotation", "सल्फ़ाइड अयस्क का सांद्रण", "Concentration of sulphide ores"], ["गैल्वनीकरण", "Galvanisation", "लोहे पर जस्ते की परत", "Zinc coating on iron"], ["एनोडीकरण", "Anodising", "एल्युमिनियम पर ऑक्साइड परत", "Oxide layer on aluminium"], ["अमलगम", "Amalgam", "पारे के साथ बनी मिश्रधातु", "Alloy made with mercury"], ["गैंग (Gangue)", "Gangue", "अयस्क में मिली अशुद्धि", "Impurity mixed in the ore"], ["फ्लक्स (Flux)", "Flux", "अशुद्धि हटाने में सहायक पदार्थ", "Substance that helps remove impurity"], ["धातुमल (Slag)", "Slag", "फ्लक्स व गैंग से बना अपशिष्ट", "Waste formed from flux and gangue"], ["विद्युत अपघटनी शोधन", "Electrolytic Refining", "बिजली से धातु शुद्ध करना", "Purifying metal using electricity"], ["थर्माइट प्रक्रिया", "Thermite Process", "एल्युमिनियम से रेल पटरी जोड़ना", "Joining rail tracks using aluminium"], ["संक्षारण (Corrosion)", "Corrosion", "हवा-नमी से धातु का खराब होना", "Metal spoiling due to air and moisture"], ["धातुकर्म (Metallurgy)", "Metallurgy", "अयस्क से धातु निकालने की विधि", "Method of extracting metal from ore"], ["सांद्रण", "Concentration", "अयस्क से गैंग अलग करना", "Separating gangue from the ore"]]};
+      function erMetalState() {
+        if (!window.__erMetal) window.__erMetal = { tab: "alloy", quiz: null };
+        return window.__erMetal;
+      }
+      function erMetalBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erMetalBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erMetalQuizMake(tab) {
+        var list = ER_METAL[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erMetalQuizHtml() {
+        var st = erMetalState(), qz = st.quiz;
+        if (!qz) {
+          var best = erMetalBest();
+          return '<button type="button" data-metal-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-metal-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "ore"
+          ? erST("इस अयस्क से कौन-सी धातु मिलती है?", "Which metal is obtained from this ore?")
+          : st.tab === "metal"
+          ? erST("इस धातु का सही तथ्य चुनो:", "Choose the correct fact about this metal:")
+          : st.tab === "process"
+          ? erST("इस प्रक्रिया का अर्थ चुनो:", "Choose the meaning of this process:")
+          : erST("इस मिश्रधातु की बनावट चुनो:", "Choose the composition of this alloy:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-metal-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erMetalHtml() {
+        var st = erMetalState();
+        var tabs = ER_METAL_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-metal-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_METAL[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-metal-card" data-home-extra aria-label="' +
+          erST("⚗️ धातु-अयस्क केंद्र", "Metals & Ores Centre") + '">' +
+          "<h2>" + erST("⚗️ धातु-अयस्क केंद्र", "Metals & Ores Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Science में मिश्रधातु, अयस्क, धातु तथ्य और प्रक्रियाएँ सीधे पूछी जाती हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Alloys, ores, metal facts and processes are asked directly in SSC and RRB General Science — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-metal-quiz" style="margin-top:14px">' +
+          erMetalQuizHtml() + "</div></section>";
+      }
+      function erMetalRefresh() {
+        var card = document.getElementById("er-metal-card");
+        if (card) card.outerHTML = erMetalHtml();
+      }
+      function erMetalQuizStart() {
+        var st = erMetalState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erMetalQuizMake(st.tab) };
+        erMetalRefresh();
+      }
+      function erMetalQuizAnswer(val) {
+        var st = erMetalState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erMetalBest()) {
+            try {
+              localStorage.setItem("erMetalBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erMetalQuizMake(st.tab);
+        erMetalRefresh();
+      }
+      function erMetalQuizStop() {
+        erMetalState().quiz = null;
+        erMetalRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
