@@ -239,7 +239,8 @@
         var secs = getSections(t);
         var curSec = sectionIndexOf(t, currentIdx || 0);
         var pills = secs.map(function (sec, k) {
-          return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0">' + esc(erSecDisplayName(sec.name)) + '</span>';
+          var ER_SEC_EN={"रीज़निंग":"Reasoning","सामान्य जागरूकता":"General Awareness","मात्रात्मक योग्यता":"Quantitative Aptitude","अंग्रेज़ी":"English","गणित":"Maths","सामान्य ज्ञान":"General Knowledge","सामान्य विज्ञान":"General Science","संख्यात्मक योग्यता":"Numerical Ability","अंकगणित":"Arithmetic","विज्ञान":"Science","अंग्रेज़ी/हिंदी":"English/Hindi"};
+          return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0">' + esc(ER_SEC_EN[sec.name] || erSecDisplayName(sec.name)) + '</span>';
         }).join("");
         return '<div class="tb-sections">' +
           '<div><span class="sections-label">SECTIONS</span>' + pills +

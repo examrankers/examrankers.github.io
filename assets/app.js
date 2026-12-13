@@ -1783,7 +1783,7 @@
                window.matchMedia("(display-mode: standalone)").matches) ||
               window.navigator.standalone === true) return "";
         } catch (e) {}
-        return '<div id="er-install-slot" data-home-extra></div>';
+        return ''; /* Install App sirf sidebar (13 Dec 2026) */
       }
       var erInstallHtmlStub = erInstallHtml;
       function erFillInstall() {

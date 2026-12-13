@@ -37,7 +37,7 @@ function __erExtrasStyle(id, css) {
         if (window.__erPwaInstallLoading) return;
         window.__erPwaInstallLoading = 1;
         var s = document.createElement("script");
-        s.src = "assets/pwa-install.js"; s.async = true;
+        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js"; s.async = true;
         s.onerror = function () { window.__erPwaInstallLoading = 0; };
         document.head.appendChild(s);
       });
@@ -86,6 +86,11 @@ function __erExtrasStyle(id, css) {
           } catch (e) {}
         }
         navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (erSwHadController && !document.querySelector(".player-page") &&
+              !sessionStorage.getItem("erSwReloaded")) {
+            try { sessionStorage.setItem("erSwReloaded", "1"); } catch (e) {}
+            location.reload(); return;
+          }
           if (erSwHadController && !erSwNoticeTimer)
             erSwNoticeTimer = setTimeout(erSwShowNotice, 800);
           erSwHadController = true;

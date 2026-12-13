@@ -1455,3 +1455,19 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   .player-page.er-fit-5 .q-head-row{margin-bottom:6px!important;padding-bottom:6px!important}
 }
 
+/* ===== Mobile test screen v2: neeche paanchon button ek line (13 Dec) ===== */
+@media(max-width:760px){
+  .player-page #player-filter{display:none!important}
+  .player-page .section-pill{padding:0 11px!important;font-size:13px!important}
+  .player-page .player-footer{grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.85fr)!important;gap:5px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}
+  .player-page .player-footer .foot-btn{min-height:48px!important;font-size:12.5px!important;padding:0 2px!important;border-radius:11px!important}
+  .player-page .player-footer #btn-prev{grid-column:1!important;grid-row:1!important}
+  .player-page .player-footer #btn-next{grid-column:2!important;grid-row:1!important;font-size:13.5px!important}
+  .player-page .player-footer .pal-toggle{grid-column:3!important;grid-row:1!important}
+  .player-page .player-footer #btn-qpaper{grid-column:4!important;grid-row:1!important}
+  .player-page .player-footer #btn-submit-side{grid-column:5!important;grid-row:1!important}
+  .player-page.er-fit-3 .player-footer,.player-page.er-fit-4 .player-footer,.player-page.er-fit-5 .player-footer{
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.85fr)!important}
+  #er-install-btn{display:none!important}
+}
+

@@ -604,7 +604,7 @@
         } else {
           leftHtml =
             '<div class="q-head-row">' +
-              '<span class="q-no">Question No.<span class="num">' + (i + 1) + '</span>' + (q.sec ? '<span class="meta-pill pill-skip">' + esc(q.sec) + '</span>' : '') + '</span>' +
+              '<span class="q-no">Q.<span class="num">' + (i + 1) + '</span>' + (q.sec ? '<span class="meta-pill pill-skip">' + esc(q.sec) + '</span>' : '') + '</span>' +
               '<span class="q-head-meta">' + marksPillsHtml +
                 (s.mode === "hall" ? '' : '<span class="q-per-timer num" title="इस सवाल पर लगा समय / Time on this question">' + TB_ICONS.clock + '<span id="q-time-val">' + fmtTime(s.qTimes[i] || 0) + '</span></span>') +
               '</span>' +
@@ -619,7 +619,6 @@
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak" type="button" aria-pressed="false" title="सवाल, विकल्प और हल आवाज़ में सुनें">🔊 Listen</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak-pause" type="button" aria-pressed="false" title="सुनना रोकें या जारी करें" hidden>⏸️ Stop</button>') +
                 '<button class="tool-btn" id="btn-mark-next" type="button">Mark for Review &amp; Next</button>' +
-                '<button class="tool-btn" id="btn-qpaper" type="button">Question Paper</button>' +
                 '<button class="tool-text-btn" id="btn-clear" type="button">' + TB_ICONS.cross + 'Clear Response</button>' +
                 (s.mode === "hall" ? '' : '<button class="tool-btn font-btn" id="btn-font-dec" type="button" title="अक्षर छोटा करें" aria-label="अक्षर छोटा करें">A-</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn font-btn" id="btn-font-inc" type="button" title="अक्षर बड़ा करें" aria-label="अक्षर बड़ा करें">A+</button>') +
@@ -671,7 +670,8 @@
             '<button class="foot-btn foot-prev" id="btn-prev" type="button"' + (i === 0 ? " disabled" : "") + '>Previous</button>' +
             '<button class="foot-btn foot-next" id="btn-next" type="button">Save &amp; Next</button>' +
             '<span class="footer-time">Total Time Left: <b class="num" id="footer-time-val">' + fmtClock(s.timeLeft) + '</b></span>' +
-            '<button class="foot-btn foot-light pal-toggle" type="button" data-pal-toggle aria-expanded="false">☰ List</button>' +
+            '<button class="foot-btn foot-light pal-toggle" type="button" data-pal-toggle aria-expanded="false">Questions</button>' +
+            '<button class="foot-btn foot-light" id="btn-qpaper" type="button">Paper</button>' +
             '<button class="foot-btn foot-submit" id="btn-submit-side" type="button">Submit</button>' +
             '<span class="kbd-hint">' + _T('कीबोर्ड: <kbd>1</kbd>–<kbd>5</kbd> विकल्प · <kbd>←</kbd> पिछला · <kbd>→</kbd> अगला · <kbd>M</kbd> रिव्यू के लिए मार्क · <kbd>X</kbd> जवाब हटाएँ · <kbd>+</kbd>/<kbd>-</kbd> अक्षर छोटा-बड़ा', 'Keyboard: <kbd>1</kbd>–<kbd>5</kbd> options · <kbd>←</kbd> previous · <kbd>→</kbd> next · <kbd>M</kbd> mark for review · <kbd>X</kbd> clear answer · <kbd>+</kbd>/<kbd>-</kbd> text size') + '</span>' +
           '</footer>' +
