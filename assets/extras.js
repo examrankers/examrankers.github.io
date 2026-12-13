@@ -620,13 +620,63 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
 })();
 
 /* Homepage card lazy: aaj ka sawaal + ulti ginti ka code
-   assets/home-cards.js mein, sirf homepage par load; card
-   MutationObserver se sahi jagah/kram mein judte hain. */
+   assets/home-cards.js mein hai aur card homepage ke sabse
+   neeche hain, isliye file (aur uske peeche qotd-pool.js)
+   homepage khulte hi load NAHI hoti — sirf tab load hoti hai
+   jab neeche wala hissa paas aaye (.er-final-cta/.site-foot
+   IntersectionObserver rootMargin 1200px, ya scroll par
+   neeche se 1600px ke andar; page chhota ho to IO turant
+   bata deta hai). Card MutationObserver se sahi jagah/kram
+   mein judte hain, der se load par bhi wahi card dikhta hai. */
 (function () {
   if (window.__erHomeCards) return;
   window.__erHomeCards = 1;
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
-  var s = document.createElement("script");
-  s.src = "assets/home-cards.js";
-  document.head.appendChild(s);
+  var done = false, io = null, mo = null;
+  function load() {
+    if (done) return;
+    done = true;
+    if (io) io.disconnect();
+    if (mo) mo.disconnect();
+    window.removeEventListener("scroll", onScroll);
+    var s = document.createElement("script");
+    s.src = "assets/home-cards.js";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.__erLoadHomeCards = load;
+  function nearBottom() {
+    var de = document.documentElement;
+    var h = Math.max(de.scrollHeight, document.body ?
+      document.body.scrollHeight : 0);
+    return h - (window.scrollY + window.innerHeight) < 1600;
+  }
+  function onScroll() { if (nearBottom()) load(); }
+  function watch() {
+    if (done) return true;
+    var anchor = document.querySelector(".er-final-cta, .site-foot");
+    if (!anchor) return false;
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) load();
+      }, { rootMargin: "1200px 0px" });
+      io.observe(anchor);
+    }
+    if (nearBottom()) load();
+    return true;
+  }
+  function start() {
+    if (watch()) { /* anchor mil gaya */ }
+    else if (window.MutationObserver && document.body) {
+      mo = new MutationObserver(function () {
+        if (watch() && mo) { mo.disconnect(); mo = null; }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (nearBottom()) load();
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
