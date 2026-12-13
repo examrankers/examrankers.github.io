@@ -1,7 +1,7 @@
 /* ExamRankers extras: homepage aur saare category page ka
    saajha code — offline banner, PWA/SW suchna, offline/settings/
-   bhasha/zoom/keyboard/modal/status/result/home-card ke chhote
-   lazy loader. Bhaari code alag fileon mein hai aur zaroorat
+   bhasha ke chhote lazy loader (zoom/keyboard/modal/status/
+   result/home-card trigger extras-lazy.js mein, idle load). Bhaari code alag fileon mein hai aur zaroorat
    par hi load hota hai, isliye ye file halki rakho. */
 function __erExtrasStyle(id, css) {
   var s = document.createElement("style");
@@ -405,346 +405,87 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
-/* Figure zoom lazy (13 Dec 2026): badi image ka poora code
-   assets/img-zoom.js mein hai aur sirf pehli figure click par
-   load hota hai — bina figure wale page use download/parse
-   nahi karte. Loader pehli click rok kar yaad rakhta hai aur
-   load hote hi wahi click dobara chala deta hai, isliye pehli
-   baar bhi figure badi khulti hai aur option galti se nahi
-   chunta. */
+/* Speed split (13 Dec 2026): zoom/keyboard/modal/status/
+   result/home-card ke trigger assets/extras-lazy.js mein hain —
+   pehle paint ke liye zaroori nahi. Halka stub: khaali samay
+   (idle) ya pehle sparsh/kunji/scroll par load; Data Saver/2g
+   par idle load nahi, sirf asal istemaal par. Pehla figure
+   click / shortcut / sandesh yaad rakha jata hai aur lazy file
+   aate hi wahi kaam ho jata hai. */
 (function () {
-  if (window.__erZoomLoader || window.__erImgZoom) return;
-  window.__erZoomLoader = 1;
+  if (window.__erExtrasLazy) return;
   var loading = false;
-  document.addEventListener("click", function (e) {
-    if (window.__erImgZoom) return;
-    var t = e.target;
-    if (!t || !t.classList ||
-        !(t.classList.contains("q-fig") ||
-          t.classList.contains("opt-img"))) return;
-    e.preventDefault(); e.stopPropagation();
-    window.__erZoomSeed = t;
-    if (loading) return;
-    loading = true;
-    var s = document.createElement("script");
-    s.src = "assets/img-zoom.js";
-    s.onerror = function () { loading = false; };
-    document.head.appendChild(s);
-  }, true);
-})();
-
-/* Keyboard lazy: poora code assets/keyboard.js mein, sirf
-   pehli shortcut kunji (Ctrl/Cmd+K, / ya ?) par load; loader
-   wahi kaam load ke turant baad kar deta hai. Test/type karte
-   samay loader band rehta hai. */
-(function () {
-  if (window.__erKeysLoader) return;
-  window.__erKeysLoader = 1;
-  function en() { return window.erUiLangPref === "en"; }
-  function typing(t) {
-    return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
-      t.tagName === "SELECT" || t.isContentEditable);
-  }
-  function busy() {
-    return document.querySelector(".player-page,.instr-page") ||
-      document.querySelector(".modal-overlay:not([hidden])") ||
-      document.querySelector(".er-img-zoom");
-  }
-  function hasSearch() {
-    return !!(document.getElementById("er-hero-search") ||
-      document.getElementById("header-search"));
-  }
-  var loading = false, queue = [];
-  function load(action) {
-    queue.push(action);
-    if (loading) return;
-    loading = true;
-    var s = document.createElement("script");
-    s.src = "assets/keyboard.js";
-    s.onload = function () {
-      var q = queue; queue = [];
-      q.forEach(function (a) {
-        if (window.__erKeysAction) window.__erKeysAction(a);
-      });
-    };
-    s.onerror = function () {
-      loading = false;
-      var q = queue; queue = [];
-      /* file na aaye to khoj wala kaam yahin kar do */
-      if (q.indexOf("search") >= 0) {
-        var hero = document.getElementById("er-hero-search");
-        var head = document.getElementById("header-search");
-        var box = (hero && hero.offsetParent !== null) ? hero : head;
-        if (box) { box.focus(); try { box.select(); } catch (e) {} }
-      }
-    };
-    document.head.appendChild(s);
-  }
-  document.addEventListener("keydown", function (e) {
-    if (window.__erKeys) return; /* asal handler lag chuka */
-    if ((e.ctrlKey || e.metaKey) && !e.altKey &&
-        (e.key === "k" || e.key === "K")) {
-      if (busy() || !hasSearch()) return;
-      e.preventDefault(); load("search"); return;
-    }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (typing(e.target) || busy()) return;
-    if (e.key === "/" && hasSearch()) {
-      e.preventDefault(); load("search");
-    } else if (e.key === "?") {
-      e.preventDefault(); load("help");
-    }
-  });
-  function mark() {
-    ["header-search", "er-hero-search"].forEach(function (id) {
-      var b = document.getElementById(id);
-      if (b && !b.getAttribute("aria-keyshortcuts")) {
-        b.setAttribute("aria-keyshortcuts", "Control+K");
-        b.title = en() ? "Search tests (Ctrl+K)" : "टेस्ट खोजें (Ctrl+K)";
-      }
-    });
-  }
-  mark();
-  var markQueued = false;
-  new MutationObserver(function () {
-    if (markQueued) return; markQueued = true;
-    requestAnimationFrame(function () { markQueued = false; mark(); });
-  }).observe(document.documentElement,
-    { childList: true, subtree: true });
-})();
-
-/* Modal focus lazy: poora code assets/modal-focus.js mein,
-   sirf pehla modal khulte hi load. Loader kholne wala button
-   yaad rakhta hai, scroll band karta hai aur load tak Tab
-   rokta hai — pehle modal par bhi focus surakshit rehta hai. */
-(function () {
-  if (window.__erModalLoader || window.__erModalFocus) return;
-  window.__erModalLoader = 1;
-  var SEL = ".modal-overlay:not([hidden]),.er-img-zoom,.er-a11y-back,.er-keys-ov";
-  var loading = false, queued = false, lastOut = null, prevOv = null;
-  function noteOut(e) {
-    var t = e.target;
-    if (!t || !t.closest || t.closest(SEL)) return;
-    var el = t.closest("button,a[href],input,select,textarea,[tabindex]");
-    if (el) lastOut = el;
-  }
-  document.addEventListener("focusin", noteOut, true);
-  document.addEventListener("click", noteOut, true);
   function load() {
-    if (loading || window.__erModalFocus) return;
-    loading = true;
-    if (document.body && prevOv === null) {
-      prevOv = document.body.style.overflow || "";
-      document.body.style.overflow = "hidden";
-    }
-    window.__erModalSeed = { lastOut: lastOut, prevOv: prevOv };
-    var s = document.createElement("script");
-    s.src = "assets/modal-focus.js";
-    s.onerror = function () {
-      loading = false;
-      if (document.body && prevOv !== null &&
-          !document.querySelector(SEL)) {
-        document.body.style.overflow = prevOv; prevOv = null;
-      }
-    };
-    document.head.appendChild(s);
-  }
-  function check() {
-    queued = false;
-    if (!window.__erModalFocus && document.querySelector(SEL)) load();
-  }
-  function queue() {
-    if (queued) return; queued = true;
-    if (window.requestAnimationFrame) requestAnimationFrame(check);
-    else setTimeout(check, 0);
-  }
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Tab" || window.__erModalFocus) return;
-    if (document.querySelector(SEL)) { e.preventDefault(); load(); }
-  }, true);
-  new MutationObserver(queue).observe(document.documentElement,
-    { childList: true, subtree: true, attributes: true,
-      attributeFilter: ["hidden"] });
-  queue();
-})();
-
-/* Status suchna lazy: toast/aria-live ka poora code
-   assets/status-toast.js mein, sirf pehli zaroorat par load
-   (erAnnounce, Mark/Bookmark/Clear/raat-mode click, test ki
-   ghadi, internet wapas). Loader pehla sandesh yaad rakhkar
-   load ke turant baad dikha deta hai. */
-(function () {
-  if (window.__erStatusLoader) return;
-  window.__erStatusLoader = 1;
-  var loading = false, queue = [];
-  window.__erStatusQueue = queue;
-  function load() {
-    if (loading || window.__erStatusToast) return;
+    if (loading || window.__erExtrasLazy) return;
     loading = true;
     var s = document.createElement("script");
-    s.src = "assets/status-toast.js";
-    s.onload = function () { loading = false; };
-    s.onerror = function () { loading = false; };
-    document.head.appendChild(s);
-  }
-  window.erAnnounce = function (hi, enText, urgent) {
-    queue.push(["announce", hi, enText, urgent]);
-    load();
-  };
-  document.addEventListener("click", function (e) {
-    if (window.__erStatusToast) return;
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var b = t.closest("#btn-mark,#btn-mark-next,#btn-bookmark," +
-      "#btn-clear,#btn-night");
-    if (!b) return;
-    queue.push(["click", {
-      id: b.id || "btn-night",
-      on: b.classList.contains("is-on"),
-      answered: !!document.querySelector('[data-opt][aria-pressed="true"]')
-    }]);
-    load();
-  }, true);
-  window.addEventListener("online", function () {
-    if (window.__erStatusToast) return;
-    queue.push(["announce", "इंटरनेट वापस आ गया",
-      "You are back online", false]);
-    load();
-  });
-  /* test ki ghadi dikhte hi load — samay padav na chhoote.
-     Poll nahi: MutationObserver, ghadi milte hi band, taaki
-     homepage par hamesha timer na chale. */
-  var obs = null, queued = false;
-  function checkTimer() {
-    queued = false;
-    if (window.__erStatusToast || document.getElementById("timer-val")) {
-      if (obs) { obs.disconnect(); obs = null; }
-      if (!window.__erStatusToast) load();
-      return true;
-    }
-    return false;
-  }
-  if (!checkTimer() && window.MutationObserver) {
-    obs = new MutationObserver(function () {
-      if (queued) return; queued = true;
-      if (window.requestAnimationFrame) requestAnimationFrame(checkTimer);
-      else setTimeout(checkTimer, 0);
-    });
-    obs.observe(document.documentElement,
-      { childList: true, subtree: true });
-  }
-})();
-
-/* Result Card lazy: poora code assets/result-card.js mein,
-   sirf result page ka print button dikhne par load; card code
-   MutationObserver se Download/Share button jodta hai. */
-(function () {
-  if (window.__erResultCardLoader) return;
-  window.__erResultCardLoader = 1;
-  var done = false, queued = false;
-  function maybe() {
-    queued = false;
-    if (done || !document.getElementById("btn-print-result")) return;
-    done = true;
-    var s = document.createElement("script");
-    s.src = "assets/result-card.js";
-    document.head.appendChild(s);
-  }
-  function queue() {
-    if (queued || done) return; queued = true;
-    setTimeout(maybe, 60);
-  }
-  function start() {
-    maybe();
-    if (!done && window.MutationObserver && document.body)
-      new MutationObserver(queue).observe(document.body,
-        { childList: true, subtree: true });
-  }
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", start);
-  else start();
-})();
-
-/* Homepage card lazy: aaj ka sawaal + ulti ginti ka code
-   assets/home-cards.js mein hai aur card homepage ke sabse
-   neeche hain, isliye file (aur uske peeche qotd-pool.js)
-   homepage khulte hi load NAHI hoti — pehle paint ke baad
-   khaali samay (idle) mein load hoti hai, taaki neeche
-   pahunchte hi card taiyaar milein aur seedha neeche jaane
-   (End/scrollbar) par bhi dikhein; Data Saver/2g par idle
-   load nahi, wahan sirf neeche wala hissa paas aane par
-   (.site-foot IntersectionObserver rootMargin 1800px, ya
-   scroll par neeche se 1600px ke andar) load hoti hai.
-   Card MutationObserver se sahi jagah/kram mein judte hain,
-   der se load par bhi wahi card dikhta hai. */
-(function () {
-  if (window.__erHomeCards) return;
-  window.__erHomeCards = 1;
-  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
-  var done = false, io = null, mo = null;
-  function load() {
-    if (done) return;
-    done = true;
-    if (io) io.disconnect();
-    if (mo) mo.disconnect();
-    window.removeEventListener("scroll", onScroll);
-    if (window.__erLoadI18nLazy) window.__erLoadI18nLazy();
-    var s = document.createElement("script");
-    s.src = "assets/home-cards.js";
+    s.src = "assets/extras-lazy.js";
     s.async = true;
+    s.onload = function () { window.__erExtrasLazy = 1; };
+    s.onerror = function () { loading = false; };
     document.head.appendChild(s);
   }
-  window.__erLoadHomeCards = load;
-  function nearBottom() {
-    var de = document.documentElement;
-    var h = Math.max(de.scrollHeight, document.body ?
-      document.body.scrollHeight : 0);
-    return window.scrollY > 300 &&
-      h - (window.scrollY + window.innerHeight) < 1600;
+  window.__erLoadExtrasLazy = load;
+  if (!window.erAnnounce) {
+    window.__erStatusEarlyQueue = [];
+    window.erAnnounce = function (hi, enText, urgent) {
+      if (window.__erStatusLoader) return;
+      window.__erStatusEarlyQueue.push(
+        ["announce", hi, enText, urgent]);
+      load();
+    };
   }
-  function onScroll() { if (nearBottom()) load(); }
-  function watch() {
-    if (done) return true;
-    var anchor = document.querySelector(".er-final-cta, .site-foot");
-    if (!anchor) return false;
-    if (window.IntersectionObserver) {
-      io = new IntersectionObserver(function (es) {
-        if (es.some(function (e) { return e.isIntersecting; })) load();
-      }, { rootMargin: "1800px 0px" });
-      io.observe(anchor);
+  document.addEventListener("click", function (e) {
+    if (window.__erExtrasLazy || window.__erImgZoom) return;
+    var t = e.target;
+    if (t && t.classList &&
+        (t.classList.contains("q-fig") ||
+         t.classList.contains("opt-img"))) {
+      e.preventDefault(); e.stopPropagation();
+      window.__erZoomSeed = t;
+      load();
     }
-    return true;
-  }
-  function start() {
-    if (watch()) { /* anchor mil gaya */ }
-    else if (window.MutationObserver && document.body) {
-      mo = new MutationObserver(function () {
-        if (watch() && mo) { mo.disconnect(); mo = null; }
-      });
-      mo.observe(document.body, { childList: true, subtree: true });
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (window.__erExtrasLazy) return;
+    var t = e.target;
+    var typing = t && (t.tagName === "INPUT" ||
+      t.tagName === "TEXTAREA" || t.tagName === "SELECT" ||
+      t.isContentEditable);
+    var busy = document.querySelector(
+      ".player-page,.instr-page,.modal-overlay:not([hidden])");
+    if (!busy && (e.ctrlKey || e.metaKey) && !e.altKey &&
+        (e.key === "k" || e.key === "K") && !typing) {
+      e.preventDefault();
+      window.__erKeysEarly = "search"; load();
+    } else if (!busy && !e.ctrlKey && !e.metaKey && !e.altKey &&
+               !typing && (e.key === "/" || e.key === "?")) {
+      e.preventDefault();
+      window.__erKeysEarly = e.key === "/" ? "search" : "help";
+      load();
+    } else load();
+  }, true);
+  document.addEventListener("pointerdown", load, true);
+  window.addEventListener("scroll", load,
+    { passive: true, once: true });
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (t && t.closest &&
+        !t.closest(".modal-overlay,.er-img-zoom")) {
+      var el = t.closest(
+        "button,a[href],input,select,textarea,[tabindex]");
+      if (el) window.__erModalEarlyOut = el;
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    if (window.scrollY > 300 && nearBottom()) load();
-    /* Khaali samay mein pehle se load (13 Dec 2026): homepage
-       bahut lamba hai aur scroll par aur badhta hai, isliye
-       sirf neeche-paas wale trigger se card aksar der se aate
-       the. Idle load se pehla paint halka rehta hai aur card
-       neeche taiyaar milte hain. Data Saver/2g/low-data par
-       idle load band — wahan scroll trigger hi chalega. */
-    try {
-      var conn = navigator.connection || {};
-      var slow = conn.saveData ||
-        /^(slow-)?2g$/.test(conn.effectiveType || "") ||
-        (window.erLowDataOn && window.erLowDataOn());
-      if (!slow) {
-        if (window.requestIdleCallback)
-          requestIdleCallback(function () { load(); },
-            { timeout: 4000 });
-        else setTimeout(load, 3500);
-      }
-    } catch (e) {}
-  }
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", start);
-  else start();
+    load();
+  }, true);
+  try {
+    var conn = navigator.connection || {};
+    var slow = conn.saveData ||
+      /^(slow-)?2g$/.test(conn.effectiveType || "");
+    if (!slow) {
+      if (window.requestIdleCallback)
+        requestIdleCallback(load, { timeout: 2500 });
+      else setTimeout(load, 1800);
+    }
+  } catch (e) { setTimeout(load, 1800); }
 })();
