@@ -3941,6 +3941,145 @@
         erAwardState().quiz = null;
         erAwardRefresh();
       }
+      /* Lekhak-rachna kendra (14 Dec 2026): SSC / RRB
+         general awareness mein rachna-lekhak, aatmakatha
+         aur prasiddh paatra seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erAuthorBest mein). Kisi site se copy nahi.
+         English mode mein angrezi, Hindi leak nahi. */
+      var ER_AUTHOR_TABS = [["hindi", "हिंदी रचना व लेखक", "Hindi Works & Authors"], ["world", "विश्व रचना व लेखक", "World Works & Authors"], ["auto", "आत्मकथा व लेखक", "Autobiographies"], ["hero", "प्रसिद्ध पात्र", "Famous Characters"]];
+      var ER_AUTHOR = {"hindi": [["गोदान", "Godan", "मुंशी प्रेमचंद", "Munshi Premchand"], ["रामचरितमानस", "Ramcharitmanas", "गोस्वामी तुलसीदास", "Goswami Tulsidas"], ["कामायनी", "Kamayani", "जयशंकर प्रसाद", "Jaishankar Prasad"], ["मैला आँचल", "Maila Anchal", "फणीश्वरनाथ रेणु", "Phanishwar Nath Renu"], ["राग दरबारी", "Raag Darbari", "श्रीलाल शुक्ल", "Shrilal Shukla"], ["तमस", "Tamas", "भीष्म साहनी", "Bhishm Sahni"], ["झाँसी की रानी", "Jhansi Ki Rani", "सुभद्रा कुमारी चौहान", "Subhadra Kumari Chauhan"], ["मधुशाला", "Madhushala", "हरिवंश राय बच्चन", "Harivansh Rai Bachchan"], ["साकेत", "Saket", "मैथिलीशरण गुप्त", "Maithilisharan Gupt"], ["कुरुक्षेत्र", "Kurukshetra", "रामधारी सिंह दिनकर", "Ramdhari Singh Dinkar"], ["गीतांजलि", "Gitanjali", "रवींद्रनाथ ठाकुर", "Rabindranath Tagore"], ["देवदास", "Devdas", "शरतचंद्र चट्टोपाध्याय", "Sarat Chandra Chattopadhyay"], ["चंद्रकांता", "Chandrakanta", "देवकीनंदन खत्री", "Devaki Nandan Khatri"], ["अंधेर नगरी", "Andher Nagari", "भारतेंदु हरिश्चंद्र", "Bharatendu Harishchandra"], ["सूरसागर", "Sursagar", "सूरदास", "Surdas"]], "world": [["हैमलेट", "Hamlet", "विलियम शेक्सपियर", "William Shakespeare"], ["वॉर एंड पीस", "War and Peace", "लियो टॉलस्टॉय", "Leo Tolstoy"], ["प्राइड एंड प्रेजुडिस", "Pride and Prejudice", "जेन ऑस्टेन", "Jane Austen"], ["ग्रेट एक्सपेक्टेशंस", "Great Expectations", "चार्ल्स डिकेंस", "Charles Dickens"], ["टॉम सॉयर के साहसिक कार्य", "The Adventures of Tom Sawyer", "मार्क ट्वेन", "Mark Twain"], ["एलिस इन वंडरलैंड", "Alice's Adventures in Wonderland", "लुईस कैरोल", "Lewis Carroll"], ["द ओडिसी", "The Odyssey", "होमर", "Homer"], ["डॉन क्विक्सोट", "Don Quixote", "मिगुएल दे सर्वांतेस", "Miguel de Cervantes"], ["क्राइम एंड पनिशमेंट", "Crime and Punishment", "फ़्योदोर दोस्तोएव्स्की", "Fyodor Dostoevsky"], ["वन हंड्रेड इयर्स ऑफ सॉलिट्यूड", "One Hundred Years of Solitude", "गैब्रियल गार्सिया मार्खेज़", "Gabriel Garcia Marquez"], ["द ओल्ड मैन एंड द सी", "The Old Man and the Sea", "अर्नेस्ट हेमिंग्वे", "Ernest Hemingway"], ["जेन आयर", "Jane Eyre", "शार्लेट ब्रोंटे", "Charlotte Bronte"], ["वुदरिंग हाइट्स", "Wuthering Heights", "एमिली ब्रोंटे", "Emily Bronte"], ["द ग्रेट गैत्सबी", "The Great Gatsby", "एफ. स्कॉट फ़िट्ज़गेराल्ड", "F. Scott Fitzgerald"], ["मोबी-डिक", "Moby-Dick", "हरमन मेलविल", "Herman Melville"]], "auto": [["सत्य के प्रयोग", "My Experiments with Truth", "महात्मा गांधी", "Mahatma Gandhi"], ["भारत एक खोज", "The Discovery of India", "जवाहरलाल नेहरू", "Jawaharlal Nehru"], ["विंग्स ऑफ फायर", "Wings of Fire", "ए. पी. जे. अब्दुल कलाम", "A. P. J. Abdul Kalam"], ["द स्टोरी ऑफ माय लाइफ", "The Story of My Life", "हेलेन केलर", "Helen Keller"], ["लॉन्ग वॉक टू फ्रीडम", "Long Walk to Freedom", "नेल्सन मंडेला", "Nelson Mandela"], ["आई एम मलाला", "I Am Malala", "मलाला यूसुफ़ज़ई", "Malala Yousafzai"], ["प्लेइंग इट माय वे", "Playing It My Way", "सचिन तेंदुलकर", "Sachin Tendulkar"], ["द टेस्ट ऑफ माय लाइफ", "The Test of My Life", "युवराज सिंह", "Yuvraj Singh"], ["अनब्रेकेबल", "Unbreakable", "मैरी कॉम", "Mary Kom"], ["ऐस अगेंस्ट ऑड्स", "Ace Against Odds", "सानिया मिर्ज़ा", "Sania Mirza"], ["माय कंट्री माय लाइफ", "My Country My Life", "लालकृष्ण आडवाणी", "L. K. Advani"], ["रोमांसिंग विद लाइफ", "Romancing with Life", "देव आनंद", "Dev Anand"], ["खुल्लम खुल्ला", "Khullam Khulla", "ऋषि कपूर", "Rishi Kapoor"], ["द डायरी ऑफ अ यंग गर्ल", "The Diary of a Young Girl", "ऐनी फ्रैंक", "Anne Frank"], ["वेटिंग फॉर अ वीज़ा", "Waiting for a Visa", "बी. आर. आंबेडकर", "B. R. Ambedkar"]], "hero": [["होरी", "Hori", "गोदान — मुंशी प्रेमचंद", "Godan — Munshi Premchand"], ["शर्लक होम्स", "Sherlock Holmes", "आर्थर कॉनन डॉयल", "Arthur Conan Doyle"], ["हैरी पॉटर", "Harry Potter", "जे. के. रोलिंग", "J. K. Rowling"], ["जेम्स बॉन्ड", "James Bond", "इयान फ्लेमिंग", "Ian Fleming"], ["एलिस", "Alice", "एलिस इन वंडरलैंड — लुईस कैरोल", "Alice in Wonderland — Lewis Carroll"], ["हकलबेरी फिन", "Huckleberry Finn", "मार्क ट्वेन", "Mark Twain"], ["रॉबिन्सन क्रूसो", "Robinson Crusoe", "डैनियल डेफो", "Daniel Defoe"], ["गुलिवर", "Gulliver", "जोनाथन स्विफ्ट", "Jonathan Swift"], ["ओलिवर ट्विस्ट", "Oliver Twist", "चार्ल्स डिकेंस", "Charles Dickens"], ["स्वामी", "Swami", "मालगुडी — आर. के. नारायण", "Malgudi — R. K. Narayan"], ["फेलुदा", "Feluda", "सत्यजीत रे", "Satyajit Ray"], ["ब्योमकेश बक्शी", "Byomkesh Bakshi", "शरदिंदु बंद्योपाध्याय", "Sharadindu Bandyopadhyay"], ["चाचा चौधरी", "Chacha Chaudhary", "प्राण कुमार शर्मा", "Pran Kumar Sharma"], ["मोगली", "Mowgli", "द जंगल बुक — रुडयार्ड किपलिंग", "The Jungle Book — Rudyard Kipling"], ["देवदास (पात्र)", "Devdas (character)", "शरतचंद्र चट्टोपाध्याय", "Sarat Chandra Chattopadhyay"]]};
+      function erAuthorState() {
+        if (!window.__erAuthor) window.__erAuthor = { tab: "hindi", quiz: null };
+        return window.__erAuthor;
+      }
+      function erAuthorBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erAuthorBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erAuthorQuizMake(tab) {
+        var list = ER_AUTHOR[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erAuthorQuizHtml() {
+        var st = erAuthorState(), qz = st.quiz;
+        if (!qz) {
+          var best = erAuthorBest();
+          return '<button type="button" data-author-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-author-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "world"
+          ? erST("इस रचना के लेखक चुनो:", "Choose the author of this work:")
+          : st.tab === "auto"
+          ? erST("यह आत्मकथा किसकी है?", "Whose autobiography is this?")
+          : st.tab === "hero"
+          ? erST("यह पात्र किससे जुड़ा है?", "This character is linked to:")
+          : erST("इस रचना के लेखक चुनो:", "Choose the author of this work:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-author-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erAuthorHtml() {
+        var st = erAuthorState();
+        var tabs = ER_AUTHOR_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-author-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_AUTHOR[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-author-card" data-home-extra aria-label="' +
+          erST("✍️ लेखक–रचना केंद्र", "Authors & Works Centre") + '">' +
+          "<h2>" + erST("✍️ लेखक–रचना केंद्र", "Authors & Works Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में रचना-लेखक, आत्मकथा और प्रसिद्ध पात्र सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Work-author pairs, autobiographies and famous characters are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-author-quiz" style="margin-top:14px">' +
+          erAuthorQuizHtml() + "</div></section>";
+      }
+      function erAuthorRefresh() {
+        var card = document.getElementById("er-author-card");
+        if (card) card.outerHTML = erAuthorHtml();
+      }
+      function erAuthorQuizStart() {
+        var st = erAuthorState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erAuthorQuizMake(st.tab) };
+        erAuthorRefresh();
+      }
+      function erAuthorQuizAnswer(val) {
+        var st = erAuthorState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erAuthorBest()) {
+            try {
+              localStorage.setItem("erAuthorBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erAuthorQuizMake(st.tab);
+        erAuthorRefresh();
+      }
+      function erAuthorQuizStop() {
+        erAuthorState().quiz = null;
+        erAuthorRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
