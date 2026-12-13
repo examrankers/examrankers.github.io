@@ -13,6 +13,8 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
       var CACHE_NAME = "examrankers-v1";
       var META_KEY = "erOfflinePacks";
       var curTestId = null;
+      function en() { return window.erUiLangPref === "en"; }
+      function T(h, e) { return en() ? e : h; }
 
       function metaGet() {
         try { return JSON.parse(localStorage.getItem(META_KEY) || "{}") || {}; }
@@ -28,7 +30,7 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
       }
       function fmtDate(ts) {
         try {
-          return new Date(ts).toLocaleDateString("hi-IN",
+          return new Date(ts).toLocaleDateString(en() ? "en-IN" : "hi-IN",
             { day: "numeric", month: "short", year: "numeric" });
         } catch (e) { return ""; }
       }
@@ -161,20 +163,27 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
       function panelHtml(testId) {
         var pack = metaGet()[testId];
         if (pack) {
-          return '<h2>📥 ऑफ़लाइन सहेजा है ✓</h2>' +
-            '<p>यह टेस्ट बिना इंटरनेट भी खुलेगा। आकार: <b>' +
+          return T('<h2>📥 ऑफ़लाइन सहेजा है ✓</h2>',
+                   '<h2>📥 Saved offline ✓</h2>') +
+            T('<p>यह टेस्ट बिना इंटरनेट भी खुलेगा। आकार: <b>',
+              '<p>This test will open even without internet. Size: <b>') +
             fmtSize(pack.bytes) + '</b>' +
-            (pack.imgs ? ' · तस्वीरें: <b>' + pack.imgs + '</b>' : '') +
-            ' · सहेजा: ' + escOff(fmtDate(pack.at)) + '</p>' +
-            '<button class="er-off-btn" type="button" data-er-off-open>मेरे ऑफ़लाइन टेस्ट</button>' +
+            (pack.imgs ? T(' · तस्वीरें: <b>', ' · Images: <b>') +
+              pack.imgs + '</b>' : '') +
+            T(' · सहेजा: ', ' · Saved: ') + escOff(fmtDate(pack.at)) + '</p>' +
+            T('<button class="er-off-btn" type="button" data-er-off-open>मेरे ऑफ़लाइन टेस्ट</button>',
+              '<button class="er-off-btn" type="button" data-er-off-open>My Offline Tests</button>') +
             '<button class="er-off-btn-ghost" type="button" data-er-off-remove="' +
-            escOff(testId) + '">हटाएँ</button>' +
+            escOff(testId) + '">' + T('हटाएँ', 'Remove') + '</button>' +
             '<div class="er-off-status" data-er-off-status></div>';
         }
-        return '<h2>📥 ऑफ़लाइन के लिए सहेजें</h2>' +
-          '<p>इंटरनेट बंद होने पर भी यह टेस्ट देने के लिए अभी सहेज लें।</p>' +
+        return T('<h2>📥 ऑफ़लाइन के लिए सहेजें</h2>',
+                 '<h2>📥 Save for offline</h2>') +
+          T('<p>इंटरनेट बंद होने पर भी यह टेस्ट देने के लिए अभी सहेज लें।</p>',
+            '<p>Save this test now so you can take it even when the internet is off.</p>') +
           '<button class="er-off-btn" type="button" data-er-off-save="' +
-          escOff(testId) + '">ऑफ़लाइन सहेजें</button>' +
+          escOff(testId) + '">' + T('ऑफ़लाइन सहेजें', 'Save offline') +
+          '</button>' +
           '<div class="er-off-status" data-er-off-status></div>';
       }
       function paintPanel() {
@@ -184,7 +193,8 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         if (!panel) {
           panel = document.createElement("section");
           panel.className = "er-off-panel";
-          panel.setAttribute("aria-label", "ऑफ़लाइन के लिए सहेजें");
+          panel.setAttribute("aria-label",
+            T("ऑफ़लाइन के लिए सहेजें", "Save for offline"));
           main.insertBefore(panel, main.firstChild);
         }
         var html = panelHtml(curTestId);
@@ -211,10 +221,13 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
           }
           var saved = !!m[id];
           dl.classList.toggle("is-saved", saved);
-          var label = saved ? "✓ ऑफ़लाइन" : "📥 ऑफ़लाइन";
+          var label = saved ? T("✓ ऑफ़लाइन", "✓ Offline")
+                            : T("📥 ऑफ़लाइन", "📥 Offline");
           if (dl.textContent !== label) dl.textContent = label;
-          dl.title = saved ? "ऑफ़लाइन सहेजा है — हटाने के लिए दबाएँ"
-                           : "ऑफ़लाइन के लिए सहेजें";
+          dl.title = saved
+            ? T("ऑफ़लाइन सहेजा है — हटाने के लिए दबाएँ",
+                "Saved offline — tap to remove")
+            : T("ऑफ़लाइन के लिए सहेजें", "Save for offline");
           dl.setAttribute("aria-label", dl.title);
         });
       }
@@ -237,14 +250,19 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         var total = Object.keys(m).reduce(function (s, k) {
           return s + (m[k].bytes || 0);
         }, 0);
-        var cardHtml = '<h2>📥 मेरे ऑफ़लाइन टेस्ट' +
+        var cardHtml = T('<h2>📥 मेरे ऑफ़लाइन टेस्ट',
+          '<h2>📥 My Offline Tests') +
           (n ? ' — <span class="num">' + n + '</span>' : '') + '</h2>' +
           '<p>' + (n
-            ? 'बिना इंटरनेट देने के लिए <b>' + n + '</b> टेस्ट सहेजे हैं (' +
-              fmtSize(total) + ')।'
-            : 'किसी टेस्ट के पास 📥 दबाकर उसे बिना इंटरनेट के लिए सहेज लें।') +
+            ? T('बिना इंटरनेट देने के लिए <b>',
+                'Saved for use without internet: <b>') + n +
+              T('</b> टेस्ट सहेजे हैं (',
+                '</b> test' + (n === 1 ? '' : 's') + ' saved (') +
+              fmtSize(total) + (en() ? ').' : ')।')
+            : T('किसी टेस्ट के पास 📥 दबाकर उसे बिना इंटरनेट के लिए सहेज लें।',
+                'Tap 📥 next to a test to save it for use without the internet.')) +
           '</p><button class="er-off-btn" type="button" data-er-off-open>' +
-          'ऑफ़लाइन टेस्ट खोलें</button>';
+          T('ऑफ़लाइन टेस्ट खोलें', 'Open Offline Tests') + '</button>';
         if (card.__erOffHtml !== cardHtml) {
           card.__erOffHtml = cardHtml; card.innerHTML = cardHtml;
         }
@@ -267,33 +285,45 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         var rows = ids.map(function (id) {
           var p = m[id];
           return '<div class="er-off-row"><div><b>' + escOff(p.name) +
-            '</b><br><span class="er-off-row-meta">आकार ' +
+            '</b><br><span class="er-off-row-meta">' +
+            T('आकार ', 'Size ') +
             fmtSize(p.bytes) +
-            (p.imgs ? ' · तस्वीरें ' + p.imgs : '') +
-            ' · सहेजा ' + escOff(fmtDate(p.at)) + '</span></div>' +
+            (p.imgs ? T(' · तस्वीरें ', ' · Images ') + p.imgs : '') +
+            T(' · सहेजा ', ' · Saved ') + escOff(fmtDate(p.at)) +
+            '</span></div>' +
             '<div><button class="er-off-btn" type="button" data-start="' +
-            escOff(id) + '">शुरू करें</button>' +
+            escOff(id) + '">' + T('शुरू करें', 'Start') + '</button>' +
             '<button class="er-off-btn-ghost" type="button" data-er-off-remove="' +
-            escOff(id) + '">हटाएँ</button></div></div>';
+            escOff(id) + '">' + T('हटाएँ', 'Remove') +
+            '</button></div></div>';
         }).join("");
         app.innerHTML = '<section class="tb-card" id="er-offline-page">' +
-          '<h2>📥 मेरे ऑफ़लाइन टेस्ट</h2>' +
+          T('<h2>📥 मेरे ऑफ़लाइन टेस्ट</h2>',
+            '<h2>📥 My Offline Tests</h2>') +
           '<p>' + (ids.length
-            ? 'कुल <b>' + ids.length + '</b> टेस्ट · कुल आकार <b>' +
-              fmtSize(total) + '</b>। इंटरनेट बंद हो तो भी ये टेस्ट खुलेंगे।'
-            : 'अभी कोई टेस्ट ऑफ़लाइन सहेजा नहीं है। किसी टेस्ट के पास 📥 दबाकर सहेज लें।') +
+            ? T('कुल <b>', 'Total <b>') + ids.length +
+              T('</b> टेस्ट · कुल आकार <b>',
+                '</b> test' + (ids.length === 1 ? '' : 's') +
+                ' · Total size <b>') + fmtSize(total) +
+              T('</b>। इंटरनेट बंद हो तो भी ये टेस्ट खुलेंगे।',
+                '</b>. These tests will open even when the internet is off.')
+            : T('अभी कोई टेस्ट ऑफ़लाइन सहेजा नहीं है। किसी टेस्ट के पास 📥 दबाकर सहेज लें।',
+                'No test is saved offline yet. Press 📥 next to a test to save it.')) +
           '</p><p class="er-off-row-meta" id="er-off-storage"></p>' +
           rows +
-          '<p><button class="er-off-btn" type="button" data-er-off-back>← वापस</button>' +
+          '<p><button class="er-off-btn" type="button" data-er-off-back>← ' +
+          T('वापस', 'Back') + '</button>' +
           (ids.length
-            ? '<button class="er-off-btn-ghost" type="button" data-er-off-clear>सब हटाएँ</button>'
+            ? '<button class="er-off-btn-ghost" type="button" data-er-off-clear>' +
+              T('सब हटाएँ', 'Remove all') + '</button>'
             : '') + '</p></section>';
         window.scrollTo(0, 0);
         if (navigator.storage && navigator.storage.estimate) {
           navigator.storage.estimate().then(function (est) {
             var el = document.getElementById("er-off-storage");
             if (el && est && est.usage != null)
-              el.textContent = "इस browser में साइट का कुल उपयोग: " +
+              el.textContent = T("इस browser में साइट का कुल उपयोग: ",
+                "Total site usage in this browser: ") +
                 fmtSize(est.usage) +
                 (est.quota ? " / " + fmtSize(est.quota) : "");
           }).catch(function () {});
@@ -339,22 +369,27 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         }
         btn.disabled = true;
         var status = document.querySelector("[data-er-off-status]");
-        if (status) status.textContent = "सहेजा जा रहा है…";
-        if (dl) btn.textContent = "सहेजा जा रहा है…";
+        if (status) status.textContent =
+            T("सहेजा जा रहा है…", "Saving…");
+        if (dl) btn.textContent = T("सहेजा जा रहा है…", "Saving…");
         savePack(testId, function (done, total) {
           if (status)
-            status.textContent = "सहेजा जा रहा है… " + done + "/" + total;
+            status.textContent = T("सहेजा जा रहा है… ", "Saving… ") +
+              done + "/" + total;
         }).then(function (pack) {
           paintAll();
           var st = document.querySelector("[data-er-off-status]");
-          if (st) st.textContent = "✓ सहेज लिया — " + fmtSize(pack.bytes) +
-            (pack.imgFail ? " · " + pack.imgFail + " तस्वीरें नहीं आईं" : "");
+          if (st) st.textContent = T("✓ सहेज लिया — ", "✓ Saved — ") +
+            fmtSize(pack.bytes) +
+            (pack.imgFail ? " · " + pack.imgFail +
+              T(" तस्वीरें नहीं आईं", " images did not load") : "");
         }).catch(function () {
           btn.disabled = false;
           paintAll();
           var st = document.querySelector("[data-er-off-status]");
           if (st) st.textContent =
-            "सहेजा नहीं गया — इंटरनेट जाँचकर फिर दबाएँ।";
+            T("सहेजा नहीं गया — इंटरनेट जाँचकर फिर दबाएँ।",
+              "Could not save — check the internet and press again.");
         });
       });
 
@@ -381,7 +416,8 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
           if (queued) return;
           queued = true;
           setTimeout(function () { queued = false; paintAll(); }, 80);
-        }).observe(app, { childList: true, subtree: true });
+        }).observe(app, { childList: true, subtree: true,
+                       characterData: true });
       }
       /* lazy load: instructions pehle khul chuke hon to current
          test saved view se le lo, panel turant dikhe */
@@ -400,6 +436,8 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
       var ER_OFFSERIES = 1;
       window.ER_OFFSERIES = ER_OFFSERIES;
       var running = null; /* {panel, stop} */
+      function en() { return window.erUiLangPref === "en"; }
+      function T(h, e) { return en() ? e : h; }
 
       function meta() {
         try {
@@ -419,29 +457,45 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
         var m = meta();
         var saved = ids.filter(function (id) { return !!m[id]; }).length;
         var left = ids.length - saved;
-        var h = "<h2>📥 पूरी सूची ऑफ़लाइन सहेजें</h2><p>इस सूची के <b>" +
-          ids.length + "</b> टेस्ट में से <b>" + saved +
-          "</b> सहेजे हैं" +
-          (left ? " — <b>" + left + "</b> बचे हैं। एक साथ सहेज लें, " +
-                  "फिर बिना इंटरनेट भी ये टेस्ट खुलेंगे।"
-                : " — सभी सहेजे हैं ✓") + "</p>";
+        var h = en()
+          ? "<h2>📥 Save the full list offline</h2><p><b>" +
+            ids.length + "</b> test" +
+            (ids.length === 1 ? "" : "s") + " in this list, <b>" +
+            saved +
+            "</b> saved" +
+            (left ? " — <b>" + left + "</b> remaining. Save them " +
+                    "together, then these tests will open even " +
+                    "without internet."
+                  : " — all saved ✓") + "</p>"
+          : "<h2>📥 पूरी सूची ऑफ़लाइन सहेजें</h2><p>इस सूची के <b>" +
+            ids.length + "</b> टेस्ट में से <b>" + saved +
+            "</b> सहेजे हैं" +
+            (left ? " — <b>" + left + "</b> बचे हैं। एक साथ सहेज लें, " +
+                    "फिर बिना इंटरनेट भी ये टेस्ट खुलेंगे।"
+                  : " — सभी सहेजे हैं ✓") + "</p>";
         if (left) {
           if (left > 5)
             h += '<button class="er-offs-btn" type="button" ' +
-              'data-er-offs-save="5">पहले 5 सहेजें</button>';
+              'data-er-offs-save="5">' +
+              T('पहले 5 सहेजें', 'Save first 5') + '</button>';
           if (left > 10)
             h += '<button class="er-offs-btn" type="button" ' +
-              'data-er-offs-save="10">पहले 10 सहेजें</button>';
+              'data-er-offs-save="10">' +
+              T('पहले 10 सहेजें', 'Save first 10') + '</button>';
           h += '<button class="er-offs-btn" type="button" ' +
-            'data-er-offs-save="0">सभी बचे हुए (' + left +
-            ') सहेजें</button>';
+            'data-er-offs-save="0">' +
+            T('सभी बचे हुए (', 'Save all remaining (') + left +
+            T(') सहेजें', ')') + '</button>';
         }
         if (saved)
           h += '<button class="er-offs-ghost" type="button" ' +
-            'data-er-offs-remove>इस सूची के सहेजे हटाएँ (' + saved +
+            'data-er-offs-remove>' +
+            T('इस सूची के सहेजे हटाएँ (',
+              'Remove saved from this list (') + saved +
             ")</button>" +
             '<button class="er-offs-btn" type="button" ' +
-            'data-er-off-open>मेरे ऑफ़लाइन टेस्ट</button>';
+            'data-er-off-open>' +
+            T('मेरे ऑफ़लाइन टेस्ट', 'My Offline Tests') + '</button>';
         h += '<div class="er-offs-bar" hidden><i></i></div>' +
           '<div class="er-offs-status" data-er-offs-status></div>';
         return h;
@@ -462,7 +516,9 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
           if (!panel) {
             panel = document.createElement("section");
             panel.className = "er-offs-panel";
-            panel.setAttribute("aria-label", "पूरी सूची ऑफ़लाइन सहेजें");
+            panel.setAttribute("aria-label",
+            T("पूरी सूची ऑफ़लाइन सहेजें",
+              "Save the full list offline"));
             list.parentNode.insertBefore(panel, list);
           }
           if (running && running.panel === panel) return;
@@ -499,11 +555,12 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
         var stopBtn = document.createElement("button");
         stopBtn.type = "button";
         stopBtn.className = "er-offs-ghost";
-        stopBtn.textContent = "रोकें";
+        stopBtn.textContent = T("रोकें", "Stop");
         stopBtn.setAttribute("data-er-offs-stop", "");
         panel.appendChild(stopBtn);
         var done = 0, ok = 0, fail = 0;
-        setStatus(panel, "सहेजा जा रहा है… 0/" + todo.length, 0,
+        setStatus(panel, T("सहेजा जा रहा है… 0/", "Saving… 0/") +
+                  todo.length, 0,
                   todo.length);
         var chain = Promise.resolve();
         todo.forEach(function (id) {
@@ -514,9 +571,11 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
               .then(function () {
                 done++;
                 setStatus(panel,
-                  (state.stop ? "रोका गया — " : "सहेजा जा रहा है… ") +
+                  (state.stop ? T("रोका गया — ", "Stopped — ")
+                              : T("सहेजा जा रहा है… ", "Saving… ")) +
                   done + "/" + todo.length +
-                  (fail ? " · " + fail + " नहीं सहजे" : ""),
+                  (fail ? " · " + fail +
+                          T(" नहीं सहजे", " not saved") : ""),
                   done, todo.length);
               });
           });
@@ -529,11 +588,16 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
             return !meta()[id];
           }).length;
           setStatus(panel,
-            (state.stop ? "रोका गया। " : "हो गया। ") +
-            ok + " टेस्ट सहेजे" +
-            (fail ? " · " + fail + " नहीं सहजे — इंटरनेट जाँचकर " +
-                    "फिर दबाएँ" : "") +
-            (left ? " · " + left + " बचे हैं" : " · सभी सहेजे हैं ✓"),
+            (state.stop ? T("रोका गया। ", "Stopped. ")
+                        : T("हो गया। ", "Done. ")) +
+            ok + T(" टेस्ट सहेजे",
+                   " test" + (ok === 1 ? "" : "s") + " saved") +
+            (fail ? " · " + fail +
+                    T(" नहीं सहजे — इंटरनेट जाँचकर फिर दबाएँ",
+                      " not saved — check the internet and press again")
+                  : "") +
+            (left ? " · " + left + T(" बचे हैं", " remaining")
+                  : T(" · सभी सहेजे हैं ✓", " · all saved ✓")),
             todo.length, todo.length);
         });
       }
@@ -545,7 +609,8 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
         panel.querySelectorAll("button").forEach(function (b) {
           b.disabled = true;
         });
-        setStatus(panel, "हटाया जा रहा है… 0/" + ids.length, 0,
+        setStatus(panel, T("हटाया जा रहा है… 0/", "Removing… 0/") +
+                  ids.length, 0,
                   ids.length);
         var done = 0, chain = Promise.resolve();
         ids.forEach(function (id) {
@@ -554,7 +619,8 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
               .then(function () {
                 done++;
                 setStatus(panel,
-                  "हटाया जा रहा है… " + done + "/" + ids.length,
+                  T("हटाया जा रहा है… ", "Removing… ") + done + "/" +
+                  ids.length,
                   done, ids.length);
               });
           });
@@ -562,7 +628,10 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
         chain.then(function () {
           panel.__erOffsHtml = null;
           paintPanels();
-          setStatus(panel, ids.length + " टेस्ट हटाए गए।",
+          setStatus(panel, ids.length +
+                    T(" टेस्ट हटाए गए।",
+                      " test" + (ids.length === 1 ? "" : "s") +
+                      " removed."),
                     ids.length, ids.length);
         });
       }
@@ -598,7 +667,8 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
             queued = false;
             try { paintPanels(); } catch (e) {}
           }, 120);
-        }).observe(app, { childList: true, subtree: true });
+        }).observe(app, { childList: true, subtree: true,
+                       characterData: true });
       }
       try { paintPanels(); } catch (e) {}
     })();
@@ -609,6 +679,8 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
       var ER_OFFSIZE = 1;
       window.ER_OFFSIZE = ER_OFFSIZE;
       var SIZE_KEY = "erOffSizeCache";
+      function en() { return window.erUiLangPref === "en"; }
+      function T(h, e) { return en() ? e : h; }
 
       function meta() {
         try {
@@ -689,16 +761,22 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
         });
       }
       function estimateText(r) {
-        if (!r.left) return "All Tests सहेजे हैं ✓";
-        var t = "अनुमानित आकार: लगभग " + fmt(r.bytes) +
-          " (" + r.left + " टेस्ट" +
+        if (!r.left)
+          return T("All Tests सहेजे हैं ✓", "All tests are saved ✓");
+        var t = T("अनुमानित आकार: लगभग ", "Estimated size: about ") +
+          fmt(r.bytes) + " (" + r.left +
+          T(" टेस्ट", " test" + (r.left === 1 ? "" : "s")) +
           (r.files && r.files !== r.left
-            ? ", " + r.files + " डेटा फ़ाइल" : "") +
-          ")। तस्वीरों से थोड़ा और बढ़ सकता है।";
+            ? ", " + r.files + T(" डेटा फ़ाइल", " data files") : "") +
+          T(")। तस्वीरों से थोड़ा और बढ़ सकता है।",
+            "). Images may add a little more.");
         if (r.known < r.files)
-          t += " कुछ फ़ाइलों का आकार नहीं मिल पाया, असली आकार इससे ज़्यादा हो सकता है।";
+          t += T(" कुछ फ़ाइलों का आकार नहीं मिल पाया, असली आकार इससे ज़्यादा हो सकता है।",
+                 " Some file sizes could not be read, so the real size may be larger.");
         if (r.space)
-          t += " इस ब्राउज़र में खाली जगह: लगभग " + fmt(r.space.free) + "।";
+          t += T(" इस ब्राउज़र में खाली जगह: लगभग ",
+                 " Free space in this browser: about ") +
+               fmt(r.space.free) + (en() ? "." : "।");
         return t;
       }
       function isTight(r) {
@@ -707,13 +785,18 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
 
       /* suchi panel aur ek-test panel par aakaar button */
       function paintSizeButtons() {
+        document.querySelectorAll("[data-er-os-check]")
+          .forEach(function (b) {
+            var t = T("📏 आकार जाँचें", "📏 Check size");
+            if (b.textContent !== t) b.textContent = t;
+          });
         document.querySelectorAll(".er-offs-panel").forEach(function (panel) {
           if (panel.querySelector("[data-er-os-check]")) return;
           if (!panel.querySelector("[data-er-offs-save]")) return;
           var b = document.createElement("button");
           b.type = "button"; b.className = "er-os-btn";
           b.setAttribute("data-er-os-check", "series");
-          b.textContent = "📏 आकार जाँचें";
+          b.textContent = T("📏 आकार जाँचें", "📏 Check size");
           var info = document.createElement("div");
           info.setAttribute("data-er-os-info", "");
           panel.appendChild(b); panel.appendChild(info);
@@ -725,7 +808,7 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
           b.type = "button"; b.className = "er-os-btn";
           b.setAttribute("data-er-os-check",
                          save.getAttribute("data-er-off-save"));
-          b.textContent = "📏 आकार जाँचें";
+          b.textContent = T("📏 आकार जाँचें", "📏 Check size");
           var info = document.createElement("div");
           info.setAttribute("data-er-os-info", "");
           panel.appendChild(b); panel.appendChild(info);
@@ -752,18 +835,22 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
         }
         btn.disabled = true;
         if (info) { info.className = "er-os-info";
-                    info.textContent = "आकार नापा जा रहा है…"; }
+                    info.textContent =
+                      T("आकार नापा जा रहा है…", "Measuring size…"); }
         estimate(ids).then(function (r) {
           btn.disabled = false;
           if (!info) return;
           info.className = isTight(r) ? "er-os-warn" : "er-os-info";
           info.textContent = estimateText(r) + (isTight(r)
-            ? " ⚠ जगह कम है — पहले कुछ पुराने ऑफ़लाइन टेस्ट हटा लें, या पहले 5 ही सहेजें।"
+            ? T(" ⚠ जगह कम है — पहले कुछ पुराने ऑफ़लाइन टेस्ट हटा लें, या पहले 5 ही सहेजें।",
+                " ⚠ Low space — first remove some old offline tests, or save only the first 5.")
             : "");
         }).catch(function () {
           btn.disabled = false;
           if (info) { info.className = "er-os-warn";
-            info.textContent = "आकार नहीं नापा जा सका — इंटरनेट जाँचकर फिर दबाएँ।"; }
+            info.textContent = T(
+              "आकार नहीं नापा जा सका — इंटरनेट जाँचकर फिर दबाएँ।",
+              "Could not measure the size — check the internet and press again."); }
         });
       }
 
@@ -782,16 +869,24 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
         tools.setAttribute("data-er-os-tools", "");
         var h = '<div class="er-os-bar" data-er-os-bar hidden><i></i></div>' +
           '<div class="er-os-info" data-er-os-space></div>' +
-          '<div><b>क्रम:</b> ' +
-          '<button class="er-os-btn is-on" type="button" data-er-os-sort="new">नए पहले</button>' +
-          '<button class="er-os-btn" type="button" data-er-os-sort="old">पुराने पहले</button>' +
-          '<button class="er-os-btn" type="button" data-er-os-sort="big">बड़े पहले</button>' +
-          '<button class="er-os-btn" type="button" data-er-os-sort="small">छोटे पहले</button></div>';
+          '<div><b>' + T('क्रम:', 'Order:') + '</b> ' +
+          '<button class="er-os-btn is-on" type="button" data-er-os-sort="new">' +
+          T('नए पहले', 'Newest first') + '</button>' +
+          '<button class="er-os-btn" type="button" data-er-os-sort="old">' +
+          T('पुराने पहले', 'Oldest first') + '</button>' +
+          '<button class="er-os-btn" type="button" data-er-os-sort="big">' +
+          T('बड़े पहले', 'Largest first') + '</button>' +
+          '<button class="er-os-btn" type="button" data-er-os-sort="small">' +
+          T('छोटे पहले', 'Smallest first') + '</button></div>';
         if (rows.length > 5)
           h += '<div><button class="er-os-btn" type="button" ' +
-            'data-er-os-bulk="old">सबसे पुराने 5 हटाएँ</button>' +
+            'data-er-os-bulk="old">' +
+            T('सबसे पुराने 5 हटाएँ', 'Remove 5 oldest') +
+            '</button>' +
             '<button class="er-os-btn" type="button" ' +
-            'data-er-os-bulk="big">सबसे बड़े 5 हटाएँ</button></div>';
+            'data-er-os-bulk="big">' +
+            T('सबसे बड़े 5 हटाएँ', 'Remove 5 largest') +
+            '</button></div>';
         h += '<div class="er-os-info" data-er-os-status></div>';
         tools.innerHTML = h;
         var first = rows[0];
@@ -805,9 +900,12 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
           var fill = bar.querySelector("i");
           fill.style.width = pct + "%";
           if (pct >= 90) fill.className = "is-full";
-          txt.textContent = "इस ब्राउज़र की जगह: " + fmt(sp.usage) +
-            " भरी / " + fmt(sp.quota) + " कुल (" + pct +
-            "%) · खाली लगभग " + fmt(sp.free) + "।";
+          txt.textContent = T("इस ब्राउज़र की जगह: ",
+              "Space in this browser: ") + fmt(sp.usage) +
+            T(" भरी / ", " used / ") + fmt(sp.quota) +
+            T(" कुल (", " total (") + pct +
+            T("%) · खाली लगभग ", "%) · about ") + fmt(sp.free) +
+            T("।", " free.");
           if (pct >= 90) txt.className = "er-os-warn";
         });
       }
@@ -844,8 +942,10 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
         var freed = todo.reduce(function (s, id) {
           return s + (m[id].bytes || 0);
         }, 0);
-        if (!window.confirm(todo.length + " टेस्ट हटाएँ? लगभग " +
-                            fmt(freed) + " जगह खाली होगी।")) return;
+        if (!window.confirm(todo.length +
+            T(" टेस्ट हटाएँ? लगभग ", " tests will be removed. About ") +
+            fmt(freed) +
+            T(" जगह खाली होगी।", " of space will be freed."))) return;
         btn.disabled = true;
         var chain = Promise.resolve();
         todo.forEach(function (id) {
@@ -865,12 +965,19 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
           }, 0);
           var head = page.querySelector("p");
           if (head) head.innerHTML = n
-            ? "कुल <b>" + n + "</b> टेस्ट · कुल आकार <b>" + fmt(total) +
-              "</b>। इंटरनेट बंद हो तो भी ये टेस्ट खुलेंगे।"
-            : "अभी कोई टेस्ट ऑफ़लाइन सहेजा नहीं है।";
+            ? T("कुल <b>", "Total <b>") + n +
+              T("</b> टेस्ट · कुल आकार <b>",
+                "</b> test" + (n === 1 ? "" : "s") +
+                " · Total size <b>") + fmt(total) +
+              T("</b>। इंटरनेट बंद हो तो भी ये टेस्ट खुलेंगे।",
+                "</b>. These tests will open even when the internet is off.")
+            : T("अभी कोई टेस्ट ऑफ़लाइन सहेजा नहीं है।",
+                "No test is saved offline yet.");
           var st = page.querySelector("[data-er-os-status]");
-          if (st) st.textContent = todo.length + " टेस्ट हटाए गए · लगभग " +
-            fmt(freed) + " जगह खाली हुई।";
+          if (st) st.textContent = todo.length +
+            T(" टेस्ट हटाए गए · लगभग ",
+              " tests removed · about ") + fmt(freed) +
+            T(" जगह खाली हुई।", " of space freed.");
           btn.disabled = false;
         });
       }
@@ -897,7 +1004,8 @@ __erExtrasStyle("er-offsize-style", "\n      .er-os-btn{background:transparent;c
           if (queued) return;
           queued = true;
           setTimeout(function () { queued = false; paintAll(); }, 150);
-        }).observe(app, { childList: true, subtree: true });
+        }).observe(app, { childList: true, subtree: true,
+                       characterData: true });
       }
       paintAll();
     })();
