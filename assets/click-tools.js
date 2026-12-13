@@ -1526,6 +1526,28 @@
             typeof erDinQuizStop === "function") {
           erDinQuizStop(); return;
         }
+        var cmpTab = t.closest("[data-cmp-tab]");
+        if (cmpTab && !cmpTab.disabled &&
+            typeof erCmpState === "function") {
+          erCmpState().tab = cmpTab.getAttribute("data-cmp-tab");
+          erCmpState().quiz = null;
+          erCmpRefresh(); return;
+        }
+        var cmpStart = t.closest("[data-cmp-quiz-start]");
+        if (cmpStart && !cmpStart.disabled &&
+            typeof erCmpQuizStart === "function") {
+          erCmpQuizStart(); return;
+        }
+        var cmpOpt = t.closest("[data-cmp-opt]");
+        if (cmpOpt && !cmpOpt.disabled &&
+            typeof erCmpQuizAnswer === "function") {
+          erCmpQuizAnswer(cmpOpt.getAttribute("data-cmp-opt")); return;
+        }
+        var cmpStop = t.closest("[data-cmp-quiz-stop]");
+        if (cmpStop && !cmpStop.disabled &&
+            typeof erCmpQuizStop === "function") {
+          erCmpQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

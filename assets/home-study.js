@@ -6161,6 +6161,142 @@
         erDinState().quiz = null;
         erDinRefresh();
       }
+      /* Computer kendra (14 Dec 2026): SSC / RRB /
+         Banking mein computer se full form,
+         shortcut, memory ikayi-peedhi aur
+         internet-suraksha ke sawal seedhe aate
+         hain (research: kai sources) — 60
+         maanak tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best
+         erCmpBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_CMP_TABS = [["full", "Full Form", "Full Forms"], ["short", "Shortcut कुंजी", "Shortcut Keys"], ["mem", "Memory व पीढ़ी", "Memory & Generations"], ["net", "Internet व सुरक्षा", "Internet & Security"]];
+      var ER_CMP = {"full": [["CPU", "CPU", "Central Processing Unit, computer का दिमाग़", "Central Processing Unit, the brain of the computer"], ["ALU", "ALU", "Arithmetic Logic Unit, गणना और तर्क का काम", "Arithmetic Logic Unit, does arithmetic and logic"], ["RAM", "RAM", "Random Access Memory, अस्थायी memory", "Random Access Memory, temporary memory"], ["ROM", "ROM", "Read Only Memory, स्थायी memory", "Read Only Memory, permanent memory"], ["BIOS", "BIOS", "Basic Input Output System, start पर जाँच", "Basic Input Output System, checks at startup"], ["USB", "USB", "Universal Serial Bus, device जोड़ने का port", "Universal Serial Bus, port to connect devices"], ["PDF", "PDF", "Portable Document Format, दस्तावेज़ file", "Portable Document Format, document file"], ["HTML", "HTML", "HyperText Markup Language, web page की भाषा", "HyperText Markup Language, language of web pages"], ["URL", "URL", "Uniform Resource Locator, web का पता", "Uniform Resource Locator, address on the web"], ["HTTP", "HTTP", "HyperText Transfer Protocol, web data का नियम", "HyperText Transfer Protocol, rule for web data"], ["GUI", "GUI", "Graphical User Interface, तस्वीर वाला screen", "Graphical User Interface, picture-based screen"], ["OCR", "OCR", "Optical Character Reader, छपा अक्षर पढ़े", "Optical Character Reader, reads printed text"], ["OMR", "OMR", "Optical Mark Reader, answer sheet के गोले पढ़े", "Optical Mark Reader, reads answer-sheet bubbles"], ["MICR", "MICR", "Magnetic Ink Character Reader, cheque पर काम", "Magnetic Ink Character Reader, used on cheques"], ["UPS", "UPS", "Uninterruptible Power Supply, बिजली जाने पर सहारा", "Uninterruptible Power Supply, backup when power fails"]], "short": [["Ctrl + C", "Ctrl + C", "Copy करना", "Copy the selection"], ["Ctrl + X", "Ctrl + X", "Cut करना", "Cut the selection"], ["Ctrl + V", "Ctrl + V", "Paste करना", "Paste the selection"], ["Ctrl + Z", "Ctrl + Z", "Undo, पिछला काम वापस", "Undo the last action"], ["Ctrl + Y", "Ctrl + Y", "Redo, undo को आगे करना", "Redo the undone action"], ["Ctrl + A", "Ctrl + A", "सब select करना", "Select everything"], ["Ctrl + S", "Ctrl + S", "File save करना", "Save the file"], ["Ctrl + P", "Ctrl + P", "Print करना", "Print the document"], ["Ctrl + F", "Ctrl + F", "खोजना, Find खोलना", "Open Find to search"], ["Ctrl + H", "Ctrl + H", "MS Word में Replace खोलना", "Open Replace in MS Word"], ["Ctrl + K", "Ctrl + K", "Hyperlink जोड़ना", "Insert a hyperlink"], ["Ctrl + B", "Ctrl + B", "Bold करना", "Make text bold"], ["Ctrl + I", "Ctrl + I", "Italic करना", "Make text italic"], ["Ctrl + U", "Ctrl + U", "Underline करना", "Underline the text"], ["Alt + F4", "Alt + F4", "खुली window बंद करना", "Close the active window"]], "mem": [["1 Byte", "1 Byte", "8 bit के बराबर", "Equal to 8 bits"], ["1 KB", "1 KB", "1024 byte के बराबर", "Equal to 1024 bytes"], ["1 MB", "1 MB", "1024 KB के बराबर", "Equal to 1024 KB"], ["1 GB", "1 GB", "1024 MB के बराबर", "Equal to 1024 MB"], ["1 TB", "1 TB", "1024 GB के बराबर", "Equal to 1024 GB"], ["Nibble", "Nibble", "4 bit का समूह", "A group of 4 bits"], ["RAM की प्रकृति", "Nature of RAM", "Volatile, बिजली बंद तो data गया", "Volatile, data is lost when power is off"], ["ROM की प्रकृति", "Nature of ROM", "Non-volatile, data बना रहता है", "Non-volatile, data stays stored"], ["Cache Memory", "Cache Memory", "CPU और RAM के बीच की तेज़ memory", "Fast memory between the CPU and RAM"], ["Register", "Register", "CPU के अंदर सबसे तेज़ memory", "Fastest memory inside the CPU"], ["पहली पीढ़ी", "First generation", "Vacuum tube का उपयोग", "Used vacuum tubes"], ["दूसरी पीढ़ी", "Second generation", "Transistor का उपयोग", "Used transistors"], ["तीसरी पीढ़ी", "Third generation", "Integrated Circuit, IC का उपयोग", "Used Integrated Circuits, ICs"], ["चौथी पीढ़ी", "Fourth generation", "Microprocessor का उपयोग", "Used microprocessors"], ["पाँचवीं पीढ़ी", "Fifth generation", "Artificial Intelligence पर आधारित", "Based on Artificial Intelligence"]], "net": [["WWW", "WWW", "World Wide Web, Tim Berners-Lee ने बनाया", "World Wide Web, created by Tim Berners-Lee"], ["IPv4", "IPv4", "32-bit का internet पता", "A 32-bit internet address"], ["IPv6", "IPv6", "128-bit का internet पता", "A 128-bit internet address"], ["DNS", "DNS", "नाम को IP पते में बदलता है", "Converts names into IP addresses"], ["SMTP", "SMTP", "Email भेजने का protocol", "Protocol for sending email"], ["IMAP", "IMAP", "Email server पर रखकर पढ़ना", "Read email while it stays on the server"], ["FTP", "FTP", "File Transfer Protocol, file भेजना-लेना", "File Transfer Protocol, sends and receives files"], ["Firewall", "Firewall", "Network को अनचाही पहुँच से रोकता है", "Blocks unwanted access to a network"], ["Phishing", "Phishing", "नकली संदेश से जानकारी चुराना", "Stealing information through fake messages"], ["Ransomware", "Ransomware", "Data बंद करके फिरौती माँगना", "Locking data and demanding ransom"], ["Antivirus", "Antivirus", "हानिकारक software से रक्षा करता है", "Protects against harmful software"], ["HTTPS", "HTTPS", "सुरक्षित web संबंध, ताले का निशान", "Secure web connection, shown by a lock"], ["Cookie", "Cookie", "Website द्वारा रखी छोटी जानकारी file", "Small information file stored by a website"], ["LAN", "LAN", "Local Area Network, छोटे क्षेत्र का network", "Local Area Network, network of a small area"], ["WAN", "WAN", "Wide Area Network, बड़े क्षेत्र का network", "Wide Area Network, network of a large area"]]};
+      function erCmpState() {
+        if (!window.__erCmp) window.__erCmp = { tab: "full", quiz: null };
+        return window.__erCmp;
+      }
+      function erCmpBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erCmpBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erCmpQuizMake(tab) {
+        var list = ER_CMP[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erCmpQuizHtml() {
+        var st = erCmpState(), qz = st.quiz;
+        if (!qz) {
+          var best = erCmpBest();
+          return '<button type="button" data-cmp-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-cmp-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-cmp-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erCmpHtml() {
+        var st = erCmpState();
+        var tabs = ER_CMP_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-cmp-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_CMP[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-cmp-card" data-home-extra aria-label="' +
+          erST("💻 कंप्यूटर केंद्र", "Computer Centre") + '">' +
+          "<h2>" + erST("💻 कंप्यूटर केंद्र", "Computer Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, RRB और Banking में computer के full form, shortcut और memory के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Computer full forms, shortcuts and memory facts are asked directly in SSC, RRB and Banking — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-cmp-quiz" style="margin-top:14px">' +
+          erCmpQuizHtml() + "</div></section>";
+      }
+      function erCmpRefresh() {
+        var card = document.getElementById("er-cmp-card");
+        if (card) card.outerHTML = erCmpHtml();
+      }
+      function erCmpQuizStart() {
+        var st = erCmpState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erCmpQuizMake(st.tab) };
+        erCmpRefresh();
+      }
+      function erCmpQuizAnswer(val) {
+        var st = erCmpState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erCmpBest()) {
+            try {
+              localStorage.setItem("erCmpBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erCmpQuizMake(st.tab);
+        erCmpRefresh();
+      }
+      function erCmpQuizStop() {
+        erCmpState().quiz = null;
+        erCmpRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -6941,7 +7077,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card"];
+        "er-din-card","er-cmp-card"];
       window.__erKendraOpen = window.__erKendraOpen || {};
       function erKendraApply(card) {
         if (!card || ER_KENDRA_IDS.indexOf(card.id) < 0) return;
