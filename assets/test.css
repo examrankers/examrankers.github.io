@@ -1001,3 +1001,9 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 .player-page.pal-hidden .player-main{grid-template-columns:minmax(0,1fr)}
 .player-page.pal-hidden .pal-dots-open{display:flex;align-items:center;justify-content:center}
 @media (max-width:760px){.pal-dots-open{top:auto;bottom:196px}}
+
+/* Section card kata na ho, click saaf lage (13 Dec 2026) */
+.sec-prog-row{max-width:152px;min-width:118px;text-align:left;cursor:pointer}
+.sec-prog-row b{font-size:13px;line-height:1.25}
+.sec-prog-row span{white-space:normal;font-size:11px;line-height:1.3}
+.sec-prog-row.is-current{outline:2px solid #f97316;outline-offset:-2px}

@@ -1098,17 +1098,24 @@
     if (!home) return;
     var card = home.querySelector(".er-qotd");
     if (card) {
+      /* sabse neeche rakho: peeche sirf countdown card ho sakta hai */
+      var nx = card.nextElementSibling;
+      if (nx && !nx.classList.contains("er-cd") &&
+          !nx.classList.contains("site-foot")) {
+        var ft = home.querySelector(".site-foot");
+        if (ft) home.insertBefore(card, ft); else home.appendChild(card);
+      }
       if (card.getAttribute("data-lang") !== (en() ? "en" : "hi") ||
           card.getAttribute("data-day") !== todayStr()) render(card);
       return;
     }
-    var hero = home.querySelector(".er-hero");
-    if (!hero) return;
+    if (!home.querySelector(".er-hero")) return;
     card = document.createElement("section");
     card.className = "er-qotd";
     card.setAttribute("aria-label", en() ?
       "Question of the Day" : "आज का सवाल");
-    hero.parentNode.insertBefore(card, hero.nextSibling);
+    var ft0 = home.querySelector(".site-foot");
+    if (ft0) home.insertBefore(card, ft0); else home.appendChild(card);
     render(card);
   }
   var app = document.getElementById("app");
@@ -1488,17 +1495,21 @@
     if (!home) return;
     var card = home.querySelector(".er-cd");
     if (card) {
+      var nx2 = card.nextElementSibling;
+      if (nx2 && !nx2.classList.contains("site-foot")) {
+        var ft2 = home.querySelector(".site-foot");
+        if (ft2) home.insertBefore(card, ft2); else home.appendChild(card);
+      }
       if (card.getAttribute("data-sig") !== sig()) render(card);
       return;
     }
-    var anchor = home.querySelector(".er-qotd") ||
-      home.querySelector(".er-hero");
-    if (!anchor) return;
+    if (!home.querySelector(".er-hero")) return;
     card = document.createElement("section");
     card.className = "er-cd";
     card.setAttribute("aria-label", en() ? "Exam Countdown" :
       "परीक्षा उलटी गिनती");
-    anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    var ft3 = home.querySelector(".site-foot");
+    if (ft3) home.insertBefore(card, ft3); else home.appendChild(card);
     render(card);
   }
   var app = document.getElementById("app");

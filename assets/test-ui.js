@@ -706,7 +706,9 @@
             var secs = getSections(t), k = parseInt(b.getAttribute("data-sec"), 10) || 0;
             if (s.secTimer && k !== s.secIdx) return;
             s.pendingQ = -1;
-            if (secs[k]) { s.current = secs[k].from; s.view = "q"; renderQuestion(); }
+            if (secs[k]) { s.current = secs[k].from; s.view = "q"; renderQuestion();
+              var railJ = document.querySelector('.palette-rail[aria-label="Question palette"]');
+              if (railJ) railJ.classList.remove("sheet-open"); }
           });
         });
         app.querySelectorAll("[data-sec-jump]").forEach(function (b) {
@@ -714,7 +716,9 @@
             var secs = getSections(t), k = parseInt(b.getAttribute("data-sec-jump"), 10) || 0;
             if (s.secTimer && k !== s.secIdx) return;
             s.pendingQ = -1;
-            if (secs[k]) { s.current = secs[k].from; s.view = "q"; renderQuestion(); }
+            if (secs[k]) { s.current = secs[k].from; s.view = "q"; renderQuestion();
+              var railJ = document.querySelector('.palette-rail[aria-label="Question palette"]');
+              if (railJ) railJ.classList.remove("sheet-open"); }
           });
         });
         var subSecBtn = document.getElementById("btn-submit-section");
