@@ -192,10 +192,10 @@ __erExtrasStyle("er-lowdata-style", "\n      .er-ld-imgbtn{display:flex;align-it
     })();
     
 /* er-a11y: पढ़ने की सुविधा (12 Dec 2026) */
-__erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n      html.er-a11y-huge body{zoom:1.25}\n      html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}\n      html.er-a11y-contrast body{background:#fff!important;color:#000!important}\n      html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}\n      html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}\n      html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}\n      html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n      html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}\n      html.er-a11y-narrow .q-text,html.er-a11y-narrow .sol-body,html.er-a11y-narrow .sol-text,html.er-a11y-narrow .solution-text,html.er-a11y-narrow .q-passage-en{max-width:68ch;margin-left:auto;margin-right:auto}\n      html.er-a11y-target button,html.er-a11y-target [role=button],html.er-a11y-target .opt-row,html.er-a11y-target .menu-item,html.er-a11y-target select,html.er-a11y-target input:not([type=checkbox]):not([type=radio]){min-height:48px!important}html.er-a11y-target button,html.er-a11y-target [role=button]{min-width:44px}html.er-a11y-target input[type=checkbox],html.er-a11y-target input[type=radio]{width:24px;height:24px}\n      .er-a11y-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}\n      .er-a11y-panel{background:#fff;color:#111;max-width:460px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:system-ui,sans-serif}\n      .er-a11y-panel h2{margin:0 0 6px;font-size:22px}\n      .er-a11y-panel p{margin:0 0 14px;color:#444}\n      .er-a11y-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#111;font:700 16px/1.35 system-ui,sans-serif;cursor:pointer}\n      .er-a11y-row[aria-pressed=\"true\"]{border-color:#0c7a43;background:#e8f7ee}\n      .er-a11y-state{font-weight:800;color:#0c7a43;white-space:nowrap}\n      .er-a11y-preview{border:1.5px dashed #94a3b8;border-radius:12px;padding:12px;margin:14px 0;font-size:17px}\n      .er-a11y-actions{display:flex;gap:10px;margin-top:14px}\n      .er-a11y-actions button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #0c7a43;font:800 16px system-ui,sans-serif;cursor:pointer}\n      .er-a11y-close{background:#0c7a43;color:#fff}\n      .er-a11y-reset{background:#fff;color:#0c7a43}\n    ");
+__erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n      html.er-a11y-huge body{zoom:1.25}\n      html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}\n      html.er-a11y-contrast body{background:#fff!important;color:#000!important}\n      html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}\n      html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}\n      html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}\n      html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n      html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}\n      html.er-a11y-narrow .q-text,html.er-a11y-narrow .sol-body,html.er-a11y-narrow .sol-text,html.er-a11y-narrow .solution-text,html.er-a11y-narrow .q-passage-en{max-width:68ch;margin-left:auto;margin-right:auto}\n      html.er-a11y-target button,html.er-a11y-target [role=button],html.er-a11y-target .opt-row,html.er-a11y-target .menu-item,html.er-a11y-target select,html.er-a11y-target input:not([type=checkbox]):not([type=radio]){min-height:48px!important}html.er-a11y-target button,html.er-a11y-target [role=button]{min-width:44px}html.er-a11y-target input[type=checkbox],html.er-a11y-target input[type=radio]{width:24px;height:24px}\n      html.er-a11y-calm .sidebar,html.er-a11y-calm .topbar,html.er-a11y-calm .er-mnav{opacity:.32;filter:saturate(.55);transition:opacity .25s}html.er-a11y-calm .sidebar:hover,html.er-a11y-calm .sidebar:focus-within,html.er-a11y-calm .topbar:hover,html.er-a11y-calm .topbar:focus-within,html.er-a11y-calm .er-mnav:hover,html.er-a11y-calm .er-mnav:focus-within{opacity:1;filter:none}\n      .er-a11y-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}\n      .er-a11y-panel{background:#fff;color:#111;max-width:460px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:system-ui,sans-serif}\n      .er-a11y-panel h2{margin:0 0 6px;font-size:22px}\n      .er-a11y-panel p{margin:0 0 14px;color:#444}\n      .er-a11y-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#111;font:700 16px/1.35 system-ui,sans-serif;cursor:pointer}\n      .er-a11y-row[aria-pressed=\"true\"]{border-color:#0c7a43;background:#e8f7ee}\n      .er-a11y-state{font-weight:800;color:#0c7a43;white-space:nowrap}\n      .er-a11y-preview{border:1.5px dashed #94a3b8;border-radius:12px;padding:12px;margin:14px 0;font-size:17px}\n      .er-a11y-actions{display:flex;gap:10px;margin-top:14px}\n      .er-a11y-actions button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #0c7a43;font:800 16px system-ui,sans-serif;cursor:pointer}\n      .er-a11y-close{background:#0c7a43;color:#fff}\n      .er-a11y-reset{background:#fff;color:#0c7a43}\n    ");
     (function () {
       var KEY = "erA11y";
-      var DEF = { size: 0, spacing: false, contrast: false, motion: false, focus: true, lineFocus: false, tint: 0, narrow: false, target: false };
+      var DEF = { size: 0, spacing: false, contrast: false, motion: false, focus: true, lineFocus: false, tint: 0, narrow: false, target: false, calm: false };
       function load() {
         try {
           var v = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -203,8 +203,8 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
             spacing: !!v.spacing, contrast: !!v.contrast,
             motion: !!v.motion, focus: v.focus !== false,
             lineFocus: !!v.lineFocus,
-            tint: (v.tint >= 1 && v.tint <= 4) ? v.tint : 0, narrow: !!v.narrow, target: !!v.target };
-        } catch (e) { return { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0, narrow:false, target:false }; }
+            tint: (v.tint >= 1 && v.tint <= 4) ? v.tint : 0, narrow: !!v.narrow, target: !!v.target, calm: !!v.calm };
+        } catch (e) { return { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0, narrow:false, target:false, calm:false }; }
       }
       var st = load();
       var lineLoading = false;
@@ -257,6 +257,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         h.classList.toggle("er-a11y-tint", st.tint > 0);
         h.classList.toggle("er-a11y-narrow", st.narrow);
         h.classList.toggle("er-a11y-target", st.target);
+        h.classList.toggle("er-a11y-calm", st.calm);
         if (st.tint > 0) loadTint();
         else if (window.erColorTintApply)
           window.erColorTintApply(0);
@@ -273,6 +274,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (st.tint) on.push("रंग-पट्टी " + tintText());
         if (st.narrow) on.push("संकरी पंक्ति");
         if (st.target) on.push("बड़े बटन");
+        if (st.calm) on.push("एकाग्रता मोड");
         if (st.contrast) on.push("तेज़ रंग अंतर");
         if (st.motion) on.push("गति कम");
         return on.length ? on.join(" · ") : "सामान्य रूप";
@@ -305,7 +307,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (!p) return;
         p.querySelector("#er-a11y-size").setAttribute("aria-pressed", st.size ? "true" : "false");
         p.querySelector("#er-a11y-size .er-a11y-state").textContent = sizeText();
-        [["spacing","अधिक अंतर — पंक्तियों में जगह"],["narrow","संकरी पंक्ति — लंबी पंक्ति छोटी"],["lineFocus","पंक्ति फ़ोकस — पढ़ी जा रही पंक्ति साफ़"],["contrast","तेज़ रंग अंतर — काला-सफ़ेद स्पष्ट"],["motion","गति कम — हिलना-डुलना बंद"],["focus","चुना हुआ बटन साफ़ दिखे"],["target","बड़े बटन — दबाना आसान"]].forEach(function (x) {
+        [["spacing","अधिक अंतर — पंक्तियों में जगह"],["narrow","संकरी पंक्ति — लंबी पंक्ति छोटी"],["lineFocus","पंक्ति फ़ोकस — पढ़ी जा रही पंक्ति साफ़"],["contrast","तेज़ रंग अंतर — काला-सफ़ेद स्पष्ट"],["motion","गति कम — हिलना-डुलना बंद"],["focus","चुना हुआ बटन साफ़ दिखे"],["target","बड़े बटन — दबाना आसान"],["calm","एकाग्रता मोड — आस-पास की चीज़ें धुंधली"]].forEach(function (x) {
           var b = p.querySelector("#er-a11y-" + x[0]);
           b.setAttribute("aria-pressed", st[x[0]] ? "true" : "false");
           b.querySelector(".er-a11y-state").textContent = st[x[0]] ? "चालू ✓" : "बंद";
@@ -332,6 +334,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
           row("er-a11y-motion", "गति कम — हिलना-डुलना बंद", st.motion) +
           row("er-a11y-focus", "चुना हुआ बटन साफ़ दिखे", st.focus) +
           row("er-a11y-target", "बड़े बटन — दबाना आसान", st.target) +
+          row("er-a11y-calm", "एकाग्रता मोड — आस-पास की चीज़ें धुंधली", st.calm) +
           '<div class="er-a11y-preview" aria-live="polite"></div>' +
           '<div class="er-a11y-actions"><button type="button" class="er-a11y-reset" id="er-a11y-reset">सामान्य करें</button>' +
           '<button type="button" class="er-a11y-close" id="er-a11y-close">हो गया</button></div></div>';
@@ -351,12 +354,12 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (t.id === "er-a11y-back") { closePanel(); return; }
         if (t.closest("#er-a11y-size")) { st.size = (st.size + 1) % 3; save(); apply(); return; }
         if (t.closest("#er-a11y-tint")) { st.tint = (st.tint + 1) % 5; save(); apply(); return; }
-        var keys = ["spacing", "narrow", "lineFocus", "contrast", "motion", "focus", "target"];
+        var keys = ["spacing", "narrow", "lineFocus", "contrast", "motion", "focus", "target", "calm"];
         for (var i = 0; i < keys.length; i++) {
           if (t.closest("#er-a11y-" + keys[i])) { st[keys[i]] = !st[keys[i]]; save(); apply(); return; }
         }
         if (t.closest("#er-a11y-reset")) {
-          st = { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0, narrow:false, target:false };
+          st = { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0, narrow:false, target:false, calm:false };
           save(); apply(); return;
         }
       });
