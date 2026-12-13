@@ -76,6 +76,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
           var yearList = Object.keys(years).sort().reverse().join(", ");
           var isYct = isBookExam(def.key);
           var rows = "", lastYg = null;
+          var pyqItems = [], fullItems = [];
           var pyqRows = "", fullRows = "", sectionalHtml = "", chapterHtml = "", nPyq = 0, nFull = 0;
           var yctJumpHtml = "", yctSuggestHtml = "", yctInfoRows = "", avgAccHtml = "";
           if (isYct) {
@@ -179,8 +180,8 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
                   '<button class="btn btn-primary btn-sm" type="button" data-series-jump="chapter" data-jump-target="yct-sub-' + sd[0] + '">Chapter-wise Test देखें</button></div>';
               }).join("") + '</div>';
           } else {
-            var pyqItems = items.filter(function (it) { return /original paper/i.test(it.c.en || "") && !/similar/i.test(it.c.en || ""); });
-            var fullItems = items.filter(function (it) { return pyqItems.indexOf(it) === -1; });
+            pyqItems = items.filter(function (it) { return /original paper/i.test(it.c.en || "") && !/similar/i.test(it.c.en || ""); });
+            fullItems = items.filter(function (it) { return pyqItems.indexOf(it) === -1; });
             nPyq = pyqItems.length; nFull = fullItems.length;
             function yearRows(list) {
               var out = "", ly = null;
@@ -314,22 +315,30 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             '</div></section>' +
             (isYct ? yctSuggestHtml : '') + erTabsHtml +
             (function () {
-              var typeCounts = {};
-              items.forEach(function (it) {
+              /* Filter ginati khule hue tab (default panel) ki hai,
+                 poori series ki nahi — tab badalne par
+                 erSeriesFilterSync ginati dobara nikalta hai. */
+              var scopeItems = isYct ? items : (nPyq ? pyqItems : fullItems);
+              var typeCounts = {}, anyType = {}, scopeDone = 0;
+              items.forEach(function (it) { anyType[erTestType(it.c).key] = 1; });
+              scopeItems.forEach(function (it) {
                 var tk = erTestType(it.c).key;
                 typeCounts[tk] = (typeCounts[tk] || 0) + 1;
+                if (attemptedIds[it.c.id]) scopeDone++;
               });
               function chip(v, label, n) {
-                return '<button type="button" data-series-filter="' + v + '" aria-pressed="' + (v === "all" ? "true" : "false") + '">' + label + ' <span class="num">(' + n + ')</span></button>';
+                return '<button type="button" data-series-filter="' + v + '" aria-pressed="' + (v === "all" ? "true" : "false") + '"' +
+                  (v !== "all" && !n ? " hidden" : "") + '>' + label + ' <span class="num">(' + n + ')</span></button>';
               }
               var typeChips = [["original", "Original Paper"], ["practice", "Practice"],
                 ["chapter", "Chapter Test"], ["mock", "Mock Test"],
                 ["solved", "Solved Paper"], ["memory", "Memory-Based"]]
-                .filter(function (tc) { return typeCounts[tc[0]]; })
-                .map(function (tc) { return chip(tc[0], tc[1], typeCounts[tc[0]]); }).join("");
-              return '<div class="series-filter" role="group" aria-label="टेस्ट छाँटें">' +
-                chip("all", "All Tests", items.length) + typeChips +
-                chip("done", "किए हुए", done) + chip("todo", "बाकी", items.length - done) +
+                .filter(function (tc) { return anyType[tc[0]]; })
+                .map(function (tc) { return chip(tc[0], tc[1], typeCounts[tc[0]] || 0); }).join("");
+              return '<div class="series-filter" role="group" aria-label="टेस्ट छाँटें"' +
+                (scopeItems.length ? "" : " hidden") + '>' +
+                chip("all", "All Tests", scopeItems.length) + typeChips +
+                chip("done", "किए हुए", scopeDone) + chip("todo", "बाकी", scopeItems.length - scopeDone) +
                 '</div>';
             })() +
             '<div class="test-list">' + erPanelsHtml + '</div>' +
@@ -344,6 +353,67 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
    series page khule bina in button ka koi kaam nahi, isliye
    ab yahin hai. app.js ka generic guard data-start se pehle
    inhe rok deta hai, kram pehle jaisa rehta hai. */
+
+/* Series filter scope (13 Dec 2026): ginati aur asar sirf khule
+   hue tab ke rows par. Chapter-wise/Sectional card panel par
+   filter bar chhup jata hai (wahan row hi nahi, purana bar
+   poori series ki ginati dikhakar kuch karta bhi nahi tha).
+   Tab badalne par ginati dobara, khaali type chip chhupe,
+   chuna hua filter naye tab mein na ho to "sabhi" par wapas,
+   aur filter se ek bhi test na bache to saaf sandesh. */
+function erSeriesFilterSync() {
+  var bar = document.querySelector(".series-filter");
+  if (!bar) return;
+  var panel = document.querySelector("[data-series-panel]:not([hidden])");
+  var rows = panel ? panel.querySelectorAll(".test-row") : [];
+  bar.hidden = !rows.length;
+  if (!rows.length) return;
+  var counts = { all: rows.length, done: 0, todo: 0 };
+  rows.forEach(function (row) {
+    if (row.getAttribute("data-row-done") === "1") counts.done++;
+    else counts.todo++;
+    var tk = row.getAttribute("data-row-type");
+    if (tk) counts[tk] = (counts[tk] || 0) + 1;
+  });
+  var pressed = bar.querySelector('[data-series-filter][aria-pressed="true"]');
+  var sel = pressed ? pressed.getAttribute("data-series-filter") : "all";
+  if (!counts[sel]) sel = "all";
+  bar.querySelectorAll("[data-series-filter]").forEach(function (chip) {
+    var v = chip.getAttribute("data-series-filter");
+    var n = counts[v] || 0;
+    var num = chip.querySelector(".num");
+    if (num) num.textContent = "(" + n + ")";
+    chip.hidden = v !== "all" && !n;
+    chip.setAttribute("aria-pressed", v === sel ? "true" : "false");
+  });
+  document.querySelectorAll(".test-list .test-row").forEach(function (row) {
+    var show = sel === "all" ||
+      (sel === "done" && row.getAttribute("data-row-done") === "1") ||
+      (sel === "todo" && row.getAttribute("data-row-done") !== "1") ||
+      row.getAttribute("data-row-type") === sel;
+    row.hidden = !show;
+  });
+  document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
+    var any = false, el = div.nextElementSibling;
+    while (el && !el.classList.contains("year-divider")) {
+      if (el.classList.contains("test-row") && !el.hidden) { any = true; break; }
+      el = el.nextElementSibling;
+    }
+    div.hidden = !any;
+  });
+  var visible = 0;
+  rows.forEach(function (row) { if (!row.hidden) visible++; });
+  var empty = panel.querySelector(".series-filter-empty");
+  if (!visible) {
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.className = "series-filter-empty no-results";
+      empty.innerHTML = "<b>कोई टेस्ट नहीं मिला</b>";
+      panel.appendChild(empty);
+    }
+    empty.hidden = false;
+  } else if (empty) empty.hidden = true;
+}
 document.addEventListener("click", function (e) {
   var t = e.target;
   if (!t || !t.closest) return;
@@ -356,6 +426,7 @@ document.addEventListener("click", function (e) {
           document.querySelectorAll("[data-series-panel]").forEach(function (p) {
             p.hidden = p.getAttribute("data-series-panel") !== stv;
           });
+          erSeriesFilterSync();
           return;
         }
         var sjBtn = t.closest("[data-series-jump]");
@@ -367,6 +438,7 @@ document.addEventListener("click", function (e) {
           document.querySelectorAll("[data-series-panel]").forEach(function (p) {
             p.hidden = p.getAttribute("data-series-panel") !== sjv;
           });
+          erSeriesFilterSync();
           var sjTarget = sjBtn.getAttribute("data-jump-target");
           var sjEl = sjTarget && document.getElementById(sjTarget);
           if (sjEl && sjEl.scrollIntoView) sjEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -374,25 +446,10 @@ document.addEventListener("click", function (e) {
         }
         var sfBtn = t.closest("[data-series-filter]");
         if (sfBtn) {
-          var sf = sfBtn.getAttribute("data-series-filter");
           document.querySelectorAll("[data-series-filter]").forEach(function (b) {
             b.setAttribute("aria-pressed", b === sfBtn ? "true" : "false");
           });
-          document.querySelectorAll(".test-list .test-row").forEach(function (row) {
-            var show = sf === "all" ||
-              (sf === "done" && row.getAttribute("data-row-done") === "1") ||
-              (sf === "todo" && row.getAttribute("data-row-done") !== "1") ||
-              row.getAttribute("data-row-type") === sf;
-            row.hidden = !show;
-          });
-          document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
-            var any = false, el = div.nextElementSibling;
-            while (el && !el.classList.contains("year-divider")) {
-              if (el.classList.contains("test-row") && !el.hidden) { any = true; break; }
-              el = el.nextElementSibling;
-            }
-            div.hidden = !any;
-          });
+          erSeriesFilterSync();
           return;
         }
 });

@@ -118,6 +118,20 @@
           '<p id="er-reports-status" aria-live="polite" style="margin:0 0 4px;color:var(--muted);"></p>' +
           rows + '</section>';
       }
+      /* Catalog se bahar ke (Custom/drill) test ka saaf naam —
+         kachchi ID student ko kabhi na dikhe. */
+      function erSavedPaperLabel(pid) {
+        var cat = findCat(pid);
+        if (cat) return cat.name;
+        var p = String(pid || "");
+        if (/^custom/.test(p)) return "Custom Test";
+        if (/mistake|galti/.test(p)) return "Mistake Notebook Test";
+        if (/weak/.test(p)) return "Weak Chapter Test";
+        if (/daily|qotd/.test(p)) return "Daily Quiz";
+        if (/flash|bookmark|^bm-/.test(p)) return "Bookmark Test";
+        if (/diag|level/.test(p)) return "Level Check Test";
+        return "Practice Test";
+      }
       function mistakesHtml() {
         var c = mistCounts(), m = c.map;
         if (!c.total) return "";
@@ -131,7 +145,7 @@
           var nums = qidx.slice(0, 30).map(function (qi) { return qi + 1; }).join(", ") + (qidx.length > 30 ? " …" : "");
           var tagSel = mistWhyTagHtml(pid, qidx, m);
           return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
-            '<div style="min-width:200px;flex:1;"><b>' + esc(cat ? cat.name : pid) + '</b><br><span style="color:var(--muted);"><span class="num">' + qidx.length + '</span> गलत सवाल · प्रश्न <span class="num">' + esc(nums) + '</span>' + (dueN ? ' · <b>आज रिवीजन: <span class="num">' + dueN + '</span></b>' : '') + '</span></div>' +
+            '<div style="min-width:200px;flex:1;"><b>' + esc(erSavedPaperLabel(pid)) + '</b><br><span style="color:var(--muted);"><span class="num">' + qidx.length + '</span> गलत सवाल · प्रश्न <span class="num">' + esc(nums) + '</span>' + (dueN ? ' · <b>आज रिवीजन: <span class="num">' + dueN + '</span></b>' : '') + '</span></div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-mist-drill="' + esc(pid) + '">फिर से करें</button>' +
             '<button class="outline-cyan-btn" type="button" data-mist-clear="' + esc(pid) + '">हटाएँ</button></div>' + tagSel + '</div>';
         }).join("");
@@ -348,7 +362,7 @@
           var cat = findCat(pid);
           var nums = m[pid].map(function (qi) { return qi + 1; }).join(", ");
           return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
-            '<div style="min-width:200px;flex:1;"><b>' + esc(cat ? cat.name : pid) + '</b><br><span style="color:var(--muted);"><span class="num">' + m[pid].length + '</span> सवाल · प्रश्न <span class="num">' + esc(nums) + '</span></span>' + bmPaperSecCountsHtml(cat, m[pid]) + '</div>' +
+            '<div style="min-width:200px;flex:1;"><b>' + esc(erSavedPaperLabel(pid)) + '</b><br><span style="color:var(--muted);"><span class="num">' + m[pid].length + '</span> सवाल · प्रश्न <span class="num">' + esc(nums) + '</span></span>' + bmPaperSecCountsHtml(cat, m[pid]) + '</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-bm-drill="' + esc(pid) + '">फिर से करें</button>' +
             '<button class="outline-cyan-btn" type="button" data-bm-flash="' + esc(pid) + '">🃏 फ्लैशकार्ड</button>' +
             '<button class="outline-cyan-btn" type="button" data-bm-clear="' + esc(pid) + '">हटाएँ</button></div></div>';

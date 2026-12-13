@@ -785,6 +785,7 @@
       .player-page[data-night="1"] mark.er-hl { background: #92600a; color: #fff7e0; }
       /* arrange-apply (11 Dec 2026): arrangement research ke bache sudhaar */
       .series-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
+      .series-filter[hidden], .series-filter button[hidden] { display: none; }
       .series-filter button { appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 13.5px;
         min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line);
         background: #fff; color: #334155; }
