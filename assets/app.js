@@ -2680,11 +2680,10 @@
           '</div>' +
           '<div class="side-group"><p class="side-label">TESTS</p>' +
             '<button class="side-item" type="button" data-side="series" id="side-series">' + SHELL_ICONS.grid + '<span>Test Series</span><span class="side-count num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</span></button>' +
+            '<button class="side-item" type="button" data-side="papers" id="side-papers">' + SHELL_ICONS.file + '<span>Previous Year Papers</span><span class="side-count num">' + (CATEGORIES.length ? erPyqCount() : "\u2026") + '</span></button>' +
             '<button class="side-item" type="button" data-side="results" id="side-results">' + SHELL_ICONS.chart + '<span>Attempted Tests</span></button>' +
           '</div>' +
           '<div class="side-group">' +
-            '<button class="side-item" type="button" id="side-exams-toggle" aria-expanded="false">' + SHELL_ICONS.other + '<span>Exams</span>' + SHELL_ICONS.chev + '</button>' +
-            '<div class="side-sub" id="side-exams-sub" hidden>' + learnHtml + '</div>' +
             '<button class="side-item" type="button" id="side-install" data-er-install-side>' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>' +
             '<span class="er-install-side-label">Install App</span>' +
