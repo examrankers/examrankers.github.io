@@ -1090,7 +1090,31 @@ queue();})();
     ["विज्ञान","Science","पौधों में प्रकाश संश्लेषण का हरा वर्णक कौन-सा है?","Which green pigment helps plants in photosynthesis?",["कैरोटीन","क्लोरोफिल","मेलानिन","हीमोग्लोबिन"],["Carotene","Chlorophyll","Melanin","Haemoglobin"],1,"क्लोरोफिल सूर्य का प्रकाश सोखता है।","Chlorophyll absorbs sunlight."],
     ["रीज़निंग","Reasoning","श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?","Complete the series: 2, 6, 12, 20, 30, ?",["36","40","42","44"],["36","40","42","44"],2,"अंतर 4, 6, 8, 10 बढ़ रहा है; अगला अंतर 12, इसलिए 42।","Differences grow 4, 6, 8, 10; next is 12, giving 42."],
     ["अर्थव्यवस्था","Economy","भारतीय रिज़र्व बैंक (RBI) की स्थापना किस वर्ष हुई?","In which year was the Reserve Bank of India established?",["1935","1947","1950","1969"],["1935","1947","1950","1969"],0,"RBI की स्थापना 1 अप्रैल 1935 को हुई थी।","The RBI was established on 1 April 1935."],
-    ["गणित","Maths","10, 20 और 30 का औसत क्या है?","What is the average of 10, 20 and 30?",["15","20","25","60"],["15","20","25","60"],1,"(10+20+30) ÷ 3 = 20।","(10+20+30) ÷ 3 = 20."]
+    ["गणित","Maths","10, 20 और 30 का औसत क्या है?","What is the average of 10, 20 and 30?",["15","20","25","60"],["15","20","25","60"],1,"(10+20+30) ÷ 3 = 20।","(10+20+30) ÷ 3 = 20."],
+    ["गणित","Maths","7² का मान क्या है?","What is the value of 7²?",["14","42","49","56"],["14","42","49","56"],2,"7 × 7 = 49।","7 × 7 = 49."],
+    ["विज्ञान","Science","बल की SI इकाई कौन-सी है?","What is the SI unit of force?",["जूल","न्यूटन","वाट","पास्कल"],["Joule","Newton","Watt","Pascal"],1,"बल की SI इकाई न्यूटन है।","The SI unit of force is the newton."],
+    ["भूगोल","Geography","क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?","Which is the largest state of India by area?",["मध्य प्रदेश","महाराष्ट्र","राजस्थान","उत्तर प्रदेश"],["Madhya Pradesh","Maharashtra","Rajasthan","Uttar Pradesh"],2,"राजस्थान भारत का सबसे बड़ा राज्य है।","Rajasthan is India's largest state by area."],
+    ["इतिहास","History","'भारत छोड़ो' आंदोलन किस वर्ष शुरू हुआ?","In which year did the Quit India Movement begin?",["1920","1930","1942","1947"],["1920","1930","1942","1947"],2,"भारत छोड़ो आंदोलन अगस्त 1942 में शुरू हुआ।","It began in August 1942."],
+    ["राजव्यवस्था","Polity","राज्यसभा की अधिकतम सदस्य संख्या कितनी है?","What is the maximum strength of the Rajya Sabha?",["245","250","260","300"],["245","250","260","300"],1,"राज्यसभा में अधिकतम 250 सदस्य हो सकते हैं।","The Rajya Sabha can have at most 250 members."],
+    ["कंप्यूटर","Computer","1 KB में कितने बाइट होते हैं?","How many bytes are there in 1 KB?",["100","512","1,000","1,024"],["100","512","1,000","1,024"],3,"1 KB = 1,024 बाइट।","1 KB = 1,024 bytes."],
+    ["रीज़निंग","Reasoning","कौन-सी संख्या बाकियों से अलग है: 2, 3, 5, 9?","Which number is the odd one out: 2, 3, 5, 9?",["2","3","5","9"],["2","3","5","9"],3,"2, 3 और 5 अभाज्य हैं, 9 अभाज्य नहीं है।","2, 3 and 5 are prime; 9 is not."],
+    ["अर्थव्यवस्था","Economy","भारत में GST कब लागू हुआ?","When was GST launched in India?",["1 अप्रैल 2016","1 जुलाई 2017","15 अगस्त 2017","1 जनवरी 2018"],["1 April 2016","1 July 2017","15 August 2017","1 January 2018"],1,"GST 1 जुलाई 2017 से लागू हुआ।","GST came into force on 1 July 2017."],
+    ["गणित","Maths","√144 का मान क्या है?","What is the value of √144?",["11","12","14","16"],["11","12","14","16"],1,"12 × 12 = 144, इसलिए √144 = 12।","12 × 12 = 144, so √144 = 12."],
+    ["विज्ञान","Science","मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?","Which is the largest gland in the human body?",["अग्न्याशय","थायरॉइड","यकृत","पिट्यूटरी"],["Pancreas","Thyroid","Liver","Pituitary"],2,"यकृत (लिवर) शरीर की सबसे बड़ी ग्रंथि है।","The liver is the largest gland."],
+    ["भूगोल","Geography","भारत की सबसे लंबी तटरेखा किस राज्य की है?","Which state has the longest coastline in India?",["तमिलनाडु","गुजरात","आंध्र प्रदेश","केरल"],["Tamil Nadu","Gujarat","Andhra Pradesh","Kerala"],1,"गुजरात की तटरेखा भारत में सबसे लंबी है।","Gujarat has India's longest coastline."],
+    ["इतिहास","History","मोहनजोदड़ो किस नदी के किनारे स्थित था?","On the bank of which river was Mohenjo-daro situated?",["गंगा","यमुना","सिंधु","नर्मदा"],["Ganga","Yamuna","Indus","Narmada"],2,"मोहनजोदड़ो सिंधु नदी के किनारे था।","Mohenjo-daro stood on the Indus."],
+    ["राजव्यवस्था","Polity","लोकसभा के प्रथम अध्यक्ष कौन थे?","Who was the first Speaker of the Lok Sabha?",["जी. वी. मावलंकर","एम. ए. अय्यंगार","हुकम सिंह","न. संजीव रेड्डी"],["G. V. Mavalankar","M. A. Ayyangar","Hukam Singh","N. Sanjiva Reddy"],0,"जी. वी. मावलंकर प्रथम लोकसभा अध्यक्ष थे।","G. V. Mavalankar was the first Speaker."],
+    ["कंप्यूटर","Computer","World Wide Web (WWW) का आविष्कार किसने किया?","Who invented the World Wide Web (WWW)?",["बिल गेट्स","टिम बर्नर्स-ली","स्टीव जॉब्स","एलन ट्यूरिंग"],["Bill Gates","Tim Berners-Lee","Steve Jobs","Alan Turing"],1,"टिम बर्नर्स-ली ने 1989 में WWW बनाया।","Tim Berners-Lee created the WWW in 1989."],
+    ["गणित","Maths","4 : 6 का सरलतम रूप क्या है?","What is the simplest form of 4 : 6?",["1 : 2","2 : 3","3 : 2","4 : 3"],["1 : 2","2 : 3","3 : 2","4 : 3"],1,"दोनों को 2 से भाग देने पर 2 : 3 मिलता है।","Dividing both by 2 gives 2 : 3."],
+    ["विज्ञान","Science","तटस्थ विलयन का pH मान कितना होता है?","What is the pH value of a neutral solution?",["0","1","7","14"],["0","1","7","14"],2,"तटस्थ विलयन का pH 7 होता है।","A neutral solution has pH 7."],
+    ["सामान्य ज्ञान","General Knowledge","ओलंपिक ध्वज में कितने छल्ले होते हैं?","How many rings are there in the Olympic flag?",["4","5","6","7"],["4","5","6","7"],1,"ओलंपिक ध्वज में पाँच छल्ले होते हैं।","The Olympic flag has five rings."],
+    ["भूगोल","Geography","सहारा मरुस्थल किस महाद्वीप में है?","On which continent is the Sahara Desert?",["एशिया","ऑस्ट्रेलिया","अफ्रीका","दक्षिण अमेरिका"],["Asia","Australia","Africa","South America"],2,"सहारा उत्तरी अफ्रीका में स्थित है।","The Sahara lies in northern Africa."],
+    ["इतिहास","History","पानीपत का प्रथम युद्ध किस वर्ष हुआ?","In which year was the First Battle of Panipat fought?",["1526","1556","1761","1857"],["1526","1556","1761","1857"],0,"प्रथम पानीपत युद्ध 1526 में हुआ था।","It was fought in 1526."],
+    ["अर्थव्यवस्था","Economy","भारत में खुदरा मुद्रास्फीति किस सूचकांक से मापी जाती है?","Retail inflation in India is measured by which index?",["WPI","CPI","IIP","GDP"],["WPI","CPI","IIP","GDP"],1,"खुदरा मुद्रास्फीति उपभोक्ता मूल्य सूचकांक (CPI) से मापी जाती है।","Retail inflation is measured by the Consumer Price Index (CPI)."],
+    ["रीज़निंग","Reasoning","यदि CAT = 24 हो, तो DOG = ? (अक्षरों की स्थिति का योग)","If CAT = 24, then DOG = ? (sum of letter positions)",["24","25","26","27"],["24","25","26","27"],2,"D(4) + O(15) + G(7) = 26।","D(4) + O(15) + G(7) = 26."],
+    ["गणित","Maths","₹1,000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?","What is the simple interest on ₹1,000 at 10% per year for 2 years?",["₹100","₹150","₹200","₹210"],["₹100","₹150","₹200","₹210"],2,"ब्याज = 1000 × 10 × 2 ÷ 100 = ₹200।","Interest = 1000 × 10 × 2 ÷ 100 = ₹200."],
+    ["विज्ञान","Science","निर्वात में प्रकाश की गति लगभग कितनी है?","What is the approximate speed of light in vacuum?",["3 × 10⁶ मी/से","3 × 10⁸ मी/से","3 × 10¹⁰ मी/से","3 × 10⁵ मी/से"],["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","3 × 10⁵ m/s"],1,"प्रकाश की गति लगभग 3 × 10⁸ मीटर/सेकंड है।","Light travels at about 3 × 10⁸ m/s."],
+    ["राजव्यवस्था","Polity","पंचायती राज को संवैधानिक दर्जा किस संशोधन से मिला?","Which amendment gave constitutional status to Panchayati Raj?",["52वाँ","61वाँ","73वाँ","86वाँ"],["52nd","61st","73rd","86th"],2,"73वें संशोधन (1992) से पंचायती राज को संवैधानिक दर्जा मिला।","The 73rd Amendment (1992) gave it constitutional status."]
   ];
   function en() { return window.erUiLangPref === "en"; }
   function todayStr() {
@@ -1110,7 +1134,11 @@ queue();})();
   function pick(s) {
     var p = s.split("-");
     var days = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
-    return POOL[((days * 7 + 3) % POOL.length + POOL.length) % POOL.length];
+    /* 14 Dec 2026 se pehle ke din purane 36-sawaal chakr se hi
+       banein, taaki aaj aur pichhle sawaal na badlein; uske baad
+       poore 60 sawaal chalein. */
+    var n = s < "2026-12-14" ? 36 : POOL.length;
+    return POOL[((days * 7 + 3) % n + n) % n];
   }
   function load() {
     try { return JSON.parse(localStorage.getItem("erQotd") || "null") || {}; }
@@ -1151,7 +1179,136 @@ queue();})();
     ".er-qotd-share{background:#f59e0b;color:#1c1207;border:0;" +
     "border-radius:999px;padding:10px 18px;cursor:pointer;" +
     "font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
-    ".er-qotd-share:focus-visible{outline:3px solid #fff;outline-offset:2px}");
+    ".er-qotd-share:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
+    ".er-qotd-arch-btn{background:transparent;color:#fff;border:2px solid " +
+    "rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;cursor:pointer;" +
+    "font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-arch-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-arch{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}" +
+    ".er-qotd-arch-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;" +
+    "justify-content:space-between;font:800 16px/1.4 system-ui,sans-serif;margin-bottom:12px}" +
+    ".er-qotd-arch-reset{background:#f59e0b;color:#1c1207;border:0;border-radius:999px;" +
+    "padding:9px 16px;cursor:pointer;font:800 14px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-arch-item{background:rgba(255,255,255,.08);border:1px solid " +
+    "rgba(255,255,255,.18);border-radius:14px;padding:14px;margin-bottom:12px}" +
+    ".er-qotd-arch-meta{font:700 13px/1.5 system-ui,sans-serif;color:#fbbf24}" +
+    ".er-qotd-arch-q{margin:6px 0 10px;font:700 16px/1.55 system-ui,sans-serif}" +
+    ".er-qotd-arch-opts{display:grid;grid-template-columns:1fr;gap:8px}" +
+    "@media(min-width:560px){.er-qotd-arch-opts{grid-template-columns:1fr 1fr}}" +
+    ".er-qotd-aopt{min-height:48px;text-align:left;border:2px solid " +
+    "rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;" +
+    "border-radius:12px;padding:10px 12px;cursor:pointer;" +
+    "font:600 15px/1.45 system-ui,sans-serif}" +
+    ".er-qotd-aopt:hover:not(:disabled){border-color:#f59e0b}" +
+    ".er-qotd-aopt:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-aopt:disabled{cursor:default;opacity:.92}" +
+    ".er-qotd-aopt.is-right{background:#15803d;border-color:#4ade80}" +
+    ".er-qotd-aopt.is-wrong{background:#b91c1c;border-color:#f87171}" +
+    ".er-qotd-arch-note{margin-top:10px;background:rgba(255,255,255,.12);" +
+    "border-left:4px solid #f59e0b;border-radius:10px;padding:10px 12px;" +
+    "font:600 14px/1.6 system-ui,sans-serif}");
+
+  /* Pichhle 14 din ka sangrah (13 Dec 2026): roz ke sawaal
+     tareekh se bante hain, isliye pichhle dinon ke sawaal bina
+     server ke wahi ke wahi dikhte hain. Abhyaas ka jawaab alag
+     save hota hai — aaj ki streak par koi asar nahi. */
+  var archiveOpen = false;
+  function histLoad() {
+    try { return JSON.parse(localStorage.getItem("erQotdHist") || "null") || {}; }
+    catch (e) { return {}; }
+  }
+  function histSave(h) {
+    try { localStorage.setItem("erQotdHist", JSON.stringify(h)); } catch (e) {}
+  }
+  function fmtDay(s, lang) {
+    var p = s.split("-");
+    var hi = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई",
+      "अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+    var enm = ["January","February","March","April","May","June","July",
+      "August","September","October","November","December"];
+    return (+p[2]) + " " + (lang === "en" ? enm[+p[1] - 1] : hi[+p[1] - 1]);
+  }
+  function renderArchive(card, lang, day) {
+    var panel = document.createElement("div");
+    panel.className = "er-qotd-arch";
+    var hist = histLoad(), done = 0, right = 0, items = [];
+    for (var k = 1; k <= 14; k++) {
+      var d = shiftDay(day, -k), q = pick(d);
+      items.push([d, q]);
+      if (typeof hist[d] === "number") {
+        done++; if (hist[d] === q[6]) right++;
+      }
+    }
+    var head = document.createElement("div");
+    head.className = "er-qotd-arch-head";
+    var ht = document.createElement("span");
+    ht.textContent = (lang === "en" ?
+      "Past 14 days — practise again" :
+      "पिछले 14 दिन — फिर से अभ्यास करें") +
+      (done ? (lang === "en" ? " · " + right + "/" + done + " correct" :
+        " · " + done + " में से " + right + " सही") : "");
+    head.appendChild(ht);
+    if (done) {
+      var reset = document.createElement("button");
+      reset.type = "button"; reset.className = "er-qotd-arch-reset";
+      reset.textContent = lang === "en" ? "↺ Practise again" : "↺ फिर से अभ्यास";
+      reset.addEventListener("click", function () {
+        histSave({}); render(card);
+        if (window.erAnnounce) window.erAnnounce(lang === "en" ?
+          "Past questions reset" : "पिछले सवाल फिर से शुरू");
+      });
+      head.appendChild(reset);
+    }
+    panel.appendChild(head);
+    items.forEach(function (pair) {
+      var d = pair[0], q = pair[1], choice = hist[d];
+      var box = document.createElement("div");
+      box.className = "er-qotd-arch-item";
+      box.setAttribute("data-day", d);
+      var meta = document.createElement("div");
+      meta.className = "er-qotd-arch-meta";
+      meta.textContent = fmtDay(d, lang) + " · " +
+        (lang === "en" ? q[1] : q[0]);
+      box.appendChild(meta);
+      var qp = document.createElement("p");
+      qp.className = "er-qotd-arch-q";
+      qp.textContent = lang === "en" ? q[3] : q[2];
+      box.appendChild(qp);
+      var opts = document.createElement("div");
+      opts.className = "er-qotd-arch-opts";
+      (lang === "en" ? q[5] : q[4]).forEach(function (text, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "er-qotd-aopt";
+        b.textContent = "ABCD".charAt(i) + ". " + text;
+        if (typeof choice === "number") {
+          b.disabled = true;
+          if (i === q[6]) b.classList.add("is-right");
+          else if (i === choice) b.classList.add("is-wrong");
+        }
+        b.addEventListener("click", function () {
+          var h = histLoad();
+          if (typeof h[d] === "number") return;
+          h[d] = i; histSave(h); render(card);
+          if (window.erAnnounce) window.erAnnounce(i === q[6] ?
+            (lang === "en" ? "Correct answer" : "सही जवाब") :
+            (lang === "en" ? "Wrong answer" : "गलत जवाब"));
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+      if (typeof choice === "number") {
+        var note = document.createElement("div");
+        note.className = "er-qotd-arch-note";
+        note.textContent = (choice === q[6] ?
+          (lang === "en" ? "✅ Correct! " : "✅ सही जवाब! ") :
+          (lang === "en" ? "❌ Not quite. " : "❌ गलत जवाब। ")) +
+          (lang === "en" ? q[8] : q[7]);
+        box.appendChild(note);
+      }
+      panel.appendChild(box);
+    });
+    card.appendChild(panel);
+  }
   function render(card) {
     var lang = en() ? "en" : "hi", day = todayStr(), q = pick(day), st = load();
     var answered = st.d === day && typeof st.choice === "number";
@@ -1238,8 +1395,19 @@ queue();})();
         }).catch(function () {});
       }
     });
+    var archBtn = document.createElement("button");
+    archBtn.type = "button"; archBtn.className = "er-qotd-arch-btn";
+    archBtn.setAttribute("aria-expanded", archiveOpen ? "true" : "false");
+    archBtn.textContent = archiveOpen ?
+      (lang === "en" ? "🗂 Hide past questions" : "🗂 पिछले सवाल छिपाएँ") :
+      (lang === "en" ? "🗂 Past questions" : "🗂 पिछले सवाल");
+    archBtn.addEventListener("click", function () {
+      archiveOpen = !archiveOpen; render(card);
+    });
+    foot.appendChild(archBtn);
     foot.appendChild(share);
     card.appendChild(foot);
+    if (archiveOpen) renderArchive(card, lang, day);
   }
   function ensure() {
     var home = document.querySelector(".tb-home");
