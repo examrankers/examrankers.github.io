@@ -8,6 +8,7 @@
    app.js ke stub unhe bulate hain. Andar dusre function
    ka bulawa global stub se jata hai. */
 (function () {
+      function _T(h, e) { return window.erUiLangPref === "en" ? e : h; }
       function renderInstructionsImpl(testId) {
         if (typeof stopTimer === "function") stopTimer();
         erSaveView({ v: "instr", id: testId });
@@ -54,7 +55,7 @@
         var _tBrNote = "";
         if (_tBr) {
           var _tKey = examKeyOf(t.id);
-          _tBrNote = SECTION_DATA[_tKey] ? " — सवाल सेक्शन-वार क्रम में हैं" : (paperSubjectName(t.id) ? " — पूरा पेपर इसी विषय का है" : " — सवाल मिले-जुले क्रम में हैं");
+          _tBrNote = SECTION_DATA[_tKey] ? _T(" — सवाल सेक्शन-वार क्रम में हैं", " — questions are in section-wise order") : (paperSubjectName(t.id) ? _T(" — पूरा पेपर इसी विषय का है", " — the whole paper is of this subject") : _T(" — सवाल मिले-जुले क्रम में हैं", " — questions are in mixed order"));
         }
         app.innerHTML =
           '<div class="instr-page view-in">' +
@@ -75,7 +76,7 @@
           '<div class="instr-col">' +
             '<h1 class="instr-title">' + esc(t.name) + ' <span class="tag-free">FREE</span></h1>' +
             '<p class="instr-sub">' + esc(t.en) + '</p>' +
-            (_tBr ? '<p class="instr-sec-line"><b>इस पेपर के सेक्शन:</b> ' + _tBr + esc(_tBrNote) + '</p>' : '') +
+            (_tBr ? '<p class="instr-sec-line">' + _T('<b>इस पेपर के सेक्शन:</b> ', '<b>Sections in this paper:</b> ') + _tBr + esc(_tBrNote) + '</p>' : '') +
             '<div class="instr-lang-row">' +
               '<label for="instr-lang">भाषा / Language</label>' +
               '<select class="instr-lang-select" id="instr-lang"' + langDisabled + '>' + langOptions + '</select>' +
@@ -86,36 +87,36 @@
               '<section class="instr-panel">' +
                 '<h2>Instructions</h2>' +
                 '<ol class="instr-list">' +
-                  '<li>इस टेस्ट में कुल <b class="num">' + t.questions.length + ' सवाल</b> हैं।</li>' +
-                  '<li>टेस्ट की अवधि <b class="num">' + t.minutes + ' मिनट</b> है और कुल अंक <b class="num">' + totalMarks + '</b> हैं।</li>' +
+                  _T('<li>इस टेस्ट में कुल <b class="num">', '<li>This test has <b class="num">') + t.questions.length + _T(' सवाल</b> हैं।</li>', ' questions</b> in total.</li>') +
+                  _T('<li>टेस्ट की अवधि <b class="num">', '<li>Duration is <b class="num">') + t.minutes + _T(' मिनट</b> है और कुल अंक <b class="num">', ' minutes</b> and total marks are <b class="num">') + totalMarks + _T('</b> हैं।</li>', '</b>.</li>') +
                   
                   (t.negEach > 0
-                    ? '<li>सही: <b>+' + marksEach + '</b> · गलत: <b>−' + esc(t.negLabel) + '</b> (प्रैक्टिस में 0) · छोड़ा: <b>0</b></li>'
-                    : '<li>सही: <b>+' + marksEach + '</b> · गलत/छोड़ा: <b>0</b></li>') +
-                  '<li>समय खत्म होते ही टेस्ट अपने-आप सबमिट होगा।</li>' +
+                    ? _T('<li>सही: <b>+', '<li>Correct: <b>+') + marksEach + _T('</b> · गलत: <b>−', '</b> · Wrong: <b>−') + esc(t.negLabel) + _T('</b> (प्रैक्टिस में 0) · छोड़ा: <b>0</b></li>', '</b> (0 in Practice) · Skipped: <b>0</b></li>')
+                    : _T('<li>सही: <b>+', '<li>Correct: <b>+') + marksEach + _T('</b> · गलत/छोड़ा: <b>0</b></li>', '</b> · Wrong/Skipped: <b>0</b></li>')) +
+                  _T('<li>समय खत्म होते ही टेस्ट अपने-आप सबमिट होगा।</li>', '<li>The test will submit automatically when time runs out.</li>') +
                   (getSections(t).length >= 2
-                    ? '<li><b>सेक्शन टाइमर मोड</b> में हर सेक्शन को बराबर समय (लगभग <b class="num">' + Math.max(1, Math.round(secTimerPer(t) / 60)) + ' मिनट</b>) मिलेगा — समय खत्म होते ही अगला सेक्शन खुलेगा, वापस नहीं जा सकेंगे।</li>'
+                    ? _T('<li><b>सेक्शन टाइमर मोड</b> में हर सेक्शन को बराबर समय (लगभग <b class="num">', '<li>In <b>Section Timer Mode</b> every section gets equal time (about <b class="num">') + Math.max(1, Math.round(secTimerPer(t) / 60)) + _T(' मिनट</b>) मिलेगा — समय खत्म होते ही अगला सेक्शन खुलेगा, वापस नहीं जा सकेंगे।</li>', ' minutes</b>) — when time ends the next section opens and you cannot go back.</li>')
                     : '') +
                   
                   
-                  '<li>कीबोर्ड: <b>1–5</b> विकल्प · <b>←</b>/<b>→</b> या <b>P</b>/<b>N</b> सवाल · <b>Home</b>/<b>End</b> पहला/आख़िरी · <b>M</b> मार्क · <b>X</b> जवाब हटाएँ</li>' +
+                  _T('<li>कीबोर्ड: <b>1–5</b> विकल्प · <b>←</b>/<b>→</b> या <b>P</b>/<b>N</b> सवाल · <b>Home</b>/<b>End</b> पहला/आख़िरी · <b>M</b> मार्क · <b>X</b> जवाब हटाएँ</li>', '<li>Keyboard: <b>1–5</b> options · <b>←</b>/<b>→</b> or <b>P</b>/<b>N</b> questions · <b>Home</b>/<b>End</b> first/last · <b>M</b> mark · <b>X</b> clear answer</li>') +
                   
                   
                   
                   (t.langLock
-                    ? '<li>' + (t.langLock === "hi" ? 'सवाल केवल हिंदी में।' : 'सवाल केवल English में।') + '</li>'
-                    : '<li>भाषा टेस्ट के बीच में भी बदल सकते हैं।</li>') +
+                    ? '<li>' + (t.langLock === "hi" ? _T('सवाल केवल हिंदी में।', 'Questions are in Hindi only.') : _T('सवाल केवल English में।', 'Questions are in English only.')) + '</li>'
+                    : _T('<li>भाषा टेस्ट के बीच में भी बदल सकते हैं।</li>', '<li>You can change the language during the test too.</li>')) +
                 '</ol>' +
               '</section>' +
 
               '<section class="instr-panel">' +
-                    '<h2>' + (isReattempt ? 'Reattempt — Mode चुनें / Choose Mode' : 'Mode चुनें / Choose Mode') + '</h2>' +
+                    '<h2>' + (isReattempt ? _T('Reattempt — Mode चुनें', 'Reattempt — Choose Mode') : _T('Mode चुनें', 'Choose Mode')) + '</h2>' +
                     '<div class="mode-row" style="margin-bottom:0;">' +
                       '<button class="mode-card" id="mode-exam" type="button" aria-pressed="true"><b>Exam Mode</b><span>Timer + Negative marking</span></button>' +
-                      '<button class="mode-card" id="mode-practice" type="button" aria-pressed="false"><b>Practice Mode</b><span>Solution तुरंत · Negative marking नहीं</span></button>' +
-                      '<button class="mode-card" id="mode-hall" type="button" aria-pressed="false"><b>Exam Hall Mode</b><span>Timer + Negative marking · Pause नहीं</span></button>' +
+                      '<button class="mode-card" id="mode-practice" type="button" aria-pressed="false"><b>Practice Mode</b><span>' + _T('Solution तुरंत · Negative marking नहीं', 'Instant solutions · No negative marking') + '</span></button>' +
+                      '<button class="mode-card" id="mode-hall" type="button" aria-pressed="false"><b>Exam Hall Mode</b><span>' + _T('Timer + Negative marking · Pause नहीं', 'Timer + Negative marking · No pause') + '</span></button>' +
                       (getSections(t).length >= 2
-                        ? '<button class="mode-card" id="mode-sectional" type="button" aria-pressed="false"><b>Section Timer Mode</b><span>हर section का अलग time · वापस नहीं</span></button>'
+                        ? '<button class="mode-card" id="mode-sectional" type="button" aria-pressed="false"><b>Section Timer Mode</b><span>' + _T('हर section का अलग time · वापस नहीं', 'Separate time per section · No going back') + '</span></button>'
                         : '') +
                     '</div>' +
                   '</section>' +
@@ -123,21 +124,21 @@
               '<section class="instr-panel">' +
                 '<h2>Marking Scheme</h2>' +
                 '<div class="marking-grid">' +
-                  '<div class="marking-cell"><b class="num">' + marksEach + '</b><span>हर सवाल के अंक</span></div>' +
-                  '<div class="marking-cell"><b class="num plus">+' + marksEach + '</b><span>सही जवाब पर</span></div>' +
-                  '<div class="marking-cell"><b class="num minus">' + (t.negEach > 0 ? '−' + esc(t.negLabel) : '0') + '</b><span>गलत जवाब पर</span></div>' +
-                  '<div class="marking-cell"><b class="num">0</b><span>बिना जवाब छोड़े सवाल पर</span></div>' +
+                  '<div class="marking-cell"><b class="num">' + marksEach + '</b><span>' + _T('हर सवाल के अंक', 'Marks per question') + '</span></div>' +
+                  '<div class="marking-cell"><b class="num plus">+' + marksEach + '</b><span>' + _T('सही जवाब पर', 'For a correct answer') + '</span></div>' +
+                  '<div class="marking-cell"><b class="num minus">' + (t.negEach > 0 ? '−' + esc(t.negLabel) : '0') + '</b><span>' + _T('गलत जवाब पर', 'For a wrong answer') + '</span></div>' +
+                  '<div class="marking-cell"><b class="num">0</b><span>' + _T('बिना जवाब छोड़े सवाल पर', 'For a skipped question') + '</span></div>' +
                 '</div>' +
               '</section>' +
 
               '<section class="instr-panel">' +
                 '<h2>Question Palette</h2>' +
                 '<div class="pal-legend-rows">' +
-                  '<div class="pal-legend-row"><span class="pal-sq current" aria-hidden="true"></span>वर्तमान सवाल (Current question)</div>' +
-                  '<div class="pal-legend-row"><span class="pal-sq answered" aria-hidden="true"></span>जवाब दिया (Answered)</div>' +
-                  '<div class="pal-legend-row"><span class="pal-sq not-answered" aria-hidden="true"></span>जवाब नहीं दिया (Not answered)</div>' +
-                  '<div class="pal-legend-row"><span class="pal-sq not-visited" aria-hidden="true"></span>अभी देखा नहीं (Not visited)</div>' +
-                  '<div class="pal-legend-row"><span class="pal-sq marked" aria-hidden="true"></span>रिव्यू के लिए मार्क (Marked for review)</div>' +
+                  '<div class="pal-legend-row"><span class="pal-sq current" aria-hidden="true"></span>' + _T('वर्तमान सवाल (Current question)', 'Current question') + '</div>' +
+                  '<div class="pal-legend-row"><span class="pal-sq answered" aria-hidden="true"></span>' + _T('जवाब दिया (Answered)', 'Answered') + '</div>' +
+                  '<div class="pal-legend-row"><span class="pal-sq not-answered" aria-hidden="true"></span>' + _T('जवाब नहीं दिया (Not answered)', 'Not answered') + '</div>' +
+                  '<div class="pal-legend-row"><span class="pal-sq not-visited" aria-hidden="true"></span>' + _T('अभी देखा नहीं (Not visited)', 'Not visited') + '</div>' +
+                  '<div class="pal-legend-row"><span class="pal-sq marked" aria-hidden="true"></span>' + _T('रिव्यू के लिए मार्क (Marked for review)', 'Marked for review') + '</div>' +
                 '</div>' +
               '</section>' +
 
@@ -147,7 +148,7 @@
                 '</div>' +
                 '<label class="declare-box" for="declare-check">' +
                   '<input type="checkbox" id="declare-check" aria-label="I have read and understood the instructions">' +
-                  '<span>मैंने निर्देश पढ़ लिए हैं। / I have read the instructions.</span>' +
+                  '<span>' + _T('मैंने निर्देश पढ़ लिए हैं।', 'I have read the instructions.') + '</span>' +
                 '</label>' +
                 '<div class="ready-row">' +
                   '<button class="cyan-btn" id="ready-begin" type="button" disabled>I am ready to begin</button>' +
@@ -159,10 +160,10 @@
               '<section class="instr-panel" style="border-top:0;padding-top:6px;">' +
                 '<h2>Question Paper</h2>' +
                 '<p style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px">' +
-                  '<button class="btn btn-primary" type="button" data-er-print="paper" data-er-print-test="' + esc(testId) + '">प्रश्न-पत्र PDF / प्रिंट</button>' +
-                  '<button class="btn btn-ghost" type="button" data-er-print="key" data-er-print-test="' + esc(testId) + '">उत्तर-कुंजी PDF / प्रिंट</button>' +
-                  '<button class="btn btn-ghost" type="button" data-er-print="sol" data-er-print-test="' + esc(testId) + '">हल सहित PDF / प्रिंट</button></p>' +
-                '<p style="margin:0 0 10px">PDF के लिए प्रिंट में Save as PDF चुनो।</p>' +
+                  '<button class="btn btn-primary" type="button" data-er-print="paper" data-er-print-test="' + esc(testId) + '">' + _T('प्रश्न-पत्र PDF / प्रिंट', 'Question Paper PDF / Print') + '</button>' +
+                  '<button class="btn btn-ghost" type="button" data-er-print="key" data-er-print-test="' + esc(testId) + '">' + _T('उत्तर-कुंजी PDF / प्रिंट', 'Answer Key PDF / Print') + '</button>' +
+                  '<button class="btn btn-ghost" type="button" data-er-print="sol" data-er-print-test="' + esc(testId) + '">' + _T('हल सहित PDF / प्रिंट', 'With Solutions PDF / Print') + '</button></p>' +
+                '<p style="margin:0 0 10px">' + _T('PDF के लिए प्रिंट में Save as PDF चुनो।', 'For PDF, choose Save as PDF in print.') + '</p>' +
                 '<div id="qpaper-list"></div>' +
               '</section>' +
             '</div>' +
@@ -354,9 +355,9 @@
               '<span class="opt-text">' + optFigHtml(q, oi, figLang || lang, letters[oi]) + ((optFigSrcs(q, oi, figLang || lang).length && isFigPlaceholder(opt) && (!enBilingual || isFigPlaceholder(enBilingual[oi]))) ? '' : (enBi ? bilingualHtml(opt, enBi[oi], "opt-en-inline") : esc(opt))) + '</span></button>';
             if (practiceLocked || s.mode === "hall") return row;
             return '<div class="opt-wrap">' + row +
-              '<button class="elim-btn' + (isElim ? " is-on" : "") + '" data-elim="' + oi + '" type="button" aria-pressed="' + isElim + '" aria-label="विकल्प ' + letters[oi] + (isElim ? ' वापस लाएँ' : ' काटें') + '" title="' + (isElim ? 'कटा विकल्प वापस लाएँ' : 'यह विकल्प गलत है — काट दें') + '">✕</button></div>';
+              '<button class="elim-btn' + (isElim ? " is-on" : "") + '" data-elim="' + oi + '" type="button" aria-pressed="' + isElim + '" aria-label="' + _T('विकल्प ', 'Option ') + letters[oi] + (isElim ? _T(' वापस लाएँ', ' restore') : _T(' काटें', ' strike out')) + '" title="' + (isElim ? _T('कटा विकल्प वापस लाएँ', 'Restore struck-out option') : _T('यह विकल्प गलत है — काट दें', 'This option is wrong — strike it out')) + '">✕</button></div>';
           }).join("") + '</div>' +
-            (practiceLocked || s.mode === "hall" ? "" : '<p class="elim-hint">✕ दबाकर विकल्प काट सकते हैं।</p>');
+            (practiceLocked || s.mode === "hall" ? "" : '<p class="elim-hint">' + _T('✕ दबाकर विकल्प काट सकते हैं।', 'Tap ✕ to strike out an option.') + '</p>');
         }
 
         var bodyHtml = "";
@@ -595,14 +596,14 @@
             '<button class="foot-btn foot-light pal-toggle" type="button" data-pal-toggle aria-expanded="false">Question List</button>' +
             '<button class="foot-btn foot-light" id="btn-qpaper" type="button">Question Paper</button>' +
             '<button class="foot-btn foot-submit" id="btn-submit-side" type="button">Submit Test</button>' +
-            '<span class="kbd-hint">कीबोर्ड: <kbd>1</kbd>–<kbd>5</kbd> विकल्प · <kbd>←</kbd> पिछला · <kbd>→</kbd> अगला · <kbd>M</kbd> रिव्यू के लिए मार्क · <kbd>X</kbd> जवाब हटाएँ · <kbd>+</kbd>/<kbd>-</kbd> अक्षर छोटा-बड़ा</span>' +
+            '<span class="kbd-hint">' + _T('कीबोर्ड: <kbd>1</kbd>–<kbd>5</kbd> विकल्प · <kbd>←</kbd> पिछला · <kbd>→</kbd> अगला · <kbd>M</kbd> रिव्यू के लिए मार्क · <kbd>X</kbd> जवाब हटाएँ · <kbd>+</kbd>/<kbd>-</kbd> अक्षर छोटा-बड़ा', 'Keyboard: <kbd>1</kbd>–<kbd>5</kbd> options · <kbd>←</kbd> previous · <kbd>→</kbd> next · <kbd>M</kbd> mark for review · <kbd>X</kbd> clear answer · <kbd>+</kbd>/<kbd>-</kbd> text size') + '</span>' +
           '</footer>' +
 
           '<div class="modal-overlay" id="submit-modal" hidden role="dialog" aria-modal="true" aria-label="Submit your test">' +
             '<div class="modal-card">' +
               '<h2 class="modal-title">Submit your test</h2>' +
               '<div class="modal-body">' +
-                '<p class="submit-jump-hint">किसी संख्या पर क्लिक करें — उस तरह के पहले सवाल पर सीधे जाएँ।</p>' +
+                '<p class="submit-jump-hint">' + _T('किसी संख्या पर क्लिक करें — उस तरह के पहले सवाल पर सीधे जाएँ।', 'Click a number to jump straight to the first question of that kind.') + '</p>' +
                 '<table class="tb-table resp-table"><thead><tr>' +
                   '<th>Section</th><th>No. of questions</th><th>Answered</th><th>Not Answered</th><th>Marked for Review</th><th>Not Visited</th>' +
                 '</tr></thead><tbody>' + submitRowsHtml + '</tbody></table>' +
@@ -1034,11 +1035,11 @@
             '<span class="cnt num">' + count + '</span></div>';
         }
         var milestone;
-        if (m.pct < 40) milestone = "अगला लक्ष्य: <b>40%</b> स्कोर — इसके लिए लगभग <b class=\"num\">" + Math.max(1, Math.ceil(r.max * 0.4 - r.score)) + " अंक</b> और चाहिए। Solutions में गलत सवालों के Key Points दोबारा पढ़ें।";
-        else if (m.pct < 60) milestone = "अगला लक्ष्य: <b>60%</b> स्कोर — इसके लिए लगभग <b class=\"num\">" + Math.max(1, Math.ceil(r.max * 0.6 - r.score)) + " अंक</b> और चाहिए। छूटे हुए सवालों को समय देकर हल करने का अभ्यास करें।";
-        else if (m.pct < 80) milestone = "अगला लक्ष्य: <b>80%</b> स्कोर — इसके लिए लगभग <b class=\"num\">" + Math.max(1, Math.ceil(r.max * 0.8 - r.score)) + " अंक</b> और चाहिए।";
-        else if (m.pct < 90) milestone = "अगला लक्ष्य: <b>90%</b> स्कोर — इसके लिए लगभग <b class=\"num\">" + Math.max(1, Math.ceil(r.max * 0.9 - r.score)) + " अंक</b> और चाहिए।";
-        else milestone = "शानदार स्कोर!";
+        if (m.pct < 40) milestone = _T("अगला लक्ष्य: <b>40%</b> स्कोर — इसके लिए लगभग <b class=\"num\">", "Next goal: <b>40%</b> score — you need about <b class=\"num\">") + Math.max(1, Math.ceil(r.max * 0.4 - r.score)) + _T(" अंक</b> और चाहिए। Solutions में गलत सवालों के Key Points दोबारा पढ़ें।", " more marks</b>. Read the Key Points of wrong questions again in Solutions.");
+        else if (m.pct < 60) milestone = _T("अगला लक्ष्य: <b>60%</b> स्कोर — इसके लिए लगभग <b class=\"num\">", "Next goal: <b>60%</b> score — you need about <b class=\"num\">") + Math.max(1, Math.ceil(r.max * 0.6 - r.score)) + _T(" अंक</b> और चाहिए। छूटे हुए सवालों को समय देकर हल करने का अभ्यास करें।", " more marks</b>. Practise solving the skipped questions with time.");
+        else if (m.pct < 80) milestone = _T("अगला लक्ष्य: <b>80%</b> स्कोर — इसके लिए लगभग <b class=\"num\">", "Next goal: <b>80%</b> score — you need about <b class=\"num\">") + Math.max(1, Math.ceil(r.max * 0.8 - r.score)) + _T(" अंक</b> और चाहिए।", " more marks</b>.");
+        else if (m.pct < 90) milestone = _T("अगला लक्ष्य: <b>90%</b> स्कोर — इसके लिए लगभग <b class=\"num\">", "Next goal: <b>90%</b> score — you need about <b class=\"num\">") + Math.max(1, Math.ceil(r.max * 0.9 - r.score)) + _T(" अंक</b> और चाहिए।", " more marks</b>.");
+        else milestone = _T("शानदार स्कोर!", "Excellent score!");
         var totalSec = (r.minutes || t.minutes) * 60;
         var avgPerQ = m.effQ > 0 ? Math.round(r.timeUsed / m.effQ) : 0;
         /* सेक्शन-वार स्कोर — attempt ke asli answers aur section
@@ -1094,8 +1095,8 @@
               '<button class="cyan-btn" id="btn-analysis" type="button">Analysis</button>' +
               '<button class="outline-cyan-btn" id="btn-solutions" type="button">Solutions</button>' +
               '<button class="outline-cyan-btn" id="btn-retry" type="button">Reattempt</button>' +
-              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + mistResultNoteHtml(r) + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
-              '<button class="outline-cyan-btn" id="btn-to-home" type="button">टेस्ट सूची</button>' +
+              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + mistResultNoteHtml(r) + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">' + _T('🖨️ रिज़ल्ट प्रिंट करें', '🖨️ Print Result') + '</button>' +
+              '<button class="outline-cyan-btn" id="btn-to-home" type="button">' + _T('टेस्ट सूची', 'Test List') + '</button>' +
             '</div>' +
           '</section>' +
 
