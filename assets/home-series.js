@@ -203,7 +203,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
           }
           /* Test Series tabs: Chapter-wise | Sectional | PYQ | Full.
              PYQ sirf PYQ section mein; baaki usse alag. */
-          var erTabs = [];
+          var erTabs = [], erChTotal = 0, erChQ = 0;
           if (isYct) {
             erTabs.push(["chapter", "Chapter-wise Test", items.length,
               yctJumpHtml + '<nav class="yct-jump yct-chapter-jump" id="yct-chapter-jump" aria-label="अध्याय चुनें" hidden></nav>' + rows]);
@@ -239,14 +239,15 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
                 if (!chSeen[ck]) { chSeen[ck] = true; chN++; }
               });
               if (!n) return;
-              chTotal += n;
+              chTotal += n; erChQ += q;
               chCards += '<div class="sec-card"><h3>' + cd[0] + '</h3>' +
                 '<p><b class="num">' + n + '</b> Tests · <b class="num">' + q + '</b> Questions · <b class="num">' + chN + '</b> Chapters</p>' +
                 '<p class="sec-card-lang">FREE · Hindi + English</p>' +
                 '<button class="btn btn-primary btn-sm" type="button" data-open-exam="' + cd[1] + '">Chapter-wise Test देखें</button></div>';
             });
+            erChTotal = chTotal;
             if (chCards) erTabs.push(["chapter", "Chapter-wise Test", chTotal,
-              '<p class="series-tab-note">विषय चुनें — हर विषय के Chapter-wise Test Hindi + English दोनों में हैं। सभी FREE।</p><div class="sec-card-grid">' + chCards + '</div>']);
+              '<p class="series-tab-note">विषय चुनें — हर विषय के Chapter-wise Test Hindi + English दोनों में हैं। सभी FREE। ये Subject Tests कई परीक्षाओं के लिए साझा हैं, इसलिए ऊपर की Total Tests गिनती में नहीं जुड़ते।</p><div class="sec-card-grid">' + chCards + '</div>']);
             var secList = SECTION_DATA[def.key];
             if (secList && secList.length >= 2) {
               var secHtml = '<p class="series-tab-note">एक Section का अलग अभ्यास — असली पेपर के उसी Section के सवाल, Hindi + English। सभी FREE।</p>';
@@ -295,6 +296,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             '<div class="series-stats">' +
               '<span>Last updated: <b>12 Dec 2026</b></span>' +
               '<span><b class="num">' + items.length + '</b> Total Tests</span>' +
+              (erChTotal ? '<button class="sections-info-btn" type="button" data-series-jump="chapter">+ <span class="num">' + erChTotal + '</span> Chapter-wise Tests</button>' : '') +
               '<span class="free-pill num">' + items.length + ' FREE TESTS</span>' +
               '<span class="series-progress"><span class="num">' + done + '/' + items.length + ' Tests</span>' +
                 '<span class="sp-track" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>' +
@@ -305,6 +307,9 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             '</div>' +
             '<div class="sections-info" id="sections-info" hidden><dl>' +
               '<div><dt>कुल टेस्ट / Total Tests</dt><dd class="num">' + items.length + ' (' + totalQ + ' सवाल)</dd></div>' +
+              (!isYct && nPyq ? '<div><dt>PYQ Tests</dt><dd class="num">' + nPyq + ' Tests</dd></div>' : '') +
+              (!isYct && nFull ? '<div><dt>Full Tests</dt><dd class="num">' + nFull + ' Tests</dd></div>' : '') +
+              (erChTotal ? '<div><dt>Chapter-wise Tests (साझा)</dt><dd class="num">' + erChTotal + ' Tests · ' + erChQ + ' Questions — Total Tests में नहीं जुड़ते</dd></div>' : '') +
               (isYct ? yctInfoRows : (yearList ? '<div><dt>पेपर के साल / Years</dt><dd class="num">' + yearList + '</dd></div>' : '')) +
               '<div><dt>प्रति टेस्ट सवाल</dt><dd class="num">' + (qMin === qMax ? qMin : qMin + '–' + qMax) + ' Questions</dd></div>' +
               seriesInfoSectionsHtml(def.key) +
