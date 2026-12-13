@@ -5288,8 +5288,8 @@
             '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
         }).join("");
         return '<section class="tb-card" id="er-agr-card" data-home-extra aria-label="' +
-          erST("🌾 कृषि केंद्र", "Agriculture Centre") + '">' +
-          "<h2>" + erST("🌾 कृषि केंद्र", "Agriculture Centre") + "</h2>" +
+          erST("🌾 फसल-ऋतु केंद्र", "Crop Seasons Centre") + '">' +
+          "<h2>" + erST("🌾 फसल-ऋतु केंद्र", "Crop Seasons Centre") + "</h2>" +
           '<p style="margin:0 0 10px;color:var(--muted)">' +
           erST("SSC और RRB की General Awareness में फसल ऋतुएँ, हरित-श्वेत क्रांति और PM-KISAN जैसी योजनाएँ सीधे पूछी जाती हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
                "Crop seasons, the Green and White Revolutions and schemes like PM-KISAN are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
@@ -5750,6 +5750,145 @@
       function erOrgQuizStop() {
         erOrgState().quiz = null;
         erOrgRefresh();
+      }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erMahaBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_MAHA_TABS = [["maha", "महाजनपद व राजधानी", "Mahajanapadas & Capitals"], ["janajati", "जनजाति व राज्य", "Tribes & States"], ["sanskriti", "जनजाति संस्कृति", "Tribal Culture"], ["tathya", "प्राचीन तथ्य", "Ancient Facts"]];
+      var ER_MAHA = {"maha": [["मगध", "Magadha", "राजधानी राजगृह, बाद में पाटलिपुत्र हुई", "Capital was Rajagriha, later Pataliputra"], ["कोसल", "Kosala", "राजधानी श्रावस्ती थी, अयोध्या भी जुड़ी है", "Capital was Shravasti; Ayodhya is also linked"], ["वत्स", "Vatsa", "राजधानी कौशाम्बी, प्रयागराज के पास थी", "Capital was Kaushambi, near Prayagraj"], ["अवंति", "Avanti", "राजधानी उज्जयिनी, दक्षिण में माहिष्मती थी", "Capital was Ujjayini, with Mahishmati in the south"], ["अंग", "Anga", "राजधानी चंपा, भागलपुर क्षेत्र में थी", "Capital was Champa, in the Bhagalpur region"], ["काशी", "Kashi", "राजधानी वाराणसी थी", "Capital was Varanasi"], ["वज्जि", "Vajji", "राजधानी वैशाली, गणसंघ था", "Capital was Vaishali; it was a gana-sangha"], ["मल्ल", "Malla", "राजधानियाँ कुशीनगर और पावा थीं", "Capitals were Kushinagara and Pava"], ["चेदि", "Chedi", "राजधानी शुक्तिमती, बुंदेलखंड में थी", "Capital was Shuktimati, in Bundelkhand"], ["कुरु", "Kuru", "राजधानी इंद्रप्रस्थ मानी जाती है", "Capital is taken as Indraprastha"], ["पंचाल", "Panchala", "राजधानियाँ अहिच्छत्र और कांपिल्य थीं", "Capitals were Ahichhatra and Kampilya"], ["मत्स्य", "Matsya", "राजधानी विराटनगर, राजस्थान में थी", "Capital was Viratanagara, in Rajasthan"], ["शूरसेन", "Shurasena", "राजधानी मथुरा थी", "Capital was Mathura"], ["गांधार", "Gandhara", "राजधानी तक्षशिला थी", "Capital was Taxila"], ["अश्मक", "Ashmaka", "राजधानी पोतन, गोदावरी तट पर थी", "Capital was Potana, on the Godavari"]], "janajati": [["भील", "Bhil", "भारत की सबसे बड़ी जनजाति, मध्य प्रदेश-गुजरात-राजस्थान में", "Largest tribe of India, in Madhya Pradesh, Gujarat and Rajasthan"], ["गोंड", "Gond", "दूसरी सबसे बड़ी जनजाति, मध्य भारत में", "Second largest tribe, in central India"], ["संथाल", "Santhal", "झारखंड की प्रमुख जनजाति, पश्चिम बंगाल-ओडिशा में भी", "Major tribe of Jharkhand, also in West Bengal and Odisha"], ["मुंडा", "Munda", "छोटा नागपुर क्षेत्र, झारखंड में प्रमुख", "Prominent in the Chhota Nagpur region of Jharkhand"], ["उराँव", "Oraon", "झारखंड और छत्तीसगढ़ में प्रमुख", "Prominent in Jharkhand and Chhattisgarh"], ["मीणा", "Meena", "राजस्थान की प्रमुख जनजाति है", "Major tribe of Rajasthan"], ["थारू", "Tharu", "उत्तर प्रदेश और उत्तराखंड के तराई क्षेत्र में", "In the Terai region of Uttar Pradesh and Uttarakhand"], ["खासी", "Khasi", "मेघालय की प्रमुख जनजाति, मातृसत्तात्मक समाज", "Major tribe of Meghalaya with a matrilineal society"], ["गारो", "Garo", "मेघालय के गारो पहाड़ क्षेत्र में", "In the Garo Hills region of Meghalaya"], ["नागा", "Naga", "नागालैंड की प्रमुख जनजातियों का समूह", "Group of major tribes of Nagaland"], ["अपातानी", "Apatani", "अरुणाचल प्रदेश की जीरो घाटी में", "In the Ziro valley of Arunachal Pradesh"], ["बोडो", "Bodo", "असम की प्रमुख जनजाति है", "Major tribe of Assam"], ["वारली", "Warli", "महाराष्ट्र की जनजाति, वारली चित्रकला प्रसिद्ध", "Tribe of Maharashtra, famous for Warli painting"], ["टोडा", "Toda", "तमिलनाडु की नीलगिरि पहाड़ियों में", "In the Nilgiri hills of Tamil Nadu"], ["जरवा", "Jarawa", "अंडमान द्वीप समूह की जनजाति है", "Tribe of the Andaman Islands"]], "sanskriti": [["संथाल", "Santhal", "हूल विद्रोह 1855-56, सिद्धू-कान्हू नेता थे", "Hul rebellion of 1855-56, led by Sidhu and Kanhu"], ["मुंडा", "Munda", "बिरसा मुंडा और उलगुलान आंदोलन जुड़ा है", "Linked with Birsa Munda and the Ulgulan movement"], ["गोंड", "Gond", "गोंडी भाषा और गोंडवाना क्षेत्र जुड़ा है", "Linked with the Gondi language and Gondwana region"], ["भील", "Bhil", "पिथौरा चित्रकला से जुड़ी जनजाति है", "Tribe linked with Pithora painting"], ["वारली", "Warli", "सफ़ेद आकृतियों वाली चित्रकला प्रसिद्ध है", "Famous for painting with white figures"], ["खासी", "Khasi", "सबसे छोटी बेटी को संपत्ति मिलती है", "The youngest daughter inherits property"], ["टोडा", "Toda", "भैंस पालन और कढ़ाई वाले शॉल प्रसिद्ध हैं", "Known for buffalo rearing and embroidered shawls"], ["बोडो", "Bodo", "बागुरुम्बा नृत्य इस जनजाति का है", "Bagurumba dance belongs to this tribe"], ["गारो", "Garo", "वांगला त्योहार मनाया जाता है", "Wangala festival is celebrated"], ["अपातानी", "Apatani", "धान-मछली की संयुक्त खेती प्रसिद्ध है", "Known for combined rice and fish cultivation"], ["नागा", "Naga", "हॉर्नबिल त्योहार नागालैंड में मनाया जाता है", "Hornbill festival is celebrated in Nagaland"], ["थारू", "Tharu", "दीपावली को शोक दिवस मानने की परंपरा है", "Tradition of observing Diwali as a day of mourning"], ["मीणा", "Meena", "मत्स्य अवतार से उत्पत्ति मानी जाती है", "Origin is traced to the Matsya avatar"], ["हो", "Ho", "झारखंड की जनजाति, मागे पर्व मनाती है", "Tribe of Jharkhand that celebrates the Mage festival"], ["बैगा", "Baiga", "मध्य प्रदेश-छत्तीसगढ़ की विशेष संवेदनशील जनजाति", "Particularly vulnerable tribe of Madhya Pradesh and Chhattisgarh"]], "tathya": [["अंगुत्तर निकाय", "Anguttara Nikaya", "सोलह महाजनपदों की सूची देने वाला बौद्ध ग्रंथ", "Buddhist text listing the sixteen Mahajanapadas"], ["भगवती सूत्र", "Bhagavati Sutra", "सोलह महाजनपदों की सूची देने वाला जैन ग्रंथ", "Jain text listing the sixteen Mahajanapadas"], ["बिंबिसार", "Bimbisara", "मगध के हर्यक वंश का संस्थापक माना जाता है", "Taken as founder of the Haryanka dynasty of Magadha"], ["अजातशत्रु", "Ajatashatru", "वज्जि गणसंघ को हराने वाला मगध राजा", "Magadha king who defeated the Vajji gana-sangha"], ["उदयन", "Udayana", "वत्स का राजा, कौशाम्बी राजधानी थी", "King of Vatsa with Kaushambi as capital"], ["प्रद्योत", "Pradyota", "अवंति का राजा, उज्जयिनी राजधानी थी", "King of Avanti with Ujjayini as capital"], ["पसेनदि", "Pasenadi", "कोसल का राजा, श्रावस्ती राजधानी थी", "King of Kosala with Shravasti as capital"], ["लिच्छवि", "Licchavi", "वज्जि गणसंघ का प्रमुख कुल था", "Leading clan of the Vajji gana-sangha"], ["शाक्य", "Shakya", "कपिलवस्तु से जुड़ा गण, बुद्ध इसी कुल के थे", "Gana linked with Kapilavastu; Buddha belonged to this clan"], ["महापद्म नंद", "Mahapadma Nanda", "नंद वंश का संस्थापक, एकराट कहलाया", "Founder of the Nanda dynasty, called Ekarat"], ["धनानंद", "Dhanananda", "नंद वंश का अंतिम राजा था", "Last king of the Nanda dynasty"], ["शिशुनाग", "Shishunaga", "शिशुनाग वंश का संस्थापक था", "Founder of the Shishunaga dynasty"], ["कालाशोक", "Kalashoka", "द्वितीय बौद्ध संगीति वैशाली में इसके काल में हुई", "Second Buddhist council at Vaishali was held in his reign"], ["गणसंघ", "Gana-sangha", "राजा के बजाय कुलों की सभा से शासन होता था", "Ruled by an assembly of clans instead of a king"], ["पाटलिपुत्र", "Pataliputra", "उदायिन ने मगध की राजधानी यहाँ बनाई", "Udayin made it the capital of Magadha"]]};
+      function erMahaState() {
+        if (!window.__erMaha) window.__erMaha = { tab: "maha", quiz: null };
+        return window.__erMaha;
+      }
+      function erMahaBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erMahaBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erMahaQuizMake(tab) {
+        var list = ER_MAHA[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erMahaQuizHtml() {
+        var st = erMahaState(), qz = st.quiz;
+        if (!qz) {
+          var best = erMahaBest();
+          return '<button type="button" data-maha-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-maha-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "janajati"
+          ? erST("इस जनजाति का सही विवरण चुनो:", "Choose the correct detail for this tribe:")
+          : st.tab === "sanskriti"
+          ? erST("इस जनजाति की संस्कृति का सही विवरण चुनो:", "Choose the correct cultural detail for this tribe:")
+          : st.tab === "tathya"
+          ? erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:")
+          : erST("इस महाजनपद की राजधानी का सही विवरण चुनो:", "Choose the correct capital detail for this Mahajanapada:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-maha-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erMahaHtml() {
+        var st = erMahaState();
+        var tabs = ER_MAHA_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-maha-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_MAHA[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-maha-card" data-home-extra aria-label="' +
+          erST("🛖 महाजनपद-जनजाति केंद्र", "Mahajanapada & Tribes Centre") + '">' +
+          "<h2>" + erST("🛖 महाजनपद-जनजाति केंद्र", "Mahajanapada & Tribes Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB में महाजनपद-राजधानी और जनजाति-राज्य सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Mahajanapada capitals and tribe-state pairs are asked directly in SSC and RRB — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-maha-quiz" style="margin-top:14px">' +
+          erMahaQuizHtml() + "</div></section>";
+      }
+      function erMahaRefresh() {
+        var card = document.getElementById("er-maha-card");
+        if (card) card.outerHTML = erMahaHtml();
+      }
+      function erMahaQuizStart() {
+        var st = erMahaState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erMahaQuizMake(st.tab) };
+        erMahaRefresh();
+      }
+      function erMahaQuizAnswer(val) {
+        var st = erMahaState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erMahaBest()) {
+            try {
+              localStorage.setItem("erMahaBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erMahaQuizMake(st.tab);
+        erMahaRefresh();
+      }
+      function erMahaQuizStop() {
+        erMahaState().quiz = null;
+        erMahaRefresh();
       }
       function erReminderHtml() {
         erReminderArm();
