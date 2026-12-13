@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>पेज नहीं मिला — ExamRankers</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<noscript><meta http-equiv="refresh" content="8;url=/"></noscript>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 14px;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+background:linear-gradient(150deg,#0c1a36 0%,#141e4a 55%,#3b2fb0 100%);color:#16204a}
+.card{background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4);
+max-width:440px;width:100%;padding:30px 24px 26px;text-align:center}
+.logo{width:64px;height:64px;border-radius:16px;object-fit:contain}
+.brand{font-size:22px;font-weight:800;color:#141e4a;margin:8px 0 0}
+.brand span{color:#ff8a1e}
+.code{font-size:64px;font-weight:800;line-height:1;margin:18px 0 4px;
+background:linear-gradient(90deg,#3b2fb0,#ff8a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:21px;margin:6px 0 8px;color:#141e4a}
+p{margin:0 0 6px;font-size:15px;line-height:1.6;color:#4a5578}
+.free{display:inline-block;background:#fff4e5;border:1px solid #ffd9a8;color:#8a4b00;
+border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;margin:10px 0 18px}
+.home{display:block;background:#ff8a1e;color:#fff;text-decoration:none;font-weight:800;
+font-size:17px;padding:14px 18px;border-radius:14px;min-height:52px}
+.home:hover,.home:focus-visible{background:#e87a12}
+.home:focus-visible,.chip:focus-visible{outline:3px solid rgba(59,47,176,.45);outline-offset:2px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid #d7dee8;color:#3b2fb0;text-decoration:none;font-weight:700;
+font-size:14px;padding:9px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.chip:hover{border-color:#3b2fb0;background:#f2f0ff}
+.count{font-size:13px;color:#7a86a3;margin-top:16px}
+@media(max-width:420px){.code{font-size:52px}.card{padding:24px 18px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" src="/assets/logo-mark.webp" alt="ExamRankers">
+<div class="brand">Exam<span>Rankers</span></div>
+<div class="code" aria-hidden="true">404</div>
+<h1 id="t-h">यह पेज नहीं मिला</h1>
+<p id="t-p">लिंक पुराना या गलत हो सकता है। चिंता नहीं — सारे Mock Test Home Page पर हैं।</p>
+<div><span class="free" id="t-free">अभी 100% फ्री</span></div>
+<a class="home" id="t-home" href="/">Home Page पर जाओ</a>
+<nav class="chips" aria-label="Exam">
+<a class="chip" href="/ssc-cgl.html">SSC</a>
+<a class="chip" href="/rrb-ntpc.html">Railway</a>
+<a class="chip" href="/ibps-po.html">Banking</a>
+</nav>
+<p class="count" id="t-count" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  var en = false;
+  try { en = localStorage.getItem("erUiLang") === "en"; } catch (e) {}
+  if (en) {
+    document.documentElement.lang = "en";
+    document.title = "Page Not Found — ExamRankers";
+    document.getElementById("t-h").textContent = "Page Not Found";
+    document.getElementById("t-p").textContent =
+      "This link may be old or incorrect. No worries — every Mock Test is on the Home Page.";
+    document.getElementById("t-free").textContent = "100% Free Right Now";
+    document.getElementById("t-home").textContent = "Go to Home Page";
+  }
+  var left = 8, el = document.getElementById("t-count"), timer = null;
+  function show() {
+    el.textContent = en
+      ? "Taking you to the Home Page in " + left + " seconds…"
+      : left + " सेकंड में Home Page खुल जाएगा…";
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; el.textContent = ""; } }
+  show();
+  timer = setInterval(function () {
+    left--;
+    if (left <= 0) { stop(); location.replace("/"); return; }
+    show();
+  }, 1000);
+  /* user kuch chune ya padhna chahe to apne-aap wala redirect ruk jaye */
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, stop, { passive: true });
+  });
+})();
+</script>
+</body>
+</html>
