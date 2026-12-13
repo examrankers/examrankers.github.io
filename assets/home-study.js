@@ -3102,6 +3102,145 @@
         erHistState().quiz = null;
         erHistRefresh();
       }
+      /* Samvidhan kendra (14 Dec 2026): SSC / RRB general
+         awareness mein anuchhed, sanshodhan, bhaag aur
+         samvaidhanik nikay seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya
+         4 samoohon mein + chhipaakar abhyaas (streak, best
+         erPolBest mein). Kisi site se copy nahi. English
+         mode mein angrezi naam, Hindi leak nahi. */
+      var ER_POL_TABS = [["art", "अनुच्छेद व विषय", "Articles & Subjects"], ["amd", "संशोधन", "Amendments"], ["part", "भाग व विषय", "Parts & Subjects"], ["body", "निकाय व अनुच्छेद", "Bodies & Articles"]];
+      var ER_POL = {"art": [["अनुच्छेद 14", "Article 14", "विधि के समक्ष समानता", "Equality before law"], ["अनुच्छेद 15", "Article 15", "भेदभाव का निषेध", "Prohibition of discrimination"], ["अनुच्छेद 16", "Article 16", "लोक नियोजन में अवसर की समानता", "Equality of opportunity in public employment"], ["अनुच्छेद 17", "Article 17", "अस्पृश्यता का अंत", "Abolition of untouchability"], ["अनुच्छेद 18", "Article 18", "उपाधियों का अंत", "Abolition of titles"], ["अनुच्छेद 19", "Article 19", "छह स्वतंत्रताएँ", "Six freedoms"], ["अनुच्छेद 21", "Article 21", "प्राण और दैहिक स्वतंत्रता", "Life and personal liberty"], ["अनुच्छेद 21A", "Article 21A", "निःशुल्क अनिवार्य शिक्षा", "Free and compulsory education"], ["अनुच्छेद 32", "Article 32", "संवैधानिक उपचार", "Constitutional remedies"], ["अनुच्छेद 44", "Article 44", "समान नागरिक संहिता", "Uniform Civil Code"], ["अनुच्छेद 51A", "Article 51A", "मौलिक कर्तव्य", "Fundamental Duties"], ["अनुच्छेद 72", "Article 72", "राष्ट्रपति की क्षमा शक्ति", "Pardoning power of the President"], ["अनुच्छेद 110", "Article 110", "धन विधेयक की परिभाषा", "Definition of Money Bill"], ["अनुच्छेद 123", "Article 123", "राष्ट्रपति का अध्यादेश", "Presidential ordinance"], ["अनुच्छेद 368", "Article 368", "संविधान संशोधन प्रक्रिया", "Constitution amendment procedure"]], "amd": [["पहला संशोधन (1951)", "1st Amendment (1951)", "नौवीं अनुसूची जोड़ी गई", "Ninth Schedule added"], ["7वाँ संशोधन (1956)", "7th Amendment (1956)", "भाषायी आधार पर राज्य पुनर्गठन", "Reorganisation of states on linguistic lines"], ["42वाँ संशोधन (1976)", "42nd Amendment (1976)", "समाजवादी, धर्मनिरपेक्ष शब्द व मौलिक कर्तव्य", "Socialist, Secular words and Fundamental Duties"], ["44वाँ संशोधन (1978)", "44th Amendment (1978)", "संपत्ति अधिकार कानूनी अधिकार बना", "Right to property became a legal right"], ["52वाँ संशोधन (1985)", "52nd Amendment (1985)", "दल-बदल विरोधी कानून", "Anti-defection law"], ["61वाँ संशोधन (1989)", "61st Amendment (1989)", "मतदान आयु 21 से 18 वर्ष", "Voting age lowered from 21 to 18"], ["73वाँ संशोधन (1992)", "73rd Amendment (1992)", "पंचायतों को संवैधानिक दर्जा", "Constitutional status to Panchayats"], ["74वाँ संशोधन (1992)", "74th Amendment (1992)", "नगरपालिकाओं को संवैधानिक दर्जा", "Constitutional status to Municipalities"], ["86वाँ संशोधन (2002)", "86th Amendment (2002)", "अनुच्छेद 21A शिक्षा अधिकार", "Article 21A right to education"], ["91वाँ संशोधन (2003)", "91st Amendment (2003)", "मंत्रियों की संख्या पर सीमा", "Cap on number of ministers"], ["97वाँ संशोधन (2011)", "97th Amendment (2011)", "सहकारी समितियाँ", "Cooperative societies"], ["101वाँ संशोधन (2016)", "101st Amendment (2016)", "वस्तु एवं सेवा कर (GST)", "Goods and Services Tax (GST)"], ["102वाँ संशोधन (2018)", "102nd Amendment (2018)", "राष्ट्रीय पिछड़ा वर्ग आयोग", "National Commission for Backward Classes"], ["103वाँ संशोधन (2019)", "103rd Amendment (2019)", "आर्थिक रूप से कमजोर वर्ग आरक्षण", "EWS reservation"], ["106वाँ संशोधन (2023)", "106th Amendment (2023)", "महिलाओं के लिए एक-तिहाई आरक्षण", "One-third reservation for women"]], "part": [["भाग I", "Part I", "संघ और उसका राज्यक्षेत्र", "The Union and its Territory"], ["भाग II", "Part II", "नागरिकता", "Citizenship"], ["भाग III", "Part III", "मौलिक अधिकार", "Fundamental Rights"], ["भाग IV", "Part IV", "राज्य के नीति निर्देशक तत्व", "Directive Principles of State Policy"], ["भाग V", "Part V", "संघ सरकार", "The Union Government"], ["भाग VI", "Part VI", "राज्य सरकारें", "The State Governments"], ["भाग VIII", "Part VIII", "संघ राज्यक्षेत्र", "Union Territories"], ["भाग IX", "Part IX", "पंचायतें", "Panchayats"], ["भाग IXA", "Part IXA", "नगरपालिकाएँ", "Municipalities"], ["भाग XI", "Part XI", "केंद्र-राज्य संबंध", "Centre-State Relations"], ["भाग XII", "Part XII", "वित्त, संपत्ति और अनुबंध", "Finance, Property and Contracts"], ["भाग XIV", "Part XIV", "संघ और राज्यों के अधीन सेवाएँ", "Services under the Union and States"], ["भाग XV", "Part XV", "निर्वाचन", "Elections"], ["भाग XVII", "Part XVII", "राजभाषा", "Official Language"], ["भाग XVIII", "Part XVIII", "आपात उपबंध", "Emergency Provisions"]], "body": [["निर्वाचन आयोग", "Election Commission", "अनुच्छेद 324", "Article 324"], ["संघ लोक सेवा आयोग", "Union Public Service Commission", "अनुच्छेद 315", "Article 315"], ["वित्त आयोग", "Finance Commission", "अनुच्छेद 280", "Article 280"], ["नियंत्रक एवं महालेखा परीक्षक", "Comptroller and Auditor General", "अनुच्छेद 148", "Article 148"], ["महान्यायवादी", "Attorney General", "अनुच्छेद 76", "Article 76"], ["राष्ट्रीय अनुसूचित जाति आयोग", "National Commission for Scheduled Castes", "अनुच्छेद 338", "Article 338"], ["राष्ट्रीय अनुसूचित जनजाति आयोग", "National Commission for Scheduled Tribes", "अनुच्छेद 338A", "Article 338A"], ["राष्ट्रीय पिछड़ा वर्ग आयोग", "National Commission for Backward Classes", "अनुच्छेद 338B", "Article 338B"], ["अंतर-राज्य परिषद", "Inter-State Council", "अनुच्छेद 263", "Article 263"], ["वस्तु एवं सेवा कर परिषद", "GST Council", "अनुच्छेद 279A", "Article 279A"], ["प्रशासनिक अधिकरण", "Administrative Tribunals", "अनुच्छेद 323A", "Article 323A"], ["राजभाषा आयोग", "Official Language Commission", "अनुच्छेद 344", "Article 344"], ["भाषायी अल्पसंख्यक विशेष अधिकारी", "Special Officer for Linguistic Minorities", "अनुच्छेद 350B", "Article 350B"], ["महाधिवक्ता (राज्य)", "Advocate General (State)", "अनुच्छेद 165", "Article 165"], ["सर्वोच्च न्यायालय", "Supreme Court", "अनुच्छेद 124", "Article 124"]]};
+      function erPolState() {
+        if (!window.__erPol) window.__erPol = { tab: "art", quiz: null };
+        return window.__erPol;
+      }
+      function erPolBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erPolBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erPolQuizMake(tab) {
+        var list = ER_POL[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erPolQuizHtml() {
+        var st = erPolState(), qz = st.quiz;
+        if (!qz) {
+          var best = erPolBest();
+          return '<button type="button" data-pol-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-pol-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "amd"
+          ? erST("इस संशोधन से क्या हुआ?", "What did this amendment do?")
+          : st.tab === "part"
+          ? erST("इस भाग का विषय चुनो:", "Choose the subject of this Part:")
+          : st.tab === "body"
+          ? erST("यह निकाय किस अनुच्छेद में है?", "Which Article covers this body?")
+          : erST("इस अनुच्छेद का विषय चुनो:", "Choose the subject of this Article:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-pol-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erPolHtml() {
+        var st = erPolState();
+        var tabs = ER_POL_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-pol-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_POL[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-pol-card" data-home-extra aria-label="' +
+          erST("⚖️ संविधान केंद्र", "Constitution Centre") + '">' +
+          "<h2>" + erST("⚖️ संविधान केंद्र", "Constitution Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में अनुच्छेद, संशोधन, भाग और निकाय सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Articles, amendments, Parts and constitutional bodies are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-pol-quiz" style="margin-top:14px">' +
+          erPolQuizHtml() + "</div></section>";
+      }
+      function erPolRefresh() {
+        var card = document.getElementById("er-pol-card");
+        if (card) card.outerHTML = erPolHtml();
+      }
+      function erPolQuizStart() {
+        var st = erPolState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erPolQuizMake(st.tab) };
+        erPolRefresh();
+      }
+      function erPolQuizAnswer(val) {
+        var st = erPolState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erPolBest()) {
+            try {
+              localStorage.setItem("erPolBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erPolQuizMake(st.tab);
+        erPolRefresh();
+      }
+      function erPolQuizStop() {
+        erPolState().quiz = null;
+        erPolRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
