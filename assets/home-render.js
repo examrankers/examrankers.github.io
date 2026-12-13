@@ -611,3 +611,69 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
 
         window.scrollTo(0, 0);
       };
+/* Homepage half expander (13 Dec 2026 ko home-cards.js se
+   yahan aaya): lambe homepage list ko "sabhi dekho / kam
+   dekho" button ke peeche rakho. home-render pehle paint ke
+   saath load hota hai, isliye button turant lagte hain —
+   pehle ye 77 KB home-cards.js ke idle load ke baad aate
+   the, tab tak poori lambi list khuli dikhti thi aur phir
+   sikud jaati thi. MutationObserver se dobara render par
+   bhi lag jata hai; hh-cap/data-hh-done dohre button rokte
+   hain. Naya grid cap karna ho to enhance() mein jodo. */
+/* homepage half expander (11 Dec 2026): lambe homepage list ko
+   "sabhi dekho / kam dekho" button ke peeche rakho. Render ke baad
+   chalta hai; home dobara render ho to phir lag jata hai. */
+(function () {
+  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  function addMore(grid, total, mobileOnly) {
+    if (!grid || grid.classList.contains("hh-cap")) return;
+    grid.classList.add("hh-cap");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hh-more" + (mobileOnly ? " hh-more-monly" : "");
+    btn.setAttribute("aria-expanded", "false");
+    function label() {
+      var open = grid.classList.contains("hh-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.innerHTML = (open ? "कम देखो" : "सभी देखो (" + total + ")") +
+        ' <span class="hh-chev" aria-hidden="true">▾</span>';
+    }
+    btn.addEventListener("click", function () {
+      grid.classList.toggle("hh-open");
+      label();
+    });
+    label();
+    grid.parentNode.insertBefore(btn, grid.nextSibling);
+  }
+  function enhance() {
+    var home = document.querySelector(".tb-home");
+    if (!home || home.getAttribute("data-hh-done")) return;
+    home.setAttribute("data-hh-done", "1");
+    var cat = home.querySelector(".er-cat-grid");
+    if (cat && cat.children.length > 4) addMore(cat, cat.children.length, false);
+    var sec = home.querySelector(".er-sec-grid");
+    if (sec && sec.children.length > 3) addMore(sec, sec.children.length, false);
+    home.querySelectorAll(".er-year-chip").forEach(function (chip) {
+      var wrap = chip.parentNode;
+      if (wrap && !wrap.classList.contains("hh-year-chips")) {
+        wrap.classList.add("hh-year-chips");
+        if (wrap.children.length > 8) addMore(wrap, wrap.children.length, false);
+      }
+    });
+    home.querySelectorAll(".cat-block .series-grid").forEach(function (grid) {
+      var n = grid.children.length;
+      if (n > 4) addMore(grid, n, false);
+      else if (n > 1) addMore(grid, n, true);
+    });
+    var why = home.querySelector(".er-why-grid");
+    if (why && why.children.length > 3) addMore(why, why.children.length, false);
+    var faq = home.querySelector(".er-faq");
+    if (faq && faq.children.length > 2) addMore(faq, faq.children.length, false);
+  }
+  var app = document.getElementById("app");
+  if (app && window.MutationObserver) {
+    new MutationObserver(function () { enhance(); })
+      .observe(app, { childList: true });
+  }
+  enhance();
+})();
