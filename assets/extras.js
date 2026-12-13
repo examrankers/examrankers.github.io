@@ -525,3 +525,81 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   });
   check();
 })();
+
+/* Test-start prefetch (13 Dec 2026): Start/Resume card par
+   hover (120ms dwell), keyboard focus ya touch ka sanket
+   milte hi us test ki file (assets/t/<id>.js) aur player code
+   (test-ui.js, player-shared.js) low-priority prefetch ho
+   jaata hai — click tak cache garam, test turant khulta hai.
+   Sirf login wale ke liye; Low Data / Data Saver / 2G par
+   bilkul nahi. Ek page par zyada se zyada 6 test, har file
+   ek hi baar. Card ke upar se guzarne par kuch nahi hota. */
+(function () {
+  var done = {}, count = 0, timer = null, pending = null;
+  window.__erPrefetched = [];
+  function allowed() {
+    try {
+      if (!localStorage.getItem("erProfile")) return false;
+      if (window.erLowDataOn && window.erLowDataOn()) return false;
+      var c = navigator.connection || {};
+      if (c.saveData || /^(slow-)?2g$/.test(c.effectiveType || ""))
+        return false;
+    } catch (e) { return false; }
+    return !document.hidden;
+  }
+  function warm(url) {
+    if (done[url]) return;
+    done[url] = 1;
+    var l = document.createElement("link");
+    l.rel = "prefetch"; l.as = "script"; l.href = url;
+    document.head.appendChild(l);
+    window.__erPrefetched.push(url);
+  }
+  function warmTest(id) {
+    if (!/^[a-z0-9][a-z0-9-]*$/i.test(id || "")) return;
+    if (done["assets/t/" + id + ".js"] || count >= 6) return;
+    if (!allowed()) return;
+    count++;
+    warm("assets/test-ui.js");
+    warm("assets/player-shared.js");
+    warm("assets/t/" + id + ".js");
+  }
+  function targetOf(e) {
+    var t = e.target;
+    if (!t || !t.closest) return null;
+    var el = t.closest("[data-start],[data-resume],[data-fresh]");
+    if (!el) return null;
+    return el.getAttribute("data-start") ||
+           el.getAttribute("data-resume") ||
+           el.getAttribute("data-fresh");
+  }
+  document.addEventListener("pointerover", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse" &&
+        e.pointerType !== "pen") return;
+    var id = targetOf(e);
+    if (!id || id === pending) return;
+    pending = id;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (pending === id) warmTest(id);
+    }, 120);
+  }, { passive: true });
+  document.addEventListener("pointerout", function (e) {
+    var id = targetOf(e);
+    if (id && id === pending &&
+        !(e.relatedTarget && e.relatedTarget.closest &&
+          e.relatedTarget.closest(
+            "[data-start],[data-resume],[data-fresh]"))) {
+      pending = null;
+      clearTimeout(timer);
+    }
+  }, { passive: true });
+  document.addEventListener("focusin", function (e) {
+    var id = targetOf(e);
+    if (id) warmTest(id);
+  });
+  document.addEventListener("touchstart", function (e) {
+    var id = targetOf(e);
+    if (id) warmTest(id);
+  }, { passive: true });
+})();
