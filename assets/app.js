@@ -2782,7 +2782,7 @@
              pehle se hai) — dono box hamesha ek hi text dikhayein. */
           var _hs = document.getElementById("er-hero-search");
           if (_hs && _hs.value !== headerSearch.value) _hs.value = headerSearch.value;
-          if (!document.getElementById("test-sections")) { saveProgress(); stopTimer(); session = null; renderHome(); }
+          if (!document.getElementById("test-sections")) { var _qv = headerSearch.value; saveProgress(); stopTimer(); session = null; renderHome(); var _hs2 = document.getElementById("header-search"); if (_hs2) _hs2.value = _qv; var _hero2 = document.getElementById("er-hero-search"); if (_hero2) _hero2.value = _qv; applyHomeSearch(); }
           else applyHomeSearch();
         });
         document.getElementById("header-search-clear").addEventListener("click", function () { clearHomeSearch(true); });
@@ -2870,7 +2870,7 @@
       function syncFullScreenButtons() {
         document.querySelectorAll("[data-fullscreen-btn]").forEach(function (b) {
           b.setAttribute("aria-pressed", fsOn ? "true" : "false");
-          b.setAttribute("aria-label", fsOn ? "Full Screen बंद करें" : "Full Screen करें");
+          b.setAttribute("aria-label", fsOn ? "Exit Full Screen" : "Full Screen");
           b.title = fsOn ? "Exit Full Screen" : "Full Screen";
           var l = b.querySelector(".fs-label");
           if (l) l.textContent = fsOn ? "Exit Full Screen" :

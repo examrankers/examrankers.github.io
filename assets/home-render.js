@@ -380,7 +380,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
             '<h1>परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span></h1>' +
             '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · पिछले साल के असली पेपर (PYQ) · हर सवाल का विस्तृत हल। टेस्ट देने के लिए Google से लॉगिन करो — लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
             '<div class="er-hero-ctas">' +
-              '<button class="er-cta-primary" type="button" data-er-start>फ्री टेस्ट शुरू करो</button>' +
+              '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
               '<button class="er-cta-secondary" type="button" data-er-allpapers>Previous-Year Papers देखें</button>' +
             '</div>' +
             '<div class="er-hero-search">' + searchIc +
@@ -410,7 +410,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           { title: "BPSC", exams: "BPSC CCE Prelims", icon: catIcons.state, counts: erCountCat("state"), bm: bmCountCat("state"), attr: 'data-er-scroll="cat-state"' },
           { title: "AFCAT", exams: "Air Force Common Admission Test", icon: (byExam.afcat && byExam.afcat[0] ? byExam.afcat[0].c.icon : catIcons.defence), counts: erCountExam("afcat"), bm: bmCountKeys(["afcat"]), attr: 'data-open-exam="afcat"' },
           { title: "RPF SI", exams: "Railway Protection Force SI", icon: (byExam.rpfsi && byExam.rpfsi[0] ? byExam.rpfsi[0].c.icon : catIcons.railway), counts: erCountExam("rpfsi"), bm: bmCountKeys(["rpfsi"]), attr: 'data-open-exam="rpfsi"' },
-          { title: "सभी परीक्षाएँ", exams: "सारे Previous-Year Papers एक जगह", icon: bookIc, counts: { t: erTotalTests, q: erTotalQ }, bm: bmTotal(), attr: "data-er-allpapers" }
+          { title: "All Exams", exams: "All Tests · Previous Year Papers", icon: bookIc, counts: { t: erTotalTests, q: erTotalQ }, bm: bmTotal(), attr: "data-er-allpapers" }
         ];
         var erCatHtml =
           '<section data-home-extra aria-label="परीक्षा श्रेणियाँ">' +
@@ -420,7 +420,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               return '<button class="er-cat-card" type="button" ' + d.attr + '>' +
                 '<span class="er-cat-top"><span class="er-cat-ic">' + d.icon + '</span><span class="tag-free">FREE</span></span>' +
                 '<h3>' + esc(d.title) + '</h3><span class="er-cat-exams">' + esc(d.exams) + '</span>' +
-                '<span class="er-cat-counts"><b class="num">' + erFmt(d.counts.t) + '</b> टेस्ट · <b class="num">' + erFmt(d.counts.q) + '</b> सवाल' + (d.bm ? '<span class="er-bm-pill">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>' + '<span class="num">' + d.bm + '</span> बुकमार्क</span>' : '') + '</span>' +
+                '<span class="er-cat-counts"><b class="num">' + erFmt(d.counts.t) + '</b> Tests · <b class="num">' + erFmt(d.counts.q) + '</b> Questions' + (d.bm ? '<span class="er-bm-pill">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>' + '<span class="num">' + d.bm + '</span> बुकमार्क</span>' : '') + '</span>' +
               '</button>';
             }).join("") +
             '</div></section>';
@@ -428,7 +428,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         /* "लोकप्रिय टेस्ट" ki 6 rows hatayi (homepage clean, 11 Dec 2026) —
            wahi 6 pehle paper series catalogue mein neeche pehle se hain.
            Sirf PYQ wali do strips rakhi hain — id="popular-tests" wahi hai,
-           kyunki "फ्री टेस्ट शुरू करो" button yahin scroll karta hai. */
+           kyunki "Start Free Test" button yahin scroll karta hai. */
         var erPopularHtml =
           '<section data-home-extra id="popular-tests" aria-label="PYQ Analysis और प्रश्न बैंक">' +
             '<div class="er-pyq-strip"><b>Previous-Year Papers</b><span><span class="num">' + erFmt(erTotalTests) + '</span> पेपर</span>' +
@@ -459,7 +459,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           '<section class="er-final-cta" data-home-extra>' +
             '<h2>सभी ' + erFmt(erTotalTests) + ' टेस्ट अभी बिल्कुल फ्री हैं</h2>' +
             
-            '<button class="er-cta-primary" type="button" data-er-start>फ्री टेस्ट शुरू करो</button>' +
+            '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
           '</section>';
 
         app.innerHTML =

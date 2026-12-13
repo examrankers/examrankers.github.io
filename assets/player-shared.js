@@ -115,7 +115,7 @@
           '<div class="tb-title-wrap"><b>Tests</b><span>' + esc(t.name) + (subText ? ' · ' + esc(subText) : '') + '</span></div>' +
           '<div class="tb-top-right">' +
             ((window.session && window.session.mode === "hall") ? '' : '<span class="rate-wrap"><span class="rate-label">Rate the Test</span>' + starsHtml(rating || 0) + '</span>') +
-            '<button class="fullscreen-btn" id="btn-fullscreen" data-fullscreen-btn type="button" aria-pressed="' + (fsOn ? 'true' : 'false') + '" aria-label="' + (fsOn ? 'Full Screen बंद करें' : 'Full Screen करें') + '" title="' + (fsOn ? 'Exit Full Screen' : 'Full Screen') + '">' + TB_ICONS.expand + '<span class="fs-label">' + (fsOn ? 'Exit Full Screen' : 'Switch Full Screen') + '</span></button>' +
+            '<button class="fullscreen-btn" id="btn-fullscreen" data-fullscreen-btn type="button" aria-pressed="' + (fsOn ? 'true' : 'false') + '" aria-label="' + (fsOn ? 'Exit Full Screen' : 'Full Screen') + '" title="' + (fsOn ? 'Exit Full Screen' : 'Full Screen') + '">' + TB_ICONS.expand + '<span class="fs-label">' + (fsOn ? 'Exit Full Screen' : 'Switch Full Screen') + '</span></button>' +
             ((window.session && window.session.mode === "hall") ? '' : '<button class="analytics-tab" id="player-analytics" type="button">ANALYTICS</button>') +
           '</div>' +
         '</div>';
@@ -1301,6 +1301,10 @@ document.addEventListener("click", function (e) {
           return;
         }
         if (t.closest("[data-pal-close]")) {
+          var pageC = document.querySelector(".player-page");
+          if (pageC) { pageC.classList.add("pal-hidden");
+            if (window.session) window.session.palHidden = true;
+            try { localStorage.setItem("erPalHidden", "1"); } catch (err) {} }
           var railC = document.querySelector('.palette-rail[aria-label="Question palette"]');
           if (railC) railC.classList.remove("sheet-open");
           var tglC = document.querySelector("[data-pal-toggle]");
@@ -1309,6 +1313,14 @@ document.addEventListener("click", function (e) {
         }
         var palTgl = t.closest("[data-pal-toggle]");
         if (palTgl) {
+          var pageT = document.querySelector(".player-page");
+          if (pageT && pageT.classList.contains("pal-hidden")) {
+            pageT.classList.remove("pal-hidden");
+            if (window.session) window.session.palHidden = false;
+            try { localStorage.setItem("erPalHidden", "0"); } catch (err) {}
+            palTgl.setAttribute("aria-expanded", "true");
+            return;
+          }
           var rail = document.querySelector('.palette-rail[aria-label="Question palette"]');
           if (rail) {
             var openSheet = rail.classList.toggle("sheet-open");

@@ -9,6 +9,7 @@
    ka bulawa global stub se jata hai. */
 (function () {
       function renderInstructionsImpl(testId) {
+        if (typeof stopTimer === "function") stopTimer();
         erSaveView({ v: "instr", id: testId });
         clearLastResult();
         if (!erRequireLogin(function () { renderInstructions(testId); })) return;
@@ -66,7 +67,6 @@
             '</nav>' +
             '<div class="instr-top-right">' +
               
-              '<select class="instr-lang-select" id="instr-lang-top" aria-label="भाषा चुनें / Choose language"' + langDisabled + '>' + langOptions + '</select>' +
               '<span class="instr-avatar" aria-hidden="true">' + personIc + '</span>' +
             '</div>' +
           '</div>' +
@@ -144,8 +144,6 @@
               '<section class="instr-panel">' +
                 '<h2>Declaration</h2>' +
                 '<div class="declare-lang-row">' +
-                  '<label for="instr-lang-declare">Choose your Default Language</label>' +
-                  '<select class="instr-lang-select" id="instr-lang-declare"' + langDisabled + '>' + langOptions + '</select>' +
                 '</div>' +
                 '<label class="declare-box" for="declare-check">' +
                   '<input type="checkbox" id="declare-check" aria-label="I have read and understood the instructions">' +
@@ -212,12 +210,12 @@
         var langDeclare = document.getElementById("instr-lang-declare");
         function onLangChange(v) {
           chosenLang = v;
-          langTop.value = v;
+          if (langTop) langTop.value = v;
           langMain.value = v;
           if (langDeclare) langDeclare.value = v;
           if (qpBuilt) buildQPaper();
         }
-        langTop.addEventListener("change", function () { onLangChange(langTop.value); });
+        if (langTop) langTop.addEventListener("change", function () { onLangChange(langTop.value); });
         langMain.addEventListener("change", function () { onLangChange(langMain.value); });
         if (langDeclare) langDeclare.addEventListener("change", function () { onLangChange(langDeclare.value); });
 

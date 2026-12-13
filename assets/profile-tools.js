@@ -32,7 +32,7 @@
           return '<section class="er-install-card" id="er-install-card" data-home-extra aria-label="App Install">' +
             '<span class="er-install-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg></span>' +
             '<div class="er-install-main"><h2>' +
-            (erInstallThanks ? "धन्यवाद! App Install हो गया \u2713" : "App पहले से Install है \u2713") +
+            (erInstallThanks ? "धन्यवाद! App installed \u2713" : "App पहले से Install है \u2713") +
             '</h2><p>अब Home Screen से ExamRankers खोलो।</p>' +
             (erSwActive ? '<p class="er-install-offline">\u2713 Offline-ready — बिना इंटरनेट खुले पेज चलेंगे</p>' : '') +
             '</div><div class="er-install-actions">' +
@@ -43,13 +43,13 @@
         if (erInstallDismissed() && !erInstallForce) return "";
         return '<section class="er-install-card" id="er-install-card" data-home-extra aria-label="App Install">' +
           '<span class="er-install-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7m0 0 3-3m-3 3-3-3"/><path d="M10.5 18.5h3"/></svg></span>' +
-          '<div class="er-install-main"><h2>ExamRankers App Install करो</h2>' +
+          '<div class="er-install-main"><h2>Install ExamRankers App</h2>' +
           '<p>Home Screen से एक tap में टेस्ट खोलो। अभी 100% फ्री।</p>' +
           (erSwActive ? '<p class="er-install-offline">\u2713 Offline-ready — बिना इंटरनेट खुले पेज चलेंगे</p>' : '') +
           '<div class="er-install-steps" id="er-install-steps"' +
           (erInstallStepsOpen ? '' : ' hidden') + '><p>' + erInstallStepsText() + '</p></div>' +
           '</div><div class="er-install-actions">' +
-          '<button class="er-install-btn" type="button" data-er-install>App Install करो</button>' +
+          '<button class="er-install-btn" type="button" data-er-install>Install App</button>' +
           '<button class="er-install-ghost" type="button" data-er-install-steps aria-expanded="' +
           (erInstallStepsOpen ? "true" : "false") + '">' +
           (erInstallStepsOpen ? "तरीका छिपाओ" : "तरीका देखें") + '</button>' +
@@ -67,7 +67,7 @@
         if (side) {
           var lbl = side.querySelector(".er-install-side-label");
           if (lbl) lbl.textContent = (erAppInstalled || erIsStandalone())
-            ? "App Install हो गया \u2713" : "App Install करो";
+            ? "App installed \u2713" : "Install App";
           var dot = side.querySelector(".er-install-dot");
           if (dot) dot.hidden = !erSwActive;
         }
