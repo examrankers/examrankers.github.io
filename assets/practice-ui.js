@@ -213,7 +213,7 @@
           : '<p>' + _T("English शब्द, हिंदी अर्थ, पर्यायवाची और उदाहरण — अर्थ-पहचान अभ्यास के साथ।",
               "English words with Hindi meanings, synonyms and examples — with a meaning practice quiz.") + '</p>';
         return '<section class="tb-card" id="er-vocab-card" aria-label="Vocabulary">' +
-          '<h2>Vocabulary (Vocabulary)</h2>' + line +
+          '<h2>Vocabulary</h2>' + line +
           '<p><button class="btn btn-primary" type="button" data-vocab-open>' + _T("Vocabulary खोलो", "Open Vocabulary") + '</button></p>' +
           '</section>';
       }
@@ -317,7 +317,7 @@
           '<p><button class="btn btn-ghost" type="button" data-vocab-back>← ' + _T("वापस जाएँ", "Go back") + '</button></p>' +
           erVocabQuizHtml() +
           '<section class="tb-card" aria-label="Vocabulary">' +
-          "<h2>Vocabulary (Vocabulary)</h2>" +
+          "<h2>Vocabulary</h2>" +
           '<p><b><span class="num">' + p.pct + '%</span> ' + _T("याद हो गया", "learned") + '</b> · ' +
           '<span class="num">' + p.done + " / " + p.total + "</span> " + _T("शब्द", "words") + "</p>" +
           '<div class="er-note-bar" role="progressbar" aria-valuenow="' + p.pct +

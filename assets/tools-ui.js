@@ -408,7 +408,7 @@
         window.scrollTo(0, 0);
       }
       /* सवाल खोज (11 Dec 2026): परीक्षा चुनो, शब्द लिखो — उस परीक्षा
-         के All Testsों के सवालों में खोज। सूची assets/qs/<exam>.js से
+         के सभी Tests के सवालों में खोज। सूची assets/qs/<exam>.js से
          सिर्फ़ चुनी परीक्षा की आती है, पेज हल्का रहता है। */
       var ER_QSEARCH = 1;
       var erQsState = { exam: "cgl", q: "", sec: "", yr: "", sort: "", typ: "", mine: "", where: "", loading: {}, failed: {}, declined: {}, okData: {}, dl: {}, shown: 50, seq: 0 };
@@ -1625,7 +1625,7 @@
           "← वापस जाएँ</button></p>" +
           '<section class="tb-card" aria-label="Search Questions">' +
           "<h2>Search Questions</h2>" +
-          "<p>सभी परीक्षा या एक परीक्षा चुनो और शब्द लिखो — All Testsों के " +
+          "<p>सभी परीक्षा या एक परीक्षा चुनो और शब्द लिखो — सभी Tests के " +
           "सवालों, उनके विकल्पों और हल के शब्दों में खोज होगी। " +
           "Hindi शब्द लिखो तो " +
           "English वाले सवाल भी मिलेंगे और English शब्द से Hindi वाले भी — " +

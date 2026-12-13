@@ -668,12 +668,15 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
 /* Homepage card lazy: aaj ka sawaal + ulti ginti ka code
    assets/home-cards.js mein hai aur card homepage ke sabse
    neeche hain, isliye file (aur uske peeche qotd-pool.js)
-   homepage khulte hi load NAHI hoti — sirf tab load hoti hai
-   jab neeche wala hissa paas aaye (.er-final-cta/.site-foot
-   IntersectionObserver rootMargin 1200px, ya scroll par
-   neeche se 1600px ke andar; page chhota ho to IO turant
-   bata deta hai). Card MutationObserver se sahi jagah/kram
-   mein judte hain, der se load par bhi wahi card dikhta hai. */
+   homepage khulte hi load NAHI hoti — pehle paint ke baad
+   khaali samay (idle) mein load hoti hai, taaki neeche
+   pahunchte hi card taiyaar milein aur seedha neeche jaane
+   (End/scrollbar) par bhi dikhein; Data Saver/2g par idle
+   load nahi, wahan sirf neeche wala hissa paas aane par
+   (.site-foot IntersectionObserver rootMargin 1800px, ya
+   scroll par neeche se 1600px ke andar) load hoti hai.
+   Card MutationObserver se sahi jagah/kram mein judte hain,
+   der se load par bhi wahi card dikhta hai. */
 (function () {
   if (window.__erHomeCards) return;
   window.__erHomeCards = 1;
@@ -697,7 +700,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     var h = Math.max(de.scrollHeight, document.body ?
       document.body.scrollHeight : 0);
     return window.scrollY > 300 &&
-      h - (window.scrollY + window.innerHeight) < 900;
+      h - (window.scrollY + window.innerHeight) < 1600;
   }
   function onScroll() { if (nearBottom()) load(); }
   function watch() {
@@ -707,7 +710,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (window.IntersectionObserver) {
       io = new IntersectionObserver(function (es) {
         if (es.some(function (e) { return e.isIntersecting; })) load();
-      }, { rootMargin: "700px 0px" });
+      }, { rootMargin: "1800px 0px" });
       io.observe(anchor);
     }
     return true;
@@ -722,6 +725,24 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     if (window.scrollY > 300 && nearBottom()) load();
+    /* Khaali samay mein pehle se load (13 Dec 2026): homepage
+       bahut lamba hai aur scroll par aur badhta hai, isliye
+       sirf neeche-paas wale trigger se card aksar der se aate
+       the. Idle load se pehla paint halka rehta hai aur card
+       neeche taiyaar milte hain. Data Saver/2g/low-data par
+       idle load band — wahan scroll trigger hi chalega. */
+    try {
+      var conn = navigator.connection || {};
+      var slow = conn.saveData ||
+        /^(slow-)?2g$/.test(conn.effectiveType || "") ||
+        (window.erLowDataOn && window.erLowDataOn());
+      if (!slow) {
+        if (window.requestIdleCallback)
+          requestIdleCallback(function () { load(); },
+            { timeout: 4000 });
+        else setTimeout(load, 3500);
+      }
+    } catch (e) {}
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);
