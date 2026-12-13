@@ -3801,6 +3801,146 @@
         erRiverState().quiz = null;
         erRiverRefresh();
       }
+      /* Puraskar kendra (14 Dec 2026): SSC / RRB general
+         awareness mein puraskar-kshetra, Nobel vijeta,
+         khel trophy aur kala-sinema samman seedhe
+         poochhe jate hain (research: kai sources) — 60
+         maanak tathya 4 samoohon mein + chhipaakar abhyaas
+         (streak, best erAwardBest mein). Kisi site se
+         copy nahi. English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_AWARD_TABS = [["field", "पुरस्कार व क्षेत्र", "Awards & Fields"], ["nobel", "नोबेल व तथ्य", "Nobel & Facts"], ["sport", "ट्रॉफी व खेल", "Trophies & Sports"], ["art", "कला व तथ्य", "Arts & Facts"]];
+      var ER_AWARD = {"field": [["नोबेल पुरस्कार", "Nobel Prize", "भौतिकी, रसायन, चिकित्सा, साहित्य, शांति व अर्थशास्त्र", "Physics, Chemistry, Medicine, Literature, Peace and Economics"], ["ऑस्कर पुरस्कार", "Oscar Awards", "फिल्म (Academy Awards)", "Film (Academy Awards)"], ["ग्रैमी पुरस्कार", "Grammy Awards", "संगीत", "Music"], ["पुलित्जर पुरस्कार", "Pulitzer Prize", "पत्रकारिता व साहित्य (अमेरिका)", "Journalism and literature (USA)"], ["बुकर पुरस्कार", "Booker Prize", "अंग्रेज़ी उपन्यास", "English-language novel"], ["ज्ञानपीठ पुरस्कार", "Jnanpith Award", "भारतीय साहित्य का सर्वोच्च सम्मान", "Highest honour in Indian literature"], ["साहित्य अकादमी पुरस्कार", "Sahitya Akademi Award", "भारतीय भाषाओं का साहित्य", "Literature in Indian languages"], ["दादासाहेब फाल्के पुरस्कार", "Dadasaheb Phalke Award", "भारतीय सिनेमा का सर्वोच्च सम्मान", "Highest honour in Indian cinema"], ["भारत रत्न", "Bharat Ratna", "भारत का सर्वोच्च नागरिक सम्मान", "India's highest civilian honour"], ["पद्म विभूषण", "Padma Vibhushan", "दूसरा सर्वोच्च नागरिक सम्मान", "Second-highest civilian honour"], ["शांति स्वरूप भटनागर पुरस्कार", "Shanti Swarup Bhatnagar Prize", "विज्ञान व प्रौद्योगिकी", "Science and technology"], ["मेजर ध्यानचंद खेल रत्न", "Major Dhyan Chand Khel Ratna", "खेल का सर्वोच्च सम्मान", "Highest sporting honour in India"], ["अर्जुन पुरस्कार", "Arjuna Award", "खेल में उत्कृष्ट प्रदर्शन", "Outstanding performance in sports"], ["द्रोणाचार्य पुरस्कार", "Dronacharya Award", "खेल प्रशिक्षक (कोच)", "Sports coaches"], ["रेमन मैग्सेसे पुरस्कार", "Ramon Magsaysay Award", "एशिया में जनसेवा व नेतृत्व", "Public service and leadership in Asia"]], "nobel": [["रवींद्रनाथ ठाकुर", "Rabindranath Tagore", "साहित्य, 1913, गीतांजलि", "Literature, 1913, Gitanjali"], ["सी. वी. रमन", "C. V. Raman", "भौतिकी, 1930, रमन प्रभाव", "Physics, 1930, Raman effect"], ["हरगोविंद खुराना", "Har Gobind Khorana", "चिकित्सा, 1968, आनुवंशिक कूट", "Medicine, 1968, genetic code"], ["मदर टेरेसा", "Mother Teresa", "शांति, 1979", "Peace, 1979"], ["सुब्रह्मण्यन चंद्रशेखर", "Subrahmanyan Chandrasekhar", "भौतिकी, 1983, तारों की संरचना", "Physics, 1983, structure of stars"], ["अमर्त्य सेन", "Amartya Sen", "अर्थशास्त्र, 1998, कल्याण अर्थशास्त्र", "Economics, 1998, welfare economics"], ["वेंकटरामन रामकृष्णन", "Venkatraman Ramakrishnan", "रसायन, 2009, राइबोसोम", "Chemistry, 2009, ribosome"], ["कैलाश सत्यार्थी", "Kailash Satyarthi", "शांति, 2014, बाल अधिकार", "Peace, 2014, child rights"], ["अभिजीत बनर्जी", "Abhijit Banerjee", "अर्थशास्त्र, 2019, गरीबी शोध", "Economics, 2019, poverty research"], ["मैरी क्यूरी", "Marie Curie", "भौतिकी व रसायन, दो नोबेल", "Physics and Chemistry, two Nobels"], ["अल्फ्रेड नोबेल", "Alfred Nobel", "नोबेल पुरस्कारों के संस्थापक, डायनामाइट", "Founder of the Nobel Prizes; dynamite"], ["मलाला यूसुफ़ज़ई", "Malala Yousafzai", "शांति, 2014, सबसे युवा नोबेल विजेता", "Peace, 2014, youngest Nobel laureate"], ["बराक ओबामा", "Barack Obama", "शांति, 2009", "Peace, 2009"], ["अल्बर्ट आइंस्टीन", "Albert Einstein", "भौतिकी, 1921, प्रकाश-विद्युत प्रभाव", "Physics, 1921, photoelectric effect"], ["विल्हेम रॉन्टगन", "Wilhelm Roentgen", "भौतिकी, 1901, एक्स-किरण खोज", "Physics, 1901, discovery of X-rays"]], "sport": [["रणजी ट्रॉफी", "Ranji Trophy", "क्रिकेट, घरेलू प्रथम श्रेणी", "Cricket, domestic first-class"], ["ईरानी कप", "Irani Cup", "क्रिकेट, रणजी विजेता बनाम शेष भारत", "Cricket, Ranji winner vs Rest of India"], ["दलीप ट्रॉफी", "Duleep Trophy", "क्रिकेट, क्षेत्रीय टीमें", "Cricket, zonal teams"], ["संतोष ट्रॉफी", "Santosh Trophy", "फुटबॉल, राज्य टीमें", "Football, state teams"], ["डूरंड कप", "Durand Cup", "फुटबॉल, एशिया का सबसे पुराना टूर्नामेंट", "Football, Asia's oldest tournament"], ["रोवर्स कप", "Rovers Cup", "फुटबॉल, मुंबई", "Football, Mumbai"], ["आगा खान कप", "Aga Khan Cup", "हॉकी", "Hockey"], ["ध्यानचंद ट्रॉफी", "Dhyan Chand Trophy", "हॉकी, ध्यानचंद के नाम पर", "Hockey, named after Dhyan Chand"], ["रंगास्वामी कप", "Rangaswamy Cup", "हॉकी, राष्ट्रीय चैंपियनशिप", "Hockey, national championship"], ["थॉमस कप", "Thomas Cup", "बैडमिंटन, पुरुष टीम", "Badminton, men's team"], ["उबेर कप", "Uber Cup", "बैडमिंटन, महिला टीम", "Badminton, women's team"], ["डेविस कप", "Davis Cup", "टेनिस, पुरुष टीम", "Tennis, men's team"], ["बिली जीन किंग कप", "Billie Jean King Cup", "टेनिस, महिला टीम", "Tennis, women's team"], ["राइडर कप", "Ryder Cup", "गोल्फ़, अमेरिका बनाम यूरोप", "Golf, USA vs Europe"], ["सुब्रतो कप", "Subroto Cup", "फुटबॉल, स्कूली टीमें", "Football, school teams"]], "art": [["दादासाहेब फाल्के", "Dadasaheb Phalke", "भारतीय सिनेमा के जनक", "Father of Indian cinema"], ["सत्यजीत रे", "Satyajit Ray", "पथेर पांचाली, मानद ऑस्कर", "Pather Panchali; honorary Oscar"], ["ए. आर. रहमान", "A. R. Rahman", "स्लमडॉग मिलियनेयर, ऑस्कर व ग्रैमी", "Slumdog Millionaire; Oscar and Grammy"], ["गुलज़ार", "Gulzar", "जय हो, ऑस्कर गीत", "Jai Ho; Oscar-winning song"], ["भानु अथैया", "Bhanu Athaiya", "गांधी फिल्म, पहला भारतीय ऑस्कर", "Film Gandhi; first Indian Oscar"], ["रेसुल पुकुट्टी", "Resul Pookutty", "स्लमडॉग, ऑस्कर ध्वनि", "Slumdog Millionaire; Oscar for sound"], ["नर्गिस दत्त", "Nargis Dutt", "मदर इंडिया, पद्म श्री पाने वाली पहली अभिनेत्री", "Mother India; first actress to get Padma Shri"], ["लता मंगेशकर", "Lata Mangeshkar", "स्वर कोकिला, भारत रत्न 2001", "Nightingale of India; Bharat Ratna 2001"], ["एम. एस. सुब्बुलक्ष्मी", "M. S. Subbulakshmi", "पहली संगीतकार भारत रत्न", "First musician to receive Bharat Ratna"], ["पंडित रवि शंकर", "Pandit Ravi Shankar", "सितार, तीन ग्रैमी", "Sitar; three Grammys"], ["उस्ताद बिस्मिल्लाह खाँ", "Ustad Bismillah Khan", "शहनाई, भारत रत्न 2001", "Shehnai; Bharat Ratna 2001"], ["एम. एफ. हुसैन", "M. F. Husain", "चित्रकला, भारत के पिकासो", "Painting; Picasso of India"], ["रुक्मिणी देवी अरुंडेल", "Rukmini Devi Arundale", "भरतनाट्यम, कलाक्षेत्र संस्थापक", "Bharatanatyam; founder of Kalakshetra"], ["बिरजू महाराज", "Birju Maharaj", "कथक नृत्य", "Kathak dance"], ["सोनल मानसिंह", "Sonal Mansingh", "भरतनाट्यम व ओडिसी, पद्म विभूषण", "Bharatanatyam and Odissi; Padma Vibhushan"]]};
+      function erAwardState() {
+        if (!window.__erAward) window.__erAward = { tab: "field", quiz: null };
+        return window.__erAward;
+      }
+      function erAwardBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erAwardBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erAwardQuizMake(tab) {
+        var list = ER_AWARD[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erAwardQuizHtml() {
+        var st = erAwardState(), qz = st.quiz;
+        if (!qz) {
+          var best = erAwardBest();
+          return '<button type="button" data-award-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-award-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "nobel"
+          ? erST("इनके नोबेल का सही तथ्य चुनो:", "Choose the correct Nobel fact:")
+          : st.tab === "sport"
+          ? erST("यह ट्रॉफी किस खेल से जुड़ी है?", "Which sport is this trophy linked to?")
+          : st.tab === "art"
+          ? erST("इनका सही तथ्य चुनो:", "Choose the correct fact:")
+          : erST("यह पुरस्कार किस क्षेत्र के लिए है?", "This award is for which field?");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-award-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erAwardHtml() {
+        var st = erAwardState();
+        var tabs = ER_AWARD_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-award-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_AWARD[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-award-card" data-home-extra aria-label="' +
+          erST("🏆 पुरस्कार केंद्र", "Awards & Honours Centre") + '">' +
+          "<h2>" + erST("🏆 पुरस्कार केंद्र", "Awards & Honours Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में पुरस्कार-क्षेत्र, नोबेल विजेता, खेल ट्रॉफी और कला-सिनेमा सम्मान सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Award-field pairs, Nobel laureates, sports trophies and arts honours are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-award-quiz" style="margin-top:14px">' +
+          erAwardQuizHtml() + "</div></section>";
+      }
+      function erAwardRefresh() {
+        var card = document.getElementById("er-award-card");
+        if (card) card.outerHTML = erAwardHtml();
+      }
+      function erAwardQuizStart() {
+        var st = erAwardState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erAwardQuizMake(st.tab) };
+        erAwardRefresh();
+      }
+      function erAwardQuizAnswer(val) {
+        var st = erAwardState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erAwardBest()) {
+            try {
+              localStorage.setItem("erAwardBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erAwardQuizMake(st.tab);
+        erAwardRefresh();
+      }
+      function erAwardQuizStop() {
+        erAwardState().quiz = null;
+        erAwardRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
