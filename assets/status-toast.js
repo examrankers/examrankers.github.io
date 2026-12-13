@@ -83,8 +83,11 @@
       } else if (s.id === "btn-clear") {
         if (s.answered) announce("जवाब साफ़ हो गया", "Response cleared");
       } else {
-        if (on) announce("Night Mode On", "Night mode on");
-        else announce("Night Mode Off", "Night mode off");
+        /* test ke beech raat-mode popup nahi (13 Dec 2026):
+           button ka naam hi badal jata hai; sirf aria-live
+           ghoshna rehti hai, dikhai dene wala sandesh nahi. */
+        if (on) announce("Night Mode On", "Night mode on", false, false);
+        else announce("Night Mode Off", "Night mode off", false, false);
       }
     }, 60);
   }

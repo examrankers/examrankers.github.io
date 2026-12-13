@@ -1096,6 +1096,15 @@
   function ensure() {
     var home = document.querySelector(".tb-home");
     if (!home) return;
+    /* sirf asal homepage (13 Dec 2026): exam series /
+       side-only / search mode mein hero chhupa hota hai,
+       wahan ye card kahin nahi dikhna chahiye. */
+    var hero = home.querySelector(".er-hero");
+    if (!hero || hero.style.display === "none") {
+      var oldCard = home.querySelector(".er-qotd");
+      if (oldCard) oldCard.remove();
+      return;
+    }
     var card = home.querySelector(".er-qotd");
     if (card) {
       /* sabse neeche rakho: peeche sirf countdown card ho sakta hai */
@@ -1112,6 +1121,7 @@
     if (!home.querySelector(".er-hero")) return;
     card = document.createElement("section");
     card.className = "er-qotd";
+    card.setAttribute("data-home-extra", "");
     card.setAttribute("aria-label", en() ?
       "Question of the Day" : "आज का सवाल");
     var ft0 = home.querySelector(".site-foot");
@@ -1493,6 +1503,15 @@
   function ensure() {
     var home = document.querySelector(".tb-home");
     if (!home) return;
+    /* sirf asal homepage (13 Dec 2026): exam series /
+       side-only / search mode mein hero chhupa hota hai,
+       wahan ye card kahin nahi dikhna chahiye. */
+    var hero = home.querySelector(".er-hero");
+    if (!hero || hero.style.display === "none") {
+      var oldCard = home.querySelector(".er-cd");
+      if (oldCard) oldCard.remove();
+      return;
+    }
     var card = home.querySelector(".er-cd");
     if (card) {
       var nx2 = card.nextElementSibling;
@@ -1506,6 +1525,7 @@
     if (!home.querySelector(".er-hero")) return;
     card = document.createElement("section");
     card.className = "er-cd";
+    card.setAttribute("data-home-extra", "");
     card.setAttribute("aria-label", en() ? "Exam Countdown" :
       "Exam Countdown");
     var ft3 = home.querySelector(".site-foot");

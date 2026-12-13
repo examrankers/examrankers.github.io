@@ -26,7 +26,7 @@
            Exam / Practice / Exam Hall chunna milta hai. */
         var priorAttempts = attempts.filter(function (a) { return a.testId === testId; }).length;
         var isReattempt = priorAttempts > 0;
-        chosenMode = isReattempt ? "practice" : "exam";
+        chosenMode = "exam"; /* reattempt bhi pehle attempt jaisa: saare mode chun sakte hain */
         applyYctTheme(t.theme === "yct" || isYctPage());
         setPlayerMode(false);
         setInstrMode(true);
@@ -109,16 +109,9 @@
                 '</ol>' +
               '</section>' +
 
-              (isReattempt
-                ? '<section class="instr-panel">' +
-                    '<h2>Reattempt — प्रैक्टिस मोड</h2>' +
-                    '<p class="lang-note" style="margin:0 0 12px;">दोबारा देना <b>प्रैक्टिस मोड</b> में होगा — हल तुरंत, नेगेटिव नहीं।</p>' +
-                    '<div class="mode-row" style="margin-bottom:0;">' +
-                      '<button class="mode-card" id="mode-practice" type="button" aria-pressed="true"><b>प्रैक्टिस मोड</b><span>हल तुरंत · नेगेटिव नहीं</span></button>' +
-                    '</div>' +
-                  '</section>'
-                : '<section class="instr-panel">' +
-                    '<h2>मोड चुनें / Choose Mode</h2>' +
+              ('<section class="instr-panel">' +
+                    '<h2>' + (isReattempt ? 'Reattempt — Mode चुनें / Choose Mode' : 'मोड चुनें / Choose Mode') + '</h2>' +
+                    (isReattempt ? '<p class="lang-note" style="margin:0 0 12px;">दोबारा भी किसी भी Mode में दे सकते हैं — Exam, Practice, Exam Hall या Section Timer।</p>' : '') +
                     '<div class="mode-row" style="margin-bottom:0;">' +
                       '<button class="mode-card" id="mode-exam" type="button" aria-pressed="true"><b>एग्ज़ाम मोड</b><span>टाइमर + नेगेटिव मार्किंग</span></button>' +
                       '<button class="mode-card" id="mode-practice" type="button" aria-pressed="false"><b>प्रैक्टिस मोड</b><span>हल तुरंत · नेगेटिव नहीं</span></button>' +
@@ -307,7 +300,7 @@
         if (!t) { renderHome(); return; }
         var p = getProgress(testId);
         /* reattempt practice mode mein — fresh restart bhi waisa hi */
-        var mode = attempts.some(function (a) { return a.testId === testId; }) ? "practice" : (p ? p.mode : "exam");
+        var mode = p ? p.mode : "exam"; /* fresh restart par bhi practice ki majboori nahi */
         clearProgress(testId);
         resumeStarting = true;
         try {
