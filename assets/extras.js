@@ -1245,7 +1245,19 @@ queue();})();
     ".er-qotd-pal button.is-cur{outline:3px solid #fff;outline-offset:2px}" +
     ".er-qotd-pal button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
     ".er-qotd-aopt.is-picked{background:#f59e0b;color:#1c1207;border-color:#fbbf24}" +
-    ".er-qotd-week-warn{margin-top:10px;font:700 14px/1.5 system-ui,sans-serif;color:#fbbf24}");
+    ".er-qotd-week-warn{margin-top:10px;font:700 14px/1.5 system-ui,sans-serif;color:#fbbf24}" +
+    ".er-qotd-mist-btn{background:transparent;color:#fff;border:2px solid " +
+    "rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;cursor:pointer;" +
+    "font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-mist-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-mist{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}" +
+    ".er-qotd-mist-head{font:800 16px/1.4 system-ui,sans-serif;margin-bottom:8px}" +
+    ".er-qotd-mist-info{font:600 14px/1.6 system-ui,sans-serif;opacity:.92;margin:0 0 12px}" +
+    ".er-qotd-mist-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}" +
+    ".er-qotd-mist-chip{background:rgba(255,255,255,.1);color:#fff;border:2px solid " +
+    "rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;" +
+    "font:700 14px/1.2 system-ui,sans-serif}" +
+    ".er-qotd-mist-chip small{color:#fbbf24;font-weight:800}");
 
   /* Pichhle 14 din ka sangrah (13 Dec 2026): roz ke sawaal
      tareekh se bante hain, isliye pichhle dinon ke sawaal bina
@@ -1499,6 +1511,277 @@ queue();})();
         "साप्ताहिक क्विज़ जमा हो गया। स्कोर " + total + " में से " + sc);
     }));
     panel.appendChild(foot);
+    card.appendChild(panel);
+  }
+
+  /* Galat Sawaal Phir Se / Mistake Practice (13 Dec 2026): aaj ke
+     sawaal, pichhle 14 din, vishay abhyaas aur saptahik quiz —
+     jahan-jahan jawab galat hua, woh sawaal ek jagah ikattha
+     hokar phir se abhyaas hote hain (dohraav hata kar). Sahi
+     karne par "seekh liye" ginati badhti hai. Jawaab alag save
+     hota hai — streak/archive/drill/week par koi asar nahi.
+     Hindi mode Devanagari, English mode poora English. */
+  var mistakeOpen = false;
+  function mistLoad() {
+    try { return JSON.parse(localStorage.getItem("erQotdMistakes") || "null") || {}; }
+    catch (e) { return {}; }
+  }
+  function mistSave(s) {
+    try { localStorage.setItem("erQotdMistakes", JSON.stringify(s)); } catch (e) {}
+  }
+  function mistSrcLabel(code, lang) {
+    var m = {
+      today: ["आज का सवाल", "Question of the Day"],
+      past: ["पिछले सवाल", "Past questions"],
+      drill: ["विषय अभ्यास", "Subject practice"],
+      week: ["साप्ताहिक क्विज़", "Weekly quiz"]
+    };
+    var v = m[code] || m.today;
+    return lang === "en" ? v[1] : v[0];
+  }
+  function mistakePool(day) {
+    var seen = {}, out = [];
+    function add(qi, src) {
+      if (typeof qi !== "number" || qi < 0 || qi >= POOL.length) return;
+      if (seen[qi]) return;
+      seen[qi] = 1; out.push([qi, src]);
+    }
+    var st = load();
+    if (st.d === day && typeof st.choice === "number") {
+      var tq = pick(day);
+      if (st.choice !== tq[6]) add(POOL.indexOf(tq), "today");
+    }
+    var hist = histLoad();
+    for (var k = 1; k <= 14; k++) {
+      var d = shiftDay(day, -k), q = pick(d);
+      if (typeof hist[d] === "number" && hist[d] !== q[6])
+        add(POOL.indexOf(q), "past");
+    }
+    var dr = drillLoad();
+    if (Array.isArray(dr.set) && Array.isArray(dr.answers)) {
+      dr.set.forEach(function (qi, i) {
+        if (typeof dr.answers[i] === "number" &&
+            POOL[qi] && dr.answers[i] !== POOL[qi][6]) add(qi, "drill");
+      });
+    }
+    var wk = weekLoad();
+    if (wk.end === day && wk.submitted && Array.isArray(wk.answers)) {
+      weekItems(day).forEach(function (pair, i) {
+        if (typeof wk.answers[i] === "number" &&
+            wk.answers[i] !== pair[1][6])
+          add(POOL.indexOf(pair[1]), "week");
+      });
+    }
+    return out;
+  }
+  function renderMistakes(card, lang, day) {
+    var panel = document.createElement("div");
+    panel.className = "er-qotd-mist";
+    var st = mistLoad();
+    var head = document.createElement("div");
+    head.className = "er-qotd-mist-head";
+    head.textContent = lang === "en" ?
+      "🔁 Practise your mistakes" : "🔁 गलत सवाल फिर से";
+    panel.appendChild(head);
+    function footBtn(text, cls, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.textContent = text;
+      b.addEventListener("click", fn);
+      return b;
+    }
+    if (!Array.isArray(st.set) || !st.set.length) {
+      var pool = mistakePool(day);
+      var info = document.createElement("p");
+      info.className = "er-qotd-mist-info";
+      if (!pool.length) {
+        info.textContent = (lang === "en" ?
+          "No wrong questions yet. Questions you get wrong in the " +
+          "daily question, past questions, subject practice or the " +
+          "weekly quiz will collect here for another try." :
+          "अभी कोई गलत सवाल नहीं है। आज के सवाल, पिछले सवाल, विषय " +
+          "अभ्यास या साप्ताहिक क्विज़ में जो सवाल गलत होगा, वह यहाँ " +
+          "इकट्ठा होकर फिर से अभ्यास के लिए आएगा।") +
+          (st.mastered ? (lang === "en" ?
+            " Mastered so far: " + st.mastered + "." :
+            " अब तक सीख लिए: " + st.mastered + " सवाल।") : "");
+        panel.appendChild(info);
+        card.appendChild(panel);
+        return;
+      }
+      info.textContent = (lang === "en" ?
+        pool.length + (pool.length === 1 ? " wrong question" :
+          " wrong questions") + " collected. Practise them again " +
+          "one by one — the explanation comes right after each answer." :
+        pool.length + " गलत सवाल इकट्ठा हुए हैं। एक-एक करके फिर से " +
+        "अभ्यास करें — हर जवाब के तुरंत बाद हल दिखेगा।") +
+        (st.mastered ? (lang === "en" ?
+          " Mastered so far: " + st.mastered + "." :
+          " अब तक सीख लिए: " + st.mastered + " सवाल।") : "");
+      panel.appendChild(info);
+      var bySub = {}, order = [];
+      pool.forEach(function (pair) {
+        var q = POOL[pair[0]], key = q[1];
+        if (!bySub[key]) { bySub[key] = { hi: q[0], en: q[1], n: 0 }; order.push(bySub[key]); }
+        bySub[key].n++;
+      });
+      var chips = document.createElement("div");
+      chips.className = "er-qotd-mist-chips";
+      order.forEach(function (s) {
+        var c = document.createElement("span");
+        c.className = "er-qotd-mist-chip";
+        c.textContent = (lang === "en" ? s.en : s.hi) + " ";
+        var sm = document.createElement("small");
+        sm.textContent = "(" + s.n + ")";
+        c.appendChild(sm);
+        chips.appendChild(c);
+      });
+      panel.appendChild(chips);
+      var foot0 = document.createElement("div");
+      foot0.className = "er-qotd-drill-foot";
+      foot0.appendChild(footBtn(lang === "en" ?
+        "▶ Start mistake practice" : "▶ गलत सवाल अभ्यास शुरू करें",
+        "er-qotd-next", function () {
+          var cur = mistLoad();
+          mistSave({ set: mistakePool(day), idx: 0, answers: [],
+            mastered: cur.mastered || 0 });
+          render(card);
+        }));
+      panel.appendChild(foot0);
+      card.appendChild(panel);
+      return;
+    }
+    var total = st.set.length;
+    var prog = document.createElement("div");
+    prog.className = "er-qotd-prog";
+    var bar = document.createElement("i");
+    bar.style.width = Math.round((Math.min(st.idx || 0, total) / total) * 100) + "%";
+    prog.appendChild(bar);
+    panel.appendChild(prog);
+    if ((st.idx || 0) >= total) {
+      var right = 0, stillWrong = [];
+      st.set.forEach(function (pair, k) {
+        if (st.answers[k] === POOL[pair[0]][6]) right++;
+        else stillWrong.push(pair);
+      });
+      var score = document.createElement("div");
+      score.className = "er-qotd-score";
+      score.textContent = lang === "en" ?
+        "Score: " + right + "/" + total + " (" +
+          Math.round(right / total * 100) + "%)" :
+        "स्कोर: " + total + " में से " + right + " सही (" +
+          Math.round(right / total * 100) + "%)";
+      panel.appendChild(score);
+      var sum = document.createElement("p");
+      sum.className = "er-qotd-mist-info";
+      sum.textContent = stillWrong.length ? (lang === "en" ?
+        stillWrong.length + " still to learn. Mastered so far: " +
+          (st.mastered || 0) + "." :
+        stillWrong.length + " सवाल अभी सीखने बाकी हैं। अब तक सीख लिए: " +
+          (st.mastered || 0) + " सवाल।") : (lang === "en" ?
+        "All correct this time. Mastered so far: " +
+          (st.mastered || 0) + "." :
+        "इस बार सब सही हुए। अब तक सीख लिए: " +
+          (st.mastered || 0) + " सवाल।");
+      panel.appendChild(sum);
+      var footD = document.createElement("div");
+      footD.className = "er-qotd-drill-foot";
+      if (stillWrong.length) {
+        footD.appendChild(footBtn(lang === "en" ?
+          "↺ Retry the still-wrong ones" : "↺ फिर गलत हुए सवाल दोहराएँ",
+          "er-qotd-next", function () {
+            var cur = mistLoad(), wrong = [];
+            cur.set.forEach(function (pair, k) {
+              if (cur.answers[k] !== POOL[pair[0]][6]) wrong.push(pair);
+            });
+            mistSave({ set: wrong, idx: 0, answers: [],
+              mastered: cur.mastered || 0 });
+            render(card);
+          }));
+      }
+      footD.appendChild(footBtn(lang === "en" ?
+        "Check for new mistakes" : "नए गलत सवाल देखें",
+        "er-qotd-arch-btn", function () {
+          var cur = mistLoad();
+          mistSave({ mastered: cur.mastered || 0 });
+          render(card);
+        }));
+      panel.appendChild(footD);
+      card.appendChild(panel);
+      return;
+    }
+    var pair = st.set[st.idx], q = POOL[pair[0]];
+    var choice = st.answers[st.idx];
+    var meta = document.createElement("div");
+    meta.className = "er-qotd-drill-meta";
+    meta.textContent = (lang === "en" ?
+      "Question " + (st.idx + 1) + " of " + total :
+      "सवाल " + (st.idx + 1) + " / " + total) +
+      " · " + (lang === "en" ? q[1] : q[0]) +
+      " · " + mistSrcLabel(pair[1], lang);
+    panel.appendChild(meta);
+    var qp = document.createElement("p");
+    qp.className = "er-qotd-drill-q";
+    qp.textContent = lang === "en" ? q[3] : q[2];
+    panel.appendChild(qp);
+    var opts = document.createElement("div");
+    opts.className = "er-qotd-arch-opts";
+    (lang === "en" ? q[5] : q[4]).forEach(function (text, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "er-qotd-aopt";
+      b.textContent = "ABCD".charAt(i) + ". " + text;
+      if (typeof choice === "number") {
+        b.disabled = true;
+        if (i === q[6]) b.classList.add("is-right");
+        else if (i === choice) b.classList.add("is-wrong");
+      }
+      b.addEventListener("click", function () {
+        var cur = mistLoad();
+        if (!Array.isArray(cur.set) ||
+            typeof cur.answers[cur.idx] === "number") return;
+        cur.answers[cur.idx] = i;
+        mistSave(cur); render(card);
+        if (window.erAnnounce) window.erAnnounce(i === q[6] ?
+          (lang === "en" ? "Correct answer" : "सही जवाब") :
+          (lang === "en" ? "Wrong answer" : "गलत जवाब"));
+      });
+      opts.appendChild(b);
+    });
+    panel.appendChild(opts);
+    var foot2 = document.createElement("div");
+    foot2.className = "er-qotd-drill-foot";
+    if (typeof choice === "number") {
+      var note = document.createElement("div");
+      note.className = "er-qotd-arch-note";
+      note.textContent = (choice === q[6] ?
+        (lang === "en" ? "✅ Correct now! " : "✅ अब सही हुआ! ") :
+        (lang === "en" ? "❌ Not yet. " : "❌ अभी भी गलत। ")) +
+        (lang === "en" ? q[8] : q[7]);
+      panel.appendChild(note);
+      foot2.appendChild(footBtn(st.idx + 1 >= total ?
+        (lang === "en" ? "See score →" : "स्कोर देखें →") :
+        (lang === "en" ? "Next question →" : "अगला सवाल →"),
+        "er-qotd-next", function () {
+          var cur = mistLoad();
+          cur.idx = (cur.idx || 0) + 1;
+          if (cur.idx >= cur.set.length && !cur.counted) {
+            var r = 0;
+            cur.set.forEach(function (p2, k) {
+              if (cur.answers[k] === POOL[p2[0]][6]) r++;
+            });
+            cur.mastered = (cur.mastered || 0) + r;
+            cur.counted = true;
+          }
+          mistSave(cur); render(card);
+        }));
+    }
+    foot2.appendChild(footBtn(lang === "en" ?
+      "Leave this list" : "यह सूची छोड़ें", "er-qotd-arch-btn",
+      function () {
+        var cur = mistLoad();
+        mistSave({ mastered: cur.mastered || 0 });
+        render(card);
+      }));
+    panel.appendChild(foot2);
     card.appendChild(panel);
   }
   function drillLoad() {
@@ -1857,7 +2140,7 @@ queue();})();
       (lang === "en" ? "🗂 Past questions" : "🗂 पिछले सवाल");
     archBtn.addEventListener("click", function () {
       archiveOpen = !archiveOpen;
-      if (archiveOpen) { drillOpen = false; weekOpen = false; }
+      if (archiveOpen) { drillOpen = false; weekOpen = false; mistakeOpen = false; }
       render(card);
     });
     var drillBtn = document.createElement("button");
@@ -1868,7 +2151,7 @@ queue();})();
       (lang === "en" ? "🎯 Subject practice" : "🎯 विषय अभ्यास");
     drillBtn.addEventListener("click", function () {
       drillOpen = !drillOpen;
-      if (drillOpen) { archiveOpen = false; weekOpen = false; }
+      if (drillOpen) { archiveOpen = false; weekOpen = false; mistakeOpen = false; }
       render(card);
     });
     var weekBtn = document.createElement("button");
@@ -1879,14 +2162,27 @@ queue();})();
       (lang === "en" ? "🏆 Weekly quiz" : "🏆 साप्ताहिक क्विज़");
     weekBtn.addEventListener("click", function () {
       weekOpen = !weekOpen;
-      if (weekOpen) { archiveOpen = false; drillOpen = false; }
+      if (weekOpen) { archiveOpen = false; drillOpen = false; mistakeOpen = false; }
       render(card);
     });
+    var mistBtn = document.createElement("button");
+    mistBtn.type = "button"; mistBtn.className = "er-qotd-mist-btn";
+    mistBtn.setAttribute("aria-expanded", mistakeOpen ? "true" : "false");
+    mistBtn.textContent = mistakeOpen ?
+      (lang === "en" ? "🔁 Hide mistake practice" : "🔁 गलत सवाल अभ्यास छिपाएँ") :
+      (lang === "en" ? "🔁 Mistake practice" : "🔁 गलत सवाल फिर से");
+    mistBtn.addEventListener("click", function () {
+      mistakeOpen = !mistakeOpen;
+      if (mistakeOpen) { archiveOpen = false; drillOpen = false; weekOpen = false; }
+      render(card);
+    });
+    foot.appendChild(mistBtn);
     foot.appendChild(weekBtn);
     foot.appendChild(drillBtn);
     foot.appendChild(archBtn);
     foot.appendChild(share);
     card.appendChild(foot);
+    if (mistakeOpen) renderMistakes(card, lang, day);
     if (weekOpen) renderWeek(card, lang, day);
     if (drillOpen) renderDrill(card, lang);
     if (archiveOpen) renderArchive(card, lang, day);
