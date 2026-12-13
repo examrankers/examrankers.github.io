@@ -6921,3 +6921,154 @@
         });
         return out;
       }
+
+      /* Kendra samooh (14 Dec 2026): 34 kendra card ek saath
+         khule rehne se homepage/mobile page bahut lamba ho gaya
+         tha. Ab har kendra band rehta hai — naam dikhta hai,
+         "kholo" dabane par khulta hai (multi-expand, ek kholne
+         se dusra band nahi hota), upar khoj se kendra turant
+         milta hai, "sab kholo / sab band karo" bhi hai. Card
+         refresh (tab/quiz click par outerHTML badalta hai) ke
+         baad MutationObserver wahi khula/band haal wapas laga
+         deta hai. Samagri DOM mein hi rehti hai, sirf chhupi
+         hoti hai. */
+      var ER_KENDRA_IDS = ["er-timetable-card","er-tables-card",
+        "er-formula-card","er-idiom-card","er-syn-card","er-ss-card",
+        "er-up-card","er-chem-card","er-phys-card","er-bio-card",
+        "er-geo-card","er-hist-card","er-pol-card","er-eco-card",
+        "er-sport-card","er-metal-card","er-river-card","er-award-card",
+        "er-author-card","er-transport-card","er-energy-card",
+        "er-agri-card","er-comm-card","er-space-card","er-def-card",
+        "er-cen-card","er-env-card","er-agr-card","er-art-card",
+        "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
+        "er-din-card"];
+      window.__erKendraOpen = window.__erKendraOpen || {};
+      function erKendraApply(card) {
+        if (!card || ER_KENDRA_IDS.indexOf(card.id) < 0) return;
+        var h = card.querySelector("h2");
+        if (!h) return;
+        var open = !!window.__erKendraOpen[card.id];
+        card.classList.toggle("er-kendra-closed", !open);
+        var btn = h.querySelector("[data-er-kendra-toggle]");
+        if (!btn) {
+          btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "er-kendra-toggle";
+          btn.setAttribute("data-er-kendra-toggle", card.id);
+          h.appendChild(btn);
+        }
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = (open ? "\u25b4 " : "\u25be ") +
+          erST(open ? "बंद करो" : "खोलो", open ? "Close" : "Open");
+      }
+      function erKendraCards() {
+        var g = document.getElementById("er-study-practice");
+        if (!g) return [];
+        return ER_KENDRA_IDS.map(function (id) {
+          return document.getElementById(id);
+        }).filter(function (c) { return c && g.contains(c); });
+      }
+      function erKendraFilter() {
+        var inp = document.querySelector("[data-er-kendra-search]");
+        var q = inp ? String(inp.value || "").trim().toLowerCase() : "";
+        var cards = erKendraCards(), shown = 0;
+        cards.forEach(function (c) {
+          var h = c.querySelector("h2");
+          var name = ((h ? h.textContent : "") + " " +
+            (c.getAttribute("aria-label") || "")).toLowerCase();
+          var hit = !q || name.indexOf(q) >= 0;
+          c.style.display = hit ? "" : "none";
+          if (hit) shown++;
+        });
+        var cnt = document.querySelector("[data-er-kendra-count]");
+        if (cnt) cnt.textContent = shown + " / " + cards.length + " " +
+          erST("केंद्र", "centres");
+        return shown;
+      }
+      function erKendraInit() {
+        var g = document.getElementById("er-study-practice");
+        if (!g) return;
+        if (!document.getElementById("er-kendra-style")) {
+          var st = document.createElement("style");
+          st.id = "er-kendra-style";
+          st.textContent =
+            ".er-kendra-closed>*:not(h2){display:none!important}" +
+            ".er-kendra-toggle{float:right;min-height:44px;" +
+            "padding:8px 14px;margin-left:8px;border-radius:999px;" +
+            "border:1.5px solid #f97316;background:rgba(249,115,22,.12);" +
+            "color:inherit;font-weight:700;cursor:pointer}" +
+            "#er-kendra-search-card input{width:100%;box-sizing:border-box;" +
+            "min-height:48px;padding:10px 14px;border-radius:12px;" +
+            "border:1.5px solid var(--line);background:transparent;" +
+            "color:inherit;font-size:1rem}";
+          document.head.appendChild(st);
+        }
+        if (!document.getElementById("er-kendra-search-card")) {
+          var cards0 = erKendraCards();
+          if (cards0.length) {
+            var sec = document.createElement("section");
+            sec.className = "tb-card";
+            sec.id = "er-kendra-search-card";
+            sec.setAttribute("data-home-extra", "");
+            sec.setAttribute("aria-label",
+              erST("केंद्र खोजो", "Search a Centre"));
+            sec.innerHTML = "<h2>" +
+              erST("🔎 केंद्र खोजो", "🔎 Search a Centre") + "</h2>" +
+              '<p style="margin:0 0 10px;color:var(--muted)">' +
+              erST("सारे केंद्र बंद रहते हैं ताकि page छोटा रहे — नाम लिखो, फिर खोलो दबाओ।",
+                   "All centres stay closed so the page stays short — type a name, then tap Open.") +
+              "</p>" +
+              '<input type="search" data-er-kendra-search placeholder="' +
+              erST("केंद्र का नाम — जैसे नदी, योजना, दिन",
+                   "Centre name — like River, Schemes, Days") +
+              '" aria-label="' + erST("केंद्र खोजो", "Search a Centre") + '">' +
+              '<p style="display:flex;flex-wrap:wrap;gap:8px;' +
+              'align-items:center;margin:12px 0 0">' +
+              '<button class="btn btn-ghost" type="button" ' +
+              'data-er-kendra-all="1">' + erST("सब खोलो", "Open all") +
+              "</button>" +
+              '<button class="btn btn-ghost" type="button" ' +
+              'data-er-kendra-all="0">' + erST("सब बंद करो", "Close all") +
+              "</button>" +
+              '<b data-er-kendra-count></b></p>';
+            g.insertBefore(sec, cards0[0]);
+          }
+        }
+        erKendraCards().forEach(erKendraApply);
+        erKendraFilter();
+        if (window.__erKendraObs) window.__erKendraObs.disconnect();
+        if (window.MutationObserver) {
+          window.__erKendraObs = new MutationObserver(function () {
+            erKendraCards().forEach(erKendraApply);
+            erKendraFilter();
+          });
+          window.__erKendraObs.observe(g, { childList: true });
+        }
+        if (!window.__erKendraBound) {
+          window.__erKendraBound = 1;
+          document.addEventListener("click", function (e) {
+            var t = e.target && e.target.closest ? e.target : null;
+            if (!t) return;
+            var tg = t.closest("[data-er-kendra-toggle]");
+            if (tg) {
+              var id = tg.getAttribute("data-er-kendra-toggle");
+              window.__erKendraOpen[id] = !window.__erKendraOpen[id];
+              erKendraApply(document.getElementById(id));
+              return;
+            }
+            var all = t.closest("[data-er-kendra-all]");
+            if (all) {
+              var open = all.getAttribute("data-er-kendra-all") === "1";
+              ER_KENDRA_IDS.forEach(function (id) {
+                window.__erKendraOpen[id] = open;
+              });
+              erKendraCards().forEach(erKendraApply);
+            }
+          });
+          document.addEventListener("input", function (e) {
+            if (e.target && e.target.closest &&
+                e.target.closest("[data-er-kendra-search]"))
+              erKendraFilter();
+          });
+        }
+      }

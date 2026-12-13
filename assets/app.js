@@ -497,6 +497,7 @@
             ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + erBadgesHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml() /* Mistake Notebook keval My Study mein dikhta hai — homepage par home-search use chhupa deta hai (13 Dec 2026) */],
             ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + erTimetableHtml() + erTablesHtml() + erFormulaHtml() + erIdiomHtml() + erSynHtml() + erSsHtml() + erUpHtml() + erChemHtml() + erPhysHtml() + erBioHtml() + erGeoHtml() + erHistHtml() + erPolHtml() + erEcoHtml() + erSportHtml() + erMetalHtml() + erRiverHtml() + erAwardHtml() + erAuthorHtml() + erTransportHtml() + erEnergyHtml() + erAgriHtml() + erCommHtml() + erSpaceHtml() + erDefHtml() + erCenHtml() + erEnvHtml() + erAgrHtml() + erArtHtml() + erWldHtml() + erOrgHtml() + erMahaHtml() + erYojHtml() + erDinHtml() + practiceHubHtml()]
           ]);
+          if (typeof erKendraInit === "function") erKendraInit();
           /* Mistake Notebook homepage par nahi (13 Dec 2026):
              card pehle se chhupa hai; samooh mein aur kuch na
              ho to samooh/chip bhi band — My Study khulte hi
