@@ -5501,19 +5501,19 @@
         var negSkip = negTotal - negAtt;
         var note;
         if (restAtt && negAcc <= restAcc - 15) {
-          note = "उल्टे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — जवाब चुनने से पहले \u2018नहीं\u2019 / NOT वाले शब्द को मन में दोहरा लें, फिर विकल्प पढ़ें।";
+          note = _T("उल्टे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — जवाब चुनने से पहले ‘नहीं’ / NOT वाले शब्द को मन में दोहरा लें, फिर विकल्प पढ़ें।", "Accuracy on reversed ('NOT') questions is clearly lower than on the rest — before choosing an answer, repeat the 'not' / NOT word in your mind, then read the options.");
         } else if (negSkip >= 3 && negSkip * 2 >= negTotal) {
-          note = "उल्टे सवाल आधे से ज़्यादा छूट गए — ऐसे सवालों में पहले सही लगने वाले विकल्प हटाएँ, बचा हुआ ही अक्सर जवाब होता है।";
+          note = _T("उल्टे सवाल आधे से ज़्यादा छूट गए — ऐसे सवालों में पहले सही लगने वाले विकल्प हटाएँ, बचा हुआ ही अक्सर जवाब होता है।", "More than half the 'NOT' questions were skipped — in such questions, first remove the options that look correct; the one left is often the answer.");
         } else {
-          note = "उल्टे सवालों पर पकड़ संतुलित है — उल्टा पढ़ने की गलती साफ़ नहीं दिखी।";
+          note = _T("उल्टे सवालों पर पकड़ संतुलित है — उल्टा पढ़ने की गलती साफ़ नहीं दिखी।", "Your grip on reversed questions is balanced — no clear mistake of reading them in reverse was seen.");
         }
-        return '<section class="tb-card"><h2>उल्टे सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">\u2018सही नहीं है\u2019 / NOT जैसे उल्टे ढंग से पूछे गए सवाल: <span class="num">' +
-          negTotal + '</span> · किए <span class="num">' + negAtt +
-          '</span> · छोड़े <span class="num">' + negSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>उल्टे सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Reversed ('NOT') Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">‘सही नहीं है’ / NOT जैसे उल्टे ढंग से पूछे गए सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions asked in reverse, like 'is not correct' / NOT: <span class=\"num\">") +
+          negTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + negAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + negSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + negRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + negAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5545,19 +5545,19 @@
         var sSkip = sTotal - sAtt;
         var note;
         if (restAtt && sAcc <= restAcc - 15) {
-          note = "कथन वाले सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — हर कथन को अलग-अलग सही या गलत ठहराकर फिर विकल्प चुनें, एक साथ न पढ़ें।";
+          note = _T("कथन वाले सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — हर कथन को अलग-अलग सही या गलत ठहराकर फिर विकल्प चुनें, एक साथ न पढ़ें।", "Accuracy on statement-based questions is clearly lower than on other questions — judge each statement separately as true or false, then choose the option; don't read them all together.");
         } else if (sSkip >= 3 && sSkip * 2 >= sTotal) {
-          note = "कथन वाले सवाल आधे से ज़्यादा छूट गए — पहले वह कथन पकड़ें जो पक्का पता हो, उससे आधे विकल्प अपने आप हट जाते हैं।";
+          note = _T("कथन वाले सवाल आधे से ज़्यादा छूट गए — पहले वह कथन पकड़ें जो पक्का पता हो, उससे आधे विकल्प अपने आप हट जाते हैं।", "More than half the statement-based questions were missed — first identify the statement you are sure about; that alone eliminates half the options.");
         } else {
-          note = "कथन वाले सवालों पर पकड़ संतुलित है — लंबे सवाल पढ़ने की गलती साफ़ नहीं दिखी।";
+          note = _T("कथन वाले सवालों पर पकड़ संतुलित है — लंबे सवाल पढ़ने की गलती साफ़ नहीं दिखी।", "Your grip on statement-based questions is balanced — no clear mistake in reading long questions.");
         }
-        return '<section class="tb-card"><h2>कथन वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">कथन / अभिकथन / निष्कर्ष / सुमेलित जैसे कई हिस्सों वाले सवाल: <span class="num">' +
-          sTotal + '</span> · किए <span class="num">' + sAtt +
-          '</span> · छोड़े <span class="num">' + sSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>कथन वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Statement Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">कथन / अभिकथन / निष्कर्ष / सुमेलित जैसे कई हिस्सों वाले सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions with several parts, such as Statement / Assertion / Conclusion / Match the following: <span class=\"num\">") +
+          sTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + sAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + sSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + sRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + sAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5597,19 +5597,19 @@
         var cSkip = cTotal - cAtt;
         var note;
         if (restAtt && cAcc <= restAcc - 15) {
-          note = "गणना वाले सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — जवाब चुनने से पहले इकाई और आख़िरी चरण फिर से जाँचें, मन में हिसाब न करें।";
+          note = _T("गणना वाले सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — जवाब चुनने से पहले इकाई और आख़िरी चरण फिर से जाँचें, मन में हिसाब न करें।", "Accuracy on calculation questions is clearly lower than on the rest — before choosing an answer, recheck the unit and the final step; do not calculate in your head.");
         } else if (cSkip >= 3 && cSkip * 2 >= cTotal) {
-          note = "गणना वाले सवाल आधे से ज़्यादा छूट गए — पहले छोटे हिसाब वाले सवाल करें, लंबे हिसाब अंत के लिए रखें।";
+          note = _T("गणना वाले सवाल आधे से ज़्यादा छूट गए — पहले छोटे हिसाब वाले सवाल करें, लंबे हिसाब अंत के लिए रखें।", "More than half the calculation questions were skipped — do the short-calculation questions first and leave the long ones for the end.");
         } else {
-          note = "गणना वाले सवालों पर पकड़ संतुलित है — हिसाब की गलती साफ़ नहीं दिखी।";
+          note = _T("गणना वाले सवालों पर पकड़ संतुलित है — हिसाब की गलती साफ़ नहीं दिखी।", "Your grip on calculation questions is balanced — no clear calculation errors were seen.");
         }
-        return '<section class="tb-card"><h2>गणना वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">जिनके विकल्प संख्या हैं ऐसे सवाल: <span class="num">' +
-          cTotal + '</span> · किए <span class="num">' + cAtt +
-          '</span> · छोड़े <span class="num">' + cSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>गणना वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Calculation Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">जिनके विकल्प संख्या हैं ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions whose options are numbers: <span class=\"num\">") +
+          cTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + cAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + cSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + cRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + cAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5651,23 +5651,23 @@
         var aSkip = aTotal - aAtt;
         var note;
         if (restAtt && aAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — ‘सभी’ या ‘कोई नहीं’ चुनने से पहले हर विकल्प को अलग-अलग सही या गलत ठहराएँ, एक भी विकल्प उल्टा निकला तो जवाब पलट जाता है।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — ‘सभी’ या ‘कोई नहीं’ चुनने से पहले हर विकल्प को अलग-अलग सही या गलत ठहराएँ, एक भी विकल्प उल्टा निकला तो जवाब पलट जाता है।", "Accuracy on such questions is clearly lower than on the rest — before choosing ‘All’ or ‘None’, judge every option separately as right or wrong; if even one option turns out reversed, the answer flips.");
         } else if (aSkip >= 2 && aSkip * 2 >= aTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पहले एक पक्का सही और एक पक्का गलत विकल्प खोजें, उसी से ‘सभी / कोई नहीं’ का फ़ैसला आसान हो जाता है।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पहले एक पक्का सही और एक पक्का गलत विकल्प खोजें, उसी से ‘सभी / कोई नहीं’ का फ़ैसला आसान हो जाता है।", "Half or more of such questions were skipped — first find one surely correct and one surely wrong option; that makes the ‘all / none’ decision easy.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — ‘सभी / कोई नहीं’ वाले विकल्प में साफ़ झुकाव नहीं दिखा।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — ‘सभी / कोई नहीं’ वाले विकल्प में साफ़ झुकाव नहीं दिखा।", "Your grip on such questions is balanced — no clear tilt towards the ‘all / none’ options.");
         }
-        return '<section class="tb-card"><h2>‘सभी / कोई नहीं’ विकल्प वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          aTotal + '</span> · किए <span class="num">' + aAtt +
-          '</span> · छोड़े <span class="num">' + aSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>‘सभी / कोई नहीं’ विकल्प वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>'All / None' Option Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          aTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + aAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + aSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + aRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + aAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
-          '<div class="half-q"><span style="flex:1">‘सभी / कोई नहीं’ वाला विकल्प आपने चुना <span class="num">' +
-          choseAN + '</span> बार · वह सही जवाब था <span class="num">' + anCorrect +
-          '</span> सवालों में</span></div>' +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">‘सभी / कोई नहीं’ वाला विकल्प आपने चुना <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">You chose the ‘All / None’ option <span class=\"num\">") +
+          choseAN + _T("</span> बार · वह सही जवाब था <span class=\"num\">", "</span> times · it was the correct answer <span class=\"num\">") + anCorrect +
+          _T("</span> सवालों में</span></div>", "</span> questions</span></div>") +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
       }
@@ -5714,19 +5714,19 @@
         var dSkip = dTotal - dAtt;
         var note;
         if (restAtt && dAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — साल रटने के बजाय घटनाओं को क्रम में जोड़कर याद करें, पास-पास के साल उलट-पुलट होना ही यहाँ सबसे आम गलती है।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — साल रटने के बजाय घटनाओं को क्रम में जोड़कर याद करें, पास-पास के साल उलट-पुलट होना ही यहाँ सबसे आम गलती है।", "Accuracy on such questions is clearly lower than on the rest — instead of memorising years, remember events linked in order; mixing up nearby years is the most common mistake here.");
         } else if (dSkip >= 2 && dSkip * 2 >= dTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पूरा साल याद न हो तो भी दशक या उस समय की दूसरी घटना से विकल्प घटाएँ, अंदाज़ा पूरी तरह छोड़ने से बेहतर रहता है।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पूरा साल याद न हो तो भी दशक या उस समय की दूसरी घटना से विकल्प घटाएँ, अंदाज़ा पूरी तरह छोड़ने से बेहतर रहता है।", "Half or more of such questions were skipped — even if you don't remember the exact year, use the decade or another event of that time to eliminate options; guessing is better than leaving it completely.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — तारीख़ और साल याद रखने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — तारीख़ और साल याद रखने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in remembering dates and years was seen.");
         }
-        return '<section class="tb-card"><h2>तारीख़ / साल वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          dTotal + '</span> · किए <span class="num">' + dAtt +
-          '</span> · छोड़े <span class="num">' + dSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>तारीख़ / साल वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Date / Year Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          dTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + dAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + dSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + dRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + dAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5764,19 +5764,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — नाम रटने के बजाय हर जगह को मानचित्र पर उसकी स्थिति और पड़ोसी राज्य से जोड़कर याद करें, मिलती-जुलती जगहों का उलट-पुलट होना ही यहाँ सबसे आम गलती है।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — नाम रटने के बजाय हर जगह को मानचित्र पर उसकी स्थिति और पड़ोसी राज्य से जोड़कर याद करें, मिलती-जुलती जगहों का उलट-पुलट होना ही यहाँ सबसे आम गलती है।", "Accuracy on such questions is clearly lower than on the rest — instead of memorising names, remember each place by its position on the map and neighbouring state; mixing up similar places is the most common mistake here.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — ठीक जगह याद न हो तो भी राज्य या क्षेत्र से विकल्प घटाएँ, अंदाज़ा पूरी तरह छोड़ने से बेहतर रहता है।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — ठीक जगह याद न हो तो भी राज्य या क्षेत्र से विकल्प घटाएँ, अंदाज़ा पूरी तरह छोड़ने से बेहतर रहता है।", "Half or more of such questions were skipped — even if you don't remember the exact place, narrow down the options using the state or region; guessing is better than leaving them completely.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — जगह और स्थिति याद रखने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — जगह और स्थिति याद रखने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in remembering places and positions was seen.");
         }
-        return '<section class="tb-card"><h2>स्थान / भूगोल वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>स्थान / भूगोल वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Place / Geography Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5814,19 +5814,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — हर अक्षर को उसके शब्द से जोड़कर याद करें और मिलते-जुलते विकल्पों में बदला हुआ एक शब्द पकड़ें, वही यहाँ सबसे आम गलती है।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — हर अक्षर को उसके शब्द से जोड़कर याद करें और मिलते-जुलते विकल्पों में बदला हुआ एक शब्द पकड़ें, वही यहाँ सबसे आम गलती है।", "Accuracy on such questions is clearly lower than on the rest — remember each letter by linking it to its word, and spot the one changed word among similar options; that is the most common mistake here.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पूरा रूप याद न हो तो भी हर अक्षर से शुरू होने वाले शब्द से विकल्प घटाएँ, अंदाज़ा पूरी तरह छोड़ने से बेहतर रहता है।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पूरा रूप याद न हो तो भी हर अक्षर से शुरू होने वाले शब्द से विकल्प घटाएँ, अंदाज़ा पूरी तरह छोड़ने से बेहतर रहता है।", "Half or more of such questions were skipped — even if you do not remember the full form, eliminate options using the word starting with each letter; a guess is better than skipping completely.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — संक्षिप्त नाम याद रखने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — संक्षिप्त नाम याद रखने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in remembering abbreviations.");
         }
-        return '<section class="tb-card"><h2>संक्षिप्त नाम / पूर्ण रूप वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>संक्षिप्त नाम / पूर्ण रूप वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Abbreviation / Full Form Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5864,19 +5864,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पूरी सूची एक साथ न मिलाएँ, पहले एक पक्की जोड़ी पकड़कर उससे मेल न खाने वाले विकल्प हटाएँ, फिर बची जोड़ियाँ जाँचें।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पूरी सूची एक साथ न मिलाएँ, पहले एक पक्की जोड़ी पकड़कर उससे मेल न खाने वाले विकल्प हटाएँ, फिर बची जोड़ियाँ जाँचें।", "Accuracy on such questions is clearly lower than on the rest — do not match the whole list at once; first fix one certain pair, remove options that do not match it, then check the remaining pairs.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — सारी जोड़ियाँ याद न हों तो भी एक पक्की जोड़ी से विकल्प घटाकर अंदाज़ा लगाया जा सकता है, पूरी तरह छोड़ने से बेहतर रहता है।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — सारी जोड़ियाँ याद न हों तो भी एक पक्की जोड़ी से विकल्प घटाकर अंदाज़ा लगाया जा सकता है, पूरी तरह छोड़ने से बेहतर रहता है।", "Half or more of such questions were skipped — even if you don't remember all the pairs, one certain pair can help eliminate options and make a guess; better than leaving it completely.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — जोड़ी मिलाने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — जोड़ी मिलाने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in matching pairs was seen.");
         }
-        return '<section class="tb-card"><h2>सुमेलित / सही युग्म वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>सुमेलित / सही युग्म वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Matching / Correct Pair Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5914,19 +5914,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पूरा क्रम एक साथ न बनाएँ, पहले सबसे पहला या सबसे आख़िरी पक्का करें और उससे मेल न खाने वाले विकल्प हटाएँ, फिर बीच का क्रम जाँचें।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पूरा क्रम एक साथ न बनाएँ, पहले सबसे पहला या सबसे आख़िरी पक्का करें और उससे मेल न खाने वाले विकल्प हटाएँ, फिर बीच का क्रम जाँचें।", "Accuracy on such questions is clearly lower than on the rest — do not build the whole order at once; first fix the very first or very last, remove options that do not match, then check the middle order.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पूरा क्रम याद न हो तो भी एक सिरे का पक्का ज्ञान विकल्प घटा देता है, पूरी तरह छोड़ने से बेहतर रहता है।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — पूरा क्रम याद न हो तो भी एक सिरे का पक्का ज्ञान विकल्प घटा देता है, पूरी तरह छोड़ने से बेहतर रहता है।", "Half or more of such questions were skipped — even if you don't remember the full order, firm knowledge of one end narrows down the options; that is better than leaving them completely.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — क्रम लगाने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — क्रम लगाने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in sequencing was seen.");
         }
-        return '<section class="tb-card"><h2>क्रम में लगाने वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>क्रम में लगाने वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Ordering Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -5968,19 +5968,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — विकल्प देखने से पहले आकृति के चिह्न, माप और दिशा ध्यान से देखें, फिर हर विकल्प को आकृति से मिलाकर हटाएँ।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — विकल्प देखने से पहले आकृति के चिह्न, माप और दिशा ध्यान से देखें, फिर हर विकल्प को आकृति से मिलाकर हटाएँ।", "Accuracy on such questions is clearly lower than on the rest — before looking at the options, carefully note the figure's marks, measurements and direction, then eliminate each option by matching it with the figure.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — आकृति वाले सवाल अक्सर देखते ही हल होते हैं, पहले आकृति को एक बार ध्यान से देखकर ही छोड़ने का फ़ैसला करें।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — आकृति वाले सवाल अक्सर देखते ही हल होते हैं, पहले आकृति को एक बार ध्यान से देखकर ही छोड़ने का फ़ैसला करें।", "Half or more of such questions were skipped — figure questions often solve at a glance; look at the figure carefully once before deciding to skip.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — आकृति पढ़ने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — आकृति पढ़ने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in reading figures.");
         }
-        return '<section class="tb-card"><h2>आकृति वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>आकृति वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Figure Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -6018,19 +6018,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पहले सवाल पढ़ें, फिर तालिका या आलेख से सिर्फ़ ज़रूरी अंक निकालें और इकाई व साल मिलाकर ही गणना करें।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पहले सवाल पढ़ें, फिर तालिका या आलेख से सिर्फ़ ज़रूरी अंक निकालें और इकाई व साल मिलाकर ही गणना करें।", "Accuracy on such questions is clearly lower than on the rest — read the question first, then take only the needed numbers from the table or graph, and calculate only after matching the unit and year.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — तालिका या आलेख वाले सवाल अक्सर सीधे अंक पढ़ने से हल होते हैं, पहले ज़रूरी पंक्ति या स्तंभ देखकर ही छोड़ने का फ़ैसला करें।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — तालिका या आलेख वाले सवाल अक्सर सीधे अंक पढ़ने से हल होते हैं, पहले ज़रूरी पंक्ति या स्तंभ देखकर ही छोड़ने का फ़ैसला करें।", "Half or more of such questions were skipped — table or graph questions are often solved just by reading the numbers; check the needed row or column before deciding to skip.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — तालिका और आलेख पढ़ने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — तालिका और आलेख पढ़ने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in reading tables and graphs was seen.");
         }
-        return '<section class="tb-card"><h2>तालिका और आलेख वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>तालिका और आलेख वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Table and Graph Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -6068,19 +6068,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पहले सवाल पढ़ें, फिर गद्यांश में वही पंक्ति खोजकर जवाब उसी पंक्ति से मिलाएँ, अंदाज़ से विकल्प न चुनें।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — पहले सवाल पढ़ें, फिर गद्यांश में वही पंक्ति खोजकर जवाब उसी पंक्ति से मिलाएँ, अंदाज़ से विकल्प न चुनें।", "Accuracy on such questions is clearly lower than on the rest — read the question first, then find the same line in the passage and match the answer to that line; do not choose by guess.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — गद्यांश एक बार पढ़ने से कई सवाल हल होते हैं, पहले सवाल देखकर गद्यांश पढ़कर ही छोड़ने का फ़ैसला करें।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — गद्यांश एक बार पढ़ने से कई सवाल हल होते हैं, पहले सवाल देखकर गद्यांश पढ़कर ही छोड़ने का फ़ैसला करें।", "Half or more of such questions were skipped — reading the passage once solves several questions, so look at the questions first and decide to skip only after reading the passage.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — गद्यांश पढ़कर जवाब निकालने में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — गद्यांश पढ़कर जवाब निकालने में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in answering from a passage was seen.");
         }
-        return '<section class="tb-card"><h2>गद्यांश वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>गद्यांश वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Passage Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -6118,19 +6118,19 @@
         var pSkip = pTotal - pAtt;
         var note;
         if (restAtt && pAcc <= restAcc - 15) {
-          note = "ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — ग़लत हुए शब्दों की सूची बनाकर रोज़ दोहराएँ, पर्यायवाची और विलोम साथ-साथ याद करें, अंदाज़ से विकल्प न चुनें।";
+          note = _T("ऐसे सवालों पर सटीकता बाक़ी सवालों से साफ़ कम है — ग़लत हुए शब्दों की सूची बनाकर रोज़ दोहराएँ, पर्यायवाची और विलोम साथ-साथ याद करें, अंदाज़ से विकल्प न चुनें।", "Accuracy on such questions is clearly lower than on the rest — make a list of the words you got wrong and revise it daily, learn synonyms and antonyms together, and do not choose options by guessing.");
         } else if (pSkip >= 2 && pSkip * 2 >= pTotal) {
-          note = "ऐसे सवाल आधे या उससे ज़्यादा छूट गए — शब्द वाले सवाल कम समय में हल होते हैं, जाने-पहचाने शब्द पहले करके ही छोड़ने का फ़ैसला करें।";
+          note = _T("ऐसे सवाल आधे या उससे ज़्यादा छूट गए — शब्द वाले सवाल कम समय में हल होते हैं, जाने-पहचाने शब्द पहले करके ही छोड़ने का फ़ैसला करें।", "Half or more of such questions were skipped — word questions solve in less time; do the familiar words first before deciding to skip.");
         } else {
-          note = "ऐसे सवालों पर पकड़ संतुलित है — शब्दों के अर्थ में साफ़ कमज़ोरी नहीं दिखी।";
+          note = _T("ऐसे सवालों पर पकड़ संतुलित है — शब्दों के अर्थ में साफ़ कमज़ोरी नहीं दिखी।", "Your grip on such questions is balanced — no clear weakness in word meanings.");
         }
-        return '<section class="tb-card"><h2>शब्द वाले सवालों का हिसाब</h2>' +
-          '<div class="half-q"><span style="flex:1">ऐसे सवाल: <span class="num">' +
-          pTotal + '</span> · किए <span class="num">' + pAtt +
-          '</span> · छोड़े <span class="num">' + pSkip + '</span></span></div>' +
+        return _T("<section class=\"tb-card\"><h2>शब्द वाले सवालों का हिसाब</h2>", "<section class=\"tb-card\"><h2>Vocabulary Questions — Breakdown</h2>") +
+          _T("<div class=\"half-q\"><span style=\"flex:1\">ऐसे सवाल: <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Questions like these: <span class=\"num\">") +
+          pTotal + _T("</span> · किए <span class=\"num\">", "</span> · Attempted <span class=\"num\">") + pAtt +
+          _T("</span> · छोड़े <span class=\"num\">", "</span> · Skipped <span class=\"num\">") + pSkip + '</span></span></div>' +
           _T("<div class=\"half-q\"><span style=\"flex:1\">वहाँ सही <span class=\"num\">", "<div class=\"half-q\"><span style=\"flex:1\">Correct there <span class=\"num\">") + pRight +
           _T("</span> · सटीकता <span class=\"num\">", "</span> · Accuracy <span class=\"num\">") + pAcc +
-          '%</span>' + (restAtt ? ' · बाक़ी सवालों पर सटीकता <span class="num">' + restAcc + '%</span>' : '') +
+          '%</span>' + (restAtt ? _T(" · बाक़ी सवालों पर सटीकता <span class=\"num\">", " · Accuracy on the remaining questions <span class=\"num\">") + restAcc + '%</span>' : '') +
           '</span></div>' +
           '<p class="yct-note">' + note +
           _T(" ये आंकड़े आपके ही इस attempt से बने हैं।</p></section>", " These figures are from your own attempt.</p></section>");
@@ -6147,14 +6147,14 @@
         });
         if (!changed) return "";
         var verdict = loss > gain
-          ? "पहला अंदाज़ा ज़्यादा सही था — बिना पक्की वजह के जवाब बदलने से बचें।"
+          ? _T("पहला अंदाज़ा ज़्यादा सही था — बिना पक्की वजह के जवाब बदलने से बचें।", "Your first guess was more often right — avoid changing an answer without a solid reason.")
           : (gain > loss
-            ? "जवाब बदलना फ़ायदेमंद रहा — दोबारा सोचकर बदलने की आदत काम कर रही है।"
-            : "जवाब बदलने का कुल असर बराबर रहा।");
-        return '<section class="tb-card"><h2>जवाब बदलने का असर (Answer Changes)</h2>' +
-          '<div class="yct-weak-row"><span>जिन सवालों में जवाब बदला</span><span><b class="num">' + changed + '</b> सवाल · कुल <span class="num">' + totalChanges + '</span> बार</span></div>' +
-          '<div class="yct-weak-row"><span>बदलकर सही हुआ</span><b class="num c-green">' + gain + '</b></div>' +
-          '<div class="yct-weak-row"><span>पहला जवाब सही था, बदलकर गलत/छूट गया</span><b class="num c-red">' + loss + '</b></div>' +
+            ? _T("जवाब बदलना फ़ायदेमंद रहा — दोबारा सोचकर बदलने की आदत काम कर रही है।", "Changing answers paid off — the habit of rethinking and changing is working.")
+            : _T("जवाब बदलने का कुल असर बराबर रहा।", "The overall effect of changing answers was neutral."));
+        return _T("<section class=\"tb-card\"><h2>जवाब बदलने का असर (Answer Changes)</h2>", "<section class=\"tb-card\"><h2>Effect of Changing Answers (Answer Changes)</h2>") +
+          _T("<div class=\"yct-weak-row\"><span>जिन सवालों में जवाब बदला</span><span><b class=\"num\">", "<div class=\"yct-weak-row\"><span>Questions where you changed the answer</span><span><b class=\"num\">") + changed + _T("</b> सवाल · कुल <span class=\"num\">", "</b> questions · total <span class=\"num\">") + totalChanges + _T("</span> बार</span></div>", "</span> times</span></div>") +
+          _T("<div class=\"yct-weak-row\"><span>बदलकर सही हुआ</span><b class=\"num c-green\">", "<div class=\"yct-weak-row\"><span>Became correct after changing</span><b class=\"num c-green\">") + gain + '</b></div>' +
+          _T("<div class=\"yct-weak-row\"><span>पहला जवाब सही था, बदलकर गलत/छूट गया</span><b class=\"num c-red\">", "<div class=\"yct-weak-row\"><span>The first answer was correct; after changing it, it became wrong/was skipped</span><b class=\"num c-red\">") + loss + '</b></div>' +
           '<p class="yct-note">' + verdict + _T(" सिर्फ़ आपके इस attempt के आँकड़े हैं।</p></section>", " These figures are from your attempt only.</p></section>");
       }
       /* ================= TEST ENGINE ================= */
