@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v139";
+var CACHE = "examrankers-v140";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -17,7 +17,7 @@ var SHELL = ["./", "index.html", "manifest.webmanifest",
              "assets/catalog-index.js",
              "assets/icon-192.png",
              "assets/logo-mark.webp", "assets/favicon-64.png",
-             "assets/app.css", "assets/home.css", "assets/app.js", "assets/home-render.js", "assets/extras.js",
+             "assets/app.css", "assets/home.css", "assets/app.js", "assets/app-lazy.js", "assets/home-render.js", "assets/extras.js",
              "assets/page-data/index.js"];
 var SHELL_PATHS = {};
 SHELL.forEach(function (u) {
