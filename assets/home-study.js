@@ -4499,6 +4499,146 @@
         erAgriState().quiz = null;
         erAgriRefresh();
       }
+      /* Sanchar kendra (14 Dec 2026): SSC / RRB general awareness
+         aur computer section mein aavishkarak, sanchar
+         sansthan, upgrah aur sankshipt roop seedhe poochhe
+         jate hain (research: kai sources, ISRO/TRAI samet)
+         — 60 maanak tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erCommBest mein). Kisi site
+         se copy nahi. English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_COMM_TABS = [["avishkar", "आविष्कार व आविष्कारक", "Inventions & Inventors"], ["sansthan", "संचार संस्थान", "Communication Bodies"], ["upgrah", "संचार उपग्रह", "Communication Satellites"], ["sankshipt", "संक्षिप्त रूप", "Abbreviations"]];
+      var ER_COMM = {"avishkar": [["टेलीफ़ोन", "Telephone", "अलेक्ज़ेंडर ग्राहम बेल — 1876 में पेटेंट", "Alexander Graham Bell — patented in 1876"], ["रेडियो", "Radio", "गुग्लिएल्मो मार्कोनी — बेतार संचार के अग्रदूत", "Guglielmo Marconi — pioneer of wireless communication"], ["टेलीविज़न", "Television", "जॉन लॉगी बेयर्ड — पहला व्यावहारिक प्रदर्शन", "John Logie Baird — first practical demonstration"], ["छपाई मशीन (प्रिंटिंग प्रेस)", "Printing Press", "योहान गुटेनबर्ग — चल टाइप की छपाई", "Johannes Gutenberg — movable-type printing"], ["टेलीग्राफ़ व मोर्स कोड", "Telegraph & Morse Code", "सैमुअल मोर्स — बिंदु-डैश संकेत प्रणाली", "Samuel Morse — dot-and-dash signal system"], ["फ़ोनोग्राफ़", "Phonograph", "थॉमस एडिसन — आवाज़ रिकॉर्ड करने की पहली मशीन", "Thomas Edison — first machine to record sound"], ["चलचित्र (सिनेमा)", "Motion Picture (Cinema)", "ल्यूमिएर बंधु — 1895 में पहला सार्वजनिक प्रदर्शन", "Lumiere brothers — first public show in 1895"], ["फ़ोटोग्राफ़ी", "Photography", "जोसेफ़ नीप्स — 1826 की सबसे पुरानी बची तस्वीर", "Joseph Niepce — oldest surviving photograph, 1826"], ["वर्ल्ड वाइड वेब (WWW)", "World Wide Web (WWW)", "टिम बर्नर्स-ली — 1989, CERN में प्रस्ताव", "Tim Berners-Lee — proposed at CERN in 1989"], ["ई-मेल", "E-mail", "रे टॉमलिंसन — 1971, @ चिह्न का चुनाव", "Ray Tomlinson — 1971, chose the @ sign"], ["पहली मोबाइल फ़ोन कॉल", "First Mobile Phone Call", "मार्टिन कूपर — 3 अप्रैल 1973, Motorola", "Martin Cooper — 3 April 1973, Motorola"], ["ARPANET", "ARPANET", "1969 — इंटरनेट का पूर्ववर्ती नेटवर्क", "1969 — the network that preceded the Internet"], ["GPS प्रणाली", "GPS System", "अमेरिकी रक्षा विभाग द्वारा विकसित उपग्रह नौवहन", "Satellite navigation developed by the US Department of Defense"], ["ब्लूटूथ", "Bluetooth", "Ericsson ने विकसित किया, नाम राजा Harald Bluetooth पर", "Developed by Ericsson, named after King Harald Bluetooth"], ["ऑप्टिकल फ़ाइबर संचार", "Optical Fibre Communication", "चार्ल्स के. काओ — नोबेल पुरस्कार विजेता अग्रदूत", "Charles K. Kao — Nobel-winning pioneer"]], "sansthan": [["TRAI", "TRAI", "नई दिल्ली — 20 फ़रवरी 1997, दूरसंचार नियामक", "New Delhi — 20 February 1997, telecom regulator"], ["BSNL", "BSNL", "नई दिल्ली — 1 अक्टूबर 2000 को निगम बना", "New Delhi — corporatised on 1 October 2000"], ["दूरसंचार विभाग (DoT)", "Department of Telecommunications (DoT)", "संचार भवन, नई दिल्ली — 1985 में अलग विभाग", "Sanchar Bhawan, New Delhi — separate department in 1985"], ["भारतीय डाक (India Post)", "India Post", "डाक भवन, नई दिल्ली — 1854 से डाक सेवा", "Dak Bhawan, New Delhi — postal service since 1854"], ["प्रसार भारती", "Prasar Bharati", "नई दिल्ली — 1997, स्वायत्त प्रसारण निगम", "New Delhi — 1997, autonomous broadcasting corporation"], ["दूरदर्शन", "Doordarshan", "15 सितंबर 1959 को प्रसारण शुरू", "Broadcasting began on 15 September 1959"], ["आकाशवाणी (AIR)", "All India Radio (AIR)", "1936 में AIR नाम, 1957 से आकाशवाणी", "Named AIR in 1936, Akashvani since 1957"], ["C-DOT", "C-DOT", "नई दिल्ली — 1984, दूरसंचार तकनीक विकास केंद्र", "New Delhi — 1984, telecom technology development centre"], ["NIC", "NIC", "नई दिल्ली — 1976, सरकार की सूचना-तकनीक संस्था", "New Delhi — 1976, government information-technology body"], ["ITU", "ITU", "जिनेवा — 1865, संयुक्त राष्ट्र की सबसे पुरानी एजेंसी", "Geneva — 1865, oldest agency of the United Nations"], ["UPU", "UPU", "बर्न, स्विट्ज़रलैंड — 1874, विश्व डाक संघ", "Bern, Switzerland — 1874, Universal Postal Union"], ["ISRO", "ISRO", "बेंगलुरु — 15 अगस्त 1969 को स्थापना", "Bengaluru — founded on 15 August 1969"], ["भारत ब्रॉडबैंड नेटवर्क (BBNL)", "Bharat Broadband Network (BBNL)", "2012 — भारतनेट परियोजना के लिए गठित", "2012 — formed for the BharatNet project"], ["MTNL", "MTNL", "नई दिल्ली — 1986, दिल्ली व मुंबई में सेवा", "New Delhi — 1986, serves Delhi and Mumbai"], ["दूरसंचार अभियांत्रिकी केंद्र (TEC)", "Telecom Engineering Centre (TEC)", "नई दिल्ली — दूरसंचार मानक तय करने वाली संस्था", "New Delhi — body that sets telecom standards"]], "upgrah": [["APPLE", "APPLE", "1981 — भारत का पहला प्रयोगात्मक संचार उपग्रह", "1981 — India's first experimental communication satellite"], ["INSAT-1B", "INSAT-1B", "1983 — INSAT प्रणाली की कार्यात्मक शुरुआत", "1983 — operational start of the INSAT system"], ["EDUSAT (GSAT-3)", "EDUSAT (GSAT-3)", "2004 — शिक्षा के लिए समर्पित पहला उपग्रह", "2004 — first satellite dedicated to education"], ["GSAT-11", "GSAT-11", "2018 — ISRO का सबसे भारी उपग्रह, 5,854 किग्रा", "2018 — ISRO's heaviest satellite, 5,854 kg"], ["GSAT-19", "GSAT-19", "2017 — GSLV Mk III से पहला प्रक्षेपण", "2017 — first launch by GSLV Mk III"], ["GSAT-29", "GSAT-29", "2018 — जम्मू-कश्मीर व पूर्वोत्तर के लिए उच्च-क्षमता", "2018 — high capacity for Jammu-Kashmir and the North-East"], ["GSAT-30", "GSAT-30", "2020 — INSAT-4A का स्थान लेने वाला उपग्रह", "2020 — replaced INSAT-4A"], ["GSAT-31", "GSAT-31", "2019 — INSAT-4CR का स्थान लेने वाला उपग्रह", "2019 — replaced INSAT-4CR"], ["CMS-01", "CMS-01", "2020 — विस्तारित C-बैंड संचार उपग्रह", "2020 — extended C-band communication satellite"], ["GSAT-24 (CMS-02)", "GSAT-24 (CMS-02)", "2022 — मांग-आधारित पहला उपग्रह, DTH सेवा", "2022 — first demand-driven satellite, for DTH service"], ["GSAT-7 (रुक्मिणी)", "GSAT-7 (Rukmini)", "2013 — भारतीय नौसेना का संचार उपग्रह", "2013 — Indian Navy communication satellite"], ["GSAT-7A", "GSAT-7A", "2018 — भारतीय वायु सेना का संचार उपग्रह", "2018 — Indian Air Force communication satellite"], ["GSAT-6", "GSAT-6", "2015 — S-बैंड मल्टीमीडिया मोबाइल संचार", "2015 — S-band multimedia mobile communication"], ["INSAT-3D", "INSAT-3D", "2013 — मौसम निगरानी व खोज-बचाव उपग्रह", "2013 — weather monitoring and search-and-rescue satellite"], ["कल्पना-1", "Kalpana-1", "2002 — मौसम उपग्रह, पहले नाम METSAT था", "2002 — weather satellite, earlier named METSAT"]], "sankshipt": [["SIM", "SIM", "Subscriber Identity Module — मोबाइल पहचान मॉड्यूल", "Subscriber Identity Module"], ["GSM", "GSM", "Global System for Mobile Communications — मोबाइल संचार प्रणाली", "Global System for Mobile Communications"], ["CDMA", "CDMA", "Code Division Multiple Access — कोड-आधारित पहुँच तकनीक", "Code Division Multiple Access"], ["LTE", "LTE", "Long Term Evolution — 4G तकनीक का मानक", "Long Term Evolution"], ["SMS", "SMS", "Short Message Service — छोटा संदेश सेवा", "Short Message Service"], ["MMS", "MMS", "Multimedia Messaging Service — मल्टीमीडिया संदेश सेवा", "Multimedia Messaging Service"], ["GPS", "GPS", "Global Positioning System — वैश्विक स्थिति प्रणाली", "Global Positioning System"], ["VoIP", "VoIP", "Voice over Internet Protocol — इंटरनेट पर आवाज़ कॉल", "Voice over Internet Protocol"], ["ISP", "ISP", "Internet Service Provider — इंटरनेट सेवा देने वाली कंपनी", "Internet Service Provider"], ["URL", "URL", "Uniform Resource Locator — वेब पते का प्रारूप", "Uniform Resource Locator"], ["HTTP", "HTTP", "HyperText Transfer Protocol — वेब डेटा भेजने का नियम", "HyperText Transfer Protocol"], ["HTML", "HTML", "HyperText Markup Language — वेब पेज बनाने की भाषा", "HyperText Markup Language"], ["LAN", "LAN", "Local Area Network — स्थानीय क्षेत्र नेटवर्क", "Local Area Network"], ["WAN", "WAN", "Wide Area Network — विस्तृत क्षेत्र नेटवर्क", "Wide Area Network"], ["DNS", "DNS", "Domain Name System — डोमेन नाम को पते में बदलने की प्रणाली", "Domain Name System"]]};
+      function erCommState() {
+        if (!window.__erComm) window.__erComm = { tab: "avishkar", quiz: null };
+        return window.__erComm;
+      }
+      function erCommBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erCommBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erCommQuizMake(tab) {
+        var list = ER_COMM[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erCommQuizHtml() {
+        var st = erCommState(), qz = st.quiz;
+        if (!qz) {
+          var best = erCommBest();
+          return '<button type="button" data-comm-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-comm-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "sansthan"
+          ? erST("इस संचार संस्थान का सही तथ्य चुनो:", "Choose the correct fact about this communication body:")
+          : st.tab === "upgrah"
+          ? erST("इस उपग्रह का सही तथ्य चुनो:", "Choose the correct fact about this satellite:")
+          : st.tab === "sankshipt"
+          ? erST("इसका पूरा रूप चुनो:", "Choose its full form:")
+          : erST("यह आविष्कार किससे जुड़ा है:", "Who or what is this invention linked to:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-comm-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erCommHtml() {
+        var st = erCommState();
+        var tabs = ER_COMM_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-comm-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_COMM[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-comm-card" data-home-extra aria-label="' +
+          erST("📡 संचार केंद्र", "Communication Centre") + '">' +
+          "<h2>" + erST("📡 संचार केंद्र", "Communication Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness व Computer में आविष्कारक, संचार संस्थान, उपग्रह और संक्षिप्त रूप सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Inventors, communication bodies, satellites and abbreviations are asked directly in SSC and RRB General Awareness and Computer — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-comm-quiz" style="margin-top:14px">' +
+          erCommQuizHtml() + "</div></section>";
+      }
+      function erCommRefresh() {
+        var card = document.getElementById("er-comm-card");
+        if (card) card.outerHTML = erCommHtml();
+      }
+      function erCommQuizStart() {
+        var st = erCommState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erCommQuizMake(st.tab) };
+        erCommRefresh();
+      }
+      function erCommQuizAnswer(val) {
+        var st = erCommState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erCommBest()) {
+            try {
+              localStorage.setItem("erCommBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erCommQuizMake(st.tab);
+        erCommRefresh();
+      }
+      function erCommQuizStop() {
+        erCommState().quiz = null;
+        erCommRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
