@@ -237,7 +237,7 @@ function __erExtrasStyle(id, css) {
   window.erLowDataOn = lowOn;
   /* chuni suvidha turant lagu; early style ke niyam
      settings-ui.js ke er-a11y-style jaise hi hain */
-  var a11yOn = false, focusOn = true, lineFocusOn = false, tintOn = false;
+  var a11yOn = false, focusOn = true, lineFocusOn = false, tintOn = false, narrowOn = false;
   try {
     var v = JSON.parse(localStorage.getItem("erA11y") || "{}");
     var h = document.documentElement;
@@ -252,12 +252,14 @@ function __erExtrasStyle(id, css) {
     h.classList.toggle("er-a11y-linefocus", lineFocusOn);
     tintOn = v.tint >= 1 && v.tint <= 4;
     h.classList.toggle("er-a11y-tint", tintOn);
+    narrowOn = !!v.narrow;
+    h.classList.toggle("er-a11y-narrow", narrowOn);
     a11yOn = v.size === 1 || v.size === 2 || !!v.spacing ||
       !!v.contrast || !!v.motion || v.focus === false || lineFocusOn ||
-      tintOn;
+      tintOn || narrowOn;
   } catch (e) {}
   if (a11yOn || focusOn)
-    __erExtrasStyle("er-a11y-early-style", "html.er-a11y-big body{zoom:1.12}html.er-a11y-huge body{zoom:1.25}html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}html.er-a11y-contrast body{background:#fff!important;color:#000!important}html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}");
+    __erExtrasStyle("er-a11y-early-style", "html.er-a11y-big body{zoom:1.12}html.er-a11y-huge body{zoom:1.25}html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}html.er-a11y-contrast body{background:#fff!important;color:#000!important}html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}html.er-a11y-narrow .q-text,html.er-a11y-narrow .sol-body,html.er-a11y-narrow .sol-text,html.er-a11y-narrow .solution-text,html.er-a11y-narrow .q-passage-en{max-width:68ch;margin-left:auto;margin-right:auto}");
   var loading = null;
   window.erLoadSettings = function (cb) {
     if (window.__erSettingsUi) { if (cb) cb(true); return; }

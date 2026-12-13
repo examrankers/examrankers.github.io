@@ -192,10 +192,10 @@ __erExtrasStyle("er-lowdata-style", "\n      .er-ld-imgbtn{display:flex;align-it
     })();
     
 /* er-a11y: पढ़ने की सुविधा (12 Dec 2026) */
-__erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n      html.er-a11y-huge body{zoom:1.25}\n      html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}\n      html.er-a11y-contrast body{background:#fff!important;color:#000!important}\n      html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}\n      html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}\n      html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}\n      html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n      html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}\n      .er-a11y-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}\n      .er-a11y-panel{background:#fff;color:#111;max-width:460px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:system-ui,sans-serif}\n      .er-a11y-panel h2{margin:0 0 6px;font-size:22px}\n      .er-a11y-panel p{margin:0 0 14px;color:#444}\n      .er-a11y-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#111;font:700 16px/1.35 system-ui,sans-serif;cursor:pointer}\n      .er-a11y-row[aria-pressed=\"true\"]{border-color:#0c7a43;background:#e8f7ee}\n      .er-a11y-state{font-weight:800;color:#0c7a43;white-space:nowrap}\n      .er-a11y-preview{border:1.5px dashed #94a3b8;border-radius:12px;padding:12px;margin:14px 0;font-size:17px}\n      .er-a11y-actions{display:flex;gap:10px;margin-top:14px}\n      .er-a11y-actions button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #0c7a43;font:800 16px system-ui,sans-serif;cursor:pointer}\n      .er-a11y-close{background:#0c7a43;color:#fff}\n      .er-a11y-reset{background:#fff;color:#0c7a43}\n    ");
+__erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n      html.er-a11y-huge body{zoom:1.25}\n      html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}\n      html.er-a11y-contrast body{background:#fff!important;color:#000!important}\n      html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}\n      html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}\n      html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}\n      html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n      html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}\n      html.er-a11y-narrow .q-text,html.er-a11y-narrow .sol-body,html.er-a11y-narrow .sol-text,html.er-a11y-narrow .solution-text,html.er-a11y-narrow .q-passage-en{max-width:68ch;margin-left:auto;margin-right:auto}\n      .er-a11y-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}\n      .er-a11y-panel{background:#fff;color:#111;max-width:460px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:system-ui,sans-serif}\n      .er-a11y-panel h2{margin:0 0 6px;font-size:22px}\n      .er-a11y-panel p{margin:0 0 14px;color:#444}\n      .er-a11y-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#111;font:700 16px/1.35 system-ui,sans-serif;cursor:pointer}\n      .er-a11y-row[aria-pressed=\"true\"]{border-color:#0c7a43;background:#e8f7ee}\n      .er-a11y-state{font-weight:800;color:#0c7a43;white-space:nowrap}\n      .er-a11y-preview{border:1.5px dashed #94a3b8;border-radius:12px;padding:12px;margin:14px 0;font-size:17px}\n      .er-a11y-actions{display:flex;gap:10px;margin-top:14px}\n      .er-a11y-actions button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #0c7a43;font:800 16px system-ui,sans-serif;cursor:pointer}\n      .er-a11y-close{background:#0c7a43;color:#fff}\n      .er-a11y-reset{background:#fff;color:#0c7a43}\n    ");
     (function () {
       var KEY = "erA11y";
-      var DEF = { size: 0, spacing: false, contrast: false, motion: false, focus: true, lineFocus: false, tint: 0 };
+      var DEF = { size: 0, spacing: false, contrast: false, motion: false, focus: true, lineFocus: false, tint: 0, narrow: false };
       function load() {
         try {
           var v = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -203,8 +203,8 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
             spacing: !!v.spacing, contrast: !!v.contrast,
             motion: !!v.motion, focus: v.focus !== false,
             lineFocus: !!v.lineFocus,
-            tint: (v.tint >= 1 && v.tint <= 4) ? v.tint : 0 };
-        } catch (e) { return { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0 }; }
+            tint: (v.tint >= 1 && v.tint <= 4) ? v.tint : 0, narrow: !!v.narrow };
+        } catch (e) { return { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0, narrow:false }; }
       }
       var st = load();
       var lineLoading = false;
@@ -255,6 +255,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         else if (window.erLineFocusApply)
           window.erLineFocusApply(false);
         h.classList.toggle("er-a11y-tint", st.tint > 0);
+        h.classList.toggle("er-a11y-narrow", st.narrow);
         if (st.tint > 0) loadTint();
         else if (window.erColorTintApply)
           window.erColorTintApply(0);
@@ -269,6 +270,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (st.spacing) on.push("अधिक अंतर");
         if (st.lineFocus) on.push("पंक्ति फ़ोकस");
         if (st.tint) on.push("रंग-पट्टी " + tintText());
+        if (st.narrow) on.push("संकरी पंक्ति");
         if (st.contrast) on.push("तेज़ रंग अंतर");
         if (st.motion) on.push("गति कम");
         return on.length ? on.join(" · ") : "सामान्य रूप";
@@ -301,7 +303,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (!p) return;
         p.querySelector("#er-a11y-size").setAttribute("aria-pressed", st.size ? "true" : "false");
         p.querySelector("#er-a11y-size .er-a11y-state").textContent = sizeText();
-        [["spacing","अधिक अंतर — पंक्तियों में जगह"],["lineFocus","पंक्ति फ़ोकस — पढ़ी जा रही पंक्ति साफ़"],["contrast","तेज़ रंग अंतर — काला-सफ़ेद स्पष्ट"],["motion","गति कम — हिलना-डुलना बंद"],["focus","चुना हुआ बटन साफ़ दिखे"]].forEach(function (x) {
+        [["spacing","अधिक अंतर — पंक्तियों में जगह"],["narrow","संकरी पंक्ति — लंबी पंक्ति छोटी"],["lineFocus","पंक्ति फ़ोकस — पढ़ी जा रही पंक्ति साफ़"],["contrast","तेज़ रंग अंतर — काला-सफ़ेद स्पष्ट"],["motion","गति कम — हिलना-डुलना बंद"],["focus","चुना हुआ बटन साफ़ दिखे"]].forEach(function (x) {
           var b = p.querySelector("#er-a11y-" + x[0]);
           b.setAttribute("aria-pressed", st[x[0]] ? "true" : "false");
           b.querySelector(".er-a11y-state").textContent = st[x[0]] ? "चालू ✓" : "बंद";
@@ -321,6 +323,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
           '<h2 id="er-a11y-title">👁 पढ़ने की सुविधा</h2><p>जो सुविधा चाहिए, उसे दबाकर चालू करें। पसंद याद रहेगी और हर पृष्ठ पर लागू होगी।</p>' +
           row("er-a11y-size", "अक्षर का आकार", "size") +
           row("er-a11y-spacing", "अधिक अंतर — पंक्तियों में जगह", st.spacing) +
+          row("er-a11y-narrow", "संकरी पंक्ति — लंबी पंक्ति छोटी", st.narrow) +
           row("er-a11y-lineFocus", "पंक्ति फ़ोकस — पढ़ी जा रही पंक्ति साफ़", st.lineFocus) +
           row("er-a11y-tint", "रंग-पट्टी — आँखों पर ज़ोर कम", "tint") +
           row("er-a11y-contrast", "तेज़ रंग अंतर — काला-सफ़ेद स्पष्ट", st.contrast) +
@@ -345,12 +348,12 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (t.id === "er-a11y-back") { closePanel(); return; }
         if (t.closest("#er-a11y-size")) { st.size = (st.size + 1) % 3; save(); apply(); return; }
         if (t.closest("#er-a11y-tint")) { st.tint = (st.tint + 1) % 5; save(); apply(); return; }
-        var keys = ["spacing", "lineFocus", "contrast", "motion", "focus"];
+        var keys = ["spacing", "narrow", "lineFocus", "contrast", "motion", "focus"];
         for (var i = 0; i < keys.length; i++) {
           if (t.closest("#er-a11y-" + keys[i])) { st[keys[i]] = !st[keys[i]]; save(); apply(); return; }
         }
         if (t.closest("#er-a11y-reset")) {
-          st = { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0 };
+          st = { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0, narrow:false };
           save(); apply(); return;
         }
       });
