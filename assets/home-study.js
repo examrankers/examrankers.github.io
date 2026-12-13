@@ -167,6 +167,185 @@
           '<p style="color:var(--muted);margin:8px 0 0;">अगले 7 दिन में <b class="num">' + weekTotal + '</b> सवाल' +
           (later ? ' · उसके बाद <b class="num">' + later + '</b> सवाल' : '') + '।</p></div>';
       }
+      /* Saved-soochi khoj/kram + sab-ek-saath Practice
+         (13 Dec 2026): Bookmark aur Galti Notebook mein bahut
+         paper ho jaane par purana paper dhoondhna mushkil tha,
+         aur saare bookmark ek saath practice karne ka raasta
+         hi nahi tha (sirf flashcard tha). Ab dono cardon mein
+         naam khoj, sawal-ginati/naam kram, dikh rahe/kul ginati,
+         Clear, khaali-state — aur 50 tak sawalon ki ek-saath
+         Practice. Data sirf apna saved data hai. */
+      function erST(h, e) {
+        return window.erUiLangPref === "en" ? e : h;
+      }
+      function erSavedToolsHtml(kind, papers) {
+        if (papers < 2) return "";
+        var sel = 'style="min-height:44px;padding:8px 10px;' +
+          'border:1.5px solid var(--line);border-radius:10px;' +
+          'background:var(--card,#fff);color:inherit;max-width:100%"';
+        return '<div data-er-saved-tools="' + kind + '" style="display:flex;' +
+          'flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px">' +
+          '<input type="search" data-er-saved-search="' + kind + '" ' +
+          'placeholder="' + erST("Paper का नाम खोजो", "Search paper name") +
+          '" aria-label="' + erST("Paper का नाम खोजो", "Search paper name") +
+          '" style="flex:1 1 200px;min-height:44px;padding:8px 12px;' +
+          'border:1.5px solid var(--line);border-radius:10px;' +
+          'background:var(--card,#fff);color:inherit">' +
+          '<select data-er-saved-sort="' + kind + '" aria-label="' +
+          erST("क्रम चुनो", "Choose order") + '" ' + sel + '>' +
+          '<option value="count">' +
+          erST("सवाल ज़्यादा पहले", "Most questions first") + '</option>' +
+          '<option value="countLow">' +
+          erST("सवाल कम पहले", "Fewest questions first") + '</option>' +
+          '<option value="name">' +
+          erST("नाम A-Z", "Name A-Z") + '</option>' +
+          (kind === "mist"
+            ? '<option value="due">' +
+              erST("आज का रिवीजन पहले", "Due today first") + '</option>'
+            : '') +
+          '</select>' +
+          '<span data-er-saved-count="' + kind + '" aria-live="polite" ' +
+          'style="color:var(--muted)"><span class="num">' + papers +
+          '</span> / <span class="num">' + papers + '</span> paper</span>' +
+          '<button class="outline-cyan-btn" type="button" ' +
+          'data-er-saved-clear="' + kind + '">' +
+          erST("साफ़ करो", "Clear") + '</button></div>' +
+          '<p data-er-saved-empty="' + kind + '" hidden ' +
+          'style="color:var(--muted);margin:8px 0">' +
+          erST("इस नाम का कोई paper नहीं मिला।",
+               "No paper matches this name.") + '</p>';
+      }
+      function erSavedApply(kind) {
+        var card = document.getElementById(
+          kind === "mist" ? "er-mistakes-card" : "er-bookmarks-card");
+        if (!card) return;
+        var inp = card.querySelector('[data-er-saved-search]');
+        var sel = card.querySelector('[data-er-saved-sort]');
+        var q = inp ? inp.value.trim().toLowerCase() : "";
+        var rows = Array.prototype.slice.call(
+          card.querySelectorAll('[data-er-saved-row]'));
+        var sort = sel ? sel.value : "count";
+        rows.sort(function (a, b) {
+          if (sort === "name")
+            return String(a.getAttribute("data-name") || "")
+              .localeCompare(String(b.getAttribute("data-name") || ""));
+          if (sort === "due")
+            return (+b.getAttribute("data-due") || 0) -
+              (+a.getAttribute("data-due") || 0) ||
+              (+b.getAttribute("data-count") || 0) -
+              (+a.getAttribute("data-count") || 0);
+          if (sort === "countLow")
+            return (+a.getAttribute("data-count") || 0) -
+              (+b.getAttribute("data-count") || 0);
+          return (+b.getAttribute("data-count") || 0) -
+            (+a.getAttribute("data-count") || 0);
+        });
+        var shown = 0;
+        rows.forEach(function (r) {
+          var hit = !q ||
+            String(r.getAttribute("data-name") || "").indexOf(q) >= 0;
+          r.style.display = hit ? "flex" : "none";
+          if (hit) shown++;
+          card.appendChild(r);
+        });
+        var cnt = card.querySelector('[data-er-saved-count]');
+        if (cnt) cnt.innerHTML = '<span class="num">' + shown +
+          '</span> / <span class="num">' + rows.length + '</span> paper';
+        var emp = card.querySelector('[data-er-saved-empty]');
+        if (emp) emp.hidden = shown !== 0;
+      }
+      function startBookmarkAllDrill() {
+        if (!erRequireLogin(function () { startBookmarkAllDrill(); })) return;
+        var m = bmLoad(), entries = [];
+        Object.keys(m).forEach(function (pid) {
+          (m[pid] || []).slice().sort(function (a, b) { return a - b; })
+            .forEach(function (qi) { entries.push({ pid: pid, qi: qi }); });
+        });
+        entries = entries.slice(0, 50);
+        if (!entries.length) { renderHome(); return; }
+        var pids = [];
+        entries.forEach(function (e) {
+          if (pids.indexOf(e.pid) < 0) pids.push(e.pid);
+        });
+        var step = 0;
+        (function loadNext() {
+          if (step >= pids.length) {
+            var qs = [], srcIds = [], origIdx = [], src0 = null;
+            entries.forEach(function (e) {
+              var src = getTest(e.pid);
+              if (!src || !src.questions) return;
+              if (!src0) src0 = src;
+              if (e.qi >= 0 && e.qi < src.questions.length) {
+                qs.push(src.questions[e.qi]);
+                srcIds.push(e.pid); origIdx.push(e.qi);
+              }
+            });
+            if (!qs.length || !src0) { renderHome(); return; }
+            var bt = Object.assign({}, src0, {
+              id: "all-bookmarks",
+              questions: qs,
+              minutes: Math.max(5, qs.length),
+              sections: [{ name: erST("बुकमार्क", "Bookmarks"),
+                from: 0, to: qs.length - 1 }],
+              name: erST("मेरे बुकमार्क — सभी Practice",
+                         "My Bookmarks — All Practice"),
+              retryOnly: true,
+              __srcIds: srcIds,
+              __origIdx: origIdx
+            });
+            startTest(bt, "practice", null, "both");
+            return;
+          }
+          ensureTestData(pids[step], function (ok) {
+            if (!ok) { renderHome(); return; } step++; loadNext();
+          });
+        })();
+      }
+      if (!window.__erSavedToolsBound) {
+        window.__erSavedToolsBound = 1;
+        document.addEventListener("input", function (e) {
+          var i = e.target && e.target.closest
+            ? e.target.closest("[data-er-saved-search]") : null;
+          if (i) erSavedApply(i.getAttribute("data-er-saved-search"));
+        });
+        document.addEventListener("change", function (e) {
+          var sel = e.target && e.target.closest
+            ? e.target.closest("[data-er-saved-sort]") : null;
+          if (sel) erSavedApply(sel.getAttribute("data-er-saved-sort"));
+        });
+        document.addEventListener("click", function (e) {
+          if (!e.target || !e.target.closest) return;
+          var clr = e.target.closest("[data-er-saved-clear]");
+          if (clr) {
+            var kind = clr.getAttribute("data-er-saved-clear");
+            var card = document.getElementById(
+              kind === "mist" ? "er-mistakes-card" : "er-bookmarks-card");
+            if (card) {
+              var inp = card.querySelector('[data-er-saved-search]');
+              var sel2 = card.querySelector('[data-er-saved-sort]');
+              if (inp) inp.value = "";
+              if (sel2) sel2.value = "count";
+            }
+            erSavedApply(kind);
+            return;
+          }
+          var all = e.target.closest("[data-bm-all-drill]");
+          if (all && !all.disabled) {
+            if (typeof erLoggedIn !== "undefined" && erLoggedIn &&
+                typeof enterFullScreenAuto === "function")
+              enterFullScreenAuto();
+            startBookmarkAllDrill();
+            return;
+          }
+          var mall = e.target.closest("[data-mist-all-drill]");
+          if (mall && !mall.disabled) {
+            if (typeof erLoggedIn !== "undefined" && erLoggedIn &&
+                typeof enterFullScreenAuto === "function")
+              enterFullScreenAuto();
+            startMistakeDrill(null, false);
+          }
+        });
+      }
       function mistakesHtml() {
         var c = mistCounts(), m = c.map;
         if (!c.total) return "";
@@ -179,7 +358,7 @@
           var dueN = qidx.filter(function (qi) { return ((m[pid][qi] || {}).due || 0) <= now; }).length;
           var nums = qidx.slice(0, 30).map(function (qi) { return qi + 1; }).join(", ") + (qidx.length > 30 ? " …" : "");
           var tagSel = mistWhyTagHtml(pid, qidx, m);
-          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
+          return '<div data-er-saved-row="mist" data-name="' + esc(erSavedPaperLabel(pid).toLowerCase()).replace(/"/g, "&quot;") + '" data-count="' + qidx.length + '" data-due="' + dueN + '" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
             '<div style="min-width:200px;flex:1;"><b>' + esc(erSavedPaperLabel(pid)) + '</b><br><span style="color:var(--muted);"><span class="num">' + qidx.length + '</span> गलत सवाल · प्रश्न <span class="num">' + esc(nums) + '</span>' + (dueN ? ' · <b>आज रिवीजन: <span class="num">' + dueN + '</span></b>' : '') + '</span></div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-mist-drill="' + esc(pid) + '">फिर से करें</button>' +
             '<button class="outline-cyan-btn" type="button" data-mist-clear="' + esc(pid) + '">हटाएँ</button></div>' + tagSel + '</div>';
@@ -187,8 +366,12 @@
         return '<section class="tb-card" id="er-mistakes-card" style="display:none" aria-label="मेरी गलती नोटबुक">' +
           '<h2>📓 मेरी गलती नोटबुक — <span class="num">' + c.total + '</span> सवाल</h2>' +
           '<p>गलत सवाल यहाँ सहेज जाते हैं।</p>' +
-          (c.due ? '<div style="margin:10px 0;"><button class="btn btn-primary" type="button" data-mist-due="1">आज का रिवीजन शुरू करें (<span class="num">' + Math.min(c.due, 50) + '</span> सवाल)</button></div>' : '<p style="color:var(--muted);">आज रिवीजन नहीं है।</p>') +
-          mistCalHtml(m) + mistWhyHtml(m) + rows + '</section>';
+          '<div style="margin:10px 0;display:flex;gap:8px;flex-wrap:wrap;">' +
+          (c.due ? '<button class="btn btn-primary" type="button" data-mist-due="1">आज का रिवीजन शुरू करें (<span class="num">' + Math.min(c.due, 50) + '</span> सवाल)</button>' : '') +
+          (ids.length > 1 ? '<button class="outline-cyan-btn" type="button" data-mist-all-drill="1">' + erST("सभी गलत सवाल Practice", "Practice All Mistakes") + ' (<span class="num">' + Math.min(c.total, 50) + '</span>)</button>' : '') +
+          '</div>' +
+          (c.due ? '' : '<p style="color:var(--muted);">आज रिवीजन नहीं है।</p>') +
+          mistCalHtml(m) + mistWhyHtml(m) + erSavedToolsHtml("mist", ids.length) + rows + '</section>';
       }
       function mistWhyCounts(m) {
         var counts = {}, untagged = 0, tagged = 0;
@@ -393,10 +576,11 @@
         if (!ids.length) return "";
         var total = 0;
         ids.forEach(function (pid) { total += m[pid].length; });
+        ids.sort(function (a, b) { return m[b].length - m[a].length; });
         var rows = ids.map(function (pid) {
           var cat = findCat(pid);
           var nums = m[pid].map(function (qi) { return qi + 1; }).join(", ");
-          return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
+          return '<div data-er-saved-row="bm" data-name="' + esc(erSavedPaperLabel(pid).toLowerCase()).replace(/"/g, "&quot;") + '" data-count="' + m[pid].length + '" data-due="0" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);">' +
             '<div style="min-width:200px;flex:1;"><b>' + esc(erSavedPaperLabel(pid)) + '</b><br><span style="color:var(--muted);"><span class="num">' + m[pid].length + '</span> सवाल · प्रश्न <span class="num">' + esc(nums) + '</span></span>' + bmPaperSecCountsHtml(cat, m[pid]) + '</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-bm-drill="' + esc(pid) + '">फिर से करें</button>' +
             '<button class="outline-cyan-btn" type="button" data-bm-flash="' + esc(pid) + '">🃏 फ्लैशकार्ड</button>' +
@@ -405,8 +589,8 @@
         return '<section class="tb-card" id="er-bookmarks-card" data-home-extra aria-label="मेरे बुकमार्क">' +
           '<h2>मेरे बुकमार्क — <span class="num">' + total + '</span> सवाल</h2>' +
           
-          (ids.length > 1 ? '<div style="margin:0 0 6px;"><button class="outline-cyan-btn" type="button" data-bm-flash="">🃏 सभी फ्लैशकार्ड (<span class="num">' + total + '</span>)</button></div>' : '') +
-          rows + '</section>';
+          (ids.length > 1 ? '<div style="margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-bm-all-drill="1">' + erST("सभी Bookmark Practice", "Practice All Bookmarks") + ' (<span class="num">' + Math.min(total, 50) + '</span>)</button><button class="outline-cyan-btn" type="button" data-bm-flash="">🃏 सभी फ्लैशकार्ड (<span class="num">' + total + '</span>)</button></div>' : '') +
+          erSavedToolsHtml("bm", ids.length) + rows + '</section>';
       }
       function dailyQuizHtml() {
         var pick = dailyQuizPick();
