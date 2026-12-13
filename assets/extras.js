@@ -342,8 +342,16 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     });
     else location.reload();
   }
-  setInterval(watch, 1200);
+  /* event-only watcher: dusra tab = storage event;
+     isi tab mein login/logout/backup se pref badle
+     to woh code "er-lang-pref-check" bhejta hai;
+     tab par wapas aane par ek jaanch aur. Koi
+     permanent interval nahi chalta. */
   window.addEventListener("storage", watch);
+  window.addEventListener("er-lang-pref-check", watch);
+  window.addEventListener("focus", watch);
+  document.addEventListener("visibilitychange",
+    function () { if (!document.hidden) watch(); });
   function setLang(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     last = v;

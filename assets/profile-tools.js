@@ -231,6 +231,7 @@
           if (owner) erAcctStashActive(owner);
         } catch (e) {}
         try { erAcctRefreshMemory(); } catch (e) {}
+        try { window.dispatchEvent(new Event("er-lang-pref-check")); } catch (e) {}
         try { closeDropdowns(); } catch (e) {}
         try { renderHome(); } catch (e) {}
         erBackupStatus("प्रगति वापस आ गई ✓");

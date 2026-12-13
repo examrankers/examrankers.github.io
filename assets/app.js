@@ -2238,6 +2238,7 @@
         try { localStorage.setItem("erProfile", JSON.stringify(p)); } catch (e) {}
         erLoggedIn = true;
         erAcctRefreshMemory();
+        try { window.dispatchEvent(new Event("er-lang-pref-check")); } catch (e) {}
         erUpdateAuthUI();
         renderHome();
       }
@@ -2256,6 +2257,7 @@
         try { localStorage.removeItem("erProfile"); } catch (e) {}
         erLoggedIn = false;
         erAcctRefreshMemory();
+        try { window.dispatchEvent(new Event("er-lang-pref-check")); } catch (e) {}
       }
       function erShowLoginError(msg) {
         var el = document.getElementById("er-login-error");
