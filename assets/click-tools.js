@@ -954,6 +954,28 @@
             typeof erChemQuizStop === "function") {
           erChemQuizStop(); return;
         }
+        var physTab = t.closest("[data-phys-tab]");
+        if (physTab && !physTab.disabled &&
+            typeof erPhysState === "function") {
+          erPhysState().tab = physTab.getAttribute("data-phys-tab");
+          erPhysState().quiz = null;
+          erPhysRefresh(); return;
+        }
+        var physStart = t.closest("[data-phys-quiz-start]");
+        if (physStart && !physStart.disabled &&
+            typeof erPhysQuizStart === "function") {
+          erPhysQuizStart(); return;
+        }
+        var physOpt = t.closest("[data-phys-opt]");
+        if (physOpt && !physOpt.disabled &&
+            typeof erPhysQuizAnswer === "function") {
+          erPhysQuizAnswer(physOpt.getAttribute("data-phys-opt")); return;
+        }
+        var physStop = t.closest("[data-phys-quiz-stop]");
+        if (physStop && !physStop.disabled &&
+            typeof erPhysQuizStop === "function") {
+          erPhysQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

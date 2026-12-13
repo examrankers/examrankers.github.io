@@ -2547,6 +2547,144 @@
         erChemState().quiz = null;
         erChemRefresh();
       }
+
+      /* Bhautiki ikayi-yantra kendra (14 Dec 2026): RRB NTPC /
+         SSC GD general science mein SI ikayi, maap yantra aur
+         sthirank seedhe poochhe jate hain (research: kai
+         sources) — 60 maanak tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best erPhysBest mein).
+         Kisi site se copy nahi. English mode mein angrezi
+         naam, Hindi leak nahi. */
+      var ER_PHYS_TABS = [["mech", "यांत्रिकी इकाइयाँ", "Mechanics Units"], ["elec", "विद्युत व प्रकाश", "Electricity & Light"], ["inst", "माप यंत्र", "Measuring Instruments"], ["conv", "स्थिरांक व रूपांतरण", "Constants & Conversions"]];
+      var ER_PHYS = {"mech": [["द्रव्यमान", "Mass", "kilogram (kg)", "kilogram (kg)"], ["तापमान", "Temperature", "kelvin (K)", "kelvin (K)"], ["वेग", "Velocity", "m/s", "m/s"], ["त्वरण", "Acceleration", "m/s²", "m/s²"], ["संवेग", "Momentum", "kg·m/s", "kg·m/s"], ["बल", "Force", "newton (N)", "newton (N)"], ["कार्य / ऊर्जा", "Work / Energy", "joule (J)", "joule (J)"], ["शक्ति", "Power", "watt (W)", "watt (W)"], ["दाब", "Pressure", "pascal (Pa)", "pascal (Pa)"], ["घनत्व", "Density", "kg/m³", "kg/m³"], ["क्षेत्रफल", "Area", "m²", "m²"], ["आयतन", "Volume", "m³", "m³"], ["आवृत्ति", "Frequency", "hertz (Hz)", "hertz (Hz)"], ["समतल कोण", "Plane angle", "radian (rad)", "radian (rad)"], ["घन कोण", "Solid angle", "steradian (sr)", "steradian (sr)"]], "elec": [["विद्युत धारा", "Electric current", "ampere (A)", "ampere (A)"], ["विभवांतर", "Potential difference", "volt (V)", "volt (V)"], ["प्रतिरोध", "Resistance", "ohm (Ω)", "ohm (Ω)"], ["विद्युत आवेश", "Electric charge", "coulomb (C)", "coulomb (C)"], ["धारिता", "Capacitance", "farad (F)", "farad (F)"], ["प्रेरकत्व", "Inductance", "henry (H)", "henry (H)"], ["चुंबकीय फ्लक्स", "Magnetic flux", "weber (Wb)", "weber (Wb)"], ["चुंबकीय क्षेत्र", "Magnetic field", "tesla (T)", "tesla (T)"], ["ज्योति तीव्रता", "Luminous intensity", "candela (cd)", "candela (cd)"], ["ज्योति फ्लक्स", "Luminous flux", "lumen (lm)", "lumen (lm)"], ["प्रदीपन", "Illuminance", "lux (lx)", "lux (lx)"], ["रेडियोसक्रियता", "Radioactivity", "becquerel (Bq)", "becquerel (Bq)"], ["अवशोषित खुराक", "Absorbed dose", "gray (Gy)", "gray (Gy)"], ["तुल्य खुराक", "Equivalent dose", "sievert (Sv)", "sievert (Sv)"], ["उत्प्रेरक सक्रियता", "Catalytic activity", "katal (kat)", "katal (kat)"]], "inst": [["तापमापी (Thermometer)", "Thermometer", "तापमान", "Temperature"], ["बैरोमीटर (Barometer)", "Barometer", "वायुदाब", "Air pressure"], ["अमीटर (Ammeter)", "Ammeter", "विद्युत धारा", "Electric current"], ["वोल्टमीटर (Voltmeter)", "Voltmeter", "विभवांतर", "Potential difference"], ["ओममीटर (Ohmmeter)", "Ohmmeter", "प्रतिरोध", "Resistance"], ["गैल्वेनोमीटर (Galvanometer)", "Galvanometer", "अल्प धारा", "Small current"], ["हाइग्रोमीटर (Hygrometer)", "Hygrometer", "आर्द्रता", "Humidity"], ["सिस्मोग्राफ (Seismograph)", "Seismograph", "भूकंप", "Earthquake"], ["लैक्टोमीटर (Lactometer)", "Lactometer", "दूध की शुद्धता", "Purity of milk"], ["अल्टीमीटर (Altimeter)", "Altimeter", "ऊँचाई", "Altitude"], ["फैदोमीटर (Fathometer)", "Fathometer", "समुद्र की गहराई", "Depth of sea"], ["एनिमोमीटर (Anemometer)", "Anemometer", "हवा की गति", "Wind speed"], ["स्पीडोमीटर (Speedometer)", "Speedometer", "वाहन की गति", "Vehicle speed"], ["ओडोमीटर (Odometer)", "Odometer", "तय दूरी", "Distance covered"], ["स्फिग्मोमैनोमीटर (Sphygmomanometer)", "Sphygmomanometer", "रक्तचाप", "Blood pressure"]], "conv": [["1 इंच (inch)", "1 inch", "2.54 cm", "2.54 cm"], ["1 फुट (foot)", "1 foot", "12 inch", "12 inch"], ["1 मील (mile)", "1 mile", "1.609 km", "1.609 km"], ["1 अश्वशक्ति (hp)", "1 horsepower (hp)", "746 W", "746 W"], ["1 कैलोरी (calorie)", "1 calorie", "4.186 J", "4.186 J"], ["1 किलोवाट-घंटा (kWh)", "1 kilowatt-hour (kWh)", "3.6×10⁶ J", "3.6×10⁶ J"], ["प्रकाश की गति", "Speed of light", "3×10⁸ m/s", "3×10⁸ m/s"], ["ध्वनि की गति (20°C पर)", "Speed of sound (at 20°C)", "343 m/s", "343 m/s"], ["गुरुत्वीय त्वरण (g)", "Acceleration due to gravity (g)", "9.8 m/s²", "9.8 m/s²"], ["1 वायुमंडल (atm)", "1 atmosphere (atm)", "1.013×10⁵ Pa", "1.013×10⁵ Pa"], ["1 प्रकाश-वर्ष", "1 light-year", "9.46×10¹⁵ m", "9.46×10¹⁵ m"], ["1 पारसेक (parsec)", "1 parsec", "3.26 light-years", "3.26 light-years"], ["1 एंगस्ट्रॉम (angstrom)", "1 angstrom", "10⁻¹⁰ m", "10⁻¹⁰ m"], ["1 माइक्रॉन (micron)", "1 micron", "10⁻⁶ m", "10⁻⁶ m"], ["1 टन (tonne)", "1 tonne", "1000 kg", "1000 kg"]]};
+      function erPhysState() {
+        if (!window.__erPhys) window.__erPhys = { tab: "mech", quiz: null };
+        return window.__erPhys;
+      }
+      function erPhysBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erPhysBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erPhysQuizMake(tab) {
+        var list = ER_PHYS[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erPhysQuizHtml() {
+        var st = erPhysState(), qz = st.quiz;
+        if (!qz) {
+          var best = erPhysBest();
+          return '<button type="button" data-phys-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-phys-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "inst"
+          ? erST("यह यंत्र क्या मापता है?", "What does this instrument measure?")
+          : st.tab === "conv"
+          ? erST("सही मान चुनो:", "Choose the correct value:")
+          : erST("इसकी SI इकाई चुनो:", "Choose its SI unit:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-phys-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erPhysHtml() {
+        var st = erPhysState();
+        var tabs = ER_PHYS_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-phys-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_PHYS[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-phys-card" data-home-extra aria-label="' +
+          erST("भौतिकी इकाई व यंत्र केंद्र", "Physics Units & Instruments Centre") + '">' +
+          "<h2>⚛️ " + erST("भौतिकी इकाई व यंत्र केंद्र", "Physics Units & Instruments Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("RRB NTPC और SSC GD की General Science में SI इकाइयाँ, माप यंत्र और स्थिरांक सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "SI units, measuring instruments and constants are asked directly in RRB NTPC and SSC GD General Science — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-phys-quiz" style="margin-top:14px">' +
+          erPhysQuizHtml() + "</div></section>";
+      }
+      function erPhysRefresh() {
+        var card = document.getElementById("er-phys-card");
+        if (card) card.outerHTML = erPhysHtml();
+      }
+      function erPhysQuizStart() {
+        var st = erPhysState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erPhysQuizMake(st.tab) };
+        erPhysRefresh();
+      }
+      function erPhysQuizAnswer(val) {
+        var st = erPhysState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erPhysBest()) {
+            try {
+              localStorage.setItem("erPhysBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erPhysQuizMake(st.tab);
+        erPhysRefresh();
+      }
+      function erPhysQuizStop() {
+        erPhysState().quiz = null;
+        erPhysRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
