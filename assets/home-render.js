@@ -281,7 +281,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           return '<section class="cat-block cat-' + info.cat.cat + '" id="cat-' + info.cat.cat + '">' + info.band +
             '<div class="series-grid">' + info.cards + '</div></section>';
         }).join("");
-        var catPillLabels = { ssc: "SSC", railway: "Railway", yct: "विषयवार", defence: "Defence", banking: "Banking", state: "BPSC", other: "अन्य" };
+        var catPillLabels = { ssc: "SSC", railway: "Railway", yct: "Subject-wise", defence: "Defence", banking: "Banking", state: "BPSC", other: "अन्य" };
         var erPillHtml = '<nav class="er-cat-pills" data-home-extra aria-label="श्रेणी चुनो">' +
           '<button type="button" class="er-cat-pill active" data-cat-filter="all" aria-pressed="true">सभी</button>' +
           catInfos.map(function (info) {
@@ -404,7 +404,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         var erCatDefs = [
           { title: "SSC", exams: "CGL · CHSL · GD Constable · MTS", icon: catIcons.ssc, counts: erCountCat("ssc"), bm: bmCountCat("ssc"), attr: 'data-er-scroll="cat-ssc"' },
           { title: "Railway", exams: "RRB ALP · NTPC · Group D · JE · Technician", icon: catIcons.railway, counts: erCountCat("railway"), bm: bmCountCat("railway"), attr: 'data-er-scroll="cat-railway"' },
-          { title: "विषयवार टेस्ट", exams: "सामान्य विज्ञान · GK · कंप्यूटर · English Tests", icon: catIcons.yct, counts: erCountCat("yct"), bm: bmCountCat("yct"), attr: 'data-er-scroll="cat-yct"' },
+          { title: "Subject-wise Test", exams: "सामान्य विज्ञान · GK · कंप्यूटर · English Tests", icon: catIcons.yct, counts: erCountCat("yct"), bm: bmCountCat("yct"), attr: 'data-er-scroll="cat-yct"' },
           { title: "Defence", exams: "CDS · NDA · AFCAT · Agniveer", icon: catIcons.defence, counts: erCountCat("defence"), bm: bmCountCat("defence"), attr: 'data-er-scroll="cat-defence"' },
           { title: "Banking", exams: "IBPS Clerk · IBPS PO", icon: catIcons.banking, counts: erCountCat("banking"), bm: bmCountCat("banking"), attr: 'data-er-scroll="cat-banking"' },
           { title: "BPSC", exams: "BPSC CCE Prelims", icon: catIcons.state, counts: erCountCat("state"), bm: bmCountCat("state"), attr: 'data-er-scroll="cat-state"' },

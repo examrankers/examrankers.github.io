@@ -210,7 +210,7 @@
           '<span id="er-focus-time" class="num" role="timer" aria-label="बचा हुआ समय" style="font-size:32px;font-weight:700;">' + erFocusFmt(st.remain) + '</span>' +
           '<button class="outline-cyan-btn" type="button" data-focus-min="25">25 मिनट</button>' +
           '<button class="outline-cyan-btn" type="button" data-focus-min="50">50 मिनट</button>' +
-          '<button class="btn btn-primary" type="button" id="er-focus-toggle" data-focus-toggle="1">' + (st.running ? "⏸️ रोकें" : "▶️ शुरू करें") + '</button>' +
+          '<button class="btn btn-primary" type="button" id="er-focus-toggle" data-focus-toggle="1">' + (st.running ? "⏸️ Stop" : "▶️ शुरू करें") + '</button>' +
           '<button class="outline-cyan-btn" type="button" data-focus-reset="1">रीसेट</button></div>' +
           '<p id="er-focus-msg" aria-live="polite" style="margin:8px 0 0;">' + (st.done ? "🎉 समय पूरा! 5 मिनट आराम करो।" : "") + '</p>' +
           '<p id="er-focus-today" style="margin:4px 0 0;color:var(--muted);">' + (today.sessions ? ("आज ध्यान: " + Math.floor(today.sec / 60) + " मिनट · " + today.sessions + " round पूरे") : "") + '</p></section>';
@@ -654,7 +654,7 @@
         var t = document.getElementById("er-focus-time");
         if (t) t.textContent = erFocusFmt(st.remain);
         var b = document.getElementById("er-focus-toggle");
-        if (b) b.textContent = st.running ? "⏸️ रोकें" : (st.done || st.remain < st.total ? "▶️ फिर शुरू करें" : "▶️ शुरू करें");
+        if (b) b.textContent = st.running ? "⏸️ Stop" : (st.done || st.remain < st.total ? "▶️ फिर शुरू करें" : "▶️ शुरू करें");
         var msg = document.getElementById("er-focus-msg");
         if (msg) msg.textContent = st.done ? "🎉 समय पूरा! 5 मिनट आराम करो।" : "";
         var today = erFocusToday();

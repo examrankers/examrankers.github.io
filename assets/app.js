@@ -2689,12 +2689,12 @@
           '<div class="side-group"><p class="side-label">MORE</p>' +
             '<button class="side-item" type="button" id="side-install" data-er-install-side>' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>' +
-            '<span class="er-install-side-label">App Install करो</span>' +
+            '<span class="er-install-side-label">Install App</span>' +
             '<span class="er-install-dot" hidden title="Offline-ready">\u2713</span></button>' +
             '<div class="side-stats">' +
-              '<div class="row"><span>कुल टेस्ट</span><b class="num">' + (CATEGORIES.length || "\u2026") + '</b></div>' +
-              '<div class="row"><span>कुल सवाल</span><b class="num">' + (CATEGORIES.length ? totalQuestions() : "\u2026") + '</b></div>' +
-              '<div class="row"><span>परीक्षाएँ</span><b class="num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</b></div>' +
+              '<div class="row"><span>Total Tests</span><b class="num">' + (CATEGORIES.length || "\u2026") + '</b></div>' +
+              '<div class="row"><span>Total Questions</span><b class="num">' + (CATEGORIES.length ? totalQuestions() : "\u2026") + '</b></div>' +
+              '<div class="row"><span>Exams</span><b class="num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</b></div>' +
               '<div class="side-free">अभी 100% फ्री · Google लॉगिन के बाद टेस्ट</div>' +
             '</div>' +
           '</div>';

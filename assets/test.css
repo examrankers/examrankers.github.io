@@ -1069,3 +1069,20 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 .palette-head>span{min-width:0;overflow-wrap:anywhere}
 .palette-head .pal-close{margin-left:auto;flex:0 0 auto;width:34px;height:34px;min-height:34px;border-radius:9px;font-size:15px;align-items:center;justify-content:center}
 @media (max-width:900px){.palette-head .pal-close{display:inline-flex}}
+
+/* Audit 13 Dec: mobile test screen compact — poora sawal+option
+   ek screen ke paas, lambe bilingual passage mein bhi. */
+@media (max-width:760px){
+  .tb-topbar{min-height:44px!important;padding:4px 10px!important;gap:8px!important}
+  .tb-sections{padding:4px 10px 5px!important}
+  .q-area{padding:8px 12px 96px!important}
+  .q-head-row{gap:5px 8px!important}
+  .q-tools{gap:6px!important;padding-bottom:2px!important}
+  .q-tools .tool-btn,.q-tools .tool-text-btn{min-height:36px!important;padding:5px 9px!important;font-size:12.5px!important}
+  .q-text{font-size:14.5px!important;line-height:1.32!important;margin:2px 0 6px!important}
+  .q-passage-en{font-size:13.5px!important;line-height:1.3!important}
+  .opt-rows{gap:7px!important}
+  .opt-row{padding:8px 10px!important;font-size:14px!important;line-height:1.32!important}
+  .player-footer{padding:7px 10px!important;gap:8px!important}
+  .player-footer .btn{min-height:40px!important}
+}
