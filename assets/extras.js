@@ -1229,7 +1229,23 @@ queue();})();
     ".er-qotd-next{background:#f59e0b;color:#1c1207;border:0;border-radius:999px;" +
     "padding:10px 20px;cursor:pointer;font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
     ".er-qotd-next:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
-    ".er-qotd-score{font:800 20px/1.5 system-ui,sans-serif;margin:6px 0}");
+    ".er-qotd-score{font:800 20px/1.5 system-ui,sans-serif;margin:6px 0}" +
+    ".er-qotd-week-btn{background:transparent;color:#fff;border:2px solid " +
+    "rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;cursor:pointer;" +
+    "font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-week-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-week{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}" +
+    ".er-qotd-week-head{font:800 16px/1.4 system-ui,sans-serif;margin-bottom:8px}" +
+    ".er-qotd-week-info{font:600 14px/1.6 system-ui,sans-serif;opacity:.92;margin:0 0 12px}" +
+    ".er-qotd-pal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}" +
+    ".er-qotd-pal button{width:44px;height:44px;border-radius:12px;cursor:pointer;" +
+    "background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.35);" +
+    "font:800 15px/1 system-ui,sans-serif}" +
+    ".er-qotd-pal button.is-done{background:#f59e0b;color:#1c1207;border-color:#f59e0b}" +
+    ".er-qotd-pal button.is-cur{outline:3px solid #fff;outline-offset:2px}" +
+    ".er-qotd-pal button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-aopt.is-picked{background:#f59e0b;color:#1c1207;border-color:#fbbf24}" +
+    ".er-qotd-week-warn{margin-top:10px;font:700 14px/1.5 system-ui,sans-serif;color:#fbbf24}");
 
   /* Pichhle 14 din ka sangrah (13 Dec 2026): roz ke sawaal
      tareekh se bante hain, isliye pichhle dinon ke sawaal bina
@@ -1244,6 +1260,247 @@ queue();})();
      Jawaab alag save hota hai — streak/archive par koi asar nahi.
      Hindi mode Devanagari, English mode poora English. */
   var drillOpen = false;
+
+  /* Saptahik Quiz / Weekly Quiz (13 Dec 2026): pichhle 7 din ke
+     aaj-ke-sawaal ek saath, pariksha wale dhang se — jawab badla
+     ja sakta hai, sahi-galat sirf jama (submit) karne ke baad
+     dikhta hai, phir poori samiksha hal ke saath. Jawaab alag
+     save hota hai — streak/archive/drill par koi asar nahi.
+     Hindi mode Devanagari, English mode poora English. */
+  var weekOpen = false;
+  var weekConfirm = false;
+  function weekLoad() {
+    try { return JSON.parse(localStorage.getItem("erQotdWeek") || "null") || {}; }
+    catch (e) { return {}; }
+  }
+  function weekSave(s) {
+    try { localStorage.setItem("erQotdWeek", JSON.stringify(s)); } catch (e) {}
+  }
+  function weekItems(day) {
+    var out = [];
+    for (var k = 7; k >= 1; k--) {
+      var d = shiftDay(day, -k);
+      out.push([d, pick(d)]);
+    }
+    return out;
+  }
+  function renderWeek(card, lang, day) {
+    var panel = document.createElement("div");
+    panel.className = "er-qotd-week";
+    var items = weekItems(day), total = items.length;
+    var st = weekLoad();
+    if (st.end !== day) st = { end: day, best: (st.best && st.best.end === day) ? st.best : null };
+    var head = document.createElement("div");
+    head.className = "er-qotd-week-head";
+    head.textContent = lang === "en" ?
+      "🏆 Weekly quiz — past 7 days" : "🏆 साप्ताहिक क्विज़ — पिछले 7 दिन";
+    panel.appendChild(head);
+    function footBtn(text, cls, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.textContent = text;
+      b.addEventListener("click", fn);
+      return b;
+    }
+    if (!Array.isArray(st.answers)) {
+      var info = document.createElement("p");
+      info.className = "er-qotd-week-info";
+      info.textContent = (lang === "en" ?
+        total + " questions (" + fmtDay(items[0][0], lang) + " – " +
+          fmtDay(items[total - 1][0], lang) + "). Exam style: you can " +
+          "change answers, and the result with explanations comes " +
+          "after you submit." :
+        total + " सवाल (" + fmtDay(items[0][0], lang) + " – " +
+          fmtDay(items[total - 1][0], lang) + ")। परीक्षा वाला ढंग: " +
+          "जवाब बदला जा सकता है, परिणाम और हल जमा करने के बाद दिखेंगे।") +
+        (st.best ? (lang === "en" ?
+          " Best so far: " + st.best.score + "/" + total + "." :
+          " अब तक का सबसे अच्छा: " + total + " में से " + st.best.score + "।") : "");
+      panel.appendChild(info);
+      var foot0 = document.createElement("div");
+      foot0.className = "er-qotd-drill-foot";
+      foot0.appendChild(footBtn(lang === "en" ? "▶ Start weekly quiz" :
+        "▶ साप्ताहिक क्विज़ शुरू करें", "er-qotd-next", function () {
+        weekConfirm = false;
+        weekSave({ end: day, answers: [null, null, null, null, null, null, null],
+          idx: 0, submitted: false, best: st.best || null });
+        render(card);
+      }));
+      panel.appendChild(foot0);
+      card.appendChild(panel);
+      return;
+    }
+    var right = 0, wrong = 0, blank = 0;
+    items.forEach(function (pair, k) {
+      var a = st.answers[k];
+      if (typeof a !== "number") blank++;
+      else if (a === pair[1][6]) right++;
+      else wrong++;
+    });
+    if (st.submitted) {
+      var score = document.createElement("div");
+      score.className = "er-qotd-score";
+      score.textContent = lang === "en" ?
+        "Score: " + right + "/" + total + " (" +
+          Math.round(right / total * 100) + "%)" :
+        "स्कोर: " + total + " में से " + right + " सही (" +
+          Math.round(right / total * 100) + "%)";
+      panel.appendChild(score);
+      var sum = document.createElement("p");
+      sum.className = "er-qotd-week-info";
+      sum.textContent = lang === "en" ?
+        "Correct " + right + " · Wrong " + wrong + " · Left " + blank +
+          (st.best ? " · Best " + st.best.score + "/" + total : "") :
+        "सही " + right + " · गलत " + wrong + " · छोड़े " + blank +
+          (st.best ? " · सबसे अच्छा " + total + " में से " + st.best.score : "");
+      panel.appendChild(sum);
+      items.forEach(function (pair, k) {
+        var d = pair[0], q = pair[1], choice = st.answers[k];
+        var box = document.createElement("div");
+        box.className = "er-qotd-arch-item";
+        box.setAttribute("data-day", d);
+        var meta = document.createElement("div");
+        meta.className = "er-qotd-arch-meta";
+        meta.textContent = (k + 1) + ". " + fmtDay(d, lang) + " · " +
+          (lang === "en" ? q[1] : q[0]);
+        box.appendChild(meta);
+        var qp = document.createElement("p");
+        qp.className = "er-qotd-arch-q";
+        qp.textContent = lang === "en" ? q[3] : q[2];
+        box.appendChild(qp);
+        var opts = document.createElement("div");
+        opts.className = "er-qotd-arch-opts";
+        (lang === "en" ? q[5] : q[4]).forEach(function (text, i) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "er-qotd-aopt"; b.disabled = true;
+          b.textContent = "ABCD".charAt(i) + ". " + text;
+          if (i === q[6]) b.classList.add("is-right");
+          else if (i === choice) b.classList.add("is-wrong");
+          opts.appendChild(b);
+        });
+        box.appendChild(opts);
+        var note = document.createElement("div");
+        note.className = "er-qotd-arch-note";
+        note.textContent = (typeof choice !== "number" ?
+          (lang === "en" ? "⏭ Left unanswered. " : "⏭ छोड़ा गया। ") :
+          choice === q[6] ?
+            (lang === "en" ? "✅ Correct! " : "✅ सही जवाब! ") :
+            (lang === "en" ? "❌ Not quite. " : "❌ गलत जवाब। ")) +
+          (lang === "en" ? q[8] : q[7]);
+        box.appendChild(note);
+        panel.appendChild(box);
+      });
+      var footR = document.createElement("div");
+      footR.className = "er-qotd-drill-foot";
+      footR.appendChild(footBtn(lang === "en" ? "↺ Retake weekly quiz" :
+        "↺ फिर से साप्ताहिक क्विज़", "er-qotd-next", function () {
+        weekConfirm = false;
+        weekSave({ end: day, answers: [null, null, null, null, null, null, null],
+          idx: 0, submitted: false, best: st.best || null });
+        render(card);
+      }));
+      panel.appendChild(footR);
+      card.appendChild(panel);
+      return;
+    }
+    var idx = Math.min(Math.max(st.idx || 0, 0), total - 1);
+    var prog = document.createElement("div");
+    prog.className = "er-qotd-prog";
+    var bar = document.createElement("i");
+    bar.style.width = Math.round(((total - blank) / total) * 100) + "%";
+    prog.appendChild(bar);
+    panel.appendChild(prog);
+    var pal = document.createElement("div");
+    pal.className = "er-qotd-pal";
+    items.forEach(function (pair, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = String(k + 1);
+      b.setAttribute("aria-label", (lang === "en" ? "Question " : "सवाल ") + (k + 1));
+      if (typeof st.answers[k] === "number") b.classList.add("is-done");
+      if (k === idx) b.classList.add("is-cur");
+      b.addEventListener("click", function () {
+        var cur = weekLoad(); cur.idx = k; weekConfirm = false;
+        weekSave(cur); render(card);
+      });
+      pal.appendChild(b);
+    });
+    panel.appendChild(pal);
+    var pair = items[idx], q = pair[1], choice = st.answers[idx];
+    var meta2 = document.createElement("div");
+    meta2.className = "er-qotd-drill-meta";
+    meta2.textContent = (lang === "en" ?
+      "Question " + (idx + 1) + " of " + total : "सवाल " + (idx + 1) + " / " + total) +
+      " · " + fmtDay(pair[0], lang) + " · " + (lang === "en" ? q[1] : q[0]) +
+      (lang === "en" ? " · Answered " + (total - blank) + "/" + total :
+        " · जवाब दिए " + (total - blank) + "/" + total);
+    panel.appendChild(meta2);
+    var qp2 = document.createElement("p");
+    qp2.className = "er-qotd-drill-q";
+    qp2.textContent = lang === "en" ? q[3] : q[2];
+    panel.appendChild(qp2);
+    var opts2 = document.createElement("div");
+    opts2.className = "er-qotd-arch-opts";
+    (lang === "en" ? q[5] : q[4]).forEach(function (text, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "er-qotd-aopt";
+      if (choice === i) b.classList.add("is-picked");
+      b.setAttribute("aria-pressed", choice === i ? "true" : "false");
+      b.textContent = "ABCD".charAt(i) + ". " + text;
+      b.addEventListener("click", function () {
+        var cur = weekLoad();
+        if (!Array.isArray(cur.answers) || cur.submitted) return;
+        cur.answers[idx] = i; weekConfirm = false;
+        weekSave(cur); render(card);
+      });
+      opts2.appendChild(b);
+    });
+    panel.appendChild(opts2);
+    if (weekConfirm && blank > 0) {
+      var warn = document.createElement("div");
+      warn.className = "er-qotd-week-warn";
+      warn.setAttribute("aria-live", "polite");
+      warn.textContent = lang === "en" ?
+        blank + (blank === 1 ? " question is" : " questions are") +
+          " still left — press Submit again to finish anyway." :
+        blank + " सवाल बचे हैं — फिर भी पूरा करना हो तो जमा करें फिर दबाएँ।";
+      panel.appendChild(warn);
+    }
+    var foot = document.createElement("div");
+    foot.className = "er-qotd-drill-foot";
+    if (idx > 0) foot.appendChild(footBtn(lang === "en" ? "← Previous" :
+      "← पिछला सवाल", "er-qotd-arch-btn", function () {
+      var cur = weekLoad(); cur.idx = idx - 1; weekConfirm = false;
+      weekSave(cur); render(card);
+    }));
+    if (idx < total - 1) foot.appendChild(footBtn(lang === "en" ?
+      "Next question →" : "अगला सवाल →", "er-qotd-next", function () {
+      var cur = weekLoad(); cur.idx = idx + 1; weekConfirm = false;
+      weekSave(cur); render(card);
+    }));
+    foot.appendChild(footBtn(lang === "en" ? "✓ Submit" : "✓ जमा करें",
+      "er-qotd-next", function () {
+      var cur = weekLoad();
+      var left = cur.answers.filter(function (a) {
+        return typeof a !== "number";
+      }).length;
+      if (left > 0 && !weekConfirm) {
+        weekConfirm = true; render(card); return;
+      }
+      weekConfirm = false;
+      cur.submitted = true;
+      var sc = 0;
+      items.forEach(function (p2, k) {
+        if (cur.answers[k] === p2[1][6]) sc++;
+      });
+      if (!cur.best || sc > cur.best.score)
+        cur.best = { end: day, score: sc };
+      weekSave(cur); render(card);
+      if (window.erAnnounce) window.erAnnounce(lang === "en" ?
+        "Weekly quiz submitted. Score " + sc + " of " + total :
+        "साप्ताहिक क्विज़ जमा हो गया। स्कोर " + total + " में से " + sc);
+    }));
+    panel.appendChild(foot);
+    card.appendChild(panel);
+  }
   function drillLoad() {
     try { return JSON.parse(localStorage.getItem("erQotdDrill") || "null") || {}; }
     catch (e) { return {}; }
@@ -1600,7 +1857,7 @@ queue();})();
       (lang === "en" ? "🗂 Past questions" : "🗂 पिछले सवाल");
     archBtn.addEventListener("click", function () {
       archiveOpen = !archiveOpen;
-      if (archiveOpen) drillOpen = false;
+      if (archiveOpen) { drillOpen = false; weekOpen = false; }
       render(card);
     });
     var drillBtn = document.createElement("button");
@@ -1611,13 +1868,26 @@ queue();})();
       (lang === "en" ? "🎯 Subject practice" : "🎯 विषय अभ्यास");
     drillBtn.addEventListener("click", function () {
       drillOpen = !drillOpen;
-      if (drillOpen) archiveOpen = false;
+      if (drillOpen) { archiveOpen = false; weekOpen = false; }
       render(card);
     });
+    var weekBtn = document.createElement("button");
+    weekBtn.type = "button"; weekBtn.className = "er-qotd-week-btn";
+    weekBtn.setAttribute("aria-expanded", weekOpen ? "true" : "false");
+    weekBtn.textContent = weekOpen ?
+      (lang === "en" ? "🏆 Hide weekly quiz" : "🏆 साप्ताहिक क्विज़ छिपाएँ") :
+      (lang === "en" ? "🏆 Weekly quiz" : "🏆 साप्ताहिक क्विज़");
+    weekBtn.addEventListener("click", function () {
+      weekOpen = !weekOpen;
+      if (weekOpen) { archiveOpen = false; drillOpen = false; }
+      render(card);
+    });
+    foot.appendChild(weekBtn);
     foot.appendChild(drillBtn);
     foot.appendChild(archBtn);
     foot.appendChild(share);
     card.appendChild(foot);
+    if (weekOpen) renderWeek(card, lang, day);
     if (drillOpen) renderDrill(card, lang);
     if (archiveOpen) renderArchive(card, lang, day);
   }
