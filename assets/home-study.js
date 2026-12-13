@@ -6432,6 +6432,141 @@
         erRailState().quiz = null;
         erRailRefresh();
       }
+      /* Banking kendra (14 Dec 2026): IBPS PO / Clerk
+         aur SSC mein RBI, bank mukhyalaya,
+         shabdawali aur banking itihaas ke
+         sawal seedhe aate hain (research: kai
+         sources) — 60 tathya 4 samoohon mein
+         + chhipaakar abhyaas (streak, best
+         erBankBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_BANK_TABS = [["rbi", "RBI व नियामक", "RBI & Regulators"], ["hq", "बैंक मुख्यालय", "Bank Headquarters"], ["term", "शब्दावली", "Key Terms"], ["hist", "इतिहास व पहले", "History & Firsts"]];
+      var ER_BANK = {"rbi": [["RBI स्थापना", "RBI founded", "1 अप्रैल 1935, RBI Act 1934 के तहत", "1 April 1935, under the RBI Act 1934"], ["RBI राष्ट्रीयकरण", "RBI nationalised", "1 जनवरी 1949 को राष्ट्रीयकृत", "Nationalised on 1 January 1949"], ["RBI मुख्यालय", "RBI headquarters", "मुंबई में है", "Located in Mumbai"], ["पहले RBI Governor", "First RBI Governor", "Sir Osborne Smith (1935)", "Sir Osborne Smith (1935)"], ["पहले भारतीय RBI Governor", "First Indian RBI Governor", "C. D. Deshmukh (1943)", "C. D. Deshmukh (1943)"], ["नोट जारी करना", "Issuing currency notes", "₹1 छोड़कर सभी नोट RBI जारी करता है", "RBI issues all notes except the ₹1 note"], ["₹1 नोट व सिक्के", "₹1 note and coins", "वित्त मंत्रालय जारी करता है", "Issued by the Finance Ministry"], ["Monetary Policy", "Monetary Policy", "MPC तय करती है, लक्ष्य CPI मुद्रास्फीति", "Decided by the MPC, targeting CPI inflation"], ["NABARD", "NABARD", "1982, मुख्यालय मुंबई, कृषि व ग्रामीण विकास", "1982, headquarters Mumbai, for agriculture and rural development"], ["SIDBI", "SIDBI", "1990, मुख्यालय लखनऊ, लघु उद्योग हेतु", "1990, headquarters Lucknow, for small industries"], ["EXIM Bank", "EXIM Bank", "1982, मुख्यालय मुंबई, निर्यात-आयात हेतु", "1982, headquarters Mumbai, for export-import finance"], ["NHB", "NHB", "1988, मुख्यालय नई दिल्ली, आवास वित्त हेतु", "1988, headquarters New Delhi, for housing finance"], ["SEBI", "SEBI", "मुख्यालय मुंबई, share bazaar का नियामक", "Headquarters Mumbai, regulator of the stock market"], ["IRDAI", "IRDAI", "मुख्यालय हैदराबाद, बीमा क्षेत्र का नियामक", "Headquarters Hyderabad, regulator of insurance"], ["DICGC", "DICGC", "जमा बीमा ₹5 लाख तक प्रति जमाकर्ता", "Deposit insurance up to ₹5 lakh per depositor"]], "hq": [["State Bank of India (SBI)", "State Bank of India (SBI)", "मुख्यालय मुंबई, सबसे बड़ा बैंक", "Headquarters Mumbai, the largest bank"], ["Punjab National Bank (PNB)", "Punjab National Bank (PNB)", "मुख्यालय नई दिल्ली, स्थापना 1894", "Headquarters New Delhi, founded 1894"], ["Bank of Baroda", "Bank of Baroda", "मुख्यालय वडोदरा, स्थापना 1908", "Headquarters Vadodara, founded 1908"], ["Canara Bank", "Canara Bank", "मुख्यालय बेंगलुरु, स्थापना 1906", "Headquarters Bengaluru, founded 1906"], ["Union Bank of India", "Union Bank of India", "मुख्यालय मुंबई, स्थापना 1919", "Headquarters Mumbai, founded 1919"], ["Bank of India", "Bank of India", "मुख्यालय मुंबई, स्थापना 1906 में हुई", "Headquarters Mumbai, founded in 1906"], ["Indian Bank", "Indian Bank", "मुख्यालय चेन्नई, स्थापना 1907", "Headquarters Chennai, founded 1907"], ["Central Bank of India", "Central Bank of India", "मुख्यालय मुंबई, स्थापना 1911", "Headquarters Mumbai, founded 1911"], ["Indian Overseas Bank", "Indian Overseas Bank", "मुख्यालय चेन्नई, स्थापना 1937", "Headquarters Chennai, founded 1937"], ["UCO Bank", "UCO Bank", "मुख्यालय कोलकाता, स्थापना 1943", "Headquarters Kolkata, founded 1943"], ["Bank of Maharashtra", "Bank of Maharashtra", "मुख्यालय पुणे, स्थापना 1935", "Headquarters Pune, founded 1935"], ["Punjab & Sind Bank", "Punjab & Sind Bank", "मुख्यालय नई दिल्ली, स्थापना 1908", "Headquarters New Delhi, founded 1908"], ["HDFC Bank", "HDFC Bank", "मुख्यालय मुंबई, सबसे बड़ा निजी बैंक", "Headquarters Mumbai, the largest private bank"], ["ICICI Bank", "ICICI Bank", "मुख्यालय मुंबई, स्थापना 1994", "Headquarters Mumbai, founded 1994"], ["Axis Bank", "Axis Bank", "मुख्यालय मुंबई, स्थापना 1993", "Headquarters Mumbai, founded 1993"]], "term": [["Repo Rate", "Repo Rate", "RBI बैंकों को जिस दर पर ऋण देता है", "Rate at which RBI lends to banks"], ["Reverse Repo Rate", "Reverse Repo Rate", "बैंक RBI के पास धन जिस दर पर रखते हैं", "Rate at which banks park funds with RBI"], ["CRR", "CRR", "Cash Reserve Ratio, RBI के पास नकद आरक्षित", "Cash Reserve Ratio, cash kept with RBI"], ["SLR", "SLR", "Statutory Liquidity Ratio, तरल संपत्ति का अनुपात", "Statutory Liquidity Ratio, liquid assets ratio"], ["NEFT", "NEFT", "National Electronic Funds Transfer", "National Electronic Funds Transfer system"], ["RTGS", "RTGS", "Real Time Gross Settlement, बड़ी रकम हेतु", "Real Time Gross Settlement, for large amounts"], ["IMPS", "IMPS", "Immediate Payment Service, तुरंत भुगतान", "Immediate Payment Service, instant transfer"], ["UPI", "UPI", "2016 में NPCI ने शुरू किया", "Launched by NPCI in 2016"], ["IFSC", "IFSC", "11 अंकों का bank-branch code", "11-character bank branch code"], ["MICR", "MICR", "cheque पर छपा 9 अंकों का code", "9-digit code printed on cheques"], ["NPA", "NPA", "90 दिन से अधिक overdue ऋण", "Loan overdue for more than 90 days"], ["KYC", "KYC", "Know Your Customer, पहचान सत्यापन", "Know Your Customer, identity verification"], ["ATM", "ATM", "Automated Teller Machine", "Automated Teller Machine for cash"], ["Cheque validity", "Cheque validity", "जारी होने से 3 महीने तक मान्य", "Valid for 3 months from issue"], ["Jan Dhan खाता", "Jan Dhan account", "शून्य शेष पर खुलने वाला खाता, 2014 से", "Zero-balance account, since 2014"]], "hist": [["भारत का पहला bank", "India's first bank", "Bank of Hindustan, 1770, कोलकाता", "Bank of Hindustan, 1770, Kolkata"], ["Bank of Calcutta", "Bank of Calcutta", "1806 में बना, SBI का पूर्वज", "Founded 1806, ancestor of SBI"], ["Imperial Bank", "Imperial Bank", "1921 में बना, 1955 में SBI बना", "Formed 1921, became SBI in 1955"], ["SBI गठन", "SBI formed", "1 जुलाई 1955 को गठन हुआ", "Formed on 1 July 1955"], ["पहला राष्ट्रीयकरण", "First nationalisation", "19 जुलाई 1969, 14 बैंक राष्ट्रीयकृत", "19 July 1969, 14 banks nationalised"], ["दूसरा राष्ट्रीयकरण", "Second nationalisation", "15 अप्रैल 1980, 6 बैंक राष्ट्रीयकृत", "15 April 1980, 6 banks nationalised"], ["क्षेत्रीय ग्रामीण Bank", "Regional Rural Banks", "1975 में शुरू हुए, ग्रामीण ऋण हेतु", "Started in 1975, for rural credit"], ["पहला ATM", "First ATM in India", "1987, HSBC, मुंबई में लगा", "1987, HSBC, installed in Mumbai"], ["Narasimham Committee", "Narasimham Committee", "1991, banking सुधारों की सिफारिश", "1991, recommended banking reforms"], ["Bharatiya Mahila Bank", "Bharatiya Mahila Bank", "2013 में बना, 2017 में SBI में मिला", "Founded 2013, merged into SBI in 2017"], ["SBI सहयोगी विलय", "SBI associate merger", "2017 में 5 सहयोगी bank SBI में मिले", "5 associate banks merged into SBI in 2017"], ["बड़ा विलय 2020", "Mega merger 2020", "1 अप्रैल 2020 से 12 सरकारी bank रह गए", "12 public sector banks remained from 1 April 2020"], ["Payment Banks", "Payment Banks", "2015 में license मिले, ऋण नहीं दे सकते", "Licensed in 2015, cannot give loans"], ["Small Finance Banks", "Small Finance Banks", "छोटे ग्राहकों हेतु, 2015 से license", "For small customers, licensed since 2015"], ["NPCI", "NPCI", "2008 में बना, UPI व RuPay चलाता है", "Formed 2008, runs UPI and RuPay"]]};
+      function erBankState() {
+        if (!window.__erBank) window.__erBank = { tab: "rbi", quiz: null };
+        return window.__erBank;
+      }
+      function erBankBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erBankBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erBankQuizMake(tab) {
+        var list = ER_BANK[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erBankQuizHtml() {
+        var st = erBankState(), qz = st.quiz;
+        if (!qz) {
+          var best = erBankBest();
+          return '<button type="button" data-bank-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-bank-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-bank-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erBankHtml() {
+        var st = erBankState();
+        var tabs = ER_BANK_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-bank-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_BANK[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-bank-card" data-home-extra aria-label="' +
+          erST("🏦 बैंकिंग केंद्र", "Banking Centre") + '">' +
+          "<h2>" + erST("🏦 बैंकिंग केंद्र", "Banking Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("IBPS PO, Clerk और SSC में RBI, बैंक मुख्यालय और banking शब्दावली के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "RBI, bank headquarters and banking terms are asked directly in IBPS PO, Clerk and SSC — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-bank-quiz" style="margin-top:14px">' +
+          erBankQuizHtml() + "</div></section>";
+      }
+      function erBankRefresh() {
+        var card = document.getElementById("er-bank-card");
+        if (card) card.outerHTML = erBankHtml();
+      }
+      function erBankQuizStart() {
+        var st = erBankState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erBankQuizMake(st.tab) };
+        erBankRefresh();
+      }
+      function erBankQuizAnswer(val) {
+        var st = erBankState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erBankBest()) {
+            try {
+              localStorage.setItem("erBankBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erBankQuizMake(st.tab);
+        erBankRefresh();
+      }
+      function erBankQuizStop() {
+        erBankState().quiz = null;
+        erBankRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7212,7 +7347,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card"];
       window.__erKendraOpen = window.__erKendraOpen || {};
       function erKendraApply(card) {
         if (!card || ER_KENDRA_IDS.indexOf(card.id) < 0) return;
