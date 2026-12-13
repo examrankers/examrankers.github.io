@@ -4283,7 +4283,7 @@
         }
         var solSecProgHtml = "";
         if (_solSecs.length > 1) {
-          solSecProgHtml = '<div class="sec-prog-head">SECTIONS — परिणाम</div><div class="sec-prog">' + _solSecs.map(function (sec, k) {
+          solSecProgHtml = '<div class="sec-prog-head">SECTIONS — Result</div><div class="sec-prog">' + _solSecs.map(function (sec, k) {
             var c = solSecCounts(sec);
             return '<button class="sec-prog-row' + (k === _solCur ? ' is-current' : '') + '" type="button" data-sol-sec="' + k + '">' +
               '<b>' + esc(sec.name) + '</b><span>सही <span class="num">' + c.correct + '/' + c.total + '</span> · गलत <span class="num">' + c.wrong + '</span> · छूटे <span class="num">' + c.skipped + '</span></span></button>';

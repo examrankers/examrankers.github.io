@@ -564,10 +564,10 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     var t = e.target;
     if (!t || !t.closest) return;
     var b = t.closest("#btn-mark,#btn-mark-next,#btn-bookmark," +
-      "#btn-clear,#btn-night,[data-night]");
+      "#btn-clear,#btn-night");
     if (!b) return;
     queue.push(["click", {
-      id: b.id || "data-night",
+      id: b.id || "btn-night",
       on: b.classList.contains("is-on"),
       answered: !!document.querySelector('[data-opt][aria-pressed="true"]')
     }]);

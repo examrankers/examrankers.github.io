@@ -2060,9 +2060,9 @@
       function erStudyHtml(groups) {
         var live = groups.filter(function (g) { return g[2] && g[2].trim(); });
         if (!live.length) return "";
-        return '<section class="er-study" id="er-my-study" data-home-extra aria-label="मेरी पढ़ाई">' +
-          '<div class="er-sec-head"><h2>मेरी पढ़ाई</h2></div>' +
-          '<nav class="er-study-jumps" aria-label="मेरी पढ़ाई के भाग">' +
+        return '<section class="er-study" id="er-my-study" data-home-extra aria-label="My Study">' +
+          '<div class="er-sec-head"><h2>My Study</h2></div>' +
+          '<nav class="er-study-jumps" aria-label="My Study">' +
           live.map(function (g) {
             return '<button class="er-study-jump" type="button" data-er-study-jump="' + g[0] + '">' + g[1] + "</button>";
           }).join("") + "</nav>" +
@@ -3205,7 +3205,7 @@
         var pp = document.querySelector(".player-page");
         if (pp) pp.setAttribute("data-night", v ? "1" : "0");
         var b = document.getElementById("btn-night");
-        if (b) { b.classList.toggle("is-on", !!v); b.textContent = v ? "\u2600\uFE0F दिन मोड" : "\uD83C\uDF19 रात मोड"; }
+        if (b) { b.classList.toggle("is-on", !!v); b.textContent = v ? "\u2600\uFE0F Day Mode" : "\uD83C\uDF19 Night Mode"; }
       }
 
       function bmKey(t, i) {

@@ -457,7 +457,7 @@
         }
         var secProgHtml = "";
         if (_secs.length > 1) {
-          secProgHtml = '<div class="sec-prog-head">SECTIONS — प्रगति</div><div class="sec-prog">' + _secs.map(function (sec, k) {
+          secProgHtml = '<div class="sec-prog-head">SECTIONS — Progress</div><div class="sec-prog">' + _secs.map(function (sec, k) {
             var c = secProgCounts(sec);
             return '<button class="sec-prog-row' + (k === _curSec ? ' is-current' : '') + '" type="button" data-sec-jump="' + k + '">' +
               '<b>' + esc(sec.name) + '</b><span>Answered <span class="num">' + c.answered + '/' + c.total + '</span> · Not visited <span class="num">' + c.notVisited + '</span></span></button>';
@@ -545,17 +545,17 @@
               '<span class="q-tools">' +
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-pause" type="button">' + TB_ICONS.pause + 'Pause</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.marked[i] ? ' is-on' : '') + '" id="btn-mark" type="button">' + TB_ICONS.flag + (s.marked[i] ? 'Marked for Review' : 'Mark for Review') + '</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn' + (_bkOn ? ' is-on' : '') + '" id="btn-bookmark" type="button">' + TB_ICONS.bookmark + (_bkOn ? 'बुकमार्क ✓' : 'बुकमार्क') + '</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn' + (roughHas(s, i) ? ' is-on' : '') + '" id="btn-rough" type="button" aria-expanded="' + (!!s.roughOpen) + '" title="इस सवाल के लिए रफ काम — लिखें या बनाएँ">✏️ रफ काम' + (roughHas(s, i) ? ' ✓' : '') + '</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.calcOpen ? ' is-on' : '') + '" id="btn-calc" type="button" aria-expanded="' + (!!s.calcOpen) + '" title="अभ्यास के लिए कैलकुलेटर">🧮 कैलकुलेटर</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' is-on' : '') + '" id="btn-highlight" type="button" title="Select करके दबाएँ — highlight होगा।">🖍️ हाईलाइट' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' ✓' + s.hl[i].length : '') + '</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak" type="button" aria-pressed="false" title="सवाल, विकल्प और हल आवाज़ में सुनें">🔊 पूरा सुनो</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak-pause" type="button" aria-pressed="false" title="सुनना रोकें या जारी करें" hidden>⏸️ रोकें</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (_bkOn ? ' is-on' : '') + '" id="btn-bookmark" type="button">' + TB_ICONS.bookmark + (_bkOn ? 'Bookmark ✓' : 'Bookmark') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (roughHas(s, i) ? ' is-on' : '') + '" id="btn-rough" type="button" aria-expanded="' + (!!s.roughOpen) + '" title="इस सवाल के लिए रफ काम — लिखें या बनाएँ">✏️ Rough Work' + (roughHas(s, i) ? ' ✓' : '') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.calcOpen ? ' is-on' : '') + '" id="btn-calc" type="button" aria-expanded="' + (!!s.calcOpen) + '" title="अभ्यास के लिए कैलकुलेटर">🧮 Calculator</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' is-on' : '') + '" id="btn-highlight" type="button" title="Select करके दबाएँ — highlight होगा।">🖍️ Highlight' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' ✓' + s.hl[i].length : '') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak" type="button" aria-pressed="false" title="सवाल, विकल्प और हल आवाज़ में सुनें">🔊 Listen</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak-pause" type="button" aria-pressed="false" title="सुनना रोकें या जारी करें" hidden>⏸️ Stop</button>') +
                 '<button class="tool-btn" id="btn-mark-next" type="button">Mark for Review &amp; Next</button>' +
                 '<button class="tool-text-btn" id="btn-clear" type="button">' + TB_ICONS.cross + 'Clear Response</button>' +
                 (s.mode === "hall" ? '' : '<button class="tool-btn font-btn" id="btn-font-dec" type="button" title="अक्षर छोटा करें" aria-label="अक्षर छोटा करें">A-</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-btn font-btn" id="btn-font-inc" type="button" title="अक्षर बड़ा करें" aria-label="अक्षर बड़ा करें">A+</button>') +
-                (s.mode === "hall" ? '' : '<button class="tool-btn' + (nightGet() ? ' is-on' : '') + '" id="btn-night" type="button" title="रात मोड — कम रोशनी में आँखों को आराम" aria-label="रात मोड चालू या बंद करें">' + (nightGet() ? '☀️ दिन मोड' : '🌙 रात मोड') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (nightGet() ? ' is-on' : '') + '" id="btn-night" type="button" title="रात मोड — कम रोशनी में आँखों को आराम" aria-label="रात मोड चालू या बंद करें">' + (nightGet() ? '☀️ Day Mode' : '🌙 Night Mode') + '</button>') +
                 (s.mode === "hall" ? '' : '<button class="tool-text-btn" id="btn-report-test" type="button">' + TB_ICONS.flag + ((s.reports && s.reports[i]) ? 'Reported' : 'Report') + '</button>') +
               '</span>' +
             '</div>' +
@@ -564,7 +564,7 @@
 
             bodyHtml + (s.mode === "hall" ? '' : confPillsHtml(s, i, practiceLocked)) + fbHtml +
             (s.roughOpen ? roughBoxHtml(s, i) : '') +
-            (s.calcOpen ? '<div class="calc-box" id="calc-box"><label>🧮 कैलकुलेटर (अभ्यास के लिए)</label>' +
+            (s.calcOpen ? '<div class="calc-box" id="calc-box"><label>🧮 Calculator (अभ्यास के लिए)</label>' +
               '<div class="calc-disp" id="calc-disp" aria-live="polite">' + esc(s.calcDisp || "0") + '</div>' +
               '<div class="calc-grid">' +
               ["C","⌫","%","/","7","8","9","*","4","5","6","-","1","2","3","+","+/-","0",".","="].map(function (k) {
@@ -603,7 +603,7 @@
             '<button class="foot-btn foot-prev" id="btn-prev" type="button"' + (i === 0 ? " disabled" : "") + '>Previous</button>' +
             '<button class="foot-btn foot-next" id="btn-next" type="button">Save &amp; Next</button>' +
             '<span class="footer-time">Total Time Left: <b class="num" id="footer-time-val">' + fmtClock(s.timeLeft) + '</b></span>' +
-            '<button class="foot-btn foot-light pal-toggle" type="button" data-pal-toggle aria-expanded="false">सवाल सूची</button>' +
+            '<button class="foot-btn foot-light pal-toggle" type="button" data-pal-toggle aria-expanded="false">Question List</button>' +
             '<button class="foot-btn foot-light" id="btn-qpaper" type="button">Question Paper</button>' +
             '<button class="foot-btn foot-submit" id="btn-submit-side" type="button">Submit Test</button>' +
             '<span class="kbd-hint">कीबोर्ड: <kbd>1</kbd>–<kbd>5</kbd> विकल्प · <kbd>←</kbd> पिछला · <kbd>→</kbd> अगला · <kbd>M</kbd> रिव्यू के लिए मार्क · <kbd>X</kbd> जवाब हटाएँ · <kbd>+</kbd>/<kbd>-</kbd> अक्षर छोटा-बड़ा</span>' +
@@ -1411,7 +1411,7 @@
               '" aria-pressed="' + (wid === w[0]) + '">' + w[1] + '</button>';
           }).join("");
         return '<div class="rough-box" id="rough-box">' +
-          '<div class="rough-head"><span class="rough-title">✏️ रफ काम — सवाल ' +
+          '<div class="rough-head"><span class="rough-title">✏️ Rough Work — सवाल ' +
             (i + 1) + '</span>' +
             '<span class="rough-tabs" role="tablist" aria-label="रफ काम का तरीका">' +
               '<button class="rough-tab' + (tab === "text" ? ' is-on' : '') +

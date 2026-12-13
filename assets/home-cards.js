@@ -211,7 +211,7 @@
     var head = document.createElement("div");
     head.className = "er-qotd-week-head";
     head.textContent = lang === "en" ?
-      "🏆 Weekly quiz — past 7 days" : "🏆 साप्ताहिक क्विज़ — पिछले 7 दिन";
+      "🏆 Weekly quiz — past 7 days" : "🏆 Weekly Quiz — पिछले 7 दिन";
     panel.appendChild(head);
     function footBtn(text, cls, fn) {
       var b = document.createElement("button");
@@ -237,7 +237,7 @@
       var foot0 = document.createElement("div");
       foot0.className = "er-qotd-drill-foot";
       foot0.appendChild(footBtn(lang === "en" ? "▶ Start weekly quiz" :
-        "▶ साप्ताहिक क्विज़ शुरू करें", "er-qotd-next", function () {
+        "▶ Weekly Quiz शुरू करें", "er-qotd-next", function () {
         weekConfirm = false;
         weekSave({ end: day, answers: [null, null, null, null, null, null, null],
           idx: 0, submitted: false, best: st.best || null });
@@ -310,7 +310,7 @@
       var footR = document.createElement("div");
       footR.className = "er-qotd-drill-foot";
       footR.appendChild(footBtn(lang === "en" ? "↺ Retake weekly quiz" :
-        "↺ फिर से साप्ताहिक क्विज़", "er-qotd-next", function () {
+        "↺ फिर से Weekly Quiz", "er-qotd-next", function () {
         weekConfirm = false;
         weekSave({ end: day, answers: [null, null, null, null, null, null, null],
           idx: 0, submitted: false, best: st.best || null });
@@ -487,7 +487,7 @@
     var head = document.createElement("div");
     head.className = "er-qotd-mist-head";
     head.textContent = lang === "en" ?
-      "🔁 Practise your mistakes" : "🔁 गलत सवाल फिर से";
+      "🔁 Practise your mistakes" : "🔁 Mistake Practice";
     panel.appendChild(head);
     function footBtn(text, cls, fn) {
       var b = document.createElement("button");
@@ -722,7 +722,7 @@
     if (!sub || !Array.isArray(st.set) || !st.set.length) {
       head.textContent = lang === "en" ?
         "🎯 Subject practice — pick a subject" :
-        "🎯 विषय अभ्यास — विषय चुनें";
+        "🎯 Subject Practice — विषय चुनें";
       panel.appendChild(head);
       var wrap = document.createElement("div");
       wrap.className = "er-qotd-subs";
@@ -1025,7 +1025,7 @@
     }
     var share = document.createElement("button");
     share.type = "button"; share.className = "er-qotd-share";
-    share.textContent = lang === "en" ? "📤 Share" : "📤 साझा करें";
+    share.textContent = lang === "en" ? "📤 Share" : "📤 Share";
     share.addEventListener("click", function () {
       var text = (en() ? "🌟 Question of the Day: " : "🌟 आज का सवाल: ") +
         (en() ? q[3] : q[2]) + " https://examrankers.github.io/";
@@ -1042,8 +1042,8 @@
     archBtn.type = "button"; archBtn.className = "er-qotd-arch-btn";
     archBtn.setAttribute("aria-expanded", archiveOpen ? "true" : "false");
     archBtn.textContent = archiveOpen ?
-      (lang === "en" ? "🗂 Hide past questions" : "🗂 पिछले सवाल छिपाएँ") :
-      (lang === "en" ? "🗂 Past questions" : "🗂 पिछले सवाल");
+      (lang === "en" ? "🗂 Hide past questions" : "🗂 Hide Past Questions") :
+      (lang === "en" ? "🗂 Past questions" : "🗂 Past Questions");
     archBtn.addEventListener("click", function () {
       archiveOpen = !archiveOpen;
       if (archiveOpen) { drillOpen = false; weekOpen = false; mistakeOpen = false; }
@@ -1053,8 +1053,8 @@
     drillBtn.type = "button"; drillBtn.className = "er-qotd-drill-btn";
     drillBtn.setAttribute("aria-expanded", drillOpen ? "true" : "false");
     drillBtn.textContent = drillOpen ?
-      (lang === "en" ? "🎯 Hide subject practice" : "🎯 विषय अभ्यास छिपाएँ") :
-      (lang === "en" ? "🎯 Subject practice" : "🎯 विषय अभ्यास");
+      (lang === "en" ? "🎯 Hide subject practice" : "🎯 Hide Subject Practice") :
+      (lang === "en" ? "🎯 Subject practice" : "🎯 Subject Practice");
     drillBtn.addEventListener("click", function () {
       drillOpen = !drillOpen;
       if (drillOpen) { archiveOpen = false; weekOpen = false; mistakeOpen = false; }
@@ -1064,8 +1064,8 @@
     weekBtn.type = "button"; weekBtn.className = "er-qotd-week-btn";
     weekBtn.setAttribute("aria-expanded", weekOpen ? "true" : "false");
     weekBtn.textContent = weekOpen ?
-      (lang === "en" ? "🏆 Hide weekly quiz" : "🏆 साप्ताहिक क्विज़ छिपाएँ") :
-      (lang === "en" ? "🏆 Weekly quiz" : "🏆 साप्ताहिक क्विज़");
+      (lang === "en" ? "🏆 Hide weekly quiz" : "🏆 Hide Weekly Quiz") :
+      (lang === "en" ? "🏆 Weekly quiz" : "🏆 Weekly Quiz");
     weekBtn.addEventListener("click", function () {
       weekOpen = !weekOpen;
       if (weekOpen) { archiveOpen = false; drillOpen = false; mistakeOpen = false; }
@@ -1075,8 +1075,8 @@
     mistBtn.type = "button"; mistBtn.className = "er-qotd-mist-btn";
     mistBtn.setAttribute("aria-expanded", mistakeOpen ? "true" : "false");
     mistBtn.textContent = mistakeOpen ?
-      (lang === "en" ? "🔁 Hide mistake practice" : "🔁 गलत सवाल अभ्यास छिपाएँ") :
-      (lang === "en" ? "🔁 Mistake practice" : "🔁 गलत सवाल फिर से");
+      (lang === "en" ? "🔁 Hide mistake practice" : "🔁 Hide Mistake Practice") :
+      (lang === "en" ? "🔁 Mistake practice" : "🔁 Mistake Practice");
     mistBtn.addEventListener("click", function () {
       mistakeOpen = !mistakeOpen;
       if (mistakeOpen) { archiveOpen = false; drillOpen = false; weekOpen = false; }
@@ -1246,7 +1246,7 @@
     var title = document.createElement("div");
     title.className = "er-cd-title";
     title.textContent = lang === "en" ? "⏳ Exam Countdown" :
-      "⏳ परीक्षा उलटी गिनती";
+      "⏳ Exam Countdown";
     card.appendChild(title);
     if (!st || editing) { renderForm(card, lang, st, today); return; }
     var left = dayNum(st.date) - dayNum(today);
@@ -1337,7 +1337,7 @@
     foot.appendChild(edit);
     var share = document.createElement("button");
     share.type = "button"; share.className = "er-cd-btn";
-    share.textContent = lang === "en" ? "📤 Share" : "📤 साझा करें";
+    share.textContent = lang === "en" ? "📤 Share" : "📤 Share";
     share.addEventListener("click", function () {
       var text = left > 0 ?
         (en() ? "⏳ " + left + " days left for " + st.name +
@@ -1507,7 +1507,7 @@
     card = document.createElement("section");
     card.className = "er-cd";
     card.setAttribute("aria-label", en() ? "Exam Countdown" :
-      "परीक्षा उलटी गिनती");
+      "Exam Countdown");
     var ft3 = home.querySelector(".site-foot");
     if (ft3) home.insertBefore(card, ft3); else home.appendChild(card);
     render(card);

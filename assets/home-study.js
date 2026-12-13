@@ -52,7 +52,7 @@
           ["विज्ञान अभ्यास (Science)", "भौतिकी, मात्रक, धातु, ऊर्जा", "data-sci-open", "er-sci-card", "score", "erSciHist"],
           ["हिंदी व्याकरण अभ्यास (Hindi)", "क्रिया-काल, वाक्य भेद, विराम चिह्न", "data-hin-open", "er-hin-card", "score", "erHinHist"],
           ["English व्याकरण अभ्यास (Grammar)", "पर्यायवाची, विलोम, वर्तनी, अनुच्छेद", "data-gram-open", "er-gram-card", "score", "erGramHist"],
-          ["शब्दावली (Vocabulary)", "English शब्द, हिंदी अर्थ", "data-vocab-open", "er-vocab-card", "vocab", ""],
+          ["Vocabulary", "English शब्द, हिंदी अर्थ", "data-vocab-open", "er-vocab-card", "vocab", ""],
           ["कंप्यूटर अभ्यास (Computer)", "मेमोरी, Windows, क्लाउड-AI, प्रोग्रामिंग", "data-comp-open", "er-comp-card", "score", "erCompHist"],
           ["टाइपिंग अभ्यास (Typing)", "गति और शुद्धता", "data-type-open", "er-type-card", "type", "erTypeHist"],
           ["गणित गति अभ्यास", "तेज़ गणना, समय के साथ", "data-drill-open", "er-drill-card", "drill", "erDrillHist"],
@@ -65,8 +65,8 @@
         var sub = totalDone
           ? 'कुल <span class="num">' + totalDone + "</span> अभ्यास पूरे — आगे बढ़ो"
           : "एक अभ्यास चुनो";
-        return '<section class="tb-card" id="er-hub-card" aria-label="अभ्यास केंद्र">' +
-          "<h2>अभ्यास केंद्र</h2>" +
+        return '<section class="tb-card" id="er-hub-card" aria-label="Practice Centre">' +
+          "<h2>Practice Centre</h2>" +
           '<p class="card-sub">' + sub + "</p>" +
           '<div class="er-hub-grid">' +
           tiles.map(function (t) {
@@ -109,8 +109,8 @@
             '<button class="outline-cyan-btn" type="button" data-report-remove="' + esc(e.testId) + '|' + e.qi + '">हटाएँ</button>' +
             '</div></div>';
         }).join("");
-        return '<section class="tb-card" id="er-reports-card" aria-label="मेरी संदेह सूची">' +
-          '<h2>⚠️ मेरी संदेह सूची — <span class="num">' + list.length + '</span> सवाल</h2>' +
+        return '<section class="tb-card" id="er-reports-card" aria-label="My Doubt List">' +
+          '<h2>⚠️ My Doubt List — <span class="num">' + list.length + '</span> सवाल</h2>' +
           '<p>Report किए सवाल यहाँ रहते हैं। सूची copy करके भेज सकते हो; ठीक हो जाए तो हटाओ।</p>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">' +
           '<button class="btn btn-primary" type="button" data-report-copy="1">सूची copy करो</button>' +
@@ -336,7 +336,7 @@
           '<div style="display:flex;align-items:end;gap:6px;margin-top:10px;">' + bars + '</div>' +
           erHeatmapHtml(today.getTime()) +
           '<p style="margin-top:12px"><button class="btn btn-primary" '
-          + 'type="button" data-dash-open>मेरी प्रगति देखो</button></p></section>';
+          + 'type="button" data-dash-open>My Progress</button></p></section>';
       }
       function bookmarksHtml() {
         var m = bmLoad();
@@ -382,8 +382,8 @@
           '<h2>अपना टेस्ट खुद बनाओ</h2>' +
           '<p>परीक्षा या विषय चुनो, सवाल और समय तय करो — टेस्ट तुम्हारे हिसाब से बनेगा।</p>' +
           '<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-custom-open>टेस्ट बनाओ</button>' +
-          '<button class="btn btn-ghost" type="button" data-plan-open>अध्ययन योजना</button>' +
-          '<button class="btn btn-ghost" type="button" data-qs-open-page>सवाल खोजो</button>' +
+          '<button class="btn btn-ghost" type="button" data-plan-open>Study Plan</button>' +
+          '<button class="btn btn-ghost" type="button" data-qs-open-page>Search Questions</button>' +
           '<button class="btn btn-ghost" type="button" data-diag-open>🎯 स्तर जाँच</button></p>' +
           '</section>';
       }

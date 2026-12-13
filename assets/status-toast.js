@@ -78,13 +78,13 @@
           "Question marked for review");
         else announce("Review Mark हट गया", "Review mark removed");
       } else if (s.id === "btn-bookmark") {
-        if (on) announce("बुकमार्क हो गया", "Bookmarked");
-        else announce("बुकमार्क हट गया", "Bookmark removed");
+        if (on) announce("Bookmark हो गया", "Bookmarked");
+        else announce("Bookmark हट गया", "Bookmark removed");
       } else if (s.id === "btn-clear") {
         if (s.answered) announce("जवाब साफ़ हो गया", "Response cleared");
       } else {
-        if (on) announce("रात मोड चालू", "Night mode on");
-        else announce("रात मोड बंद", "Night mode off");
+        if (on) announce("Night Mode On", "Night mode on");
+        else announce("Night Mode Off", "Night mode off");
       }
     }, 60);
   }
@@ -92,10 +92,10 @@
     var t = e.target;
     if (!t || !t.closest) return;
     var b = t.closest("#btn-mark,#btn-mark-next,#btn-bookmark," +
-      "#btn-clear,#btn-night,[data-night]");
+      "#btn-clear,#btn-night");
     if (!b) return;
     reportClick({
-      id: b.id || "data-night",
+      id: b.id || "btn-night",
       on: b.classList.contains("is-on"),
       answered: !!document.querySelector('[data-opt][aria-pressed="true"]')
     });
