@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v86";
+var CACHE = "examrankers-v87";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
