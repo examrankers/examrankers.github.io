@@ -195,15 +195,16 @@ __erExtrasStyle("er-lowdata-style", "\n      .er-ld-imgbtn{display:flex;align-it
 __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n      html.er-a11y-huge body{zoom:1.25}\n      html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}\n      html.er-a11y-contrast body{background:#fff!important;color:#000!important}\n      html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}\n      html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}\n      html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}\n      html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n      html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}\n      .er-a11y-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}\n      .er-a11y-panel{background:#fff;color:#111;max-width:460px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:system-ui,sans-serif}\n      .er-a11y-panel h2{margin:0 0 6px;font-size:22px}\n      .er-a11y-panel p{margin:0 0 14px;color:#444}\n      .er-a11y-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#111;font:700 16px/1.35 system-ui,sans-serif;cursor:pointer}\n      .er-a11y-row[aria-pressed=\"true\"]{border-color:#0c7a43;background:#e8f7ee}\n      .er-a11y-state{font-weight:800;color:#0c7a43;white-space:nowrap}\n      .er-a11y-preview{border:1.5px dashed #94a3b8;border-radius:12px;padding:12px;margin:14px 0;font-size:17px}\n      .er-a11y-actions{display:flex;gap:10px;margin-top:14px}\n      .er-a11y-actions button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #0c7a43;font:800 16px system-ui,sans-serif;cursor:pointer}\n      .er-a11y-close{background:#0c7a43;color:#fff}\n      .er-a11y-reset{background:#fff;color:#0c7a43}\n    ");
     (function () {
       var KEY = "erA11y";
-      var DEF = { size: 0, spacing: false, contrast: false, motion: false, focus: true, lineFocus: false };
+      var DEF = { size: 0, spacing: false, contrast: false, motion: false, focus: true, lineFocus: false, tint: 0 };
       function load() {
         try {
           var v = JSON.parse(localStorage.getItem(KEY) || "{}");
           return { size: (v.size === 1 || v.size === 2) ? v.size : 0,
             spacing: !!v.spacing, contrast: !!v.contrast,
             motion: !!v.motion, focus: v.focus !== false,
-            lineFocus: !!v.lineFocus };
-        } catch (e) { return { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false }; }
+            lineFocus: !!v.lineFocus,
+            tint: (v.tint >= 1 && v.tint <= 4) ? v.tint : 0 };
+        } catch (e) { return { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0 }; }
       }
       var st = load();
       var lineLoading = false;
@@ -223,6 +224,23 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         s.onerror = function () { lineLoading = false; };
         document.head.appendChild(s);
       }
+      var tintLoading = false;
+      function loadTint() {
+        if (window.__erColorTint) {
+          if (window.erColorTintApply) window.erColorTintApply(st.tint);
+          return;
+        }
+        if (tintLoading) return;
+        tintLoading = true;
+        var s = document.createElement("script");
+        s.src = "assets/color-tint.js"; s.async = true;
+        s.onload = function () {
+          tintLoading = false;
+          if (window.erColorTintApply) window.erColorTintApply();
+        };
+        s.onerror = function () { tintLoading = false; };
+        document.head.appendChild(s);
+      }
       function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
       function apply() {
         var h = document.documentElement;
@@ -236,15 +254,21 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (st.lineFocus) loadLineFocus();
         else if (window.erLineFocusApply)
           window.erLineFocusApply(false);
+        h.classList.toggle("er-a11y-tint", st.tint > 0);
+        if (st.tint > 0) loadTint();
+        else if (window.erColorTintApply)
+          window.erColorTintApply(0);
         paintMenu(); paintPanel();
       }
       window.erA11yState = function () { return JSON.parse(JSON.stringify(st)); };
       function sizeText() { return st.size === 2 ? "बहुत बड़ा" : st.size === 1 ? "बड़ा" : "सामान्य"; }
+      function tintText() { return ["बंद", "क्रीम", "गुलाबी", "हरा", "नीला"][st.tint] || "बंद"; }
       function summary() {
         var on = [];
         if (st.size) on.push("अक्षर " + sizeText());
         if (st.spacing) on.push("अधिक अंतर");
         if (st.lineFocus) on.push("पंक्ति फ़ोकस");
+        if (st.tint) on.push("रंग-पट्टी " + tintText());
         if (st.contrast) on.push("तेज़ रंग अंतर");
         if (st.motion) on.push("गति कम");
         return on.length ? on.join(" · ") : "सामान्य रूप";
@@ -270,7 +294,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (n) n.textContent = "अभी: " + summary() + "। पूरे पृष्ठ पर लागू होता है।";
       }
       function row(id, label, state) {
-        return '<button type="button" class="er-a11y-row" id="' + id + '" aria-pressed="' + state + '"><span>' + label + '</span><span class="er-a11y-state">' + (state === "size" ? sizeText() : state ? "चालू ✓" : "बंद") + '</span></button>';
+        return '<button type="button" class="er-a11y-row" id="' + id + '" aria-pressed="' + state + '"><span>' + label + '</span><span class="er-a11y-state">' + (state === "size" ? sizeText() : state === "tint" ? tintText() : state ? "चालू ✓" : "बंद") + '</span></button>';
       }
       function paintPanel() {
         var p = document.getElementById("er-a11y-panel");
@@ -282,6 +306,11 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
           b.setAttribute("aria-pressed", st[x[0]] ? "true" : "false");
           b.querySelector(".er-a11y-state").textContent = st[x[0]] ? "चालू ✓" : "बंद";
         });
+        var tb = p.querySelector("#er-a11y-tint");
+        if (tb) {
+          tb.setAttribute("aria-pressed", st.tint ? "true" : "false");
+          tb.querySelector(".er-a11y-state").textContent = tintText();
+        }
         p.querySelector(".er-a11y-preview").textContent = "नमूना: " + summary() + " — सवाल ऐसे दिखेगा।";
       }
       function openPanel() {
@@ -293,6 +322,7 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
           row("er-a11y-size", "अक्षर का आकार", "size") +
           row("er-a11y-spacing", "अधिक अंतर — पंक्तियों में जगह", st.spacing) +
           row("er-a11y-lineFocus", "पंक्ति फ़ोकस — पढ़ी जा रही पंक्ति साफ़", st.lineFocus) +
+          row("er-a11y-tint", "रंग-पट्टी — आँखों पर ज़ोर कम", "tint") +
           row("er-a11y-contrast", "तेज़ रंग अंतर — काला-सफ़ेद स्पष्ट", st.contrast) +
           row("er-a11y-motion", "गति कम — हिलना-डुलना बंद", st.motion) +
           row("er-a11y-focus", "चुना हुआ बटन साफ़ दिखे", st.focus) +
@@ -314,12 +344,13 @@ __erExtrasStyle("er-a11y-style", "\n      html.er-a11y-big body{zoom:1.12}\n    
         if (t.closest("#er-a11y-close")) { closePanel(); return; }
         if (t.id === "er-a11y-back") { closePanel(); return; }
         if (t.closest("#er-a11y-size")) { st.size = (st.size + 1) % 3; save(); apply(); return; }
+        if (t.closest("#er-a11y-tint")) { st.tint = (st.tint + 1) % 5; save(); apply(); return; }
         var keys = ["spacing", "lineFocus", "contrast", "motion", "focus"];
         for (var i = 0; i < keys.length; i++) {
           if (t.closest("#er-a11y-" + keys[i])) { st[keys[i]] = !st[keys[i]]; save(); apply(); return; }
         }
         if (t.closest("#er-a11y-reset")) {
-          st = { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false };
+          st = { size:0, spacing:false, contrast:false, motion:false, focus:true, lineFocus:false, tint:0 };
           save(); apply(); return;
         }
       });
