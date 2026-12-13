@@ -1117,7 +1117,28 @@
         } catch (e) { return false; }
         return false;
       }
+      /* Cross-tab suraksha (13 Dec 2026): ek tab ka save dusre tab
+         ki progress/result na mita de — merge + storage sync. */
+      var erSyncAt = 0, erPersistAsked = false;
+      function erPersist() {
+        if (erPersistAsked) return;
+        erPersistAsked = true;
+        try {
+          if (navigator.storage && navigator.storage.persist)
+            navigator.storage.persist().catch(function () {});
+        } catch (e) {}
+      }
       function storeAttempts() {
+        try {
+          var seen = {};
+          attempts.forEach(function (r) { seen[r.testId + "|" + r.attemptedAt] = 1; });
+          loadAttempts().forEach(function (r) {
+            if (!seen[r.testId + "|" + r.attemptedAt]) attempts.push(r);
+          });
+          attempts.sort(function (a, b) { return b.attemptedAt - a.attemptedAt; });
+          attempts = attempts.slice(0, 100);
+        } catch (e) {}
+        erPersist();
         var list = attempts.slice(0, 100);
         while (list.length) {
           try {
@@ -1143,6 +1164,7 @@
            karta hai, har baar poora map parse karne se phone par
            tap (Resume bhi) atak sakta hai */
         if (progressMemory) return progressMemory;
+        erSyncAt = Date.now();
         try {
           var raw = window.localStorage.getItem(PROGRESS_KEY);
           if (!raw) { progressMemory = {}; return progressMemory; }
@@ -1155,8 +1177,57 @@
       }
       function storeProgressMap(map) {
         progressMemory = map;
-        try { window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(map)); } catch (e) {}
+        try {
+          var raw = window.localStorage.getItem(PROGRESS_KEY);
+          if (raw) {
+            var fresh = JSON.parse(raw);
+            if (fresh && typeof fresh === "object" && !Array.isArray(fresh)) {
+              Object.keys(fresh).forEach(function (id) {
+                var f = fresh[id], m = map[id];
+                if (f && (f.updatedAt || 0) > erSyncAt &&
+                    (!m || (f.updatedAt || 0) > (m.updatedAt || 0)))
+                  map[id] = f;
+              });
+            }
+          }
+          window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+          erSyncAt = Date.now();
+        } catch (e) {}
+        erPersist();
       }
+      /* dusre tab ka badlaav memory mein */
+      window.addEventListener("storage", function (e) {
+        try {
+          if (e.key === PROGRESS_KEY && progressMemory) {
+            var next = e.newValue ? JSON.parse(e.newValue) : {};
+            if (next && typeof next === "object" && !Array.isArray(next)) {
+              Object.keys(next).forEach(function (id) {
+                var f = next[id], m = progressMemory[id];
+                if (f && (!m || (f.updatedAt || 0) >= (m.updatedAt || 0)))
+                  progressMemory[id] = f;
+              });
+              var prev = e.oldValue ? JSON.parse(e.oldValue) : {};
+              if (prev && typeof prev === "object") {
+                Object.keys(prev).forEach(function (id) {
+                  if (!(id in next) &&
+                      !(session && !session.finished && session.test &&
+                        session.test.id === id))
+                    delete progressMemory[id];
+                });
+              }
+              erSyncAt = Date.now();
+            }
+          } else if (e.key === ATTEMPTS_KEY) {
+            var seen = {};
+            attempts.forEach(function (r) { seen[r.testId + "|" + r.attemptedAt] = 1; });
+            loadAttempts().forEach(function (r) {
+              if (!seen[r.testId + "|" + r.attemptedAt]) attempts.push(r);
+            });
+            attempts.sort(function (a, b) { return b.attemptedAt - a.attemptedAt; });
+            attempts = attempts.slice(0, 100);
+          }
+        } catch (err) {}
+      });
       function saveProgress() {
         if (!session || session.finished || !session.test) return;
         var s = session, t = s.test;
