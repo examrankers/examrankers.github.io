@@ -113,6 +113,13 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
 <main>
   <div class="card" id="gate"><h2>जाँच हो रही है…</h2><p>एक पल रुकिए।</p></div>
   <div id="panel" class="hidden">
+    <section class="card" id="auth-card" style="padding:14px 18px">
+      <b>Login हालत:</b> <span id="auth-state">जाँच हो रही है…</span>
+      <div class="muted">Login list और “सबके लिए live करो” तभी चलेंगे जब
+        Google/Firebase session बना हो। Edit पहले draft में save होता है,
+        फिर Save / Live करो से सबके लिए live होता है।</div>
+      <button class="btn" type="button" id="panel-google">Google login फिर करो</button>
+    </section>
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="visual">Site देखकर edit करो</button>
       <button type="button" data-tab="dash" class="on">Dashboard</button>
@@ -654,7 +661,9 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
               box.innerHTML = "<p>Login हो गया, list आ रही है…</p>";
               var p = window.erRecordLogin(
                 { name: u.name || em, email: em }, resp.access_token, true);
-              Promise.resolve(p).then(function () { renderLogin(true); })
+              Promise.resolve(p).then(function () {
+                if (window.__erPanelAuthRefresh) window.__erPanelAuthRefresh();
+                renderLogin(true); })
                 .catch(function (e) {
                   fail("Record/session नहीं बना (" +
                     ((e && (e.code || e.message)) || "unknown") +
@@ -679,6 +688,33 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
 
   /* ---------- test search / open / edit ---------- */
   var openTest = null; /* {row, full} */
+  /* Panel auth हालत: session hai ya nahi, saaf dikhao. */
+  function paintAuth(user) {
+    var el = $("auth-state"); if (!el) return;
+    if (user && String(user.email || "").trim().toLowerCase() === admin) {
+      el.innerHTML = '<span class="health-ok">Google/Firebase session बना है — ' +
+        "login list और live दोनों चलेंगे।</span>";
+    } else if (user) {
+      el.innerHTML = '<span class="health-bad">दूसरा account login है (' +
+        esc(user.email || "") + ") — admin account से login करो।</span>";
+    } else {
+      el.innerHTML = '<span class="health-bad">Google/Firebase session नहीं है — ' +
+        "“Google login फिर करो” दबाओ, वरना login list और live नहीं चलेंगे।</span>";
+    }
+  }
+  window.__erPanelAuthRefresh = function () {
+    if (!window.erLoginRecordLoadSdk) { paintAuth(null); return; }
+    window.erLoginRecordLoadSdk().then(function (fb) {
+      var unsub = fb.auth().onAuthStateChanged(function (user) {
+        if (unsub) unsub(); paintAuth(user);
+      });
+    }).catch(function () { paintAuth(null); });
+  };
+  $("panel-google").addEventListener("click", function () {
+    showTab("login"); $("login-google").click();
+  });
+  window.__erPanelAuthRefresh();
+
   function testName(r) { return r[1] || r[0]; }
   function renderTestResults(q) {
     q = String(q || "").trim().toLowerCase();
@@ -1134,11 +1170,12 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     }).catch(function (err) {
       var m = err && err.message;
       $("save-msg").innerHTML = '<div class="note">' + esc(
-        m === "permission-denied" ? "Server ने अनुमति नहीं दी — admin email से फिर login करके कोशिश करो।" :
+        m === "permission-denied" ? "Server ने अनुमति नहीं दी — ऊपर “Google login फिर करो” दबाकर admin account चुनो, फिर live करो।" :
         m === "setup-pending" ? "Setup अभी बाकी है।" :
-        m === "not-logged-in" ? "Site पर admin email से फिर login करो।" :
-        m === "not-admin" ? "इस account को live करने की अनुमति नहीं है।" :
-        "Live नहीं हो पाया। Internet जाँचकर फिर कोशिश करो।") + "</div>";
+        m === "not-logged-in" ? "Google/Firebase session नहीं है, इसलिए live नहीं हुआ। ऊपर “Google login फिर करो” दबाकर admin account चुनो, फिर यहाँ live करो। तुम्हारे edit draft में save हैं, मिटे नहीं।" :
+        m === "not-admin" ? "इस account को live करने की अनुमति नहीं है। Admin email से login करो।" :
+        "Live नहीं हो पाया। Internet जाँचकर फिर कोशिश करो।") +
+        (m ? ' <span class="muted">(गलती: ' + esc(m) + ")</span>" : "") + "</div>";
     });
   });
   $("import-edits").addEventListener("change", function () {
