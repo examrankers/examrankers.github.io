@@ -1240,6 +1240,28 @@
             typeof erEnergyQuizStop === "function") {
           erEnergyQuizStop(); return;
         }
+        var agriTab = t.closest("[data-agri-tab]");
+        if (agriTab && !agriTab.disabled &&
+            typeof erAgriState === "function") {
+          erAgriState().tab = agriTab.getAttribute("data-agri-tab");
+          erAgriState().quiz = null;
+          erAgriRefresh(); return;
+        }
+        var agriStart = t.closest("[data-agri-quiz-start]");
+        if (agriStart && !agriStart.disabled &&
+            typeof erAgriQuizStart === "function") {
+          erAgriQuizStart(); return;
+        }
+        var agriOpt = t.closest("[data-agri-opt]");
+        if (agriOpt && !agriOpt.disabled &&
+            typeof erAgriQuizAnswer === "function") {
+          erAgriQuizAnswer(agriOpt.getAttribute("data-agri-opt")); return;
+        }
+        var agriStop = t.closest("[data-agri-quiz-stop]");
+        if (agriStop && !agriStop.disabled &&
+            typeof erAgriQuizStop === "function") {
+          erAgriQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

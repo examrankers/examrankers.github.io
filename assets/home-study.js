@@ -4360,6 +4360,145 @@
         erEnergyState().quiz = null;
         erEnergyRefresh();
       }
+      /* Krishi kendra (14 Dec 2026): SSC / RRB general awareness
+         mein krishi kranti, fasal-rajya, ICAR sansthan aur
+         kisan yojana seedhe poochhe jate hain (research:
+         kai sources) — 60 maanak tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best erAgriBest mein).
+         Kisi site se copy nahi. Badalte record seemit.
+         English mode mein angrezi, Hindi leak nahi. */
+      var ER_AGRI_TABS = [["kranti", "कृषि क्रांतियाँ", "Agriculture Revolutions"], ["fasal", "फसल व राज्य", "Crops & States"], ["sansthan", "अनुसंधान संस्थान", "Research Institutes"], ["yojana", "किसान योजनाएँ", "Farmer Schemes"]];
+      var ER_AGRI = {"kranti": [["हरित क्रांति", "Green Revolution", "खाद्यान्न (धान-गेहूँ) — एम. एस. स्वामीनाथन", "Food grains (rice-wheat) — M. S. Swaminathan"], ["श्वेत क्रांति", "White Revolution", "दुग्ध उत्पादन — वर्गीस कुरियन, Operation Flood", "Milk production — Verghese Kurien, Operation Flood"], ["पीली क्रांति", "Yellow Revolution", "तिलहन उत्पादन — सरसों, मूंगफली, सोयाबीन", "Oilseed production — mustard, groundnut, soybean"], ["नीली क्रांति", "Blue Revolution", "मत्स्य उत्पादन — मछली पालन", "Fish production — fisheries and aquaculture"], ["लाल क्रांति", "Red Revolution", "टमाटर व मांस उत्पादन", "Tomato and meat production"], ["गुलाबी क्रांति", "Pink Revolution", "झींगा व प्याज उत्पादन", "Prawn and onion production"], ["सुनहरी क्रांति", "Golden Revolution", "बागवानी व शहद उत्पादन", "Horticulture and honey production"], ["रजत क्रांति", "Silver Revolution", "अंडा व मुर्गी पालन", "Egg and poultry production"], ["गोल क्रांति", "Round Revolution", "आलू उत्पादन", "Potato production"], ["भूरी क्रांति", "Brown Revolution", "चमड़ा व कोको उत्पादन", "Leather and cocoa production"], ["धूसर क्रांति", "Grey Revolution", "उर्वरक उत्पादन", "Fertiliser production"], ["काली क्रांति", "Black Revolution", "पेट्रोलियम उत्पादन", "Petroleum production"], ["सदाबहार क्रांति", "Evergreen Revolution", "कृषि का समग्र विकास", "Overall development of agriculture"], ["सुनहरा रेशा क्रांति", "Golden Fibre Revolution", "जूट उत्पादन", "Jute production"], ["रजत रेशा क्रांति", "Silver Fibre Revolution", "कपास उत्पादन", "Cotton production"]], "fasal": [["चावल", "Rice", "पश्चिम बंगाल — सबसे बड़ा चावल उत्पादक राज्य", "West Bengal — largest rice producing state"], ["गेहूँ", "Wheat", "उत्तर प्रदेश — सबसे बड़ा गेहूँ उत्पादक राज्य", "Uttar Pradesh — largest wheat producing state"], ["गन्ना", "Sugarcane", "उत्तर प्रदेश — सबसे बड़ा गन्ना उत्पादक राज्य", "Uttar Pradesh — largest sugarcane producing state"], ["कपास", "Cotton", "महाराष्ट्र — कपास का प्रमुख उत्पादक राज्य", "Maharashtra — major cotton producing state"], ["जूट", "Jute", "पश्चिम बंगाल — जूट का प्रमुख उत्पादक राज्य", "West Bengal — major jute producing state"], ["चाय", "Tea", "असम — सबसे बड़ा चाय उत्पादक राज्य", "Assam — largest tea producing state"], ["कॉफ़ी", "Coffee", "कर्नाटक — सबसे बड़ा कॉफ़ी उत्पादक राज्य", "Karnataka — largest coffee producing state"], ["मूंगफली", "Groundnut", "गुजरात — सबसे बड़ा मूंगफली उत्पादक राज्य", "Gujarat — largest groundnut producing state"], ["सोयाबीन", "Soybean", "मध्य प्रदेश — सोयाबीन राज्य कहलाता है", "Madhya Pradesh — called the soybean state"], ["सरसों", "Mustard", "राजस्थान — सबसे बड़ा सरसों उत्पादक राज्य", "Rajasthan — largest mustard producing state"], ["केला", "Banana", "आंध्र प्रदेश — सबसे बड़ा केला उत्पादक राज्य", "Andhra Pradesh — largest banana producing state"], ["आम", "Mango", "उत्तर प्रदेश — आम का प्रमुख उत्पादक राज्य", "Uttar Pradesh — major mango producing state"], ["नारियल", "Coconut", "केरल — नारियल का प्रमुख उत्पादक राज्य", "Kerala — major coconut producing state"], ["काली मिर्च", "Black Pepper", "केरल — काली मिर्च का प्रमुख उत्पादक राज्य", "Kerala — major black pepper producing state"], ["बाजरा", "Bajra (Pearl Millet)", "राजस्थान — सबसे बड़ा बाजरा उत्पादक राज्य", "Rajasthan — largest bajra producing state"]], "sansthan": [["भारतीय कृषि अनुसंधान संस्थान (IARI)", "Indian Agricultural Research Institute (IARI)", "नई दिल्ली (पूसा) — कृषि अनुसंधान का मुख्य संस्थान", "New Delhi (Pusa) — main institute for agricultural research"], ["राष्ट्रीय डेयरी अनुसंधान संस्थान (NDRI)", "National Dairy Research Institute (NDRI)", "करनाल, हरियाणा — डेयरी अनुसंधान", "Karnal, Haryana — dairy research"], ["भारतीय पशु चिकित्सा अनुसंधान संस्थान (IVRI)", "Indian Veterinary Research Institute (IVRI)", "इज़्ज़तनगर, बरेली — पशु चिकित्सा अनुसंधान", "Izatnagar, Bareilly — veterinary research"], ["केंद्रीय आलू अनुसंधान संस्थान (CPRI)", "Central Potato Research Institute (CPRI)", "शिमला, हिमाचल प्रदेश — आलू अनुसंधान", "Shimla, Himachal Pradesh — potato research"], ["राष्ट्रीय चावल अनुसंधान संस्थान (NRRI)", "National Rice Research Institute (NRRI)", "कटक, ओडिशा — चावल अनुसंधान", "Cuttack, Odisha — rice research"], ["भारतीय गन्ना अनुसंधान संस्थान (IISR)", "Indian Institute of Sugarcane Research (IISR)", "लखनऊ, उत्तर प्रदेश — गन्ना अनुसंधान", "Lucknow, Uttar Pradesh — sugarcane research"], ["केंद्रीय कपास अनुसंधान संस्थान (CICR)", "Central Institute for Cotton Research (CICR)", "नागपुर, महाराष्ट्र — कपास अनुसंधान", "Nagpur, Maharashtra — cotton research"], ["केंद्रीय जूट अनुसंधान संस्थान (CRIJAF)", "Central Research Institute for Jute and Allied Fibres (CRIJAF)", "बैरकपुर, पश्चिम बंगाल — जूट अनुसंधान", "Barrackpore, West Bengal — jute research"], ["केंद्रीय बागान फसल अनुसंधान संस्थान (CPCRI)", "Central Plantation Crops Research Institute (CPCRI)", "कासरगोड, केरल — नारियल व बागान फसल", "Kasaragod, Kerala — coconut and plantation crops"], ["भारतीय बागवानी अनुसंधान संस्थान (IIHR)", "Indian Institute of Horticultural Research (IIHR)", "बेंगलुरु, कर्नाटक — बागवानी अनुसंधान", "Bengaluru, Karnataka — horticulture research"], ["भारतीय सब्जी अनुसंधान संस्थान (IIVR)", "Indian Institute of Vegetable Research (IIVR)", "वाराणसी, उत्तर प्रदेश — सब्जी अनुसंधान", "Varanasi, Uttar Pradesh — vegetable research"], ["केंद्रीय शुष्क क्षेत्र अनुसंधान संस्थान (CAZRI)", "Central Arid Zone Research Institute (CAZRI)", "जोधपुर, राजस्थान — शुष्क क्षेत्र अनुसंधान", "Jodhpur, Rajasthan — arid zone research"], ["केंद्रीय मत्स्य शिक्षा संस्थान (CIFE)", "Central Institute of Fisheries Education (CIFE)", "मुंबई, महाराष्ट्र — मत्स्य शिक्षा", "Mumbai, Maharashtra — fisheries education"], ["भारतीय मोटा अनाज अनुसंधान संस्थान (IIMR)", "Indian Institute of Millets Research (IIMR)", "हैदराबाद, तेलंगाना — मिलेट अनुसंधान", "Hyderabad, Telangana — millets research"], ["भारतीय सोयाबीन अनुसंधान संस्थान", "Indian Institute of Soybean Research", "इंदौर, मध्य प्रदेश — सोयाबीन अनुसंधान", "Indore, Madhya Pradesh — soybean research"]], "yojana": [["पीएम-किसान योजना", "PM-KISAN Scheme", "किसानों को सालाना 6,000 रुपये आय सहायता", "Annual income support of Rs 6,000 to farmers"], ["प्रधानमंत्री फसल बीमा योजना", "Pradhan Mantri Fasal Bima Yojana", "फसल नुकसान पर बीमा सुरक्षा", "Insurance cover against crop loss"], ["किसान क्रेडिट कार्ड (KCC)", "Kisan Credit Card (KCC)", "किसानों को आसान कृषि ऋण", "Easy farm loans for farmers"], ["मृदा स्वास्थ्य कार्ड योजना", "Soil Health Card Scheme", "खेत की मिट्टी की जाँच का कार्ड", "Card reporting the health of farm soil"], ["ई-नाम (e-NAM)", "e-NAM", "ऑनलाइन कृषि बाज़ार (मंडी) पोर्टल", "Online agriculture market (mandi) portal"], ["प्रधानमंत्री कृषि सिंचाई योजना", "Pradhan Mantri Krishi Sinchayee Yojana", "हर खेत को पानी — सूक्ष्म सिंचाई", "Water to every farm — micro irrigation"], ["राष्ट्रीय कृषि विकास योजना", "Rashtriya Krishi Vikas Yojana", "राज्यों को कृषि विकास के लिए सहायता", "Support to states for agriculture development"], ["परंपरागत कृषि विकास योजना", "Paramparagat Krishi Vikas Yojana", "जैविक खेती को बढ़ावा", "Promotion of organic farming"], ["राष्ट्रीय खाद्य सुरक्षा मिशन", "National Food Security Mission", "चावल, गेहूँ व दलहन उत्पादन बढ़ाना", "Raising rice, wheat and pulses production"], ["पीएम-आशा योजना", "PM-AASHA Scheme", "किसानों को न्यूनतम समर्थन मूल्य का लाभ", "Benefit of minimum support price to farmers"], ["कृषि अवसंरचना कोष", "Agriculture Infrastructure Fund", "गोदाम व कोल्ड स्टोरेज के लिए ऋण सहायता", "Loan support for warehouses and cold storage"], ["पीएम किसान मानधन योजना", "PM Kisan Maandhan Yojana", "किसानों के लिए पेंशन योजना", "Pension scheme for farmers"], ["किसान रेल", "Kisan Rail", "फल-सब्जी की तेज़ ढुलाई के लिए ट्रेन", "Train for fast transport of fruits and vegetables"], ["कृषि यंत्रीकरण उप-मिशन (SMAM)", "Sub-Mission on Agricultural Mechanisation (SMAM)", "कृषि यंत्रों पर अनुदान की योजना", "Subsidy scheme for farm machinery"], ["बागवानी विकास मिशन (MIDH)", "Mission for Integrated Development of Horticulture (MIDH)", "फल-सब्जी बागवानी का विकास", "Development of fruit and vegetable horticulture"]]};
+      function erAgriState() {
+        if (!window.__erAgri) window.__erAgri = { tab: "kranti", quiz: null };
+        return window.__erAgri;
+      }
+      function erAgriBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erAgriBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erAgriQuizMake(tab) {
+        var list = ER_AGRI[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erAgriQuizHtml() {
+        var st = erAgriState(), qz = st.quiz;
+        if (!qz) {
+          var best = erAgriBest();
+          return '<button type="button" data-agri-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-agri-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "fasal"
+          ? erST("इस फसल का सही राज्य या तथ्य चुनो:", "Choose the correct state or fact for this crop:")
+          : st.tab === "sansthan"
+          ? erST("यह अनुसंधान संस्थान कहाँ है या इसका तथ्य चुनो:", "Where is this research institute, or choose its fact:")
+          : st.tab === "yojana"
+          ? erST("इस किसान योजना का सही तथ्य चुनो:", "Choose the correct fact about this farmer scheme:")
+          : erST("यह कृषि क्रांति किससे जुड़ी है:", "What is this agriculture revolution linked to:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-agri-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erAgriHtml() {
+        var st = erAgriState();
+        var tabs = ER_AGRI_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-agri-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_AGRI[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-agri-card" data-home-extra aria-label="' +
+          erST("🌾 कृषि केंद्र", "Agriculture Centre") + '">' +
+          "<h2>" + erST("🌾 कृषि केंद्र", "Agriculture Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में कृषि क्रांतियाँ, फसल-राज्य, ICAR संस्थान और किसान योजनाएँ सीधे पूछी जाती हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Agriculture revolutions, crop states, ICAR institutes and farmer schemes are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-agri-quiz" style="margin-top:14px">' +
+          erAgriQuizHtml() + "</div></section>";
+      }
+      function erAgriRefresh() {
+        var card = document.getElementById("er-agri-card");
+        if (card) card.outerHTML = erAgriHtml();
+      }
+      function erAgriQuizStart() {
+        var st = erAgriState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erAgriQuizMake(st.tab) };
+        erAgriRefresh();
+      }
+      function erAgriQuizAnswer(val) {
+        var st = erAgriState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erAgriBest()) {
+            try {
+              localStorage.setItem("erAgriBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erAgriQuizMake(st.tab);
+        erAgriRefresh();
+      }
+      function erAgriQuizStop() {
+        erAgriState().quiz = null;
+        erAgriRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
