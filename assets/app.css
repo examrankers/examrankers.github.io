@@ -1713,3 +1713,83 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .side-stats{margin-top:4px}
 @media(max-width:1023px){.sidebar{width:min(86vw,292px)}}
 @media(max-width:760px){#sidebar,.sidebar{width:min(86vw,292px)!important;max-width:86vw}}
+
+/* ===== Design polish (13 Dec 2026): "website ko design achha karo" =====
+   Ek hi design language: deep navy + violet-blue + orange (logo ke rang).
+   Purana teal accent hata; green sirf sahi/FREE ke liye bacha. */
+:root{
+  --primary:#4f46e5;--primary-dark:#3730a3;--primary-soft:#e6e4fb;
+  --blue:#4f46e5;--blue-soft:#e6e4fb;
+  --accent:#f97316;--accent-dark:#c2410c;--accent-soft:#ffedd5;
+  --amber:#f97316;--amber-soft:#ffedd5;
+  --tb-cyan:#4f46e5;--tb-cyan-dark:#3730a3;--tb-green:#0a9b7e;
+  --shadow:0 2px 10px rgba(18,32,84,.07);
+  --shadow-lg:0 18px 42px rgba(18,32,84,.18);
+}
+::selection{background:#f97316;color:#fff}
+body{background:linear-gradient(180deg,#eef1fb 0,#f5f7fc 340px,#f5f7fc 100%)}
+:focus-visible{outline:2.5px solid #f97316;outline-offset:2px}
+h1,h2.section-title,.panel h2{letter-spacing:.01em}
+h2.section-title{position:relative;padding-left:15px}
+h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:5px;border-radius:99px;background:linear-gradient(180deg,#f97316,#f59e0b)}
+/* topbar: halka glass, saaf kinara */
+.topbar{background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(79,70,229,.14);box-shadow:0 6px 24px -18px rgba(18,32,84,.45)}
+/* sidebar: active item violet gradient + narangi nishaan */
+.side-item{transition:background .18s ease,color .18s ease,transform .18s ease}
+.side-item:hover{transform:translateX(2px)}
+.side-item.active{background:linear-gradient(90deg,rgba(124,92,255,.34),rgba(79,70,229,.16))!important;box-shadow:inset 0 0 0 1px rgba(167,139,250,.35)}
+.side-item.active svg{color:#ffb066!important}
+.side-count{background:rgba(249,115,22,.18);border-color:rgba(249,115,22,.4);color:#ffcf9e}
+.side-label{color:#8b96c9}
+/* hero: violet + narangi glow, teal gaya */
+.er-hero{background:radial-gradient(640px 320px at 88% -12%,rgba(124,92,255,.38),transparent 62%),radial-gradient(520px 300px at -8% 108%,rgba(249,115,22,.22),transparent 60%),linear-gradient(135deg,#08142c 0%,#101c44 48%,#1d2a6b 100%)}
+.er-hero::before{border-color:rgba(167,139,250,.10)}
+.er-hero h1 .er-hero-hl{background:linear-gradient(92deg,#ffb066,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.er-hero .er-free-pill{background:rgba(249,115,22,.16);color:#ffb066;border-color:rgba(249,115,22,.5)}
+.er-hero-search{border-radius:16px}
+.er-hero-search:focus-within{box-shadow:0 0 0 4px rgba(124,92,255,.5),0 18px 40px rgba(0,0,0,.3)}
+.er-hero-pop button:hover{border-color:#f97316;background:rgba(249,115,22,.16)}
+/* cards: ek radius, halki shadow, hover par uthaan + violet kinara */
+.cat-card,.series-card,.er-cat-card,.tb-card{border-radius:18px;box-shadow:0 2px 10px rgba(18,32,84,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.cat-card:hover,.series-card:hover,.er-cat-card:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.55);box-shadow:0 16px 34px -14px rgba(55,48,163,.35)}
+.er-cat-ic,.cat-band-ic{box-shadow:inset 0 0 0 1px rgba(79,70,229,.14)}
+.series-cta,.cat-go{border-radius:12px}
+/* buttons: primary violet gradient, dabane par halka scale */
+.btn{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease,color .15s ease}
+.btn-primary{background:linear-gradient(135deg,#6d5cff,#4f46e5 55%,#3730a3);box-shadow:0 10px 22px -12px rgba(79,70,229,.75)}
+.btn-primary:hover{background:linear-gradient(135deg,#7c6cff,#5546f0 55%,#3d34b8);box-shadow:0 14px 26px -12px rgba(79,70,229,.8)}
+.btn:active{transform:scale(.97)}
+.btn-ghost:hover{border-color:#7c5cff;color:#4f46e5}
+.er-cta-primary{background:linear-gradient(135deg,#fb923c,#f97316);box-shadow:0 12px 26px -12px rgba(249,115,22,.8)}
+.er-final-cta .er-cta-primary{background:linear-gradient(135deg,#fb923c,#f97316);box-shadow:0 14px 28px -12px rgba(249,115,22,.85)}
+.er-login-btn{background:linear-gradient(135deg,#1d2a6b,#4f46e5);box-shadow:0 10px 22px -12px rgba(79,70,229,.8)}
+/* chips / pills / filter: gol, active par violet gradient */
+.er-cat-pill,.er-sec-chip,.er-year-chip{border-radius:99px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.er-cat-pill.active,.er-sec-chip.active,.er-year-chip.active{background:linear-gradient(135deg,#6d5cff,#4f46e5);color:#fff;border-color:transparent;box-shadow:0 8px 18px -10px rgba(79,70,229,.8)}
+.tag-type{border-color:#c9c2f7;color:#4f46e5;border-radius:99px}
+.tag-free,.free-pill{border-radius:99px}
+/* sawal / option / palette */
+.q-card,.palette{border-radius:18px;box-shadow:0 4px 18px rgba(18,32,84,.08)}
+.opt,.opt-row{border-radius:14px;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.opt:hover,.opt-row:hover{border-color:#a78bfa}
+.opt.sel{border-color:#6d5cff;background:#efedfe;box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.opt.sel .letter{background:linear-gradient(135deg,#6d5cff,#4f46e5);border-color:transparent}
+.opt-row.sel .radio{border-color:#6d5cff}
+.opt-row.sel .radio .dot{background:#6d5cff}
+.opt-row.sel{border-color:#a78bfa;background:#f5f3ff}
+/* modal / login */
+.modal-overlay{background:rgba(8,16,44,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal-card{border-radius:22px;box-shadow:0 28px 64px rgba(8,16,44,.35)}
+.er-login-card{border-top:5px solid #f97316}
+.er-login-logo{box-shadow:0 12px 26px -12px rgba(79,70,229,.7)}
+/* mobile bottom nav: glass + narangi active */
+.er-mnav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(79,70,229,.16)}
+.er-mnav-btn[aria-current="page"]{color:#c2410c;background:#ffedd5}
+/* night mode: poora gehra navy, grey nahi */
+.player-page[data-night="1"] .player-main{background:#0a1230}
+.player-page[data-night="1"] .tb-sections{background:#101c44;border-bottom-color:#24365e}
+.player-page[data-night="1"] .view-select{background:#16235a;color:#e8edff;border-color:#2c3f7d}
+.player-page[data-night="1"] .modal-card{background:#111c44}
+.player-page[data-night="1"] .modal-foot{background:#111c44;border-top-color:#24365e}
+.player-page[data-night="1"] .q-prog{background:#24365e}
+@media(prefers-reduced-motion:reduce){.cat-card,.series-card,.er-cat-card,.btn,.side-item,.opt,.opt-row{transition:none}.cat-card:hover,.series-card:hover,.er-cat-card:hover,.side-item:hover{transform:none}}

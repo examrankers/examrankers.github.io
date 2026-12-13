@@ -1185,3 +1185,19 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   .opt-row{font-size:14px!important}
   .player-footer .foot-btn{font-size:12px!important}
 }
+
+/* ===== Design polish (13 Dec 2026): test screen bhi wahi
+   navy / violet-blue / orange language ===== */
+.tb-topbar{background:linear-gradient(120deg,#0c1a36,#1d2a6b 60%,#3730a3)}
+.section-pill{border-radius:99px;transition:background .15s ease,color .15s ease}
+.section-pill{background:linear-gradient(135deg,#2b3a8f,#4f46e5);color:#fff;box-shadow:0 8px 18px -10px rgba(79,70,229,.7)}
+.tool-btn{border-radius:11px;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.tool-btn:hover{border-color:#a78bfa;color:#4f46e5;background:#f5f3ff}
+.pal-tile{border-radius:11px;transition:transform .12s ease,box-shadow .12s ease}
+.pal-tile:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(18,32,84,.5)}
+.player-footer{box-shadow:0 -8px 24px -14px rgba(18,32,84,.35)}
+.player-footer .foot-btn{border-radius:12px}
+.player-footer #btn-next{background:linear-gradient(135deg,#6d5cff,#4f46e5 55%,#3730a3);color:#fff;border-color:transparent;box-shadow:0 10px 22px -12px rgba(79,70,229,.8)}
+.sec-prog-row{border-radius:13px}
+.sec-prog-row.is-current{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(124,92,255,.16)}
+@media(prefers-reduced-motion:reduce){.pal-tile,.section-pill,.tool-btn{transition:none}.pal-tile:hover{transform:none}}
