@@ -1846,7 +1846,12 @@
         home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
         file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9L19 6.5v15H6z"/><path d="M14.5 2.5v4.5H19M9 11h6M9 14.5h6M9 18h4"/></svg>',
         chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg>',
-        help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.5c1.4 0 2.5 1 2.5 2.2 0 1.7-2.5 2-2.5 3.8"/><path d="M12 17h.01"/></svg>'
+        help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.5c1.4 0 2.5 1 2.5 2.2 0 1.7-2.5 2-2.5 3.8"/><path d="M12 17h.01"/></svg>',
+        resume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>',
+        practice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>',
+        study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
+        vocab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 12 4l7 16"/><path d="M8.2 14h7.6"/></svg>',
+        plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4.5"/></svg>'
       };
 
       function closeDropdowns() {
@@ -2553,6 +2558,10 @@
         if (action === "series") return "#test-series";
         if (action === "papers") return "#previous-year-papers";
         if (action === "results") return "#attempted-tests";
+        if (action === "resume") return "#resume-tests";
+        if (action === "practice") return "#practice-centre";
+        if (action === "study") return "#my-study";
+        if (action === "doubt") return "#doubt-list";
         if (action === "cat") return "#exams-" + cat;
         return "#home";
       }
@@ -2562,6 +2571,10 @@
         if (h === "#test-series") return { action: "series" };
         if (h === "#previous-year-papers") return { action: "papers" };
         if (h === "#attempted-tests") return { action: "results" };
+        if (h === "#resume-tests") return { action: "resume" };
+        if (h === "#practice-centre") return { action: "practice" };
+        if (h === "#my-study") return { action: "study" };
+        if (h === "#doubt-list") return { action: "doubt" };
         if (h === "#exams") return { action: "exams" };
         var m = h.match(/^#exams-([a-z0-9-]+)$/);
         if (m) return { action: "cat", cat: m[1] };
@@ -2597,9 +2610,24 @@
           }
           return;
         }
+        setTabs(action);
         if (action === "home") goHomeThen(null);
         else if (action === "series") goHomeThen("series-sections");
         else if (action === "papers") goHomeThen("all-papers");
+        else if (action === "resume" || action === "practice" ||
+                 action === "study" || action === "doubt") {
+          var _target = action === "resume" ? "adhure-tests"
+            : action === "practice" ? "er-hub-card"
+            : action === "study" ? "er-my-study" : "er-reports-card";
+          goHomeThen(_target);
+          [700, 1800, 3200].forEach(function (ms) {
+            setTimeout(function () {
+              var el = document.getElementById(_target) ||
+                document.getElementById("er-my-study");
+              if (el) el.scrollIntoView({ block: "start" });
+            }, ms);
+          });
+        }
         else if (action === "results") {
           saveProgress(); stopTimer(); session = null;
           closeDropdowns(); closeSidebar(); renderAttempts();
@@ -2647,6 +2675,14 @@
         else if (t.closest("#side-series")) erSideAction("series");
         else if (t.closest("#side-papers")) erSideAction("papers");
         else if (t.closest("#side-results")) erSideAction("results");
+        else if (t.closest("#side-resume")) erSideAction("resume");
+        else if (t.closest("#side-practice")) erSideAction("practice");
+        else if (t.closest("#side-study")) erSideAction("study");
+        else if (t.closest("#side-doubt")) erSideAction("doubt");
+        else if (t.closest("#side-progress")) setTabs("progress");
+        else if (t.closest("#side-searchq")) setTabs("searchq");
+        else if (t.closest("#side-vocab")) setTabs("vocab");
+        else if (t.closest("#side-plan")) setTabs("plan");
       });
 
             (function initShell() {
@@ -2674,6 +2710,11 @@
             (SHELL_ICONS[cat.cat] || SHELL_ICONS.other) + '<span>' + esc(cat.title) + '</span>' +
             '<span class="side-count num">' + catCounts[cat.cat] + '</span></button>';
         });
+        /* Sidebar bhara hua (13 Dec 2026, "sidebar ko theek se
+           bhar"): kaam ke item santulit samoohon mein — TESTS aur
+           STUDY. Exams ki lambi list, Aaj ka Sawaal aur Exam
+           Countdown sidebar mein nahi (woh homepage par hain).
+           Har item asal page/section kholta hai. */
         document.getElementById("side-nav").innerHTML =
           '<div class="side-group">' +
             '<button class="side-item" type="button" data-side="home" id="side-home">' + SHELL_ICONS.home + '<span>Home</span></button>' +
@@ -2682,6 +2723,16 @@
             '<button class="side-item" type="button" data-side="series" id="side-series">' + SHELL_ICONS.grid + '<span>Test Series</span><span class="side-count num">' + (CATEGORIES.length ? examTotal : "\u2026") + '</span></button>' +
             '<button class="side-item" type="button" data-side="papers" id="side-papers">' + SHELL_ICONS.file + '<span>Previous Year Papers</span><span class="side-count num">' + (CATEGORIES.length ? erPyqCount() : "\u2026") + '</span></button>' +
             '<button class="side-item" type="button" data-side="results" id="side-results">' + SHELL_ICONS.chart + '<span>Attempted Tests</span></button>' +
+            '<button class="side-item" type="button" data-side="resume" id="side-resume">' + SHELL_ICONS.resume + '<span>Resume Tests</span></button>' +
+          '</div>' +
+          '<div class="side-group"><p class="side-label">STUDY</p>' +
+            '<button class="side-item" type="button" data-side="practice" id="side-practice">' + SHELL_ICONS.practice + '<span>Practice Centre</span></button>' +
+            '<button class="side-item" type="button" data-side="study" id="side-study">' + SHELL_ICONS.study + '<span>My Study</span></button>' +
+            '<button class="side-item" type="button" data-side="progress" id="side-progress" data-dash-open>' + SHELL_ICONS.chart + '<span>My Progress</span></button>' +
+            '<button class="side-item" type="button" data-side="searchq" id="side-searchq" data-qs-open-page>' + SHELL_ICONS.search + '<span>Search Questions</span></button>' +
+            '<button class="side-item" type="button" data-side="vocab" id="side-vocab" data-vocab-open>' + SHELL_ICONS.vocab + '<span>Vocabulary</span></button>' +
+            '<button class="side-item" type="button" data-side="plan" id="side-plan" data-plan-open>' + SHELL_ICONS.plan + '<span>Study Plan</span></button>' +
+            '<button class="side-item" type="button" data-side="doubt" id="side-doubt">' + SHELL_ICONS.help + '<span>Doubt List</span></button>' +
           '</div>' +
           '<div class="side-group">' +
             '<button class="side-item" type="button" id="side-install" data-er-install-side>' +

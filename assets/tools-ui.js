@@ -4029,7 +4029,7 @@
               ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
               : state === "bad"
                 ? '<span class="meta-pill pill-bad">Marks ' + (r.mode === "exam" && negTxt !== "0" ? "−" + negTxt : "0") + '</span>'
-                : '<span class="meta-pill pill-ok">Marks +' + fmtMark(t.marksEach) + '</span>';
+                : '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>';
         var statePill = reFresh ? ""
           : reDone
             ? (reChoice === q.a && !q.del

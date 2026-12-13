@@ -1700,3 +1700,16 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .side-free{margin-top:7px;padding-top:7px;font-size:12.5px}
 @media(max-width:1023px){.sidebar{width:min(84vw,280px)}}
 @media(max-width:760px){#sidebar,.sidebar{width:min(84vw,280px)!important;max-width:84vw}}
+
+/* ===== Sidebar bhara hua (13 Dec 2026): "sidebar ko theek se bhar" =====
+   13 kaam ke item, santulit samooh, bheed nahi; patla scrollbar. */
+.sidebar{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(249,115,22,.55) transparent}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(249,115,22,.55);border-radius:99px}
+.side-group{margin-bottom:12px}
+.side-label{margin:0 8px 5px;font-size:10.5px;letter-spacing:.14em}
+.side-item{min-height:40px;padding:7px 10px;font-size:14px;gap:10px}
+.side-item svg{width:18px;height:18px;flex:0 0 auto}
+.side-stats{margin-top:4px}
+@media(max-width:1023px){.sidebar{width:min(86vw,292px)}}
+@media(max-width:760px){#sidebar,.sidebar{width:min(86vw,292px)!important;max-width:86vw}}
