@@ -5334,6 +5334,145 @@
         erAgrState().quiz = null;
         erAgrRefresh();
       }
+      /* Antariksh kendra (14 Dec 2026): SSC / RRB general
+         awareness mein ISRO mission, prakshepan yaan,
+         kendra aur vyakti seedhe poochhe jate hain
+         (research: kai sources) — 60 maanak tathya 4
+         samoohon mein + chhipaakar abhyaas (streak, best
+         erArtBest mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_ART_TABS = [["nritya", "शास्त्रीय व लोक नृत्य", "Classical & Folk Dance"], ["vadya", "वाद्य व संगीतकार", "Instruments & Musicians"], ["tyohar", "त्योहार व मेले", "Festivals & Fairs"], ["kala", "चित्रकला व शिल्प", "Painting & Craft"]];
+      var ER_ART = {"nritya": [["भरतनाट्यम", "Bharatanatyam", "तमिलनाडु का शास्त्रीय नृत्य, मंदिर परंपरा से जुड़ा", "Classical dance of Tamil Nadu, linked to temple tradition"], ["कथक", "Kathak", "उत्तर भारत का शास्त्रीय नृत्य, 'कथा कहने' से नाम पड़ा", "Classical dance of north India, named from storytelling"], ["कथकली", "Kathakali", "केरल का नृत्य-नाटक, भारी मेकअप और वेशभूषा", "Dance-drama of Kerala with heavy makeup and costume"], ["कुचिपुड़ी", "Kuchipudi", "आंध्र प्रदेश का शास्त्रीय नृत्य-नाटक", "Classical dance-drama of Andhra Pradesh"], ["ओडिसी", "Odissi", "ओडिशा का शास्त्रीय नृत्य, त्रिभंग मुद्रा प्रसिद्ध", "Classical dance of Odisha, known for the tribhanga pose"], ["मणिपुरी", "Manipuri", "मणिपुर का शास्त्रीय नृत्य, रास लीला पर आधारित", "Classical dance of Manipur based on Raas Leela"], ["मोहिनीअट्टम", "Mohiniyattam", "केरल का शास्त्रीय नृत्य, लास्य भाव प्रधान", "Classical dance of Kerala with graceful lasya movements"], ["सत्त्रिया", "Sattriya", "असम का शास्त्रीय नृत्य, शंकरदेव ने शुरू किया", "Classical dance of Assam started by Sankardev"], ["भांगड़ा", "Bhangra", "पंजाब का लोक नृत्य, फ़सल कटाई से जुड़ा", "Folk dance of Punjab linked to harvest"], ["गरबा", "Garba", "गुजरात का लोक नृत्य, नवरात्रि में किया जाता है", "Folk dance of Gujarat performed during Navratri"], ["घूमर", "Ghoomar", "राजस्थान का लोक नृत्य, घेरदार घाघरा पहनकर", "Folk dance of Rajasthan performed in flared skirts"], ["लावणी", "Lavani", "महाराष्ट्र का लोक नृत्य-गीत रूप", "Folk dance-song form of Maharashtra"], ["बिहू नृत्य", "Bihu Dance", "असम का लोक नृत्य, वसंत ऋतु में होता है", "Folk dance of Assam performed in spring"], ["यक्षगान", "Yakshagana", "कर्नाटक का पारंपरिक नृत्य-नाटक रूप", "Traditional dance-drama form of Karnataka"], ["छऊ", "Chhau", "झारखंड, ओडिशा व बंगाल का मुखौटा नृत्य", "Masked dance of Jharkhand, Odisha and Bengal"]], "vadya": [["सितार", "Sitar", "पंडित रविशंकर इसके विश्व प्रसिद्ध वादक थे", "Pandit Ravi Shankar was its world-famous player"], ["सरोद", "Sarod", "उस्ताद अमजद अली ख़ान प्रसिद्ध वादक हैं", "Ustad Amjad Ali Khan is a famous player"], ["तबला", "Tabla", "उस्ताद ज़ाकिर हुसैन प्रसिद्ध वादक थे", "Ustad Zakir Hussain was a famous player"], ["शहनाई", "Shehnai", "उस्ताद बिस्मिल्लाह ख़ान प्रसिद्ध वादक थे", "Ustad Bismillah Khan was a famous player"], ["बाँसुरी", "Bansuri", "पंडित हरिप्रसाद चौरसिया प्रसिद्ध वादक हैं", "Pandit Hariprasad Chaurasia is a famous player"], ["संतूर", "Santoor", "पंडित शिवकुमार शर्मा प्रसिद्ध वादक थे", "Pandit Shivkumar Sharma was a famous player"], ["वीणा", "Veena", "कर्नाटक संगीत का प्रमुख तंतु वाद्य", "Main string instrument of Carnatic music"], ["मृदंगम", "Mridangam", "कर्नाटक संगीत का प्रमुख ताल वाद्य", "Main percussion instrument of Carnatic music"], ["पखावज", "Pakhawaj", "ध्रुपद गायन के साथ बजने वाला ताल वाद्य", "Percussion instrument played with dhrupad singing"], ["सारंगी", "Sarangi", "गायन की संगत में बजने वाला तंतु वाद्य", "String instrument used to accompany singing"], ["हिंदुस्तानी संगीत", "Hindustani Music", "उत्तर भारत की शास्त्रीय संगीत परंपरा, घराना पद्धति", "North Indian classical tradition with the gharana system"], ["कर्नाटक संगीत", "Carnatic Music", "दक्षिण भारत की शास्त्रीय संगीत परंपरा, कृति प्रधान", "South Indian classical tradition centred on kritis"], ["नाट्यशास्त्र", "Natyashastra", "भरत मुनि द्वारा रचित नाट्य व नृत्य का ग्रंथ", "Treatise on drama and dance by Bharata Muni"], ["संगीत नाटक अकादमी", "Sangeet Natak Akademi", "1952 में स्थापित, मुख्यालय नई दिल्ली", "Established in 1952, headquarters in New Delhi"], ["लता मंगेशकर", "Lata Mangeshkar", "'स्वर कोकिला' कहलाती हैं, भारत रत्न मिला", "Called the Nightingale of India, received the Bharat Ratna"]], "tyohar": [["पोंगल", "Pongal", "तमिलनाडु का फ़सल त्योहार, जनवरी में मनाया जाता है", "Harvest festival of Tamil Nadu celebrated in January"], ["ओणम", "Onam", "केरल का त्योहार, वल्लमकली नौका दौड़ होती है", "Festival of Kerala with the Vallamkali boat race"], ["बिहू", "Bihu", "असम का फ़सल त्योहार, साल में तीन बार", "Harvest festival of Assam held three times a year"], ["लोहड़ी", "Lohri", "पंजाब का त्योहार, जनवरी में अलाव जलाकर", "Festival of Punjab celebrated with bonfires in January"], ["बैसाखी", "Baisakhi", "पंजाब में फ़सल कटाई और खालसा स्थापना दिवस", "Harvest festival in Punjab and Khalsa foundation day"], ["दुर्गा पूजा", "Durga Puja", "पश्चिम बंगाल का प्रमुख त्योहार, शारदीय नवरात्रि में", "Major festival of West Bengal during Sharad Navratri"], ["छठ पूजा", "Chhath Puja", "बिहार व पूर्वी उत्तर प्रदेश में सूर्य उपासना का पर्व", "Sun worship festival in Bihar and eastern Uttar Pradesh"], ["हॉर्नबिल महोत्सव", "Hornbill Festival", "नागालैंड का सांस्कृतिक महोत्सव, दिसंबर में", "Cultural festival of Nagaland held in December"], ["कुंभ मेला", "Kumbh Mela", "हरिद्वार, प्रयागराज, उज्जैन व नाशिक में बारी-बारी से", "Held in rotation at Haridwar, Prayagraj, Ujjain and Nashik"], ["पुष्कर मेला", "Pushkar Fair", "राजस्थान के अजमेर ज़िले में ऊँट मेला", "Camel fair in Ajmer district of Rajasthan"], ["गणेश चतुर्थी", "Ganesh Chaturthi", "महाराष्ट्र में विशेष धूम से मनाया जाता है", "Celebrated with special fervour in Maharashtra"], ["रथ यात्रा", "Rath Yatra", "पुरी, ओडिशा में भगवान जगन्नाथ की यात्रा", "Journey of Lord Jagannath at Puri, Odisha"], ["मकर संक्रांति", "Makar Sankranti", "सूर्य के उत्तरायण होने पर मनाया जाने वाला पर्व", "Festival marking the sun moving northward"], ["तीज", "Teej", "राजस्थान व उत्तर भारत में वर्षा ऋतु का त्योहार", "Monsoon festival in Rajasthan and north India"], ["बुद्ध पूर्णिमा", "Buddha Purnima", "भगवान बुद्ध के जन्म का पर्व, वैशाख पूर्णिमा को", "Festival of Lord Buddha's birth on Vaishakh Purnima"]], "kala": [["मधुबनी चित्रकला", "Madhubani Painting", "बिहार के मिथिला क्षेत्र की लोक चित्रकला", "Folk painting of the Mithila region of Bihar"], ["वारली चित्रकला", "Warli Painting", "महाराष्ट्र की जनजातीय चित्रकला, सफ़ेद आकृतियाँ", "Tribal painting of Maharashtra with white figures"], ["पट्टचित्र", "Pattachitra", "ओडिशा की पारंपरिक कपड़ा चित्रकला", "Traditional cloth painting of Odisha"], ["कलमकारी", "Kalamkari", "आंध्र प्रदेश व तेलंगाना की हस्त चित्रित कला", "Hand-painted art of Andhra Pradesh and Telangana"], ["गोंड चित्रकला", "Gond Painting", "मध्य प्रदेश की जनजातीय चित्रकला", "Tribal painting of Madhya Pradesh"], ["फड़ चित्रकला", "Phad Painting", "राजस्थान की लंबी कपड़ा चित्र परंपरा", "Long cloth scroll painting tradition of Rajasthan"], ["तंजौर चित्रकला", "Tanjore Painting", "तमिलनाडु की सोने की परत वाली चित्रकला", "Gold-foil painting tradition of Tamil Nadu"], ["कांगड़ा चित्रकला", "Kangra Painting", "हिमाचल प्रदेश की पहाड़ी लघु चित्रकला", "Pahari miniature painting of Himachal Pradesh"], ["अजंता गुफाएँ", "Ajanta Caves", "महाराष्ट्र में बौद्ध भित्ति चित्रों के लिए प्रसिद्ध", "Famous in Maharashtra for Buddhist wall paintings"], ["एलोरा गुफाएँ", "Ellora Caves", "महाराष्ट्र में कैलाश मंदिर एक ही चट्टान से कटा है", "Kailasa temple in Maharashtra cut from a single rock"], ["खजुराहो मंदिर", "Khajuraho Temples", "मध्य प्रदेश में चंदेल काल के मंदिर समूह", "Temple group of the Chandela period in Madhya Pradesh"], ["कोणार्क सूर्य मंदिर", "Konark Sun Temple", "ओडिशा में रथ के आकार का सूर्य मंदिर", "Chariot-shaped Sun temple in Odisha"], ["चिकनकारी", "Chikankari", "लखनऊ, उत्तर प्रदेश की प्रसिद्ध कढ़ाई कला", "Famous embroidery art of Lucknow, Uttar Pradesh"], ["बंधेज", "Bandhej", "राजस्थान व गुजरात की बाँधकर रंगने की कला", "Tie-and-dye art of Rajasthan and Gujarat"], ["पश्मीना", "Pashmina", "कश्मीर की प्रसिद्ध महीन ऊनी शाल कला", "Famous fine woollen shawl craft of Kashmir"]]};
+      function erArtState() {
+        if (!window.__erArt) window.__erArt = { tab: "nritya", quiz: null };
+        return window.__erArt;
+      }
+      function erArtBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erArtBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erArtQuizMake(tab) {
+        var list = ER_ART[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erArtQuizHtml() {
+        var st = erArtState(), qz = st.quiz;
+        if (!qz) {
+          var best = erArtBest();
+          return '<button type="button" data-art-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-art-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "vadya"
+          ? erST("इस वाद्य या संगीत तथ्य का सही विवरण चुनो:", "Choose the correct detail for this instrument or music fact:")
+          : st.tab === "tyohar"
+          ? erST("इस त्योहार या मेले का सही विवरण चुनो:", "Choose the correct detail for this festival or fair:")
+          : st.tab === "kala"
+          ? erST("इस चित्रकला या शिल्प का सही विवरण चुनो:", "Choose the correct detail for this painting or craft:")
+          : erST("इस नृत्य का सही विवरण चुनो:", "Choose the correct detail for this dance:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-art-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erArtHtml() {
+        var st = erArtState();
+        var tabs = ER_ART_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-art-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_ART[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-art-card" data-home-extra aria-label="' +
+          erST("🎨 कला-संस्कृति केंद्र", "Art & Culture Centre") + '">' +
+          "<h2>" + erST("🎨 कला-संस्कृति केंद्र", "Art & Culture Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB की General Awareness में नृत्य-राज्य, वाद्य-संगीतकार, त्योहार और चित्रकला सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Dance-state pairs, instrument-musicians, festivals and paintings are asked directly in SSC and RRB General Awareness — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-art-quiz" style="margin-top:14px">' +
+          erArtQuizHtml() + "</div></section>";
+      }
+      function erArtRefresh() {
+        var card = document.getElementById("er-art-card");
+        if (card) card.outerHTML = erArtHtml();
+      }
+      function erArtQuizStart() {
+        var st = erArtState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erArtQuizMake(st.tab) };
+        erArtRefresh();
+      }
+      function erArtQuizAnswer(val) {
+        var st = erArtState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erArtBest()) {
+            try {
+              localStorage.setItem("erArtBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erArtQuizMake(st.tab);
+        erArtRefresh();
+      }
+      function erArtQuizStop() {
+        erArtState().quiz = null;
+        erArtRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
