@@ -841,6 +841,29 @@
             typeof erFormulaQuizStop === "function") {
           erFormulaQuizStop(); return;
         }
+
+        var idmTab = t.closest("[data-idm-tab]");
+        if (idmTab && !idmTab.disabled &&
+            typeof erIdmState === "function") {
+          erIdmState().tab = idmTab.getAttribute("data-idm-tab");
+          erIdmState().quiz = null;
+          erIdiomRefresh(); return;
+        }
+        var idmStart = t.closest("[data-idm-quiz-start]");
+        if (idmStart && !idmStart.disabled &&
+            typeof erIdiomQuizStart === "function") {
+          erIdiomQuizStart(); return;
+        }
+        var idmOpt = t.closest("[data-idm-opt]");
+        if (idmOpt && !idmOpt.disabled &&
+            typeof erIdiomQuizAnswer === "function") {
+          erIdiomQuizAnswer(idmOpt.getAttribute("data-idm-opt")); return;
+        }
+        var idmStop = t.closest("[data-idm-quiz-stop]");
+        if (idmStop && !idmStop.disabled &&
+            typeof erIdiomQuizStop === "function") {
+          erIdiomQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

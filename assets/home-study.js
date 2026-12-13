@@ -1629,6 +1629,217 @@
         erFormulaRefresh();
       }
 
+      /* Muhavara kendra (13 Dec 2026): SSC GD/MTS/CGL Hindi
+         mein muhavare-lokoktiyon se har shift 2-4 sawal aate
+         hain (research: SSC GD Hindi vishleshana) — sabse
+         zyada poochhe jaane wale 60 muhavare 4 samoohon mein
+         + arth chhipaakar yaad-abhyaas (streak, best streak
+         erIdiomBest mein). Saare muhavare maanak hain,
+         kisi site se copy nahi. English mode mein angrezi
+         samkaksh + arth dikhta hai, Hindi leak nahi. */
+      var ER_IDM_TABS = [
+        ["body", "शरीर", "Body"],
+        ["num", "संख्या · पशु", "Numbers · Animals"],
+        ["feel", "भाव · व्यवहार", "Feelings · Behaviour"],
+        ["lok", "लोकोक्तियाँ", "Proverbs"]
+      ];
+      var ER_IDM = {
+        body: [
+          ["आँखों का तारा होना", "Apple of one's eye", "बहुत प्रिय होना", "Very dear to someone"],
+          ["अंगूठा दिखाना", "Give the thumbs down", "मना कर देना", "To refuse flatly"],
+          ["कान भरना", "Poison someone's ears", "चुगली करना", "To backbite and mislead"],
+          ["नाक कटना", "Lose face", "बदनामी होना", "To be disgraced"],
+          ["दाँत खट्टे करना", "Give a bloody nose", "पराजित करना", "To defeat someone badly"],
+          ["हाथ मलना", "Wring one's hands", "पछताना", "To regret bitterly"],
+          ["पीठ थपथपाना", "Pat on the back", "शाबाशी देना", "To praise and encourage"],
+          ["कलेजे पर साँप लोटना", "Green with envy", "ईर्ष्या होना", "To burn with jealousy"],
+          ["मुँह में पानी आना", "Mouth-watering", "लालच होना", "To feel tempted to eat"],
+          ["सिर पर कफ़न बाँधना", "Ready to die for it", "मरने को तैयार होना", "Prepared to sacrifice life"],
+          ["पेट में चूहे दौड़ना", "Stomach rumbling", "बहुत भूख लगना", "To feel very hungry"],
+          ["आँखें बिछाना", "Wait with open arms", "आतुरता से प्रतीक्षा करना", "To wait eagerly"],
+          ["कमर कसना", "Gird up one's loins", "तैयार होना", "To get ready for action"],
+          ["एड़ी-चोटी का ज़ोर लगाना", "Leave no stone unturned", "पूरी कोशिश करना", "To try with full effort"],
+          ["नाक में दम करना", "Drive someone up the wall", "बहुत परेशान करना", "To trouble someone greatly"]
+        ],
+        num: [
+          ["नौ दो ग्यारह होना", "Take to one's heels", "भाग जाना", "To run away"],
+          ["उन्नीस-बीस का अंतर", "A hair's breadth apart", "बहुत कम अंतर", "A very slight difference"],
+          ["तीन तेरह होना", "Scatter in all directions", "तितर-बितर होना", "To get dispersed"],
+          ["ऊँट के मुँह में जीरा", "A drop in the ocean", "आवश्यकता से बहुत कम", "Far less than needed"],
+          ["आस्तीन का साँप", "Snake in the grass", "कपटी मित्र", "A treacherous friend"],
+          ["गूलर का फूल होना", "Once in a blue moon", "दुर्लभ होना", "Very rare to see"],
+          ["घोड़े बेचकर सोना", "Sleep like a log", "निश्चिंत होकर सोना", "To sleep without worry"],
+          ["बिल्ली के गले में घंटी बाँधना", "Bell the cat", "ख़तरनाक काम अपने सिर लेना", "To take up a risky task"],
+          ["मगरमच्छ के आँसू", "Crocodile tears", "दिखावटी सहानुभूति", "False show of sorrow"],
+          ["अंधे के हाथ बटेर लगना", "A windfall", "अचानक लाभ मिलना", "Unexpected gain by luck"],
+          ["कुत्ते की मौत मरना", "Die a dog's death", "बुरी तरह मरना", "To die miserably"],
+          ["साँप-छछूँदर की गति", "Between the devil and the deep sea", "दुविधा में पड़ना", "Caught in a dilemma"],
+          ["एक पंथ दो काज", "Kill two birds with one stone", "एक काम से दो लाभ", "Two gains from one effort"],
+          ["चार चाँद लगाना", "Add lustre", "शोभा बढ़ाना", "To enhance the beauty"],
+          ["भेड़ की खाल में भेड़िया", "Wolf in sheep's clothing", "धोखेबाज़ व्यक्ति", "A deceitful person in disguise"]
+        ],
+        feel: [
+          ["ईद का चाँद होना", "Seen once in a blue moon", "बहुत दिनों बाद दिखाई देना", "To appear after a long time"],
+          ["हवा से बातें करना", "Run like the wind", "बहुत तेज़ दौड़ना", "To run very fast"],
+          ["आग में घी डालना", "Add fuel to the fire", "क्रोध और बढ़ाना", "To make anger worse"],
+          ["पानी-पानी होना", "Hang one's head in shame", "बहुत लज्जित होना", "To feel deeply ashamed"],
+          ["लोहे के चने चबाना", "A hard nut to crack", "बहुत कठिन काम करना", "To do a very tough task"],
+          ["दिन में तारे दिखाई देना", "See stars", "होश उड़ जाना", "To be stunned senseless"],
+          ["बाग़-बाग़ होना", "On cloud nine", "बहुत प्रसन्न होना", "To be extremely happy"],
+          ["टेढ़ी खीर", "A tough nut", "कठिन कार्य", "A difficult job"],
+          ["श्रीगणेश करना", "Make a start", "आरंभ करना", "To begin something"],
+          ["इतिश्री होना", "Come to an end", "समाप्त होना", "To be finished"],
+          ["हाथ-पाँव फूलना", "Get cold feet", "घबरा जाना", "To panic with fear"],
+          ["मुँह पर ताला लगाना", "Keep mum", "चुप रहना", "To stay silent"],
+          ["अपने पाँव पर कुल्हाड़ी मारना", "Shoot oneself in the foot", "अपना नुकसान स्वयं करना", "To harm oneself"],
+          ["आसमान सिर पर उठाना", "Raise the roof", "बहुत शोर मचाना", "To make a huge noise"],
+          ["कच्चा चिट्ठा खोलना", "Spill the beans", "रहस्य प्रकट करना", "To reveal secrets"]
+        ],
+        lok: [
+          ["अधजल गगरी छलकत जाए", "Empty vessels make the most noise", "कम ज्ञान वाला अधिक दिखावा करता है", "Little knowledge shows off most"],
+          ["नाच न जाने आँगन टेढ़ा", "A bad workman blames his tools", "अपनी कमी छिपाकर दूसरों में दोष निकालना", "Blaming others for own faults"],
+          ["जैसी करनी वैसी भरनी", "As you sow, so shall you reap", "कर्म के अनुसार फल मिलता है", "Result matches one's deeds"],
+          ["ऊँची दुकान फीका पकवान", "All show, no substance", "दिखावा अधिक, गुण कम", "More show than quality"],
+          ["खोदा पहाड़ निकली चुहिया", "Much ado about nothing", "मेहनत अधिक, फल कम", "Great effort, tiny result"],
+          ["अंधा बाँटे रेवड़ी फिर-फिर अपने को दे", "Favouring one's own", "पक्षपात करना", "To favour one's own people"],
+          ["घर की मुर्गी दाल बराबर", "Familiarity breeds contempt", "घर की चीज़ का मूल्य नहीं समझना", "Home things are undervalued"],
+          ["दूर के ढोल सुहावने", "Distance lends enchantment", "दूर की चीज़ अच्छी लगती है", "Faraway things look better"],
+          ["एक अनार सौ बीमार", "Too many claimants", "चीज़ कम, चाहने वाले अधिक", "One thing, many seekers"],
+          ["चोर की दाढ़ी में तिनका", "A guilty conscience", "दोषी स्वयं संदेह करता है", "The guilty betray themselves"],
+          ["बूँद-बूँद से घड़ा भरता है", "Many a little makes a mickle", "थोड़ा-थोड़ा करके बहुत होता है", "Small savings add up"],
+          ["आप भला तो जग भला", "Good sees good everywhere", "अच्छे को सब अच्छे लगते हैं", "The good find all good"],
+          ["जैसी बहे बयार पीठ तब तैसी दीजे", "Trim one's sails to the wind", "समय के अनुसार बदल जाना चाहिए", "Adapt to the times"],
+          ["कंगाली में आटा गीला", "Misfortunes never come alone", "मुसीबत में और मुसीबत", "Trouble upon trouble"],
+          ["हीरे की परख जौहरी जाने", "Only a jeweller knows a diamond", "गुण की पहचान गुणी ही करता है", "Only experts judge true worth"]
+        ]
+      };
+      function erIdmState() {
+        if (!window.__erIdiom)
+          window.__erIdiom = { tab: "body", quiz: null };
+        return window.__erIdiom;
+      }
+      function erIdmBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erIdiomBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erIdmQuizMake(tab) {
+        var list = ER_IDM[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erIdmQuizHtml() {
+        var st = erIdmState(), qz = st.quiz;
+        if (!qz) {
+          var best = erIdmBest();
+          return '<button type="button" data-idm-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("अर्थ छिपाकर अभ्यास शुरू करो", "Start meaning practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var opts = (erST("hi", "en") === "en" ? qz.cur.optsEn
+          : qz.cur.optsHi).map(function (o) {
+          return '<button type="button" data-idm-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left">' + esc(o) + "</button>";
+        }).join("");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' +
+          erST("इसका सही अर्थ चुनो:", "Choose the correct meaning:") +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-idm-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erIdiomHtml() {
+        var st = erIdmState();
+        var tabs = ER_IDM_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-idm-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_IDM[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' +
+            esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-idiom-card" data-home-extra aria-label="' +
+          erST("मुहावरा केंद्र", "Idioms Centre") + '">' +
+          "<h2>💬 " + erST("मुहावरा केंद्र", "Idioms Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC GD, MTS और CGL की Hindi में मुहावरे-लोकोक्तियों से हर shift सवाल आते हैं — रोज़ एक समूह देखो, फिर अर्थ छिपाकर अभ्यास करो।",
+               "Idioms and proverbs appear in every SSC Hindi shift — glance at one group daily, then practise the meanings from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-idiom-quiz" style="margin-top:14px">' +
+          erIdmQuizHtml() + "</div></section>";
+      }
+      function erIdiomRefresh() {
+        var card = document.getElementById("er-idiom-card");
+        if (card) card.outerHTML = erIdiomHtml();
+      }
+      function erIdiomQuizStart() {
+        var st = erIdmState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erIdmQuizMake(st.tab) };
+        erIdiomRefresh();
+      }
+      function erIdiomQuizAnswer(val) {
+        var st = erIdmState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erIdmBest()) {
+            try {
+              localStorage.setItem("erIdiomBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही अर्थ: ", "Wrong — correct meaning: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erIdmQuizMake(st.tab);
+        erIdiomRefresh();
+      }
+      function erIdiomQuizStop() {
+        erIdmState().quiz = null;
+        erIdiomRefresh();
+      }
+
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
