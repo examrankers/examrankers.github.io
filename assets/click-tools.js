@@ -781,6 +781,21 @@
         if (ekReset && !ekReset.disabled && typeof erExamKitReset === "function") {
           erExamKitReset(); return;
         }
+        var ttSave = t.closest("[data-tt-save]");
+        if (ttSave && !ttSave.disabled &&
+            typeof erTimetableSaveFromForm === "function") {
+          erTimetableSaveFromForm(); return;
+        }
+        var ttPreset = t.closest("[data-tt-preset]");
+        if (ttPreset && !ttPreset.disabled &&
+            typeof erTimetablePreset === "function") {
+          erTimetablePreset(); return;
+        }
+        var ttClear = t.closest("[data-tt-clear]");
+        if (ttClear && !ttClear.disabled &&
+            typeof erTimetableClear === "function") {
+          erTimetableClear(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;

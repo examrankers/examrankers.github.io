@@ -944,6 +944,181 @@
           '<p style="margin:12px 0 0;"><button class="outline-cyan-btn" type="button" data-examkit-reset="1">' +
           erST("Checklist reset करो", "Reset checklist") + "</button></p></section>";
       }
+
+      /* Saaptaahik samay-saarani (13 Dec 2026): har din 3 slot,
+         vishay chuno, aaj ka din alag dikhta hai, hafte ka
+         hisaab (kaun sa vishay kitni baar, kaun chhoota) saath
+         mein. Santulit preset research par hai: roz mukhya
+         vishay + dohraav, Ravivaar Mock + dohraav + aaraam.
+         Data sirf isi browser mein (erTimetable). */
+      var ER_TT_SUBJECTS = [
+        ["", "— खाली —", "— Empty —"],
+        ["maths", "गणित", "Maths"],
+        ["reasoning", "तर्कशक्ति", "Reasoning"],
+        ["english", "English", "English"],
+        ["gk", "सामान्य ज्ञान", "General Awareness"],
+        ["hindi", "हिंदी", "Hindi"],
+        ["science", "विज्ञान", "Science"],
+        ["computer", "कंप्यूटर", "Computer"],
+        ["mock", "Mock Test", "Mock Test"],
+        ["revision", "दोहराव", "Revision"],
+        ["rest", "आराम", "Rest"]
+      ];
+      var ER_TT_DAYS = [
+        ["सोमवार", "Monday"], ["मंगलवार", "Tuesday"],
+        ["बुधवार", "Wednesday"], ["गुरुवार", "Thursday"],
+        ["शुक्रवार", "Friday"], ["शनिवार", "Saturday"],
+        ["रविवार", "Sunday"]
+      ];
+      var ER_TT_PRESET = [
+        ["maths", "english", "revision"],
+        ["reasoning", "gk", "maths"],
+        ["english", "maths", "revision"],
+        ["gk", "reasoning", "english"],
+        ["maths", "computer", "revision"],
+        ["reasoning", "english", "gk"],
+        ["mock", "revision", "rest"]
+      ];
+      function erTimetableLoad() {
+        try {
+          var s = JSON.parse(localStorage.getItem("erTimetable") || "null");
+          if (Array.isArray(s) && s.length === 7)
+            return s.map(function (d) {
+              return Array.isArray(d) ? d.slice(0, 3) : ["", "", ""];
+            });
+        } catch (e) {}
+        return ER_TT_DAYS.map(function () { return ["", "", ""]; });
+      }
+      function erTimetableSave(days) {
+        try { localStorage.setItem("erTimetable", JSON.stringify(days)); }
+        catch (e) {}
+      }
+      function erTimetableLabel(id) {
+        for (var i = 0; i < ER_TT_SUBJECTS.length; i++)
+          if (ER_TT_SUBJECTS[i][0] === id)
+            return erST(ER_TT_SUBJECTS[i][1], ER_TT_SUBJECTS[i][2]);
+        return id;
+      }
+      function erTimetableSummaryHtml(days) {
+        var counts = {}, filled = 0;
+        days.forEach(function (d) {
+          d.forEach(function (id) {
+            if (id) { counts[id] = (counts[id] || 0) + 1; filled++; }
+          });
+        });
+        if (!filled)
+          return '<p style="margin:0;color:var(--muted);">' +
+            erST("अभी समय-सारणी खाली है — विषय चुनकर Save करो, या संतुलित सप्ताह एक click में लगाओ।",
+                 "The timetable is empty — pick subjects and save, or apply the balanced week in one click.") +
+            "</p>";
+        var chips = ER_TT_SUBJECTS.filter(function (s) {
+          return s[0] && counts[s[0]];
+        }).map(function (s) {
+          return '<span style="border:1px solid var(--line);border-radius:999px;' +
+            'padding:3px 10px;">' + erST(s[1], s[2]) +
+            ' <b class="num">×' + counts[s[0]] + "</b></span>";
+        }).join(" ");
+        var core = ["maths", "reasoning", "english", "gk"].filter(
+          function (id) { return !counts[id]; });
+        var warn = core.length
+          ? '<p style="margin:8px 0 0;color:#b45309;">⚠️ ' +
+            erST("इस सप्ताह छूटा है: ", "Missing this week: ") +
+            core.map(erTimetableLabel).join(", ") + "</p>"
+          : '<p style="margin:8px 0 0;">✅ ' +
+            erST("चारों मुख्य विषय सप्ताह में हैं।",
+                 "All four main subjects are in the week.") + "</p>";
+        var todayIdx = (new Date().getDay() + 6) % 7;
+        var todaySlots = days[todayIdx].filter(Boolean)
+          .map(erTimetableLabel);
+        var todayLine = todaySlots.length
+          ? '<p style="margin:8px 0 0;"><b>' +
+            erST("आज", "Today") + " (" +
+            erST(ER_TT_DAYS[todayIdx][0], ER_TT_DAYS[todayIdx][1]) +
+            "):</b> " + todaySlots.join(" → ") + "</p>"
+          : "";
+        return '<p style="margin:0 0 8px;"><b><span class="num">' +
+          filled + " / 21</span></b> " +
+          erST("slot भरे हैं।", "slots filled.") + "</p>" +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          chips + "</div>" + warn + todayLine;
+      }
+      function erTimetableRerender() {
+        var card = document.getElementById("er-timetable-card");
+        if (card) card.outerHTML = erTimetableHtml();
+      }
+      function erTimetableSaveFromForm() {
+        var days = ER_TT_DAYS.map(function (_, di) {
+          return [0, 1, 2].map(function (si) {
+            var el = document.querySelector(
+              '[data-tt-slot="' + di + "-" + si + '"]');
+            return el ? el.value : "";
+          });
+        });
+        erTimetableSave(days);
+        erTimetableRerender();
+      }
+      function erTimetablePreset() {
+        erTimetableSave(ER_TT_PRESET.map(function (d) {
+          return d.slice();
+        }));
+        erTimetableRerender();
+      }
+      function erTimetableClear() {
+        erTimetableSave(ER_TT_DAYS.map(function () {
+          return ["", "", ""];
+        }));
+        erTimetableRerender();
+      }
+      function erTimetableHtml() {
+        var days = erTimetableLoad();
+        var todayIdx = (new Date().getDay() + 6) % 7;
+        var selStyle = 'flex:1 1 100px;min-height:44px;padding:8px;' +
+          'border:1.5px solid var(--line);border-radius:10px;' +
+          'background:var(--card,#fff);color:inherit;max-width:100%';
+        var rows = ER_TT_DAYS.map(function (day, di) {
+          var isToday = di === todayIdx;
+          var sels = [0, 1, 2].map(function (si) {
+            var cur = days[di][si] || "";
+            return '<select data-tt-slot="' + di + "-" + si +
+              '" aria-label="' + erST(day[0], day[1]) + " slot " +
+              (si + 1) + '" style="' + selStyle + '">' +
+              ER_TT_SUBJECTS.map(function (s) {
+                return '<option value="' + s[0] + '"' +
+                  (s[0] === cur ? " selected" : "") + ">" +
+                  erST(s[1], s[2]) + "</option>";
+              }).join("") + "</select>";
+          }).join("");
+          return '<div style="display:flex;gap:8px;flex-wrap:wrap;' +
+            'align-items:center;padding:8px;border-radius:10px;' +
+            (isToday
+              ? 'border:2px solid var(--accent,#e8930c);' +
+                'background:var(--accent-soft,rgba(232,147,12,.08));'
+              : 'border:1px solid var(--line);') + '">' +
+            '<b style="flex:0 0 92px;">' + erST(day[0], day[1]) +
+            (isToday
+              ? ' <span style="color:var(--accent-dark,#c77f08);">' +
+                erST("(आज)", "(Today)") + "</span>"
+              : "") + "</b>" + sels + "</div>";
+        }).join("");
+        return '<section class="tb-card" id="er-timetable-card" data-home-extra aria-label="' +
+          erST("साप्ताहिक समय-सारणी", "Weekly Timetable") + '">' +
+          "<h2>🗓️ " + erST("साप्ताहिक समय-सारणी", "Weekly Timetable") +
+          "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted);">' +
+          erST("हर दिन 3 slot — विषय चुनो, Save करो। रोज़ दोहराव रखो, रविवार Mock Test के लिए।",
+               "Three slots a day — pick subjects and save. Revise daily, keep Sunday for a mock test.") +
+          "</p>" +
+          '<div style="display:grid;gap:6px;">' + rows + "</div>" +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">' +
+          '<button class="btn btn-primary" type="button" data-tt-save="1">' +
+          erST("समय-सारणी Save करो", "Save timetable") + "</button>" +
+          '<button class="outline-cyan-btn" type="button" data-tt-preset="1">' +
+          erST("संतुलित सप्ताह लगाओ", "Apply balanced week") + "</button>" +
+          '<button class="outline-cyan-btn" type="button" data-tt-clear="1">' +
+          erST("साफ़ करो", "Clear") + "</button></div>" +
+          '<div id="er-timetable-summary" aria-live="polite">' +
+          erTimetableSummaryHtml(days) + "</div></section>";
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
