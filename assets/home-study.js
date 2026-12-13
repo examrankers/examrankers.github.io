@@ -5890,6 +5890,141 @@
         erMahaState().quiz = null;
         erMahaRefresh();
       }
+      /* Yojana kendra (14 Dec 2026): SSC / RRB general
+         awareness mein sarkari yojana, shuruaat varsh
+         aur labh seedhe poochhe jate hain (research:
+         kai sources) — 60 maanak tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak, best
+         erYojBest mein). Kisi site se copy nahi.
+         English mode mein angrezi, Hindi leak nahi. */
+      var ER_YOJ_TABS = [["vitta", "वित्त व रोज़गार", "Finance & Jobs"], ["kisan", "किसान व गाँव", "Farmers & Villages"], ["swasthya", "स्वास्थ्य व महिला", "Health & Women"], ["varsh", "शुरुआत वर्ष", "Launch Years"]];
+      var ER_YOJ = {"vitta": [["PM जन धन योजना", "PM Jan Dhan Yojana", "2014, बिना न्यूनतम शेष बैंक खाता और RuPay कार्ड", "2014, zero-balance bank account with RuPay card"], ["PM मुद्रा योजना", "PM Mudra Yojana", "2015, छोटे व्यवसाय को बिना गारंटी ऋण", "2015, collateral-free loans for small businesses"], ["स्टैंड-अप इंडिया", "Stand-Up India", "2016, SC/ST और महिला उद्यमियों को ऋण", "2016, loans for SC/ST and women entrepreneurs"], ["PM जीवन ज्योति बीमा", "PM Jeevan Jyoti Bima", "2015, 18-50 वर्ष के लिए 2 लाख जीवन बीमा", "2015, life cover of 2 lakh for ages 18-50"], ["PM सुरक्षा बीमा", "PM Suraksha Bima", "2015, दुर्घटना मृत्यु/विकलांगता पर 2 लाख तक", "2015, accident death or disability cover up to 2 lakh"], ["अटल पेंशन योजना", "Atal Pension Yojana", "2015, असंगठित क्षेत्र के लिए निश्चित पेंशन", "2015, guaranteed pension for unorganised workers"], ["सुकन्या समृद्धि योजना", "Sukanya Samriddhi Yojana", "2015, बेटी के नाम बचत खाता योजना", "2015, savings account scheme in a girl child's name"], ["PM स्वनिधि", "PM SVANidhi", "2020, रेहड़ी-पटरी विक्रेताओं को कार्यशील पूंजी ऋण", "2020, working-capital loans for street vendors"], ["PM विश्वकर्मा", "PM Vishwakarma", "2023, पारंपरिक कारीगरों और शिल्पकारों के लिए", "2023, for traditional artisans and craftspeople"], ["स्टार्टअप इंडिया", "Startup India", "2016, नए उद्यमों को बढ़ावा देने की पहल", "2016, initiative to promote new enterprises"], ["PM कौशल विकास योजना", "PM Kaushal Vikas Yojana", "2015, युवाओं को कौशल प्रशिक्षण और प्रमाणन", "2015, skill training and certification for youth"], ["डिजिटल इंडिया", "Digital India", "2015, सरकारी सेवाएँ ऑनलाइन पहुँचाने का कार्यक्रम", "2015, programme to take government services online"], ["मेक इन इंडिया", "Make in India", "2014, भारत में विनिर्माण बढ़ाने की पहल", "2014, initiative to boost manufacturing in India"], ["PM श्रम योगी मानधन", "PM Shram Yogi Maandhan", "2019, असंगठित श्रमिकों को 60 वर्ष बाद पेंशन", "2019, pension after age 60 for unorganised workers"], ["ई-श्रम पोर्टल", "e-Shram Portal", "2021, असंगठित श्रमिकों का राष्ट्रीय डेटाबेस", "2021, national database of unorganised workers"]], "kisan": [["PM-किसान सम्मान निधि", "PM-KISAN Samman Nidhi", "2019, किसान परिवार को वर्ष में 6,000 रुपये", "2019, 6,000 rupees a year to farmer families"], ["PM फसल बीमा योजना", "PM Fasal Bima Yojana", "2016, फसल नुकसान पर बीमा सुरक्षा", "2016, insurance cover against crop loss"], ["मृदा स्वास्थ्य कार्ड", "Soil Health Card", "2015, खेत की मिट्टी की जाँच और सलाह", "2015, soil testing and advice for farms"], ["ई-नाम (e-NAM)", "e-NAM", "2016, कृषि उपज की ऑनलाइन मंडी", "2016, online marketplace for farm produce"], ["किसान क्रेडिट कार्ड", "Kisan Credit Card", "1998, किसानों को सस्ता अल्पकालिक ऋण", "1998, cheap short-term credit for farmers"], ["PM कृषि सिंचाई योजना", "PM Krishi Sinchai Yojana", "2015, हर खेत को पानी पहुँचाने का लक्ष्य", "2015, aim of water for every farm"], ["राष्ट्रीय गोकुल मिशन", "Rashtriya Gokul Mission", "2014, देसी गोवंश संरक्षण और संवर्धन", "2014, conservation of indigenous cattle breeds"], ["PM मत्स्य संपदा योजना", "PM Matsya Sampada Yojana", "2020, मत्स्य पालन क्षेत्र के विकास के लिए", "2020, for development of the fisheries sector"], ["मनरेगा (MGNREGA)", "MGNREGA", "2005 का अधिनियम, ग्रामीण परिवार को 100 दिन काम", "2005 Act, 100 days of work per rural household"], ["PM आवास योजना-ग्रामीण", "PM Awas Yojana-Gramin", "2016, ग्रामीण गरीबों को पक्का घर", "2016, pucca houses for the rural poor"], ["जल जीवन मिशन", "Jal Jeevan Mission", "2019, हर ग्रामीण घर में नल से जल", "2019, tap water in every rural home"], ["स्वच्छ भारत मिशन-ग्रामीण", "Swachh Bharat Mission-Gramin", "2014, ग्रामीण शौचालय और स्वच्छता", "2014, rural toilets and sanitation"], ["PM ग्राम सड़क योजना", "PM Gram Sadak Yojana", "2000, गाँवों को पक्की सड़क से जोड़ना", "2000, all-weather roads connecting villages"], ["DDU-GKY", "DDU-GKY", "2014, ग्रामीण युवाओं को कौशल और रोज़गार", "2014, skills and jobs for rural youth"], ["अंत्योदय अन्न योजना", "Antyodaya Anna Yojana", "2000, सबसे गरीब परिवारों को सस्ता अनाज", "2000, subsidised grain for the poorest families"]], "swasthya": [["आयुष्मान भारत PM-JAY", "Ayushman Bharat PM-JAY", "2018, परिवार को वर्ष में 5 लाख स्वास्थ्य कवर", "2018, health cover of 5 lakh per family per year"], ["PM उज्ज्वला योजना", "PM Ujjwala Yojana", "2016, गरीब महिलाओं को LPG कनेक्शन", "2016, LPG connections for women of poor households"], ["बेटी बचाओ बेटी पढ़ाओ", "Beti Bachao Beti Padhao", "2015, बालिका संरक्षण और शिक्षा की पहल", "2015, initiative for girl-child protection and education"], ["PM मातृ वंदना योजना", "PM Matru Vandana Yojana", "2017, गर्भवती महिलाओं को आर्थिक सहायता", "2017, cash support for pregnant women"], ["पोषण अभियान", "POSHAN Abhiyaan", "2018, बच्चों और महिलाओं में कुपोषण घटाना", "2018, reducing malnutrition in children and women"], ["मिशन इंद्रधनुष", "Mission Indradhanush", "2014, बच्चों और गर्भवती महिलाओं का टीकाकरण", "2014, immunisation of children and pregnant women"], ["जननी सुरक्षा योजना", "Janani Suraksha Yojana", "2005, संस्थागत प्रसव को बढ़ावा देना", "2005, promoting institutional delivery"], ["PM सुरक्षित मातृत्व अभियान", "PM Surakshit Matritva Abhiyan", "2016, हर माह 9 तारीख को मुफ़्त गर्भ जाँच", "2016, free pregnancy check-up on the 9th every month"], ["उजाला (UJALA)", "UJALA", "2015, सस्ते LED बल्ब उपलब्ध कराना", "2015, affordable LED bulbs for households"], ["सौभाग्य योजना", "Saubhagya Yojana", "2017, हर घर तक बिजली कनेक्शन", "2017, electricity connection to every household"], ["PM सूर्य घर योजना", "PM Surya Ghar Yojana", "2024, घर की छत पर सौर संयंत्र के लिए सहायता", "2024, support for rooftop solar plants on homes"], ["अमृत (AMRUT)", "AMRUT", "2015, शहरों में जलापूर्ति और सीवरेज सुधार", "2015, urban water supply and sewerage improvement"], ["स्मार्ट सिटी मिशन", "Smart Cities Mission", "2015, चुनिंदा शहरों का समग्र विकास", "2015, holistic development of selected cities"], ["PM आवास योजना-शहरी", "PM Awas Yojana-Urban", "2015, शहरी गरीबों को आवास सहायता", "2015, housing support for the urban poor"], ["नमामि गंगे", "Namami Gange", "2014, गंगा नदी की सफ़ाई और संरक्षण", "2014, cleaning and conservation of the Ganga"]], "varsh": [["PM जन धन योजना", "PM Jan Dhan Yojana", "28 अगस्त 2014 को शुरू हुई", "Launched on 28 August 2014"], ["PM मुद्रा योजना", "PM Mudra Yojana", "8 अप्रैल 2015 को शुरू हुई", "Launched on 8 April 2015"], ["PM उज्ज्वला योजना", "PM Ujjwala Yojana", "1 मई 2016 को बलिया से शुरू हुई", "Launched on 1 May 2016 from Ballia"], ["आयुष्मान भारत PM-JAY", "Ayushman Bharat PM-JAY", "23 सितंबर 2018 को राँची से शुरू हुआ", "Launched on 23 September 2018 from Ranchi"], ["PM-किसान सम्मान निधि", "PM-KISAN Samman Nidhi", "24 फरवरी 2019 को शुरू हुई", "Launched on 24 February 2019"], ["स्टैंड-अप इंडिया", "Stand-Up India", "5 अप्रैल 2016 को शुरू हुआ", "Launched on 5 April 2016"], ["बेटी बचाओ बेटी पढ़ाओ", "Beti Bachao Beti Padhao", "22 जनवरी 2015 को पानीपत से शुरू हुई", "Launched on 22 January 2015 from Panipat"], ["स्वच्छ भारत मिशन", "Swachh Bharat Mission", "2 अक्टूबर 2014 को शुरू हुआ", "Launched on 2 October 2014"], ["मेक इन इंडिया", "Make in India", "25 सितंबर 2014 को शुरू हुई", "Launched on 25 September 2014"], ["डिजिटल इंडिया", "Digital India", "1 जुलाई 2015 को शुरू हुआ", "Launched on 1 July 2015"], ["स्किल इंडिया मिशन", "Skill India Mission", "15 जुलाई 2015 को शुरू हुआ", "Launched on 15 July 2015"], ["PM फसल बीमा योजना", "PM Fasal Bima Yojana", "खरीफ 2016 से लागू हुई", "Implemented from Kharif 2016"], ["जल जीवन मिशन", "Jal Jeevan Mission", "15 अगस्त 2019 को घोषणा हुई", "Announced on 15 August 2019"], ["PM विश्वकर्मा", "PM Vishwakarma", "17 सितंबर 2023 को शुरू हुआ", "Launched on 17 September 2023"], ["PM सूर्य घर योजना", "PM Surya Ghar Yojana", "फरवरी 2024 में शुरू हुई", "Launched in February 2024"]]};
+      function erYojState() {
+        if (!window.__erYoj) window.__erYoj = { tab: "vitta", quiz: null };
+        return window.__erYoj;
+      }
+      function erYojBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erYojBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erYojQuizMake(tab) {
+        var list = ER_YOJ[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erYojQuizHtml() {
+        var st = erYojState(), qz = st.quiz;
+        if (!qz) {
+          var best = erYojBest();
+          return '<button type="button" data-yoj-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-yoj-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = st.tab === "varsh"
+          ? erST("इस योजना की शुरुआत का सही विवरण चुनो:", "Choose the correct launch detail for this scheme:")
+          : erST("इस योजना का सही विवरण चुनो:", "Choose the correct detail for this scheme:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-yoj-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erYojHtml() {
+        var st = erYojState();
+        var tabs = ER_YOJ_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-yoj-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_YOJ[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-yoj-card" data-home-extra aria-label="' +
+          erST("📋 योजना केंद्र", "Government Schemes Centre") + '">' +
+          "<h2>" + erST("📋 योजना केंद्र", "Government Schemes Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC और RRB में सरकारी योजना, शुरुआत वर्ष और लाभ सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Government schemes, launch years and benefits are asked directly in SSC and RRB — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-yoj-quiz" style="margin-top:14px">' +
+          erYojQuizHtml() + "</div></section>";
+      }
+      function erYojRefresh() {
+        var card = document.getElementById("er-yoj-card");
+        if (card) card.outerHTML = erYojHtml();
+      }
+      function erYojQuizStart() {
+        var st = erYojState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erYojQuizMake(st.tab) };
+        erYojRefresh();
+      }
+      function erYojQuizAnswer(val) {
+        var st = erYojState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erYojBest()) {
+            try {
+              localStorage.setItem("erYojBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erYojQuizMake(st.tab);
+        erYojRefresh();
+      }
+      function erYojQuizStop() {
+        erYojState().quiz = null;
+        erYojRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
