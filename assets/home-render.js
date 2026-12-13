@@ -128,43 +128,86 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           var note = SECTION_DATA[key] ? "" : " — सवाल मिले-जुले क्रम में हैं";
           return '<div><dt>सेक्शन (प्रति पेपर)</dt><dd>' + sectionBreakupText(bl) + note + '</dd></div>';
         }
+        /* Card defer (13 Dec 2026): pehli khoj/PYQ par saare 1,812
+           card ka poora HTML (5.7 MB) banta+parse hota tha, jabki
+           cap ke kaaran sirf 60 dikhte hain — kamzor phone par
+           ~1.4 second atak. Ab card sirf khaali khol (khoj/filter
+           ke attribute ke saath) banta hai; andar ka bhaari hissa
+           tabhi banta hai jab card asal mein dikhne lage
+           (home-search applyHomeSearch window.erFillCard bulata
+           hai). Ginati/khoj/filter/sort bilkul waise hi — koi
+           test chhupta nahi, sirf na-dikhne wale card ka HTML
+           nahi banta. English translator MutationObserver se
+           baad mein bane card bhi translate kar deta hai. */
+        var erPendingCards = {};
+        /* fav/done ek baar padho — pehle har card par localStorage
+           parse + attempts khoj hoti thi (1,812 baar) */
+        var erFavSet = {}, erDoneSet = {};
+        try { erFavLoad().forEach(function (id) { erFavSet[id] = 1; }); } catch (e) {}
+        try { (attempts || []).forEach(function (r) { erDoneSet[r.testId] = 1; }); } catch (e) {}
+        /* Card ki sthir khoj-jaankari (hay/year/type/cat) page
+           khule rehne tak yaad rakho — home dobara render ho to
+           pehli khoj phir bhaari nahi padti. fav/done/resume
+           har baar taaza padhte hain. */
+        var erCardStatic = window.__erCardStatic ||
+          (window.__erCardStatic = {});
+        window.erFillCard = function (card) {
+          if (!card || !card.hasAttribute("data-er-pending")) return;
+          var fn = erPendingCards[card.getAttribute("data-er-card")];
+          if (!fn) return;
+          delete erPendingCards[card.getAttribute("data-er-card")];
+          card.removeAttribute("data-er-pending");
+          card.innerHTML = fn();
+        };
         function cardHtml(item, def, catTitle) {
           var c = item.c;
           var prog = savedById[c.id] || null;
-          var enParts = (c.en || "").split("·");
-          var dateLine = enParts.length > 1 ? enParts.slice(1).join("·").trim() : "";
-          var secText = testBreakupFor(c).replace(/<[^>]+>/g, " ");
-          var hay = (c.name + " " + (c.en || "") + " " + def.title + " " + (def.alias || "") + " " + catTitle + " " + secText).toLowerCase();
-          var yg = def.key + "-" + (item.sk.grp || 0) + "-" + item.sk.year;
-          var sfAttrs = ' data-sf-year="' + paperYear(c) + '" data-sf-lang="' +
-            (c.enOnly ? "en" : (c.hiOnly ? "hi" : "both")) + '" data-sf-type="' +
-            erTestType(c).key + '" data-sf-done="' +
-            (attempts.some(function (r) { return r.testId === c.id; }) ? "1" : "0") +
-            '" data-sf-resume="' + (prog ? "1" : "0") + '" data-sf-q="' + c.questions.length +
-            '" data-sf-min="' + (c.minutes || 10) + '" data-sf-idx="' + item.idx + '" data-sf-cat="' + erCatOfExam(def.key) + '" data-sf-fav="' + (erFavHas(c.id) ? "1" : "0") +
-            '" data-pyq="' + (/original paper/i.test(c.en || "") && !/similar/i.test(c.en || "") ? "1" : "0") + '"';
-          var cardBody =
-            '<span class="card-top"><span class="card-ic">' + c.icon + '</span><span class="card-tags"><span class="tag-type">' + erTestType(c).label + '</span><span class="tag-free">FREE</span></span></span>' +
-            '<h3>' + esc(c.name) + '</h3>' +
-            (dateLine ? '<p class="card-date">' + icCal + esc(dateLine) + '</p>' : '') +
-            '<span class="card-meta2"><span>' + icFile + '<span class="num">' + c.questions.length + '</span> सवाल</span><span>' + icClock + '<span class="num">' + (c.minutes || 10) + '</span> मिनट</span><span class="card-pace"><span class="num">' + Math.round((c.minutes || 10) * 60 / Math.max(1, c.questions.length)) + '</span> सेकंड/सवाल</span><span>' + icAward + '<span class="num">' + (Math.round(effQuestions(c) * (c.marksEach || 1) * 100) / 100) + '</span> अंक</span>' + (erMarksNote(c) ? '<span class="marks-note">(' + esc(erMarksNote(c)) + ')</span>' : '') + (c.negLabel ? '<span class="neg">−' + esc(c.negLabel) + ' नेगेटिव</span>' : '<span class="neg-none">कोई नेगेटिव नहीं</span>') + '</span>' + testSectionLineHtml(c);
-          if (prog) {
-            var pctDone = prog.total ? Math.round(prog.answered / prog.total * 100) : 0;
-            return '<article class="cat-card has-resume" data-yg="' + yg + '" data-search="' + escAttr(hay) + '"' + sfAttrs + '>' +
-              erFavBtnHtml(c.id) + cardBody +
-              '<p class="resume-info"><span class="num">' + prog.answered + '/' + prog.total + '</span> सवाल, <span class="num">' + fmtTime(prog.timeLeft) + '</span> बचा · ' + (prog.mode === "practice" ? "Practice mode" : "Exam mode") + '</p>' +
-              '<span class="resume-track" aria-hidden="true"><span style="width:' + pctDone + '%"></span></span>' +
-              '<span class="card-foot card-foot-resume">' +
-                '<button class="btn btn-primary btn-sm" type="button" data-resume="' + c.id + '">Resume</button>' +
-                '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + c.id + '">नए सिरे से शुरू करें</button>' +
-                
-              '</span></article>';
+          var st = erCardStatic[c.id];
+          if (!st) {
+            var secText = testBreakupFor(c).replace(/<[^>]+>/g, " ");
+            st = erCardStatic[c.id] = {
+              hay: (c.name + " " + (c.en || "") + " " + def.title + " " + (def.alias || "") + " " + catTitle + " " + secText).toLowerCase(),
+              year: paperYear(c),
+              lang: c.enOnly ? "en" : (c.hiOnly ? "hi" : "both"),
+              type: erTestType(c).key,
+              q: c.questions.length, min: c.minutes || 10,
+              cat: erCatOfExam(def.key),
+              pyq: /original paper/i.test(c.en || "") && !/similar/i.test(c.en || "") ? "1" : "0"
+            };
           }
-          return '<article class="cat-card" data-yg="' + yg + '" data-search="' + escAttr(hay) + '"' + sfAttrs + '>' +
-            erFavBtnHtml(c.id) +
-            '<button class="cat-card-main" type="button" data-start="' + c.id + '">' + cardBody +
-            '<span class="card-foot"><span class="card-lang">' + icGlobe + (c.enOnly ? 'English only' : (c.hiOnly ? 'केवल हिंदी' : 'हिंदी + English · Bilingual')) + '</span><span class="cat-go"><span>Start Test</span><span aria-hidden="true">→</span></span></span></button>' +
-            '</article>';
+          var hay = st.hay;
+          var yg = def.key + "-" + (item.sk.grp || 0) + "-" + item.sk.year;
+          var sfAttrs = ' data-sf-year="' + st.year + '" data-sf-lang="' +
+            st.lang + '" data-sf-type="' + st.type + '" data-sf-done="' +
+            (erDoneSet[c.id] ? "1" : "0") +
+            '" data-sf-resume="' + (prog ? "1" : "0") + '" data-sf-q="' + st.q +
+            '" data-sf-min="' + st.min + '" data-sf-idx="' + item.idx + '" data-sf-cat="' + st.cat + '" data-sf-fav="' + (erFavSet[c.id] ? "1" : "0") +
+            '" data-pyq="' + st.pyq + '"';
+          erPendingCards[item.idx] = function () {
+            var enParts = (c.en || "").split("\u00b7");
+            var dateLine = enParts.length > 1 ? enParts.slice(1).join("\u00b7").trim() : "";
+            var cardBody =
+              '<span class="card-top"><span class="card-ic">' + c.icon + '</span><span class="card-tags"><span class="tag-type">' + erTestType(c).label + '</span><span class="tag-free">FREE</span></span></span>' +
+              '<h3>' + esc(c.name) + '</h3>' +
+              (dateLine ? '<p class="card-date">' + icCal + esc(dateLine) + '</p>' : '') +
+              '<span class="card-meta2"><span>' + icFile + '<span class="num">' + c.questions.length + '</span> \u0938\u0935\u093e\u0932</span><span>' + icClock + '<span class="num">' + (c.minutes || 10) + '</span> \u092e\u093f\u0928\u091f</span><span class="card-pace"><span class="num">' + Math.round((c.minutes || 10) * 60 / Math.max(1, c.questions.length)) + '</span> \u0938\u0947\u0915\u0902\u0921/\u0938\u0935\u093e\u0932</span><span>' + icAward + '<span class="num">' + (Math.round(effQuestions(c) * (c.marksEach || 1) * 100) / 100) + '</span> \u0905\u0902\u0915</span>' + (erMarksNote(c) ? '<span class="marks-note">(' + esc(erMarksNote(c)) + ')</span>' : '') + (c.negLabel ? '<span class="neg">\u2212' + esc(c.negLabel) + ' \u0928\u0947\u0917\u0947\u091f\u093f\u0935</span>' : '<span class="neg-none">\u0915\u094b\u0908 \u0928\u0947\u0917\u0947\u091f\u093f\u0935 \u0928\u0939\u0940\u0902</span>') + '</span>' + testSectionLineHtml(c);
+            if (prog) {
+              var pctDone = prog.total ? Math.round(prog.answered / prog.total * 100) : 0;
+              return erFavBtnHtml(c.id) + cardBody +
+                '<p class="resume-info"><span class="num">' + prog.answered + '/' + prog.total + '</span> \u0938\u0935\u093e\u0932, <span class="num">' + fmtTime(prog.timeLeft) + '</span> \u092c\u091a\u093e \u00b7 ' + (prog.mode === "practice" ? "Practice mode" : "Exam mode") + '</p>' +
+                '<span class="resume-track" aria-hidden="true"><span style="width:' + pctDone + '%"></span></span>' +
+                '<span class="card-foot card-foot-resume">' +
+                  '<button class="btn btn-primary btn-sm" type="button" data-resume="' + c.id + '">Resume</button>' +
+                  '<button class="btn btn-ghost btn-sm" type="button" data-fresh="' + c.id + '">\u0928\u090f \u0938\u093f\u0930\u0947 \u0938\u0947 \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902</button>' +
+                '</span>';
+            }
+            return erFavBtnHtml(c.id) +
+              '<button class="cat-card-main" type="button" data-start="' + c.id + '">' + cardBody +
+              '<span class="card-foot"><span class="card-lang">' + icGlobe + (c.enOnly ? 'English only' : (c.hiOnly ? '\u0915\u0947\u0935\u0932 \u0939\u093f\u0902\u0926\u0940' : '\u0939\u093f\u0902\u0926\u0940 + English \u00b7 Bilingual')) + '</span><span class="cat-go"><span>Start Test</span><span aria-hidden="true">\u2192</span></span></span></button>';
+          };
+          return '<article class="cat-card' + (prog ? " has-resume" : "") +
+            '" data-yg="' + yg + '" data-search="' + escAttr(hay) + '"' + sfAttrs +
+            ' data-er-card="' + item.idx + '" data-er-pending="1"></article>';
         }
 
         function examHtml(def, catTitle) {

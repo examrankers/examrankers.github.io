@@ -537,6 +537,9 @@
               card._erDisp = disp;
             }
             if (disp === "") {
+              /* dikhne wala card abhi bhardo (deferred card,
+                 home-render erFillCard) — na-dikhne wale khaali */
+              if (window.erFillCard) window.erFillCard(card);
               ygSeen[cd.yg] = true;
               if (cd.blk && blkSeen.indexOf(cd.blk) === -1) blkSeen.push(cd.blk);
               if (cd.sec && secSeen.indexOf(cd.sec) === -1) secSeen.push(cd.sec);
