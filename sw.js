@@ -1,8 +1,14 @@
-/* ExamRankers offline worker v1.
-   HTML: network-first (hamesha taaza jab online), cache fallback offline.
-   Assets/data: stale-while-revalidate (tez load + background update).
-   Cross-origin (Google login/fonts) kabhi cache nahi. */
-var CACHE = "examrankers-v73";
+/* ExamRankers offline worker.
+   Page/asset: cache se turant, peeche taaza copy (stale-while-
+   revalidate). Sirf sahi (ok) jawab cache hota hai — 404 ya
+   galti wala page cache mein nahi jaata. Runtime cache seemit
+   hai (purani filein apne aap hat-ti hain, zaroori shell aur
+   offline pack kabhi nahi). Admin page aur sw.js kabhi cache
+   se nahi milte. Cross-origin (Google login/fonts) kabhi
+   cache nahi. */
+var CACHE = "examrankers-v74";
+var OFFLINE_CACHE = "examrankers-v1";
+var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
    Abhyaas/test/tools/English filein jab khulti hain tabhi download
    hoti hain aur fetch handler unhe cache mein rakh deta hai —
@@ -13,46 +19,102 @@ var SHELL = ["./", "index.html", "manifest.webmanifest",
              "assets/logo-mark.webp", "assets/favicon-64.png",
              "assets/app.css", "assets/home.css", "assets/app.js", "assets/home-render.js", "assets/extras.js",
              "assets/page-data/index.js"];
+var SHELL_PATHS = {};
+SHELL.forEach(function (u) {
+  SHELL_PATHS[new URL(u, self.location.href).pathname] = 1;
+});
+var putCount = 0;
+function trimCache(limit) {
+  return caches.open(CACHE).then(function (c) {
+    return c.keys().then(function (keys) {
+      if (keys.length <= limit) return null;
+      var extra = keys.length - limit, chain = Promise.resolve();
+      keys.forEach(function (key) {
+        if (extra <= 0) return;
+        if (SHELL_PATHS[new URL(key.url).pathname]) return;
+        extra--;
+        chain = chain.then(function () { return c.delete(key); });
+      });
+      return chain;
+    });
+  }).catch(function () {});
+}
+function putSafe(url, res) {
+  if (!res || !res.ok) return Promise.resolve();
+  var first = res.clone(), second = res.clone();
+  return caches.open(CACHE).then(function (c) {
+    return c.put(url, first);
+  }).then(function () {
+    putCount++;
+    if (putCount % 40 === 0) return trimCache(MAX_ENTRIES);
+    return null;
+  }).catch(function () {
+    /* jagah bhari ho to purani filein hata kar ek baar phir */
+    return trimCache(200).then(function () {
+      return caches.open(CACHE).then(function (c) {
+        return c.put(url, second);
+      });
+    }).catch(function () {});
+  });
+}
 self.addEventListener("install", function (e) {
+  /* ek file fail ho to baaki shell phir bhi cache ho jaye —
+     addAll ki tarah poora install nahi girta */
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return c.addAll(SHELL);
+    return Promise.all(SHELL.map(function (u) {
+      return fetch(u, { cache: "reload" }).then(function (res) {
+        if (res && res.ok) return c.put(u, res);
+        return null;
+      }).catch(function () {});
+    }));
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.map(function (k) {
-      return (k === CACHE || k === "examrankers-v1") ? null : caches.delete(k);
+      return (k === CACHE || k === OFFLINE_CACHE)
+        ? null : caches.delete(k);
     }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return trimCache(MAX_ENTRIES); })
+    .then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  /* range wala jawab cache mein nahi jaata, admin page aur
+     worker file hamesha taaza network se */
+  if (req.headers.get("range")) return;
+  if (url.pathname.endsWith("/sw.js") ||
+      url.pathname.endsWith("/admin-login.html")) return;
   var isPage = req.mode === "navigate" || url.pathname.endsWith(".html") ||
                url.pathname.endsWith("/");
   if (isPage) {
-    /* Speed (12 Dec 2026): page cache se turant, peeche taaza copy.
-       Pehli baar network, uske baad homepage turant khulta hai. */
-    e.respondWith(caches.match(req).then(function (hit) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        putSafe(req.url.split("?")[0], res);
         return res;
-      }).catch(function () { return hit || caches.match("index.html"); });
+      }).catch(function () {
+        if (hit) return hit;
+        return caches.match("index.html", { ignoreSearch: true })
+          .then(function (home) {
+            return home || new Response(
+              "इंटरनेट नहीं है — connection आने पर फिर खोलो।",
+              { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+          });
+      });
       return hit || net;
     }));
     return;
   }
   e.respondWith(caches.match(req).then(function (hit) {
     var net = fetch(req).then(function (res) {
-      if (res && res.ok) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-      }
+      putSafe(req.url, res);
       return res;
-    }).catch(function () { return hit; });
+    }).catch(function () {
+      return hit || new Response("", { status: 504 });
+    });
     return hit || net;
   }));
 });
