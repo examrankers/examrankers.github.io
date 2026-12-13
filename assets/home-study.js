@@ -2274,6 +2274,147 @@
         erSsRefresh();
       }
 
+
+      /* Upsarg-Pratyay kendra (13 Dec 2026): SSC GD Hindi
+         syllabus mein upsarg aur pratyay seedhe diye hain
+         (research: kai sources) — 60 maanak shabd 4 samoohon
+         mein + chhipaakar abhyaas (streak, best erUpsargBest
+         mein). Kisi site se copy nahi. English mode mein
+         angrezi roop + arth, Hindi leak nahi. */
+      var ER_UP_TABS = [["sans", "तत्सम उपसर्ग", "Sanskrit Prefixes", "upsarg"], ["hindi", "हिंदी-उर्दू उपसर्ग", "Hindi-Urdu Prefixes", "upsarg"], ["krit", "कृत् प्रत्यय", "Krit Suffixes", "pratyay"], ["taddhit", "तद्धित प्रत्यय", "Taddhit Suffixes", "pratyay"]];
+      var ER_UP = {"sans": [["प्रहार", "Prahar", "प्र + हार", "pra + har (strike)"], ["पराजय", "Parajay", "परा + जय", "para + jay (defeat)"], ["अपमान", "Apman", "अप + मान", "ap + man (insult)"], ["संगम", "Sangam", "सम् + गम", "sam + gam (confluence)"], ["अनुचर", "Anuchar", "अनु + चर", "anu + char (follower)"], ["अवगुण", "Avgun", "अव + गुण", "av + gun (demerit)"], ["निर्दोष", "Nirdosh", "निर् + दोष", "nir + dosh (faultless)"], ["दुर्गम", "Durgam", "दुर् + गम", "dur + gam (hard to reach)"], ["विजय", "Vijay", "वि + जय", "vi + jay (victory)"], ["आजीवन", "Aajivan", "आ + जीवन", "aa + jivan (lifelong)"], ["निवास", "Nivas", "नि + वास", "ni + vas (residence)"], ["अधिकार", "Adhikar", "अधि + कार", "adhi + kar (right)"], ["अतिरिक्त", "Atirikt", "अति + रिक्त", "ati + rikt (extra)"], ["सुयोग", "Suyog", "सु + योग", "su + yog (good chance)"], ["उत्थान", "Utthan", "उत् + थान", "ut + than (rise)"]], "hindi": [["अज्ञान", "Agyan", "अ + ज्ञान", "a + gyan (ignorance)"], ["अनपढ़", "Anpadh", "अन + पढ़", "an + padh (unlettered)"], ["अधपका", "Adhpaka", "अध + पका", "adh + paka (half-cooked)"], ["उनतीस", "Untis", "उन + तीस", "un + tis (twenty-nine)"], ["औगुण", "Augun", "औ + गुण", "au + gun (fault)"], ["कुचाल", "Kuchal", "कु + चाल", "ku + chal (bad conduct)"], ["सपूत", "Saput", "स + पूत", "sa + put (worthy son)"], ["परदेश", "Pardesh", "पर + देश", "par + desh (foreign land)"], ["बदनाम", "Badnam", "बद + नाम", "bad + nam (infamous)"], ["बेईमान", "Beiman", "बे + ईमान", "be + iman (dishonest)"], ["नालायक", "Nalayak", "ना + लायक", "na + layak (unworthy)"], ["हरदिन", "Hardin", "हर + दिन", "har + din (every day)"], ["गैरहाज़िर", "Gairhazir", "गैर + हाज़िर", "gair + hazir (absent)"], ["लापता", "Lapata", "ला + पता", "la + pata (missing)"], ["भरपूर", "Bharpur", "भर + पूर", "bhar + pur (plentiful)"]], "krit": [["पढ़ाई", "Padhai", "पढ़ + आई", "padh + ai (study)"], ["लिखावट", "Likhawat", "लिख + आवट", "likh + awat (handwriting)"], ["पाठक", "Pathak", "पठ् + अक", "path + ak (reader)"], ["लेखक", "Lekhak", "लिख् + अक", "likh + ak (writer)"], ["दर्शक", "Darshak", "दृश् + अक", "drish + ak (viewer)"], ["चालक", "Chalak", "चल् + अक", "chal + ak (driver)"], ["सेवक", "Sevak", "सेव् + अक", "sev + ak (servant)"], ["हँसी", "Hansi", "हँस + ई", "hans + i (laughter)"], ["मिलाप", "Milap", "मिल + आप", "mil + ap (meeting)"], ["बचाव", "Bachav", "बच + आव", "bach + av (defence)"], ["थकावट", "Thakawat", "थक + आवट", "thak + awat (tiredness)"], ["सजावट", "Sajawat", "सज + आवट", "saj + awat (decoration)"], ["लड़ाई", "Ladai", "लड़ + आई", "lad + ai (fight)"], ["चढ़ाई", "Chadhai", "चढ़ + आई", "chadh + ai (climb)"], ["रुकावट", "Rukawat", "रुक + आवट", "ruk + awat (obstacle)"]], "taddhit": [["मिठास", "Mithas", "मीठा + आस", "mitha + as (sweetness)"], ["बचपन", "Bachpan", "बच्चा + पन", "bachcha + pan (childhood)"], ["बुढ़ापा", "Budhapa", "बूढ़ा + आपा", "budha + apa (old age)"], ["भारतीय", "Bharatiya", "भारत + ईय", "Bharat + iya (Indian)"], ["सामाजिक", "Samajik", "समाज + इक", "samaj + ik (social)"], ["धार्मिक", "Dharmik", "धर्म + इक", "dharm + ik (religious)"], ["अपनापन", "Apnapan", "अपना + पन", "apna + pan (closeness)"], ["मानवता", "Manavta", "मानव + ता", "manav + ta (humanity)"], ["सुंदरता", "Sundarta", "सुंदर + ता", "sundar + ta (beauty)"], ["मित्रता", "Mitrata", "मित्र + ता", "mitra + ta (friendship)"], ["गहराई", "Gahrai", "गहरा + आई", "gahra + ai (depth)"], ["ऊँचाई", "Unchai", "ऊँचा + आई", "uncha + ai (height)"], ["चतुराई", "Chaturai", "चतुर + आई", "chatur + ai (cleverness)"], ["भलाई", "Bhalai", "भला + आई", "bhala + ai (goodness)"], ["लड़कपन", "Ladakpan", "लड़का + पन", "ladka + pan (boyhood)"]]};
+      function erUpState() {
+        if (!window.__erUp) window.__erUp = { tab: "sans", quiz: null };
+        return window.__erUp;
+      }
+      function erUpKind(tab) {
+        for (var i = 0; i < ER_UP_TABS.length; i++)
+          if (ER_UP_TABS[i][0] === tab) return ER_UP_TABS[i][3];
+        return "upsarg";
+      }
+      function erUpBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erUpsargBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erUpQuizMake(tab) {
+        var list = ER_UP[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { kind: erUpKind(tab), nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erUpQuizHtml() {
+        var st = erUpState(), qz = st.quiz;
+        if (!qz) {
+          var best = erUpBest();
+          return '<button type="button" data-up-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var opts = (erST("hi", "en") === "en" ? qz.cur.optsEn
+          : qz.cur.optsHi).map(function (o) {
+          return '<button type="button" data-up-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left">' + esc(o) + "</button>";
+        }).join("");
+        var ask = qz.cur.kind === "pratyay"
+          ? erST("इसमें मूल शब्द + प्रत्यय चुनो:", "Choose the root + suffix:")
+          : erST("इसमें उपसर्ग + मूल शब्द चुनो:", "Choose the prefix + root:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-up-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erUpHtml() {
+        var st = erUpState();
+        var tabs = ER_UP_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-up-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_UP[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' +
+            esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-up-card" data-home-extra aria-label="' +
+          erST("उपसर्ग-प्रत्यय केंद्र", "Prefix-Suffix Centre") + '">' +
+          "<h2>🧱 " + erST("उपसर्ग-प्रत्यय केंद्र", "Prefix-Suffix Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC GD की Hindi में उपसर्ग और प्रत्यय सीधे syllabus में हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Prefixes and suffixes are named in the SSC GD Hindi syllabus — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-up-quiz" style="margin-top:14px">' +
+          erUpQuizHtml() + "</div></section>";
+      }
+      function erUpRefresh() {
+        var card = document.getElementById("er-up-card");
+        if (card) card.outerHTML = erUpHtml();
+      }
+      function erUpQuizStart() {
+        var st = erUpState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erUpQuizMake(st.tab) };
+        erUpRefresh();
+      }
+      function erUpQuizAnswer(val) {
+        var st = erUpState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erUpBest()) {
+            try {
+              localStorage.setItem("erUpsargBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erUpQuizMake(st.tab);
+        erUpRefresh();
+      }
+      function erUpQuizStop() {
+        erUpState().quiz = null;
+        erUpRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
