@@ -1206,13 +1206,210 @@ queue();})();
     ".er-qotd-aopt.is-wrong{background:#b91c1c;border-color:#f87171}" +
     ".er-qotd-arch-note{margin-top:10px;background:rgba(255,255,255,.12);" +
     "border-left:4px solid #f59e0b;border-radius:10px;padding:10px 12px;" +
-    "font:600 14px/1.6 system-ui,sans-serif}");
+    "font:600 14px/1.6 system-ui,sans-serif}" +
+    ".er-qotd-drill-btn{background:transparent;color:#fff;border:2px solid " +
+    "rgba(255,255,255,.45);border-radius:999px;padding:9px 16px;cursor:pointer;" +
+    "font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-drill-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-drill{margin-top:16px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}" +
+    ".er-qotd-drill-head{font:800 16px/1.4 system-ui,sans-serif;margin-bottom:12px}" +
+    ".er-qotd-subs{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".er-qotd-sub{background:rgba(255,255,255,.1);color:#fff;border:2px solid " +
+    "rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;cursor:pointer;" +
+    "font:700 14px/1.2 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-sub:hover{border-color:#f59e0b}" +
+    ".er-qotd-sub:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}" +
+    ".er-qotd-sub small{color:#fbbf24;font-weight:800}" +
+    ".er-qotd-prog{height:10px;border-radius:999px;background:rgba(255,255,255,.18);" +
+    "overflow:hidden;margin:4px 0 12px}" +
+    ".er-qotd-prog i{display:block;height:100%;background:#f59e0b;border-radius:999px}" +
+    ".er-qotd-drill-meta{font:700 13px/1.5 system-ui,sans-serif;color:#fbbf24}" +
+    ".er-qotd-drill-q{margin:6px 0 12px;font:700 17px/1.55 system-ui,sans-serif}" +
+    ".er-qotd-drill-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}" +
+    ".er-qotd-next{background:#f59e0b;color:#1c1207;border:0;border-radius:999px;" +
+    "padding:10px 20px;cursor:pointer;font:800 15px/1 system-ui,sans-serif;min-height:44px}" +
+    ".er-qotd-next:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
+    ".er-qotd-score{font:800 20px/1.5 system-ui,sans-serif;margin:6px 0}");
 
   /* Pichhle 14 din ka sangrah (13 Dec 2026): roz ke sawaal
      tareekh se bante hain, isliye pichhle dinon ke sawaal bina
      server ke wahi ke wahi dikhte hain. Abhyaas ka jawaab alag
      save hota hai — aaj ki streak par koi asar nahi. */
   var archiveOpen = false;
+
+  /* Vishay Abhyaas / Subject Practice (13 Dec 2026): aaj-ke-sawaal
+     ke 60-sawaal sangrah se vishay chun kar 5-sawaal ka chhota
+     abhyaas — ek-ek sawaal, turant hal, aakhir mein score. Har
+     chakr mein agle sawaal aate hain, isliye dohraav kam hota hai.
+     Jawaab alag save hota hai — streak/archive par koi asar nahi.
+     Hindi mode Devanagari, English mode poora English. */
+  var drillOpen = false;
+  function drillLoad() {
+    try { return JSON.parse(localStorage.getItem("erQotdDrill") || "null") || {}; }
+    catch (e) { return {}; }
+  }
+  function drillSave(s) {
+    try { localStorage.setItem("erQotdDrill", JSON.stringify(s)); } catch (e) {}
+  }
+  function subjectList() {
+    var seen = {}, out = [];
+    POOL.forEach(function (q, i) {
+      if (!seen[q[1]]) { seen[q[1]] = { hi: q[0], en: q[1], idx: [] }; out.push(seen[q[1]]); }
+      seen[q[1]].idx.push(i);
+    });
+    return out;
+  }
+  function drillSet(sub, round) {
+    var n = Math.min(5, sub.idx.length), out = [];
+    for (var k = 0; k < n; k++) out.push(sub.idx[(round * n + k) % sub.idx.length]);
+    return out;
+  }
+  function renderDrill(card, lang) {
+    var panel = document.createElement("div");
+    panel.className = "er-qotd-drill";
+    var st = drillLoad();
+    var subs = subjectList();
+    var sub = null;
+    subs.forEach(function (s) { if (s.en === st.subject) sub = s; });
+    var head = document.createElement("div");
+    head.className = "er-qotd-drill-head";
+    if (!sub || !Array.isArray(st.set) || !st.set.length) {
+      head.textContent = lang === "en" ?
+        "🎯 Subject practice — pick a subject" :
+        "🎯 विषय अभ्यास — विषय चुनें";
+      panel.appendChild(head);
+      var wrap = document.createElement("div");
+      wrap.className = "er-qotd-subs";
+      subs.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "er-qotd-sub";
+        b.setAttribute("data-subject", s.en);
+        b.textContent = (lang === "en" ? s.en : s.hi) + " ";
+        var sm = document.createElement("small");
+        sm.textContent = "(" + s.idx.length + ")";
+        b.appendChild(sm);
+        b.addEventListener("click", function () {
+          var cur = drillLoad();
+          var rounds = cur.rounds || {};
+          var round = rounds[s.en] || 0;
+          drillSave({ subject: s.en, set: drillSet(s, round),
+            idx: 0, answers: [], rounds: rounds });
+          render(card);
+        });
+        wrap.appendChild(b);
+      });
+      panel.appendChild(wrap);
+      card.appendChild(panel);
+      return;
+    }
+    var total = st.set.length;
+    var done = st.idx >= total;
+    head.textContent = "🎯 " + (lang === "en" ? sub.en : sub.hi) +
+      (lang === "en" ? " practice" : " अभ्यास");
+    panel.appendChild(head);
+    var prog = document.createElement("div");
+    prog.className = "er-qotd-prog";
+    var bar = document.createElement("i");
+    bar.style.width = Math.round((Math.min(st.idx, total) / total) * 100) + "%";
+    prog.appendChild(bar);
+    panel.appendChild(prog);
+    if (done) {
+      var right = 0;
+      st.set.forEach(function (qi, k) { if (st.answers[k] === POOL[qi][6]) right++; });
+      var score = document.createElement("div");
+      score.className = "er-qotd-score";
+      score.textContent = (lang === "en" ?
+        "Score: " + right + "/" + total + " (" +
+          Math.round(right / total * 100) + "%)" :
+        "स्कोर: " + total + " में से " + right + " सही (" +
+          Math.round(right / total * 100) + "%)");
+      panel.appendChild(score);
+      var foot = document.createElement("div");
+      foot.className = "er-qotd-drill-foot";
+      var again = document.createElement("button");
+      again.type = "button"; again.className = "er-qotd-next";
+      again.textContent = lang === "en" ? "↺ Next 5 questions" : "↺ अगले 5 सवाल";
+      again.addEventListener("click", function () {
+        var cur = drillLoad(), rounds = cur.rounds || {};
+        rounds[sub.en] = (rounds[sub.en] || 0) + 1;
+        drillSave({ subject: sub.en,
+          set: drillSet(sub, rounds[sub.en]), idx: 0, answers: [],
+          rounds: rounds });
+        render(card);
+      });
+      var change = document.createElement("button");
+      change.type = "button"; change.className = "er-qotd-arch-btn";
+      change.textContent = lang === "en" ? "Change subject" : "विषय बदलें";
+      change.addEventListener("click", function () {
+        var cur = drillLoad();
+        drillSave({ rounds: cur.rounds || {} });
+        render(card);
+      });
+      foot.appendChild(again); foot.appendChild(change);
+      panel.appendChild(foot);
+      card.appendChild(panel);
+      return;
+    }
+    var q = POOL[st.set[st.idx]];
+    var choice = st.answers[st.idx];
+    var meta = document.createElement("div");
+    meta.className = "er-qotd-drill-meta";
+    meta.textContent = (lang === "en" ?
+      "Question " + (st.idx + 1) + " of " + total :
+      "सवाल " + (st.idx + 1) + " / " + total);
+    panel.appendChild(meta);
+    var qp = document.createElement("p");
+    qp.className = "er-qotd-drill-q";
+    qp.textContent = lang === "en" ? q[3] : q[2];
+    panel.appendChild(qp);
+    var opts = document.createElement("div");
+    opts.className = "er-qotd-arch-opts";
+    (lang === "en" ? q[5] : q[4]).forEach(function (text, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "er-qotd-aopt";
+      b.textContent = "ABCD".charAt(i) + ". " + text;
+      if (typeof choice === "number") {
+        b.disabled = true;
+        if (i === q[6]) b.classList.add("is-right");
+        else if (i === choice) b.classList.add("is-wrong");
+      }
+      b.addEventListener("click", function () {
+        var cur = drillLoad();
+        if (!Array.isArray(cur.set) || typeof cur.answers[cur.idx] === "number") return;
+        cur.answers[cur.idx] = i;
+        drillSave(cur); render(card);
+        if (window.erAnnounce) window.erAnnounce(i === q[6] ?
+          (lang === "en" ? "Correct answer" : "सही जवाब") :
+          (lang === "en" ? "Wrong answer" : "गलत जवाब"));
+      });
+      opts.appendChild(b);
+    });
+    panel.appendChild(opts);
+    if (typeof choice === "number") {
+      var note = document.createElement("div");
+      note.className = "er-qotd-arch-note";
+      note.textContent = (choice === q[6] ?
+        (lang === "en" ? "✅ Correct! " : "✅ सही जवाब! ") :
+        (lang === "en" ? "❌ Not quite. " : "❌ गलत जवाब। ")) +
+        (lang === "en" ? q[8] : q[7]);
+      panel.appendChild(note);
+      var foot2 = document.createElement("div");
+      foot2.className = "er-qotd-drill-foot";
+      var next = document.createElement("button");
+      next.type = "button"; next.className = "er-qotd-next";
+      next.textContent = st.idx + 1 >= total ?
+        (lang === "en" ? "See score →" : "स्कोर देखें →") :
+        (lang === "en" ? "Next question →" : "अगला सवाल →");
+      next.addEventListener("click", function () {
+        var cur = drillLoad();
+        cur.idx = (cur.idx || 0) + 1;
+        drillSave(cur); render(card);
+      });
+      foot2.appendChild(next);
+      panel.appendChild(foot2);
+    }
+    card.appendChild(panel);
+  }
   function histLoad() {
     try { return JSON.parse(localStorage.getItem("erQotdHist") || "null") || {}; }
     catch (e) { return {}; }
@@ -1402,11 +1599,26 @@ queue();})();
       (lang === "en" ? "🗂 Hide past questions" : "🗂 पिछले सवाल छिपाएँ") :
       (lang === "en" ? "🗂 Past questions" : "🗂 पिछले सवाल");
     archBtn.addEventListener("click", function () {
-      archiveOpen = !archiveOpen; render(card);
+      archiveOpen = !archiveOpen;
+      if (archiveOpen) drillOpen = false;
+      render(card);
     });
+    var drillBtn = document.createElement("button");
+    drillBtn.type = "button"; drillBtn.className = "er-qotd-drill-btn";
+    drillBtn.setAttribute("aria-expanded", drillOpen ? "true" : "false");
+    drillBtn.textContent = drillOpen ?
+      (lang === "en" ? "🎯 Hide subject practice" : "🎯 विषय अभ्यास छिपाएँ") :
+      (lang === "en" ? "🎯 Subject practice" : "🎯 विषय अभ्यास");
+    drillBtn.addEventListener("click", function () {
+      drillOpen = !drillOpen;
+      if (drillOpen) archiveOpen = false;
+      render(card);
+    });
+    foot.appendChild(drillBtn);
     foot.appendChild(archBtn);
     foot.appendChild(share);
     card.appendChild(foot);
+    if (drillOpen) renderDrill(card, lang);
     if (archiveOpen) renderArchive(card, lang, day);
   }
   function ensure() {
