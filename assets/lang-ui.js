@@ -61,12 +61,17 @@
   }, 1200);
   /* pehli baar aane par chhota language chunav — ek tap mein band,
      dobara pareshan nahi karta; band karne par default Hindi */
+  function busyScreen() {
+    return !!document.querySelector(
+      ".player-page, #begin-test, .modal-overlay:not([hidden])");
+  }
   function maybeAsk() {
     try {
       if (localStorage.getItem(KEY) || localStorage.getItem("erUiLangAsked"))
         return;
     } catch (e) { return; }
     if (document.getElementById("er-lang-ask")) return;
+    if (busyScreen()) { setTimeout(maybeAsk, 1500); return; }
     var box = document.createElement("div");
     box.className = "er-lang-ask";
     box.id = "er-lang-ask";
@@ -95,4 +100,8 @@
     });
   }
   maybeAsk();
+  setInterval(function () {
+    var box = document.getElementById("er-lang-ask");
+    if (box && busyScreen()) { box.remove(); setTimeout(maybeAsk, 1500); }
+  }, 1000);
 })();

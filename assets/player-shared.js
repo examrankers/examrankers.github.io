@@ -111,12 +111,12 @@
       }
       function playerTopbarHtml(t, rating, subText) {
         return '<div class="tb-topbar">' +
-          '<button class="tb-back" id="player-back" type="button" aria-label="वापस जाएँ">' + TB_ICONS.back + '</button>' +
+          ((window.session && window.session.mode === "hall") ? '' : '<button class="tb-back" id="player-back" type="button" aria-label="वापस जाएँ">' + TB_ICONS.back + '</button>') +
           '<div class="tb-title-wrap"><b>Tests</b><span>' + esc(t.name) + (subText ? ' · ' + esc(subText) : '') + '</span></div>' +
           '<div class="tb-top-right">' +
-            '<span class="rate-wrap"><span class="rate-label">Rate the Test</span>' + starsHtml(rating || 0) + '</span>' +
+            ((window.session && window.session.mode === "hall") ? '' : '<span class="rate-wrap"><span class="rate-label">Rate the Test</span>' + starsHtml(rating || 0) + '</span>') +
             '<button class="fullscreen-btn" id="btn-fullscreen" data-fullscreen-btn type="button" aria-pressed="' + (fsOn ? 'true' : 'false') + '" aria-label="' + (fsOn ? 'Full Screen बंद करें' : 'Full Screen करें') + '" title="' + (fsOn ? 'Exit Full Screen' : 'Full Screen') + '">' + TB_ICONS.expand + '<span class="fs-label">' + (fsOn ? 'Exit Full Screen' : 'Switch Full Screen') + '</span></button>' +
-            '<button class="analytics-tab" id="player-analytics" type="button">ANALYTICS</button>' +
+            ((window.session && window.session.mode === "hall") ? '' : '<button class="analytics-tab" id="player-analytics" type="button">ANALYTICS</button>') +
           '</div>' +
         '</div>';
       }
@@ -245,7 +245,7 @@
           (t && t.sections ? '<button class="yct-submit-sec" id="btn-submit-section" type="button">Submit Section</button>' : '') + '</div>' +
           '<div class="tb-sections-right">' +
             '<select class="view-select" id="player-lang" aria-label="भाषा चुनें / View in language"' + (langLock ? ' disabled' : '') + '>' + langOpts + '</select>' +
-            '<select class="view-select" id="player-filter" aria-label="Filter questions">' + fOpts + '</select>' +
+            ((window.session && window.session.mode === "hall") ? '' : '<select class="view-select" id="player-filter" aria-label="Filter questions">' + fOpts + '</select>') +
           '</div>' +
         '</div>';
       }
@@ -1024,6 +1024,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         session = {
           test: t, mode: mode === "sectional" ? "exam" : mode,
           secTimer: false, secIdx: 0, secLeft: 0, secPer: 0, secMsg: "",
+          palHidden: (function(){ try { return localStorage.getItem("erPalHidden") === "1"; } catch (e) { return false; } })(),
           current: resume ? resume.current : 0,
           lang: resume ? resume.lang : (t.langLock || lang || "both"),
           answers: resume ? resume.answers.slice() : t.questions.map(function () { return -1; }),
@@ -1288,6 +1289,17 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
 document.addEventListener("click", function (e) {
   var t = e.target;
   if (!t || !t.closest) return;
+        if (t.closest("[data-pal-dots]")) {
+          var page = document.querySelector(".player-page");
+          if (page) {
+            var hidden = page.classList.toggle("pal-hidden");
+            if (window.session) window.session.palHidden = hidden;
+            try { localStorage.setItem("erPalHidden", hidden ? "1" : "0"); } catch (err) {}
+            var railD = document.querySelector('.palette-rail[aria-label="Question palette"]');
+            if (railD && hidden) railD.classList.remove("sheet-open");
+          }
+          return;
+        }
         if (t.closest("[data-pal-close]")) {
           var railC = document.querySelector('.palette-rail[aria-label="Question palette"]');
           if (railC) railC.classList.remove("sheet-open");

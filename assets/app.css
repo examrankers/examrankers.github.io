@@ -1634,3 +1634,18 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .er-skip:focus{top:0;outline:3px solid var(--accent,#e8930c);outline-offset:2px}
 #app:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.er-skip{transition:none}}
+
+/* --- Mobile: poora sawal + chaaro option ek screen, tap aasan
+   (13 Dec 2026) --- */
+.player-page .q-text{margin-bottom:12px}
+.opt-row{padding:12px 14px;min-height:50px}
+@media (max-width:760px){
+  .player-page .q-text{font-size:15.5px;line-height:1.38;margin:2px 0 8px}
+  .player-page .q-en-inline{font-size:14.5px}
+  .opt-rows{gap:6px!important}
+  .opt-row{padding:8px 12px;min-height:44px;font-size:14.5px;gap:10px}
+  .opt-en-inline{font-size:14px}
+  [data-ui-lang]{min-height:44px!important}
+  .er-login-btn{min-height:44px!important}
+  footer a[href*="privacy"],a[href$="privacy.html"]{display:inline-block;padding:10px 4px}
+}

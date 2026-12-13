@@ -122,7 +122,7 @@
                     '<div class="mode-row" style="margin-bottom:0;">' +
                       '<button class="mode-card" id="mode-exam" type="button" aria-pressed="true"><b>एग्ज़ाम मोड</b><span>टाइमर + नेगेटिव मार्किंग</span></button>' +
                       '<button class="mode-card" id="mode-practice" type="button" aria-pressed="false"><b>प्रैक्टिस मोड</b><span>हल तुरंत · नेगेटिव नहीं</span></button>' +
-                      '<button class="mode-card" id="mode-hall" type="button" aria-pressed="false"><b>एग्ज़ाम हॉल मोड</b><span>टाइमर + नेगेटिव · Pause नहीं</span></button>' +
+                      '<button class="mode-card" id="mode-hall" type="button" aria-pressed="false"><b>एग्ज़ाम हॉल मोड</b><span>टाइमर + नेगेटिव · Pause नहीं · Save &amp; Next से ही जवाब save</span></button>' +
                       (getSections(t).length >= 2
                         ? '<button class="mode-card" id="mode-sectional" type="button" aria-pressed="false"><b>सेक्शन टाइमर मोड</b><span>हर सेक्शन का अलग समय · वापस नहीं</span></button>'
                         : '') +
@@ -353,20 +353,21 @@
             var cls = "opt-row", inner = '<span class="dot"></span>';
             var isElim = elimList.indexOf(oi) >= 0 && !practiceLocked;
             if (isElim) cls += " elim";
-            if (s.answers[i] === oi && !practiceLocked) cls += " sel";
+            var effAns = (s.mode === "hall" && s.pendingQ === i) ? s.pending : s.answers[i];
+            if (effAns === oi && !practiceLocked) cls += " sel";
             if (practiceLocked && !q.del) {
               if (oi === q.a) { cls += " right"; inner = TB_ICONS.tick; }
               else if (s.answers[i] === oi) { cls += " wrong"; inner = TB_ICONS.cross; }
             }
-            var row = '<button class="' + cls + '" data-opt="' + oi + '" type="button" aria-pressed="' + (s.answers[i] === oi) + '"' + (practiceLocked ? " disabled" : "") + '>' +
+            var row = '<button class="' + cls + '" data-opt="' + oi + '" type="button" aria-pressed="' + (effAns === oi) + '"' + (practiceLocked ? " disabled" : "") + '>' +
               '<span class="radio" aria-hidden="true">' + inner + '</span>' +
               '<span class="opt-letter num">' + letters[oi] + '</span>' +
               '<span class="opt-text">' + optFigHtml(q, oi, figLang || lang, letters[oi]) + ((optFigSrcs(q, oi, figLang || lang).length && isFigPlaceholder(opt) && (!enBilingual || isFigPlaceholder(enBilingual[oi]))) ? '' : (enBi ? bilingualHtml(opt, enBi[oi], "opt-en-inline") : esc(opt))) + '</span></button>';
-            if (practiceLocked) return row;
+            if (practiceLocked || s.mode === "hall") return row;
             return '<div class="opt-wrap">' + row +
               '<button class="elim-btn' + (isElim ? " is-on" : "") + '" data-elim="' + oi + '" type="button" aria-pressed="' + isElim + '" aria-label="विकल्प ' + letters[oi] + (isElim ? ' वापस लाएँ' : ' काटें') + '" title="' + (isElim ? 'कटा विकल्प वापस लाएँ' : 'यह विकल्प गलत है — काट दें') + '">✕</button></div>';
           }).join("") + '</div>' +
-            (practiceLocked ? "" : '<p class="elim-hint">✕ दबाकर विकल्प काट सकते हैं।</p>');
+            (practiceLocked || s.mode === "hall" ? "" : '<p class="elim-hint">✕ दबाकर विकल्प काट सकते हैं।</p>');
         }
 
         var bodyHtml = "";
@@ -538,34 +539,30 @@
             '<div class="q-head-row">' +
               '<span class="q-no">Question No.<span class="num">' + (i + 1) + '</span>' + (q.sec ? '<span class="meta-pill pill-skip">' + esc(q.sec) + '</span>' : '') + '</span>' +
               '<span class="q-head-meta">' + marksPillsHtml +
-                '<span class="q-per-timer num" title="इस सवाल पर लगा समय / Time on this question">' + TB_ICONS.clock + '<span id="q-time-val">' + fmtTime(s.qTimes[i] || 0) + '</span></span>' +
+                (s.mode === "hall" ? '' : '<span class="q-per-timer num" title="इस सवाल पर लगा समय / Time on this question">' + TB_ICONS.clock + '<span id="q-time-val">' + fmtTime(s.qTimes[i] || 0) + '</span></span>') +
               '</span>' +
               '<span class="q-timer num' + (s.timeLeft <= 60 ? ' low' : (s.timeLeft <= 300 && t.minutes * 60 > 300 ? ' warn' : '')) + '" id="timer-box">' + TB_ICONS.clock + 'Time Left: <span id="timer-val">' + fmtHMS(s.timeLeft) + '</span></span>' +
               '<span class="q-tools">' +
                 (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-pause" type="button">' + TB_ICONS.pause + 'Pause</button>') +
-                '<button class="tool-btn' + (s.marked[i] ? ' is-on' : '') + '" id="btn-mark" type="button">' + TB_ICONS.flag + (s.marked[i] ? 'Marked for Review' : 'Mark for Review') + '</button>' +
-                '<button class="tool-btn' + (_bkOn ? ' is-on' : '') + '" id="btn-bookmark" type="button">' + TB_ICONS.bookmark + (_bkOn ? 'बुकमार्क ✓' : 'बुकमार्क') + '</button>' +
-                '<button class="tool-btn' + (roughHas(s, i) ? ' is-on' : '') + '" id="btn-rough" type="button" aria-expanded="' + (!!s.roughOpen) + '" title="इस सवाल के लिए रफ काम — लिखें या बनाएँ">✏️ रफ काम' + (roughHas(s, i) ? ' ✓' : '') + '</button>' +
-                '<button class="tool-btn' + (s.calcOpen ? ' is-on' : '') + '" id="btn-calc" type="button" aria-expanded="' + (!!s.calcOpen) + '" title="अभ्यास के लिए कैलकुलेटर">🧮 कैलकुलेटर</button>' +
-                '<button class="tool-btn' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' is-on' : '') + '" id="btn-highlight" type="button" title="Select करके दबाएँ — highlight होगा।">🖍️ हाईलाइट' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' ✓' + s.hl[i].length : '') + '</button>' +
-                '<button class="tool-btn" id="btn-speak" type="button" aria-pressed="false" title="सवाल, विकल्प और हल आवाज़ में सुनें">🔊 पूरा सुनो</button>' +
-                '<button class="tool-btn" id="btn-speak-pause" type="button" aria-pressed="false" title="सुनना रोकें या जारी करें" hidden>⏸️ रोकें</button>' +
-                '<label class="tool-btn" title="सुनने की गति" style="display:inline-flex;gap:4px;align-items:center">गति <select id="speak-rate" aria-label="सुनने की गति">' +
-                  [0.75, 1, 1.25, 1.5].map(function (r) {
-                    return '<option value="' + r + '"' + (erSpeakRateGet() === r ? ' selected' : '') + '>' + r + '×</option>';
-                  }).join("") + '</select></label>' +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.marked[i] ? ' is-on' : '') + '" id="btn-mark" type="button">' + TB_ICONS.flag + (s.marked[i] ? 'Marked for Review' : 'Mark for Review') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (_bkOn ? ' is-on' : '') + '" id="btn-bookmark" type="button">' + TB_ICONS.bookmark + (_bkOn ? 'बुकमार्क ✓' : 'बुकमार्क') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (roughHas(s, i) ? ' is-on' : '') + '" id="btn-rough" type="button" aria-expanded="' + (!!s.roughOpen) + '" title="इस सवाल के लिए रफ काम — लिखें या बनाएँ">✏️ रफ काम' + (roughHas(s, i) ? ' ✓' : '') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (s.calcOpen ? ' is-on' : '') + '" id="btn-calc" type="button" aria-expanded="' + (!!s.calcOpen) + '" title="अभ्यास के लिए कैलकुलेटर">🧮 कैलकुलेटर</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' is-on' : '') + '" id="btn-highlight" type="button" title="Select करके दबाएँ — highlight होगा।">🖍️ हाईलाइट' + ((s.hl && s.hl[i] && s.hl[i].length) ? ' ✓' + s.hl[i].length : '') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak" type="button" aria-pressed="false" title="सवाल, विकल्प और हल आवाज़ में सुनें">🔊 पूरा सुनो</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn" id="btn-speak-pause" type="button" aria-pressed="false" title="सुनना रोकें या जारी करें" hidden>⏸️ रोकें</button>') +
                 '<button class="tool-btn" id="btn-mark-next" type="button">Mark for Review &amp; Next</button>' +
                 '<button class="tool-text-btn" id="btn-clear" type="button">' + TB_ICONS.cross + 'Clear Response</button>' +
-                '<button class="tool-btn font-btn" id="btn-font-dec" type="button" title="अक्षर छोटा करें" aria-label="अक्षर छोटा करें">A-</button>' +
-                '<button class="tool-btn font-btn" id="btn-font-inc" type="button" title="अक्षर बड़ा करें" aria-label="अक्षर बड़ा करें">A+</button>' +
-                '<button class="tool-btn' + (nightGet() ? ' is-on' : '') + '" id="btn-night" type="button" title="रात मोड — कम रोशनी में आँखों को आराम" aria-label="रात मोड चालू या बंद करें">' + (nightGet() ? '☀️ दिन मोड' : '🌙 रात मोड') + '</button>' +
-                '<button class="tool-text-btn" id="btn-report-test" type="button">' + TB_ICONS.flag + ((s.reports && s.reports[i]) ? 'Reported' : 'Report') + '</button>' +
+                (s.mode === "hall" ? '' : '<button class="tool-btn font-btn" id="btn-font-dec" type="button" title="अक्षर छोटा करें" aria-label="अक्षर छोटा करें">A-</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn font-btn" id="btn-font-inc" type="button" title="अक्षर बड़ा करें" aria-label="अक्षर बड़ा करें">A+</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-btn' + (nightGet() ? ' is-on' : '') + '" id="btn-night" type="button" title="रात मोड — कम रोशनी में आँखों को आराम" aria-label="रात मोड चालू या बंद करें">' + (nightGet() ? '☀️ दिन मोड' : '🌙 रात मोड') + '</button>') +
+                (s.mode === "hall" ? '' : '<button class="tool-text-btn" id="btn-report-test" type="button">' + TB_ICONS.flag + ((s.reports && s.reports[i]) ? 'Reported' : 'Report') + '</button>') +
               '</span>' +
             '</div>' +
             secTimerBannerHtml(s, t) +
             (s.warnShown && !s.warnDismissed ? '<div class="time-warn-banner" id="time-warn-banner" role="alert">⏰ सिर्फ 5 मिनट बचे हैं — बचे हुए सवाल जल्दी पूरे करें।<button type="button" id="time-warn-close" aria-label="बंद करें">✕</button></div>' : '') +
 
-            bodyHtml + confPillsHtml(s, i, practiceLocked) + fbHtml +
+            bodyHtml + (s.mode === "hall" ? '' : confPillsHtml(s, i, practiceLocked)) + fbHtml +
             (s.roughOpen ? roughBoxHtml(s, i) : '') +
             (s.calcOpen ? '<div class="calc-box" id="calc-box"><label>🧮 कैलकुलेटर (अभ्यास के लिए)</label>' +
               '<div class="calc-disp" id="calc-disp" aria-live="polite">' + esc(s.calcDisp || "0") + '</div>' +
@@ -579,17 +576,18 @@
         }
 
         app.innerHTML =
-          '<div class="player-page" data-qfont="' + qFontGet() + '" data-night="' + (nightGet() ? '1' : '0') + '">' +
+          '<div class="player-page' + (s.palHidden ? ' pal-hidden' : '') + '" data-qfont="' + qFontGet() + '" data-night="' + (nightGet() ? '1' : '0') + '">' +
           playerTopbarHtml(t, s.rating, s.mode === "practice" ? "प्रैक्टिस मोड" : (s.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "एग्ज़ाम मोड")) +
           '<div class="q-prog" role="progressbar" aria-label="Answered ' + ansCount + ' of ' + t.questions.length + ' questions" aria-valuemin="0" aria-valuemax="' + t.questions.length + '" aria-valuenow="' + ansCount + '" title="Answered ' + ansCount + '/' + t.questions.length + '"><span style="width:' + ansPct + '%"></span></div>' +
           sectionsStripHtml(lang, t.langLock, s.filter, [
             ["all", "Filter: All"], ["answered", "Filter: Answered"], ["not-answered", "Filter: Not Answered"],
             ["marked", "Filter: Marked"], ["not-visited", "Filter: Not Visited"]
           ], t, i) +
+          '<button class="pal-dots pal-dots-open" type="button" data-pal-dots aria-label="Side panel dikhayein / Show side panel" title="Panel dikhayein">⋮</button>' +
           '<div class="player-main">' +
             '<section class="q-area">' + leftHtml + '</section>' +
             '<aside class="palette-rail" aria-label="Question palette">' +
-              '<div class="palette-head"><span>SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</span>' +'<button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
+              '<div class="palette-head"><span>SECTION: ' + esc(getSections(t)[sectionIndexOf(t, i)].name) + '</span>' +'<button class="pal-dots" type="button" data-pal-dots aria-label="Side panel chhupayein / Hide side panel" title="Panel chhupayein">⋮</button><button class="pal-close" type="button" data-pal-close aria-label="सवाल सूची बंद करें">✕</button></div>' +
               '<div class="palette-body">' +
                 '<div class="legend-grid">' +
                   legendItem("answered") + legendItem("marked") +
@@ -690,10 +688,10 @@
           '</div>' +
           '</div>';
         bindStars(function (v) { s.rating = v; saveProgress(); });
-        document.getElementById("player-back").addEventListener("click", function () {
+        (document.getElementById("player-back") || { addEventListener: function () {} }).addEventListener("click", function () {
           saveProgress(); stopTimer(); session = null; renderHome();
         });
-        document.getElementById("player-analytics").addEventListener("click", function () {
+        (document.getElementById("player-analytics") || { addEventListener: function () {} }).addEventListener("click", function () {
           document.getElementById("analytics-modal").hidden = false;
         });
         document.getElementById("analytics-close").addEventListener("click", function () {
@@ -707,6 +705,7 @@
           b.addEventListener("click", function () {
             var secs = getSections(t), k = parseInt(b.getAttribute("data-sec"), 10) || 0;
             if (s.secTimer && k !== s.secIdx) return;
+            s.pendingQ = -1;
             if (secs[k]) { s.current = secs[k].from; s.view = "q"; renderQuestion(); }
           });
         });
@@ -714,6 +713,7 @@
           b.addEventListener("click", function () {
             var secs = getSections(t), k = parseInt(b.getAttribute("data-sec-jump"), 10) || 0;
             if (s.secTimer && k !== s.secIdx) return;
+            s.pendingQ = -1;
             if (secs[k]) { s.current = secs[k].from; s.view = "q"; renderQuestion(); }
           });
         });
@@ -728,7 +728,8 @@
           b.addEventListener("click", function () {
             var oi = parseInt(b.getAttribute("data-opt"), 10);
             noteAnswerPick(s, s.current, oi);
-            s.answers[s.current] = oi;
+            if (s.mode === "hall") { s.pendingQ = s.current; s.pending = oi; }
+            else s.answers[s.current] = oi;
             if (s.elim && s.elim[s.current]) {
               s.elim[s.current] = s.elim[s.current].filter(function (x) { return x !== oi; });
               if (!s.elim[s.current].length) delete s.elim[s.current];
@@ -765,6 +766,7 @@
         });
         app.querySelectorAll("[data-pal]").forEach(function (b) {
           b.addEventListener("click", function () {
+            s.pendingQ = -1;
             s.current = parseInt(b.getAttribute("data-pal"), 10);
             s.view = "q";
             renderQuestion();
@@ -937,6 +939,7 @@
         if (warnCloseBtn) warnCloseBtn.addEventListener("click", function () { s.warnDismissed = true; var b = document.getElementById("time-warn-banner"); if (b) b.remove(); });
         var markNextBtn = document.getElementById("btn-mark-next");
         if (markNextBtn) markNextBtn.addEventListener("click", function () {
+          if (s.mode === "hall" && s.pendingQ === s.current) { s.answers[s.current] = s.pending; s.pendingQ = -1; saveProgress(); }
           s.marked[s.current] = true;
           var _mnSec = secTimerRange(s, t);
           if (_mnSec && s.current >= _mnSec.to && s.secIdx < secTimerSecs(t).length - 1) secTimerAdvance(true);
@@ -945,6 +948,7 @@
         });
         var clearBtn = document.getElementById("btn-clear");
         if (clearBtn) clearBtn.addEventListener("click", function () {
+          s.pendingQ = -1; s.pending = -1;
           s.answers[s.current] = -1;
           if (s.elim) delete s.elim[s.current];
           if (s.conf) s.conf[s.current] = 0;
@@ -965,9 +969,10 @@
         document.getElementById("btn-prev").addEventListener("click", function () {
           var _pSec = secTimerRange(s, t);
           if (_pSec && s.current <= _pSec.from) return;
-          if (s.current > 0) { s.current--; s.view = "q"; renderQuestion(); }
+          if (s.current > 0) { s.pendingQ = -1; s.current--; s.view = "q"; renderQuestion(); }
         });
         document.getElementById("btn-next").addEventListener("click", function () {
+          if (s.mode === "hall" && s.pendingQ === s.current) { s.answers[s.current] = s.pending; s.pendingQ = -1; saveProgress(); }
           var _nSec = secTimerRange(s, t);
           if (_nSec && s.current >= _nSec.to) {
             if (s.secIdx < secTimerSecs(t).length - 1) secTimerAdvance(true);
