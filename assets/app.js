@@ -1994,9 +1994,9 @@
       /* Speed split (13 Dec 2026): ek exam ki series page (test
          rows + Chapter-wise/Sectional/PYQ/Full tabs) ka code
          assets/home-series.js mein hai — homepage khulte hi parse
-         nahi hota. Home render ke baad khaali samay mein preload
-         hota hai, warna exam click par load hokar wahi page
-         dobara render ho jata hai. Naya series-page sudhaar usi
+         nahi hota. Exam/series ki taraf sanket (hover/focus/tap)
+         milne par preload hota hai, warna exam click par load
+         hokar wahi page dobara render ho jata hai. Naya series-page sudhaar usi
          file mein karo, yahan nahi. */
       var ER_SERIES_LOADED = false, ER_SERIES_LOADING = null;
       function erLoadHomeSeries(cb) {

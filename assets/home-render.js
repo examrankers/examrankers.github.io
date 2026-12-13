@@ -550,13 +550,35 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         applyHomeSearch();
         erFillHomeStudy();
         erFillInstall();
-        /* series page ka code khaali samay mein pehle se le aao,
-           taaki exam card click par page turant khule */
-        if (!openExamKey && typeof window.erSeriesPageHtml !== "function") {
-          var erPreloadSeries = function () { erLoadHomeSeries(function () {}); };
-          if (window.requestIdleCallback)
-            requestIdleCallback(erPreloadSeries, { timeout: 3000 });
-          else setTimeout(erPreloadSeries, 1200);
+        /* series page ka code (home-series.js,
+           ~8.3 KB gzip) ab khaali samay mein pehle se NAHI aata —
+           sirf exam/series ki taraf sanket (hover/focus/tap)
+           milne par load hota hai, taaki homepage par rehne
+           wale aam session use download/parse na karein. Sanket
+           click se pehle milta hai, isliye exam page pehle
+           jaisa hi turant khulta hai; bina sanket seedha click
+           ho to wahi load hokar page render ho jata hai. */
+        if (!openExamKey && typeof window.erSeriesPageHtml !== "function" &&
+            !window.__erSeriesIntent) {
+          window.__erSeriesIntent = 1;
+          var erSeriesSel = "[data-open-exam],[data-examlink]," +
+            "[data-nav-cat],[data-side='series']," +
+            "[data-side='papers'],[data-side^='cat:']," +
+            "[data-er-allpapers],[data-series-jump]";
+          var erSeriesIntent = function (ev) {
+            var t = ev.target;
+            if (!t || !t.closest || !t.closest(erSeriesSel)) return;
+            ["pointerover", "focusin", "touchstart"].forEach(
+              function (type) {
+                document.removeEventListener(type, erSeriesIntent, true);
+              });
+            erLoadHomeSeries(function () {});
+          };
+          ["pointerover", "focusin", "touchstart"].forEach(
+            function (type) {
+              document.addEventListener(type, erSeriesIntent,
+                { capture: true, passive: true });
+            });
         }
 
         window.scrollTo(0, 0);
