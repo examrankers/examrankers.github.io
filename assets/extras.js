@@ -15,7 +15,6 @@ function __erExtrasStyle(id, css) {
   document.head.appendChild(s);
 }
     (function () {
-      var deferred = null;
       function el(tag, id, css, text) {
         var n = document.createElement(tag);
         n.id = id; n.style.cssText = css; if (text) n.textContent = text;
@@ -32,91 +31,55 @@ function __erExtrasStyle(id, css) {
       window.addEventListener("offline", netState);
       window.addEventListener("online", netState);
       netState();
-      var standalone = window.matchMedia &&
-        window.matchMedia("(display-mode: standalone)").matches;
-      var btn = el("button", "er-install-btn",
-        "display:none;position:fixed;right:14px;bottom:14px;z-index:99999;" +
-        "background:#0c1a36;color:#fff;border:2px solid #f5b301;border-radius:999px;" +
-        "padding:12px 18px;font:700 15px/1 system-ui,sans-serif;cursor:pointer;" +
-        "box-shadow:0 6px 20px rgba(0,0,0,.35)",
-        "📲 ऐप इंस्टॉल करें");
-      btn.type = "button";
-      btn.setAttribute("aria-label", "ExamRankers ऐप इंस्टॉल करें");
+      /* Install button lazy (13 Dec 2026): button ka poora UI
+         assets/pwa-install.js mein hai, sirf beforeinstallprompt
+         aane par load hota hai. Stub event yaad rakh leta hai,
+         isliye pehli baar bhi button dikhta hai. */
       window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault(); deferred = e;
-        if (!standalone) btn.style.display = "block";
-      });
-      btn.addEventListener("click", function () {
-        if (!deferred) { btn.style.display = "none"; return; }
-        deferred.prompt();
-        deferred.userChoice.then(function () {
-          deferred = null; btn.style.display = "none";
-        });
+        if (window.__erPwaInstall) return;
+        e.preventDefault();
+        window.__erInstallSeed = e;
+        if (window.__erPwaInstallLoading) return;
+        window.__erPwaInstallLoading = 1;
+        var s = document.createElement("script");
+        s.src = "assets/pwa-install.js"; s.async = true;
+        s.onerror = function () { window.__erPwaInstallLoading = 0; };
+        document.head.appendChild(s);
       });
       window.addEventListener("appinstalled", function () {
-        deferred = null; btn.style.display = "none";
+        window.__erInstallSeed = null;
       });
       /* Naya version suchna (13 Dec 2026): khula tab har 30 minute,
          tab wapas dikhne aur online aane par naya version jaanchta
-         hai. Naya worker sambhal le to chhoti suchna aati hai —
-         test/instructions chalte ya type karte samay nahi, surakshit
-         samay par. Refresh student ke haath mein hai, apne aap nahi. */
+         hai. Suchna ka poora UI assets/sw-notice.js mein hai aur
+         sirf naya worker sambhalne par lazy-load hota hai — aam
+         session use download/parse nahi karta. Test/instructions
+         chalte ya type karte samay suchna nahi aati, surakshit
+         samay par aati hai. Refresh student ke haath mein hai. */
       if ("serviceWorker" in navigator &&
           (location.protocol === "https:" ||
            location.hostname === "localhost")) {
         var erSwReg = null, erSwLastCheck = 0;
         var erSwHadController = !!navigator.serviceWorker.controller;
         var erSwNoticeTimer = null;
-        function erSwSafeToShow() {
-          if (!document.body) return false;
-          if (document.body.classList.contains("player") ||
-              document.body.classList.contains("instr")) return false;
-          var a = document.activeElement;
-          if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" ||
-              a.tagName === "SELECT" || a.isContentEditable)) return false;
-          return true;
+        var erSwLoading = null;
+        function erSwLoadNotice(cb) {
+          if (window.__erSwNoticeShow) { if (cb) cb(); return; }
+          if (erSwLoading) { if (cb) erSwLoading.push(cb); return; }
+          erSwLoading = cb ? [cb] : [];
+          var s = document.createElement("script");
+          s.src = "assets/sw-notice.js"; s.async = true;
+          s.onload = function () {
+            var q = erSwLoading; erSwLoading = null;
+            q.forEach(function (f) { f(); });
+          };
+          s.onerror = function () { erSwLoading = null; };
+          document.head.appendChild(s);
         }
         function erSwShowNotice() {
-          erSwNoticeTimer = null;
-          try {
-            if (sessionStorage.getItem("er-sw-notice-dismissed")) return;
-          } catch (e) {}
-          if (document.getElementById("er-sw-update")) return;
-          if (!erSwSafeToShow()) {
-            erSwNoticeTimer = setTimeout(erSwShowNotice, 15000);
-            return;
-          }
-          var en = window.erUiLangPref === "en";
-          var bar = document.createElement("div");
-          bar.id = "er-sw-update";
-          bar.setAttribute("role", "status");
-          bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);" +
-            "bottom:16px;z-index:9999;display:flex;gap:10px;align-items:center;" +
-            "max-width:min(94vw,560px);padding:10px 14px;border-radius:14px;" +
-            "background:#0c1a36;color:#fff;border:1px solid rgba(255,255,255,.25);" +
-            "box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.4";
-          var msg = document.createElement("span");
-          msg.textContent = en
-            ? "A new version is ready — refresh to get the latest site."
-            : "\u0928\u092f\u093e version \u0924\u0948\u092f\u093e\u0930 \u0939\u0948 \u2014 Refresh \u0915\u0930\u0928\u0947 \u0938\u0947 \u0924\u093e\u091c\u093c\u093e site \u092e\u093f\u0932\u0947\u0917\u0940\u0964";
-          var go = document.createElement("button");
-          go.type = "button";
-          go.textContent = en ? "Refresh" : "Refresh \u0915\u0930\u094b";
-          go.style.cssText = "flex:0 0 auto;border:0;border-radius:10px;" +
-            "padding:8px 14px;background:#f97316;color:#fff;font-weight:700;cursor:pointer";
-          go.addEventListener("click", function () { location.reload(); });
-          var close = document.createElement("button");
-          close.type = "button";
-          close.textContent = "\u2715";
-          close.setAttribute("aria-label", en ? "Dismiss" : "\u092c\u0902\u0926 \u0915\u0930\u0947\u0902");
-          close.style.cssText = "flex:0 0 auto;border:0;background:transparent;" +
-            "color:#fff;font-size:16px;cursor:pointer;padding:4px 6px";
-          close.addEventListener("click", function () {
-            try { sessionStorage.setItem("er-sw-notice-dismissed", "1"); } catch (e) {}
-            bar.remove();
+          erSwLoadNotice(function () {
+            if (window.__erSwNoticeShow) window.__erSwNoticeShow();
           });
-          bar.appendChild(msg); bar.appendChild(go); bar.appendChild(close);
-          document.body.appendChild(bar);
         }
         function erSwCheckUpdate() {
           var now = Date.now();
