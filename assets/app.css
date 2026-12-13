@@ -1679,7 +1679,6 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 /* ===== Sidebar compact (13 Dec 2026): "sidebar ko kam karo" =====
    30 exam-link wali duplicate list sidebar se hati (wahi exam
    Exams group + homepage par hain); chaudaai/item/gap kam. */
-.exam-links{display:none!important}
 @media(min-width:1024px){.shell{grid-template-columns:248px minmax(0,1fr)}}
 .sidebar{padding:16px 12px 18px}
 .side-brand{padding:0 4px 12px;margin-bottom:12px}

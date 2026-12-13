@@ -3033,10 +3033,10 @@
           '</div>';
 
         /* Sidebar compact (13 Dec 2026): 30 exam-link wali
-           duplicate list hati — wahi exam Exams group aur
-           homepage series card par pehle se hain. */
-        var erExamLinks = document.querySelector(".sidebar .exam-links");
-        if (erExamLinks) erExamLinks.remove();
+           duplicate list HTML se hi hati (13 Dec raat) — pehle
+           har page mein chhupi hui aati thi aur yahan remove
+           hoti thi; wahi exam Exams group aur homepage series
+           card par pehle se hain. */
 
         document.getElementById("profile-stats").textContent = CATEGORIES.length
           ? CATEGORIES.length + " टेस्ट · " + totalQuestions() + " सवाल" : "…";
