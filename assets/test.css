@@ -1325,3 +1325,133 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   .player-page.er-fit-5 .q-area{padding:4px 10px 6px!important}
   .player-page.er-fit-5 .er-stem{min-height:40px;padding:4px 6px}
 }
+
+/* ===== Mobile test screen naya saaf layout (13 Dec 2026) =====
+   User: "mobile ki test screen bahut hi bekar hai". Upar ek chhoti
+   patti, beech mein saaf question + bade option card, neeche ek hi
+   line mein Previous | Save & Next | List | Submit. Faltu cheezein
+   (ANALYTICS, Rate, "Tests" shabd) mobile test screen se hati. */
+@media(max-width:760px){
+  .player-page{background:var(--bg,#f4f6fb)}
+  .player-page[data-night="1"]{background:#0a1230}
+  /* upar ki patti: back + test ka naam + fullscreen, bas */
+  .player-page .tb-topbar{min-height:48px!important;padding:2px 8px!important;gap:6px!important;
+    background:linear-gradient(90deg,#101c44,#1e1b4b)!important;border-bottom:2px solid #f97316}
+  .player-page .tb-back{width:44px!important;height:44px!important;flex:0 0 44px}
+  .player-page .tb-title-wrap b{display:none!important}
+  .player-page .tb-title-wrap span{font-size:13.5px!important;font-weight:700;color:#fff!important;display:block!important;opacity:1!important;
+    max-width:100%!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player-page .rate-wrap,.player-page .analytics-tab{display:none!important}
+  .player-page .fullscreen-btn{width:44px!important;height:44px!important;min-height:44px!important;
+    padding:0!important;flex:0 0 44px;justify-content:center}
+  .player-page .fullscreen-btn .fs-label{display:none!important}
+  .player-page .q-prog{height:3px!important}
+  /* section patti: ek line, halke chip, chuna hua violet */
+  .player-page .tb-sections{display:flex!important;flex-direction:row!important;align-items:center!important;
+    flex-wrap:nowrap!important;gap:6px!important;padding:6px 10px!important;background:transparent!important;
+    border-bottom:1px solid var(--line,#e2e8f0)}
+  .player-page .sections-label{display:none!important}
+  .player-page .tb-sections>div:first-child{display:flex!important;gap:6px;flex:1 1 0!important;min-width:0;
+    overflow-x:auto;scrollbar-width:none;padding:0!important}
+  .player-page .tb-sections>div:first-child::-webkit-scrollbar{display:none}
+  .player-page .section-pill{flex:0 0 auto;min-height:44px!important;display:inline-flex;align-items:center;
+    padding:0 14px!important;font-size:13.5px!important;font-weight:700;border-radius:99px!important;
+    background:#e8ecf6!important;color:#334155!important;border:1px solid #d7deee!important;white-space:nowrap}
+  .player-page .section-pill.is-current{background:linear-gradient(135deg,#6d5cff,#4f46e5)!important;
+    color:#fff!important;border-color:transparent!important}
+  .player-page[data-night="1"] .section-pill{background:#16204d!important;color:#c7d2fe!important;border-color:#2a3770!important}
+  .player-page .tb-sections-right{display:flex!important;gap:6px;flex:0 0 auto;width:auto!important;margin:0!important}
+  .player-page .tb-sections-right .view-select{min-height:44px!important;height:44px;font-size:16px!important;
+    padding:0 6px!important;border-radius:10px!important;max-width:92px!important;width:auto!important}
+  .player-page #player-filter{max-width:74px!important}
+  /* question head: Q number + marks left, timer pill right, tools ek scroll line */
+  .player-page .q-area{padding:8px 14px 10px!important}
+  .player-page .q-head-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:6px 8px!important;padding:0 0 8px!important;margin:0 0 10px!important;border-bottom:1px solid var(--line,#e2e8f0)}
+  .player-page .q-no{font-size:16px!important;font-weight:800;gap:6px!important}
+  .player-page .q-no .meta-pill{font-size:11px!important;padding:2px 8px!important}
+  .player-page .q-head-meta{display:inline-flex!important;gap:5px;align-items:center}
+  .player-page .q-head-meta .meta-pill{font-size:11.5px!important;padding:3px 8px!important;border-radius:99px}
+  .player-page .q-per-timer{display:none!important}
+  .player-page .q-timer{margin-left:auto!important;background:#101c44;color:#fff!important;
+    padding:6px 10px;border-radius:99px;font-size:14px!important;white-space:nowrap;font-weight:800;min-height:36px;
+    display:inline-flex;align-items:center;gap:6px}
+  .player-page .q-timer svg{color:#fbbf24!important;width:16px;height:16px}
+  .player-page .q-timer.low{background:#b91c1c!important}
+  .player-page .q-head-row .q-tools{order:3!important;flex:1 1 100%!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;
+    overflow-x:auto!important;scrollbar-width:none;gap:6px!important;margin:0!important;padding:0!important}
+  .player-page .q-tools::-webkit-scrollbar{display:none}
+  .player-page .q-tools .tool-btn,.player-page .q-tools .tool-text-btn{flex:0 0 auto!important;white-space:nowrap;
+    min-height:44px!important;padding:0 13px!important;font-size:13px!important;font-weight:700;
+    border-radius:99px!important;background:#fff!important;border:1px solid #d7deee!important;color:#334155!important}
+  .player-page[data-night="1"] .q-tools .tool-btn,.player-page[data-night="1"] .q-tools .tool-text-btn{
+    background:#16204d!important;border-color:#2a3770!important;color:#e0e7ff!important}
+  .player-page .q-tools .tool-btn.is-on{background:#ede9fe!important;border-color:#a78bfa!important;color:#5b21b6!important}
+  /* question aur option: saaf, bade, Hindi akshar toote nahi */
+  .player-page .q-text,.player-page[data-qfont] .q-text{font-size:16px!important;line-height:1.55!important;
+    letter-spacing:normal!important;word-spacing:normal!important;margin:0 0 12px!important;color:var(--text,#111827)}
+  .player-page .opt-rows{gap:9px!important}
+  .player-page .opt-wrap{display:flex;align-items:stretch;gap:2px}
+  .player-page .opt-row{flex:1 1 auto;min-height:52px!important;padding:11px 13px!important;font-size:15px!important;
+    line-height:1.45!important;letter-spacing:normal!important;border-radius:14px!important;
+    border:1.5px solid #d7deee!important;background:#fff!important;gap:10px!important;font-family:"Hind","Mukta",system-ui,sans-serif!important}
+  .player-page[data-night="1"] .opt-row{background:#121c42!important;border-color:#2a3770!important}
+  .player-page .opt-row .radio{width:22px!important;height:22px!important;flex:0 0 22px}
+  .player-page .elim-btn{width:36px!important;min-width:36px;min-height:44px!important;align-self:center;
+    border:0!important;background:transparent!important;color:#b6c0d4!important;font-size:15px;border-radius:10px}
+  .player-page .elim-btn.is-on{color:#dc2626!important;background:#fef2f2!important}
+  .player-page .elim-hint{display:none!important}
+  /* confidence: ek saaf line, label nahi */
+  .player-page .conf-row{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;margin-top:11px!important;overflow:visible!important}
+  .player-page .conf-q{display:none!important}
+  .player-page .conf-pill{flex:1 1 0;min-height:44px!important;padding:0 6px!important;font-size:13px!important;
+    font-weight:700;border-radius:99px!important;white-space:nowrap}
+  /* sabse lamba passage: dabba dikhe nahi, sirf andar scroll */
+  .player-page.er-fit-5 .er-stem{border:0!important;padding:0!important;margin-bottom:8px!important;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 92%,transparent);mask-image:linear-gradient(180deg,#000 92%,transparent)}
+  .player-page.er-fit-5 .er-stem::-webkit-scrollbar{display:none}
+  /* neeche: ek hi line, bade button */
+  .player-page .player-footer{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 60px minmax(0,1fr)!important;box-sizing:border-box;width:100%;
+    gap:7px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;overflow:visible!important;
+    background:var(--surface,#fff)!important;box-shadow:0 -8px 24px -14px rgba(18,32,84,.35)}
+  .player-page[data-night="1"] .player-footer{background:#101c44!important}
+  .player-page .player-footer .foot-btn{width:100%!important;min-width:0!important;overflow:hidden;text-overflow:ellipsis;min-height:52px!important;padding:0 4px!important;
+    font-size:14px!important;font-weight:800;border-radius:13px!important;white-space:nowrap!important}
+  .player-page .player-footer #btn-prev{grid-column:1!important;grid-row:1!important}
+  .player-page .player-footer #btn-next{grid-column:2!important;grid-row:1!important;font-size:15px!important;
+    background:linear-gradient(135deg,#6d5cff,#4f46e5 55%,#3730a3)!important;color:#fff!important;border-color:transparent!important}
+  .player-page .player-footer .pal-toggle{grid-column:3!important;grid-row:1!important}
+  .player-page .player-footer #btn-submit-side{grid-column:4!important;grid-row:1!important;margin:0!important;
+    background:#fff7ed!important;border:1.5px solid #fdba74!important;color:#c2410c!important}
+  .player-page[data-night="1"] .player-footer #btn-submit-side{background:#2a1a08!important;color:#fdba74!important}
+  .player-page .player-footer .footer-time,.player-page .player-footer .kbd-hint{display:none!important}
+  /* palette bottom sheet saaf */
+  .player-page .palette-rail{border-radius:20px 20px 0 0!important}
+  .player-page .pal-grid2 button,.player-page .pal-tile{min-height:46px!important}
+
+  .player-page.er-fit .tb-sections>div:first-child{flex:1 1 0!important;min-width:0!important;overflow-x:auto!important}
+  .player-page.er-fit .tb-sections-right{flex:0 0 auto!important;width:auto!important}
+  .player-page.er-fit .tb-sections-right .view-select{flex:0 0 92px!important;width:92px!important;max-width:92px!important}
+  .player-page.er-fit #player-filter{flex:0 0 74px!important;width:74px!important;max-width:74px!important}
+  .player-page.er-fit .q-head-row{flex-wrap:wrap!important}
+  .player-page.er-fit .q-head-meta{display:inline-flex!important}
+  .player-page .q-timer{font-size:0!important}
+  .player-page .q-timer #timer-val{font-size:15px;font-weight:800}
+  /* fit levels: naye layout ke hisab se halka compact, button 44 se neeche nahi */
+  .player-page.er-fit-1 .q-text,.player-page.er-fit-1[data-qfont] .q-text{font-size:15px!important;line-height:1.48!important}
+  .player-page.er-fit-2 .q-text,.player-page.er-fit-2[data-qfont] .q-text{font-size:14px!important;line-height:1.42!important}
+  .player-page.er-fit-3 .q-text,.player-page.er-fit-3[data-qfont] .q-text{font-size:13.5px!important;line-height:1.38!important}
+  .player-page.er-fit-4 .q-text,.player-page.er-fit-4[data-qfont] .q-text,
+  .player-page.er-fit-5 .q-text,.player-page.er-fit-5[data-qfont] .q-text{font-size:13px!important;line-height:1.36!important}
+  .player-page.er-fit-3 .player-footer,.player-page.er-fit-4 .player-footer,.player-page.er-fit-5 .player-footer{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 60px minmax(0,1fr)!important;overflow:visible!important}
+  .player-page.er-fit .player-footer .foot-btn{min-height:48px!important}
+  .player-page.er-fit-4 .section-pill,.player-page.er-fit-5 .section-pill{min-height:40px!important}
+  .player-page.er-fit-4 .q-tools .tool-btn,.player-page.er-fit-5 .q-tools .tool-btn{min-height:40px!important}
+  .player-page.er-fit-5 .conf-row{display:none!important}
+  .player-page.er-fit-5 .tb-sections{padding:4px 10px!important}
+  .player-page.er-fit-5 .section-pill{min-height:36px!important}
+  .player-page.er-fit-5 .tb-sections-right .view-select{min-height:36px!important;height:36px}
+  .player-page.er-fit-5 .q-head-row{margin-bottom:6px!important;padding-bottom:6px!important}
+}
+

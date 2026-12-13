@@ -230,7 +230,7 @@
         return rows.slice(0, 3);
       }
       function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx) {
-        var langOpts = [["both", "View in Hindi + English"], ["hi", "View in Hindi"], ["en", "View in English"]].map(function (o) {
+        var langOpts = [["both", "Hindi + English"], ["hi", "Hindi"], ["en", "English"]].map(function (o) {
           return '<option value="' + o[0] + '"' + (lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join("");
         var fOpts = filterOpts.map(function (o) {
