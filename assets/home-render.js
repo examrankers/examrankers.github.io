@@ -48,7 +48,9 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         setInstrMode(false);
         setPlayerMode(false);
         applyYctTheme(isBookExam(openExamKey) || isYctPage());
-        setTabs(openExamKey ? "series" : (showAllPapers || erSideOnly === "papers" ? "papers" : (erSideOnly ? "series" : "home")));
+        setTabs(openExamKey ? "series" : (showAllPapers || erSideOnly === "papers" ? "papers"
+          : (["resume", "practice", "study", "doubt"].indexOf(erSideOnly) !== -1 ? erSideOnly
+          : (erSideOnly ? "series" : "home"))));
         var savedList = allProgress();
         var bellDot = document.getElementById("bell-dot");
         if (bellDot) bellDot.hidden = !savedList.length;
@@ -462,7 +464,8 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         app.querySelectorAll("[data-cat-filter]").forEach(function (b) {
           b.addEventListener("click", function () {
             var f = b.getAttribute("data-cat-filter");
-            if (erSideOnly) {
+            if (erSideOnly && ["resume", "practice", "study", "doubt"]
+                .indexOf(erSideOnly) === -1) {
               /* side-only mein pill = sirf wahi category khule,
                  link bhi usi ka ho jaye */
               erSideOnly = f === "all" ? "series" : "cat:" + f;

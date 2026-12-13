@@ -909,6 +909,10 @@
           if (v.exam) return "#/exam/" + enc(v.exam);
           if (v.side === "papers" || v.all) return "#previous-year-papers";
           if (v.side === "series") return "#test-series";
+          if (v.side === "resume") return "#resume-tests";
+          if (v.side === "practice") return "#practice-centre";
+          if (v.side === "study") return "#my-study";
+          if (v.side === "doubt") return "#doubt-list";
           if (v.side && v.side.indexOf("cat:") === 0)
             return "#exams-" + enc(v.side.slice(4));
           return "#home";
@@ -948,6 +952,14 @@
         if (h === "#previous-year-papers")
           return { v: "home", exam: "", all: true, side: "papers" };
         if (h === "#attempted-tests") return { v: "attempts" };
+        if (h === "#resume-tests")
+          return { v: "home", exam: "", all: false, side: "resume" };
+        if (h === "#practice-centre")
+          return { v: "home", exam: "", all: false, side: "practice" };
+        if (h === "#my-study")
+          return { v: "home", exam: "", all: false, side: "study" };
+        if (h === "#doubt-list")
+          return { v: "home", exam: "", all: false, side: "doubt" };
         if (h.indexOf("#/") !== 0) return null;
         var parts = h.slice(2).split("/").map(function (s) {
           try { return decodeURIComponent(s); } catch (e) { return s; }
@@ -1024,13 +1036,33 @@
         }
         return null;
       }
+      function erSideScrollTarget(action) {
+        return action === "resume" ? "adhure-tests"
+          : action === "practice" ? "er-hub-card"
+          : action === "study" ? "er-my-study"
+          : action === "doubt" ? "er-reports-card" : null;
+      }
+      function erScrollToSide(action) {
+        var target = erSideScrollTarget(action);
+        if (!target) return;
+        [300, 900, 2000, 3400].forEach(function (ms) {
+          setTimeout(function () {
+            var el = document.getElementById(target) ||
+              document.getElementById("er-my-study");
+            if (el) el.scrollIntoView({ block: "start" });
+          }, ms);
+        });
+      }
       function erRestoreView() {
         var v = erReadView();
         if (!v) return false;
         try {
           if (v.v === "home") {
             if (v.exam) renderHome(v.exam);
-            else if (v.side) renderHome(null, v.side === "papers", v.side);
+            else if (v.side) {
+              renderHome(null, v.side === "papers", v.side);
+              erScrollToSide(v.side);
+            }
             else if (v.all) renderHome(null, true, "papers");
             else renderHome();
             return true;
@@ -1913,7 +1945,9 @@
           renderHome(null, false, "cat:" + scrollId.slice(4));
           return;
         }
-        renderHome();
+        var _sideOf = { "adhure-tests": "resume", "er-hub-card": "practice",
+          "er-my-study": "study", "er-reports-card": "doubt" };
+        renderHome(null, false, _sideOf[scrollId] || null);
         if (scrollId) {
           var el = document.getElementById(scrollId);
           if (el) {
@@ -2632,15 +2666,18 @@
           saveProgress(); stopTimer(); session = null;
           closeDropdowns(); closeSidebar(); renderAttempts();
         } else if (action === "cat") goHomeThen("cat-" + cat);
-        /* link render ke BAAD lagao — goHomeThen URL saaf karta hai,
-           pehle lagaya hash ud jata tha */
-        if (!fromHash) {
-          try {
-            var route2 = erSideRoute(action, cat);
-            if (window.location.hash !== route2)
-              history.pushState(null, "", route2);
-          } catch (e) {}
-        }
+        /* link render ke BAAD lagao — goHomeThen/renderHome hash ko
+           #home kar deta hai. Click par pushState (back chale), hash
+           se aane par (refresh/back) replaceState se wahi route
+           wapas rakho, warna #resume-tests jaise route refresh par
+           #home ho jate the aur wahi jagah nahi khulti thi. */
+        try {
+          var route2 = erSideRoute(action, cat);
+          if (window.location.hash !== route2) {
+            if (fromHash) history.replaceState(null, "", route2);
+            else history.pushState(null, "", route2);
+          }
+        } catch (e) {}
       }
       window.addEventListener("hashchange", function () {
         var r = erRouteFromHash();

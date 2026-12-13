@@ -8,6 +8,7 @@
 
       /* सूत्र और शॉर्ट नोट्स (11 Dec 2026): ६ विषय, मूल नोट्स,
          खोज, याद-निशान और Progress — सब इसी browser में। */
+      function _T(h, e) { return window.erUiLangPref === "en" ? e : h; }
       var ER_NOTES = 1;
       var ER_NOTE_SUBJECTS = ["गणित", "तर्कशक्ति", "English Grammar",
         "सामान्य विज्ञान", "कंप्यूटर", "संविधान और GK"];
@@ -39,12 +40,13 @@
       function notesCardHtml() {
         var p = erNotesProgress();
         var line = p.done
-          ? '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
-            '<span class="num">' + p.done + ' / ' + p.total + '</span> नोट</p>'
-          : '<p>गणित, तर्कशक्ति, English, विज्ञान, कंप्यूटर और संविधान के छोटे नोट — टेस्ट से पहले दोहराओ।</p>';
-        return '<section class="tb-card" id="er-notes-card" aria-label="सूत्र और शॉर्ट नोट्स">' +
-          '<h2>सूत्र और शॉर्ट नोट्स</h2>' + line +
-          '<p><button class="btn btn-primary" type="button" data-notes-open>नोट्स खोलो</button></p>' +
+          ? '<p><b><span class="num">' + p.pct + '%</span> ' + _T("याद हो गया", "learned") + '</b> · ' +
+            '<span class="num">' + p.done + ' / ' + p.total + '</span> ' + _T("नोट", "notes") + '</p>'
+          : '<p>' + _T("गणित, तर्कशक्ति, English, विज्ञान, कंप्यूटर और संविधान के छोटे नोट — टेस्ट से पहले दोहराओ।",
+              "Short notes for Maths, Reasoning, English, Science, Computer and Constitution — revise before the test.") + '</p>';
+        return '<section class="tb-card" id="er-notes-card" aria-label="' + _T("सूत्र और शॉर्ट नोट्स", "Formulas and Short Notes") + '">' +
+          '<h2>' + _T("सूत्र और शॉर्ट नोट्स", "Formulas and Short Notes") + '</h2>' + line +
+          '<p><button class="btn btn-primary" type="button" data-notes-open>' + _T("नोट्स खोलो", "Open Notes") + '</button></p>' +
           '</section>';
       }
       function erNoteChip(group, value, label, active) {
@@ -71,15 +73,15 @@
           if (q && (d[0] + " " + d[1] + " " + d[2]).toLowerCase().indexOf(q) === -1) return;
           shown.push(i);
         });
-        var subjChips = erNoteChip("subject", "all", "सभी विषय", erNoteView.subject === "all") +
+        var subjChips = erNoteChip("subject", "all", _T("सभी विषय", "All Subjects"), erNoteView.subject === "all") +
           ER_NOTE_SUBJECTS.map(function (s) {
             var c = ER_NOTE_DATA.filter(function (d) { return d[0] === s; }).length;
             return erNoteChip("subject", s, esc(s) + '<small class="num">' + c + "</small>",
               erNoteView.subject === s);
           }).join("");
-        var filterChips = erNoteChip("filter", "all", "सभी", erNoteView.filter === "all") +
-          erNoteChip("filter", "left", "बाकी", erNoteView.filter === "left") +
-          erNoteChip("filter", "done", "याद किए", erNoteView.filter === "done");
+        var filterChips = erNoteChip("filter", "all", _T("सभी", "All"), erNoteView.filter === "all") +
+          erNoteChip("filter", "left", _T("बाकी", "Remaining"), erNoteView.filter === "left") +
+          erNoteChip("filter", "done", _T("याद किए", "Learned"), erNoteView.filter === "done");
         var cards = shown.map(function (i) {
           var d = ER_NOTE_DATA[i];
           return '<article class="er-note' + (done[i] ? " done" : "") + '" data-note-card="' + i + '">' +
@@ -88,41 +90,42 @@
             '<div class="er-note-btns">' +
             '<button class="btn ' + (done[i] ? "btn-primary" : "btn-ghost") +
               '" type="button" data-note-done="' + i + '">' +
-              (done[i] ? "याद हो गया ✓" : "याद किया") + "</button>" +
-            '<button class="btn btn-ghost" type="button" data-note-copy="' + i + '">कॉपी करो</button>' +
+              (done[i] ? _T("याद हो गया ✓", "Learned ✓") : _T("याद किया", "Mark Learned")) + "</button>" +
+            '<button class="btn btn-ghost" type="button" data-note-copy="' + i + '">' + _T("कॉपी करो", "Copy") + '</button>' +
             "</div></article>";
         }).join("");
         app.innerHTML =
           '<div class="wrap" style="max-width:980px;margin:0 auto;padding:16px">' +
-          '<p><button class="btn btn-ghost" type="button" data-notes-back>← वापस जाएँ</button></p>' +
-          '<section class="tb-card" aria-label="सूत्र और शॉर्ट नोट्स">' +
-          "<h2>सूत्र और शॉर्ट नोट्स</h2>" +
-          '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
-          '<span class="num">' + p.done + " / " + p.total + "</span> नोट</p>" +
+          '<p><button class="btn btn-ghost" type="button" data-notes-back>← ' + _T("वापस जाएँ", "Go back") + '</button></p>' +
+          '<section class="tb-card" aria-label="' + _T("सूत्र और शॉर्ट नोट्स", "Formulas and Short Notes") + '">' +
+          "<h2>" + _T("सूत्र और शॉर्ट नोट्स", "Formulas and Short Notes") + "</h2>" +
+          '<p><b><span class="num">' + p.pct + '%</span> ' + _T("याद हो गया", "learned") + '</b> · ' +
+          '<span class="num">' + p.done + " / " + p.total + "</span> " + _T("नोट", "notes") + "</p>" +
           '<div class="er-note-bar" role="progressbar" aria-valuenow="' + p.pct +
           '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + p.pct + '%"></i></div>' +
           '<div class="er-note-tools">' +
           '<div class="er-sf-row">' + subjChips + "</div>" +
           '<div class="er-sf-row">' + filterChips +
-          '<button type="button" class="er-sf-chip" data-notes-random>एक नोट दोहराओ</button>' +
-          '<button type="button" class="er-sf-chip" data-notes-print>छापो (Print)</button></div>' +
-          '<label style="display:block;margin:12px 0 6px;font-weight:700">नोट खोजो</label>' +
+          '<button type="button" class="er-sf-chip" data-notes-random>' + _T("एक नोट दोहराओ", "Revise One Note") + '</button>' +
+          '<button type="button" class="er-sf-chip" data-notes-print>' + _T("छापो (Print)", "Print") + '</button></div>' +
+          '<label style="display:block;margin:12px 0 6px;font-weight:700">' + _T("नोट खोजो", "Search Notes") + '</label>' +
           '<input id="er-notes-search" type="search" value="' +
           esc(erNoteView.q).replace(/"/g, "&quot;") +
-          '" placeholder="जैसे: प्रतिशत, Tense, अनुच्छेद" aria-label="नोट खोजो" ' +
+          '" placeholder="' + _T("जैसे: प्रतिशत, Tense, अनुच्छेद", "e.g. Percentage, Tense, Article") + '" aria-label="' + _T("नोट खोजो", "Search Notes") + '" ' +
           'style="width:100%;max-width:560px;min-height:48px;padding:10px 12px;' +
           'border:1.5px solid var(--line);border-radius:12px;background:var(--surface);' +
           'color:var(--ink);font:inherit">' +
           "</div>" +
           (erNoteView.only >= 0
-            ? '<p style="margin-top:12px"><b>दोहराव का नोट</b> · ' +
-              '<button class="btn btn-ghost btn-sm" type="button" data-notes-all>सभी नोट दिखाओ</button></p>'
+            ? '<p style="margin-top:12px"><b>' + _T("दोहराव का नोट", "Revision Note") + '</b> · ' +
+              '<button class="btn btn-ghost btn-sm" type="button" data-notes-all>' + _T("सभी नोट दिखाओ", "Show All Notes") + '</button></p>'
             : "") +
           '<p style="margin-top:12px"><span class="num">' + shown.length +
-          "</span> नोट दिख रहे हैं</p>" +
+          "</span> " + _T("नोट दिख रहे हैं", "notes shown") + "</p>" +
           (shown.length
             ? '<div class="er-note-grid">' + cards + "</div>"
-            : "<p><b>कोई नोट नहीं मिला</b> — खोज या छँटाई बदलकर देखो।</p>") +
+            : "<p><b>" + _T("कोई नोट नहीं मिला", "No notes found") + "</b> — " +
+              _T("खोज या छँटाई बदलकर देखो।", "try changing the search or filter.") + "</p>") +
           "</section></div>";
         window.scrollTo(0, y);
         var inp = document.getElementById("er-notes-search");
@@ -205,12 +208,13 @@
       function vocabCardHtml() {
         var p = erVocabProgress();
         var line = p.done
-          ? '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
-            '<span class="num">' + p.done + ' / ' + p.total + '</span> शब्द</p>'
-          : '<p>English शब्द, हिंदी अर्थ, पर्यायवाची और उदाहरण — अर्थ-पहचान अभ्यास के साथ।</p>';
+          ? '<p><b><span class="num">' + p.pct + '%</span> ' + _T("याद हो गया", "learned") + '</b> · ' +
+            '<span class="num">' + p.done + ' / ' + p.total + '</span> ' + _T("शब्द", "words") + '</p>'
+          : '<p>' + _T("English शब्द, हिंदी अर्थ, पर्यायवाची और उदाहरण — अर्थ-पहचान अभ्यास के साथ।",
+              "English words with Hindi meanings, synonyms and examples — with a meaning practice quiz.") + '</p>';
         return '<section class="tb-card" id="er-vocab-card" aria-label="Vocabulary">' +
           '<h2>Vocabulary (Vocabulary)</h2>' + line +
-          '<p><button class="btn btn-primary" type="button" data-vocab-open>Vocabulary खोलो</button></p>' +
+          '<p><button class="btn btn-primary" type="button" data-vocab-open>' + _T("Vocabulary खोलो", "Open Vocabulary") + '</button></p>' +
           '</section>';
       }
       function erVocabChip(group, value, label, active) {
@@ -249,15 +253,16 @@
         }).join("");
         var foot = "";
         if (z.picked >= 0) {
-          foot = "<p><b>" + (z.picked === z.i ? "सही जवाब ✓" : "गलत — सही अर्थ ऊपर हरे रंग में है") +
+          foot = "<p><b>" + (z.picked === z.i ? _T("सही जवाब ✓", "Correct ✓")
+              : _T("गलत — सही अर्थ ऊपर हरे रंग में है", "Wrong — the correct meaning is in green above")) +
             "</b> · " + esc(d[1]) + " = " + esc(d[2]) + "</p>" +
-            '<p><button class="btn btn-primary" type="button" data-vocab-next>अगला शब्द</button> ' +
-            '<button class="btn btn-ghost" type="button" data-vocab-quiz-close>अभ्यास बंद करो</button></p>';
+            '<p><button class="btn btn-primary" type="button" data-vocab-next>' + _T("अगला शब्द", "Next Word") + '</button> ' +
+            '<button class="btn btn-ghost" type="button" data-vocab-quiz-close>' + _T("अभ्यास बंद करो", "Close Practice") + '</button></p>';
         }
-        return '<section class="tb-card" aria-label="अर्थ-पहचान अभ्यास">' +
-          "<h2>अर्थ-पहचान अभ्यास</h2>" +
-          '<p>स्कोर: <b><span class="num">' + z.score + " / " + z.total + "</span></b></p>" +
-          "<p>इस शब्द का सही हिंदी अर्थ चुनो:</p>" +
+        return '<section class="tb-card" aria-label="' + _T("अर्थ-पहचान अभ्यास", "Meaning Practice") + '">' +
+          "<h2>" + _T("अर्थ-पहचान अभ्यास", "Meaning Practice") + "</h2>" +
+          '<p>' + _T("स्कोर:", "Score:") + ' <b><span class="num">' + z.score + " / " + z.total + "</span></b></p>" +
+          "<p>" + _T("इस शब्द का सही हिंदी अर्थ चुनो:", "Choose the correct Hindi meaning of this word:") + "</p>" +
           '<h3 style="font-size:26px;margin:6px 0">' + esc(d[1]) + "</h3>" +
           opts + foot + "</section>";
       }
@@ -279,56 +284,60 @@
           if (q && (d[0] + " " + d[1] + " " + d[2] + " " + d[3]).toLowerCase().indexOf(q) === -1) return;
           shown.push(i);
         });
-        var catChips = erVocabChip("cat", "all", "सभी श्रेणी", erVocabView.cat === "all") +
+        var catLabel = { "रोज़ के शब्द": "Daily Words", "क्रिया (Verbs)": "Verbs",
+          "विशेषण (Adjectives)": "Adjectives", "परीक्षा के शब्द": "Exam Terms" };
+        var catChips = erVocabChip("cat", "all", _T("सभी श्रेणी", "All Categories"), erVocabView.cat === "all") +
           ER_VOCAB_CATS.map(function (s) {
             var c = ER_VOCAB_DATA.filter(function (d) { return d[0] === s; }).length;
-            return erVocabChip("cat", s, esc(s) + '<small class="num">' + c + "</small>",
+            return erVocabChip("cat", s,
+              esc(_T(s, catLabel[s] || s)) + '<small class="num">' + c + "</small>",
               erVocabView.cat === s);
           }).join("");
-        var filterChips = erVocabChip("filter", "all", "सभी", erVocabView.filter === "all") +
-          erVocabChip("filter", "left", "बाकी", erVocabView.filter === "left") +
-          erVocabChip("filter", "done", "याद किए", erVocabView.filter === "done");
+        var filterChips = erVocabChip("filter", "all", _T("सभी", "All"), erVocabView.filter === "all") +
+          erVocabChip("filter", "left", _T("बाकी", "Remaining"), erVocabView.filter === "left") +
+          erVocabChip("filter", "done", _T("याद किए", "Learned"), erVocabView.filter === "done");
         var cards = shown.map(function (i) {
           var d = ER_VOCAB_DATA[i];
           return '<article class="er-vocab' + (done[i] ? " done" : "") + '" data-vocab-card="' + i + '">' +
-            '<span class="er-note-tag">' + esc(d[0]) + "</span>" +
+            '<span class="er-note-tag">' + esc(_T(d[0], catLabel[d[0]] || d[0])) + "</span>" +
             "<h3>" + esc(d[1]) + "</h3>" +
             '<p class="er-vocab-mean">' + esc(d[2]) + "</p>" +
-            "<p>पर्यायवाची (Synonym): " + esc(d[3]) +
-            "<br>विलोम (Antonym): " + esc(d[4]) + "</p>" +
+            "<p>" + _T("पर्यायवाची (Synonym):", "Synonym:") + " " + esc(d[3]) +
+            "<br>" + _T("विलोम (Antonym):", "Antonym:") + " " + esc(d[4]) + "</p>" +
             "<p><i>" + esc(d[5]) + "</i></p>" +
             '<div class="er-note-btns">' +
             '<button class="btn ' + (done[i] ? "btn-primary" : "btn-ghost") +
               '" type="button" data-vocab-done="' + i + '">' +
-              (done[i] ? "याद हो गया ✓" : "याद किया") + "</button>" +
-            '<button class="btn btn-ghost" type="button" data-vocab-say="' + i + '">सुनो</button>' +
+              (done[i] ? _T("याद हो गया ✓", "Learned ✓") : _T("याद किया", "Mark Learned")) + "</button>" +
+            '<button class="btn btn-ghost" type="button" data-vocab-say="' + i + '">' + _T("सुनो", "Listen") + '</button>' +
             "</div></article>";
         }).join("");
         app.innerHTML =
           '<div class="wrap" style="max-width:980px;margin:0 auto;padding:16px">' +
-          '<p><button class="btn btn-ghost" type="button" data-vocab-back>← वापस जाएँ</button></p>' +
+          '<p><button class="btn btn-ghost" type="button" data-vocab-back>← ' + _T("वापस जाएँ", "Go back") + '</button></p>' +
           erVocabQuizHtml() +
           '<section class="tb-card" aria-label="Vocabulary">' +
           "<h2>Vocabulary (Vocabulary)</h2>" +
-          '<p><b><span class="num">' + p.pct + '%</span> याद हो गया</b> · ' +
-          '<span class="num">' + p.done + " / " + p.total + "</span> शब्द</p>" +
+          '<p><b><span class="num">' + p.pct + '%</span> ' + _T("याद हो गया", "learned") + '</b> · ' +
+          '<span class="num">' + p.done + " / " + p.total + "</span> " + _T("शब्द", "words") + "</p>" +
           '<div class="er-note-bar" role="progressbar" aria-valuenow="' + p.pct +
           '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + p.pct + '%"></i></div>' +
           '<div class="er-sf-row">' + catChips + "</div>" +
           '<div class="er-sf-row">' + filterChips +
-          '<button type="button" class="er-sf-chip" data-vocab-quiz>अर्थ-पहचान अभ्यास</button></div>' +
-          '<label style="display:block;margin:12px 0 6px;font-weight:700">शब्द खोजो</label>' +
+          '<button type="button" class="er-sf-chip" data-vocab-quiz>' + _T("अर्थ-पहचान अभ्यास", "Meaning Practice") + '</button></div>' +
+          '<label style="display:block;margin:12px 0 6px;font-weight:700">' + _T("शब्द खोजो", "Search Words") + '</label>' +
           '<input id="er-vocab-search" type="search" value="' +
           esc(erVocabView.q).replace(/"/g, "&quot;") +
-          '" placeholder="जैसे: Courage, साहस, Improve" aria-label="शब्द खोजो" ' +
+          '" placeholder="' + _T("जैसे: Courage, साहस, Improve", "e.g. Courage, Improve") + '" aria-label="' + _T("शब्द खोजो", "Search Words") + '" ' +
           'style="width:100%;max-width:560px;min-height:48px;padding:10px 12px;' +
           'border:1.5px solid var(--line);border-radius:12px;background:var(--surface);' +
           'color:var(--ink);font:inherit">' +
           '<p style="margin-top:12px"><span class="num">' + shown.length +
-          "</span> शब्द दिख रहे हैं</p>" +
+          "</span> " + _T("शब्द दिख रहे हैं", "words shown") + "</p>" +
           (shown.length
             ? '<div class="er-vocab-grid">' + cards + "</div>"
-            : "<p><b>कोई शब्द नहीं मिला</b> — खोज या छँटाई बदलकर देखो।</p>") +
+            : "<p><b>" + _T("कोई शब्द नहीं मिला", "No words found") + "</b> — " +
+              _T("खोज या छँटाई बदलकर देखो।", "try changing the search or filter.") + "</p>") +
           "</section></div>";
         window.scrollTo(0, y);
         var inp = document.getElementById("er-vocab-search");
