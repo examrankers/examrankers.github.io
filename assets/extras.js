@@ -1,13 +1,8 @@
-/* ExamRankers extras (12 Dec 2026): homepage aur saare category
-   page ka saajha code (homepage expander, PWA, offline/settings loader,
-   bhasha switch, figure zoom). Pehle home-extras.js aur
-   page-extras.js mein yahi code do baar tha — home se category
-   page jaane par ~16 KB gzip phir download hota tha. Ab ek hi
-   file hai, browser/SW cache se har page par turant milti hai.
-   Homepage expander sirf homepage par chalta hai (pathname
-   guard), baaki sab har page par bilkul pehle jaisa. Purani
-   dono file abhi repo mein rakhi hain taaki cache mein atka
-   purana page bhi toote nahi; agle run mein hatengi. */
+/* ExamRankers extras: homepage aur saare category page ka
+   saajha code — offline banner, PWA/SW suchna, offline/settings/
+   bhasha/zoom/keyboard/modal/status/result/home-card ke chhote
+   lazy loader. Bhaari code alag fileon mein hai aur zaroorat
+   par hi load hota hai, isliye ye file halki rakho. */
 function __erExtrasStyle(id, css) {
   var s = document.createElement("style");
   if (id) s.id = id;
@@ -151,15 +146,13 @@ function __erExtrasStyle(id, css) {
   else window.addEventListener("load", idleLoad);
 })();
 
-/* er-settings lazy (13 Dec 2026): kam-data mode aur padhne ki
-   suvidha ka poora code ab assets/settings-ui.js mein hai —
-   pehle page ke saath ~19 KB (~6 KB gzip) har baar download/parse
-   hota tha, jabki panel profile menu se hi khulte hain. Page
-   khulne ke baad idle samay mein load hota hai; kam-data chaalu
-   ho ya profile menu khule to turant. Neeche ka stub turant
-   erLowDataOn aur chuni hui padhne-suvidha class laga deta hai,
-   isliye pehla paint pehle jaisa hi dikhta hai.
-   Naya settings sudhaar settings-ui.js mein karo, yahan nahi. */
+/* er-settings lazy (13 Dec 2026): kam-data + padhne-suvidha ka
+   poora code assets/settings-ui.js mein hai aur ab sirf saved
+   pasand / dheema internet / profile button (hover/focus/click)
+   par load hota hai — bina pasand wale aam session use
+   download/parse nahi karte. Stub turant erLowDataOn, chuni
+   suvidha ki class aur early style lagata hai, pehli paint
+   pehle jaisi (koi FOUC nahi). Sudhaar settings-ui.js mein karo. */
 (function () {
   function conn() {
     try { return navigator.connection || null; } catch (e) { return null; }
@@ -182,7 +175,9 @@ function __erExtrasStyle(id, css) {
   }
   window.ER_LOWDATA = 1;
   window.erLowDataOn = lowOn;
-  /* chuni hui padhne-suvidha turant lagu — panel code baad mein */
+  /* chuni suvidha turant lagu; early style ke niyam
+     settings-ui.js ke er-a11y-style jaise hi hain */
+  var a11yOn = false, focusOn = true;
   try {
     var v = JSON.parse(localStorage.getItem("erA11y") || "{}");
     var h = document.documentElement;
@@ -192,8 +187,12 @@ function __erExtrasStyle(id, css) {
     h.classList.toggle("er-a11y-contrast", !!v.contrast);
     h.classList.toggle("er-a11y-motion", !!v.motion);
     h.classList.toggle("er-a11y-focus", v.focus !== false);
+    focusOn = v.focus !== false;
+    a11yOn = v.size === 1 || v.size === 2 || !!v.spacing ||
+      !!v.contrast || !!v.motion || v.focus === false;
   } catch (e) {}
-  __erExtrasStyle("er-a11y-early-style", "\n      html.er-a11y-big body{zoom:1.12}\n      html.er-a11y-huge body{zoom:1.25}\n      html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}\n      html.er-a11y-contrast body{background:#fff!important;color:#000!important}\n      html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}\n      html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}\n      html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}\n      html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n      html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}\n    ");
+  if (a11yOn || focusOn)
+    __erExtrasStyle("er-a11y-early-style", "html.er-a11y-big body{zoom:1.12}html.er-a11y-huge body{zoom:1.25}html.er-a11y-spacing body p,html.er-a11y-spacing .q-text,html.er-a11y-spacing .opt-row,html.er-a11y-spacing li,html.er-a11y-spacing .menu-item{line-height:1.75!important;letter-spacing:.02em;word-spacing:.08em}html.er-a11y-contrast body{background:#fff!important;color:#000!important}html.er-a11y-contrast a{color:#0033cc!important;text-decoration:underline!important}html.er-a11y-contrast button,html.er-a11y-contrast input,html.er-a11y-contrast select,html.er-a11y-contrast textarea{border-color:#000!important}html.er-a11y-contrast .q-text,html.er-a11y-contrast .opt-row,html.er-a11y-contrast p,html.er-a11y-contrast li{color:#000!important}html.er-a11y-motion *,html.er-a11y-motion *::before,html.er-a11y-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.er-a11y-focus :focus-visible{outline:3px solid #b45309!important;outline-offset:2px!important}");
   var loading = null;
   window.erLoadSettings = function (cb) {
     if (window.__erSettingsUi) { if (cb) cb(true); return; }
@@ -215,35 +214,30 @@ function __erExtrasStyle(id, css) {
     };
     document.head.appendChild(s);
   };
-  document.addEventListener("click", function (ev) {
-    var t = ev.target;
-    if (t && t.closest && t.closest("#profile-btn"))
-      window.erLoadSettings();
-  }, true);
-  if (lowOn()) { window.erLoadSettings(); return; }
-  function idleLoad() {
-    if (window.requestIdleCallback)
-      requestIdleCallback(function () { window.erLoadSettings(); },
-                          { timeout: 2500 });
-    else setTimeout(function () { window.erLoadSettings(); }, 1200);
-  }
-  if (document.readyState === "complete") idleLoad();
-  else window.addEventListener("load", idleLoad);
+  /* profile menu ka sanket (hover/focus/click) milte hi load */
+  ["pointerover", "focusin", "click"].forEach(function (type) {
+    document.addEventListener(type, function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest("#profile-btn"))
+        window.erLoadSettings();
+    }, true);
+  });
+  /* saved pasand / dheema internet: turant load */
+  if (lowOn() || isSlow() || a11yOn) window.erLoadSettings();
+  /* internet baad mein dheema ho to bhi load */
+  var c = conn();
+  if (c && c.addEventListener)
+    c.addEventListener("change", function () {
+      if (lowOn() || isSlow()) window.erLoadSettings();
+    });
 })();
 
 __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:center;border:1.5px solid var(--line,#d7dee8);border-radius:999px;overflow:hidden;background:var(--surface,#fff);flex:none}\n.er-ui-lang button{border:0;background:transparent;color:var(--muted,#5b6b7f);font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;cursor:pointer;line-height:1.2}\n.er-ui-lang button.on{background:var(--tb-cyan,#0891b2);color:#fff}\n@media(max-width:640px){.er-ui-lang button{font-size:11px;padding:4px 6px}}\n.series-lang,.test-lang,.card-lang{background:rgba(8,145,178,.10);border:1px solid rgba(8,145,178,.35);border-radius:999px;padding:2px 10px}\n.test-lang,.card-lang{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0090c1}\n.er-lang-ask{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1200;background:var(--surface,#fff);color:var(--ink,#141a24);border:1.5px solid var(--line,#d7dee8);border-radius:16px;box-shadow:0 12px 40px rgba(10,25,47,.25);padding:14px 16px;text-align:center;max-width:min(92vw,420px)}\n.er-lang-ask p{margin:0 0 10px;font-weight:700;font-size:15px}\n.er-lang-ask .row{display:flex;gap:10px;justify-content:center}\n.er-lang-ask .row button{font:inherit;font-weight:800;font-size:15px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--tb-cyan,#0891b2);background:transparent;color:var(--tb-cyan,#0891b2);cursor:pointer}\n.er-lang-ask .row button:hover{background:var(--tb-cyan,#0891b2);color:#fff}\n.er-lang-ask .x{position:absolute;top:4px;right:8px;border:0;background:transparent;font-size:16px;cursor:pointer;color:var(--muted,#5b6b7f);padding:6px}\n");
-/* Interface bhasha (12 Dec 2026): header mein हिंदी | English switch.
-   Default Hindi — purane users ke liye kuch nahi badalta, dictionary
-   file sirf English chunne par load hoti hai (page bhari nahi hota).
-   Chunav erUiLang mein yaad rehta hai; ye ER_PERSONAL_KEYS mein hai,
-   isliye logout par stash, wahi account login par wapas, dusra
-   account fresh (Hindi) dekhta hai. Sawal/solution ki samagri nahi
-   badalti — woh pehle se dono language mein hai; English interface
-   par test ke sawalon ki default bhasha English ho jati hai.
-   Bhaari hissa (13 Dec 2026) assets/lang-ui.js mein hai: English
-   apply, login/logout watcher aur pehli-baar language chunav —
-   English pref par turant, pehli baar 700ms par, warna idle samay
-   mein load hota hai. Switch button ka stub yahin rehta hai. */
+/* Interface bhasha: header mein हिंदी | English switch, default
+   Hindi, chunav erUiLang mein (logout par stash, wahi account
+   par wapas). Bhaari hissa assets/lang-ui.js mein hai — English
+   pref par turant, pehli baar 700ms par, warna idle mein load;
+   dictionary sirf English par. Switch stub yahin rehta hai. */
 (function () {
   var KEY = "erUiLang";
   function pref() {
@@ -352,13 +346,10 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   }, true);
 })();
 
-/* Keyboard lazy (13 Dec 2026): shortcut madad ka poora code
-   assets/keyboard.js mein hai aur sirf pehli shortcut kunji
-   (Ctrl/Cmd+K, / ya ?) dabne par load hota hai — mobile aur
-   bina-shortcut wale student use download/parse nahi karte.
-   Chhota loader kunji pehchankar wahi kaam load ke turant baad
-   kar deta hai, isliye pehli baar bhi shortcut kaam karta hai.
-   Test chalte / type karte samay loader bhi band rehta hai. */
+/* Keyboard lazy: poora code assets/keyboard.js mein, sirf
+   pehli shortcut kunji (Ctrl/Cmd+K, / ya ?) par load; loader
+   wahi kaam load ke turant baad kar deta hai. Test/type karte
+   samay loader band rehta hai. */
 (function () {
   if (window.__erKeysLoader) return;
   window.__erKeysLoader = 1;
@@ -435,13 +426,10 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     { childList: true, subtree: true });
 })();
 
-/* Modal focus lazy (13 Dec 2026): modal focus ka poora code
-   assets/modal-focus.js mein hai aur sirf pehla modal khulte
-   hi load hota hai — bina modal wale page use download/parse
-   nahi karte. Loader kholne wala button yaad rakhta hai,
-   peeche scroll turant band karta hai aur load hone tak Tab
-   rokta hai, isliye pehle modal par bhi focus surakshit jagah
-   jaata hai aur band par wapas aata hai. */
+/* Modal focus lazy: poora code assets/modal-focus.js mein,
+   sirf pehla modal khulte hi load. Loader kholne wala button
+   yaad rakhta hai, scroll band karta hai aur load tak Tab
+   rokta hai — pehle modal par bhi focus surakshit rehta hai. */
 (function () {
   if (window.__erModalLoader || window.__erModalFocus) return;
   window.__erModalLoader = 1;
@@ -493,14 +481,11 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   queue();
 })();
 
-/* Status suchna lazy (13 Dec 2026): toast/aria-live ka poora
-   code assets/status-toast.js mein hai aur sirf pehli zaroorat
-   par load hota hai — erAnnounce bulaane, Mark/Bookmark/Clear/
-   raat-mode click, test ki ghadi (timer-val) dikhne ya internet
-   wapas aane par. Baaki page use download/parse nahi karte.
-   Loader pehla sandesh/click yaad rakhkar load ke turant baad
-   wahi sandesh dikha deta hai, isliye pehli baar bhi suchna
-   nahi chhootti. */
+/* Status suchna lazy: toast/aria-live ka poora code
+   assets/status-toast.js mein, sirf pehli zaroorat par load
+   (erAnnounce, Mark/Bookmark/Clear/raat-mode click, test ki
+   ghadi, internet wapas). Loader pehla sandesh yaad rakhkar
+   load ke turant baad dikha deta hai. */
 (function () {
   if (window.__erStatusLoader) return;
   window.__erStatusLoader = 1;
@@ -549,12 +534,9 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   }, 250);
 })();
 
-/* Result Card lazy (13 Dec 2026): result card ka poora code
-   assets/result-card.js mein hai aur sirf tab load hota hai jab
-   result page ka print button dikhe — homepage/category/test
-   page use download/parse nahi karte. Card code khud
-   MutationObserver se button jodta hai, isliye der se load par
-   bhi Download/Share button sahi jagah aate hain. */
+/* Result Card lazy: poora code assets/result-card.js mein,
+   sirf result page ka print button dikhne par load; card code
+   MutationObserver se Download/Share button jodta hai. */
 (function () {
   if (window.__erResultCardLoader) return;
   window.__erResultCardLoader = 1;
@@ -582,12 +564,9 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   else start();
 })();
 
-/* Homepage card lazy (13 Dec 2026): aaj ka sawaal + pariksha
-   ulti ginti sirf homepage par hain, isliye unka poora code
-   assets/home-cards.js mein hai aur sirf homepage par load
-   hota hai — baaki har page ka pehla load halka rehta hai.
-   Dono card MutationObserver se judte hain, isliye der se
-   load hone par bhi sahi jagah, sahi kram mein aate hain. */
+/* Homepage card lazy: aaj ka sawaal + ulti ginti ka code
+   assets/home-cards.js mein, sirf homepage par load; card
+   MutationObserver se sahi jagah/kram mein judte hain. */
 (function () {
   if (window.__erHomeCards) return;
   window.__erHomeCards = 1;
