@@ -1007,3 +1007,28 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 .sec-prog-row b{font-size:13px;line-height:1.25}
 .sec-prog-row span{white-space:normal;font-size:11px;line-height:1.3}
 .sec-prog-row.is-current{outline:2px solid #f97316;outline-offset:-2px}
+
+/* Poora sawal ek screen: sectional banner ke saath bhi (13 Dec 2026)
+   Upar ki pattiyan ek-ek line, timer ka label chhupa (samay dikhta hai),
+   taaki aam sawal mein poora sawal + chaaro option bina scroll dikhein. */
+@media (max-width:760px){
+  .tb-topbar{padding-top:3px!important;padding-bottom:3px!important}
+  .tb-sections{padding-top:4px!important;padding-bottom:4px!important}
+  .section-pill{min-height:34px!important}
+  .tb-sections-right .view-select{min-height:36px!important}
+  .analytics-tab{min-height:36px!important}
+  .yct-submit-sec{min-height:38px!important}
+  .q-area{padding-top:6px!important}
+  .q-head-row{padding-bottom:5px!important;margin-bottom:5px!important}
+  .q-no{font-size:14px!important}
+  .meta-pill{font-size:11px!important;padding:2px 6px!important}
+  .q-timer{font-size:0!important;padding:4px 8px!important}
+  .q-timer #timer-val{font-size:14px!important;font-weight:800}
+  .q-timer svg{width:14px;height:14px;vertical-align:-2px}
+  .q-tools .tool-btn,.q-tools .tool-text-btn{min-height:40px!important;padding-top:6px!important;padding-bottom:6px!important}
+  .player-page[data-qfont="1"] .q-text{font-size:16px!important;line-height:1.38!important;margin:2px 0 10px!important}
+  .opt-rows{gap:6px!important}
+  .opt-row{font-size:14px!important;padding-top:6px!important;padding-bottom:6px!important}
+  .er-sec-banner{padding-top:3px!important;padding-bottom:3px!important;margin-bottom:4px!important}
+  .conf-row{margin-top:6px!important}
+}
