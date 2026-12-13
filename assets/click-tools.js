@@ -742,6 +742,25 @@
         if (mc && !mc.disabled) { mistClearPaper(mc.getAttribute("data-mist-clear")); return; }
         var mwd = t.closest("[data-mist-why-drill]");
         if (mwd && !mwd.disabled) { if (erLoggedIn) enterFullScreenAuto(); startMistakeWhyDrill(mwd.getAttribute("data-mist-why-drill")); return; }
+        var bsh = t.closest("[data-badge-share]");
+        if (bsh && !bsh.disabled && typeof erBadgeShareText === "function") {
+          var txt = erBadgeShareText();
+          var doneShare = function () {
+            var oldTxt = bsh.textContent;
+            bsh.textContent = "✓ Copy हो गया";
+            setTimeout(function () { bsh.textContent = oldTxt; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(doneShare, function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); doneShare(); } catch (e) {}
+            ta.remove();
+          }
+          return;
+        }
         var gs = t.closest("[data-goal-save]");
         if (gs && !gs.disabled) { goalSetFromForm(); return; }
         var ge = t.closest("[data-goal-edit]");

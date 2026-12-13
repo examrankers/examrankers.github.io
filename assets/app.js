@@ -494,7 +494,7 @@
           if (!slot) return;
           slot.outerHTML = erStudyHtml([
             ["er-study-today", "आज और लक्ष्य", goalHtml() + focusHtml() + dailyQuizHtml()],
-            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml() /* Mistake Notebook keval My Study mein dikhta hai — homepage par home-search use chhupa deta hai (13 Dec 2026) */],
+            ["er-study-progress", "Progress और दोहराव", favTestsHtml() + weeklyHtml() + erBadgesHtml() + mistakesHtml() + bookmarksHtml() + reportsHtml() /* Mistake Notebook keval My Study mein dikhta hai — homepage par home-search use chhupa deta hai (13 Dec 2026) */],
             ["er-study-practice", "अपना अभ्यास बनाओ", customCardHtml() + syllabusCardHtml() + notesCardHtml() + practiceHubHtml()]
           ]);
           /* Mistake Notebook homepage par nahi (13 Dec 2026):

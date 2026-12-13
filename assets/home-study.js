@@ -592,6 +592,131 @@
           (ids.length > 1 ? '<div style="margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" type="button" data-bm-all-drill="1">' + erST("सभी Bookmark Practice", "Practice All Bookmarks") + ' (<span class="num">' + Math.min(total, 50) + '</span>)</button><button class="outline-cyan-btn" type="button" data-bm-flash="">🃏 सभी फ्लैशकार्ड (<span class="num">' + total + '</span>)</button></div>' : '') +
           erSavedToolsHtml("bm", ids.length) + rows + '</section>';
       }
+
+      /* ===== Meri Upalabdhiyan (Achievements) — 13 Dec 2026 =====
+         Badge asal attempt data se bante hain, nakli ginti nahi.
+         Card keval tab dikhta hai jab kam se kam ek test diya ho,
+         taaki homepage par bheed na badhe. */
+      function erBadgeStats() {
+        var st = { tests: 0, q: 0, correct: 0, papers: 0, bestAcc: 0,
+                   perfect: 0, streak: 0, bookmarks: 0 };
+        var paperSet = {}, daySet = {};
+        (attempts || []).forEach(function (r) {
+          if (!r) return;
+          st.tests++;
+          if (r.testId) paperSet[r.testId] = 1;
+          var c = (typeof r.correct === "number") ? r.correct : 0;
+          var w = (typeof r.wrong === "number") ? r.wrong : 0;
+          if (c + w > 0) {
+            st.q += c + w; st.correct += c;
+            if (c + w >= 10) {
+              var acc = Math.round(c * 100 / (c + w));
+              if (acc > st.bestAcc) st.bestAcc = acc;
+              if (w === 0) st.perfect++;
+            }
+          } else if (r.answers) {
+            r.answers.forEach(function (a) {
+              if (typeof a === "number" && a >= 0) st.q++;
+            });
+          }
+          if (r.attemptedAt) {
+            var d = new Date(r.attemptedAt); d.setHours(0, 0, 0, 0);
+            daySet[d.getTime()] = 1;
+          }
+        });
+        st.papers = Object.keys(paperSet).length;
+        var days = Object.keys(daySet).map(Number).sort(function (a, b) { return a - b; });
+        var run = 0, prev = 0;
+        days.forEach(function (t) {
+          run = (prev && t - prev === 86400000) ? run + 1 : 1;
+          if (run > st.streak) st.streak = run;
+          prev = t;
+        });
+        try {
+          var m = (typeof bmLoad === "function") ? bmLoad() : {};
+          Object.keys(m).forEach(function (pid) {
+            if (m[pid] && m[pid].length) st.bookmarks += m[pid].length;
+          });
+        } catch (e) {}
+        return st;
+      }
+      function erBadgeList(st) {
+        return [
+          ["🌱", "पहला कदम", "First Step", st.tests, 1, "टेस्ट", "test"],
+          ["🚀", "अभ्यास शुरू", "Getting Started", st.tests, 5, "टेस्ट", "tests"],
+          ["📚", "नियमित विद्यार्थी", "Regular Learner", st.tests, 25, "टेस्ट", "tests"],
+          ["🏆", "टेस्ट मास्टर", "Test Master", st.tests, 100, "टेस्ट", "tests"],
+          ["✍️", "500 सवाल", "500 Questions", st.q, 500, "सवाल", "questions"],
+          ["🔥", "2,000 सवाल", "2,000 Questions", st.q, 2000, "सवाल", "questions"],
+          ["💎", "10,000 सवाल", "10,000 Questions", st.q, 10000, "सवाल", "questions"],
+          ["🎯", "सटीक निशाना", "Sharp Aim", st.bestAcc, 90, "% Accuracy", "% accuracy"],
+          ["⭐", "परफेक्ट स्कोर", "Perfect Score", st.perfect, 1, "परफेक्ट टेस्ट", "perfect test"],
+          ["📅", "3 दिन लगातार", "3-Day Streak", st.streak, 3, "दिन", "days"],
+          ["🗓️", "7 दिन लगातार", "7-Day Streak", st.streak, 7, "दिन", "days"],
+          ["🔖", "बुकमार्क संग्रह", "Bookmark Collector", st.bookmarks, 25, "बुकमार्क", "bookmarks"]
+        ];
+      }
+      function erBadgesHtml() {
+        var st = erBadgeStats();
+        if (!st.tests) return "";
+        var list = erBadgeList(st);
+        var unlocked = list.filter(function (b) { return b[3] >= b[4]; }).length;
+        var next = null, nextPct = -1;
+        list.forEach(function (b) {
+          if (b[3] < b[4]) {
+            var pct = b[3] * 100 / b[4];
+            if (pct > nextPct) { nextPct = pct; next = b; }
+          }
+        });
+        var tiles = list.map(function (b) {
+          var done = b[3] >= b[4];
+          var pct = Math.min(100, Math.round(b[3] * 100 / b[4]));
+          var name = erST(b[1], b[2]);
+          var prog = done
+            ? erST("मिल गया ✓", "Unlocked ✓")
+            : '<span class="num">' + b[3].toLocaleString("en-IN") + " / " +
+              b[4].toLocaleString("en-IN") + "</span> " + erST(b[5], b[6]);
+          return '<div data-er-badge="' + (done ? "1" : "0") + '" style="border:1px solid ' +
+            (done ? "var(--accent,#0e7490)" : "var(--line)") + ';border-radius:12px;padding:10px;' +
+            (done ? "background:var(--accent-soft,rgba(14,116,144,.08));" : "opacity:.78;") + '">' +
+            '<div style="font-size:22px;line-height:1;" aria-hidden="true">' + b[0] + '</div>' +
+            '<div style="font-weight:700;margin:6px 0 2px;">' + name + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + prog + '</div>' +
+            '<div role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' +
+            name + '" style="height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:7px;">' +
+            '<div style="height:100%;width:' + pct + '%;background:var(--accent,#0e7490);border-radius:4px;"></div></div></div>';
+        }).join("");
+        var nextLine = next
+          ? '<p style="margin:0 0 10px;">' + erST("अगला badge करीब है: ", "Next badge is close: ") +
+            "<b>" + next[0] + " " + erST(next[1], next[2]) + "</b> — " +
+            erST("बस ", "only ") + '<span class="num">' +
+            (next[4] - next[3]).toLocaleString("en-IN") + "</span> " +
+            erST(next[5], next[6]) + erST(" और!", " to go!") + "</p>"
+          : '<p style="margin:0 0 10px;"><b>' +
+            erST("सारे badge मिल गए — शानदार! 🎉", "All badges unlocked — brilliant! 🎉") + "</b></p>";
+        return '<section class="tb-card" id="er-badges-card" data-home-extra aria-label="' +
+          erST("मेरी उपलब्धियाँ", "My Achievements") + '">' +
+          "<h2>🏅 " + erST("मेरी उपलब्धियाँ", "My Achievements") + ' — <span class="num">' +
+          unlocked + " / " + list.length + "</span></h2>" + nextLine +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;">' +
+          tiles + "</div>" +
+          (unlocked
+            ? '<p style="margin:12px 0 0;"><button class="outline-cyan-btn" type="button" data-badge-share="1">' +
+              erST("📋 उपलब्धियाँ Copy करो", "📋 Copy Achievements") + "</button></p>"
+            : "") +
+          "</section>";
+      }
+      function erBadgeShareText() {
+        var st = erBadgeStats();
+        var list = erBadgeList(st);
+        var got = list.filter(function (b) { return b[3] >= b[4]; });
+        var lines = got.map(function (b) { return b[0] + " " + b[1]; });
+        return "🏅 ExamRankers — मेरी उपलब्धियाँ: " + got.length + "/" + list.length +
+          "\n" + lines.join("\n") +
+          "\n📝 " + st.tests + " टेस्ट · " + st.q.toLocaleString("en-IN") +
+          " सवाल · Best Accuracy " + st.bestAcc + "%" +
+          "\nhttps://examrankers.github.io/ — अभी 100% फ्री";
+      }
       function dailyQuizHtml() {
         var pick = dailyQuizPick();
         if (!pick) return "";
