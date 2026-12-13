@@ -544,7 +544,7 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skip + "</b></span></div>" +
-            (v.feedback ? "<p><b>" + esc(v.feedback) + "</b></p>" : "") +
+            (v.feedback ? '<p class="er-practice-content"><b>' + esc(v.feedback) + "</b></p>" : "") +
             '<p class="er-drill-q num">' + esc(v.q) + " = ?</p>" +
             '<div class="er-drill-opts">' + v.opts.map(function (o) {
               return '<button type="button" class="btn btn-ghost er-drill-opt num" data-drill-opt="' +
@@ -649,10 +649,10 @@
           ? '<p><b><span class="num">' + hist.length + '</span> अभ्यास पूरे</b>' +
             ' · पिछली गति <span class="num">' + hist[0].wpm +
             " WPM</span> · शुद्धता <span class=\"num\">" + hist[0].acc + "%</span></p>"
-          : "<p>English 35 WPM और Hindi 30 WPM के लक्ष्य के साथ गति और शुद्धता का अभ्यास।</p>";
-        return '<section class="tb-card" id="er-type-card" aria-label="टाइपिंग अभ्यास">' +
-          "<h2>टाइपिंग अभ्यास</h2>" + line +
-          '<p><button class="btn btn-primary" type="button" data-type-open>टाइपिंग अभ्यास खोलो</button></p>' +
+          : "<p>" + _T("English 35 WPM और Hindi 30 WPM के लक्ष्य के साथ गति और शुद्धता का अभ्यास।", "Practise speed and accuracy with targets of 35 WPM in English and 30 WPM in Hindi.") + "</p>";
+        return '<section class="tb-card" id="er-type-card" aria-label="' + _T("टाइपिंग अभ्यास", "Typing Practice") + '">' +
+          "<h2>" + _T("टाइपिंग अभ्यास", "Typing Practice") + "</h2>" + line +
+          '<p><button class="btn btn-primary" type="button" data-type-open>' + _T("टाइपिंग अभ्यास खोलो", "Open Typing Practice") + "</button></p>" +
           "</section>";
       }
       function erTypeChip(group, value, label, active) {
@@ -691,10 +691,10 @@
         erTypeStats();
         var el = document.getElementById("er-type-live");
         if (el) el.innerHTML =
-          '<span>गति: <b class="num">' + v.wpm + " WPM</b></span>" +
-          '<span>शुद्धता: <b class="num">' + v.acc + "%</b></span>" +
-          '<span>सही अक्षर: <b class="num">' + v.correct + "</b></span>" +
-          '<span>गलत अक्षर: <b class="num">' + v.wrong + "</b></span>";
+          '<span>' + _T("गति:", "Speed:") + ' <b class="num">' + v.wpm + " WPM</b></span>" +
+          '<span>' + _T("शुद्धता:", "Accuracy:") + ' <b class="num">' + v.acc + "%</b></span>" +
+          '<span>' + _T("सही अक्षर:", "Correct characters:") + ' <b class="num">' + v.correct + "</b></span>" +
+          '<span>' + _T("गलत अक्षर:", "Wrong characters:") + ' <b class="num">' + v.wrong + "</b></span>";
       }
       function erTypeTimeLeft() {
         return Math.max(0, Math.ceil((erTypeView.endsAt - Date.now()) / 1000));
@@ -744,23 +744,23 @@
         var all = erTypeLoad("erTypeBest", {});
         var best = all[v.cat + "|" + v.dur] || null;
         var hist = erTypeLoad("erTypeHist", []);
-        var head = '<p><button class="btn btn-ghost" type="button" data-type-back>← वापस जाएँ</button></p>' +
-          '<section class="tb-card" aria-label="टाइपिंग अभ्यास">' +
-          "<h2>टाइपिंग अभ्यास</h2>";
+        var head = '<p><button class="btn btn-ghost" type="button" data-type-back>← ' + _T("वापस जाएँ", "Go back") + "</button></p>" +
+          '<section class="tb-card" aria-label="' + _T("टाइपिंग अभ्यास", "Typing Practice") + '">' +
+          "<h2>" + _T("टाइपिंग अभ्यास", "Typing Practice") + "</h2>";
         var body = "";
         if (v.running) {
           body = '<div class="er-type-stat">' +
             "<span>" + esc(v.cat) + "</span>" +
-            '<span>समय: <b class="num" id="er-type-time">' +
+            '<span>' + _T("समय:", "Time:") + ' <b class="num" id="er-type-time">' +
             erTypeTimeText(erTypeTimeLeft()) + "</b></span>" +
-            '<span>लक्ष्य: <b class="num">' + erTypeTarget() + " WPM</b></span></div>" +
+            '<span>' + _T("लक्ष्य:", "Target:") + ' <b class="num">' + erTypeTarget() + " WPM</b></span></div>" +
             '<div class="er-type-stat" id="er-type-live"></div>' +
             '<p class="er-type-passage" id="er-type-passage"></p>' +
             '<textarea class="er-type-input" id="er-type-input" rows="4" ' +
             'autocomplete="off" autocorrect="off" autocapitalize="off" ' +
-            'spellcheck="false" aria-label="यहाँ टाइप करो" ' +
-            'placeholder="यहाँ टाइप करो…"></textarea>' +
-            '<p><button class="btn btn-ghost" type="button" data-type-stop>अभ्यास बंद करो</button></p>';
+            'spellcheck="false" aria-label="' + _T("यहाँ टाइप करो", "Type here") + '" ' +
+            'placeholder="' + _T("यहाँ टाइप करो…", "Type here…") + '"></textarea>' +
+            '<p><button class="btn btn-ghost" type="button" data-type-stop>' + _T("अभ्यास बंद करो", "Stop Practice") + "</button></p>";
         } else {
           var catChips = ER_TYPE_CATS.map(function (c) {
             return erTypeChip("cat", c, esc(c), v.cat === c);
@@ -770,20 +770,20 @@
               return erTypeChip("dur", d[0], d[1], v.dur === d[0]);
             }).join("");
           body = (v.finished
-            ? "<p><b>अभ्यास पूरा ✓</b> " +
+            ? "<p><b>" + _T("अभ्यास पूरा ✓", "Practice Complete ✓") + "</b> " +
               (v.wpm >= erTypeTarget()
-                ? "लक्ष्य पूरा हुआ ✓"
-                : "लक्ष्य से <span class=\"num\">" + (erTypeTarget() - v.wpm) +
-                  " WPM</span> पीछे") + "</p>" +
+                ? _T("लक्ष्य पूरा हुआ ✓", "Target reached ✓")
+                : _T("लक्ष्य से", "") + ' <span class="num">' + (erTypeTarget() - v.wpm) +
+                  " WPM</span> " + _T("पीछे", "behind target")) + "</p>" +
               '<div class="er-type-stat">' +
-              '<span>गति: <b class="num">' + v.wpm + " WPM</b></span>" +
-              '<span>कुल गति: <b class="num">' + v.raw + " WPM</b></span>" +
-              '<span>शुद्धता: <b class="num">' + v.acc + "%</b></span>" +
-              '<span>सही अक्षर: <b class="num">' + v.correct + "</b></span>" +
-              '<span>गलत अक्षर: <b class="num">' + v.wrong + "</b></span>" +
+              '<span>' + _T("गति:", "Speed:") + ' <b class="num">' + v.wpm + " WPM</b></span>" +
+              '<span>' + _T("कुल गति:", "Raw speed:") + ' <b class="num">' + v.raw + " WPM</b></span>" +
+              '<span>' + _T("शुद्धता:", "Accuracy:") + ' <b class="num">' + v.acc + "%</b></span>" +
+              '<span>' + _T("सही अक्षर:", "Correct characters:") + ' <b class="num">' + v.correct + "</b></span>" +
+              '<span>' + _T("गलत अक्षर:", "Wrong characters:") + ' <b class="num">' + v.wrong + "</b></span>" +
               '<span><b class="num">' + v.kdph + "</b> KDPH</span></div>"
-            : "<p>लक्ष्य: English <span class=\"num\">35 WPM</span> · Hindi " +
-              "<span class=\"num\">30 WPM</span></p>") +
+            : "<p>" + _T("लक्ष्य:", "Target:") + ' English <span class="num">35 WPM</span> · Hindi ' +
+              '<span class="num">30 WPM</span></p>') +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.wpm +
                 " WPM</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -2038,8 +2038,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-reason-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-reason-stop>अभ्यास बंद करो</button></p>'
@@ -2048,7 +2048,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>हल:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("हल:", "Solution:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-reason-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-reason-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -2086,7 +2086,7 @@
               '<span>शुद्धता: <b class="num">' + erReasonAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हल की व्याख्या मिलेगी।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हल की व्याख्या मिलेगी।", "Choose a subject, level and time, then start practice. A worked solution follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -2954,8 +2954,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-math-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-math-stop>अभ्यास बंद करो</button></p>'
@@ -2964,7 +2964,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>हल:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("हल:", "Solution:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-math-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-math-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -3002,7 +3002,7 @@
               '<span>शुद्धता: <b class="num">' + erMathAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद चरण-दर-चरण हल मिलेगा।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद चरण-दर-चरण हल मिलेगा।", "Choose a subject, level and time, then start practice. A step-by-step solution follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -3231,8 +3231,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-gram-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-gram-stop>अभ्यास बंद करो</button></p>'
@@ -3241,7 +3241,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>व्याख्या:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("व्याख्या:", "Explanation:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-gram-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-gram-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -3279,7 +3279,7 @@
               '<span>शुद्धता: <b class="num">' + erGramAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।", "Choose a subject, level and time, then start practice. An explanation in Hindi follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -3475,8 +3475,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-comp-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-comp-stop>अभ्यास बंद करो</button></p>'
@@ -3485,7 +3485,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>व्याख्या:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("व्याख्या:", "Explanation:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-comp-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-comp-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -3523,7 +3523,7 @@
               '<span>शुद्धता: <b class="num">' + erCompAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।", "Choose a subject, level and time, then start practice. An explanation in Hindi follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -3714,8 +3714,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-gk-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-gk-stop>अभ्यास बंद करो</button></p>'
@@ -3724,7 +3724,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>व्याख्या:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("व्याख्या:", "Explanation:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-gk-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-gk-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -3762,7 +3762,7 @@
               '<span>शुद्धता: <b class="num">' + erGkAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।", "Choose a subject, level and time, then start practice. An explanation in Hindi follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -3953,8 +3953,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-sci-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-sci-stop>अभ्यास बंद करो</button></p>'
@@ -3963,7 +3963,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>व्याख्या:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("व्याख्या:", "Explanation:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-sci-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-sci-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -4001,7 +4001,7 @@
               '<span>शुद्धता: <b class="num">' + erSciAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।", "Choose a subject, level and time, then start practice. An explanation in Hindi follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -4192,8 +4192,8 @@
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-hin-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-hin-stop>अभ्यास बंद करो</button></p>'
@@ -4202,7 +4202,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>व्याख्या:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("व्याख्या:", "Explanation:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-hin-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-hin-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -4240,7 +4240,7 @@
               '<span>शुद्धता: <b class="num">' + erHinAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।</p>") +
+            : "<p>" + _T("विषय, स्तर और समय चुनकर अभ्यास शुरू करो। हर सवाल के बाद हिंदी में व्याख्या मिलेगी।", "Choose a subject, level and time, then start practice. An explanation in Hindi follows every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
@@ -4645,15 +4645,15 @@
           }).join("");
           body = '<div class="er-reason-stat">' +
             "<span>" + esc(v.q.cat) + " · " + esc(v.level) +
-            ' · समूह सवाल <b class="num">' + v.q.setNo + "/5</b></span>" +
+            ' · ' + _T("समूह सवाल", "Set question") + ' <b class="num">' + v.q.setNo + "/5</b></span>" +
             (v.dur ? '<span>समय: <b class="num" id="er-di-time">' +
               erDiTimeText(left) + "</b></span>" : "") +
             '<span>सही: <b class="num">' + v.score + "</b></span>" +
             '<span>गलत: <b class="num">' + v.wrong + "</b></span>" +
             '<span>छोड़े: <b class="num">' + v.skipped + "</b></span></div>" +
-            '<div style="margin:14px 0">' + erDiVisualHtml(v.data) + "</div>" +
-            '<p class="er-reason-q">' + esc(v.q.q) + "</p>" +
-            '<div class="er-reason-opts">' + opts + "</div>" +
+            '<div class="er-practice-content" style="margin:14px 0">' + erDiVisualHtml(v.data) + "</div>" +
+            '<p class="er-reason-q er-practice-content">' + esc(v.q.q) + "</p>" +
+            '<div class="er-reason-opts er-practice-content">' + opts + "</div>" +
             (v.picked === -1
               ? '<p><button class="btn btn-ghost" type="button" data-di-skip>सवाल छोड़ो</button> ' +
                 '<button class="btn btn-ghost" type="button" data-di-stop>अभ्यास बंद करो</button></p>'
@@ -4662,7 +4662,7 @@
                   : (v.picked === -2 ? "सवाल छोड़ा — सही जवाब ऊपर हरे रंग में है"
                                      : "गलत — सही जवाब ऊपर हरे रंग में है")) +
                 "</b></p>" +
-                '<div class="er-reason-why"><b>व्याख्या:</b> ' + esc(v.q.why) + "</div>" +
+                '<div class="er-reason-why"><b>' + _T("व्याख्या:", "Explanation:") + '</b> <span class="er-practice-content">' + esc(v.q.why) + "</span></div>" +
                 '<p><button class="btn btn-primary" type="button" data-di-next>अगला सवाल</button> ' +
                 '<button class="btn btn-ghost" type="button" data-di-stop>अभ्यास बंद करो</button></p>');
         } else {
@@ -4688,7 +4688,7 @@
               return "<li>" + esc(c) + ' — सही <span class="num">' + b.ok +
                 '</span> / कुल <span class="num">' + b.total + "</span></li>";
             }).join("");
-            if (rows) breakdown = "<h3>आलेख के अनुसार</h3>" +
+            if (rows) breakdown = "<h3>" + _T("आलेख के अनुसार", "By chart type") + "</h3>" +
               '<ul class="er-reason-hist">' + rows + "</ul>";
           }
           body = (v.finished
@@ -4700,7 +4700,7 @@
               '<span>शुद्धता: <b class="num">' + erDiAcc() + "%</b></span>" +
               '<span>सही प्रति मिनट: <b class="num">' + perMin + "</b></span></div>" +
               breakdown
-            : "<p>तालिका, स्तंभ, वृत्त और रेखा आलेख पढ़कर गणना करो। एक ही आँकड़े पर 5 सवालों का समूह आएगा, हर सवाल के बाद पूरी गणना दिखेगी।</p>") +
+            : "<p>" + _T("तालिका, स्तंभ, वृत्त और रेखा आलेख पढ़कर गणना करो। एक ही आँकड़े पर 5 सवालों का समूह आएगा, हर सवाल के बाद पूरी गणना दिखेगी।", "Read tables, bar, pie and line charts and calculate. Each set has 5 questions on the same data, with the full working after every question.") + "</p>") +
             (best
               ? '<p>इस चुनाव में सर्वश्रेष्ठ: <b><span class="num">' + best.score +
                 " सही</span></b> · शुद्धता <span class=\"num\">" + best.acc + "%</span></p>"
