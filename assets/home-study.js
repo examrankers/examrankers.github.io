@@ -697,14 +697,148 @@
         return '<section class="tb-card" id="er-badges-card" data-home-extra aria-label="' +
           erST("मेरी उपलब्धियाँ", "My Achievements") + '">' +
           "<h2>🏅 " + erST("मेरी उपलब्धियाँ", "My Achievements") + ' — <span class="num">' +
-          unlocked + " / " + list.length + "</span></h2>" + nextLine +
+          unlocked + " / " + list.length + "</span></h2>" +
+          erLevelHtml(st) + nextLine +
           '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;">' +
           tiles + "</div>" +
+          '<p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;">' +
           (unlocked
-            ? '<p style="margin:12px 0 0;"><button class="outline-cyan-btn" type="button" data-badge-share="1">' +
-              erST("📋 उपलब्धियाँ Copy करो", "📋 Copy Achievements") + "</button></p>"
+            ? '<button class="outline-cyan-btn" type="button" data-badge-share="1">' +
+              erST("📋 उपलब्धियाँ Copy करो", "📋 Copy Achievements") + "</button>"
             : "") +
+          '<button class="outline-cyan-btn" type="button" data-cert-open="1">' +
+          erST("🏆 Certificate बनाओ", "🏆 Make Certificate") + "</button></p>" +
           "</section>";
+      }
+
+      /* Level + XP + Certificate (13 Dec 2026): badge ke saath
+         ek saaf Level pranaali — XP keval asal attempt/bookmark
+         data se banta hai, nakli ank nahi. Certificate apni
+         abhyaas-pragati ka pramaan hai, sarkari pramaan nahi;
+         naam keval login profile se, email/pata kahin nahi. */
+      function erLevelInfo(st) {
+        var xp = st.q + st.tests * 25 + st.perfect * 100 +
+          st.streak * 30 + st.bookmarks * 2;
+        var steps = [
+          [0, "शुरुआत", "Beginner"], [100, "अभ्यासी", "Learner"],
+          [300, "नियमित", "Regular"], [600, "मेहनती", "Hard Worker"],
+          [1000, "आत्मविश्वासी", "Confident"], [1600, "तेज़", "Sharp"],
+          [2400, "विशेषज्ञ", "Expert"], [3500, "मास्टर", "Master"],
+          [5000, "चैंपियन", "Champion"], [7500, "स्टार", "Star"],
+          [11000, "लीजेंड", "Legend"], [16000, "महानायक", "Grand Master"]
+        ];
+        var i = 0;
+        while (i + 1 < steps.length && xp >= steps[i + 1][0]) i++;
+        var next = steps[i + 1] || null;
+        var pct = next
+          ? Math.min(100, Math.round((xp - steps[i][0]) * 100 /
+              (next[0] - steps[i][0])))
+          : 100;
+        return { xp: xp, level: i + 1, hi: steps[i][1], en: steps[i][2],
+                 nextAt: next ? next[0] : 0, pct: pct,
+                 toNext: next ? next[0] - xp : 0 };
+      }
+      function erLevelHtml(st) {
+        var lv = erLevelInfo(st);
+        var line = lv.toNext
+          ? erST("अगले Level के लिए बस ", "Only ") +
+            '<span class="num">' + lv.toNext.toLocaleString("en-IN") +
+            "</span> XP" + erST(" और", " to the next level")
+          : erST("सबसे ऊँचा Level मिल गया — शानदार! 🎉",
+                 "Highest level reached — brilliant! 🎉");
+        return '<div data-er-level="' + lv.level + '" style="border:1px solid ' +
+          'var(--accent,#0e7490);border-radius:12px;padding:12px;margin:0 0 12px;' +
+          'background:var(--accent-soft,rgba(14,116,144,.08));">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;' +
+          'flex-wrap:wrap;align-items:baseline;">' +
+          '<b style="font-size:18px;">⭐ Level <span class="num">' + lv.level +
+          "</span> — " + erST(lv.hi, lv.en) + "</b>" +
+          '<span><b class="num">' + lv.xp.toLocaleString("en-IN") +
+          "</b> XP</span></div>" +
+          '<div role="progressbar" aria-valuenow="' + lv.pct +
+          '" aria-valuemin="0" aria-valuemax="100" aria-label="Level XP" ' +
+          'style="height:8px;border-radius:5px;background:var(--line);' +
+          'overflow:hidden;margin:8px 0 6px;">' +
+          '<div style="height:100%;width:' + lv.pct +
+          '%;background:var(--accent,#0e7490);border-radius:5px;"></div></div>' +
+          '<div style="font-size:13px;">' + line + "</div>" +
+          '<div style="font-size:12px;color:var(--muted);margin-top:4px;">' +
+          erST("XP कैसे मिलता है: हर सवाल 1 · हर टेस्ट 25 · Perfect टेस्ट 100 · Streak का हर दिन 30 · हर Bookmark 2",
+               "How XP works: 1 per question · 25 per test · 100 per perfect test · 30 per streak day · 2 per bookmark") +
+          "</div></div>";
+      }
+      function erCertOpen() {
+        var st = erBadgeStats();
+        if (!st.tests) return;
+        var lv = erLevelInfo(st);
+        var list = erBadgeList(st);
+        var got = list.filter(function (b) { return b[3] >= b[4]; });
+        var en = window.erUiLangPref === "en";
+        var name = "";
+        try {
+          name = (typeof erProfile !== "undefined" && erProfile &&
+            erProfile.name) ? String(erProfile.name).trim() : "";
+        } catch (e) {}
+        if (!name) name = en ? "Student" : "विद्यार्थी";
+        var today = new Date();
+        var dateStr = today.toLocaleDateString(en ? "en-IN" : "hi-IN",
+          { day: "numeric", month: "long", year: "numeric" });
+        var badgeRows = got.length
+          ? got.map(function (b) {
+              return "<span style='display:inline-block;border:1px solid #f59e0b;" +
+                "border-radius:999px;padding:4px 12px;margin:3px;background:#fff7ed'>" +
+                b[0] + " " + esc(en ? b[2] : b[1]) + "</span>";
+            }).join("")
+          : "<p>" + (en ? "Badges are on the way." : "Badge जल्द मिलेंगे।") + "</p>";
+        var stat = function (v, hi, enL) {
+          return "<div style='flex:1;min-width:110px;border:1px solid #e5e7eb;" +
+            "border-radius:12px;padding:10px'><div style='font-size:22px;" +
+            "font-weight:800;color:#1e3a8a'>" + v + "</div><div style=" +
+            "'font-size:12px;color:#555'>" + (en ? enL : hi) + "</div></div>";
+        };
+        var w = window.open("", "_blank");
+        if (!w) { window.print(); return; }
+        w.document.write("<!doctype html><html lang='" + (en ? "en" : "hi") +
+          "'><head><meta charset='utf-8'><title>ExamRankers Certificate</title>" +
+          "<style>body{font-family:system-ui,sans-serif;margin:20px;color:#111;" +
+          "background:#f8fafc}.cert{max-width:860px;margin:auto;background:#fff;" +
+          "border:6px double #1e3a8a;border-radius:18px;padding:34px 30px;" +
+          "text-align:center;box-shadow:0 8px 30px rgba(30,58,138,.15)}" +
+          "h1{color:#1e3a8a;margin:6px 0;font-size:30px}" +
+          ".brand{font-weight:900;font-size:22px;color:#1e3a8a}" +
+          ".brand b{color:#f97316}.name{font-size:34px;font-weight:900;" +
+          "margin:14px 0 4px;color:#111}.line{width:180px;height:4px;" +
+          "background:#f97316;border-radius:3px;margin:12px auto}" +
+          "@media print{button{display:none}body{background:#fff;margin:0}" +
+          ".cert{box-shadow:none}}</style></head><body><div class='cert'>" +
+          "<div class='brand'>Exam<b>Rankers</b></div>" +
+          "<div style='color:#555'>" +
+          (en ? "100% Free Right Now" : "अभी 100% फ्री") + "</div>" +
+          "<h1>🏆 " + (en ? "Certificate of Achievement" :
+            "उपलब्धि प्रमाण पत्र") + "</h1><div class='line'></div>" +
+          "<p>" + (en ? "This is to recognise the practice progress of" :
+            "यह प्रमाण पत्र अभ्यास-प्रगति के लिए दिया जाता है") + "</p>" +
+          "<div class='name'>" + esc(name) + "</div>" +
+          "<p style='font-size:18px'>⭐ Level " + lv.level + " — " +
+          esc(en ? lv.en : lv.hi) + " · <b>" +
+          lv.xp.toLocaleString("en-IN") + " XP</b></p>" +
+          "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:18px 0'>" +
+          stat(st.tests.toLocaleString("en-IN"), "टेस्ट दिए", "Tests taken") +
+          stat(st.q.toLocaleString("en-IN"), "सवाल हल किए", "Questions solved") +
+          stat(st.bestAcc + "%", "Best Accuracy", "Best accuracy") +
+          stat(got.length + " / " + list.length, "Badge मिले", "Badges earned") +
+          "</div><div>" + badgeRows + "</div>" +
+          "<p style='margin-top:20px;color:#444'>" +
+          (en ? "Date: " : "तारीख: ") + esc(dateStr) +
+          " · https://examrankers.github.io/</p>" +
+          "<p style='font-size:12px;color:#777'>" +
+          (en ? "This certificate records your own practice progress on ExamRankers."
+              : "यह प्रमाण पत्र ExamRankers पर आपकी अपनी अभ्यास-प्रगति का रिकॉर्ड है।") +
+          "</p></div><p style='text-align:center'>" +
+          "<button onclick='window.print()' style='font-size:16px;padding:10px 22px'>" +
+          (en ? "Print / Save PDF" : "Print करो / PDF बचाओ") +
+          "</button></p></body></html>");
+        w.document.close();
       }
       function erBadgeShareText() {
         var st = erBadgeStats();
