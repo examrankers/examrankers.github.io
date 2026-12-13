@@ -1407,6 +1407,228 @@
         erTablesRefresh();
       }
 
+
+      /* Sutra kendra (13 Dec 2026): ankganit, beejganit,
+         kshetrafal-aayatan, trikonmiti, bhautiki ke sabse
+         kaam ke sutra ek jagah + chhipaakar yaad-abhyaas
+         (naam dekhkar sahi sutra chuno, streak, best streak
+         erFormulaBest mein). Research: SATHEE IITK / RRB
+         revision sheet — sutra-notebook roz dohraana sabse
+         tez revision hai; saare sutra maanak hain, copy nahi. */
+      var ER_FML_TABS = [
+        ["arith", "अंकगणित", "Arithmetic"],
+        ["algebra", "बीजगणित", "Algebra"],
+        ["mens", "क्षेत्रफल · आयतन", "Area · Volume"],
+        ["trig", "त्रिकोणमिति", "Trigonometry"],
+        ["phys", "भौतिकी", "Physics"]
+      ];
+      var ER_FML = {
+        arith: [
+          ["प्रतिशत", "Percentage", "(Value ÷ Total) × 100"],
+          ["क्रमिक प्रतिशत बदलाव", "Successive % change", "x + y + (xy ÷ 100)"],
+          ["लाभ %", "Profit %", "(SP − CP) ÷ CP × 100"],
+          ["क्रमिक छूट", "Successive discount", "d1 + d2 − (d1 × d2 ÷ 100)"],
+          ["साधारण ब्याज", "Simple Interest", "P × R × T ÷ 100"],
+          ["चक्रवृद्धि राशि", "Compound Amount", "P × (1 + R ÷ 100)^T"],
+          ["CI − SI (2 वर्ष)", "CI − SI (2 years)", "P × (R ÷ 100)²"],
+          ["औसत चाल (बराबर दूरी)", "Average speed (equal distance)", "2xy ÷ (x + y)"],
+          ["दोनों साथ काम", "Two workers together", "(A × B) ÷ (A + B)"],
+          ["दो संख्याओं का गुणनफल", "Product of two numbers", "LCM × HCF"],
+          ["पहली n प्राकृतिक संख्याओं का योग", "Sum of first n natural numbers", "n × (n + 1) ÷ 2"],
+          ["धारा के अनुकूल चाल", "Downstream speed", "Boat + Stream (b + s)"],
+          ["धारा के प्रतिकूल चाल", "Upstream speed", "Boat − Stream (b − s)"],
+          ["रेलगाड़ी खंभा पार करे", "Train crosses a pole", "Time = Train length ÷ Speed"]
+        ],
+        algebra: [
+          ["(a + b)²", "(a + b)²", "a² + 2ab + b²"],
+          ["(a − b)²", "(a − b)²", "a² − 2ab + b²"],
+          ["a² − b²", "a² − b²", "(a + b)(a − b)"],
+          ["(a + b)³", "(a + b)³", "a³ + b³ + 3ab(a + b)"],
+          ["a³ + b³", "a³ + b³", "(a + b)(a² − ab + b²)"],
+          ["a³ − b³", "a³ − b³", "(a − b)(a² + ab + b²)"],
+          ["x + 1/x = k हो तो x² + 1/x²", "If x + 1/x = k, x² + 1/x²", "k² − 2"],
+          ["x + 1/x = k हो तो x³ + 1/x³", "If x + 1/x = k, x³ + 1/x³", "k³ − 3k"],
+          ["a + b + c = 0 हो तो a³ + b³ + c³", "If a + b + c = 0, a³ + b³ + c³", "3abc"],
+          ["AP का nवाँ पद", "AP nth term", "a + (n − 1)d"],
+          ["AP का योग", "AP sum", "n ÷ 2 × [2a + (n − 1)d]"],
+          ["द्विघात समीकरण के मूल", "Quadratic roots", "[−b ± √(b² − 4ac)] ÷ 2a"]
+        ],
+        mens: [
+          ["वर्ग का क्षेत्रफल", "Square area", "Side² (a²)"],
+          ["आयत का क्षेत्रफल", "Rectangle area", "Length × Breadth (l × b)"],
+          ["त्रिभुज का क्षेत्रफल", "Triangle area", "½ × Base × Height"],
+          ["समबाहु त्रिभुज का क्षेत्रफल", "Equilateral triangle area", "(√3 ÷ 4) × Side²"],
+          ["वृत्त का क्षेत्रफल", "Circle area", "πr²"],
+          ["वृत्त की परिधि", "Circle circumference", "2πr"],
+          ["समलंब का क्षेत्रफल", "Trapezium area", "½ × (a + b) × h"],
+          ["घन का आयतन", "Cube volume", "Side³ (a³)"],
+          ["घनाभ का आयतन", "Cuboid volume", "l × b × h"],
+          ["बेलन का आयतन", "Cylinder volume", "πr²h"],
+          ["शंकु का आयतन", "Cone volume", "⅓πr²h"],
+          ["गोले का आयतन", "Sphere volume", "(4 ÷ 3)πr³"],
+          ["गोले का पृष्ठ क्षेत्रफल", "Sphere surface area", "4πr²"],
+          ["n भुजा वाले बहुभुज के अंतःकोणों का योग", "Polygon interior angle sum", "(n − 2) × 180°"]
+        ],
+        trig: [
+          ["sin²θ + cos²θ", "sin²θ + cos²θ", "1"],
+          ["1 + tan²θ", "1 + tan²θ", "sec²θ"],
+          ["1 + cot²θ", "1 + cot²θ", "cosec²θ"],
+          ["tanθ", "tanθ", "sinθ ÷ cosθ"],
+          ["sin(90° − θ)", "sin(90° − θ)", "cosθ"],
+          ["tan(90° − θ)", "tan(90° − θ)", "cotθ"],
+          ["sin 30°", "sin 30°", "½"],
+          ["cos 60°", "cos 60°", "½"],
+          ["tan 45°", "tan 45°", "1"],
+          ["sin 60°", "sin 60°", "√3 ÷ 2"],
+          ["ऊँचाई ÷ छाया (उन्नयन कोण θ)", "Height ÷ shadow (elevation θ)", "tanθ"],
+          ["पाइथागोरस प्रमेय", "Pythagoras theorem", "Hypotenuse² = Base² + Perpendicular²"]
+        ],
+        phys: [
+          ["चाल", "Speed", "Distance ÷ Time"],
+          ["त्वरण", "Acceleration", "(Final − Initial velocity) ÷ Time"],
+          ["बल", "Force", "Mass × Acceleration (m × a)"],
+          ["संवेग", "Momentum", "Mass × Velocity (m × v)"],
+          ["कार्य", "Work", "Force × Displacement"],
+          ["शक्ति", "Power", "Work ÷ Time"],
+          ["गतिज ऊर्जा", "Kinetic energy", "½ × m × v²"],
+          ["स्थितिज ऊर्जा", "Potential energy", "m × g × h"],
+          ["घनत्व", "Density", "Mass ÷ Volume"],
+          ["दाब", "Pressure", "Force ÷ Area"],
+          ["ओम का नियम", "Ohm's law", "V = I × R"],
+          ["विद्युत शक्ति", "Electric power", "V × I"],
+          ["आवृत्ति और आवर्तकाल", "Frequency and period", "Frequency = 1 ÷ Period"],
+          ["तरंग की चाल", "Wave speed", "Frequency × Wavelength"]
+        ]
+      };
+      function erFmlState() {
+        if (!window.__erFormula)
+          window.__erFormula = { tab: "arith", quiz: null };
+        return window.__erFormula;
+      }
+      function erFmlBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erFormulaBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erFmlShuffle(a) {
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function erFmlQuizMake(tab) {
+        var list = ER_FML[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1], ans: item[2],
+          opts: opts.map(function (o) { return o[2]; }) };
+      }
+      function erFmlQuizHtml() {
+        var st = erFmlState(), qz = st.quiz;
+        if (!qz) {
+          var best = erFmlBest();
+          return '<button type="button" data-fml-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var opts = qz.cur.opts.map(function (o) {
+          return '<button type="button" data-fml-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left">' + esc(o) + "</button>";
+        }).join("");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' +
+          erST("इसका सही सूत्र चुनो:", "Choose the correct formula for:") +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-fml-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erFormulaHtml() {
+        var st = erFmlState();
+        var tabs = ER_FML_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-fml-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_FML[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(r[2]) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-formula-card" data-home-extra aria-label="' +
+          erST("सूत्र केंद्र", "Formula Centre") + '">' +
+          "<h2>📐 " + erST("सूत्र केंद्र", "Formula Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("रोज़ एक विषय के सूत्र देखो, फिर छिपाकर अभ्यास करो — परीक्षा से पहले यही सबसे तेज़ revision है।",
+               "Glance at one topic daily, then practise from memory — the fastest revision before the exam.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-formula-quiz" style="margin-top:14px">' +
+          erFmlQuizHtml() + "</div></section>";
+      }
+      function erFormulaRefresh() {
+        var card = document.getElementById("er-formula-card");
+        if (card) card.outerHTML = erFormulaHtml();
+      }
+      function erFormulaQuizStart() {
+        var st = erFmlState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erFmlQuizMake(st.tab) };
+        erFormulaRefresh();
+      }
+      function erFormulaQuizAnswer(val) {
+        var st = erFmlState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        if (val === qz.cur.ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erFmlBest()) {
+            try {
+              localStorage.setItem("erFormulaBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही सूत्र: ", "Wrong — correct formula: ") +
+            "<b>" + esc(qz.cur.ans) + "</b>";
+        }
+        qz.cur = erFmlQuizMake(st.tab);
+        erFormulaRefresh();
+      }
+      function erFormulaQuizStop() {
+        erFmlState().quiz = null;
+        erFormulaRefresh();
+      }
+
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
