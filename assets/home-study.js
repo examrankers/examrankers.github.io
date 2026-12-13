@@ -1119,6 +1119,294 @@
           '<div id="er-timetable-summary" aria-live="polite">' +
           erTimetableSummaryHtml(days) + "</div></section>";
       }
+
+      /* Yaad karne wali taalikaayein (13 Dec 2026): varg 1-30,
+         ghan 1-20, bhinn-pratishat, akshar-sthaan (EJOTY),
+         abhaajya + vibhaajyata, maatrak badlaav — aur
+         chhipaakar abhyaas (random sawal, 4 option, streak,
+         best streak erTablesBest mein). Research: SSC/RRB
+         speed ke liye yahi taalikaayein sabse zyada kaam ki
+         hain; saare maan ganana se bane hain, copy nahi. */
+      var ER_TBL_TABS = [
+        ["sq", "वर्ग · घन", "Squares · Cubes"],
+        ["frac", "भिन्न · %", "Fraction · %"],
+        ["alpha", "अक्षर-स्थान", "Letter Positions"],
+        ["prime", "अभाज्य · विभाज्यता", "Primes · Divisibility"],
+        ["unit", "मात्रक बदलना", "Unit Conversion"]
+      ];
+      function erTblState() {
+        if (!window.__erTables)
+          window.__erTables = { tab: "sq", quiz: null };
+        return window.__erTables;
+      }
+      function erTblBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erTablesBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erTblCell(a, b, hot) {
+        return '<div style="border:1px solid var(--line);border-radius:10px;' +
+          'padding:7px 4px;text-align:center;' +
+          (hot ? "border-color:#f97316;background:rgba(249,115,22,.10);" : "") +
+          '"><b class="num">' + a + '</b><br><span class="num" ' +
+          'style="color:var(--muted)">' + b + "</span></div>";
+      }
+      function erTblGrid(cells) {
+        return '<div style="display:grid;grid-template-columns:' +
+          'repeat(auto-fill,minmax(74px,1fr));gap:6px">' +
+          cells.join("") + "</div>";
+      }
+      function erTblFracPct(n, d) {
+        var v = Math.round(n * 10000 / d) / 100;
+        return (v % 1 === 0 ? String(v) : String(v)) + "%";
+      }
+      function erTablesBodyHtml(tab) {
+        var i, cells = [];
+        if (tab === "sq") {
+          for (i = 1; i <= 30; i++)
+            cells.push(erTblCell(i, i * i + (i <= 20 ? " · " + i * i * i : ""),
+              i % 5 === 0));
+          return '<p style="margin:0 0 8px;color:var(--muted)">' +
+            erST("ऊपर संख्या, नीचे वर्ग" , "Number on top, square below") +
+            erST(" · घन (1–20 तक)", " · cube (up to 20)") + "</p>" +
+            erTblGrid(cells);
+        }
+        if (tab === "frac") {
+          var fr = [[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],
+            [1,6],[5,6],[1,7],[2,7],[3,7],[1,8],[3,8],[5,8],[7,8],[1,9],
+            [1,10],[1,11],[1,12],[1,14],[1,15],[1,16],[1,20],[1,25]];
+          fr.forEach(function (f) {
+            cells.push(erTblCell(f[0] + "/" + f[1], erTblFracPct(f[0], f[1]),
+              f[0] === 1 && f[1] <= 8));
+          });
+          return '<p style="margin:0 0 8px;color:var(--muted)">' +
+            erST("लाभ-हानि और ब्याज में यही सबसे तेज़ काम आता है।",
+                 "This is the fastest shortcut in profit-loss and interest.") +
+            "</p>" + erTblGrid(cells);
+        }
+        if (tab === "alpha") {
+          for (i = 0; i < 26; i++) {
+            var ch = String.fromCharCode(65 + i);
+            cells.push(erTblCell(ch, (i + 1) + " ↔ " +
+              String.fromCharCode(90 - i), "EJOTY".indexOf(ch) >= 0));
+          }
+          return '<p style="margin:0 0 8px;color:var(--muted)">' +
+            erST("EJOTY याद रखो — E=5, J=10, O=15, T=20, Y=25। साथ में उल्टा अक्षर (A↔Z)।",
+                 "Remember EJOTY — E=5, J=10, O=15, T=20, Y=25. Opposite letter shown too (A↔Z).") +
+            "</p>" + erTblGrid(cells);
+        }
+        if (tab === "prime") {
+          var primes = [];
+          for (i = 2; i <= 100; i++) {
+            var ok = true;
+            for (var j = 2; j * j <= i; j++) if (i % j === 0) { ok = false; break; }
+            if (ok) primes.push(i);
+          }
+          var rules = [
+            ["2", "अंतिम अंक सम", "Last digit even"],
+            ["3", "अंकों का योग 3 से कटे", "Digit sum divisible by 3"],
+            ["4", "अंतिम 2 अंक 4 से कटें", "Last 2 digits divisible by 4"],
+            ["5", "अंत में 0 या 5", "Ends with 0 or 5"],
+            ["6", "2 और 3 दोनों से कटे", "Divisible by both 2 and 3"],
+            ["8", "अंतिम 3 अंक 8 से कटें", "Last 3 digits divisible by 8"],
+            ["9", "अंकों का योग 9 से कटे", "Digit sum divisible by 9"],
+            ["11", "एकांतर अंकों के योग का अंतर 0 या 11 का गुणज",
+                   "Difference of alternate digit sums is 0 or a multiple of 11"]
+          ];
+          return '<p style="margin:0 0 8px;color:var(--muted)">' +
+            erST("1–100 तक ", "Primes up to 100: ") +
+            '<b class="num">' + primes.length + "</b> " +
+            erST("अभाज्य संख्याएँ", "prime numbers") + "</p>" +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' +
+            primes.map(function (p) {
+              return '<span class="num" style="border:1px solid var(--line);' +
+                'border-radius:999px;padding:4px 10px">' + p + "</span>";
+            }).join("") + "</div>" +
+            rules.map(function (r) {
+              return '<p style="margin:0 0 6px"><b class="num">' + r[0] +
+                "</b> — " + erST(r[1], r[2]) + "</p>";
+            }).join("");
+        }
+        var units = [
+          ["1 km/h = 5/18 m/s", "गति बदलने का नियम", "Speed conversion rule"],
+          ["1 m/s = 18/5 km/h", "उल्टा नियम", "Reverse rule"],
+          ["1 hectare = 10,000 m²", "क्षेत्रफल", "Area"],
+          ["1 acre ≈ 4,047 m²", "क्षेत्रफल", "Area"],
+          ["1 litre = 1,000 cm³", "आयतन", "Volume"],
+          ["1 tonne = 1,000 kg", "भार", "Weight"],
+          ["1 quintal = 100 kg", "भार", "Weight"],
+          ["√2 ≈ 1.414 · √3 ≈ 1.732", "वर्गमूल", "Square roots"],
+          ["√5 ≈ 2.236 · π ≈ 22/7", "स्थिरांक", "Constants"]
+        ];
+        return units.map(function (u) {
+          return '<p style="margin:0 0 6px"><b class="num">' + u[0] +
+            '</b> <span style="color:var(--muted)">— ' +
+            erST(u[1], u[2]) + "</span></p>";
+        }).join("");
+      }
+      function erTblQuizMake(tab) {
+        function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+        function opts(ans, gen) {
+          var set = [ans], guard = 0;
+          while (set.length < 4 && guard++ < 60) {
+            var v = gen();
+            if (set.indexOf(v) < 0) set.push(v);
+          }
+          for (var i = set.length - 1; i > 0; i--) {
+            var k = Math.floor(Math.random() * (i + 1));
+            var tmp = set[i]; set[i] = set[k]; set[k] = tmp;
+          }
+          return set;
+        }
+        var n, ans;
+        if (tab === "frac") {
+          var d = [2,3,4,5,6,7,8,9,10,11,12,14,15,16,20,25][ri(0, 15)];
+          ans = erTblFracPct(1, d);
+          return { q: "1/" + d + " = ?", ans: ans,
+            opts: opts(ans, function () {
+              return erTblFracPct(1, [2,3,4,5,6,7,8,9,10,11,12,14,15,16,20,25][ri(0, 15)]);
+            }) };
+        }
+        if (tab === "alpha") {
+          n = ri(0, 25);
+          var ch = String.fromCharCode(65 + n);
+          if (Math.random() < 0.5) {
+            ans = String(n + 1);
+            return { q: ch + " = ?", ans: ans,
+              opts: opts(ans, function () { return String(ri(1, 26)); }) };
+          }
+          ans = String.fromCharCode(90 - n);
+          return { q: ch + " ↔ ?", ans: ans,
+            opts: opts(ans, function () {
+              return String.fromCharCode(65 + ri(0, 25));
+            }) };
+        }
+        if (tab === "prime") {
+          n = ri(11, 99);
+          var isP = true;
+          for (var j = 2; j * j <= n; j++) if (n % j === 0) isP = false;
+          ans = isP ? erST("अभाज्य है", "Prime") : erST("अभाज्य नहीं", "Not prime");
+          var other = isP ? erST("अभाज्य नहीं", "Not prime") : erST("अभाज्य है", "Prime");
+          return { q: n + " — ?", ans: ans,
+            opts: Math.random() < 0.5 ? [ans, other] : [other, ans] };
+        }
+        if (tab === "unit") {
+          n = [18, 36, 54, 72, 90, 108][ri(0, 5)];
+          ans = String(n * 5 / 18) + " m/s";
+          return { q: n + " km/h = ?", ans: ans,
+            opts: opts(ans, function () {
+              return String([5,10,15,20,25,30][ri(0, 5)]) + " m/s";
+            }) };
+        }
+        if (Math.random() < 0.5) {
+          n = ri(6, 30); ans = String(n * n);
+          return { q: n + "² = ?", ans: ans,
+            opts: opts(ans, function () {
+              var m = ri(6, 30); return String(m * m);
+            }) };
+        }
+        n = ri(4, 20); ans = String(n * n * n);
+        return { q: n + "³ = ?", ans: ans,
+          opts: opts(ans, function () {
+            var m = ri(4, 20); return String(m * m * m);
+          }) };
+      }
+      function erTablesQuizHtml() {
+        var st = erTblState(), qz = st.quiz;
+        if (!qz)
+          return '<button class="btn btn-primary" type="button" ' +
+            'data-tbl-quiz-start="1">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" +
+            (erTblBest()
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak", "Best streak") +
+                ': <b class="num">' + erTblBest() + "</b></span>"
+              : "");
+        return '<div style="border:1.5px solid #f97316;border-radius:12px;' +
+          'padding:12px">' +
+          '<p style="margin:0 0 4px;color:var(--muted)">' +
+          erST("सही", "Correct") + ' <b class="num">' + qz.score +
+          "</b> / <b class=\"num\">" + qz.total + "</b> · Streak " +
+          '<b class="num">' + qz.streak + "</b> · " +
+          erST("सबसे लंबी", "Best") + ' <b class="num">' +
+          Math.max(erTblBest(), qz.streak) + "</b></p>" +
+          (qz.msg
+            ? '<p style="margin:0 0 8px" role="status">' + qz.msg + "</p>"
+            : "") +
+          '<p class="num" style="margin:0 0 10px;font-size:26px;' +
+          'font-weight:800">' + qz.cur.q + "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+          qz.cur.opts.map(function (o) {
+            return '<button class="outline-cyan-btn num" type="button" ' +
+              'data-tbl-opt="' + o + '">' + o + "</button>";
+          }).join("") +
+          '<button class="outline-cyan-btn" type="button" ' +
+          'data-tbl-quiz-stop="1">' +
+          erST("बंद करो", "Stop") + "</button></div></div>";
+      }
+      function erTablesHtml() {
+        var st = erTblState();
+        var tabs = ER_TBL_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-tbl-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        return '<section class="tb-card" id="er-tables-card" data-home-extra aria-label="' +
+          erST("याद करने वाली तालिकाएँ", "Tables to Memorise") + '">' +
+          "<h2>🧮 " + erST("याद करने वाली तालिकाएँ", "Tables to Memorise") +
+          "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("रोज़ 2 मिनट देखो, फिर छिपाकर अभ्यास करो — गणना तेज़ होगी।",
+               "Glance for 2 minutes daily, then practise from memory — calculation gets faster.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">' +
+          tabs + "</div>" +
+          '<div id="er-tables-body">' + erTablesBodyHtml(st.tab) + "</div>" +
+          '<div id="er-tables-quiz" style="margin-top:14px">' +
+          erTablesQuizHtml() + "</div></section>";
+      }
+      function erTablesRefresh() {
+        var card = document.getElementById("er-tables-card");
+        if (card) card.outerHTML = erTablesHtml();
+      }
+      function erTablesQuizStart() {
+        var st = erTblState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erTblQuizMake(st.tab) };
+        erTablesRefresh();
+      }
+      function erTablesQuizAnswer(val) {
+        var st = erTblState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        if (val === qz.cur.ans) {
+          qz.score++; qz.streak++;
+          qz.msg = erST("✅ सही!", "✅ Correct!");
+          if (qz.streak > erTblBest()) {
+            try {
+              localStorage.setItem("erTablesBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.msg = erST("❌ सही उत्तर था ", "❌ Correct answer was ") +
+            '<b class="num">' + qz.cur.ans + "</b>";
+          qz.streak = 0;
+        }
+        qz.cur = erTblQuizMake(st.tab);
+        erTablesRefresh();
+      }
+      function erTablesQuizStop() {
+        erTblState().quiz = null;
+        erTablesRefresh();
+      }
+
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
