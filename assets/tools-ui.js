@@ -9,6 +9,7 @@
       /* My Progress (11 Dec 2026): सारे अपने attempts जोड़कर
          Accuracy, score trend, कमज़ोर/मज़बूत क्षेत्र और अगला कदम।
          सिर्फ़ अपना डेटा — दूसरों का कोई आँकड़ा नहीं। */
+      function _T(h, e) { return window.erUiLangPref === "en" ? e : h; }
       var ER_DASHBOARD = 1;
       var erDashRange = 0; /* 0 = सभी समय, 30 / 7 = दिन */
       function dashAttempts() {
@@ -3721,7 +3722,7 @@
               '<p class="attempted-meta"><span><b class="num">' + totalQ + '</b> Questions</span><span class="sep">|</span>' +
               '<span><b class="num">' + r.max + '</b> Marks</span><span class="sep">|</span>' +
               '<span><b class="num">' + mins + '</b> Mins</span><span class="sep">|</span>' +
-              '<span>' + (r.mode === "exam" ? "एग्ज़ाम मोड" : (r.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "प्रैक्टिस मोड")) + '</span></p>' +
+              '<span>' + (r.mode === "exam" ? _T("एग्ज़ाम मोड", "Exam Mode") : (r.mode === "hall" ? _T("एग्ज़ाम हॉल मोड", "Exam Hall Mode") : _T("प्रैक्टिस मोड", "Practice Mode"))) + '</span></p>' +
               (dateStr ? '<p class="attempted-date">Attempted on ' + dateStr + ' · Attempt <span class="num">' + (r.attemptNo || 1) + '</span></p>' : '') +
               '</div></div>' +
             '<div class="attempted-score">' +
@@ -3818,18 +3819,18 @@
           return sectionalRow(sec.name, sectionStats(t, r, sec), false, _aWorst && _aWorst.sec.name === sec.name);
         }).join("") + sectionalRow("Total", null, true);
         var worstSectionLineHtml = (_aWorst && _secs.length > 1)
-          ? '<p class="worst-line">सबसे ज़्यादा गलती: <b>' + esc(_aWorst.sec.name) + '</b> — <span class="num">' + _aWorst.st.wrong + '</span> गलत · एक्यूरेसी <span class="num">' + _aWorst.st.acc + '%</span></p>' + bmWorstSectionBtnHtml(t, _aWorst) : '';
+          ? '<p class="worst-line">' + _T('सबसे ज़्यादा गलती: ', 'Most mistakes: ') + '<b>' + esc(_aWorst.sec.name) + '</b> — <span class="num">' + _aWorst.st.wrong + '</span> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + _aWorst.st.acc + '%</span></p>' + bmWorstSectionBtnHtml(t, _aWorst) : '';
         var maxTimeLine = maxTimeLineHtml(t, r);
         var weakChaptersHtml = "";
         if (t.theme === "yct") {
           var weak = yctWeakChapters();
-          weakChaptersHtml = '<section class="tb-card yct-weak"><h3>कमज़ोर अध्याय (Weak Chapters)</h3>' +
+          weakChaptersHtml = '<section class="tb-card yct-weak"><h3>' + _T('कमज़ोर अध्याय (Weak Chapters)', 'Weak Chapters') + '</h3>' +
             (weak.length
-              ? weak.map(function (w) { return '<div class="yct-weak-row"><span>' + esc(w.label) + '</span><span><span class="num">' + w.attempted + '</span> सवाल · <b class="num">' + w.acc + '%</b></span></div>' + bmWorstChapterBtnHtml(w); }).join("") +
-                '<p class="yct-note">सिर्फ़ आपके attempts से।</p>'
+              ? weak.map(function (w) { return '<div class="yct-weak-row"><span>' + esc(w.label) + '</span><span><span class="num">' + w.attempted + '</span> ' + _T('सवाल', 'questions') + ' · <b class="num">' + w.acc + '%</b></span></div>' + bmWorstChapterBtnHtml(w); }).join("") +
+                '<p class="yct-note">' + _T('सिर्फ़ आपके attempts से।', 'From your attempts only.') + '</p>'
               : (yctHasAttempts()
-                ? '<p class="yct-note">कमज़ोर अध्याय के लिए किसी अध्याय में 10 सवाल पूरे करो।</p>'
-                : '<p class="yct-note">अभी कोई attempt नहीं।</p>')) +
+                ? '<p class="yct-note">' + _T('कमज़ोर अध्याय के लिए किसी अध्याय में 10 सवाल पूरे करो।', 'Complete 10 questions in a chapter to see weak chapters.') + '</p>'
+                : '<p class="yct-note">' + _T('अभी कोई attempt नहीं।', 'No attempt yet.') + '</p>')) +
             '</section>';
         }
         var chapterSummaryHtml = "";
@@ -3843,7 +3844,7 @@
             var _chRows = _sub.chapters.map(function (b) {
               var isCur = b.key === _ch.chapter;
               var isWorst = _sub.worst && _sub.worst.key === b.key;
-              return '<tr' + (isWorst ? ' class="worst-row"' : '') + '><td data-label="Chapter">' + esc(b.label) + (isCur ? ' · <b>यह अध्याय</b>' : '') + '</td>' +
+              return '<tr' + (isWorst ? ' class="worst-row"' : '') + '><td data-label="Chapter">' + esc(b.label) + (isCur ? ' · <b>' + _T('यह अध्याय', 'This chapter') + '</b>' : '') + '</td>' +
                 '<td data-label="Questions" class="num">' + erFmt(b.questions) + '</td>' +
                 '<td data-label="Attempted" class="num">' + b.attempted + '</td>' +
                 '<td data-label="Correct" class="num">' + b.correct + '</td>' +
@@ -3851,14 +3852,14 @@
                 '<td data-label="Accuracy" class="num">' + (b.acc == null ? '—' : b.acc + '%') + '</td></tr>';
             }).join("");
             var _worstChLine = _sub.worst
-              ? '<p class="worst-line">सबसे ज़्यादा गलती: <b>' + esc(_sub.worst.label) + '</b> — <span class="num">' + _sub.worst.wrong + '</span> गलत · एक्यूरेसी <span class="num">' + (_sub.worst.acc == null ? '—' : _sub.worst.acc + '%') + '</span></p>' + bmWorstChapterBtnHtml(_sub.worst) : '';
-            chapterSummaryHtml = '<section class="tb-card yct-weak"><h3>इस अध्याय का सार (Chapter Summary)</h3>' +
-              '<div class="yct-weak-row"><span>' + esc(_cs.label || _ch.subject) + '</span><span><span class="num">' + _cs.tests + '</span> टेस्ट · <span class="num">' + erFmt(_cs.questions) + '</span> सवाल</span></div>' +
+              ? '<p class="worst-line">' + _T('सबसे ज़्यादा गलती: ', 'Most mistakes: ') + '<b>' + esc(_sub.worst.label) + '</b> — <span class="num">' + _sub.worst.wrong + '</span> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + (_sub.worst.acc == null ? '—' : _sub.worst.acc + '%') + '</span></p>' + bmWorstChapterBtnHtml(_sub.worst) : '';
+            chapterSummaryHtml = '<section class="tb-card yct-weak"><h3>' + _T('इस अध्याय का सार (Chapter Summary)', 'Chapter Summary') + '</h3>' +
+              '<div class="yct-weak-row"><span>' + esc(_cs.label || _ch.subject) + '</span><span><span class="num">' + _cs.tests + '</span> ' + _T('टेस्ट', 'tests') + ' · <span class="num">' + erFmt(_cs.questions) + '</span> ' + _T('सवाल', 'questions') + '</span></div>' +
               (_cs.attempted
-                ? '<div class="yct-weak-row"><span>तुम्हारी एक्यूरेसी (इस अध्याय में)</span><span><span class="num">' + _cs.correct + '/' + _cs.attempted + '</span> सही · <b class="num">' + _cs.acc + '%</b></span></div>' +
+                ? '<div class="yct-weak-row"><span>' + _T('तुम्हारी एक्यूरेसी (इस अध्याय में)', 'Your accuracy (in this chapter)') + '</span><span><span class="num">' + _cs.correct + '/' + _cs.attempted + '</span> ' + _T('सही', 'correct') + ' · <b class="num">' + _cs.acc + '%</b></span></div>' +
                   '<p class="yct-note">सिर्फ़ आपके attempts से।</p>'
-                : '<p class="yct-note">इस अध्याय में अभी कोई attempt नहीं।</p>') +
-              '<h3 style="margin-top:14px;">अध्याय-वार: किस अध्याय से कितना आया</h3>' +
+                : '<p class="yct-note">' + _T('इस अध्याय में अभी कोई attempt नहीं।', 'No attempt in this chapter yet.') + '</p>') +
+              '<h3 style="margin-top:14px;">' + _T('अध्याय-वार: किस अध्याय से कितना आया', 'Chapter-wise: how much came from each chapter') + '</h3>' +
               '<table class="tb-table resp-table"><thead><tr><th>Chapter</th><th>Questions</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Accuracy</th></tr></thead><tbody>' + _chRows + '</tbody></table>' +
               _worstChLine +
               '</section>';
@@ -3872,7 +3873,7 @@
             '<div class="ah-main">' +
               (catIconOf(r.testId) ? '<span class="series-head-ic" aria-hidden="true">' + catIconOf(r.testId) + '</span>' : '') +
               '<div><h1>' + esc(r.name) + '</h1>' +
-              '<p class="attempt-meta">Attempt <span class="num">' + (r.attemptNo || 1) + '</span>' + (dateStr ? ', Attempted on ' + dateStr : '') + ' · ' + (r.mode === "exam" ? "एग्ज़ाम मोड" : (r.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "प्रैक्टिस मोड")) + '</p></div>' +
+              '<p class="attempt-meta">Attempt <span class="num">' + (r.attemptNo || 1) + '</span>' + (dateStr ? ', Attempted on ' + dateStr : '') + ' · ' + (r.mode === "exam" ? _T("एग्ज़ाम मोड", "Exam Mode") : (r.mode === "hall" ? _T("एग्ज़ाम हॉल मोड", "Exam Hall Mode") : _T("प्रैक्टिस मोड", "Practice Mode"))) + '</p></div>' +
             '</div>' +
             '<div class="ah-right">' +
               '<span class="rate-wrap on-light"><span class="rate-label">Rate the Test</span>' + starsHtml(r.rating || 0) + '</span>' +
@@ -3897,7 +3898,7 @@
                 statRow(TB_ICONS.list, "#eef2ff", "#42526a", "Attempted", m.attempted + " / " + m.effQ, "") +
                 statRow(TB_ICONS.tick, "#e2f4e9", "#12a150", "Correct", r.correct, "c-green") +
                 statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", "Incorrect", r.wrong, "c-red") +
-                (_negLost > 0 ? statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", "नेगेटिव से कटे अंक", "−" + _negLost, "c-red") : '') +
+                (_negLost > 0 ? statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", _T("नेगेटिव से कटे अंक", "Marks lost to negative marking"), "−" + _negLost, "c-red") : '') +
               '</div>' +
             '</div>' +
           '</section>' +
@@ -3956,7 +3957,7 @@
             '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">' +
               '<button class="cyan-btn" id="btn-solutions2" type="button">Solutions</button>' +
               '<button class="outline-cyan-btn" id="btn-retry" type="button">Reattempt</button>' +
-              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">🖨️ रिज़ल्ट प्रिंट करें</button>' +
+              (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">' + _T('🖨️ रिज़ल्ट प्रिंट करें', '🖨️ Print Result') + '</button>' +
               '<button class="outline-cyan-btn" id="btn-attempted" type="button">Attempted Tests</button>' +
             '</div>' +
           '</section>' +

@@ -4,6 +4,7 @@
    se aata hai. Ab ye file un dono se pehle lazy load hoti hai
    (erLoadPlayerShared), pehla page halka rehta hai.
    Naya test/tools helper yahan jodo; home/shell ka code app.js mein. */
+      function _T(h, e) { return window.erUiLangPref === "en" ? e : h; }
       function saveLastResult(r) {
         try { sessionStorage.setItem(LAST_RESULT_KEY, JSON.stringify({ testId: r.testId, attemptedAt: r.attemptedAt })); } catch (e) {}
       }
@@ -161,7 +162,7 @@
       function maxTimeLineHtml(t, r) {
         var m = maxSectionTime(t, r);
         if (!m) return "";
-        return '<p class="worst-line">सबसे ज़्यादा समय: <b>' + esc(m.sec.name) + '</b> — <span class="num">' + fmtClock(m.time) + '</span> · कुल समय का <span class="num">' + Math.round(m.time / m.total * 100) + '%</span></p>';
+        return '<p class="worst-line">' + _T('सबसे ज़्यादा समय: ', 'Most time: ') + '<b>' + esc(m.sec.name) + '</b> — <span class="num">' + fmtClock(m.time) + '</span> · ' + _T('कुल समय का ', 'of total time ') + '<span class="num">' + Math.round(m.time / m.total * 100) + '%</span></p>';
       }
       function slowestHtml(t, r) {
         if (!Array.isArray(r.qTimes)) return "";
@@ -175,14 +176,14 @@
         var top = rows.slice(0, 5);
         var trs = top.map(function (x) {
           var ans = r.answers ? r.answers[x.i] : -1;
-          var st = ans == null || ans < 0 ? "छूटा" : (ans === x.q.a ? "सही" : "गलत");
-          return '<tr><td data-label="सवाल" class="num">Q.' + (x.i + 1) + '</td>' +
-            '<td data-label="समय" class="num">' + fmtTime(x.tm) + '</td>' +
-            '<td data-label="नतीजा"><span class="slow-st">' + st + '</span></td></tr>';
+          var st = ans == null || ans < 0 ? _T("छूटा", "Skipped") : (ans === x.q.a ? _T("सही", "Correct") : _T("गलत", "Wrong"));
+          return '<tr><td data-label="' + _T("सवाल", "Question") + '" class="num">Q.' + (x.i + 1) + '</td>' +
+            '<td data-label="' + _T("समय", "Time") + '" class="num">' + fmtTime(x.tm) + '</td>' +
+            '<td data-label="' + _T("नतीजा", "Result") + '"><span class="slow-st">' + st + '</span></td></tr>';
         }).join("");
-        return '<section class="tb-card"><h2>सबसे धीमे 5 सवाल</h2>' +
-          '<p class="card-sub">सबसे ज़्यादा समय वाले सवाल।</p>' +
-          '<table class="tb-table resp-table slowest-table"><thead><tr><th>सवाल</th><th>समय</th><th>नतीजा</th></tr></thead><tbody>' + trs + '</tbody></table></section>';
+        return '<section class="tb-card"><h2>' + _T('सबसे धीमे 5 सवाल', 'Slowest 5 Questions') + '</h2>' +
+          '<p class="card-sub">' + _T('सबसे ज़्यादा समय वाले सवाल।', 'Questions that took the most time.') + '</p>' +
+          '<table class="tb-table resp-table slowest-table"><thead><tr><th>' + _T('सवाल', 'Question') + '</th><th>' + _T('समय', 'Time') + '</th><th>' + _T('नतीजा', 'Result') + '</th></tr></thead><tbody>' + trs + '</tbody></table></section>';
       }
       function sectionTimeHtml(t, r) {
         var secs = getSections(t);
@@ -195,14 +196,14 @@
           var pct = Math.round(x.st.time / total * 100);
           var avgTxt = x.st.attempted > 0 ? fmtTime(Math.round(x.st.time / x.st.attempted)) : "—";
           return '<tr' + (m && x.sec.name === m.sec.name ? ' class="worst-row"' : '') + '><td data-label="Section">' + esc(x.sec.name) + '</td>' +
-            '<td data-label="समय" class="num">' + fmtClock(x.st.time) + '</td>' +
-            '<td data-label="कुल समय का %" class="num">' + pct + '%</td>' +
-            '<td data-label="प्रति सवाल" class="num">' + avgTxt + '</td></tr>';
+            '<td data-label="' + _T("समय", "Time") + '" class="num">' + fmtClock(x.st.time) + '</td>' +
+            '<td data-label="' + _T("कुल समय का %", "% of total time") + '" class="num">' + pct + '%</td>' +
+            '<td data-label="' + _T("प्रति सवाल", "Per question") + '" class="num">' + avgTxt + '</td></tr>';
         }).join("");
-        return '<section class="tb-card"><h2>सेक्शन-वार समय</h2>' +
-          '<table class="tb-table resp-table"><thead><tr><th>Section</th><th>समय</th><th>कुल समय का %</th><th>प्रति सवाल</th></tr></thead><tbody>' + trs + '</tbody></table>' +
+        return '<section class="tb-card"><h2>' + _T('सेक्शन-वार समय', 'Section-wise Time') + '</h2>' +
+          '<table class="tb-table resp-table"><thead><tr><th>Section</th><th>' + _T('समय', 'Time') + '</th><th>' + _T('कुल समय का %', '% of total time') + '</th><th>' + _T('प्रति सवाल', 'Per question') + '</th></tr></thead><tbody>' + trs + '</tbody></table>' +
           maxTimeLineHtml(t, r) +
-          '<p class="yct-note">सवाल पर लगा समय।</p></section>';
+          '<p class="yct-note">' + _T('सवाल पर लगा समय।', 'Time spent on questions.') + '</p></section>';
       }
       function yctWeakChapters() {
         var latest = {};
@@ -315,13 +316,13 @@
       function skippedRetryBtnHtml(r, t) {
         var rt = skippedRetryTest(r, t);
         if (!rt) return "";
-        return '<button class="outline-cyan-btn" id="btn-skipped-retry" type="button">छूटे सवाल फिर से <span class="num">(' + rt.questions.length + ')</span></button>';
+        return '<button class="outline-cyan-btn" id="btn-skipped-retry" type="button">' + _T('छूटे सवाल फिर से', 'Skipped Questions Again') + ' <span class="num">(' + rt.questions.length + ')</span></button>';
       }
       function bmResultBtnHtml(t) {
         var pid = (t && t.__srcId) || (t && t.id) || "";
         var n = pid ? ((bmLoad()[pid] || []).length) : 0;
         if (!n) return "";
-        return '<button class="outline-cyan-btn" id="btn-bm-retry" type="button">' + TB_ICONS.bookmark + ' बुकमार्क वाले सवाल फिर से <span class="num">(' + n + ')</span></button>';
+        return '<button class="outline-cyan-btn" id="btn-bm-retry" type="button">' + TB_ICONS.bookmark + ' ' + _T('बुकमार्क वाले सवाल फिर से', 'Bookmarked Questions Again') + ' <span class="num">(' + n + ')</span></button>';
       }
       function nightToggle() { nightApply(nightSet(!nightGet())); }
       function erSpeakRateSet(r) {
@@ -368,7 +369,7 @@
       function mistResultNoteHtml(r) {
         if (!r || !(r.wrong > 0)) return "";
         var c = mistCounts();
-        return '<p class="card-sub" style="flex-basis:100%;margin-top:4px;">📓 इस टेस्ट के गलत सवाल तुम्हारी <b>गलती नोटबुक</b> में सहेज लिए गए (कुल <span class="num">' + c.total + '</span>)।</p>';
+        return '<p class="card-sub" style="flex-basis:100%;margin-top:4px;">📓 ' + _T('इस टेस्ट के गलत सवाल तुम्हारी <b>गलती नोटबुक</b> में सहेज लिए गए (कुल ', 'Wrong questions of this test are saved in your <b>Mistake Notebook</b> (total ') + '<span class="num">' + c.total + '</span>' + _T(')।', ').') + '</p>';
       }
       function bmWorstSectionBtnHtml(t, worst) {
         if (!worst) return "";

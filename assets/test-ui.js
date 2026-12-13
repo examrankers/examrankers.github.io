@@ -1059,9 +1059,9 @@
               '<td data-label="Score" class="num">' + st.score + ' / ' + Math.round(st.q * t.marksEach * 100) / 100 + '</td>' +
               '<td data-label="Accuracy" class="num">' + st.acc + '%</td></tr>';
           }).join("");
-          resultSectionHtml = '<section class="tb-card"><h2>सेक्शन-वार स्कोर</h2>' +
+          resultSectionHtml = '<section class="tb-card"><h2>' + _T('सेक्शन-वार स्कोर', 'Section-wise Score') + '</h2>' +
             '<table class="tb-table resp-table"><thead><tr><th>Section</th><th>Questions</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Score</th><th>Accuracy</th></tr></thead><tbody>' + _rRows + '</tbody></table>' +
-            (_rWorst ? '<p class="worst-line">सबसे ज़्यादा गलती: <b>' + esc(_rWorst.sec.name) + '</b> — <span class="num">' + _rWorst.st.wrong + '</span> गलत · एक्यूरेसी <span class="num">' + _rWorst.st.acc + '%</span></p>' + bmWorstSectionBtnHtml(t, _rWorst) : '') +
+            (_rWorst ? '<p class="worst-line">' + _T('सबसे ज़्यादा गलती: ', 'Most mistakes: ') + '<b>' + esc(_rWorst.sec.name) + '</b> — <span class="num">' + _rWorst.st.wrong + '</span> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + _rWorst.st.acc + '%</span></p>' + bmWorstSectionBtnHtml(t, _rWorst) : '') +
             '</section>';
         }
         if (!resultSectionHtml) resultSectionHtml = origSectionTableHtml(t, r);
@@ -1076,9 +1076,9 @@
             var _rSub = yctSubjectChapterStats(_rch.kind);
             var _rWorstCh = _rSub.worst;
             if (!_rWorstCh && _rst.wrong > 0) _rWorstCh = { key: _rch.chapter, label: yctChapterLabel({ c: { name: t.name } }), wrong: _rst.wrong, acc: _rst.acc };
-            resultChapterHtml = '<section class="tb-card yct-weak"><h3>अध्याय-वार स्कोर</h3>' +
-              '<div class="yct-weak-row"><span>' + esc(yctChapterLabel({ c: { name: t.name } })) + '</span><span><span class="num">' + _rst.attempted + '/' + _rst.q + '</span> attempt · सही <span class="num">' + _rst.correct + '</span> · <b class="num">' + _rst.wrong + '</b> गलत · एक्यूरेसी <span class="num">' + _rst.acc + '%</span></span></div>' +
-              (_rWorstCh ? '<p class="worst-line">इस विषय में अब तक सबसे ज़्यादा गलती: <b>' + esc(_rWorstCh.label) + '</b> — <span class="num">' + _rWorstCh.wrong + '</span> गलत · एक्यूरेसी <span class="num">' + (_rWorstCh.acc == null ? '—' : _rWorstCh.acc + '%') + '</span></p>' + bmWorstChapterBtnHtml(_rWorstCh) : '<p class="yct-note">अभी कोई attempt नहीं।</p>') +
+            resultChapterHtml = '<section class="tb-card yct-weak"><h3>' + _T('अध्याय-वार स्कोर', 'Chapter-wise Score') + '</h3>' +
+              '<div class="yct-weak-row"><span>' + esc(yctChapterLabel({ c: { name: t.name } })) + '</span><span><span class="num">' + _rst.attempted + '/' + _rst.q + '</span> attempt · ' + _T('सही', 'correct') + ' <span class="num">' + _rst.correct + '</span> · <b class="num">' + _rst.wrong + '</b> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + _rst.acc + '%</span></span></div>' +
+              (_rWorstCh ? '<p class="worst-line">' + _T('इस विषय में अब तक सबसे ज़्यादा गलती: ', 'Most mistakes so far in this subject: ') + '<b>' + esc(_rWorstCh.label) + '</b> — <span class="num">' + _rWorstCh.wrong + '</span> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + (_rWorstCh.acc == null ? '—' : _rWorstCh.acc + '%') + '</span></p>' + bmWorstChapterBtnHtml(_rWorstCh) : '<p class="yct-note">' + _T('अभी कोई attempt नहीं।', 'No attempt yet.') + '</p>') +
               '</section>';
           }
         }
@@ -1089,8 +1089,8 @@
           '<section class="tb-card thanks-card">' +
             '<h1>Thank You!</h1>' +
             
-            (r.auto ? '<p class="card-sub" style="color:var(--bad);margin-top:6px;">समय समाप्त — टेस्ट अपने-आप सबमिट हो गया।</p>' : '') +
-            '<p class="card-sub" style="margin-top:6px;">' + esc(r.name) + ' · ' + (r.mode === "exam" ? "एग्ज़ाम मोड" : (r.mode === "hall" ? "एग्ज़ाम हॉल मोड" : "प्रैक्टिस मोड")) + ' · Attempt <span class="num">' + (r.attemptNo || 1) + '</span></p>' +
+            (r.auto ? '<p class="card-sub" style="color:var(--bad);margin-top:6px;">' + _T('समय समाप्त — टेस्ट अपने-आप सबमिट हो गया।', 'Time over — the test was submitted automatically.') + '</p>' : '') +
+            '<p class="card-sub" style="margin-top:6px;">' + esc(r.name) + ' · ' + (r.mode === "exam" ? _T("एग्ज़ाम मोड", "Exam Mode") : (r.mode === "hall" ? _T("एग्ज़ाम हॉल मोड", "Exam Hall Mode") : _T("प्रैक्टिस मोड", "Practice Mode"))) + ' · Attempt <span class="num">' + (r.attemptNo || 1) + '</span></p>' +
             '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">' +
               '<button class="cyan-btn" id="btn-analysis" type="button">Analysis</button>' +
               '<button class="outline-cyan-btn" id="btn-solutions" type="button">Solutions</button>' +
@@ -1106,14 +1106,14 @@
               '<div class="report-tile"><span class="big num c-red">' + r.score + '</span><span class="lbl">Score</span><span class="sub2">Out of <span class="num">' + r.max + '</span></span></div>' +
               '<div class="report-tile"><span class="big num c-cyan">' + m.attempted + '</span><span class="lbl">Attempts</span><span class="sub2">Out of <span class="num">' + m.effQ + '</span> questions</span></div>' +
               '<div class="report-tile"><span class="big num c-green">' + speedTxt + '</span><span class="lbl">Speed</span><span class="sub2">Questions / min</span></div>' +
-              '<div class="report-tile"><span class="big num c-red">' + r.accuracy + '%</span><span class="lbl">Accuracy</span><span class="sub2">सही / attempted</span></div>' +
+              '<div class="report-tile"><span class="big num c-red">' + r.accuracy + '%</span><span class="lbl">Accuracy</span><span class="sub2">' + _T('सही / attempted', 'correct / attempted') + '</span></div>' +
             '</div>' +
             '<div class="bar-rows">' +
               barRow("Correct", r.correct, "#12a150") +
               barRow("Incorrect", r.wrong, "#e23b3b") +
               barRow("Skipped", r.skipped, "#94a3b8") +
             '</div>' +
-            (_negLost > 0 ? '<p class="neg-line">सही जवाब से <b class="num">+' + _gross + '</b> अंक मिले, नेगेटिव मार्किंग से <b class="num">−' + _negLost + '</b> अंक कटे (<span class="num">' + r.wrong + '</span> गलत जवाब)</p>' : '') +
+            (_negLost > 0 ? '<p class="neg-line">' + _T('सही जवाब से ', 'Correct answers gave ') + '<b class="num">+' + _gross + '</b> ' + _T('अंक मिले, नेगेटिव मार्किंग से ', 'marks, negative marking deducted ') + '<b class="num">−' + _negLost + '</b> ' + _T('अंक कटे (', 'marks (') + '<span class="num">' + r.wrong + '</span> ' + _T('गलत जवाब', 'wrong answers') + ')</p>' : '') +
           '</section>' +
 
           prevAttemptHtml(r) +
