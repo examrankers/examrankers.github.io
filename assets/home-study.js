@@ -9984,6 +9984,149 @@
         erAavartState().quiz = null;
         erAavartRefresh();
       }
+      /* Sansad kendra (14 Dec 2026):
+         site par "loksabha" aur
+         "rajyasabha" shabd ek bhi
+         baar nahi the, jabki SSC/
+         Railway GS mein sadan ki
+         sankhya, karyakaal, dhan
+         vidheyak aur sanyukt baithak
+         seedhe poochhe jate hain
+         (research: kai sources;
+         550/543, 250/245, 14 din,
+         anuchhed 108/110) — 60
+         tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak,
+         best erSansadBest mein).
+         Kisi site se copy nahi.
+         English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_SANSAD_TABS = [["loksabha", "लोकसभा", "Lok Sabha"], ["rajyasabha", "राज्यसभा", "Rajya Sabha"], ["satra", "सत्र व प्रक्रिया", "Sessions & Procedure"], ["vidheyak", "विधेयक व नियम", "Bills & Rules"]];
+      var ER_SANSAD = {"loksabha": [["लोकसभा की अधिकतम सदस्य संख्या कितनी है", "Maximum strength of the Lok Sabha", "550 सदस्य", "550 members"], ["राज्यों से लोकसभा में अधिकतम कितने सदस्य", "Maximum Lok Sabha members from states", "530 सदस्य", "530 members"], ["केंद्र शासित प्रदेशों से अधिकतम कितने सदस्य", "Maximum members from Union Territories", "20 सदस्य", "20 members"], ["वर्तमान में लोकसभा के निर्वाचित सदस्य कितने हैं", "Elected Lok Sabha members at present", "543 सदस्य", "543 members"], ["लोकसभा का सामान्य कार्यकाल कितना है", "Normal term of the Lok Sabha", "5 वर्ष", "5 years"], ["लोकसभा सदस्य बनने की न्यूनतम आयु कितनी है", "Minimum age for a Lok Sabha member", "25 वर्ष", "25 years"], ["लोकसभा की अध्यक्षता कौन करता है", "Who presides over the Lok Sabha", "अध्यक्ष (Speaker)", "The Speaker"], ["लोकसभा के सदस्य कैसे चुने जाते हैं", "How are Lok Sabha members chosen", "जनता द्वारा प्रत्यक्ष चुनाव से", "Direct election by voters"], ["आंग्ल-भारतीय मनोनयन किस संशोधन से समाप्त हुआ", "Anglo-Indian nomination ended by which amendment", "104वें संविधान संशोधन (2019) से", "104th Amendment (2019)"], ["लोकसभा को समय से पहले कौन भंग कर सकता है", "Who can dissolve the Lok Sabha early", "राष्ट्रपति", "The President"], ["अविश्वास प्रस्ताव किस सदन में लाया जाता है", "No-confidence motion is moved in which House", "केवल लोकसभा में", "Only in the Lok Sabha"], ["राष्ट्रीय आपातकाल में लोकसभा का कार्यकाल एक बार में कितना बढ़ सकता है", "Lok Sabha term extension at a time in national emergency", "1 वर्ष", "1 year"], ["पहली लोकसभा कब गठित हुई", "First Lok Sabha was constituted in", "1952 में", "1952"], ["लोकसभा अध्यक्ष का चुनाव कौन करता है", "Who elects the Lok Sabha Speaker", "लोकसभा सदस्य अपने बीच से", "Lok Sabha members from among themselves"], ["लोकसभा में सबसे अधिक सीटें किस राज्य की हैं", "State with most Lok Sabha seats", "उत्तर प्रदेश (80 सीटें)", "Uttar Pradesh (80 seats)"]], "rajyasabha": [["राज्यसभा की अधिकतम सदस्य संख्या कितनी है", "Maximum strength of the Rajya Sabha", "250 सदस्य", "250 members"], ["राज्यसभा में निर्वाचित सदस्य अधिकतम कितने हैं", "Maximum elected Rajya Sabha members", "238 सदस्य", "238 members"], ["राज्यसभा में राष्ट्रपति कितने सदस्य मनोनीत करते हैं", "Members nominated by the President to Rajya Sabha", "12 सदस्य", "12 members"], ["वर्तमान में राज्यसभा की कुल सदस्य संख्या कितनी है", "Present total strength of the Rajya Sabha", "245 सदस्य (233 + 12)", "245 members (233 + 12)"], ["राज्यसभा सदस्य का कार्यकाल कितना होता है", "Term of a Rajya Sabha member", "6 वर्ष", "6 years"], ["राज्यसभा के कितने सदस्य हर दो वर्ष में सेवानिवृत्त होते हैं", "Rajya Sabha members retiring every two years", "एक-तिहाई सदस्य", "One-third of members"], ["राज्यसभा सदस्य बनने की न्यूनतम आयु कितनी है", "Minimum age for a Rajya Sabha member", "30 वर्ष", "30 years"], ["राज्यसभा के पदेन सभापति कौन होते हैं", "Ex-officio Chairman of the Rajya Sabha", "उपराष्ट्रपति", "The Vice-President"], ["राज्यसभा की प्रकृति कैसी है", "Nature of the Rajya Sabha", "स्थायी सदन, कभी भंग नहीं होती", "Permanent House, never dissolved"], ["राज्यसभा के निर्वाचित सदस्य कौन चुनते हैं", "Who elects Rajya Sabha members", "राज्यों के निर्वाचित विधायक", "Elected MLAs of states"], ["मनोनीत सदस्य किन क्षेत्रों से लिए जाते हैं", "Nominated members come from which fields", "साहित्य, विज्ञान, कला व समाज सेवा", "Literature, science, art and social service"], ["राज्यसभा में सबसे अधिक सीटें किस राज्य की हैं", "State with most Rajya Sabha seats", "उत्तर प्रदेश (31 सीटें)", "Uttar Pradesh (31 seats)"], ["राज्यसभा के उपसभापति का चुनाव कौन करता है", "Who elects the Rajya Sabha Deputy Chairman", "राज्यसभा सदस्य अपने बीच से", "Rajya Sabha members from among themselves"], ["राज्यसभा की संरचना किस अनुच्छेद में है", "Rajya Sabha composition is in which Article", "अनुच्छेद 80", "Article 80"], ["अखिल भारतीय सेवा बनाने का विशेष अधिकार राज्यसभा को किस अनुच्छेद से है", "Rajya Sabha special power for All India Services is under", "अनुच्छेद 312", "Article 312"]], "satra": [["संसद के एक वर्ष में सामान्यतः कितने सत्र होते हैं", "Sessions of Parliament in a year, normally", "3 सत्र (बजट, मानसून, शीतकालीन)", "3 sessions (Budget, Monsoon, Winter)"], ["संसद का सबसे लंबा सत्र कौन सा है", "Longest session of Parliament", "बजट सत्र", "Budget session"], ["दो सत्रों के बीच अधिकतम अंतराल कितना हो सकता है", "Maximum gap between two sessions", "6 महीने", "6 months"], ["सदन की कार्यवाही के लिए गणपूर्ति (कोरम) कितनी है", "Quorum needed to conduct House business", "कुल सदस्य संख्या का दसवाँ भाग", "One-tenth of total members"], ["प्रश्नकाल कब होता है", "When is Question Hour held", "बैठक के पहले घंटे में", "First hour of the sitting"], ["शून्यकाल सामान्यतः कब शुरू होता है", "Zero Hour normally begins at", "दोपहर 12 बजे, प्रश्नकाल के बाद", "12 noon, after Question Hour"], ["संसद का सत्र कौन बुलाता है", "Who summons a session of Parliament", "राष्ट्रपति (अनुच्छेद 85)", "The President (Article 85)"], ["सत्रावसान (प्रोरोगेशन) कौन करता है", "Who prorogues a session", "राष्ट्रपति द्वारा सत्रावसान होता है", "Prorogation is by the President"], ["बैठक का स्थगन कौन करता है", "Who adjourns a sitting", "पीठासीन अधिकारी", "The presiding officer"], ["राष्ट्रपति का अभिभाषण कब होता है", "President's Address is delivered when", "वर्ष के पहले सत्र व आम चुनाव के बाद", "First session of the year and after general elections"], ["संयुक्त बैठक का प्रावधान किस अनुच्छेद में है", "Joint sitting provision is in which Article", "अनुच्छेद 108", "Article 108"], ["संयुक्त बैठक की अध्यक्षता कौन करता है", "Who presides over a joint sitting", "लोकसभा अध्यक्ष", "Lok Sabha Speaker"], ["संयुक्त बैठक अब तक कितनी बार हुई है", "Joint sittings held so far", "केवल 3 बार (1961, 1978, 2002)", "Only 3 times (1961, 1978, 2002)"], ["स्थगन प्रस्ताव किस सदन में लाया जा सकता है", "Adjournment motion can be moved in", "केवल लोकसभा (स्थगन प्रस्ताव)", "Only the Lok Sabha (adjournment motion)"], ["संसद किससे मिलकर बनती है", "Parliament consists of", "राष्ट्रपति, लोकसभा व राज्यसभा (अनुच्छेद 79)", "President, Lok Sabha and Rajya Sabha (Article 79)"]], "vidheyak": [["धन विधेयक की परिभाषा किस अनुच्छेद में है", "Money Bill is defined in which Article", "अनुच्छेद 110", "Article 110"], ["धन विधेयक कहाँ पेश किया जा सकता है", "Money Bill can be introduced in", "केवल लोकसभा में पेश होता है", "Introduced only in the Lok Sabha"], ["राज्यसभा धन विधेयक कितने दिन में लौटाए", "Rajya Sabha must return a Money Bill within", "14 दिन के भीतर", "Within 14 days"], ["धन विधेयक होने का प्रमाण कौन देता है", "Who certifies a Money Bill", "लोकसभा अध्यक्ष प्रमाणित करते हैं", "Certified by the Lok Sabha Speaker"], ["साधारण विधेयक कहाँ पेश हो सकता है", "Ordinary Bill can be introduced in", "किसी भी सदन में", "Either House"], ["संविधान संशोधन की प्रक्रिया किस अनुच्छेद में है", "Constitutional amendment procedure is in", "अनुच्छेद 368", "Article 368"], ["संयुक्त बैठक किन विधेयकों पर नहीं हो सकती", "Joint sitting cannot be held for which Bills", "धन विधेयक व संविधान संशोधन विधेयक", "Money Bills and Constitutional Amendment Bills"], ["विधेयक पर राष्ट्रपति की स्वीकृति किस अनुच्छेद में है", "President's assent to Bills is under", "अनुच्छेद 111", "Article 111"], ["राष्ट्रपति साधारण विधेयक कितनी बार लौटा सकते हैं", "President can return an ordinary Bill how many times", "केवल एक बार पुनर्विचार हेतु", "Only once, for reconsideration"], ["वार्षिक वित्तीय विवरण (बजट) किस अनुच्छेद में है", "Annual Financial Statement (Budget) is under", "अनुच्छेद 112", "Article 112"], ["अध्यादेश जारी करने की शक्ति किस अनुच्छेद में है", "Ordinance-making power is under which Article", "अनुच्छेद 123", "Article 123"], ["अध्यादेश कब जारी किया जा सकता है", "Ordinance can be issued when", "संसद का सत्र न चल रहा हो", "Parliament is not in session"], ["अध्यादेश को संसद की स्वीकृति कब तक चाहिए", "Ordinance approval by Parliament is needed within", "सत्र शुरू होने के 6 सप्ताह के भीतर", "Within 6 weeks of reassembly"], ["दल-बदल विरोधी कानून किस अनुसूची में है", "Anti-defection law is in which Schedule", "दसवीं अनुसूची", "Tenth Schedule"], ["गैर-सरकारी विधेयक कौन पेश करता है", "Private Member's Bill is introduced by", "मंत्री के अलावा कोई सांसद", "An MP other than a minister"]]};
+      function erSansadState() {
+        if (!window.__erSansad) window.__erSansad = { tab: "loksabha", quiz: null };
+        return window.__erSansad;
+      }
+      function erSansadBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSansadBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erSansadQuizMake(tab) {
+        var list = ER_SANSAD[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erSansadQuizHtml() {
+        var st = erSansadState(), qz = st.quiz;
+        if (!qz) {
+          var best = erSansadBest();
+          return '<button type="button" data-sansad-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-sansad-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-sansad-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erSansadHtml() {
+        var st = erSansadState();
+        var tabs = ER_SANSAD_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-sansad-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_SANSAD[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-sansad-card" data-home-extra aria-label="' +
+          erST("🏛️ संसद केंद्र", "Parliament Centre") + '">' +
+          "<h2>" + erST("🏛️ संसद केंद्र", "Parliament Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में लोकसभा-राज्यसभा की संख्या, कार्यकाल और धन विधेयक व संयुक्त बैठक के नियम सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Lok Sabha and Rajya Sabha strength, terms, and the Money Bill and joint sitting rules are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-sansad-quiz" style="margin-top:14px">' +
+          erSansadQuizHtml() + "</div></section>";
+      }
+      function erSansadRefresh() {
+        var card = document.getElementById("er-sansad-card");
+        if (card) card.outerHTML = erSansadHtml();
+      }
+      function erSansadQuizStart() {
+        var st = erSansadState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erSansadQuizMake(st.tab) };
+        erSansadRefresh();
+      }
+      function erSansadQuizAnswer(val) {
+        var st = erSansadState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erSansadBest()) {
+            try {
+              localStorage.setItem("erSansadBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erSansadQuizMake(st.tab);
+        erSansadRefresh();
+      }
+      function erSansadQuizStop() {
+        erSansadState().quiz = null;
+        erSansadRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10764,7 +10907,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card","er-aavart-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card","er-aavart-card","er-sansad-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10819,6 +10962,7 @@
         "er-bijli-card": "vigyan",
         "er-parmanu-card": "vigyan",
         "er-aavart-card": "vigyan",
+        "er-sansad-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
