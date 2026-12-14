@@ -8189,6 +8189,141 @@
         erMausamState().quiz = null;
         erMausamRefresh();
       }
+      /* Maapan-yantra kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         SI ikaiyaan aur maapan yantra seedhe
+         poochhe jate hain (research: kai
+         sources; SI 7 mool ikaiyaan) — 60
+         tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erMaapanBest
+         mein). Kisi site se copy nahi. English
+         mode mein angrezi, Hindi leak nahi. */
+      var ER_MAAPAN_TABS = [["ikai", "SI इकाइयाँ", "SI Units"], ["yantra", "यंत्र", "Instruments"], ["vyutpann", "व्युत्पन्न इकाइयाँ", "Derived Units"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_MAAPAN = {"ikai": [["लंबाई की SI इकाई क्या है", "SI unit of length is", "मीटर (m)", "metre (m)"], ["द्रव्यमान की SI इकाई क्या है", "SI unit of mass is", "किलोग्राम (kg)", "kilogram (kg)"], ["समय की SI इकाई क्या है", "SI unit of time is", "सेकंड (s)", "second (s)"], ["विद्युत धारा की SI इकाई क्या है", "SI unit of electric current is", "ऐम्पियर (A)", "ampere (A)"], ["ताप की SI इकाई क्या है", "SI unit of temperature is", "केल्विन (K)", "kelvin (K)"], ["पदार्थ की मात्रा की SI इकाई क्या है", "SI unit of amount of substance is", "मोल (mol)", "mole (mol)"], ["ज्योति तीव्रता की SI इकाई क्या है", "SI unit of luminous intensity is", "कैंडेला (cd)", "candela (cd)"], ["SI मूल इकाइयाँ कुल कितनी हैं", "Total SI base units are", "सात", "seven"], ["SI का पूरा नाम क्या है", "Full form of SI is", "अंतरराष्ट्रीय इकाई प्रणाली", "International System of Units"], ["CGS प्रणाली में लंबाई की इकाई क्या है", "Unit of length in CGS system is", "सेंटीमीटर", "centimetre"], ["FPS प्रणाली में द्रव्यमान की इकाई क्या है", "Unit of mass in FPS system is", "पाउंड", "pound"], ["1 किलोमीटर में कितने मीटर होते हैं", "1 kilometre equals how many metres", "1000 मीटर", "1000 metres"], ["1 टन में कितने किलोग्राम होते हैं", "1 tonne equals how many kilograms", "1000 किलोग्राम", "1000 kilograms"], ["1 हेक्टेयर में कितने वर्ग मीटर होते हैं", "1 hectare equals how many square metres", "10000 वर्ग मीटर", "10000 square metres"], ["1 लीटर में कितने घन सेंटीमीटर होते हैं", "1 litre equals how many cubic centimetres", "1000 घन सेंटीमीटर", "1000 cubic centimetres"]], "yantra": [["वायुदाब किस यंत्र से मापा जाता है", "Air pressure is measured by", "बैरोमीटर", "barometer"], ["ताप किस यंत्र से मापा जाता है", "Temperature is measured by", "थर्मामीटर", "thermometer"], ["वायु की आर्द्रता किससे मापी जाती है", "Humidity of air is measured by", "हाइग्रोमीटर", "hygrometer"], ["द्रव का घनत्व किससे मापा जाता है", "Density of liquids is measured by", "हाइड्रोमीटर", "hydrometer"], ["दूध की शुद्धता किससे जाँची जाती है", "Purity of milk is tested by", "लैक्टोमीटर", "lactometer"], ["वायु की गति किससे मापी जाती है", "Wind speed is measured by", "एनीमोमीटर", "anemometer"], ["रक्तचाप किस यंत्र से मापा जाता है", "Blood pressure is measured by", "स्फिग्मोमैनोमीटर", "sphygmomanometer"], ["हृदय की धड़कन किससे सुनी जाती है", "Heartbeat is heard with", "स्टेथोस्कोप", "stethoscope"], ["विद्युत धारा किस यंत्र से मापी जाती है", "Electric current is measured by", "ऐमीटर", "ammeter"], ["विभवांतर किस यंत्र से मापा जाता है", "Potential difference is measured by", "वोल्टमीटर", "voltmeter"], ["छोटी विद्युत धारा की उपस्थिति किससे पता चलती है", "Presence of small current is detected by", "गैल्वेनोमीटर", "galvanometer"], ["वाहन द्वारा तय दूरी किससे पता चलती है", "Distance travelled by vehicle is shown by", "ओडोमीटर", "odometer"], ["वाहन की चाल किस यंत्र से पता चलती है", "Speed of vehicle is shown by", "स्पीडोमीटर", "speedometer"], ["भूकंप की तीव्रता किससे मापी जाती है", "Earthquake intensity is measured by", "सिस्मोग्राफ", "seismograph"], ["दूर से बहुत अधिक ताप किससे मापा जाता है", "Very high temperature from distance is measured by", "पायरोमीटर", "pyrometer"]], "vyutpann": [["बल की SI इकाई क्या है", "SI unit of force is", "न्यूटन (N)", "newton (N)"], ["दाब की SI इकाई क्या है", "SI unit of pressure is", "पास्कल (Pa)", "pascal (Pa)"], ["ऊर्जा और कार्य की SI इकाई क्या है", "SI unit of energy and work is", "जूल (J)", "joule (J)"], ["शक्ति की SI इकाई क्या है", "SI unit of power is", "वाट (W)", "watt (W)"], ["आवृत्ति की SI इकाई क्या है", "SI unit of frequency is", "हर्ट्ज़ (Hz)", "hertz (Hz)"], ["विद्युत आवेश की SI इकाई क्या है", "SI unit of electric charge is", "कूलॉम (C)", "coulomb (C)"], ["विद्युत विभव की SI इकाई क्या है", "SI unit of electric potential is", "वोल्ट (V)", "volt (V)"], ["विद्युत प्रतिरोध की SI इकाई क्या है", "SI unit of electrical resistance is", "ओम (Ω)", "ohm (Ω)"], ["धारिता की SI इकाई क्या है", "SI unit of capacitance is", "फैराड (F)", "farad (F)"], ["चुंबकीय फ्लक्स की SI इकाई क्या है", "SI unit of magnetic flux is", "वेबर (Wb)", "weber (Wb)"], ["चुंबकीय क्षेत्र की SI इकाई क्या है", "SI unit of magnetic field is", "टेस्ला (T)", "tesla (T)"], ["प्रेरकत्व की SI इकाई क्या है", "SI unit of inductance is", "हेनरी (H)", "henry (H)"], ["ज्योति फ्लक्स की SI इकाई क्या है", "SI unit of luminous flux is", "ल्यूमेन (lm)", "lumen (lm)"], ["प्रदीप्ति की SI इकाई क्या है", "SI unit of illuminance is", "लक्स (lx)", "lux (lx)"], ["रेडियोधर्मिता की SI इकाई क्या है", "SI unit of radioactivity is", "बेकरल (Bq)", "becquerel (Bq)"]], "vishesh": [["1 अश्वशक्ति (हॉर्स पावर) कितने वाट होती है", "1 horse power equals how many watts", "746 वाट", "746 watts"], ["1 कैलोरी में कितने जूल होते हैं", "1 calorie equals how many joules", "4.186 जूल", "4.186 joules"], ["प्रकाश वर्ष किसकी इकाई है", "Light year is a unit of", "दूरी", "distance"], ["1 पारसेक कितने प्रकाश वर्ष होता है", "1 parsec equals how many light years", "3.26 प्रकाश वर्ष", "3.26 light years"], ["1 एंगस्ट्रॉम कितने मीटर होता है", "1 angstrom equals how many metres", "10^-10 मीटर", "10^-10 metre"], ["ध्वनि की तीव्रता किसमें मापी जाती है", "Intensity of sound is measured in", "डेसिबल (dB)", "decibel (dB)"], ["भूकंप की तीव्रता का पैमाना कौन सा है", "Scale of earthquake magnitude is", "रिक्टर पैमाना", "Richter scale"], ["0°C कितने केल्विन होता है", "0°C equals how many kelvin", "273.15 K", "273.15 K"], ["किस ताप पर सेल्सियस और फारेनहाइट बराबर होते हैं", "Celsius and Fahrenheit are equal at", "−40 डिग्री", "−40 degrees"], ["मानव शरीर का सामान्य ताप कितना है", "Normal human body temperature is", "37°C", "37°C"], ["1 नॉटिकल मील कितने किलोमीटर होता है", "1 nautical mile equals how many kilometres", "1.852 किलोमीटर", "1.852 kilometres"], ["तेल का 1 बैरल कितने लीटर होता है", "1 barrel of oil equals how many litres", "159 लीटर", "159 litres"], ["सोने की शुद्धता किसमें मापी जाती है", "Purity of gold is measured in", "कैरेट", "carat"], ["समुद्र की गहराई किस इकाई में मापी जाती है", "Depth of sea is measured in", "फैदम", "fathom"], ["1 वायुमंडलीय दाब कितने पास्कल होता है", "1 atmospheric pressure equals how many pascals", "101325 पास्कल", "101325 pascals"]]};
+      function erMaapanState() {
+        if (!window.__erMaapan) window.__erMaapan = { tab: "ikai", quiz: null };
+        return window.__erMaapan;
+      }
+      function erMaapanBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erMaapanBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erMaapanQuizMake(tab) {
+        var list = ER_MAAPAN[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erMaapanQuizHtml() {
+        var st = erMaapanState(), qz = st.quiz;
+        if (!qz) {
+          var best = erMaapanBest();
+          return '<button type="button" data-maapan-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-maapan-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-maapan-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erMaapanHtml() {
+        var st = erMaapanState();
+        var tabs = ER_MAAPAN_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-maapan-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_MAAPAN[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-maapan-card" data-home-extra aria-label="' +
+          erST("📏 मापन-यंत्र केंद्र", "Units & Instruments Centre") + '">' +
+          "<h2>" + erST("📏 मापन-यंत्र केंद्र", "Units & Instruments Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में SI इकाइयाँ और मापन यंत्र सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "SI units and measuring instruments are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-maapan-quiz" style="margin-top:14px">' +
+          erMaapanQuizHtml() + "</div></section>";
+      }
+      function erMaapanRefresh() {
+        var card = document.getElementById("er-maapan-card");
+        if (card) card.outerHTML = erMaapanHtml();
+      }
+      function erMaapanQuizStart() {
+        var st = erMaapanState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erMaapanQuizMake(st.tab) };
+        erMaapanRefresh();
+      }
+      function erMaapanQuizAnswer(val) {
+        var st = erMaapanState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erMaapanBest()) {
+            try {
+              localStorage.setItem("erMaapanBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erMaapanQuizMake(st.tab);
+        erMaapanRefresh();
+      }
+      function erMaapanQuizStop() {
+        erMaapanState().quiz = null;
+        erMaapanRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8969,7 +9104,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9011,6 +9146,7 @@
         "er-parvat-card": "bharat",
         "er-dweep-card": "bharat",
         "er-mausam-card": "bharat",
+        "er-maapan-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
