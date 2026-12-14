@@ -8324,6 +8324,142 @@
         erMaapanState().quiz = null;
         erMaapanRefresh();
       }
+      /* Manav-sharir kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         haddi, rakt, hriday, paachan aur
+         tantrika tathya seedhe poochhe jate
+         hain (research: kai sources; 206
+         haddi, RBC 120 din) — 60 tathya 4
+         samoohon mein + chhipaakar abhyaas
+         (streak, best erSharirBest mein).
+         Kisi site se copy nahi. English mode
+         mein angrezi, Hindi leak nahi. */
+      var ER_SHARIR_TABS = [["haddi", "हड्डी-मांसपेशी", "Bones & Muscles"], ["rakt", "रक्त-हृदय", "Blood & Heart"], ["pachan", "पाचन-श्वसन", "Digestion & Breathing"], ["tantra", "तंत्रिका-ग्रंथि", "Nerves & Glands"]];
+      var ER_SHARIR = {"haddi": [["वयस्क मनुष्य में कुल हड्डियाँ कितनी होती हैं", "Bones in an adult human are", "206", "206"], ["नवजात शिशु में हड्डियाँ लगभग कितनी होती हैं", "Bones in a newborn are about", "300", "300"], ["शरीर की सबसे लंबी और मजबूत हड्डी कौन सी है", "Longest and strongest bone is", "फीमर (जाँघ की हड्डी)", "femur (thigh bone)"], ["शरीर की सबसे छोटी हड्डी कौन सी है", "Smallest bone in the body is", "स्टेपीज़ (मध्य कान)", "stapes (middle ear)"], ["खोपड़ी में कुल हड्डियाँ कितनी होती हैं", "Bones in the skull are", "22", "22"], ["पसलियों के जोड़े कितने होते हैं", "Pairs of ribs are", "12 जोड़े", "12 pairs"], ["एक हाथ में हड्डियाँ कितनी होती हैं", "Bones in one hand are", "27", "27"], ["एक पैर में हड्डियाँ कितनी होती हैं", "Bones in one foot are", "26", "26"], ["रीढ़ की हड्डी में कशेरुकाएँ कितनी होती हैं", "Vertebrae in the backbone are", "33", "33"], ["शरीर की सबसे बड़ी मांसपेशी कौन सी है", "Largest muscle in the body is", "ग्लूटियस मैक्सिमस (नितंब)", "gluteus maximus (buttock)"], ["वयस्क मनुष्य में दाँत कितने होते हैं", "Teeth in an adult are", "32", "32"], ["शरीर का सबसे कठोर पदार्थ कौन सा है", "Hardest substance in the body is", "दाँतों का इनेमल", "tooth enamel"], ["किसी अन्य हड्डी से न जुड़ी इकलौती हड्डी कौन सी है", "Only bone not joined to another bone is", "हायॉइड हड्डी", "hyoid bone"], ["घुटने की टोपी वाली हड्डी का नाम क्या है", "Kneecap bone is called", "पटेला", "patella"], ["हड्डियों को आपस में कौन जोड़ता है", "Bones are joined to each other by", "लिगामेंट", "ligaments"]], "rakt": [["वयस्क शरीर में रक्त लगभग कितना होता है", "Blood in an adult body is about", "5–6 लीटर", "5-6 litres"], ["रक्त का pH मान लगभग कितना होता है", "pH value of blood is about", "7.4", "7.4"], ["लाल रक्त कोशिका का जीवनकाल कितना होता है", "Life span of a red blood cell is", "120 दिन", "120 days"], ["लाल रक्त कोशिकाओं का कब्रिस्तान किसे कहते हैं", "Graveyard of red blood cells is", "प्लीहा (तिल्ली)", "spleen"], ["रक्त का लाल रंग किसके कारण होता है", "Red colour of blood is due to", "हीमोग्लोबिन", "haemoglobin"], ["सार्वभौमिक रक्तदाता समूह कौन सा है", "Universal donor blood group is", "O नेगेटिव", "O negative"], ["सार्वभौमिक रक्तग्राही समूह कौन सा है", "Universal recipient blood group is", "AB पॉज़िटिव", "AB positive"], ["मनुष्य के हृदय में कक्ष कितने होते हैं", "Chambers in the human heart are", "चार", "four"], ["हृदय का प्राकृतिक पेसमेकर कौन सा है", "Natural pacemaker of the heart is", "SA नोड", "SA node"], ["सामान्य रक्तचाप कितना होता है", "Normal blood pressure is", "120/80 mm Hg", "120/80 mm Hg"], ["विश्राम में हृदय गति लगभग कितनी होती है", "Resting heart rate is about", "72 धड़कन प्रति मिनट", "72 beats per minute"], ["रक्त का थक्का जमाने में कौन मदद करता है", "Blood clotting is helped by", "प्लेटलेट्स", "platelets"], ["संक्रमण से लड़ने वाली रक्त कोशिकाएँ कौन सी हैं", "Blood cells fighting infection are", "श्वेत रक्त कोशिकाएँ", "white blood cells"], ["रक्त का तरल भाग क्या कहलाता है", "Liquid part of blood is called", "प्लाज़्मा", "plasma"], ["रक्त समूहों की खोज किसने की थी", "Blood groups were discovered by", "कार्ल लैंडस्टीनर", "Karl Landsteiner"]], "pachan": [["शरीर की सबसे बड़ी ग्रंथि कौन सी है", "Largest gland in the body is", "यकृत (लीवर)", "liver"], ["पित्त रस किस अंग में बनता है", "Bile juice is made in", "यकृत में", "the liver"], ["पित्त रस कहाँ संचित रहता है", "Bile juice is stored in", "पित्ताशय में", "gall bladder"], ["इंसुलिन किस ग्रंथि से निकलता है", "Insulin is secreted by", "अग्नाशय (पैंक्रियास)", "pancreas"], ["आमाशय में प्रोटीन पचाने वाला एंज़ाइम कौन सा है", "Enzyme digesting protein in stomach is", "पेप्सिन", "pepsin"], ["आमाशय में कौन सा अम्ल बनता है", "Acid made in the stomach is", "हाइड्रोक्लोरिक अम्ल", "hydrochloric acid"], ["पचे भोजन का अवशोषण मुख्यतः कहाँ होता है", "Digested food is absorbed mainly in", "छोटी आंत में", "small intestine"], ["पानी का अवशोषण मुख्यतः कहाँ होता है", "Water is absorbed mainly in", "बड़ी आंत में", "large intestine"], ["छोटी आंत की लंबाई लगभग कितनी होती है", "Length of small intestine is about", "6 मीटर", "6 metres"], ["लार में स्टार्च पचाने वाला एंज़ाइम कौन सा है", "Enzyme in saliva digesting starch is", "टायलिन (एमाइलेज़)", "ptyalin (amylase)"], ["सामान्य श्वसन दर प्रति मिनट लगभग कितनी होती है", "Normal breathing rate per minute is about", "12–16 बार", "12-16 times"], ["फेफड़ों में गैसों का आदान-प्रदान कहाँ होता है", "Gas exchange in lungs occurs in", "कूपिकाओं (एल्वियोली) में", "alveoli"], ["श्वसन की मुख्य मांसपेशी कौन सी है", "Main muscle of breathing is", "डायाफ्राम", "diaphragm"], ["दाएँ फेफड़े में पालियाँ (लोब) कितनी होती हैं", "Lobes in the right lung are", "तीन", "three"], ["बाएँ फेफड़े में पालियाँ (लोब) कितनी होती हैं", "Lobes in the left lung are", "दो", "two"]], "tantra": [["वयस्क मस्तिष्क का भार लगभग कितना होता है", "Weight of adult brain is about", "1.4 किलोग्राम", "1.4 kilograms"], ["मस्तिष्क का सबसे बड़ा भाग कौन सा है", "Largest part of the brain is", "प्रमस्तिष्क (सेरेब्रम)", "cerebrum"], ["शरीर का संतुलन मस्तिष्क का कौन सा भाग रखता है", "Body balance is maintained by", "अनुमस्तिष्क (सेरेबेलम)", "cerebellum"], ["हृदय गति और श्वसन का नियंत्रण कौन करता है", "Heartbeat and breathing are controlled by", "मेडुला ऑब्लांगेटा", "medulla oblongata"], ["कपाल तंत्रिकाओं के जोड़े कितने होते हैं", "Pairs of cranial nerves are", "12 जोड़े", "12 pairs"], ["मेरु तंत्रिकाओं के जोड़े कितने होते हैं", "Pairs of spinal nerves are", "31 जोड़े", "31 pairs"], ["मास्टर ग्रंथि किसे कहते हैं", "Master gland is called", "पीयूष ग्रंथि (पिट्यूटरी)", "pituitary gland"], ["थायरॉक्सिन हार्मोन किस ग्रंथि से निकलता है", "Thyroxine hormone is secreted by", "थायरॉइड ग्रंथि", "thyroid gland"], ["आपातकालीन हार्मोन एड्रेनालिन कहाँ से निकलता है", "Emergency hormone adrenaline comes from", "अधिवृक्क ग्रंथि", "adrenal gland"], ["आँख में प्रतिबिंब कहाँ बनता है", "Image in the eye is formed on", "रेटिना पर", "retina"], ["आँख का रंग किस भाग से तय होता है", "Eye colour is decided by", "आइरिस", "iris"], ["कान में सुनने से जुड़ा सर्पिल भाग कौन सा है", "Spiral hearing part of the ear is", "कॉक्लिया", "cochlea"], ["स्वाद कलिकाएँ कहाँ पाई जाती हैं", "Taste buds are found on", "जीभ पर", "tongue"], ["शरीर की सबसे लंबी कोशिका कौन सी है", "Longest cell in the body is", "तंत्रिका कोशिका (न्यूरॉन)", "nerve cell (neuron)"], ["शरीर के ताप का नियंत्रण मस्तिष्क का कौन सा भाग करता है", "Body temperature is controlled by", "हाइपोथैलेमस", "hypothalamus"]]};
+      function erSharirState() {
+        if (!window.__erSharir) window.__erSharir = { tab: "haddi", quiz: null };
+        return window.__erSharir;
+      }
+      function erSharirBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSharirBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erSharirQuizMake(tab) {
+        var list = ER_SHARIR[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erSharirQuizHtml() {
+        var st = erSharirState(), qz = st.quiz;
+        if (!qz) {
+          var best = erSharirBest();
+          return '<button type="button" data-sharir-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-sharir-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-sharir-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erSharirHtml() {
+        var st = erSharirState();
+        var tabs = ER_SHARIR_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-sharir-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_SHARIR[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-sharir-card" data-home-extra aria-label="' +
+          erST("🫀 मानव शरीर केंद्र", "Human Body Centre") + '">' +
+          "<h2>" + erST("🫀 मानव शरीर केंद्र", "Human Body Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में हड्डी, रक्त, हृदय और ग्रंथियों के तथ्य सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Bones, blood, heart and gland facts are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-sharir-quiz" style="margin-top:14px">' +
+          erSharirQuizHtml() + "</div></section>";
+      }
+      function erSharirRefresh() {
+        var card = document.getElementById("er-sharir-card");
+        if (card) card.outerHTML = erSharirHtml();
+      }
+      function erSharirQuizStart() {
+        var st = erSharirState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erSharirQuizMake(st.tab) };
+        erSharirRefresh();
+      }
+      function erSharirQuizAnswer(val) {
+        var st = erSharirState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erSharirBest()) {
+            try {
+              localStorage.setItem("erSharirBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erSharirQuizMake(st.tab);
+        erSharirRefresh();
+      }
+      function erSharirQuizStop() {
+        erSharirState().quiz = null;
+        erSharirRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9104,7 +9240,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9147,6 +9283,7 @@
         "er-dweep-card": "bharat",
         "er-mausam-card": "bharat",
         "er-maapan-card": "vigyan",
+        "er-sharir-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
