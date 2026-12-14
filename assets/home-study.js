@@ -7784,6 +7784,141 @@
         erMittiState().quiz = null;
         erMittiRefresh();
       }
+      /* Parvat-darra kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         chotiyan, shreniyan aur darre seedhe
+         poochhe jate hain (research: kai
+         sources) — 60 tathya 4 samoohon mein
+         + chhipaakar abhyaas (streak, best
+         erParvatBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_PARVAT_TABS = [["choti", "ऊँची चोटियाँ", "High Peaks"], ["shreni", "पर्वत श्रेणियाँ", "Mountain Ranges"], ["darra", "प्रमुख दर्रे", "Major Passes"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_PARVAT = {"choti": [["भारत में स्थित सबसे ऊँची चोटी कौन सी है", "Highest peak located in India is", "कंचनजंगा", "Kangchenjunga"], ["कंचनजंगा की ऊँचाई कितनी है", "Height of Kangchenjunga is", "8,586 मीटर", "8,586 metres"], ["पूरी तरह भारत में स्थित सबसे ऊँची चोटी कौन सी है", "Highest peak entirely in India is", "नंदा देवी", "Nanda Devi"], ["नंदा देवी किस राज्य में है", "Nanda Devi is in which state", "उत्तराखंड", "Uttarakhand"], ["अरावली की सबसे ऊँची चोटी कौन सी है", "Highest peak of the Aravalli is", "गुरु शिखर", "Guru Shikhar"], ["गुरु शिखर कहाँ स्थित है", "Guru Shikhar is located at", "माउंट आबू", "Mount Abu"], ["दक्षिण भारत की सबसे ऊँची चोटी कौन सी है", "Highest peak of South India is", "अनामुडी", "Anamudi"], ["अनामुडी किस राज्य में है", "Anamudi is in which state", "केरल", "Kerala"], ["नीलगिरि की सबसे ऊँची चोटी कौन सी है", "Highest peak of the Nilgiris is", "डोड्डाबेट्टा", "Doddabetta"], ["सतपुड़ा की सबसे ऊँची चोटी कौन सी है", "Highest peak of the Satpura is", "धूपगढ़", "Dhupgarh"], ["महाराष्ट्र की सबसे ऊँची चोटी कौन सी है", "Highest peak of Maharashtra is", "कलसुबाई", "Kalsubai"], ["झारखंड की सबसे ऊँची चोटी कौन सी है", "Highest peak of Jharkhand is", "पारसनाथ", "Parasnath"], ["पश्चिम बंगाल की सबसे ऊँची चोटी कौन सी है", "Highest peak of West Bengal is", "संदकफू", "Sandakphu"], ["ओडिशा की सबसे ऊँची चोटी कौन सी है", "Highest peak of Odisha is", "देवमाली", "Deomali"], ["नागालैंड की सबसे ऊँची चोटी कौन सी है", "Highest peak of Nagaland is", "सारामती", "Saramati"]], "shreni": [["भारत की सबसे पुरानी पर्वत श्रेणी कौन सी है", "Oldest mountain range of India is", "अरावली", "Aravalli"], ["हिमालय किस प्रकार के पर्वत हैं", "Himalayas are which type of mountains", "नवीन वलित पर्वत", "Young fold mountains"], ["हिमालय की सबसे बाहरी श्रेणी कौन सी है", "Outermost range of the Himalayas is", "शिवालिक", "Shiwalik"], ["हिमालय की सबसे ऊँची श्रेणी कौन सी है", "Highest range of the Himalayas is", "हिमाद्रि", "Himadri"], ["हिमालय की मध्य श्रेणी को क्या कहते हैं", "Middle Himalayan range is called", "हिमाचल श्रेणी", "Himachal range"], ["K2 किस श्रेणी में स्थित है", "K2 lies in which range", "काराकोरम", "Karakoram"], ["पश्चिमी घाट को महाराष्ट्र में क्या कहते हैं", "Western Ghats in Maharashtra are called", "सह्याद्रि", "Sahyadri"], ["पूर्वी और पश्चिमी घाट कहाँ मिलते हैं", "Eastern and Western Ghats meet at", "नीलगिरि पहाड़ियाँ", "Nilgiri Hills"], ["विंध्य और सतपुड़ा के बीच कौन सी नदी बहती है", "Which river flows between Vindhya and Satpura", "नर्मदा", "Narmada"], ["सतपुड़ा किस प्रकार का पर्वत है", "Satpura is which type of mountain", "ब्लॉक पर्वत", "Block mountain"], ["पूर्वोत्तर की पहाड़ियों को सामूहिक रूप से क्या कहते हैं", "North-eastern hills are collectively called", "पूर्वांचल", "Purvanchal"], ["पश्चिमी घाट किसके लिए प्रसिद्ध हैं", "Western Ghats are famous for", "जैव विविधता", "Biodiversity"], ["पूर्वी घाट की प्रकृति कैसी है", "Nature of the Eastern Ghats is", "खंडित और असतत", "Broken and discontinuous"], ["अरावली मुख्यतः किस दिशा में फैली है", "Aravalli mainly runs in which direction", "दक्षिण-पश्चिम से उत्तर-पूर्व", "South-west to north-east"], ["पीर पंजाल किसका भाग है", "Pir Panjal is part of", "लघु हिमालय", "Lesser Himalayas"]], "darra": [["नाथू ला दर्रा किस राज्य में है", "Nathu La pass is in which state", "सिक्किम", "Sikkim"], ["सतलुज नदी किस दर्रे से भारत में प्रवेश करती है", "Sutlej enters India through which pass", "शिपकी ला", "Shipki La"], ["रोहतांग दर्रा किस राज्य में है", "Rohtang pass is in which state", "हिमाचल प्रदेश", "Himachal Pradesh"], ["रोहतांग के नीचे बनी सुरंग कौन सी है", "Tunnel built under Rohtang is", "अटल सुरंग", "Atal Tunnel"], ["कश्मीर घाटी को लद्दाख से कौन सा दर्रा जोड़ता है", "Which pass connects Kashmir valley to Ladakh", "जोजी ला", "Zoji La"], ["लेह को नुब्रा घाटी से कौन सा दर्रा जोड़ता है", "Which pass connects Leh to Nubra valley", "खारदुंग ला", "Khardung La"], ["भारत का सबसे ऊँचा प्रमुख दर्रा कौन सा है", "Highest major pass of India is", "काराकोरम दर्रा", "Karakoram Pass"], ["कैलाश मानसरोवर यात्रा से जुड़ा दर्रा कौन सा है", "Pass linked to Kailash Mansarovar Yatra is", "लिपुलेख", "Lipulekh"], ["जेलेप ला दर्रा किस राज्य में है", "Jelep La pass is in which state", "सिक्किम राज्य", "Sikkim state"], ["पालघाट दर्रा किन राज्यों को जोड़ता है", "Palghat Gap connects which states", "केरल और तमिलनाडु", "Kerala and Tamil Nadu"], ["मुंबई को नासिक से कौन सा घाट जोड़ता है", "Which ghat connects Mumbai to Nashik", "थाल घाट", "Thal Ghat"], ["मुंबई को पुणे से कौन सा घाट जोड़ता है", "Which ghat connects Mumbai to Pune", "भोर घाट", "Bhor Ghat"], ["बोमडिला दर्रा किस राज्य में है", "Bomdila pass is in which state", "अरुणाचल प्रदेश", "Arunachal Pradesh"], ["बनिहाल दर्रे में बनी सुरंग कौन सी है", "Tunnel in Banihal pass is", "जवाहर सुरंग", "Jawahar Tunnel"], ["माना दर्रा किस राज्य में है", "Mana pass is in which state", "उत्तराखंड राज्य", "Uttarakhand state"]], "vishesh": [["विश्व की सबसे ऊँची चोटी कौन सी है", "Highest peak in the world is", "माउंट एवरेस्ट", "Mount Everest"], ["माउंट एवरेस्ट की ऊँचाई कितनी है", "Height of Mount Everest is", "8,848.86 मीटर", "8,848.86 metres"], ["विश्व की दूसरी सबसे ऊँची चोटी कौन सी है", "Second highest peak in the world is", "K2", "K2"], ["हिमालय की कुल लंबाई लगभग कितनी है", "Total length of the Himalayas is about", "2,400 किमी", "2,400 km"], ["अरावली की लंबाई लगभग कितनी है", "Length of the Aravalli is about", "692 किमी", "692 km"], ["पश्चिमी घाट की लंबाई लगभग कितनी है", "Length of the Western Ghats is about", "1,600 किमी", "1,600 km"], ["अटल सुरंग की लंबाई कितनी है", "Length of Atal Tunnel is", "9.02 किमी", "9.02 km"], ["नाथू ला व्यापार के लिए फिर कब खुला", "Nathu La reopened for trade in", "2006", "2006"], ["भारत का एकमात्र सक्रिय ज्वालामुखी कहाँ है", "India's only active volcano is at", "बैरन द्वीप", "Barren Island"], ["वलित पर्वत कैसे बनते हैं", "Fold mountains form by", "परतों के मुड़ने से", "Folding of rock layers"], ["डोड्डाबेट्टा किस शहर के पास है", "Doddabetta is near which town", "ऊटी", "Ooty"], ["संदकफू किस श्रेणी में है", "Sandakphu lies in which range", "सिंगालीला श्रेणी", "Singalila range"], ["गुरु शिखर की ऊँचाई कितनी है", "Height of Guru Shikhar is", "1,722 मीटर", "1,722 metres"], ["अनामुडी की ऊँचाई कितनी है", "Height of Anamudi is", "2,695 मीटर", "2,695 metres"], ["हिमालय की औसत ऊँचाई कितनी मानी जाती है", "Average height of the Himalayas is about", "6,000 मीटर", "6,000 metres"]]};
+      function erParvatState() {
+        if (!window.__erParvat) window.__erParvat = { tab: "choti", quiz: null };
+        return window.__erParvat;
+      }
+      function erParvatBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erParvatBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erParvatQuizMake(tab) {
+        var list = ER_PARVAT[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erParvatQuizHtml() {
+        var st = erParvatState(), qz = st.quiz;
+        if (!qz) {
+          var best = erParvatBest();
+          return '<button type="button" data-parvat-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-parvat-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-parvat-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erParvatHtml() {
+        var st = erParvatState();
+        var tabs = ER_PARVAT_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-parvat-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_PARVAT[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-parvat-card" data-home-extra aria-label="' +
+          erST("🏔️ पर्वत-दर्रा केंद्र", "Mountains & Passes Centre") + '">' +
+          "<h2>" + erST("🏔️ पर्वत-दर्रा केंद्र", "Mountains & Passes Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में ऊँची चोटियाँ, पर्वत श्रेणियाँ और दर्रे सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "High peaks, mountain ranges and passes are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-parvat-quiz" style="margin-top:14px">' +
+          erParvatQuizHtml() + "</div></section>";
+      }
+      function erParvatRefresh() {
+        var card = document.getElementById("er-parvat-card");
+        if (card) card.outerHTML = erParvatHtml();
+      }
+      function erParvatQuizStart() {
+        var st = erParvatState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erParvatQuizMake(st.tab) };
+        erParvatRefresh();
+      }
+      function erParvatQuizAnswer(val) {
+        var st = erParvatState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erParvatBest()) {
+            try {
+              localStorage.setItem("erParvatBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erParvatQuizMake(st.tab);
+        erParvatRefresh();
+      }
+      function erParvatQuizStop() {
+        erParvatState().quiz = null;
+        erParvatRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8564,7 +8699,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8603,6 +8738,7 @@
         "er-bandh-card": "bharat",
         "er-udyog-card": "bharat",
         "er-mitti-card": "bharat",
+        "er-parvat-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
