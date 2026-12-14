@@ -7649,6 +7649,141 @@
         erUdyogState().quiz = null;
         erUdyogRefresh();
       }
+      /* Mitti-mansoon kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         mitti ke prakar, mansoon aur varsha
+         seedhe poochhe jate hain (research:
+         kai sources) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak,
+         best erMittiBest mein). Kisi site se
+         copy nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_MITTI_TABS = [["mitti", "मिट्टी प्रकार", "Soil Types"], ["mansoon", "मानसून", "Monsoon"], ["varsha", "वर्षा–जलवायु", "Rain and Climate"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_MITTI = {"mitti": [["भारत में सबसे अधिक क्षेत्र में कौन सी मिट्टी है", "Which soil covers the largest area in India", "जलोढ़ मिट्टी", "Alluvial soil"], ["काली मिट्टी को और किस नाम से जाना जाता है", "Black soil is also known as", "रेगुर मिट्टी", "Regur soil"], ["काली मिट्टी मुख्यतः किस फसल के लिए उपयुक्त है", "Black soil is mainly suited for which crop", "कपास", "Cotton"], ["काली मिट्टी किस चट्टान के अपक्षय से बनी है", "Black soil formed from weathering of which rock", "बेसाल्ट", "Basalt"], ["लाल मिट्टी का लाल रंग किसके कारण होता है", "Red colour of red soil is due to", "लौह ऑक्साइड", "Iron oxide"], ["लैटेराइट मिट्टी किस प्रक्रिया से बनती है", "Laterite soil forms by which process", "निक्षालन (लीचिंग)", "Leaching"], ["लैटेराइट मिट्टी किस फसल के लिए अच्छी है", "Laterite soil is good for which crop", "काजू", "Cashew"], ["पुरानी जलोढ़ मिट्टी को क्या कहते हैं", "Old alluvial soil is called", "बांगर", "Bhangar"], ["नई जलोढ़ मिट्टी को क्या कहते हैं", "New alluvial soil is called", "खादर", "Khadar"], ["मरुस्थलीय मिट्टी मुख्यतः किस राज्य में है", "Desert soil is mainly in which state", "राजस्थान", "Rajasthan"], ["पीट मिट्टी मुख्यतः कहाँ पाई जाती है", "Peaty soil is mainly found in", "केरल के तटीय क्षेत्र", "Coastal Kerala"], ["लवणीय मिट्टी को उत्तर भारत में क्या कहते हैं", "Saline soil in north India is called", "ऊसर", "Usar"], ["काली मिट्टी में नमी धारण क्षमता कैसी होती है", "Moisture retention of black soil is", "बहुत अधिक", "Very high"], ["भारतीय मिट्टियों में सामान्यतः किसकी कमी होती है", "Indian soils are generally deficient in", "नाइट्रोजन", "Nitrogen"], ["पर्वतीय मिट्टी मुख्यतः कहाँ पाई जाती है", "Mountain soil is mainly found in", "हिमालय क्षेत्र", "Himalayan region"]], "mansoon": [["दक्षिण-पश्चिम मानसून भारत में सबसे पहले कहाँ पहुँचता है", "Southwest monsoon first reaches India at", "केरल", "Kerala"], ["केरल में मानसून आगमन की सामान्य तिथि क्या है", "Normal date of monsoon onset over Kerala", "1 जून", "1 June"], ["भारत की कुल वर्षा का अधिकांश भाग किस मानसून से होता है", "Most of India's rain comes from which monsoon", "दक्षिण-पश्चिम मानसून", "Southwest monsoon"], ["दक्षिण-पश्चिम मानसून का समय क्या है", "Southwest monsoon season is", "जून से सितंबर", "June to September"], ["लौटता मानसून किस दिशा से आता है", "Retreating monsoon comes from which direction", "उत्तर-पूर्व", "North-east"], ["तमिलनाडु में अधिक वर्षा किस मानसून से होती है", "Tamil Nadu gets most rain from which monsoon", "उत्तर-पूर्व मानसून", "North-east monsoon"], ["मानसून की अरब सागर शाखा सबसे पहले किससे टकराती है", "Arabian Sea branch first strikes", "पश्चिमी घाट", "Western Ghats"], ["'मानसून' शब्द किस भाषा के शब्द से आया है", "Word monsoon comes from which language", "अरबी", "Arabic"], ["मानसून विस्फोट किसे कहते हैं", "Monsoon burst means", "अचानक भारी वर्षा का आरंभ", "Sudden onset of heavy rain"], ["अक्टूबर-नवंबर की वर्षा को क्या कहते हैं", "October-November rain is called", "लौटता मानसून", "Retreating monsoon"], ["पश्चिमी विक्षोभ से किस ऋतु में वर्षा होती है", "Western disturbances bring rain in which season", "शीत ऋतु", "Winter"], ["पश्चिमी विक्षोभ कहाँ से आते हैं", "Western disturbances come from", "भूमध्य सागर", "Mediterranean Sea"], ["अल नीनो का भारतीय मानसून पर सामान्य प्रभाव क्या है", "El Nino generally affects Indian monsoon by", "वर्षा घटाना", "Reducing rainfall"], ["ला नीना का भारतीय मानसून पर सामान्य प्रभाव क्या है", "La Nina generally affects Indian monsoon by", "वर्षा बढ़ाना", "Increasing rainfall"], ["मानसून की बंगाल की खाड़ी शाखा सबसे पहले कहाँ वर्षा करती है", "Bay of Bengal branch first rains over", "मेघालय", "Meghalaya"]], "varsha": [["विश्व में सबसे अधिक वर्षा वाला स्थान कौन सा है", "Wettest place in the world is", "मासिनराम", "Mawsynram"], ["मासिनराम किस राज्य में है", "Mawsynram is in which state", "मेघालय", "Meghalaya"], ["भारत का सबसे शुष्क स्थान कौन सा है", "Driest place in India is", "जैसलमेर", "Jaisalmer"], ["केरल-कर्नाटक तट पर मानसून-पूर्व वर्षा को क्या कहते हैं", "Pre-monsoon showers on Kerala-Karnataka coast are called", "आम्र वर्षा", "Mango showers"], ["पश्चिम बंगाल में मानसून-पूर्व तूफानी वर्षा को क्या कहते हैं", "Pre-monsoon stormy rain in West Bengal is called", "काल बैसाखी", "Kal Baisakhi"], ["कॉफी क्षेत्रों की मानसून-पूर्व वर्षा को क्या कहते हैं", "Pre-monsoon rain in coffee areas is called", "फूलों वाली वर्षा", "Blossom showers"], ["भारत की जलवायु मुख्यतः किस प्रकार की है", "India's climate is mainly", "मानसूनी", "Monsoonal"], ["भारत में सबसे गर्म महीना सामान्यतः कौन सा है", "Generally hottest month in India is", "मई", "May"], ["लू किस ऋतु में चलती है", "Loo winds blow in which season", "ग्रीष्म ऋतु", "Summer"], ["भारत में शीत ऋतु का सबसे ठंडा महीना कौन सा है", "Coldest month of winter in India is", "जनवरी", "January"], ["चेरापूंजी किस पहाड़ी पर स्थित है", "Cherrapunji is on which hills", "खासी पहाड़ियाँ", "Khasi Hills"], ["भारत में वर्षा का मुख्य स्रोत क्या है", "Main source of rainfall in India is", "मानसून पवनें", "Monsoon winds"], ["थार मरुस्थल में वर्षा कम क्यों होती है", "Why is rainfall low in Thar desert", "अरावली मानसून के समानांतर है", "Aravalli is parallel to monsoon"], ["लेह में वर्षा बहुत कम क्यों होती है", "Why is rainfall very low in Leh", "वृष्टि-छाया क्षेत्र", "Rain-shadow region"], ["कोपेन के अनुसार अधिकांश भारत की जलवायु क्या है", "As per Koppen, most of India has which climate", "उष्णकटिबंधीय मानसूनी", "Tropical monsoon"]], "vishesh": [["ICAR के अनुसार भारत में मिट्टी के कितने प्रमुख समूह हैं", "How many major soil groups in India as per ICAR", "8", "8"], ["जलोढ़ मिट्टी भारत के लगभग कितने प्रतिशत क्षेत्र में है", "Alluvial soil covers about what percent of India", "43%", "43%"], ["लाल-पीली मिट्टी भारत के लगभग कितने प्रतिशत क्षेत्र में है", "Red-yellow soil covers about what percent of India", "18.5%", "18.5%"], ["काली मिट्टी भारत के लगभग कितने प्रतिशत क्षेत्र में है", "Black soil covers about what percent of India", "15%", "15%"], ["लैटेराइट मिट्टी भारत के लगभग कितने प्रतिशत क्षेत्र में है", "Laterite soil covers about what percent of India", "3.7%", "3.7%"], ["काली मिट्टी को 'स्वयं जुताई वाली' क्यों कहते हैं", "Why is black soil called self-ploughing", "गर्मी में गहरी दरारें पड़ती हैं", "Deep cracks form in summer"], ["मिट्टी अध्ययन के विज्ञान को क्या कहते हैं", "Science of soil study is called", "मृदा विज्ञान", "Pedology"], ["मिट्टी की ऊपरी परत को क्या कहते हैं", "Top layer of soil is called", "शीर्ष मृदा", "Topsoil"], ["जलोढ़ मिट्टी किसमें समृद्ध होती है", "Alluvial soil is rich in", "पोटाश", "Potash"], ["काली मिट्टी का क्षेत्र किस पठार में है", "Black soil region lies in which plateau", "दक्कन पठार", "Deccan Plateau"], ["भारत में मानसून पूर्वानुमान कौन जारी करता है", "Who issues monsoon forecast in India", "भारत मौसम विज्ञान विभाग", "India Meteorological Department"], ["IMD का मुख्यालय कहाँ है", "IMD headquarters is at", "नई दिल्ली", "New Delhi"], ["भारत में ऋतुओं की संख्या पारंपरिक रूप से कितनी मानी जाती है", "How many seasons traditionally in India", "6", "6"], ["वर्षा मापने का यंत्र कौन सा है", "Instrument to measure rainfall is", "वर्षामापी", "Rain gauge"], ["मिट्टी अपरदन रोकने का एक उपाय क्या है", "One way to stop soil erosion is", "वृक्षारोपण", "Afforestation"]]};
+      function erMittiState() {
+        if (!window.__erMitti) window.__erMitti = { tab: "mitti", quiz: null };
+        return window.__erMitti;
+      }
+      function erMittiBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erMittiBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erMittiQuizMake(tab) {
+        var list = ER_MITTI[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erMittiQuizHtml() {
+        var st = erMittiState(), qz = st.quiz;
+        if (!qz) {
+          var best = erMittiBest();
+          return '<button type="button" data-mitti-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-mitti-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-mitti-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erMittiHtml() {
+        var st = erMittiState();
+        var tabs = ER_MITTI_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-mitti-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_MITTI[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-mitti-card" data-home-extra aria-label="' +
+          erST("🌧️ मिट्टी-मानसून केंद्र", "Soil & Monsoon Centre") + '">' +
+          "<h2>" + erST("🌧️ मिट्टी-मानसून केंद्र", "Soil & Monsoon Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में मिट्टी के प्रकार, मानसून और वर्षा सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Soil types, monsoon and rainfall are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-mitti-quiz" style="margin-top:14px">' +
+          erMittiQuizHtml() + "</div></section>";
+      }
+      function erMittiRefresh() {
+        var card = document.getElementById("er-mitti-card");
+        if (card) card.outerHTML = erMittiHtml();
+      }
+      function erMittiQuizStart() {
+        var st = erMittiState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erMittiQuizMake(st.tab) };
+        erMittiRefresh();
+      }
+      function erMittiQuizAnswer(val) {
+        var st = erMittiState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erMittiBest()) {
+            try {
+              localStorage.setItem("erMittiBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erMittiQuizMake(st.tab);
+        erMittiRefresh();
+      }
+      function erMittiQuizStop() {
+        erMittiState().quiz = null;
+        erMittiRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8429,7 +8564,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8467,6 +8602,7 @@
         "er-tyohar-card": "bharat",
         "er-bandh-card": "bharat",
         "er-udyog-card": "bharat",
+        "er-mitti-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
