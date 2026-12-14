@@ -368,17 +368,92 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   var admin = window.erLoginRecordAdminEmail;
   var gate = $("gate");
 
-  if (!email) {
-    gate.innerHTML = "<h2>पहले लॉगिन करो</h2><p>यह Admin Panel सिर्फ़ admin " +
-      "के लिए है। पहले ExamRankers पर अपने admin email से Google लॉगिन " +
-      "करो, फिर यह page खोलो।</p>" +
-      '<a class="btn" href="./">ExamRankers खोलो</a>';
-    return;
-  }
   if (email !== admin) {
-    gate.innerHTML = "<h2>यह panel सिर्फ़ admin के लिए है</h2><p>इस account (" +
-      esc(email) + ") को Admin Panel खोलने की अनुमति नहीं है।</p>" +
-      '<a class="btn" href="./">ExamRankers खोलो</a>';
+    /* Gate par hi Google login (14 Dec 2026): pehle yahan koi
+       login button nahi tha — profile na ho to panel band hi
+       rehta tha. Ab yahin admin account se login hota hai,
+       Firebase session banta hai aur panel khul jata hai.
+       Session pehle se ho to bina dabaye bhi khul jata hai. */
+    gate.innerHTML = "<h2>Admin Panel — पहले लॉगिन करो</h2><p>यह panel " +
+      "सिर्फ़ admin के लिए है। नीचे button दबाकर अपना admin Google " +
+      "account चुनो — panel यहीं खुल जाएगा।</p>" +
+      (email ? "<p>अभी इस browser में <b>" + esc(email) +
+        "</b> login है, ये admin account नहीं है।</p>" : "") +
+      '<button class="btn" type="button" id="gate-google">' +
+      "Google से admin login करो</button> " +
+      '<a class="btn ghost" href="./">ExamRankers खोलो</a>' +
+      '<div id="gate-msg" style="margin-top:10px"></div>';
+    var gateMsg = function (t) {
+      $("gate-msg").innerHTML = '<div class="note">' + esc(t) + "</div>";
+    };
+    var openPanel = function (name, em) {
+      try {
+        localStorage.setItem("erProfile",
+          JSON.stringify({ name: name || em, email: em }));
+      } catch (e) {}
+      location.reload();
+    };
+    /* Firebase session pehle se admin ka ho to seedha kholo. */
+    if (window.erLoginRecordLoadSdk) {
+      window.erLoginRecordLoadSdk().then(function (fb) {
+        var unsub = fb.auth().onAuthStateChanged(function (user) {
+          if (unsub) unsub();
+          if (user && String(user.email || "").trim().toLowerCase() === admin) {
+            openPanel(user.displayName, admin);
+          }
+        });
+      }).catch(function () {});
+    }
+    $("gate-google").addEventListener("click", function () {
+      gateMsg("Google login खुल रहा है… अपना admin account चुनो।");
+      function start() {
+        try {
+          var tc = google.accounts.oauth2.initTokenClient({
+            client_id: "58868598197-gj1h5e97k4rt7g5nslv1ednicl6300qr.apps.googleusercontent.com",
+            scope: "openid email profile",
+            callback: function (resp) {
+              if (!resp || !resp.access_token) {
+                gateMsg("Account नहीं चुना गया। फिर button दबाओ।"); return;
+              }
+              fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+                headers: { Authorization: "Bearer " + resp.access_token }
+              }).then(function (r) { return r.json(); }).then(function (u) {
+                var em = String((u && u.email) || "").trim().toLowerCase();
+                if (em !== admin) {
+                  gateMsg("ये admin email नहीं है (" + em +
+                    ")। अपना admin account चुनो।"); return;
+                }
+                gateMsg("Login हो गया — panel खुल रहा है…");
+                Promise.resolve(window.erRecordLogin(
+                  { name: u.name || em, email: em }, resp.access_token, true))
+                  .then(function () { openPanel(u.name, em); })
+                  .catch(function (e) {
+                    gateMsg("Session नहीं बना (" +
+                      ((e && (e.code || e.message)) || "unknown") +
+                      ")। Internet जाँचकर फिर button दबाओ।");
+                  });
+              }).catch(function () {
+                gateMsg("Google से जानकारी नहीं आई। फिर कोशिश करो।");
+              });
+            },
+            error_callback: function () {
+              gateMsg("Login window बंद हो गई। फिर button दबाओ।");
+            }
+          });
+          tc.requestAccessToken({ prompt: "select_account" });
+        } catch (e) { gateMsg("Google login load नहीं हुआ। Internet जाँचो।"); }
+      }
+      if (window.google && google.accounts && google.accounts.oauth2) start();
+      else {
+        var sc = document.createElement("script");
+        sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+        sc.onload = start;
+        sc.onerror = function () {
+          gateMsg("Google login load नहीं हुआ। Internet जाँचो।");
+        };
+        document.head.appendChild(sc);
+      }
+    });
     return;
   }
   gate.classList.add("hidden");
@@ -604,7 +679,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
         m === "not-logged-in" ? "इस browser में Google/Firebase session नहीं है, इसलिए list पढ़ी नहीं जा सकती। ऊपर “Google login फिर करो” दबाकर अपना admin account चुनो — list यहीं खुल जाएगी।" :
         m === "not-admin" ? "इस account को login list देखने की अनुमति नहीं है। Admin email से login करो।" :
         m === "permission-denied" ? "Server ने अनुमति नहीं दी। ऊपर “Google login फिर करो” दबाकर admin account से फिर login करो।" :
-        "List नहीं आ पाई। Internet जाँचकर “Google login फिर करो” या Refresh करो दबाओ।") +
+        "Server तक पहुँच नहीं हुई। Internet जाँचकर “Google login फिर करो” दबाओ — list यहीं खुल जाएगी।") +
         (m ? ' <span class="muted">(गलती: ' + esc(m) + ")</span>" : "") + "</div>" +
         '<button class="btn" type="button" id="login-retry">फिर कोशिश करो</button>';
       $("login-retry").addEventListener("click", function () { renderLogin(true); });
@@ -1180,7 +1255,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
         m === "setup-pending" ? "Setup अभी बाकी है।" :
         m === "not-logged-in" ? "Google/Firebase session नहीं है, इसलिए live नहीं हुआ। ऊपर “Google login फिर करो” दबाकर admin account चुनो, फिर यहाँ live करो। तुम्हारे edit draft में save हैं, मिटे नहीं।" :
         m === "not-admin" ? "इस account को live करने की अनुमति नहीं है। Admin email से login करो।" :
-        "Live नहीं हो पाया। Internet जाँचकर फिर कोशिश करो।") +
+        "Live नहीं हो पाया — server तक पहुँच नहीं हुई। Internet जाँचकर “Google login फिर करो” दबाओ, फिर यहाँ live करो। तुम्हारे edit draft में save हैं, मिटे नहीं।") +
         (m ? ' <span class="muted">(गलती: ' + esc(m) + ")</span>" : "") + "</div>";
     });
   });
