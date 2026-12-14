@@ -8872,6 +8872,144 @@
         erJantuState().quiz = null;
         erJantuRefresh();
       }
+      /* Prakash-dhwani kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         darpan, lens, aankh ke dosh, prakash
+         ghatnayein aur dhwani tathya seedhe
+         poochhe jate hain (research: kai
+         sources; uttal darpan rear-view,
+         myopia mein avatal lens, dhwani
+         343 m/s) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak,
+         best erPrakashBest mein). Kisi site
+         se copy nahi. English mode mein
+         angrezi, Hindi leak nahi. */
+      var ER_PRAKASH_TABS = [["darpan", "दर्पण व परावर्तन", "Mirrors & Reflection"], ["lens", "लेंस व आँख", "Lenses & Eye"], ["ghatna", "प्रकाश घटनाएँ", "Light Phenomena"], ["dhwani", "ध्वनि", "Sound"]];
+      var ER_PRAKASH = {"darpan": [["वाहनों में पीछे देखने (rear-view) के लिए कौन सा दर्पण लगता है", "Which mirror is used as rear-view mirror in vehicles", "उत्तल दर्पण", "convex mirror"], ["दाढ़ी बनाने व दंत चिकित्सक के लिए कौन सा दर्पण", "Which mirror is used for shaving and by dentists", "अवतल दर्पण", "concave mirror"], ["टॉर्च व हेडलाइट के परावर्तक में कौन सा दर्पण", "Torch and headlight reflectors use which mirror", "अवतल दर्पण (परावर्तक)", "concave mirror (reflector)"], ["समतल दर्पण में प्रतिबिंब कैसा बनता है", "Image in a plane mirror is", "आभासी, सीधा, समान आकार", "virtual, erect, same size"], ["समतल दर्पण में बायाँ-दायाँ उलटना क्या कहलाता है", "Left-right reversal in a plane mirror is called", "पार्श्व व्युत्क्रमण", "lateral inversion"], ["अवतल दर्पण प्रकाश किरणों को क्या करता है", "A concave mirror does what to light rays", "अभिसरित (केंद्रित) करता है", "converges them"], ["उत्तल दर्पण प्रकाश किरणों को क्या करता है", "A convex mirror does what to light rays", "अपसरित (फैलाता) करता है", "diverges them"], ["गोलीय दर्पण की फोकस दूरी f और वक्रता त्रिज्या R का संबंध", "For a spherical mirror, focal length f and radius R relation", "f = R/2", "f = R/2"], ["दर्पण सूत्र क्या है", "Mirror formula is", "1/v + 1/u = 1/f", "1/v + 1/u = 1/f"], ["परावर्तन के नियम में आपतन कोण बराबर होता है", "In laws of reflection, angle of incidence equals", "परावर्तन कोण के", "angle of reflection"], ["दो दर्पण 90° पर हों तो प्रतिबिंबों की संख्या", "Two mirrors at 90 degrees form how many images", "तीन प्रतिबिंब", "three images"], ["सौर कुकर/भट्टी में कौन सा दर्पण लगता है", "Solar cooker/furnace uses which mirror", "अवतल दर्पण (सौर)", "concave mirror (solar)"], ["उत्तल दर्पण का प्रतिबिंब हमेशा कैसा होता है", "Image by a convex mirror is always", "आभासी, सीधा, छोटा", "virtual, erect, diminished"], ["पेरिस्कोप में कौन सा दर्पण लगता है", "Periscope uses which mirror", "समतल दर्पण", "plane mirror"], ["पूरी लंबाई देखने के लिए समतल दर्पण की न्यूनतम ऊँचाई", "Minimum plane mirror height to see full body", "लंबाई की आधी", "half of body height"]], "lens": [["उत्तल लेंस प्रकाश को क्या करता है", "A convex lens does what to light", "अभिसरित करता है (उत्तल लेंस)", "converges light (convex lens)"], ["अवतल लेंस प्रकाश को क्या करता है", "A concave lens does what to light", "अपसरित करता है (अवतल लेंस)", "diverges light (concave lens)"], ["निकट दृष्टि दोष (मायोपिया) किस लेंस से ठीक होता है", "Myopia is corrected by which lens", "अवतल लेंस से", "concave lens"], ["दूर दृष्टि दोष (हाइपरमेट्रोपिया) किस लेंस से ठीक होता है", "Hypermetropia is corrected by which lens", "उत्तल लेंस से", "convex lens"], ["जरादृष्टि दोष (प्रेसबायोपिया) में कौन सा लेंस", "Presbyopia is corrected by which lens", "द्विफोकसी (बाइफोकल) लेंस", "bifocal lens"], ["अबिंदुकता (ऐस्टिग्मैटिज्म) में कौन सा लेंस", "Astigmatism is corrected by which lens", "बेलनाकार (सिलिंड्रिकल) लेंस", "cylindrical lens"], ["लेंस की क्षमता का सूत्र और इकाई", "Power of a lens formula and unit", "P = 1/f, डायोप्टर (D)", "P = 1/f, dioptre (D)"], ["उत्तल लेंस की क्षमता का चिह्न", "Sign of power of a convex lens", "धनात्मक (+)", "positive (+)"], ["अवतल लेंस की क्षमता का चिह्न", "Sign of power of a concave lens", "ऋणात्मक (−)", "negative (−)"], ["आवर्धक काँच (मैग्निफाइंग ग्लास) कौन सा लेंस है", "Magnifying glass is which lens", "उत्तल लेंस (आवर्धक)", "convex lens (magnifier)"], ["आँख में प्रतिबिंब कहाँ बनता है", "Image in the eye forms on the", "रेटिना (दृष्टिपटल) पर", "retina"], ["आँख के लेंस से बना प्रतिबिंब कैसा होता है", "Image formed by eye lens is", "वास्तविक व उल्टा", "real and inverted"], ["लेंस सूत्र क्या है", "Lens formula is", "1/v − 1/u = 1/f", "1/v − 1/u = 1/f"], ["मायोपिया में प्रतिबिंब रेटिना के कहाँ बनता है", "In myopia image forms where relative to retina", "रेटिना के सामने", "in front of retina"], ["हाइपरमेट्रोपिया में प्रतिबिंब रेटिना के कहाँ बनता है", "In hypermetropia image forms where relative to retina", "रेटिना के पीछे", "behind retina"]], "ghatna": [["निर्वात में प्रकाश की चाल कितनी है", "Speed of light in vacuum is", "3 × 10⁸ m/s", "3 × 10^8 m/s"], ["प्रिज्म से श्वेत प्रकाश के सात रंगों में बँटने को क्या कहते हैं", "Splitting of white light into seven colours by prism is", "वर्ण-विक्षेपण (डिस्पर्शन)", "dispersion"], ["इंद्रधनुष के रंगों का क्रम किससे याद रखते हैं", "Rainbow colours order is remembered by", "VIBGYOR (बैंगनी से लाल)", "VIBGYOR (violet to red)"], ["आकाश नीला क्यों दिखता है", "Why does sky appear blue", "प्रकाश के प्रकीर्णन से", "due to scattering of light"], ["सूर्योदय/सूर्यास्त पर सूर्य लाल क्यों दिखता है", "Why sun appears red at sunrise/sunset", "लाल रंग का प्रकीर्णन सबसे कम", "red scatters the least"], ["खतरे का संकेत लाल क्यों होता है", "Why danger signal is red", "लाल सबसे दूर तक दिखता है (कम प्रकीर्णन)", "red visible farthest (least scattering)"], ["हीरे की चमक किस घटना से होती है", "Sparkle of diamond is due to", "पूर्ण आंतरिक परावर्तन", "total internal reflection"], ["ऑप्टिकल फाइबर किस सिद्धांत पर काम करता है", "Optical fibre works on which principle", "पूर्ण आंतरिक परावर्तन (फाइबर)", "total internal reflection (fibre)"], ["पानी में डूबी छड़ टेढ़ी क्यों दिखती है", "Why stick appears bent in water", "अपवर्तन से", "due to refraction"], ["तारे टिमटिमाते क्यों दिखते हैं", "Why stars twinkle", "वायुमंडलीय अपवर्तन से", "due to atmospheric refraction"], ["मरीचिका (मिराज) किस घटना से बनती है", "Mirage is formed due to", "पूर्ण आंतरिक परावर्तन (मरीचिका)", "total internal reflection (mirage)"], ["पानी का अपवर्तनांक लगभग कितना है", "Refractive index of water is about", "1.33", "1.33"], ["हीरे का अपवर्तनांक लगभग कितना है", "Refractive index of diamond is about", "2.42", "2.42"], ["प्रकाश किस प्रकार की तरंग है", "Light is which type of wave", "विद्युतचुंबकीय तरंग", "electromagnetic wave"], ["सूर्य का प्रकाश पृथ्वी तक पहुँचने में कितना समय लेता है", "Sunlight takes how long to reach Earth", "लगभग 8 मिनट 20 सेकंड", "about 8 minutes 20 seconds"]], "dhwani": [["वायु में ध्वनि की चाल लगभग कितनी है (20°C)", "Speed of sound in air at 20°C is about", "343 m/s", "343 m/s"], ["ध्वनि निर्वात में क्यों नहीं चल सकती", "Why sound cannot travel in vacuum", "माध्यम चाहिए (यांत्रिक तरंग)", "needs a medium (mechanical wave)"], ["ध्वनि की चाल सबसे अधिक किसमें होती है", "Sound travels fastest in", "ठोस में", "solids"], ["मनुष्य के सुनने की आवृत्ति परास कितनी है", "Human audible frequency range is", "20 Hz से 20,000 Hz", "20 Hz to 20,000 Hz"], ["20,000 Hz से अधिक आवृत्ति की ध्वनि क्या कहलाती है", "Sound above 20,000 Hz is called", "पराश्रव्य (अल्ट्रासोनिक)", "ultrasonic"], ["20 Hz से कम आवृत्ति की ध्वनि क्या कहलाती है", "Sound below 20 Hz is called", "अवश्रव्य (इन्फ्रासोनिक)", "infrasonic"], ["प्रतिध्वनि (echo) सुनने के लिए न्यूनतम दूरी कितनी है", "Minimum distance for distinct echo is", "लगभग 17 मीटर", "about 17 metres"], ["चमगादड़ रास्ता किससे खोजता है", "Bat navigates using", "पराश्रव्य ध्वनि (प्रतिध्वनि-स्थान)", "ultrasound (echolocation)"], ["SONAR में कौन सी तरंग काम आती है", "SONAR uses which waves", "पराश्रव्य तरंगें", "ultrasonic waves"], ["ध्वनि की तीव्रता (loudness) किस इकाई में मापते हैं", "Loudness of sound is measured in", "डेसिबल (dB)", "decibel (dB)"], ["ध्वनि का तारत्व (pitch) किस पर निर्भर करता है", "Pitch of sound depends on", "आवृत्ति पर", "frequency"], ["बिजली पहले दिखती है, गड़गड़ाहट बाद में क्यों", "Why lightning seen before thunder heard", "प्रकाश ध्वनि से बहुत तेज है", "light is much faster than sound"], ["पानी में ध्वनि की चाल लगभग कितनी है", "Speed of sound in water is about", "1,500 m/s", "1,500 m/s"], ["तापमान बढ़ने पर वायु में ध्वनि की चाल", "With rise in temperature, speed of sound in air", "बढ़ती है", "increases"], ["मैक संख्या (Mach number) किसका अनुपात है", "Mach number is ratio of", "वस्तु की चाल / ध्वनि की चाल", "object speed / speed of sound"]]};
+      function erPrakashState() {
+        if (!window.__erPrakash) window.__erPrakash = { tab: "darpan", quiz: null };
+        return window.__erPrakash;
+      }
+      function erPrakashBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erPrakashBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erPrakashQuizMake(tab) {
+        var list = ER_PRAKASH[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erPrakashQuizHtml() {
+        var st = erPrakashState(), qz = st.quiz;
+        if (!qz) {
+          var best = erPrakashBest();
+          return '<button type="button" data-prakash-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-prakash-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-prakash-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erPrakashHtml() {
+        var st = erPrakashState();
+        var tabs = ER_PRAKASH_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-prakash-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_PRAKASH[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-prakash-card" data-home-extra aria-label="' +
+          erST("🔦 प्रकाश-ध्वनि केंद्र", "Light & Sound Centre") + '">' +
+          "<h2>" + erST("🔦 प्रकाश-ध्वनि केंद्र", "Light & Sound Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में दर्पण, लेंस, आँख के दोष और ध्वनि सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Mirrors, lenses, eye defects and sound are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-prakash-quiz" style="margin-top:14px">' +
+          erPrakashQuizHtml() + "</div></section>";
+      }
+      function erPrakashRefresh() {
+        var card = document.getElementById("er-prakash-card");
+        if (card) card.outerHTML = erPrakashHtml();
+      }
+      function erPrakashQuizStart() {
+        var st = erPrakashState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erPrakashQuizMake(st.tab) };
+        erPrakashRefresh();
+      }
+      function erPrakashQuizAnswer(val) {
+        var st = erPrakashState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erPrakashBest()) {
+            try {
+              localStorage.setItem("erPrakashBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erPrakashQuizMake(st.tab);
+        erPrakashRefresh();
+      }
+      function erPrakashQuizStop() {
+        erPrakashState().quiz = null;
+        erPrakashRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9652,7 +9790,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9699,6 +9837,7 @@
         "er-vit-card": "vigyan",
         "er-padap-card": "vigyan",
         "er-jantu-card": "vigyan",
+        "er-prakash-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
