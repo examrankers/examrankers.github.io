@@ -7243,6 +7243,142 @@
         erVanState().quiz = null;
         erVanRefresh();
       }
+      /* Tyohar-mela kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         rajya ke tyohar, fasal tyohar aur
+         prasiddh mele seedhe poochhe jate
+         hain (research: kai sources) — 60
+         tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erTyoharBest
+         mein). Kisi site se copy nahi.
+         English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_TYOHAR_TABS = [["fasal", "फसल त्योहार", "Harvest Festivals"], ["rajya", "राज्य त्योहार", "State Festivals"], ["mela", "प्रसिद्ध मेले", "Famous Fairs"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_TYOHAR = {"fasal": [["तमिलनाडु का चार दिवसीय फसल त्योहार", "Four-day harvest festival of Tamil Nadu", "पोंगल", "Pongal"], ["केरल का राजा महाबली से जुड़ा त्योहार", "Kerala festival linked with King Mahabali", "ओणम", "Onam"], ["असम का वर्ष में तीन बार मनाया जाने वाला त्योहार", "Assam festival celebrated three times a year", "बिहू", "Bihu"], ["पंजाब में 13 जनवरी को अलाव वाला त्योहार", "Punjab bonfire festival on 13 January", "लोहड़ी", "Lohri"], ["पंजाब में रबी फसल और खालसा स्थापना से जुड़ा त्योहार", "Punjab festival of rabi harvest and Khalsa founding", "बैसाखी", "Baisakhi"], ["गुजरात में मकर संक्रांति पर पतंग त्योहार", "Gujarat kite festival on Makar Sankranti", "उत्तरायण", "Uttarayan"], ["ओडिशा में नई धान की फसल का त्योहार", "Odisha festival of the new paddy crop", "नुआखाई", "Nuakhai"], ["मेघालय के गारो समुदाय का सौ ढोल त्योहार", "Hundred Drums festival of the Garo community of Meghalaya", "वांगाला", "Wangala"], ["मिज़ोरम का वसंत ऋतु त्योहार", "Spring festival of Mizoram", "चापचार कुट", "Chapchar Kut"], ["झारखंड में साल वृक्ष पूजा का त्योहार", "Jharkhand festival of sal tree worship", "सरहुल", "Sarhul"], ["बिहार में सूर्य को अर्घ्य देने का त्योहार", "Bihar festival of offering arghya to the Sun", "छठ", "Chhath"], ["केरल का मलयालम नववर्ष त्योहार", "Malayalam New Year festival of Kerala", "विषु", "Vishu"], ["महाराष्ट्र का हिंदू नववर्ष त्योहार", "Hindu New Year festival of Maharashtra", "गुड़ी पड़वा", "Gudi Padwa"], ["आंध्र प्रदेश और तेलंगाना का नववर्ष त्योहार", "New Year festival of Andhra Pradesh and Telangana", "उगादि", "Ugadi"], ["पश्चिम बंगाल का नववर्ष त्योहार", "New Year festival of West Bengal", "पोइला बोइशाख", "Poila Boishakh"]], "rajya": [["नागालैंड का 1 से 10 दिसंबर तक चलने वाला त्योहार", "Nagaland festival held from 1 to 10 December", "हॉर्नबिल", "Hornbill"], ["मणिपुर का राज्य त्योहार", "State festival of Manipur", "संगाई", "Sangai"], ["लद्दाख में तिब्बती नववर्ष का त्योहार", "Tibetan New Year festival in Ladakh", "लोसार", "Losar"], ["गोवा का वसंत ऋतु त्योहार", "Spring festival of Goa", "शिग्मो", "Shigmo"], ["राजस्थान में देवी गौरी पूजा का त्योहार", "Rajasthan festival of Goddess Gauri worship", "गणगौर", "Gangaur"], ["तेलंगाना में फूलों का त्योहार", "Flower festival of Telangana", "बथुकम्मा", "Bathukamma"], ["त्रिपुरा का प्रमुख त्योहार", "Major festival of Tripura", "खार्ची पूजा", "Kharchi Puja"], ["अरुणाचल प्रदेश के अपातानी समुदाय का त्योहार", "Festival of the Apatani community of Arunachal Pradesh", "द्री", "Dree"], ["अरुणाचल प्रदेश के आदि समुदाय का त्योहार", "Festival of the Adi community of Arunachal Pradesh", "सोलुंग", "Solung"], ["सिक्किम के भूटिया समुदाय का नववर्ष", "New Year of the Bhutia community of Sikkim", "लोसूंग", "Losoong"], ["महाराष्ट्र में सार्वजनिक रूप से मनाया जाने वाला गणेश त्योहार", "Public Ganesh festival celebrated in Maharashtra", "गणेश चतुर्थी", "Ganesh Chaturthi"], ["गुजरात में गरबा नृत्य वाला त्योहार", "Gujarat festival with Garba dance", "नवरात्रि", "Navratri"], ["कर्नाटक के मैसूर का प्रसिद्ध दशहरा किस नाम से जाना जाता है", "Mysuru Dussehra of Karnataka is known as", "मैसूर दशहरा", "Mysuru Dasara"], ["केरल के त्रिशूर का प्रसिद्ध मंदिर त्योहार", "Famous temple festival of Thrissur in Kerala", "त्रिशूर पूरम", "Thrissur Pooram"], ["असम के कामाख्या मंदिर का वार्षिक मेला-त्योहार", "Annual fair-festival of Kamakhya temple in Assam", "अंबुबाची", "Ambubachi"]], "mela": [["पुष्कर मेला किस राज्य में लगता है", "Pushkar Fair is held in which state", "राजस्थान", "Rajasthan"], ["सोनपुर मेला किस राज्य में लगता है", "Sonepur Fair is held in which state", "बिहार", "Bihar"], ["सूरजकुंड शिल्प मेला किस राज्य में लगता है", "Surajkund Crafts Fair is held in which state", "हरियाणा", "Haryana"], ["गंगा सागर मेला किस राज्य में लगता है", "Ganga Sagar Fair is held in which state", "पश्चिम बंगाल", "West Bengal"], ["कुंभ का प्रयागराज आयोजन किस संगम पर होता है", "Prayagraj Kumbh is held at which confluence", "त्रिवेणी संगम", "Triveni Sangam"], ["हरिद्वार कुंभ किस नदी के तट पर होता है", "Haridwar Kumbh is held on the bank of which river", "गंगा नदी", "Ganga river"], ["उज्जैन सिंहस्थ किस नदी के तट पर होता है", "Ujjain Simhastha is held on the bank of which river", "शिप्रा नदी", "Shipra river"], ["नासिक-त्र्यंबकेश्वर सिंहस्थ किस नदी पर होता है", "Nashik-Trimbakeshwar Simhastha is held on which river", "गोदावरी नदी", "Godavari river"], ["बनेेश्वर मेला किस राज्य में लगता है", "Baneshwar Fair is held in which state", "राजस्थान का डूंगरपुर", "Dungarpur, Rajasthan"], ["श्रावणी मेला किस स्थान से जुड़ा है", "Shravani Mela is associated with which place", "देवघर", "Deoghar"], ["कुल्लू दशहरा किस राज्य में मनाया जाता है", "Kullu Dussehra is celebrated in which state", "हिमाचल प्रदेश", "Himachal Pradesh"], ["रण उत्सव किस स्थान पर आयोजित होता है", "Rann Utsav is organised at which place", "कच्छ का रण", "Rann of Kutch"], ["गोवा कार्निवल किस राज्य का त्योहार है", "Goa Carnival is a festival of which state", "गोवा", "Goa"], ["हेमिस त्योहार किस केंद्र शासित प्रदेश में मनाया जाता है", "Hemis festival is celebrated in which UT", "लद्दाख", "Ladakh"], ["सोनपुर मेला किस नदी संगम के पास लगता है", "Sonepur Fair is held near which river confluence", "गंगा-गंडक संगम", "Ganga-Gandak confluence"]], "vishesh": [["कुंभ मेला यूनेस्को अमूर्त धरोहर सूची में किस वर्ष शामिल हुआ", "Kumbh Mela entered the UNESCO intangible heritage list in which year", "2017", "2017"], ["प्रत्येक कुंभ स्थल पर पूर्ण कुंभ लगभग कितने वर्ष बाद आता है", "Full Kumbh returns to each site after about how many years", "12 वर्ष", "12 years"], ["पुष्कर और सोनपुर मेला किस तिथि के आसपास लगते हैं", "Pushkar and Sonepur fairs are held around which tithi", "कार्तिक पूर्णिमा", "Kartik Purnima"], ["सूरजकुंड शिल्प मेला किस वर्ष शुरू हुआ", "Surajkund Crafts Fair began in which year", "1987", "1987"], ["हॉर्नबिल त्योहार किस वर्ष शुरू हुआ", "Hornbill Festival began in which year", "2000", "2000"], ["सार्वजनिक गणेशोत्सव को लोकप्रिय बनाने वाले नेता", "Leader who popularised public Ganeshotsav", "बाल गंगाधर तिलक", "Bal Gangadhar Tilak"], ["खालसा पंथ की स्थापना किस वर्ष हुई", "Khalsa Panth was founded in which year", "1699", "1699"], ["मकर संक्रांति पर सूर्य किस राशि में प्रवेश करता है", "On Makar Sankranti the Sun enters which sign", "मकर राशि", "Capricorn"], ["ओणम में फूलों की रंगोली को क्या कहते हैं", "Flower rangoli of Onam is called", "पूक्कलम", "Pookalam"], ["ओणम की नौका दौड़ को क्या कहते हैं", "Boat race of Onam is called", "वल्लम कली", "Vallam Kali"], ["पोंगल में पशुओं के सम्मान का दिन कौन सा है", "Day honouring cattle during Pongal is", "मट्टू पोंगल", "Mattu Pongal"], ["असम का नववर्ष किस बिहू से शुरू होता है", "Assamese New Year begins with which Bihu", "रोंगाली बिहू", "Rongali Bihu"], ["गंगा सागर मेला किस पर्व पर लगता है", "Ganga Sagar Fair is held on which festival", "मकर संक्रांति", "Makar Sankranti"], ["बस्तर दशहरा लगभग कितने दिन चलता है", "Bastar Dussehra lasts about how many days", "75 दिन", "75 days"], ["होला मोहल्ला किस स्थान पर मनाया जाता है", "Hola Mohalla is celebrated at which place", "आनंदपुर साहिब", "Anandpur Sahib"]]};
+      function erTyoharState() {
+        if (!window.__erTyohar) window.__erTyohar = { tab: "fasal", quiz: null };
+        return window.__erTyohar;
+      }
+      function erTyoharBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erTyoharBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erTyoharQuizMake(tab) {
+        var list = ER_TYOHAR[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erTyoharQuizHtml() {
+        var st = erTyoharState(), qz = st.quiz;
+        if (!qz) {
+          var best = erTyoharBest();
+          return '<button type="button" data-tyohar-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-tyohar-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-tyohar-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erTyoharHtml() {
+        var st = erTyoharState();
+        var tabs = ER_TYOHAR_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-tyohar-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_TYOHAR[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-tyohar-card" data-home-extra aria-label="' +
+          erST("🪔 त्योहार-मेला केंद्र", "Festivals & Fairs Centre") + '">' +
+          "<h2>" + erST("🪔 त्योहार-मेला केंद्र", "Festivals & Fairs Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में राज्य के त्योहार, फसल त्योहार और प्रसिद्ध मेले सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "State festivals, harvest festivals and famous fairs are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-tyohar-quiz" style="margin-top:14px">' +
+          erTyoharQuizHtml() + "</div></section>";
+      }
+      function erTyoharRefresh() {
+        var card = document.getElementById("er-tyohar-card");
+        if (card) card.outerHTML = erTyoharHtml();
+      }
+      function erTyoharQuizStart() {
+        var st = erTyoharState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erTyoharQuizMake(st.tab) };
+        erTyoharRefresh();
+      }
+      function erTyoharQuizAnswer(val) {
+        var st = erTyoharState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erTyoharBest()) {
+            try {
+              localStorage.setItem("erTyoharBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erTyoharQuizMake(st.tab);
+        erTyoharRefresh();
+      }
+      function erTyoharQuizStop() {
+        erTyoharState().quiz = null;
+        erTyoharRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8023,7 +8159,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8058,6 +8194,7 @@
         "er-par-card": "bharat",
         "er-jheel-card": "bharat",
         "er-van-card": "bharat",
+        "er-tyohar-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
