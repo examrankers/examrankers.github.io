@@ -2824,6 +2824,28 @@
             typeof erNhrcQuizStop === "function") {
           erNhrcQuizStop(); return;
         }
+        var rbiTab = t.closest("[data-rbi-tab]");
+        if (rbiTab && !rbiTab.disabled &&
+            typeof erRbiState === "function") {
+          erRbiState().tab = rbiTab.getAttribute("data-rbi-tab");
+          erRbiState().quiz = null;
+          erRbiRefresh(); return;
+        }
+        var rbiStart = t.closest("[data-rbi-quiz-start]");
+        if (rbiStart && !rbiStart.disabled &&
+            typeof erRbiQuizStart === "function") {
+          erRbiQuizStart(); return;
+        }
+        var rbiOpt = t.closest("[data-rbi-opt]");
+        if (rbiOpt && !rbiOpt.disabled &&
+            typeof erRbiQuizAnswer === "function") {
+          erRbiQuizAnswer(rbiOpt.getAttribute("data-rbi-opt")); return;
+        }
+        var rbiStop = t.closest("[data-rbi-quiz-stop]");
+        if (rbiStop && !rbiStop.disabled &&
+            typeof erRbiQuizStop === "function") {
+          erRbiQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
