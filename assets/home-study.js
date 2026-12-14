@@ -6972,6 +6972,141 @@
         erParState().quiz = null;
         erParRefresh();
       }
+      /* Jheel-jalprapat kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         jheel, jalprapat aur dweep ke sawal
+         seedhe aate hain (research: kai
+         sources) — 60 tathya 4 samoohon mein
+         + chhipaakar abhyaas (streak, best
+         erJheelBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_JHEEL_TABS = [["bjheel", "भारत की झीलें", "Lakes of India"], ["vjheel", "विश्व की झीलें", "World Lakes"], ["jharna", "जलप्रपात", "Waterfalls"], ["dweep", "द्वीप व तट", "Islands & Coast"]];
+      var ER_JHEEL = {"bjheel": [["भारत की सबसे बड़ी मीठे पानी की झील", "India's largest freshwater lake", "वुलर झील", "Wular Lake"], ["भारत की सबसे बड़ी खारे पानी की झील (लैगून)", "India's largest brackish lagoon", "चिलिका झील", "Chilika Lake"], ["भारत की दूसरी सबसे बड़ी खारे पानी की झील", "India's second largest brackish lagoon", "पुलिकट झील", "Pulicat Lake"], ["तैरते द्वीप (फुमदी) वाली झील", "Lake with floating islands (phumdis)", "लोकटक झील", "Loktak Lake"], ["भारत की सबसे लंबी झील", "India's longest lake", "वेम्बनाड झील", "Vembanad Lake"], ["भारत की सबसे बड़ी अंतर्देशीय खारे पानी की झील", "India's largest inland salt lake", "सांभर झील", "Sambhar Lake"], ["उल्का पिंड के गड्ढे से बनी झील", "Lake formed in a meteorite crater", "लोनार झील", "Lonar Lake"], ["डल झील किस शहर में है", "Dal Lake is in which city", "श्रीनगर", "Srinagar"], ["पैंगोंग त्सो झील किस क्षेत्र में है", "Pangong Tso lake is in which region", "लद्दाख", "Ladakh"], ["कोल्लेरू झील किस राज्य में है", "Kolleru Lake is in which state", "आंध्र प्रदेश", "Andhra Pradesh"], ["नैनीताल झील किस राज्य में है", "Nainital Lake is in which state", "उत्तराखंड", "Uttarakhand"], ["मानव कंकालों के लिए प्रसिद्ध झील", "Lake famous for human skeletons", "रूपकुंड झील", "Roopkund Lake"], ["चिलिका झील का प्रसिद्ध जीव", "Famous animal of Chilika Lake", "इरावडी डॉल्फिन", "Irrawaddy dolphin"], ["लोकटक पर स्थित तैरता राष्ट्रीय उद्यान", "Floating national park on Loktak", "केइबुल लामजाओ", "Keibul Lamjao"], ["वुलर झील से जुड़ी नदी", "River linked with Wular Lake", "झेलम नदी", "Jhelum river"]], "vjheel": [["विश्व की सबसे बड़ी झील", "World's largest lake", "कैस्पियन सागर", "Caspian Sea"], ["विश्व की सबसे गहरी झील", "World's deepest lake", "बैकाल झील", "Lake Baikal"], ["क्षेत्रफल में सबसे बड़ी मीठे पानी की झील", "Largest freshwater lake by area", "सुपीरियर झील", "Lake Superior"], ["अफ्रीका की सबसे बड़ी झील", "Africa's largest lake", "विक्टोरिया झील", "Lake Victoria"], ["सबसे ऊँची नौकायन योग्य बड़ी झील", "Highest navigable large lake", "टिटिकाका झील", "Lake Titicaca"], ["सबसे खारी व सबसे नीची झील", "Saltiest and lowest lake", "मृत सागर", "Dead Sea"], ["उत्तरी अमेरिका की ग्रेट लेक्स की संख्या", "Number of Great Lakes in North America", "पाँच", "Five"], ["बैकाल झील किस देश में है", "Lake Baikal is in which country", "रूस", "Russia"], ["विक्टोरिया झील से निकलने वाली नदी", "River flowing out of Lake Victoria", "श्वेत नील", "White Nile"], ["तांगानिका झील किस महाद्वीप में है", "Lake Tanganyika is in which continent", "अफ्रीका", "Africa"], ["सिकुड़ने के लिए प्रसिद्ध अरल सागर का क्षेत्र", "Region of the shrinking Aral Sea", "मध्य एशिया", "Central Asia"], ["ग्रेट स्लेव झील किस देश में है", "Great Slave Lake is in which country", "कनाडा", "Canada"], ["यूरोप की सबसे बड़ी झील", "Europe's largest lake", "लाडोगा झील", "Lake Ladoga"], ["मृत सागर किनारे के देश", "Countries on the Dead Sea shore", "जॉर्डन व इज़राइल", "Jordan and Israel"], ["कैस्पियन सागर में गिरने वाली प्रमुख नदी", "Major river flowing into Caspian Sea", "वोल्गा नदी", "Volga river"]], "jharna": [["विश्व का सबसे ऊँचा जलप्रपात", "World's highest waterfall", "एंजेल जलप्रपात", "Angel Falls"], ["एंजेल जलप्रपात किस देश में है", "Angel Falls is in which country", "वेनेजुएला", "Venezuela"], ["भारत का सबसे ऊँचा जलप्रपात", "India's highest waterfall", "कुंचिकल जलप्रपात", "Kunchikal Falls"], ["कुंचिकल जलप्रपात किस नदी पर है", "Kunchikal Falls is on which river", "वाराही नदी", "Varahi river"], ["जोग जलप्रपात किस नदी पर है", "Jog Falls is on which river", "शरावती नदी", "Sharavathi river"], ["दूधसागर जलप्रपात किस नदी पर है", "Dudhsagar Falls is on which river", "मांडवी नदी", "Mandovi river"], ["चित्रकोट जलप्रपात किस नदी पर है", "Chitrakote Falls is on which river", "इंद्रावती नदी", "Indravati river"], ["चित्रकोट जलप्रपात का उपनाम", "Nickname of Chitrakote Falls", "भारत का नियाग्रा", "Niagara of India"], ["नियाग्रा जलप्रपात किन देशों की सीमा पर है", "Niagara Falls lies on border of", "अमेरिका व कनाडा", "USA and Canada"], ["विक्टोरिया जलप्रपात किस नदी पर है", "Victoria Falls is on which river", "ज़ाम्बेज़ी नदी", "Zambezi river"], ["नोहकलिकाई जलप्रपात किस राज्य में है", "Nohkalikai Falls is in which state", "मेघालय", "Meghalaya"], ["शिवसमुद्रम जलप्रपात किस नदी पर है", "Shivanasamudra Falls is on which river", "कावेरी नदी", "Kaveri river"], ["धुआँधार जलप्रपात किस नदी पर है", "Dhuandhar Falls is on which river", "नर्मदा नदी", "Narmada river"], ["हुंडरू जलप्रपात किस राज्य में है", "Hundru Falls is in which state", "झारखंड", "Jharkhand"], ["अथिरापल्ली जलप्रपात किस राज्य में है", "Athirappilly Falls is in which state", "केरल", "Kerala"]], "dweep": [["भारत का सबसे बड़ा द्वीप", "India's largest island", "मध्य अंडमान", "Middle Andaman"], ["लक्षद्वीप की राजधानी", "Capital of Lakshadweep", "कवरत्ती", "Kavaratti"], ["अंडमान-निकोबार की राजधानी", "Capital of Andaman and Nicobar", "श्री विजयपुरम", "Sri Vijaya Puram"], ["माजुली द्वीप किस नदी में है", "Majuli island is in which river", "ब्रह्मपुत्र नदी", "Brahmaputra river"], ["विश्व का सबसे बड़ा द्वीप", "World's largest island", "ग्रीनलैंड", "Greenland"], ["विश्व का सबसे बड़ा नदी द्वीप", "World's largest river island", "माजुली", "Majuli"], ["भारत की सबसे लंबी तटरेखा वाला राज्य", "State with India's longest coastline", "गुजरात", "Gujarat"], ["पंबन द्वीप का प्रसिद्ध मंदिर नगर", "Famous temple town of Pamban island", "रामेश्वरम", "Rameswaram"], ["श्रीहरिकोटा किसके लिए प्रसिद्ध है", "Sriharikota is famous for", "उपग्रह प्रक्षेपण केंद्र", "Satellite launch centre"], ["व्हीलर द्वीप का नया नाम", "New name of Wheeler Island", "अब्दुल कलाम द्वीप", "Abdul Kalam Island"], ["साल्सेट द्वीप पर स्थित शहर", "City on Salsette island", "मुंबई", "Mumbai"], ["एलीफेंटा गुफाएँ किस राज्य में हैं", "Elephanta Caves are in which state", "महाराष्ट्र", "Maharashtra"], ["दीव किस केंद्र शासित प्रदेश का भाग है", "Diu is part of which UT", "दादरा और नगर हवेली तथा दमन और दीव", "Dadra and Nagar Haveli and Daman and Diu"], ["मिनिकॉय किस द्वीप समूह का भाग है", "Minicoy is part of which island group", "लक्षद्वीप", "Lakshadweep"], ["दस डिग्री चैनल किन्हें अलग करता है", "Ten Degree Channel separates", "अंडमान व निकोबार", "Andaman and Nicobar"]]};
+      function erJheelState() {
+        if (!window.__erJheel) window.__erJheel = { tab: "bjheel", quiz: null };
+        return window.__erJheel;
+      }
+      function erJheelBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erJheelBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erJheelQuizMake(tab) {
+        var list = ER_JHEEL[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erJheelQuizHtml() {
+        var st = erJheelState(), qz = st.quiz;
+        if (!qz) {
+          var best = erJheelBest();
+          return '<button type="button" data-jheel-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-jheel-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-jheel-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erJheelHtml() {
+        var st = erJheelState();
+        var tabs = ER_JHEEL_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-jheel-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_JHEEL[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-jheel-card" data-home-extra aria-label="' +
+          erST("💧 झील-जलप्रपात केंद्र", "Lakes & Waterfalls Centre") + '">' +
+          "<h2>" + erST("💧 झील-जलप्रपात केंद्र", "Lakes & Waterfalls Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में झील, जलप्रपात और द्वीप के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Lakes, waterfalls and islands are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-jheel-quiz" style="margin-top:14px">' +
+          erJheelQuizHtml() + "</div></section>";
+      }
+      function erJheelRefresh() {
+        var card = document.getElementById("er-jheel-card");
+        if (card) card.outerHTML = erJheelHtml();
+      }
+      function erJheelQuizStart() {
+        var st = erJheelState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erJheelQuizMake(st.tab) };
+        erJheelRefresh();
+      }
+      function erJheelQuizAnswer(val) {
+        var st = erJheelState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erJheelBest()) {
+            try {
+              localStorage.setItem("erJheelBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erJheelQuizMake(st.tab);
+        erJheelRefresh();
+      }
+      function erJheelQuizStop() {
+        erJheelState().quiz = null;
+        erJheelRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7752,7 +7887,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -7785,6 +7920,7 @@
         "er-inv-card": "vigyan",
         "er-ras-card": "bharat",
         "er-par-card": "bharat",
+        "er-jheel-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
