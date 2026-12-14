@@ -2373,13 +2373,17 @@
       function customCfgLoad() {
         if (erCustomCfg) return erCustomCfg;
         var d = { src: "exam", exam: "", subject: "", chapter: "",
-          count: 25, minutes: 0, mode: "exam", lang: (window.erUiLangPref === "en" ? "en" : "both") };
+          count: 25, minutes: 0, mode: "exam", level: "mix", fresh: "on",
+          lang: (window.erUiLangPref === "en" ? "en" : "both") };
         try {
           var s = JSON.parse(localStorage.getItem("erCustomCfg") || "null");
           if (s && typeof s === "object") {
             for (var k in d) if (s[k] != null) d[k] = s[k];
           }
         } catch (e) {}
+        if (["exam", "subject", "weak"].indexOf(d.src) === -1) d.src = "exam";
+        if (["mix", "easy", "med", "hard"].indexOf(d.level) === -1) d.level = "mix";
+        if (["on", "off"].indexOf(d.fresh) === -1) d.fresh = "on";
         erCustomCfg = d;
         return d;
       }
@@ -2401,7 +2405,92 @@
         });
         return out;
       }
+      /* Smart Test (14 Dec 2026): star sawal ki lambai, vikalp,
+         hal ke charan aur ankon se anumaanit hai — UI mein ye
+         saaf likha hai, pakka daava nahi. Seema asal sawalon ke
+         vitaran se naapi gayi (lagbhag teen barabar hisse). */
+      function customLevelOf(q) {
+        var ql = String((q && q.q) || "").length;
+        var ol = 0;
+        ((q && q.o) || []).forEach(function (x) { ol += String(x).length; });
+        var el = String((q && q.e) || "").length;
+        var nums = (String((q && q.q) || "").match(/\d+/g) || []).length;
+        var fig = (q && (q.img || String(q.q || "").indexOf("[आकृति") !== -1)) ? 0.7 : 0;
+        var sc = ql / 90 + ol / 60 + el / 220 + nums * 0.15 + fig;
+        return sc < 2.3 ? "easy" : (sc > 3.45 ? "hard" : "med");
+      }
+      function customLevelLabel(level) {
+        return level === "easy" ? _T("Easy स्तर", "Easy level")
+          : level === "med" ? _T("Medium स्तर", "Medium level")
+          : level === "hard" ? _T("Hard स्तर", "Hard level")
+          : _T("सभी स्तर", "All levels");
+      }
+      /* Dohraav-rok: Smart/Custom test mein aaye sawal yaad rahte
+         hain (erSmartSeen, sirf isi browser mein); "naye sawal"
+         chalu ho to woh dobara nahi aate. Kamzor test ki asal
+         galti wale sawal isse bahar hain — unka dohraav hi ilaaj hai. */
+      function customSeenLoad() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erSmartSeen") || "null");
+          return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+        } catch (e) { return {}; }
+      }
+      function customSeenMark(items) {
+        var seen = customSeenLoad(), now = Date.now();
+        items.forEach(function (it) {
+          if (it.pid && typeof it.qi === "number") seen[it.pid + "|" + it.qi] = now;
+        });
+        var keys = Object.keys(seen);
+        if (keys.length > 6000) {
+          keys.sort(function (a, b) { return seen[a] - seen[b]; });
+          keys.slice(0, keys.length - 6000).forEach(function (k) { delete seen[k]; });
+        }
+        try { localStorage.setItem("erSmartSeen", JSON.stringify(seen)); } catch (e) {}
+      }
+      /* Kamzor adhyay: galti-notebook (erMistakes) se adhyay/khand
+         ka vajan — jitni baar galat, utna zyada; samay poora
+         (due) ho to aur vajan. Sirf apna data, doosron ka nahi. */
+      function customWeakInfo() {
+        var m = {};
+        try {
+          m = (typeof mistLoad === "function") ? mistLoad()
+            : JSON.parse(localStorage.getItem("erMistakes") || "{}");
+        } catch (e) { m = {}; }
+        if (!m || typeof m !== "object") m = {};
+        var now = Date.now(), groups = {}, papers = {}, exact = {}, total = 0;
+        Object.keys(m).forEach(function (pid) {
+          var cat = null;
+          try { cat = findCat(pid); } catch (e) {}
+          if (!cat) return;
+          Object.keys(m[pid] || {}).forEach(function (qi) {
+            var e = m[pid][qi] || {};
+            var w = (e.n || 1) + (((e.due || 0) <= now) ? 1 : 0);
+            total++;
+            exact[pid + "|" + qi] = 1;
+            if (!papers[pid]) papers[pid] = { cat: cat, w: 0, n: 0 };
+            papers[pid].w += w; papers[pid].n++;
+            var label = "";
+            try {
+              var subj = customSubjectOf(cat);
+              label = subj ? subj + " — " + customChapterOf(cat)
+                : customSecName(cat, +qi, "");
+            } catch (e2) {}
+            if (!label) label = cat.name || pid;
+            if (!groups[label]) groups[label] = { label: label, w: 0, n: 0 };
+            groups[label].w += w; groups[label].n++;
+          });
+        });
+        return {
+          total: total, exact: exact,
+          groups: Object.keys(groups).map(function (k) { return groups[k]; })
+            .sort(function (a, b) { return b.w - a.w || b.n - a.n; }).slice(0, 5),
+          papers: Object.keys(papers).map(function (k) { return papers[k]; })
+            .sort(function (a, b) { return b.w - a.w || b.n - a.n; })
+            .slice(0, 12).map(function (x) { return x.cat; })
+        };
+      }
       function customPool(cfg) {
+        if (cfg.src === "weak") return customWeakInfo().papers;
         if (cfg.src === "subject") {
           return CATEGORIES.filter(function (c) {
             return customSubjectOf(c) === cfg.subject &&
@@ -2411,6 +2500,7 @@
         return CATEGORIES.filter(function (c) { return examKeyOf(c.id) === cfg.exam; });
       }
       function customSourceLabel(cfg) {
+        if (cfg.src === "weak") return _T("कमज़ोर अध्याय", "Weak chapters");
         if (cfg.src === "subject") {
           return cfg.subject + (cfg.chapter ? " — " + cfg.chapter : "");
         }
@@ -2457,11 +2547,32 @@
         var minutes = cfg.minutes || cfg.count;
         var srcHtml =
           '<div class="er-cat-pills" role="group" aria-label="स्रोत चुनो">' +
-          customChip("src", "exam", "परीक्षा से", cfg.src === "exam") +
-          customChip("src", "subject", "विषय से", cfg.src === "subject") +
+          customChip("src", "exam", _T("परीक्षा से", "From exam"), cfg.src === "exam") +
+          customChip("src", "subject", _T("विषय से", "From subject"), cfg.src === "subject") +
+          customChip("src", "weak", _T("🎯 कमज़ोर अध्याय", "🎯 Weak chapters"), cfg.src === "weak") +
           '</div>';
         var pickHtml = "";
-        if (cfg.src === "exam") {
+        if (cfg.src === "weak") {
+          var wi = customWeakInfo();
+          if (wi.total && wi.groups.length) {
+            pickHtml = '<div style="margin:14px 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px">' +
+              '<b>' + _T("तुम्हारी गलतियों से सबसे कमज़ोर अध्याय", "Your weakest chapters from your mistakes") + '</b>' +
+              '<ul style="margin:8px 0 0;padding-left:20px">' +
+              wi.groups.map(function (g) {
+                return '<li>' + esc(g.label) + ' — <span class="num">' + g.n + '</span> ' +
+                  _T("गलतियाँ", "mistakes") + '</li>';
+              }).join("") + '</ul>' +
+              '<p style="margin:8px 0 0;color:var(--muted)">' +
+              _T("टेस्ट में वही सवाल शामिल होंगे जिनमें गलती हुई थी, साथ में उन्हीं अध्यायों के नए सवाल।",
+                 "The test includes the questions you got wrong, plus new questions from the same chapters.") +
+              '</p></div>';
+          } else {
+            pickHtml = '<p role="alert" style="margin:14px 0;color:#b91c1c;font-weight:700">' +
+              _T("अभी गलती-notebook खाली है — पहले कोई टेस्ट दो, गलतियाँ अपने आप यहाँ जुड़ेंगी। तब तक परीक्षा या विषय से टेस्ट बनाओ।",
+                 "Your mistake notebook is empty — take a test first and mistakes will collect here. Till then, build a test from an exam or subject.") +
+              '</p>';
+          }
+        } else if (cfg.src === "exam") {
           pickHtml = customSelect("er-custom-exam", "परीक्षा चुनो",
             exams.map(function (e) {
               return { value: e.key, label: e.title + " · " + e.tests + " टेस्ट · " + e.qs + " सवाल" };
@@ -2494,22 +2605,44 @@
           customChip("mode", "hall", "Exam Hall", cfg.mode === "hall") +
           customChip("mode", "sectional", "सेक्शन टाइमर", cfg.mode === "sectional") +
           '</div>';
+        var levelHtml = '<label style="display:block;margin:14px 0 6px;font-weight:700">' +
+          _T("सवाल का स्तर", "Question level") + '</label>' +
+          '<div class="er-cat-pills" role="group" aria-label="' +
+          _T("सवाल का स्तर चुनो", "Choose question level") + '">' +
+          customChip("level", "mix", _T("सभी स्तर", "All levels"), cfg.level === "mix") +
+          customChip("level", "easy", "Easy", cfg.level === "easy") +
+          customChip("level", "med", "Medium", cfg.level === "med") +
+          customChip("level", "hard", "Hard", cfg.level === "hard") +
+          '</div>' +
+          '<p style="margin:6px 0 0;color:var(--muted);font-size:13px">' +
+          _T("स्तर सवाल की लंबाई और हल के चरणों से अनुमानित है।",
+             "Level is estimated from question length and solution steps.") + '</p>';
+        var freshHtml = '<label style="display:block;margin:14px 0 6px;font-weight:700">' +
+          _T("दोहराव", "Repetition") + '</label>' +
+          '<div class="er-cat-pills" role="group" aria-label="' +
+          _T("दोहराव चुनो", "Choose repetition") + '">' +
+          customChip("fresh", "on", _T("सिर्फ़ नए सवाल", "Only new questions"), cfg.fresh === "on") +
+          customChip("fresh", "off", _T("दोहराव चलेगा", "Repeats allowed"), cfg.fresh === "off") +
+          '</div>';
         var langHtml = '<label style="display:block;margin:14px 0 6px;font-weight:700">भाषा</label>' +
           '<div class="er-cat-pills" role="group" aria-label="भाषा चुनो">' +
           customChip("lang", "both", "दोनों", cfg.lang === "both") +
           customChip("lang", "hi", "हिंदी", cfg.lang === "hi") +
           customChip("lang", "en", "English", cfg.lang === "en") +
           '</div>';
-        var enough = poolQ >= 5;
+        var enough = poolQ >= 5 && cfg.src !== "weak" ||
+          (cfg.src === "weak" && customWeakInfo().total > 0 && poolQ >= 5);
         app.innerHTML =
           '<div class="wrap" style="max-width:760px;margin:0 auto;padding:16px">' +
           '<p><button class="btn btn-ghost" type="button" data-custom-back>← वापस जाएँ</button></p>' +
           '<section class="tb-card" aria-label="अपना टेस्ट खुद बनाओ">' +
           '<h2>अपना टेस्ट खुद बनाओ</h2>' +
-          srcHtml + pickHtml + countHtml + timeHtml + modeHtml + langHtml +
+          srcHtml + pickHtml + countHtml + levelHtml + freshHtml + timeHtml + modeHtml + langHtml +
           '<p style="margin-top:16px"><b>' + esc(customSourceLabel(cfg)) + '</b> से ' +
           '<span class="num">' + Math.min(cfg.count, poolQ) + '</span> सवाल · ' +
           '<span class="num">' + minutes + '</span> मिनट' +
+          ' · ' + esc(customLevelLabel(cfg.level)) +
+          (cfg.fresh === "on" ? ' · ' + _T("सिर्फ़ नए सवाल", "Only new questions") : '') +
           (poolQ < cfg.count ? ' · इस स्रोत में कुल <span class="num">' + poolQ + '</span> सवाल हैं' : '') +
           '</p>' +
           (erCustomError ? '<p role="alert" style="color:#b91c1c;font-weight:700">' + esc(erCustomError) + '</p>' : '') +
@@ -2574,7 +2707,9 @@
           return;
         }
         var label = customSourceLabel(cfg);
-        var order = customShuffle(pool.slice());
+        var weakInfo = cfg.src === "weak" ? customWeakInfo() : null;
+        var seenQ = cfg.fresh === "on" ? customSeenLoad() : {};
+        var order = cfg.src === "weak" ? pool.slice() : customShuffle(pool.slice());
         var collected = [], seen = {}, usedSrc = [];
         showTestLoading({ name: "अपना टेस्ट बन रहा है" });
         var i = 0, loaded = 0;
@@ -2587,14 +2722,17 @@
           var groups = {}, groupOrder = [];
           collected.forEach(function (it) {
             if (!groups[it.sec]) { groups[it.sec] = []; groupOrder.push(it.sec); }
-            groups[it.sec].push(it.q);
+            groups[it.sec].push(it);
           });
-          var qs = [], sections = [];
+          var qs = [], sections = [], srcIds = [], origIdx = [];
           groupOrder.forEach(function (sec) {
             var from = qs.length;
-            customShuffle(groups[sec]).forEach(function (q) { qs.push(q); });
+            customShuffle(groups[sec]).forEach(function (it) {
+              qs.push(it.q); srcIds.push(it.pid); origIdx.push(it.qi);
+            });
             sections.push({ name: sec, from: from, to: qs.length - 1 });
           });
+          customSeenMark(collected);
           var negCount = {}, marksCount = {}, negLabelOf = {};
           usedSrc.forEach(function (c) {
             var neg = (c.neg != null ? c.neg : 0.25);
@@ -2613,14 +2751,18 @@
           var neg = +mostCommon(negCount, 0.25);
           var test = {
             id: "custom-" + Date.now(),
-            name: "अपना टेस्ट — " + label,
-            en: "Custom Test · " + label,
+            name: "अपना टेस्ट — " + label +
+              (cfg.level !== "mix" ? " · " + customLevelLabel(cfg.level) : ""),
+            en: "Custom Test · " + label +
+              (cfg.level !== "mix" ? " · " + cfg.level : ""),
             questions: qs,
             minutes: cfg.minutes || qs.length,
             marksEach: +mostCommon(marksCount, 1),
             negEach: neg,
             negLabel: negLabelOf[neg] || String(neg),
             sections: sections,
+            __srcIds: srcIds,
+            __origIdx: origIdx,
             retryOnly: true,
             __opts: qs.map(function (q) {
               return String((q.o && q.o.length) || 4);
@@ -2630,7 +2772,8 @@
         }
         function next() {
           if (!document.getElementById("tb-loading")) return;
-          if (collected.length >= cfg.count || i >= order.length || loaded >= 14) {
+          var loadCap = (cfg.level !== "mix" || cfg.src === "weak") ? 24 : 14;
+          if (collected.length >= cfg.count || i >= order.length || loaded >= loadCap) {
             finish();
             return;
           }
@@ -2640,14 +2783,18 @@
             if (ok) {
               var full = findCat(entry.id);
               if (full && full.questions) {
-                var valid = [];
+                var valid = [], mistakeFirst = [];
                 full.questions.forEach(function (q, qi) {
                   if (!q || q.del || q.unv) return;
                   if (!q.o || q.o.length < 2) return;
                   if (typeof q.a !== "number" || q.a < 0 || q.a >= q.o.length) return;
-                  valid.push(qi);
+                  var isMist = !!(weakInfo && weakInfo.exact[entry.id + "|" + qi]);
+                  if (cfg.level !== "mix" && customLevelOf(q) !== cfg.level) return;
+                  if (cfg.fresh === "on" && !isMist && seenQ[entry.id + "|" + qi]) return;
+                  if (isMist) mistakeFirst.push(qi); else valid.push(qi);
                 });
                 customShuffle(valid);
+                valid = mistakeFirst.concat(valid);
                 var remainingTests = Math.max(1, Math.min(4, order.length - i + 1));
                 var take = Math.max(2, Math.ceil((cfg.count - collected.length) / remainingTests));
                 var added = 0;
@@ -2658,10 +2805,17 @@
                     "|" + (q.o || []).join("|").slice(0, 80);
                   if (seen[key]) continue;
                   seen[key] = 1;
+                  var secLabel = label;
+                  if (cfg.src === "subject") secLabel = cfg.subject;
+                  else if (cfg.src === "weak") {
+                    try {
+                      var sbj = customSubjectOf(full);
+                      secLabel = sbj ? sbj + " — " + customChapterOf(full)
+                        : customSecName(full, valid[vi], label);
+                    } catch (e3) { secLabel = customSecName(full, valid[vi], label); }
+                  } else secLabel = customSecName(full, valid[vi], label);
                   collected.push({
-                    q: q,
-                    sec: cfg.src === "subject" ? cfg.subject
-                      : customSecName(full, valid[vi], label)
+                    q: q, pid: entry.id, qi: valid[vi], sec: secLabel
                   });
                   added++;
                 }
