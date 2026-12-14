@@ -7107,6 +7107,142 @@
         erJheelState().quiz = null;
         erJheelRefresh();
       }
+      /* Rashtriya udyan kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         rashtriya udyan, bagh abhayaranya aur
+         Ramsar sthalon ke sawal seedhe aate
+         hain (research: kai sources) — 60
+         tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erVanBest
+         mein). Kisi site se copy nahi.
+         English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_VAN_TABS = [["udyan", "राष्ट्रीय उद्यान", "National Parks"], ["bagh", "बाघ अभयारण्य", "Tiger Reserves"], ["pakshi", "पक्षी व आर्द्रभूमि", "Birds & Wetlands"], ["jeev", "वन्यजीव तथ्य", "Wildlife Facts"]];
+      var ER_VAN = {"udyan": [["भारत का पहला राष्ट्रीय उद्यान (1936)", "India's first national park (1936)", "जिम कॉर्बेट", "Jim Corbett"], ["भारत का सबसे बड़ा राष्ट्रीय उद्यान", "India's largest national park", "हेमिस", "Hemis"], ["एक सींग वाले गैंडे के लिए प्रसिद्ध उद्यान", "Park famous for one-horned rhino", "काजीरंगा", "Kaziranga"], ["गिर राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है", "Gir National Park is famous for", "एशियाई शेर", "Asiatic lion"], ["रणथंभौर राष्ट्रीय उद्यान किस राज्य में है", "Ranthambore National Park is in which state", "राजस्थान", "Rajasthan"], ["सुंदरवन किसके लिए प्रसिद्ध है", "Sundarbans is famous for", "बंगाल टाइगर", "Bengal tiger"], ["केवलादेव राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है", "Keoladeo National Park is famous for", "पक्षी", "Birds"], ["कान्हा राष्ट्रीय उद्यान किस राज्य में है", "Kanha National Park is in which state", "मध्य प्रदेश", "Madhya Pradesh"], ["पेरियार राष्ट्रीय उद्यान किस राज्य में है", "Periyar National Park is in which state", "केरल", "Kerala"], ["नागरहोल राष्ट्रीय उद्यान किस राज्य में है", "Nagarhole National Park is in which state", "कर्नाटक", "Karnataka"], ["दाचीगाम राष्ट्रीय उद्यान का प्रसिद्ध हिरण", "Famous deer of Dachigam National Park", "हंगुल हिरण", "Hangul deer"], ["नंदा देवी राष्ट्रीय उद्यान किस राज्य में है", "Nanda Devi National Park is in which state", "उत्तराखंड", "Uttarakhand"], ["ग्रेट हिमालयन राष्ट्रीय उद्यान किस राज्य में है", "Great Himalayan National Park is in which state", "हिमाचल प्रदेश", "Himachal Pradesh"], ["नामदाफा राष्ट्रीय उद्यान किस राज्य में है", "Namdapha National Park is in which state", "अरुणाचल प्रदेश", "Arunachal Pradesh"], ["भारत का सबसे छोटा राष्ट्रीय उद्यान", "India's smallest national park", "साउथ बटन द्वीप", "South Button Island"]], "bagh": [["प्रोजेक्ट टाइगर किस वर्ष शुरू हुआ", "Project Tiger was launched in which year", "1973", "1973"], ["भारत का राष्ट्रीय पशु", "National animal of India", "बंगाल टाइगर", "Bengal tiger"], ["सबसे अधिक बाघों वाला राज्य (2022 गणना)", "State with most tigers (2022 census)", "मध्य प्रदेश", "Madhya Pradesh"], ["भारत का सबसे बड़ा बाघ अभयारण्य", "India's largest tiger reserve", "नागार्जुनसागर-श्रीशैलम", "Nagarjunasagar-Srisailam"], ["पन्ना बाघ अभयारण्य से बहने वाली नदी", "River flowing through Panna Tiger Reserve", "केन नदी", "Ken river"], ["दुधवा बाघ अभयारण्य किस राज्य में है", "Dudhwa Tiger Reserve is in which state", "उत्तर प्रदेश", "Uttar Pradesh"], ["वाल्मीकि बाघ अभयारण्य किस राज्य में है", "Valmiki Tiger Reserve is in which state", "बिहार", "Bihar"], ["सिमलीपाल बाघ अभयारण्य किस राज्य में है", "Simlipal Tiger Reserve is in which state", "ओडिशा", "Odisha"], ["मेलघाट बाघ अभयारण्य किस राज्य में है", "Melghat Tiger Reserve is in which state", "महाराष्ट्र", "Maharashtra"], ["अचानकमार बाघ अभयारण्य किस राज्य में है", "Achanakmar Tiger Reserve is in which state", "छत्तीसगढ़", "Chhattisgarh"], ["पलामू बाघ अभयारण्य किस राज्य में है", "Palamu Tiger Reserve is in which state", "झारखंड", "Jharkhand"], ["बुक्सा बाघ अभयारण्य किस राज्य में है", "Buxa Tiger Reserve is in which state", "पश्चिम बंगाल", "West Bengal"], ["डंपा बाघ अभयारण्य किस राज्य में है", "Dampa Tiger Reserve is in which state", "मिजोरम", "Mizoram"], ["नामेरी बाघ अभयारण्य किस राज्य में है", "Nameri Tiger Reserve is in which state", "असम", "Assam"], ["अंतरराष्ट्रीय बाघ दिवस कब मनाया जाता है", "International Tiger Day is observed on", "29 जुलाई", "29 July"]], "pakshi": [["रामसर सम्मेलन किस वर्ष हुआ", "Ramsar Convention was adopted in which year", "1971", "1971"], ["रामसर शहर किस देश में है", "Ramsar city is in which country", "ईरान", "Iran"], ["सबसे अधिक रामसर स्थलों वाला राज्य", "State with the most Ramsar sites", "तमिलनाडु", "Tamil Nadu"], ["लोकटक झील किस राज्य में है", "Loktak Lake is in which state", "मणिपुर", "Manipur"], ["वुलर झील किस केंद्र शासित प्रदेश में है", "Wular Lake is in which UT", "जम्मू और कश्मीर", "Jammu and Kashmir"], ["सांभर झील किस राज्य में है", "Sambhar Lake is in which state", "राजस्थान", "Rajasthan"], ["हरिके आर्द्रभूमि किस राज्य में है", "Harike Wetland is in which state", "पंजाब", "Punjab"], ["दीपोर बील किस राज्य में है", "Deepor Beel is in which state", "असम", "Assam"], ["अष्टमुड़ी झील किस राज्य में है", "Ashtamudi Lake is in which state", "केरल", "Kerala"], ["भारत का राष्ट्रीय पक्षी", "National bird of India", "मोर", "Peacock"], ["राजस्थान का राज्य पक्षी", "State bird of Rajasthan", "गोडावण", "Great Indian bustard"], ["केवलादेव का प्रसिद्ध प्रवासी सारस", "Famous migratory crane of Keoladeo", "साइबेरियन क्रेन", "Siberian crane"], ["सुल्तानपुर राष्ट्रीय उद्यान किस राज्य में है", "Sultanpur National Park is in which state", "हरियाणा", "Haryana"], ["नल सरोवर किस राज्य में है", "Nal Sarovar is in which state", "गुजरात", "Gujarat"], ["भितरकनिका किसके लिए प्रसिद्ध है", "Bhitarkanika is famous for", "खारे पानी के मगरमच्छ", "Saltwater crocodiles"]], "jeev": [["भारत का राष्ट्रीय जलीय जीव", "National aquatic animal of India", "गंगा डॉल्फिन", "Ganges dolphin"], ["भारत का राष्ट्रीय विरासत पशु", "National heritage animal of India", "हाथी", "Elephant"], ["हिम तेंदुआ मुख्यतः किस क्षेत्र में मिलता है", "Snow leopard is mainly found in which region", "हिमालय क्षेत्र", "Himalayan region"], ["रेड पांडा किस राज्य का राज्य पशु है", "Red panda is the state animal of which state", "सिक्किम", "Sikkim"], ["संगाई हिरण किस राज्य में मिलता है", "Sangai deer is found in which state", "मणिपुर", "Manipur"], ["नीलगिरि ताहर किस राज्य का राज्य पशु है", "Nilgiri tahr is the state animal of which state", "तमिलनाडु", "Tamil Nadu"], ["लायन-टेल्ड मकाक मुख्यतः कहाँ मिलता है", "Lion-tailed macaque is mainly found where", "पश्चिमी घाट", "Western Ghats"], ["घड़ियाल के लिए प्रसिद्ध नदी", "River famous for gharials", "चंबल नदी", "Chambal river"], ["ओलिव रिडले कछुए अंडे देने किस तट पर आते हैं", "Olive ridley turtles nest on which coast", "ओडिशा तट", "Odisha coast"], ["वन्यजीव संरक्षण अधिनियम किस वर्ष बना", "Wildlife Protection Act was enacted in which year", "1972", "1972"], ["भारतीय वन्यजीव संस्थान कहाँ है", "Wildlife Institute of India is located at", "देहरादून", "Dehradun"], ["प्रोजेक्ट एलिफेंट किस वर्ष शुरू हुआ", "Project Elephant was launched in which year", "1992", "1992"], ["प्रोजेक्ट चीता में पहले चीते किस देश से आए", "First cheetahs under Project Cheetah came from", "नामीबिया", "Namibia"], ["कूनो राष्ट्रीय उद्यान किस राज्य में है", "Kuno National Park is in which state", "मध्य प्रदेश", "Madhya Pradesh"], ["भारत में एशियाई चीता विलुप्त किस वर्ष घोषित हुआ", "Asiatic cheetah was declared extinct in India in", "1952", "1952"]]};
+      function erVanState() {
+        if (!window.__erVan) window.__erVan = { tab: "udyan", quiz: null };
+        return window.__erVan;
+      }
+      function erVanBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erVanBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erVanQuizMake(tab) {
+        var list = ER_VAN[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erVanQuizHtml() {
+        var st = erVanState(), qz = st.quiz;
+        if (!qz) {
+          var best = erVanBest();
+          return '<button type="button" data-van-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-van-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-van-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erVanHtml() {
+        var st = erVanState();
+        var tabs = ER_VAN_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-van-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_VAN[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-van-card" data-home-extra aria-label="' +
+          erST("🦁 राष्ट्रीय उद्यान केंद्र", "National Parks & Wildlife Centre") + '">' +
+          "<h2>" + erST("🦁 राष्ट्रीय उद्यान केंद्र", "National Parks & Wildlife Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में राष्ट्रीय उद्यान, बाघ अभयारण्य और रामसर स्थलों के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "National parks, tiger reserves and Ramsar sites are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-van-quiz" style="margin-top:14px">' +
+          erVanQuizHtml() + "</div></section>";
+      }
+      function erVanRefresh() {
+        var card = document.getElementById("er-van-card");
+        if (card) card.outerHTML = erVanHtml();
+      }
+      function erVanQuizStart() {
+        var st = erVanState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erVanQuizMake(st.tab) };
+        erVanRefresh();
+      }
+      function erVanQuizAnswer(val) {
+        var st = erVanState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erVanBest()) {
+            try {
+              localStorage.setItem("erVanBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erVanQuizMake(st.tab);
+        erVanRefresh();
+      }
+      function erVanQuizStop() {
+        erVanState().quiz = null;
+        erVanRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7887,7 +8023,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -7921,6 +8057,7 @@
         "er-ras-card": "bharat",
         "er-par-card": "bharat",
         "er-jheel-card": "bharat",
+        "er-van-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
