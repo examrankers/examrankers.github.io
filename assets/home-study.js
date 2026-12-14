@@ -8597,6 +8597,143 @@
         erVitState().quiz = null;
         erVitRefresh();
       }
+      /* Padap-jeevan kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         prakash sanshleshan, jaylam-phloem,
+         paadap hormone aur prajanan tathya
+         seedhe poochhe jate hain (research:
+         kai sources; auxin-lambai, ethylene-
+         fal pakna, ABA-prasupti) — 60 tathya
+         4 samoohon mein + chhipaakar abhyaas
+         (streak, best erPadapBest mein). Kisi
+         site se copy nahi. English mode mein
+         angrezi, Hindi leak nahi. */
+      var ER_PADAP_TABS = [["sanshleshan", "प्रकाश संश्लेषण", "Photosynthesis"], ["ang", "अंग व ऊतक", "Parts & Tissues"], ["hormone", "पादप हार्मोन", "Plant Hormones"], ["prajanan", "प्रजनन व वृद्धि", "Reproduction & Growth"]];
+      var ER_PADAP = {"sanshleshan": [["पौधे अपना भोजन किस प्रक्रिया से बनाते हैं", "Plants make their food by", "प्रकाश संश्लेषण", "photosynthesis"], ["प्रकाश संश्लेषण मुख्यतः पौधे के किस अंग में होता है", "Photosynthesis mainly occurs in", "पत्ती", "leaf"], ["पत्ती का हरा वर्णक कौन सा है", "Green pigment of the leaf is", "क्लोरोफिल", "chlorophyll"], ["क्लोरोफिल में कौन सा खनिज होता है", "Mineral present in chlorophyll is", "मैग्नीशियम", "magnesium"], ["प्रकाश संश्लेषण में पौधा कौन सी गैस लेता है", "Gas taken in during photosynthesis is", "कार्बन डाइऑक्साइड", "carbon dioxide"], ["प्रकाश संश्लेषण में कौन सी गैस निकलती है", "Gas released during photosynthesis is", "ऑक्सीजन", "oxygen"], ["प्रकाश संश्लेषण का मुख्य उत्पाद क्या है", "Main product of photosynthesis is", "ग्लूकोज़", "glucose"], ["प्रकाश संश्लेषण के लिए ऊर्जा का स्रोत क्या है", "Energy source for photosynthesis is", "सूर्य का प्रकाश", "sunlight"], ["पत्ती में गैसों के आदान-प्रदान के छिद्र क्या कहलाते हैं", "Pores for gas exchange in a leaf are", "रंध्र (स्टोमेटा)", "stomata"], ["रंध्र को खोलने-बंद करने वाली कोशिकाएँ कौन सी हैं", "Cells that open and close stomata are", "रक्षक कोशिकाएँ", "guard cells"], ["पत्ती से जलवाष्प निकलना क्या कहलाता है", "Loss of water vapour from leaves is", "वाष्पोत्सर्जन", "transpiration"], ["प्रकाश संश्लेषण कोशिका के किस अंगक में होता है", "Photosynthesis occurs in which organelle", "हरितलवक (क्लोरोप्लास्ट)", "chloroplast"], ["अधिकांश पौधों में प्रकाश संश्लेषण सबसे तेज़ किस प्रकाश में होता है", "Photosynthesis is fastest in which light for most plants", "लाल व नीला प्रकाश", "red and blue light"], ["रात में पौधे मुख्यतः कौन सी प्रक्रिया करते हैं", "At night plants mainly carry out", "श्वसन", "respiration"], ["कैक्टस जैसे मरुस्थलीय पौधों में प्रकाश संश्लेषण किस अंग से होता है", "In desert plants like cactus, photosynthesis occurs in", "हरे तने से", "green stem"]], "ang": [["जड़ से पत्तियों तक जल व खनिज कौन ले जाता है", "Water and minerals rise from roots through", "जाइलम", "xylem"], ["पत्तियों से बना भोजन पौधे में कौन पहुँचाता है", "Prepared food is carried through", "फ्लोएम", "phloem"], ["पौधे की लंबाई में वृद्धि किस ऊतक से होती है", "Growth in length of a plant is due to", "शीर्षस्थ विभज्योतक", "apical meristem"], ["तने की मोटाई बढ़ाने वाला ऊतक कौन सा है", "Tissue that increases stem thickness is", "कैम्बियम (पार्श्व विभज्योतक)", "cambium (lateral meristem)"], ["पौधे को सहारा व लचीलापन देने वाला ऊतक कौन सा है", "Tissue giving support and flexibility is", "कॉलेनकाइमा (स्थूलकोण ऊतक)", "collenchyma"], ["पौधे को कठोरता देने वाला मृत ऊतक कौन सा है", "Dead tissue giving hardness to plants is", "स्क्लेरेनकाइमा (दृढ़ ऊतक)", "sclerenchyma"], ["मूसला जड़ का उदाहरण कौन सा है", "Example of a tap root is", "गाजर", "carrot"], ["रेशेदार (झकड़ा) जड़ का उदाहरण कौन सा है", "Example of fibrous roots is", "गेहूँ", "wheat"], ["भोजन संग्रह करने वाला भूमिगत तना कौन सा है", "Underground stem storing food is", "आलू (कंद)", "potato (tuber)"], ["प्याज़ में भोजन किस भाग में संग्रहित होता है", "In onion, food is stored in", "मांसल पत्तियों में", "fleshy leaves"], ["मटर में प्रतान (टेंड्रिल) किसका रूपांतरण है", "Tendril in pea is a modification of", "पत्ती का", "leaf"], ["कैक्टस के काँटे किसका रूपांतरण हैं", "Spines of cactus are modified", "पत्तियाँ", "leaves"], ["घटपर्णी (पिचर प्लांट) कीट क्यों पकड़ता है", "Pitcher plant traps insects mainly for", "नाइट्रोजन की कमी पूरी करने हेतु", "nitrogen"], ["अमरबेल किस प्रकार का पौधा है", "Cuscuta (amarbel) is which type of plant", "परजीवी पौधा", "parasitic plant"], ["जड़ के सिरे की रक्षा करने वाली संरचना क्या है", "Structure protecting the root tip is", "मूल गोप (रूट कैप)", "root cap"]], "hormone": [["कोशिका लंबाई व प्रकाश की ओर झुकाव से जुड़ा हार्मोन कौन सा है", "Hormone for cell elongation and bending to light is", "ऑक्सिन", "auxin"], ["प्राकृतिक ऑक्सिन का प्रमुख उदाहरण कौन सा है", "Main natural auxin is", "इंडोल एसिटिक अम्ल (IAA)", "indole acetic acid (IAA)"], ["तने की लंबाई व बीज अंकुरण बढ़ाने वाला हार्मोन कौन सा है", "Hormone promoting stem elongation and seed germination is", "जिबरेलिन", "gibberellin"], ["कोशिका विभाजन को बढ़ावा देने वाला हार्मोन कौन सा है", "Hormone promoting cell division is", "साइटोकाइनिन", "cytokinin"], ["फल पकाने वाला गैसीय हार्मोन कौन सा है", "Gaseous hormone that ripens fruit is", "एथिलीन", "ethylene"], ["बीज प्रसुप्ति व रंध्र बंद करने वाला हार्मोन कौन सा है", "Hormone for seed dormancy and stomatal closure is", "एब्सिसिक अम्ल (ABA)", "abscisic acid (ABA)"], ["शीर्षस्थ प्रभाविता (ऊपरी कली का दबदबा) किस हार्मोन से होती है", "Apical dominance is caused by", "ऑक्सिन (शीर्ष कली से)", "auxin from the apical bud"], ["पत्तियों का पीला पड़ना (जीर्णता) देर से करने वाला हार्मोन कौन सा है", "Hormone delaying leaf yellowing (senescence) is", "साइटोकाइनिन (जीर्णता रोकने वाला)", "cytokinin (delays senescence)"], ["कलम में जड़ निकलवाने के लिए कौन सा हार्मोन उपयोगी है", "Hormone used to root stem cuttings is", "ऑक्सिन (जड़-प्रेरक)", "auxin (rooting hormone)"], ["खरपतवारनाशी के रूप में उपयोग होने वाला कृत्रिम ऑक्सिन कौन सा है", "Synthetic auxin used as a weedicide is", "2,4-D", "2,4-D"], ["बौने पौधों की लंबाई बढ़ाने में सहायक हार्मोन कौन सा है", "Hormone that can elongate dwarf plants is", "जिबरेलिन (GA3)", "gibberellin (GA3)"], ["तनाव हार्मोन किसे कहा जाता है", "Which is called the stress hormone in plants", "एब्सिसिक अम्ल", "abscisic acid"], ["नारियल के दूध में पाया जाने वाला प्राकृतिक साइटोकाइनिन कौन सा है", "Natural cytokinin in coconut milk is", "ज़ियाटिन", "zeatin"], ["बिना बीज वाले फल (अनिषेकफलन) किससे प्रेरित होते हैं", "Seedless fruits (parthenocarpy) can be induced by", "ऑक्सिन व जिबरेलिन से", "auxin and gibberellin"], ["पत्ती व फल का गिरना (विलगन) मुख्यतः किस हार्मोन से बढ़ता है", "Leaf and fruit fall (abscission) is mainly promoted by", "एथिलीन से", "ethylene (abscission)"]], "prajanan": [["फूल का नर जनन अंग कौन सा है", "Male reproductive part of a flower is", "पुंकेसर", "stamen"], ["फूल का मादा जनन अंग कौन सा है", "Female reproductive part of a flower is", "स्त्रीकेसर (अंडप)", "carpel (pistil)"], ["परागकण कहाँ बनते हैं", "Pollen grains are formed in", "परागकोश में", "anther"], ["बीजांड निषेचन के बाद किसमें बदलता है", "After fertilisation, the ovule becomes", "बीज", "seed"], ["अंडाशय निषेचन के बाद किसमें बदलता है", "After fertilisation, the ovary becomes", "फल", "fruit"], ["परागकण का वर्तिकाग्र तक पहुँचना क्या कहलाता है", "Transfer of pollen to the stigma is", "परागण", "pollination"], ["एक ही फूल में परागण क्या कहलाता है", "Pollination within the same flower is", "स्वपरागण", "self-pollination"], ["मक्का में परागण मुख्यतः किससे होता है", "Pollination in maize is mainly by", "वायु से", "wind"], ["आम व सरसों में परागण मुख्यतः किससे होता है", "Pollination in mango and mustard is mainly by", "कीटों से", "insects"], ["एकबीजपत्री पौधे का उदाहरण कौन सा है", "Example of a monocot plant is", "मक्का", "maize"], ["द्विबीजपत्री पौधे का उदाहरण कौन सा है", "Example of a dicot plant is", "चना", "chickpea"], ["वानस्पतिक प्रजनन का उदाहरण कौन सा है", "Example of vegetative propagation is", "गन्ने की कलम", "sugarcane cutting"], ["ब्रायोफिलम (पत्थरचट्टा) में नई पौध कहाँ से निकलती है", "In Bryophyllum, new plants grow from", "पत्ती के किनारों से", "leaf margins"], ["बीज अंकुरण के लिए आवश्यक शर्तें कौन सी हैं", "Conditions needed for seed germination are", "जल, वायु व उचित ताप", "water, air and suitable temperature"], ["प्रकाश की ओर तने का झुकना क्या कहलाता है", "Bending of a shoot towards light is", "प्रकाशानुवर्तन", "phototropism"]]};
+      function erPadapState() {
+        if (!window.__erPadap) window.__erPadap = { tab: "sanshleshan", quiz: null };
+        return window.__erPadap;
+      }
+      function erPadapBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erPadapBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erPadapQuizMake(tab) {
+        var list = ER_PADAP[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erPadapQuizHtml() {
+        var st = erPadapState(), qz = st.quiz;
+        if (!qz) {
+          var best = erPadapBest();
+          return '<button type="button" data-padap-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-padap-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-padap-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erPadapHtml() {
+        var st = erPadapState();
+        var tabs = ER_PADAP_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-padap-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_PADAP[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-padap-card" data-home-extra aria-label="' +
+          erST("🌱 पादप-जीवन केंद्र", "Plant Life Centre") + '">' +
+          "<h2>" + erST("🌱 पादप-जीवन केंद्र", "Plant Life Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में प्रकाश संश्लेषण, पादप हार्मोन और प्रजनन सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Photosynthesis, plant hormones and reproduction are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-padap-quiz" style="margin-top:14px">' +
+          erPadapQuizHtml() + "</div></section>";
+      }
+      function erPadapRefresh() {
+        var card = document.getElementById("er-padap-card");
+        if (card) card.outerHTML = erPadapHtml();
+      }
+      function erPadapQuizStart() {
+        var st = erPadapState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erPadapQuizMake(st.tab) };
+        erPadapRefresh();
+      }
+      function erPadapQuizAnswer(val) {
+        var st = erPadapState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erPadapBest()) {
+            try {
+              localStorage.setItem("erPadapBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erPadapQuizMake(st.tab);
+        erPadapRefresh();
+      }
+      function erPadapQuizStop() {
+        erPadapState().quiz = null;
+        erPadapRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9377,7 +9514,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9422,6 +9559,7 @@
         "er-maapan-card": "vigyan",
         "er-sharir-card": "vigyan",
         "er-vit-card": "vigyan",
+        "er-padap-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
