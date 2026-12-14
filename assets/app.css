@@ -1,8 +1,4 @@
-/* ExamRankers shared CSS — sab pages ki main style.
-   CSS badlav yahin karo, HTML pages mein nahi. */
-
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       :root {
         --bg: #f3f5fa;
         --surface: #ffffff;
@@ -56,7 +52,6 @@
         main.wrap#app { margin: 0 !important; padding: 0 !important; }
         .tb-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
       }
-
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
@@ -71,16 +66,12 @@
       h1, h2.section-title, .panel h2, .verdict { font-family: "Tiro Devanagari Hindi", "Poppins", "Hind", serif; }
       button { font-family: inherit; }
       :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-
-      /* ---------- shell: dark sidebar + white top bar (Testbook layout) ---------- */
       .shell {
         display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start;
         min-height: 100dvh;
       }
       .content-col { min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
       .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 22px 26px 48px; min-width: 0; }
-
-      /* dark left sidebar */
       .sidebar {
         position: sticky; top: 0; height: 100dvh; overflow-y: auto;
         background: linear-gradient(180deg, #0c1a36 0%, #12264e 100%); color: #fff;
@@ -125,8 +116,6 @@
       .side-stats .row b { font-size: 17px; color: #fff; }
       .side-free { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13.5px; font-weight: 700; color: #3ddbb9; }
       .sidebar-scrim { display: none; }
-
-      /* white top bar over the content area */
       .topbar {
         position: sticky; top: 0; z-index: 50;
         background: #fff; border-bottom: 1px solid var(--line);
@@ -147,7 +136,6 @@
       .topbar-brand { display: none; flex: 0 0 auto; }
       .topbar-brand .brand-text b { color: #141a24; font-size: 19px; }
       .topbar-brand .brand-text b em { color: #ea580c; }
-
       .header-search {
         flex: 1 1 auto; max-width: 640px; height: 44px;
         display: flex; align-items: center; gap: 9px;
@@ -196,7 +184,6 @@
       .er-sf-chip.active small { color: #e0f7ff; }
       .card-pace { background: var(--primary-soft); color: var(--primary); border-radius: 99px; padding: 1px 8px; font-weight: 700; }
       @media (max-width: 560px) { .er-sf { padding: 10px; } }
-
       .top-icons { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
       .lang-wrap, .bell-wrap, .profile-wrap { position: relative; flex: 0 0 auto; }
       .top-icon-btn {
@@ -215,7 +202,6 @@
       }
       .profile-btn:hover { background: var(--tb-cyan-dark); }
       .profile-btn svg { width: 22px; height: 22px; }
-
       .dropdown {
         position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
         min-width: 288px; max-width: calc(100vw - 24px); max-height: 72vh; overflow-y: auto;
@@ -239,7 +225,6 @@
       .profile-ava svg { width: 23px; height: 23px; }
       .profile-head b { display: block; font-family: "Poppins", "Hind", sans-serif; font-size: 15.5px; line-height: 1.25; }
       .profile-head span { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
-
       @media (max-width: 1023px) {
         .shell { grid-template-columns: minmax(0, 1fr); }
         .icon-btn { display: inline-flex; }
@@ -267,16 +252,12 @@
         .sidebar { transition: none; }
         .side-item .chev { transition: none; }
       }
-      /* ---------- section headings ---------- */
       .section-head { display: flex; align-items: center; gap: 12px; margin: 34px 0 4px; scroll-margin-top: calc(var(--header-h) + 14px); }
-
       .search-count { margin: 14px 2px 0; font-size: 14.5px; font-weight: 700; color: var(--tb-cyan-dark); }
       .search-count:empty { margin: 0; }
       .no-results { margin-top: 22px; background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 26px 20px; text-align: center; }
       .no-results b { font-size: 18px; font-family: "Poppins", "Hind", sans-serif; color: var(--navy); }
       .no-results p { color: var(--muted); margin: 6px auto 14px; max-width: 52ch; }
-
-      /* ---------- category bands (Railway / SSC / Banking / State PSC) ---------- */
       .cat-block { margin-top: 34px; scroll-margin-top: calc(var(--header-h) + 14px); --cb: var(--primary); --cb-soft: var(--primary-soft); }
       .cat-railway { --cb: var(--primary); --cb-soft: var(--primary-soft); }
       .cat-ssc { --cb: var(--teal); --cb-soft: var(--teal-soft); }
@@ -291,8 +272,6 @@
       .cat-band-text p { margin: 1px 0 0; color: var(--muted); font-size: 13.5px; }
       .cat-band-count { margin-left: auto; text-align: right; font-weight: 800; font-size: 14px; color: var(--cb); line-height: 1.45; white-space: nowrap; }
       @media (max-width: 560px) { .cat-band-count { display: none; } }
-
-      /* ---------- exam subsections inside a category ---------- */
       .exam-block { margin-top: 22px; scroll-margin-top: calc(var(--header-h) + 14px); }
       .exam-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
       .exam-head h3 { margin: 0; font-family: "Poppins", "Hind", sans-serif; font-size: 17.5px; font-weight: 600; line-height: 1.3; color: var(--ink); }
@@ -302,8 +281,6 @@
       .year-divider b { font-size: 16px; color: var(--cb); }
       .year-divider span { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
       .year-divider::after { content: ""; flex: 1; height: 1.5px; background: var(--line); }
-
-      /* ---------- test cards (white, dense, Testbook pattern) ---------- */
       .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
       .cat-card {
         position: relative;
@@ -337,8 +314,6 @@
       .card-lang svg { width: 15px; height: 15px; flex: 0 0 auto; }
       .cat-go { display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #1e56d8, #123a9e); color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 8px 16px; white-space: nowrap; }
       .cat-card:hover .cat-go { filter: brightness(1.12); }
-
-      /* ---------- series cards (lilac band, Testbook pattern) ---------- */
       .series-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
       @media (max-width: 1180px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 680px) { .series-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -426,8 +401,6 @@
       @media (max-width: 560px) {
         .test-row-actions .btn { flex: 1; }
       }
-
-      /* ---------- adhure (resume) tests ---------- */
       .resume-section {
         margin-top: 18px; background: var(--accent-soft);
         border: 1px solid #f0d3ae; border-radius: 14px; padding: 16px 18px;
@@ -458,8 +431,6 @@
       .resume-actions .btn, .test-row-actions .btn { min-height: 44px; }
       #pause-modal .modal-actions { justify-content: center; }
       #btn-resume { min-width: min(220px, 100%); min-height: 54px; font-size: 16.5px; }
-
-      /* ---------- buttons ---------- */
       .btn {
         appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
         border-radius: 12px; padding: 10px 22px; min-height: 46px; font-size: 16px;
@@ -472,8 +443,6 @@
       .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
       .btn:disabled { opacity: .45; cursor: not-allowed; }
       .btn-sm { min-height: 40px; padding: 7px 16px; font-size: 15px; border-radius: 8px; }
-
-      /* ---------- instructions ---------- */
       .panel {
         background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 13px;
         box-shadow: var(--shadow); padding: 22px; margin-top: 14px;
@@ -485,8 +454,6 @@
       .fact span { font-size: 13.5px; color: var(--muted); font-weight: 600; }
       .rules { margin: 0 0 20px; padding-left: 20px; color: var(--ink); }
       .rules li { margin-bottom: 6px; } .mode-card[aria-pressed="true"] { border-color: var(--tb-cyan); background: #e6f7fb; }
-
-      /* ---------- instructions page (minimal white, no sidebar) ---------- */
       body.instr { background: #fff; }
       body.instr .sidebar, body.instr .topbar { display: none !important; }
       body.instr .shell { grid-template-columns: minmax(0, 1fr); }
@@ -514,7 +481,6 @@
       .player-page[data-night="1"] .q-fig, .player-page[data-night="1"] .opt-img { background: #f8fafc; border-color: #475569; }
       @media (max-width: 640px) { .q-fig { max-width: 100%; padding: 5px; } .opt-img { max-width: 100%; max-height: 220px; } }
       @media print { .q-fig, .opt-img { break-inside: avoid; } }
-      /* both language (11 Dec 2026): Hindi / English ek hi line mein */
       .q-text .q-en-inline { font-size: 17.5px; }
       .player-page[data-night="1"] .q-en-inline, .player-page[data-night="1"] .sol-en-inline { color: #a8b6c8; }
       .opt-row.right .opt-en-inline, .opt-row.right .lang-slash,
@@ -544,10 +510,8 @@
       .feedback.bad { background: var(--bad-soft); border: 1px solid var(--bad); }
       .feedback b { display: block; margin-bottom: 2px; }
       .sol { margin-top: 8px; text-align: left; }
-
       .q-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
       .q-actions .grow { flex: 1; }
-
       .palette { background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); padding: 16px; }
       .palette h4 { margin: 0 0 10px; font-size: 15.5px; }
       .pal-btn {
@@ -563,7 +527,6 @@
       .badge.ok { background: var(--ok-soft); color: var(--ok); }
       .badge.bad { background: var(--bad-soft); color: var(--bad); }
       .badge.skip { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
-
       .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
       .how > div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
       .how .step-num {
@@ -574,21 +537,16 @@
       }
       .how b { display: block; margin-bottom: 3px; font-size: 16px; }
       .how p { margin: 0; color: var(--muted); font-size: 14.5px; }
-
-      /* ---------- footer ---------- */
       .site-foot { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 26px; text-align: center; color: var(--muted); font-size: 14px; }
       .site-foot .foot-line { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
       .site-foot .foot-line::before, .site-foot .foot-line::after { content: ""; flex: 1; height: 1.5px; background: var(--line); }
       .site-foot .foot-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
       .site-foot .foot-mark svg { width: 19px; height: 19px; }
       .site-foot b { color: var(--navy); font-family: "Poppins", "Hind", sans-serif; }
-
       @media (prefers-reduced-motion: no-preference) {
         .view-in { animation: rise .28s ease both; }
         @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
       }
-
-      /* ---------- Testbook-style player / result / analysis / solutions ---------- */
       body.player { background: #fff; }
       body.player .sidebar, body.player .topbar { display: none !important; }
       body.player .shell { grid-template-columns: minmax(0, 1fr); }
@@ -616,7 +574,6 @@
       }
       .fullscreen-btn:hover { background: rgba(255,255,255,.16); }
       .fullscreen-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
-      /* global Full Screen button (top bar, har screen par) */
       .fs-global-btn {
         appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px;
         background: #fff; color: #0b5f7d; border: 1.5px solid #a8d8ea;
@@ -625,9 +582,6 @@
       }
       .fs-global-btn:hover { border-color: var(--tb-cyan); background: #e6f7fb; }
       .fs-global-btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
-      /* Full Screen mode: sidebar hat jata hai, content poori chaudai leta hai.
-         Ye layout native fullscreen ke saath bhi rehta hai aur uske bina bhi
-         (iframe/phone par native fullscreen mana ho jaye tab bhi button kaam kare). */
       body.fs-mode .sidebar, body.fs-mode .sidebar-scrim { display: none !important; }
       body.fs-mode #menu-btn, body.fs-mode .topbar-brand { display: none !important; }
       body.fs-mode .shell { grid-template-columns: minmax(0, 1fr); }
@@ -640,7 +594,6 @@
         body.fs-mode .player-main { grid-template-columns: minmax(0, 1fr); }
       }
       @media (max-width: 640px) {
-        /* brand ka naam chhupakar Full Screen button ek hi line mein rakho */
         .topbar-brand .brand-text { display: none; }
         .fs-global-btn { padding: 0 10px; font-size: 13px; }
         .top-icons { gap: 4px; }
@@ -648,16 +601,12 @@
       .sol-subhead.mistake svg { color: var(--bad); }
       #pause-confirm-modal .modal-actions { justify-content: center; }
       .tool-btn.is-on { background: #e6f7fb; border-color: var(--tb-cyan); color: var(--tb-cyan-dark); }
-      /* Question font size (A- / A+): 0 chhota, 1 samanya, 2 bada — test screen */
       .player-page[data-qfont="0"] .q-text { font-size: 17px; }
       .player-page[data-qfont="0"] .opt, .player-page[data-qfont="0"] .opt-row { font-size: 15px; }
       .player-page[data-qfont="0"] .q-en-inline, .player-page[data-qfont="0"] .q-en, .player-page[data-qfont="0"] .opt-en-inline { font-size: 14.5px; }
       .player-page[data-qfont="2"] .q-text { font-size: 22px; }
       .player-page[data-qfont="2"] .opt, .player-page[data-qfont="2"] .opt-row { font-size: 18.5px; }
       .player-page[data-qfont="2"] .q-en-inline, .player-page[data-qfont="2"] .q-en, .player-page[data-qfont="2"] .opt-en-inline { font-size: 18px; }
-      /* Night mode (raat mod): test screen halke andhere rang me — sawal,
-         vikalp, palette, footer, topbar, modals. Status rang (hara/begani/
-         laal palette) wahi rehte hain — wahi pehchan. */
       .player-page[data-night="1"] .player-main { background: #161d27; }
       .player-page[data-night="1"] .tb-topbar { background: linear-gradient(135deg, #0c1a36, #14305f); color: #fff; border-bottom: 0; }
       .player-page[data-night="1"] .rate-wrap.on-light { color: #fff; }
@@ -750,8 +699,6 @@
       .opt-row.elim .opt-text { text-decoration: line-through; }
       .half-fill.low { background: #e11d48; }
       .conf-pill.is-on { background: #e6f7fb; border-color: #0090c1; color: #00739b; }
-      /* calculator (11 Dec 2026): CBT on-screen calculator jaisa,
-         sirf abhyaas ke liye — bina eval ke, safe state machine */
       .calc-box { margin-top: 14px; max-width: 320px; border: 1.5px solid #c7d2e0; border-radius: 14px; background: #f8fafc; padding: 12px; }
       .calc-box label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 6px; }
       .calc-key.op { background: #e0f2fe; color: #075985; }
@@ -783,7 +730,6 @@
         #rough-canvas { height: 230px; }
       }
       .player-page[data-night="1"] mark.er-hl { background: #92600a; color: #fff7e0; }
-      /* arrange-apply (11 Dec 2026): arrangement research ke bache sudhaar */
       .series-filter { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
       .series-filter[hidden], .series-filter button[hidden] { display: none; }
       .series-filter button { appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 13.5px;
@@ -834,7 +780,6 @@
       .tb-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
       .tb-table th { background: var(--tb-cyan); color: #fff; text-align: left; padding: 10px 12px; font-weight: 700; line-height: 1.35; }
       .tb-table td { border: 1px solid #e2e8f0; padding: 10px 12px; color: #26344a; font-weight: 600; overflow-wrap: anywhere; }
-      /* result / analysis cards (standard chrome) */
       .tb-card { background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow); padding: 22px; margin-top: 16px; }
       .tb-card h2 { margin: 0 0 6px; font-family: "Poppins","Hind",sans-serif; font-size: 21px; font-weight: 700; color: #141a24; }
       .report-tile { border: 1px solid var(--line); border-radius: 12px; padding: 18px 12px; text-align: center; background: #fbfcfe; }
@@ -853,7 +798,6 @@
       .helpful-btn.is-on { border-color: var(--tb-cyan); color: var(--tb-cyan-dark); background: #e6f7fb; }
       .speed-legend .row { display: flex; align-items: center; gap: 9px; }
       .answer-key-row .row { display: inline-flex; align-items: center; gap: 8px; }
-      /* attempted tests */
       .attempted-card {
         background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow);
         padding: 18px; margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;
@@ -866,7 +810,6 @@
         .fullscreen-btn { padding: 8px 10px; font-size: 13px; }
         .bar-row { grid-template-columns: 86px minmax(0,1fr) 38px; }
       }
-
       .tb-loading { max-width: 520px; margin: 64px auto; text-align: center; padding: 32px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
       .tb-loading p { margin: 6px 0 16px; color: var(--muted); font-weight: 600; }
       .tb-loading-title { color: var(--ink) !important; font-size: 19px; font-weight: 700; }
@@ -874,13 +817,10 @@
       @keyframes tb-spin { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .tb-spinner { animation: none; } }
       .tb-loading-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-      /* ---------- ExamRank brief: hero / trust / categories / login ---------- */
       .er-login-btn{appearance:none;border:0;cursor:pointer;background:linear-gradient(135deg,#12264e,#1e56d8);color:#fff;font:inherit;font-weight:700;font-size:14.5px;border-radius:99px;padding:9px 18px;min-height:42px;display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(30,86,216,.8)}
       .er-login-btn:hover{filter:brightness(1.14)}
       .er-login-btn svg{width:17px;height:17px;flex:0 0 auto}
       @media(max-width:760px){.er-login-btn{padding:8px 13px;font-size:13.5px}}
-      /* v9: topnav + PYQ bank rows + free banner + FAQ plus-sign (live site) */
       .topnav{display:flex;gap:2px;align-items:center;flex:0 0 auto}
       .topnav button{appearance:none;border:0;background:transparent;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:9px 11px;border-radius:10px;min-height:40px;white-space:nowrap}
       .topnav button:hover{background:var(--surface-2);color:var(--ink)}
@@ -920,7 +860,6 @@
       .er-sec-chip{appearance:none;cursor:pointer;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;border-radius:99px;padding:7px 13px;min-height:36px}
       .er-sec-chip:hover{border-color:var(--primary);background:var(--primary-soft)}
       .er-sec-chip .num{color:var(--primary)}
-
       .er-hero{background:linear-gradient(135deg,#08142c 0%,#0c1a36 45%,#14305f 100%);color:#fff;border-radius:0 0 32px 32px;padding:44px 34px 38px;margin-top:4px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
       .er-hero::before{content:"";position:absolute;width:520px;height:520px;border:70px solid rgba(61,219,185,.07);border-radius:50%;right:-180px;top:-260px;pointer-events:none}
       .er-hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.3px);background-size:26px 26px;opacity:.35;pointer-events:none}
@@ -987,8 +926,6 @@
       .er-fav-btn.on svg{fill:currentColor}
       .cat-card>.er-fav-btn{position:absolute;top:10px;right:10px;z-index:2}
       .cat-card .card-tags{margin-right:46px}
-      /* मोबाइल नेविगेशन (12 Dec 2026): sirf phone par neeche
-         5 button; test/instructions mein chhupa. */
       .er-mnav{display:none}
       @media (max-width:760px){
         .er-mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:64;background:var(--surface);border-top:1.5px solid var(--line);box-shadow:0 -6px 24px rgba(13,24,48,.14);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -1054,7 +991,6 @@
       .er-login-error{margin:12px 0 0!important;font-size:13px!important;line-height:1.5;color:#B42318;font-weight:700}
       .er-login-close{position:absolute;top:10px;right:10px;appearance:none;border:0;background:transparent;cursor:pointer;width:40px;height:40px;border-radius:50%;font-size:19px;color:var(--muted)}
       .er-login-close:hover{background:var(--surface-2);color:var(--ink)}
-
       @media(max-width:760px){
         .top-icons{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0;max-width:100%}
         .fs-global-btn .fs-label{display:none}
@@ -1062,17 +998,10 @@
         .top-icon-btn{width:38px;height:38px}
         .profile-btn{width:38px;height:38px}
       }
-
       @media(max-width:760px){
         .topbar-brand{flex:0 0 auto}
         .topbar-brand .brand-text b{font-size:17px}
       }
-
-/* YCT theme (Ivory & Forest) ab assets/yct.css mein hai — sirf
-   YCT page/test khulne par load hoti hai (applyYctTheme), pehla
-   page halka. Neeche sirf home series-card wala hissa hai, kyunki
-   woh card home par bhi dikhta hai. Naya YCT style yct.css mein. */
-/* --- series card (home page): attribute selector, body class ke bina bhi kaam kare --- */
 .series-card:is([data-open-exam="ycthin"],[data-open-exam="bookshin"],[data-open-exam="ycteng"],[data-open-exam="reasoning"],[data-open-exam="pcsgs"],[data-open-exam="secctl"],[data-open-exam="upsi"],[data-open-exam="lekhpal"],[data-open-exam="mppsc"],[data-open-exam="railsubj"]),
 body.yct .series-card {
   border: 1px solid #E6E2D8; border-radius: 18px;
@@ -1102,7 +1031,6 @@ body.yct .series-counts .free-part, body.yct .series-counts .free-part b { color
 body.yct .series-bullets > span::before { background: #C08A1E; }
 .series-card:is([data-open-exam="ycthin"],[data-open-exam="bookshin"],[data-open-exam="ycteng"],[data-open-exam="reasoning"],[data-open-exam="pcsgs"],[data-open-exam="secctl"],[data-open-exam="upsi"],[data-open-exam="lekhpal"],[data-open-exam="mppsc"],[data-open-exam="railsubj"]) .series-divider,
 body.yct .series-divider { background: #E6E2D8; }
-
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 ::selection{background:#cfe8ff}
 .er-hero{background:radial-gradient(640px 320px at 88% -12%,rgba(61,219,185,.20),transparent 62%),radial-gradient(520px 300px at -8% 108%,rgba(217,165,33,.14),transparent 60%),linear-gradient(135deg,#08142c 0%,#0c1a36 45%,#14305f 100%);box-shadow:0 22px 44px -22px rgba(12,26,54,.55)}
@@ -1142,9 +1070,6 @@ body.yct .series-divider { background: #E6E2D8; }
 .topbar{box-shadow:0 2px 12px rgba(18,38,63,.07)}
 @media (prefers-reduced-motion: reduce){.er-cta-primary,.er-cta-secondary,.er-cat-card,.er-sec-card,.er-why,.pyq-card,.bank-row,.test-row,.cyan-btn,.outline-cyan-btn,.foot-btn{transition:none}.er-cat-card:hover,.er-sec-card:hover,.er-why:hover,.pyq-card:hover,.bank-row:hover,.test-row:hover,.cyan-btn:hover,.outline-cyan-btn:hover,.foot-btn:hover{transform:none}}
       .sec-test-row .btn{box-shadow:0 6px 16px rgba(30,86,216,.22)}
-
-/* design-polish-20261211 — design research polish: elevation, states,
-   focus, Devanagari readability. Visual only; hero/logo untouched. */
 html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
 img,video{max-width:100%}
 :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
@@ -1189,15 +1114,11 @@ html{scroll-behavior:auto}
 .btn:hover,.series-card:hover,.cat-card:hover,.er-cat-card:hover,.pyq-card:hover,.tb-card:hover,.attempted-card:hover,.mode-card:hover,.pal-btn:hover,.pal-tile:hover,.side-item:hover{transform:none}
 }
 @media print{.topbar{backdrop-filter:none;-webkit-backdrop-filter:none}}
-
-      /* ---------- card layout ---------- */
       .cat-card-main{appearance:none;border:0;background:none;padding:0;margin:0;width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;flex:1}
       .test-row-actions-main{display:flex;gap:8px;width:100%}
       .test-row-actions-main .start-now{flex:1;width:auto}
       .bank-row-actions{display:flex;gap:8px;width:100%}
       .bank-row-actions .btn{flex:1;width:auto}
-    
-/* Test Series tabs (12 Dec 2026) */
 .series-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .series-tabs button{border:1.5px solid var(--line,#d7dee8);background:var(--surface,#fff);color:var(--ink,#141a24);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
 .series-tabs button[aria-selected="true"]{background:var(--tb-cyan,#0891b2);border-color:var(--tb-cyan,#0891b2);color:#fff}
@@ -1205,9 +1126,6 @@ html{scroll-behavior:auto}
 .sec-card-lang{font-weight:700;color:#0090c1}
 .series-tabs-line{display:block;font-size:12.5px;font-weight:700;color:var(--muted,#5b6b7f);margin-top:4px}
 @media(max-width:640px){.series-tabs button{padding:7px 12px;font-size:13px}}
-
-/* Label/marks/layout fix (12 Dec 2026): series panel poori
-   chaudaai mein grid, aadha page khaali nahi. */
 .test-list{display:block}
 .series-panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px;align-items:stretch}
 .series-panel[hidden]{display:none}
@@ -1215,11 +1133,6 @@ html{scroll-behavior:auto}
 .series-panel .test-row-actions-main{margin-top:auto}
 .marks-note{color:var(--muted,#5b6b7f);font-weight:600}
 @media(max-width:640px){.series-panel{grid-template-columns:1fr}}
-
-/* ===== Ultimate Professional Design System (12 Dec 2026) =====
-   Logo ke rang: gehra navy, baingani-neela, narangi accent.
-   Ek hi design bhasha har page par: rang, spacing, radius,
-   shadow, button, card, heading. Sirf sajavat, content wahi. */
 :root{
   --bg:#eef1f8; --surface:#ffffff; --surface-2:#f4f6fc;
   --ink:#0b1530; --muted:#52618a; --line:#dde3f2;
@@ -1251,8 +1164,6 @@ body{background:
 h1,h2.section-title,.panel h2{letter-spacing:-.01em}
 .section-title,.cat-band-text h2,.exam-head h2{color:var(--navy)}
 a{color:var(--primary)}
-
-/* sidebar — gehra navy-baingani, narangi active nishan */
 .sidebar{background:linear-gradient(180deg,#08122a 0%,#101f45 55%,#1b1b4d 100%);
   border-right:1px solid rgba(255,255,255,.07);padding:22px 16px 28px;
   scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
@@ -1270,15 +1181,11 @@ a{color:var(--primary)}
 .side-count{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:#dbe4ff;font-variant-numeric:tabular-nums}
 .side-stats{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:15px 16px}
 .side-sub{border-left-color:rgba(255,255,255,.16)}
-
-/* topbar — halka glass, saaf kinara */
 .topbar{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);
   -webkit-backdrop-filter:saturate(1.4) blur(10px);
   border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(10,23,48,.03)}
 .header-search input,.er-hero-search input{border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2)}
 .header-search input:focus,.er-hero-search input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.14);outline:0}
-
-/* hero — navy-baingani gradient, narangi chamak */
 .er-hero{background:linear-gradient(118deg,#0a1730 0%,#27206b 48%,#4338ca 78%,#6d28d9 100%);
   border:0;border-radius:24px;box-shadow:0 18px 42px rgba(39,32,107,.35);color:#fff;overflow:hidden;position:relative}
 .er-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -1292,8 +1199,6 @@ a{color:var(--primary)}
 .er-cta-secondary{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:13px;backdrop-filter:blur(4px)}
 .er-cta-secondary:hover{background:rgba(255,255,255,.20)}
 .er-hero-pop button,.er-hero-pop a{border-radius:99px}
-
-/* button — ek hi aakar, ek hi bhasha */
 .btn,.cyan-btn,.start-now,.er-login-btn{border-radius:13px;font-weight:800;letter-spacing:.01em;
   transition:transform .12s ease,box-shadow .15s ease,filter .15s ease,background .15s ease}
 .btn-primary,.cyan-btn,.start-now{background:var(--grad);color:#fff;border:0;
@@ -1302,8 +1207,6 @@ a{color:var(--primary)}
 .btn-ghost,.outline-cyan-btn{background:#fff;color:var(--primary-dark);border:1.5px solid #c7cdf5;border-radius:13px;font-weight:800}
 .btn-ghost:hover,.outline-cyan-btn:hover{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
 .btn:active,.cyan-btn:active,.start-now:active{transform:translateY(0) scale(.985)}
-
-/* card — ek radius, ek shadow, hover par halka uthna */
 .cat-card,.series-card,.test-row,.tb-card,.panel,.q-card,.palette,.er-cat-card,.er-hub-tile,.pyq-card,.sec-card,.attempted-card,.report-tile,.donut-card{
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .cat-card,.series-card,.er-cat-card,.er-hub-tile,.pyq-card{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
@@ -1316,8 +1219,6 @@ a{color:var(--primary)}
 .test-row{padding:18px 20px}
 .test-row h3{color:var(--navy);font-size:17px}
 .series-card h3,.cat-card h3{color:var(--navy)}
-
-/* badge / chip / pill — saaf, ek jaise */
 .free-pill,.tag-free{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;border-radius:99px;font-weight:800}
 .card-lang,.series-lang,.sec-card-lang{background:var(--primary-soft);color:var(--primary-dark);border:1px solid #c7d2fe;border-radius:99px;font-weight:700}
 .badge,.series-badge{border-radius:99px;font-weight:800}
@@ -1338,21 +1239,16 @@ a{color:var(--primary)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .palette{border-radius:var(--radius)}
 .section-pill.is-current,.section-pill.on,.section-pill.active{background:var(--grad);color:#fff;border-color:transparent}
-
-/* footer / login */
 .site-foot{border-top:1px solid var(--line);color:var(--muted)}
 .site-foot .foot-mark{background:var(--grad);border-radius:11px}
 .er-login-card{border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
 .er-google-btn{border-radius:13px;border:1.5px solid var(--line);font-weight:800}
 .er-google-btn:hover{border-color:#a5b4fc;box-shadow:var(--shadow)}
-
-/* mobile bottom navigation */
 .er-mnav{background:rgba(10,23,48,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.10);
   box-shadow:0 -8px 24px rgba(10,23,48,.25)}
 .er-mnav-btn{color:#aebadd;min-height:56px;border-radius:12px;font-weight:700}
 .er-mnav-btn.active,.er-mnav-btn[aria-current="page"]{color:#fff;background:rgba(79,70,229,.45)}
 .er-mnav-btn.active svg,.er-mnav-btn[aria-current="page"] svg{color:#fb923c}
-
 @media(max-width:760px){
   .wrap{padding:18px 16px 92px}
   .er-hero{border-radius:20px}
@@ -1360,8 +1256,6 @@ a{color:var(--primary)}
   .btn,.cyan-btn,.start-now{min-height:50px}
   .cat-grid,.series-grid,.er-cat-grid,.er-hub-grid{gap:12px}
 }
-
-/* night mode — gehra navy, saaf contrast */
 .player-page[data-night="1"] .player-main{background:#0a1226}
 .player-page[data-night="1"] .q-card,.player-page[data-night="1"] .palette,
 .player-page[data-night="1"] .tb-card{
@@ -1373,15 +1267,11 @@ a{color:var(--primary)}
 .player-page[data-night="1"] .timer{background:#f97316;color:#1a0e02}
 .player-page[data-night="1"] .sol-ans{background:#064e3b;border-color:#059669;color:#d1fae5}
 .player-page[data-night="1"] .tb-sections{background:#101c3a;border-bottom-color:#26355e}
-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .cat-card,.series-card,.er-cat-card,.er-hub-tile,.pyq-card,.btn,.cyan-btn,.start-now{transition:none}
   .cat-card:hover,.series-card:hover,.er-cat-card:hover,.er-hub-tile:hover,.pyq-card:hover{transform:none}
 }
-
-/* PYQ filter designer design (12 Dec 2026): saaf spacing,
-   chhote sundar chips, chuna chip saaf alag, ginati halki. */
 .er-sf{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 92%,var(--tb-cyan) 8%));border:1px solid color-mix(in srgb,var(--line) 70%,var(--tb-cyan) 30%);border-radius:20px;padding:10px 16px 12px;margin:0 0 18px;box-shadow:0 10px 30px rgba(8,47,73,.08),0 2px 6px rgba(8,47,73,.05)}
 .er-sf-chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1.25;border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease,transform .15s ease,box-shadow .15s ease}
 .er-sf-chip:hover{border-color:var(--tb-cyan);transform:translateY(-1px);box-shadow:0 4px 12px rgba(8,145,178,.16)}
@@ -1391,8 +1281,6 @@ a{color:var(--primary)}
   .er-sf{padding:8px 10px 10px;border-radius:16px}
 }
 @media(prefers-reduced-motion:reduce){.er-sf-chip{transition:none}.er-sf-chip:hover{transform:none}}
-
-/* Mobile test fix (12 Dec 2026) */
 @media (max-width: 760px) {
   html, body { overflow-x: clip; }
   body { -webkit-tap-highlight-color: transparent; }
@@ -1416,7 +1304,6 @@ a{color:var(--primary)}
   }
   .opt-row .radio { width: 26px; height: 26px; }
   .player-footer .pal-toggle { grid-column: 1 / 3; }
-  /* palette sheet: band karne ka button, bade tile */
   .palette-rail[aria-label="Question palette"] { max-height: 78dvh; }
   .pal-close {
     margin-left: auto; appearance: none; border: 0; cursor: pointer;
@@ -1433,10 +1320,6 @@ a{color:var(--primary)}
 @media (max-width: 900px) {
   .pal-close { display: inline-flex; }
 }
-
-/* ===== Filter Panel Ultimate Design (12 Dec 2026) =====
-   Chips, chuna hua state, spacing, rang — logo ke
-   navy/baingani/narangi se mel. Sirf sajavat. */
 .er-sf{background:linear-gradient(180deg,#ffffff,#f7f8fe);
   border:1px solid var(--line);border-radius:20px;
   padding:16px 18px;margin:0 0 18px;
@@ -1469,17 +1352,12 @@ a{color:var(--primary)}
   .er-sf-chip,.bank-year-chip,.er-year-chip{transition:none}
   .er-sf-chip:hover,.bank-year-chip:hover,.er-year-chip:hover{transform:none}
 }
-
-/* Filter accordion designer design (12 Dec 2026): keval naam
-   dikhen, click par andar ke options arrange hokar khulen. */
 .er-sf{padding:6px 10px}
 .er-sf-acc.open .er-sf-chev{transform:rotate(180deg)}
 .er-sf-acc.open{background:color-mix(in srgb,var(--tb-cyan) 4%,transparent)}
 @media(max-width:640px){
   .er-sf{padding:4px 6px}
 }
-/* Image fix (12 Dec 2026): logo kata/stretch na ho, figure beech
-   mein sahi size, tap par badi, load par page na hile. */
 .brand-mark{overflow:hidden}
 .brand-mark img{object-fit:contain;object-position:center}
 .er-login-logo{object-fit:contain;object-position:center}
@@ -1499,15 +1377,10 @@ img{height:auto}
 }
 @media print{.q-fig,.opt-img{cursor:auto;min-height:0}.er-img-zoom{display:none}}
 .er-next-start{margin-top:auto;min-height:48px}
-/* ===== Mobile fix — poori site (12 Dec 2026) =====
-   Amarjeet: "mobile mein achha tarah se chal nahi raha, sab jagah"
-   + "image achha se nahi dale ho". Sirf <=760px, desktop same. */
 @media (max-width:760px){
   html,body{overflow-x:clip}
   img,video,canvas{max-width:100%}
   input,select,textarea{font-size:16px}
-
-  /* --- Topbar: ek saaf kataar + search neeche, kata nahi --- */
   .topbar-in{flex-wrap:wrap!important;align-items:center;padding:8px 10px!important;row-gap:8px!important;column-gap:6px!important;min-height:0!important}
   #menu-btn{order:1;flex:0 0 auto;width:40px;height:40px}
   .topbar-brand{order:2;flex:0 0 auto;padding:0!important}
@@ -1524,17 +1397,11 @@ img{height:auto}
   .header-search input,.er-hero-search input{border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;min-width:0;flex:1 1 auto}
   .header-search:focus-within,.er-hero-search:focus-within{border-color:var(--primary,#4f46e5);box-shadow:0 0 0 3px rgba(79,70,229,.16)}
   .er-hero-search{width:100%;min-width:0}
-
-  /* --- Bhasha chunav: bottom nav ke upar, X alag --- */
   .er-lang-ask{bottom:calc(88px + env(safe-area-inset-bottom))!important;width:min(92vw,420px);box-sizing:border-box}
   .er-lang-ask p{padding:0 30px}
   .er-lang-ask .x{position:absolute;top:4px;right:4px;width:40px;height:40px;font-size:16px}
   .er-mnav{padding-bottom:env(safe-area-inset-bottom)}
-
-  /* --- Sidebar --- */
   #sidebar,.sidebar{width:min(86vw,320px)!important;max-width:86vw}
-
-  /* --- Cards / grid / table: side scroll nahi --- */
   .cat-grid,.series-grid,.er-cat-grid{grid-template-columns:1fr!important}
   .series-card,.er-cat-card,.pyq-card,.cat-card{max-width:100%;box-sizing:border-box}
   table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1544,16 +1411,12 @@ img{height:auto}
   .player-page[data-qfont="0"] .q-text{font-size:15.5px!important}
   .player-page[data-qfont="2"] .q-text{font-size:19px!important}
   .opt-row{font-size:15.5px!important;min-height:54px!important;padding:12px!important}
-  /* Figure: kata/stretch nahi, poori dikhe, tap par badi (zoom pehle se hai) */
   .q-fig{display:block;width:auto;max-width:100%!important;height:auto!important;max-height:46dvh;min-height:0!important;object-fit:contain;margin-left:auto;margin-right:auto;background:#fff;border-radius:10px}
   .opt-img{display:block;width:auto;max-width:100%!important;height:auto!important;max-height:190px;min-height:0!important;object-fit:contain;margin-left:auto;margin-right:auto;background:#fff;border-radius:8px}
   .q-text img,.opt-text img,.sol-body img{max-width:100%!important;height:auto!important;object-fit:contain}
   .player-footer .pal-toggle{grid-column:1/2;grid-row:2}
-  /* Palette tile: gol anda nahi, saaf chaukor */
   .pal-btn,.pal-tile{border-radius:12px!important;aspect-ratio:1;min-height:48px}
   .palette-rail{max-height:82dvh!important}
-
-  /* --- Modal (submit/login/pause): neeche se sheet, button hamesha dikhe --- */
   .modal-overlay{padding:0!important;align-items:flex-end!important}
   .modal-card{width:100%!important;max-width:100%!important;max-height:92dvh!important;overflow-y:auto;border-radius:20px 20px 0 0!important;box-sizing:border-box}
   .er-login-card{width:100%!important}
@@ -1571,9 +1434,6 @@ img{height:auto}
 .player-page[data-night="1"] .sol-rough-text{background:#0f172a;border-color:#334155;color:#e2e8f0}
 .player-page[data-night="1"] #sol-rough-canvas{background-color:#141b28;border-color:#334155;background-image:linear-gradient(#1e293b 1px,transparent 1px),linear-gradient(90deg,#1e293b 1px,transparent 1px)}
 @media (max-width:640px){#sol-rough-canvas{height:230px}}
-
-/* ===== Astra design system (12 Dec 2026): poori site ek bhasha =====
-   Tokens, touch target, test screen, result, login, night, focus. */
 :root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#5b6b84;--line:#e5e9f2;
   --navy:#111b35;--violet:#5146c8;--violet-soft:#efedff;--accent:#f59e0b;
   --shadow:0 2px 8px rgba(15,23,42,.06);--shadow-lg:0 14px 34px rgba(15,23,42,.14);
@@ -1597,10 +1457,8 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .timer,.q-timer{font-variant-numeric:tabular-nums}
 .palette .pal-tile,.pal-tile{min-width:44px;min-height:44px}
 .sol-body{line-height:1.65}
-/* login */
 .er-login-card{max-width:440px;margin-left:auto;margin-right:auto;border-radius:16px}
 .er-google-btn{min-height:52px;width:100%}
-/* night: poora theme, gehra navy */
 .player-page[data-night="1"] .player-main{background:#0b1020}
 .player-page[data-night="1"] .q-card,.player-page[data-night="1"] .palette,
 .player-page[data-night="1"] .tb-card{background:#151d32;border-color:#2b3852;color:#f1f5f9}
@@ -1617,8 +1475,6 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .cat-card:hover,.series-card:hover,.btn:hover{transform:none!important}
 }
-
-/* ===== PWA Install card (12 Dec 2026) ===== */
 #er-install-btn{display:none!important}
 .er-install-card{display:flex;gap:16px;align-items:center;width:100%;box-sizing:border-box;margin:14px 0;padding:18px 20px;border-radius:20px;color:#fff;background:linear-gradient(118deg,#0a1730 0%,#27206b 52%,#4338ca 100%);box-shadow:0 14px 34px rgba(15,23,42,.18)}
 .er-install-btn{min-height:48px;padding:12px 20px;border:0;border-radius:12px;background:#f59e0b;color:#111b35;font:800 15px/1.2 inherit;cursor:pointer}
@@ -1628,16 +1484,10 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
   .er-install-card{flex-direction:column;align-items:stretch;padding:16px}
   .er-install-btn{flex:1 1 100%;min-height:52px}
 }
-
-/* Skip link (13 Dec 2026): keyboard se seedha mukhya bhaag;
-   sirf focus par dikhta hai, design par koi asar nahi. */
 .er-skip{position:fixed;left:12px;top:-64px;z-index:2000;background:var(--navy,#0c1a36);color:#fff;padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .15s ease}
 .er-skip:focus{top:0;outline:3px solid var(--accent,#e8930c);outline-offset:2px}
 #app:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.er-skip{transition:none}}
-
-/* --- Mobile: poora sawal + chaaro option ek screen, tap aasan
-   (13 Dec 2026) --- */
 .player-page .q-text{margin-bottom:12px}
 .opt-row{padding:12px 14px;min-height:50px}
 @media (max-width:760px){
@@ -1650,10 +1500,6 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
   .er-login-btn{min-height:44px!important}
   footer a[href*="privacy"],a[href$="privacy.html"]{display:inline-block;padding:10px 4px}
 }
-
-/* ===== Sidebar decorate (13 Dec 2026) =====
-   Gehra navy-baingani gradient, narangi active nishaan, icon chip,
-   saaf spacing, logo ke rang. Sirf sajawat, layout waisa hi. */
 .sidebar{background:linear-gradient(180deg,#0b1230 0%,#141b45 46%,#1d1650 100%)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.07),8px 0 28px rgba(8,12,40,.18);scrollbar-width:thin;scrollbar-color:rgba(255,145,40,.55) transparent}
 .sidebar::-webkit-scrollbar{width:5px}
 .sidebar::-webkit-scrollbar-thumb{background:rgba(255,145,40,.5);border-radius:99px}
@@ -1675,10 +1521,6 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .side-free{color:#ffb066!important}
 @media(max-width:1023px){.sidebar{box-shadow:18px 0 44px rgba(8,12,40,.45)}}
 @media(prefers-reduced-motion:reduce){.side-item svg{transition:none}}
-
-/* ===== Sidebar compact (13 Dec 2026): "sidebar ko kam karo" =====
-   30 exam-link wali duplicate list sidebar se hati (wahi exam
-   Exams group + homepage par hain); chaudaai/item/gap kam. */
 @media(min-width:1024px){.shell{grid-template-columns:248px minmax(0,1fr)}}
 .sidebar{padding:16px 12px 18px}
 .side-brand{padding:0 4px 12px;margin-bottom:12px}
@@ -1699,9 +1541,6 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .side-free{margin-top:7px;padding-top:7px;font-size:12.5px}
 @media(max-width:1023px){.sidebar{width:min(84vw,280px)}}
 @media(max-width:760px){#sidebar,.sidebar{width:min(84vw,280px)!important;max-width:84vw}}
-
-/* ===== Sidebar bhara hua (13 Dec 2026): "sidebar ko theek se bhar" =====
-   13 kaam ke item, santulit samooh, bheed nahi; patla scrollbar. */
 .sidebar{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(249,115,22,.55) transparent}
 .sidebar::-webkit-scrollbar{width:5px}
 .sidebar::-webkit-scrollbar-thumb{background:rgba(249,115,22,.55);border-radius:99px}
@@ -1712,10 +1551,6 @@ input:not([type="checkbox"],[type="radio"]),textarea{min-height:48px}
 .side-stats{margin-top:4px}
 @media(max-width:1023px){.sidebar{width:min(86vw,292px)}}
 @media(max-width:760px){#sidebar,.sidebar{width:min(86vw,292px)!important;max-width:86vw}}
-
-/* ===== Design polish (13 Dec 2026): "website ko design achha karo" =====
-   Ek hi design language: deep navy + violet-blue + orange (logo ke rang).
-   Purana teal accent hata; green sirf sahi/FREE ke liye bacha. */
 :root{
   --primary:#4f46e5;--primary-dark:#3730a3;--primary-soft:#e6e4fb;
   --blue:#4f46e5;--blue-soft:#e6e4fb;
@@ -1731,16 +1566,13 @@ body{background:linear-gradient(180deg,#eef1fb 0,#f5f7fc 340px,#f5f7fc 100%)}
 h1,h2.section-title,.panel h2{letter-spacing:.01em}
 h2.section-title{position:relative;padding-left:15px}
 h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:5px;border-radius:99px;background:linear-gradient(180deg,#f97316,#f59e0b)}
-/* topbar: halka glass, saaf kinara */
 .topbar{background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(79,70,229,.14);box-shadow:0 6px 24px -18px rgba(18,32,84,.45)}
-/* sidebar: active item violet gradient + narangi nishaan */
 .side-item{transition:background .18s ease,color .18s ease,transform .18s ease}
 .side-item:hover{transform:translateX(2px)}
 .side-item.active{background:linear-gradient(90deg,rgba(124,92,255,.34),rgba(79,70,229,.16))!important;box-shadow:inset 0 0 0 1px rgba(167,139,250,.35)}
 .side-item.active svg{color:#ffb066!important}
 .side-count{background:rgba(249,115,22,.18);border-color:rgba(249,115,22,.4);color:#ffcf9e}
 .side-label{color:#8b96c9}
-/* hero: violet + narangi glow, teal gaya */
 .er-hero{background:radial-gradient(640px 320px at 88% -12%,rgba(124,92,255,.38),transparent 62%),radial-gradient(520px 300px at -8% 108%,rgba(249,115,22,.22),transparent 60%),linear-gradient(135deg,#08142c 0%,#101c44 48%,#1d2a6b 100%)}
 .er-hero::before{border-color:rgba(167,139,250,.10)}
 .er-hero h1 .er-hero-hl{background:linear-gradient(92deg,#ffb066,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1748,12 +1580,10 @@ h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.1
 .er-hero-search{border-radius:16px}
 .er-hero-search:focus-within{box-shadow:0 0 0 4px rgba(124,92,255,.5),0 18px 40px rgba(0,0,0,.3)}
 .er-hero-pop button:hover{border-color:#f97316;background:rgba(249,115,22,.16)}
-/* cards: ek radius, halki shadow, hover par uthaan + violet kinara */
 .cat-card,.series-card,.er-cat-card,.tb-card{border-radius:18px;box-shadow:0 2px 10px rgba(18,32,84,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .cat-card:hover,.series-card:hover,.er-cat-card:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.55);box-shadow:0 16px 34px -14px rgba(55,48,163,.35)}
 .er-cat-ic,.cat-band-ic{box-shadow:inset 0 0 0 1px rgba(79,70,229,.14)}
 .series-cta,.cat-go{border-radius:12px}
-/* buttons: primary violet gradient, dabane par halka scale */
 .btn{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease,color .15s ease}
 .btn-primary{background:linear-gradient(135deg,#6d5cff,#4f46e5 55%,#3730a3);box-shadow:0 10px 22px -12px rgba(79,70,229,.75)}
 .btn-primary:hover{background:linear-gradient(135deg,#7c6cff,#5546f0 55%,#3d34b8);box-shadow:0 14px 26px -12px rgba(79,70,229,.8)}
@@ -1762,12 +1592,10 @@ h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.1
 .er-cta-primary{background:linear-gradient(135deg,#fb923c,#f97316);box-shadow:0 12px 26px -12px rgba(249,115,22,.8)}
 .er-final-cta .er-cta-primary{background:linear-gradient(135deg,#fb923c,#f97316);box-shadow:0 14px 28px -12px rgba(249,115,22,.85)}
 .er-login-btn{background:linear-gradient(135deg,#1d2a6b,#4f46e5);box-shadow:0 10px 22px -12px rgba(79,70,229,.8)}
-/* chips / pills / filter: gol, active par violet gradient */
 .er-cat-pill,.er-sec-chip,.er-year-chip{border-radius:99px;transition:background .15s ease,color .15s ease,border-color .15s ease}
 .er-cat-pill.active,.er-sec-chip.active,.er-year-chip.active{background:linear-gradient(135deg,#6d5cff,#4f46e5);color:#fff;border-color:transparent;box-shadow:0 8px 18px -10px rgba(79,70,229,.8)}
 .tag-type{border-color:#c9c2f7;color:#4f46e5;border-radius:99px}
 .tag-free,.free-pill{border-radius:99px}
-/* sawal / option / palette */
 .q-card,.palette{border-radius:18px;box-shadow:0 4px 18px rgba(18,32,84,.08)}
 .opt,.opt-row{border-radius:14px;transition:border-color .15s ease,background .15s ease,transform .15s ease}
 .opt:hover,.opt-row:hover{border-color:#a78bfa}
@@ -1776,15 +1604,12 @@ h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.1
 .opt-row.sel .radio{border-color:#6d5cff}
 .opt-row.sel .radio .dot{background:#6d5cff}
 .opt-row.sel{border-color:#a78bfa;background:#f5f3ff}
-/* modal / login */
 .modal-overlay{background:rgba(8,16,44,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal-card{border-radius:22px;box-shadow:0 28px 64px rgba(8,16,44,.35)}
 .er-login-card{border-top:5px solid #f97316}
 .er-login-logo{box-shadow:0 12px 26px -12px rgba(79,70,229,.7)}
-/* mobile bottom nav: glass + narangi active */
 .er-mnav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(79,70,229,.16)}
 .er-mnav-btn[aria-current="page"]{color:#c2410c;background:#ffedd5}
-/* night mode: poora gehra navy, grey nahi */
 .player-page[data-night="1"] .player-main{background:#0a1230}
 .player-page[data-night="1"] .tb-sections{background:#101c44;border-bottom-color:#24365e}
 .player-page[data-night="1"] .view-select{background:#16235a;color:#e8edff;border-color:#2c3f7d}
@@ -1792,12 +1617,6 @@ h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.1
 .player-page[data-night="1"] .modal-foot{background:#111c44;border-top-color:#24365e}
 .player-page[data-night="1"] .q-prog{background:#24365e}
 @media(prefers-reduced-motion:reduce){.cat-card,.series-card,.er-cat-card,.btn,.side-item,.opt,.opt-row{transition:none}.cat-card:hover,.series-card:hover,.er-cat-card:hover,.side-item:hover{transform:none}}
-
-/* ===== Mobile research (13 Dec 2026): "mobile wale ke liye research karo, detailed mein" =====
-   Seekha: tap target kam se kam 44px (Apple/WCAG), primary 48px (Material);
-   input font 16px se kam ho to iPhone zoom kar deta hai; primary button
-   neeche thumb zone mein; bottom nav 5 se zyada nahi; body font 16px,
-   line-height 1.5; sheet neeche se, gol upar kinare. */
 @media(max-width:760px){
   button,[role="button"],select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   input,select,textarea{font-size:16px!important}
@@ -1814,4 +1633,49 @@ h2.section-title::before{content:"";position:absolute;left:0;top:.14em;bottom:.1
   .er-login-card{border-radius:22px 22px 0 0}
   main.wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   body.player main.wrap,body.instr main.wrap{padding-bottom:18px}
+}
+body{background:
+  radial-gradient(900px 420px at 85% -120px,rgba(124,92,255,.20),transparent 62%),
+  radial-gradient(760px 380px at -10% 240px,rgba(249,115,22,.10),transparent 60%),
+  linear-gradient(180deg,#e9ecfa 0,#f4f6fc 420px,#f4f6fc 100%)}
+.sidebar{background:
+  radial-gradient(420px 260px at 20% -60px,rgba(124,92,255,.38),transparent 65%),
+  radial-gradient(360px 240px at 110% 108%,rgba(249,115,22,.20),transparent 62%),
+  linear-gradient(180deg,#050b1e 0%,#0a1730 52%,#101c44 100%);
+  box-shadow:inset -1px 0 0 rgba(167,139,250,.22),18px 0 44px -30px rgba(5,11,30,.75)}
+.side-item.active{box-shadow:inset 3px 0 0 #f97316,inset 0 0 0 1px rgba(167,139,250,.35),0 10px 24px -14px rgba(124,92,255,.8)}
+.topbar{background:rgba(248,249,255,.82);box-shadow:0 14px 34px -24px rgba(10,23,48,.55)}
+.er-hero{
+  background:
+   radial-gradient(720px 360px at 88% -18%,rgba(167,139,250,.50),transparent 62%),
+   radial-gradient(560px 320px at -8% 112%,rgba(249,115,22,.30),transparent 60%),
+   radial-gradient(480px 300px at 55% 130%,rgba(79,70,229,.35),transparent 65%),
+   linear-gradient(128deg,#03081a 0%,#0a1730 42%,#1b2563 76%,#2a1a5e 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -70px 90px -50px rgba(0,0,0,.75),inset 0 50px 70px -50px rgba(124,92,255,.55),0 34px 64px -30px rgba(5,11,30,.75)}
+.er-hero h1{font-size:clamp(32px,4.8vw,52px);line-height:1.12;letter-spacing:-.02em;text-shadow:0 3px 26px rgba(0,0,0,.55)}
+.er-hero p{color:#d7e1f5}
+.er-hero-search{box-shadow:0 22px 44px -14px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.25)}
+.er-cta-primary{box-shadow:0 16px 34px -12px rgba(249,115,22,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
+.cat-card,.series-card,.er-cat-card,.tb-card{
+  background:linear-gradient(180deg,#ffffff 0%,#fbfcff 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 14px rgba(18,32,84,.07)}
+.cat-card:hover,.series-card:hover,.er-cat-card:hover{
+  transform:translateY(-4px);border-color:rgba(124,92,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 44px -20px rgba(55,48,163,.5),0 0 0 1px rgba(124,92,255,.18)}
+.btn-primary{box-shadow:0 14px 30px -12px rgba(79,70,229,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.modal-overlay{background:rgba(3,8,26,.62)}
+.modal-card{box-shadow:0 36px 80px rgba(3,8,26,.5)}
+.q-card,.palette{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 10px 30px -16px rgba(18,32,84,.28)}
+.opt.sel,.opt-row.sel{box-shadow:0 0 0 3px rgba(124,92,255,.22),0 12px 26px -16px rgba(79,70,229,.65)}
+@keyframes er-cine-glow{from{opacity:.55}to{opacity:1}}
+.er-hero::before{animation:er-cine-glow 7s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){
+  .er-hero::before{animation:none}
+  .cat-card,.series-card,.er-cat-card,.btn,.side-item{transition:none}
+  .cat-card:hover,.series-card:hover,.er-cat-card:hover,.side-item:hover{transform:none}
+}
+@media(max-width:760px){
+  .er-hero h1{font-size:clamp(29px,8.4vw,38px)}
+  .cat-card:hover,.series-card:hover,.er-cat-card:hover{transform:none}
 }

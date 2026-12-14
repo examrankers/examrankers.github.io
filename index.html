@@ -5,6 +5,7 @@
     <script>/* Direct link home se (12 Dec 2026): bahar se seedha test/page nahi khulega, pehle home. Site ke andar click/refresh aam chalega. */(function(){try{var p=location.pathname.split("/").pop();var home=(p===""||p==="index.html");var inside=null;try{inside=sessionStorage.getItem("er-inside")}catch(e){}var ref=false;try{ref=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(!home&&!inside&&!ref){location.replace("index.html");return}if(home&&(location.hash||location.search)&&!inside&&!ref){history.replaceState(null,"","index.html")}try{sessionStorage.setItem("er-inside","1")}catch(e){}}catch(e){}})();/* English pref: bhasha files turant preload, Hindi jhalak nahi (13 Dec 2026) */(function(){try{if(localStorage.getItem("erUiLang")==="en"){document.documentElement.lang="en";["assets/lang-ui.js","assets/i18n-en.js","assets/catalog-en.js"].forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="script";l.href=h;document.head.appendChild(l);});}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <title>ExamRankers — फ्री मॉक टेस्ट</title>
@@ -30,11 +31,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Archivo:wght@600;700;800&family=Poppins:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Archivo:wght@600;700;800&family=Poppins:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" /></noscript></noscript>
     <link rel="preload" as="script" href="assets/page-data/index.js" />
-    <link rel="preload" as="script" href="assets/app.js" />
+    <link rel="preload" as="script" href="assets/app.js" fetchpriority="high" />
     <link rel="preload" as="script" href="assets/home-render.js" />
-    <link rel="preload" as="script" href="assets/extras.js" />
-    <link rel="preload" as="style" href="assets/home.css" />
-    <link rel="stylesheet" href="assets/app.css">
+        <link rel="preload" as="style" href="assets/home.css" />
+    <link rel="stylesheet" href="assets/app.css" fetchpriority="high">
 <link rel="stylesheet" href="assets/home.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://examrankers.github.io/#website","url":"https://examrankers.github.io/","name":"ExamRankers","description":"ExamRankers पर SSC, Railway, Banking, Defence और BPSC के असली पिछले साल के पेपरों के फ्री मॉक टेस्ट — हिंदी व English, सेक्शन-वार विश्लेषण के साथ। अभी 100% फ्री।","inLanguage":["hi","en"],"isAccessibleForFree":true},{"@type":"Organization","@id":"https://examrankers.github.io/#org","url":"https://examrankers.github.io/","name":"ExamRankers","logo":"https://examrankers.github.io/assets/icon-512.png"}]}</script>
@@ -122,7 +122,7 @@
     <script src="assets/page-data/index.js"></script>
     <script src="assets/app.js"></script>
     <script defer src="assets/catalog-index.js" onerror="window.erCatalogFail&&window.erCatalogFail()"></script>
-    <script src="assets/extras.js"></script>
+    <script defer src="assets/extras.js"></script>
   
 <div style="text-align:center;padding:14px 10px 22px;font-size:13px"><a href="privacy.html" style="color:inherit;opacity:.85">Privacy Policy · गोपनीयता नीति</a></div>
 </body>

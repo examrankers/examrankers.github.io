@@ -1,10 +1,3 @@
-/* ExamRankers home style (12 Dec 2026): pehle index.html aur
-   railway-practice.html ke andar tha (15.6 KB, har baar HTML ke
-   saath). Ab ek cacheable file hai — HTML halka, dobara khulne
-   par SW/browser cache se. Sirf .tb-home scope. */
-/* ---------- homepage compact (11 Dec 2026): "home page ko
-   chhota karo" — banner waise ka waisa, baaki homepage tight.
-   Sirf .tb-home scope, koi data/count/link change nahi. ---------- */
 .tb-home .er-trust{margin-top:14px;padding:12px 8px}
 .tb-home .er-trust b{font-size:20px}
 .tb-home .er-trust span{font-size:12.5px}
@@ -84,19 +77,13 @@
 .tb-home .how{grid-template-columns:1fr}
 .tb-home .series-card h3{min-height:0}
 }
-
 @media (prefers-reduced-motion:reduce){
 }
 @media print{}
-
-/* ---------- homepage half (11 Dec 2026): "haaf kar do
-   home page" — banner waise ka waisa, baaki homepage aadha.
-   Lambe list "sabhi dekho" expander ke peeche, sirf .tb-home. ---------- */
 .tb-home .hh-more{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;min-height:44px;padding:10px 26px;border-radius:999px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .tb-home .hh-more:hover{background:var(--primary-soft)}
 .tb-home .hh-more .hh-chev{transition:transform .2s}
 .tb-home .hh-more[aria-expanded="true"] .hh-chev{transform:rotate(180deg)}
-/* caps (desktop): cat 4, section 3, series 4/category, why 3, faq 2, year 8 */
 .tb-home .er-cat-grid.hh-cap:not(.hh-open)>.er-cat-card:nth-child(n+5){display:none}
 .tb-home .er-sec-grid.hh-cap:not(.hh-open)>.er-sec-card:nth-child(n+4){display:none}
 .tb-home .series-grid.hh-cap:not(.hh-open)>.series-card:nth-child(n+5){display:none}
@@ -104,7 +91,6 @@
 .tb-home .er-faq.hh-cap:not(.hh-open)>details:nth-child(n+3){display:none}
 .tb-home .hh-year-chips.hh-cap:not(.hh-open)>.er-year-chip:nth-child(n+9){display:none}
 @media(min-width:641px){.tb-home .hh-more-monly{display:none}}
-/* slimmer blocks */
 .tb-home .er-trust{margin-top:10px;padding:9px 8px}
 .tb-home .tb-card{padding:13px 16px;margin-top:10px}
 .tb-home .tb-card h2{font-size:19px;margin:0 0 3px}
@@ -170,8 +156,6 @@
 .tb-home .site-foot .foot-line{margin-bottom:6px}
 .tb-home .hh-year-chips.hh-cap:not(.hh-open)>.er-year-chip:nth-child(n+7){display:none}
 @media(min-width:641px){.tb-home .hh-year-chips.hh-cap:not(.hh-open)>.er-year-chip:nth-child(n+7){display:none}}
-/* aur slim: dohraai jaankari chhupa kar (series page / section strip
-   par wahi jaankari hai), card chhote */
 .tb-home .series-card .test-sections{display:none}
 .tb-home .series-band{padding:5px 12px}
 .tb-home .series-badge{width:28px;height:28px}
@@ -216,7 +200,6 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
 .tb-home .er-sec-head{margin-top:12px}
 .tb-home .hh-more{margin-top:6px}
 @media(max-width:640px){
-/* caps (mobile): cat 4, section 2, series 1/category, why 2, faq 2, year 6 */
 .tb-home .er-sec-grid.hh-cap:not(.hh-open)>.er-sec-card:nth-child(n+3){display:none}
 .tb-home .series-grid.hh-cap:not(.hh-open)>.series-card:nth-child(n+2){display:none}
 .tb-home .er-why-grid.hh-cap:not(.hh-open)>.er-why:nth-child(n+3){display:none}
@@ -227,11 +210,6 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
 .tb-home .er-free-banner{padding:13px}
 .tb-home .er-final-cta{padding:18px 16px}
 }
-
-/* Speed (13 Dec 2026): lambe home hisse screen se bahar hon to
-   browser unka layout/paint chhod deta hai — pehla paint tez.
-   contain-intrinsic-size jagah rakhta hai, auto asli unchaai
-   yaad rakhta hai. Dikhne mein koi badlaav nahi. */
 .tb-home .cat-block{content-visibility:auto;contain-intrinsic-size:auto 540px}
 .tb-home .er-why-grid,.tb-home .er-faq{content-visibility:auto;contain-intrinsic-size:auto 320px}
 .tb-home .er-final-cta,.tb-home .site-foot{content-visibility:auto;contain-intrinsic-size:auto 240px}
