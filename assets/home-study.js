@@ -9285,6 +9285,144 @@
         erGatiState().quiz = null;
         erGatiRefresh();
       }
+      /* Daab-utplavan kendra (14 Dec 2026):
+         site par "utplavan" shabd ek bhi baar
+         nahi tha, jabki SSC/Railway GS mein
+         daab, Pascal aur Archimedes ke
+         siddhant aur ghanatva seedhe poochhe
+         jate hain (research: kai sources;
+         P=F/A, P=h rho g, F=rho V g, 1 atm
+         760 mm Hg) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak,
+         best erDaabBest mein). Kisi site se
+         copy nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_DAAB_TABS = [["daab", "दाब व पास्कल", "Pressure & Pascal"], ["utplavan", "उत्प्लावन व आर्किमिडीज़", "Buoyancy & Archimedes"], ["ghanatva", "घनत्व व तैरना", "Density & Floating"], ["roz", "रोज़ के उपयोग", "Daily-Life Uses"]];
+      var ER_DAAB = {"daab": [["दाब (pressure) का सूत्र", "Formula for pressure", "दाब = बल ÷ क्षेत्रफल (P = F/A)", "Pressure = force ÷ area (P = F/A)"], ["दाब की SI इकाई", "SI unit of pressure", "pascal (Pa), 1 Pa = 1 N/m²", "pascal (Pa), 1 Pa = 1 N/m²"], ["क्षेत्रफल घटाने से दाब पर असर", "Effect of reducing area on pressure", "उसी बल पर दाब बढ़ जाता है", "Pressure increases for the same force"], ["चाकू की धार तेज़ क्यों रखते हैं", "Why is a knife edge kept sharp", "क्षेत्रफल कम, दाब अधिक — आसानी से कटता है", "Less area, more pressure — cuts easily"], ["कील का सिरा नुकीला क्यों होता है", "Why is a nail tip pointed", "छोटे क्षेत्रफल पर अधिक दाब पड़ता है", "More pressure on a small area"], ["ऊँट के पैर चौड़े क्यों होते हैं", "Why are a camel's feet broad", "क्षेत्रफल अधिक, दाब कम — रेत में नहीं धँसता", "More area, less pressure — does not sink in sand"], ["बर्फ़ पर चलते समय लेटने की सलाह क्यों", "Why lie flat while crossing thin ice", "वज़न बड़े क्षेत्रफल पर फैलता है, दाब घटता है", "Weight spreads over more area, pressure falls"], ["तरल में गहराई पर दाब का सूत्र", "Pressure at a depth in a liquid", "P = hρg (गहराई × घनत्व × g)", "P = hρg (depth × density × g)"], ["बाँध की दीवार नीचे मोटी क्यों होती है", "Why is a dam wall thicker at the bottom", "गहराई के साथ पानी का दाब बढ़ता है", "Water pressure increases with depth"], ["पास्कल का नियम क्या कहता है", "What does Pascal's law say", "बंद तरल पर दाब सब दिशाओं में बराबर फैलता है", "Pressure on an enclosed fluid spreads equally in all directions"], ["Hydraulic lift किस नियम पर चलता है", "Hydraulic lift works on which law", "पास्कल के नियम पर", "Pascal's law"], ["गाड़ी के hydraulic brake का सिद्धांत", "Principle of hydraulic car brakes", "पास्कल का नियम — दाब बराबर पहुँचता है", "Pascal's law — pressure is transmitted equally"], ["समुद्र तल पर वायुमंडलीय दाब", "Atmospheric pressure at sea level", "लगभग 1.01×10⁵ Pa (1 atm)", "About 1.01×10⁵ Pa (1 atm)"], ["1 atm कितने mm पारे के बराबर है", "1 atm equals how many mm of mercury", "760 mm Hg के बराबर", "Equal to 760 mm Hg"], ["वायुदाब नापने का यंत्र", "Instrument to measure air pressure", "Barometer (वायुदाबमापी)", "Barometer"]], "utplavan": [["उत्प्लावन बल (buoyant force) किस दिशा में लगता है", "Direction of the buoyant force", "ऊपर की ओर, भार के विपरीत", "Upward, opposite to weight"], ["आर्किमिडीज़ का सिद्धांत क्या कहता है", "What does Archimedes' principle say", "उत्प्लावन = हटाए गए तरल का भार", "Buoyancy = weight of fluid displaced"], ["उत्प्लावन बल का सूत्र", "Formula for buoyant force", "F = ρVg (घनत्व × आयतन × g)", "F = ρVg (density × volume × g)"], ["उत्प्लावन किन बातों पर निर्भर करता है", "Buoyancy depends on what", "तरल का घनत्व और डूबा आयतन", "Fluid density and submerged volume"], ["पानी में वस्तु हल्की क्यों लगती है", "Why does a body feel lighter in water", "उत्प्लावन भार का कुछ हिस्सा संभालता है", "Buoyancy supports part of the weight"], ["आभासी भार का सूत्र (तरल में)", "Apparent weight in a fluid", "आभासी भार = असली भार − उत्प्लावन", "Apparent weight = true weight − buoyancy"], ["आर्किमिडीज़ कहाँ के वैज्ञानिक थे", "Archimedes was from where", "Syracuse, प्राचीन यूनान के", "Syracuse, ancient Greece"], ["तैरती वस्तु के लिए शर्त", "Condition for a floating body", "उत्प्लावन = वस्तु का भार", "Buoyancy = weight of the body"], ["डूबती वस्तु के लिए शर्त", "Condition for a sinking body", "भार > अधिकतम उत्प्लावन", "Weight > maximum buoyancy"], ["Hydrometer किस सिद्धांत पर चलता है", "Hydrometer works on which principle", "आर्किमिडीज़ के सिद्धांत पर — तरल का घनत्व नापता है", "Archimedes' principle — measures liquid density"], ["Lactometer से क्या नापते हैं", "What does a lactometer measure", "दूध की शुद्धता (घनत्व से)", "Purity of milk (by density)"], ["समुद्री पानी में तैरना आसान क्यों है", "Why is floating easier in sea water", "खारे पानी का घनत्व अधिक, उत्प्लावन अधिक", "Salt water is denser, so buoyancy is greater"], ["Dead Sea में लोग बिना तैरे क्यों तैरते हैं", "Why do people float in the Dead Sea", "पानी अत्यधिक खारा व घना है", "The water is extremely salty and dense"], ["उत्प्लावन केंद्र (centre of buoyancy) क्या है", "What is the centre of buoyancy", "हटाए गए तरल के गुरुत्व केंद्र का बिंदु", "Centre of gravity of the displaced fluid"], ["वस्तु का आकार बदलने से उत्प्लावन", "Effect of changing shape on buoyancy", "डूबा आयतन वही रहे तो उत्प्लावन वही रहता है", "Same submerged volume means same buoyancy"]], "ghanatva": [["घनत्व (density) का सूत्र", "Formula for density", "घनत्व = द्रव्यमान ÷ आयतन", "Density = mass ÷ volume"], ["घनत्व की SI इकाई", "SI unit of density", "kg/m³", "kg/m³"], ["पानी का घनत्व कितना है", "Density of water", "1000 kg/m³ (1 g/cm³)", "1000 kg/m³ (1 g/cm³)"], ["पानी का घनत्व सबसे अधिक किस ताप पर", "Water is densest at which temperature", "4°C पर सबसे अधिक", "Maximum at 4°C"], ["बर्फ़ पानी पर क्यों तैरती है", "Why does ice float on water", "बर्फ़ का घनत्व पानी से कम है", "Ice is less dense than water"], ["हिमखंड (iceberg) का कितना हिस्सा डूबा रहता है", "How much of an iceberg stays submerged", "लगभग 90% हिस्सा पानी के नीचे", "About 90% below the surface"], ["लोहा पानी में क्यों डूबता है", "Why does iron sink in water", "लोहे का घनत्व पानी से अधिक है", "Iron is denser than water"], ["लकड़ी पानी पर क्यों तैरती है", "Why does wood float on water", "लकड़ी का घनत्व पानी से कम है", "Wood is less dense than water"], ["जहाज़ लोहे का होकर भी क्यों तैरता है", "Why does an iron ship float", "खोखला आकार औसत घनत्व घटा देता है", "Hollow shape lowers average density"], ["आपेक्षिक घनत्व (relative density) क्या है", "What is relative density", "पदार्थ का घनत्व ÷ पानी का घनत्व, इकाई नहीं", "Density of substance ÷ density of water, no unit"], ["पारे का घनत्व पानी की तुलना में", "Density of mercury compared with water", "लगभग 13.6 गुना अधिक", "About 13.6 times greater"], ["तेल पानी के ऊपर क्यों रहता है", "Why does oil stay above water", "तेल का घनत्व पानी से कम है", "Oil is less dense than water"], ["अंडा नमक वाले पानी में क्यों तैरता है", "Why does an egg float in salt water", "नमक से पानी का घनत्व बढ़ जाता है", "Salt increases the water's density"], ["पानी से हल्की वस्तु का आपेक्षिक घनत्व", "Relative density of a body lighter than water", "1 से कम होता है", "Less than 1"], ["सबसे घना ज्ञात तत्व कौन सा है", "Densest known element", "Osmium सबसे घना तत्व है", "Osmium is the densest element"]], "roz": [["पनडुब्बी (submarine) ऊपर-नीचे कैसे होती है", "How does a submarine rise and dive", "Ballast tank में पानी भरकर या निकालकर", "By filling or emptying ballast tanks"], ["गर्म हवा का गुब्बारा क्यों उठता है", "Why does a hot-air balloon rise", "गर्म हवा हल्की होती है, उत्प्लावन भार से अधिक", "Hot air is lighter, buoyancy exceeds weight"], ["हवाई जहाज़ के पंखों पर lift किससे बनती है", "Lift on aeroplane wings comes from", "पंख के ऊपर-नीचे दाब का अंतर", "Pressure difference above and below the wing"], ["Bernoulli का सिद्धांत क्या कहता है", "What does Bernoulli's principle say", "तेज़ बहाव वाली जगह दाब कम होता है", "Faster flow means lower pressure"], ["पीने की straw कैसे काम करती है", "How does a drinking straw work", "मुँह का दाब घटता है, वायुदाब पेय ऊपर धकेलता है", "Mouth pressure drops, air pressure pushes drink up"], ["Syringe में दवा कैसे भरती है", "How does medicine fill a syringe", "Piston खींचने से दाब घटता है, दवा अंदर आती है", "Pulling piston lowers pressure, medicine enters"], ["ऊँचाई पर कान क्यों बंद से लगते हैं", "Why do ears pop at altitude", "बाहर का वायुदाब घट जाता है", "Outside air pressure decreases"], ["पहाड़ पर खाना देर से क्यों पकता है", "Why does food cook slowly on hills", "दाब कम, पानी का क्वथनांक घट जाता है", "Lower pressure lowers water's boiling point"], ["Pressure cooker में खाना जल्दी क्यों पकता है", "Why does a pressure cooker cook fast", "दाब अधिक, क्वथनांक बढ़ जाता है", "Higher pressure raises the boiling point"], ["गाड़ी के टायर में हवा का दाब क्यों ज़रूरी है", "Why does tyre air pressure matter", "सही दाब से पकड़ व ईंधन बचत ठीक रहती है", "Correct pressure keeps grip and fuel use right"], ["पानी की टंकी ऊँची क्यों रखते हैं", "Why is a water tank kept high", "ऊँचाई से नल में दाब अधिक मिलता है", "Height gives more pressure at the tap"], ["रक्तचाप (blood pressure) किसमें नापते हैं", "Blood pressure is measured in", "mm Hg में नापते हैं", "Measured in mm Hg"], ["सामान्य रक्तचाप कितना माना जाता है", "Normal blood pressure is taken as", "लगभग 120/80 mm Hg", "About 120/80 mm Hg"], ["मछली पानी में ऊपर-नीचे कैसे होती है", "How does a fish move up and down", "Swim bladder में गैस घटा-बढ़ाकर", "By adjusting gas in the swim bladder"], ["नाव में अधिक सामान लादने से क्या होता है", "What happens if a boat is overloaded", "नाव अधिक डूबती है, किनारा पानी के पास आता है", "Boat sits lower, edge nears the water"]]};
+      function erDaabState() {
+        if (!window.__erDaab) window.__erDaab = { tab: "daab", quiz: null };
+        return window.__erDaab;
+      }
+      function erDaabBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erDaabBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erDaabQuizMake(tab) {
+        var list = ER_DAAB[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erDaabQuizHtml() {
+        var st = erDaabState(), qz = st.quiz;
+        if (!qz) {
+          var best = erDaabBest();
+          return '<button type="button" data-daab-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-daab-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-daab-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erDaabHtml() {
+        var st = erDaabState();
+        var tabs = ER_DAAB_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-daab-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_DAAB[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-daab-card" data-home-extra aria-label="' +
+          erST("🌊 दाब-उत्प्लावन केंद्र", "Pressure & Buoyancy Centre") + '">' +
+          "<h2>" + erST("🌊 दाब-उत्प्लावन केंद्र", "Pressure & Buoyancy Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में दाब, पास्कल व आर्किमिडीज़ के सिद्धांत और घनत्व सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Pressure, Pascal and Archimedes principles and density are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-daab-quiz" style="margin-top:14px">' +
+          erDaabQuizHtml() + "</div></section>";
+      }
+      function erDaabRefresh() {
+        var card = document.getElementById("er-daab-card");
+        if (card) card.outerHTML = erDaabHtml();
+      }
+      function erDaabQuizStart() {
+        var st = erDaabState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erDaabQuizMake(st.tab) };
+        erDaabRefresh();
+      }
+      function erDaabQuizAnswer(val) {
+        var st = erDaabState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erDaabBest()) {
+            try {
+              localStorage.setItem("erDaabBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erDaabQuizMake(st.tab);
+        erDaabRefresh();
+      }
+      function erDaabQuizStop() {
+        erDaabState().quiz = null;
+        erDaabRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10065,7 +10203,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10115,6 +10253,7 @@
         "er-prakash-card": "vigyan",
         "er-ushma-card": "vigyan",
         "er-gati-card": "vigyan",
+        "er-daab-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
