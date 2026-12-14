@@ -2208,6 +2208,28 @@
             typeof erChunavQuizStop === "function") {
           erChunavQuizStop(); return;
         }
+        var panchayatTab = t.closest("[data-panchayat-tab]");
+        if (panchayatTab && !panchayatTab.disabled &&
+            typeof erPanchayatState === "function") {
+          erPanchayatState().tab = panchayatTab.getAttribute("data-panchayat-tab");
+          erPanchayatState().quiz = null;
+          erPanchayatRefresh(); return;
+        }
+        var panchayatStart = t.closest("[data-panchayat-quiz-start]");
+        if (panchayatStart && !panchayatStart.disabled &&
+            typeof erPanchayatQuizStart === "function") {
+          erPanchayatQuizStart(); return;
+        }
+        var panchayatOpt = t.closest("[data-panchayat-opt]");
+        if (panchayatOpt && !panchayatOpt.disabled &&
+            typeof erPanchayatQuizAnswer === "function") {
+          erPanchayatQuizAnswer(panchayatOpt.getAttribute("data-panchayat-opt")); return;
+        }
+        var panchayatStop = t.closest("[data-panchayat-quiz-stop]");
+        if (panchayatStop && !panchayatStop.disabled &&
+            typeof erPanchayatQuizStop === "function") {
+          erPanchayatQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
