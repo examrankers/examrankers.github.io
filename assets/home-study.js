@@ -7514,6 +7514,141 @@
         erBandhState().quiz = null;
         erBandhRefresh();
       }
+      /* Udyog-pariyojana kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         prasiddh udyog, unki nadi aur rajya
+         seedhe poochhe jate hain (research:
+         kai sources) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak,
+         best erUdyogBest mein). Kisi site se
+         copy nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_UDYOG_TABS = [["ispat", "इस्पात संयंत्र", "Steel Plants"], ["khanij", "खनिज–स्थान", "Mineral and Place"], ["shahar", "औद्योगिक शहर", "Industrial Cities"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_UDYOG = {"ispat": [["भिलाई इस्पात संयंत्र किस देश के सहयोग से बना", "Bhilai Steel Plant was built with help from which country", "सोवियत संघ", "Soviet Union"], ["राउरकेला इस्पात संयंत्र किस देश के सहयोग से बना", "Rourkela Steel Plant was built with help from which country", "जर्मनी", "Germany"], ["दुर्गापुर इस्पात संयंत्र किस देश के सहयोग से बना", "Durgapur Steel Plant was built with help from which country", "ब्रिटेन", "United Kingdom"], ["बोकारो इस्पात संयंत्र किस राज्य में है", "Bokaro Steel Plant is in which state", "झारखंड", "Jharkhand"], ["जमशेदपुर में टाटा इस्पात संयंत्र की स्थापना किस वर्ष हुई", "Tata steel plant at Jamshedpur was set up in which year", "1907", "1907"], ["भारत का पहला तट-आधारित एकीकृत इस्पात संयंत्र कहाँ है", "India's first shore-based integrated steel plant is at", "विशाखापत्तनम", "Visakhapatnam"], ["भद्रावती इस्पात संयंत्र किस राज्य में है", "Bhadravati steel plant is in which state", "कर्नाटक", "Karnataka"], ["सेलम विशेष इस्पात संयंत्र किस राज्य में है", "Salem special steel plant is in which state", "तमिलनाडु", "Tamil Nadu"], ["बर्नपुर का IISCO संयंत्र किस राज्य में है", "IISCO plant at Burnpur is in which state", "पश्चिम बंगाल", "West Bengal"], ["भिलाई इस्पात संयंत्र किस राज्य में है", "Bhilai Steel Plant is in which state", "छत्तीसगढ़", "Chhattisgarh"], ["राउरकेला इस्पात संयंत्र किस राज्य में है", "Rourkela Steel Plant is in which state", "ओडिशा", "Odisha"], ["SAIL की स्थापना किस वर्ष हुई", "SAIL was set up in which year", "1973", "1973"], ["टाटा इस्पात का पहला संयंत्र किस शहर में बना", "Tata Steel's first plant was set up in which city", "जमशेदपुर", "Jamshedpur"], ["इस्पात बनाने में मुख्य ईंधन कौन सा कोयला है", "Main fuel coal used in steel making is", "कोकिंग कोयला", "Coking coal"], ["लौह अयस्क की सबसे धनी किस्म कौन सी है", "Richest variety of iron ore is", "मैग्नेटाइट", "Magnetite"]], "khanij": [["बैलाडीला किस खनिज के लिए प्रसिद्ध है", "Bailadila is famous for which mineral", "लौह अयस्क", "Iron ore"], ["खेतड़ी किस खनिज के लिए प्रसिद्ध है", "Khetri is famous for which mineral", "ताँबा", "Copper"], ["जावर किस खनिज के लिए प्रसिद्ध है", "Zawar is famous for which mineral", "जस्ता-सीसा", "Zinc-lead"], ["कोडरमा किस खनिज के लिए प्रसिद्ध है", "Koderma is famous for which mineral", "अभ्रक", "Mica"], ["जादुगुड़ा किस खनिज के लिए प्रसिद्ध है", "Jaduguda is famous for which mineral", "यूरेनियम", "Uranium"], ["हट्टी किस खनिज के लिए प्रसिद्ध है", "Hutti is famous for which mineral", "सोना", "Gold"], ["कोरापुट का पंचपतमाली किस खनिज के लिए प्रसिद्ध है", "Panchpatmali in Koraput is famous for which mineral", "बॉक्साइट", "Bauxite"], ["झरिया किसके लिए प्रसिद्ध है", "Jharia is famous for", "कोकिंग कोयला", "Coking coal"], ["नेवेली किसके लिए प्रसिद्ध है", "Neyveli is famous for", "लिग्नाइट", "Lignite"], ["बालाघाट किस खनिज के लिए प्रसिद्ध है", "Balaghat is famous for which mineral", "मैंगनीज", "Manganese"], ["सुकिंदा किस खनिज के लिए प्रसिद्ध है", "Sukinda is famous for which mineral", "क्रोमाइट", "Chromite"], ["पन्ना किसके लिए प्रसिद्ध है", "Panna is famous for", "हीरा", "Diamond"], ["डिगबोई किसके लिए प्रसिद्ध है", "Digboi is famous for", "पेट्रोलियम", "Petroleum"], ["सिंगरेनी कोयला क्षेत्र किस घाटी में है", "Singareni coalfield lies in which valley", "गोदावरी घाटी", "Godavari valley"], ["रानीगंज भारत का सबसे पुराना क्या है", "Raniganj is India's oldest", "कोयला क्षेत्र", "Coalfield"]], "shahar": [["भारत का मैनचेस्टर किस शहर को कहते हैं", "Manchester of India is which city", "अहमदाबाद", "Ahmedabad"], ["दक्षिण भारत का मैनचेस्टर किस शहर को कहते हैं", "Manchester of South India is which city", "कोयंबटूर", "Coimbatore"], ["इस्पात नगरी किस शहर को कहते हैं", "Steel City of India is which city", "जमशेदपुर", "Jamshedpur"], ["भारत की सिलिकॉन वैली किस शहर को कहते हैं", "Silicon Valley of India is which city", "बेंगलुरु", "Bengaluru"], ["पटाखों का शहर किसे कहते हैं", "Fireworks city of India is", "शिवकाशी", "Sivakasi"], ["ताला नगरी किस शहर को कहते हैं", "Lock city of India is which city", "अलीगढ़", "Aligarh"], ["चमड़ा उद्योग के लिए प्रसिद्ध शहर कौन सा है", "City famous for leather industry is", "कानपुर", "Kanpur"], ["पीतल नगरी किस शहर को कहते हैं", "Brass city of India is which city", "मुरादाबाद", "Moradabad"], ["हीरा तराशने के लिए प्रसिद्ध शहर कौन सा है", "City famous for diamond cutting is", "सूरत", "Surat"], ["काँच नगरी किस शहर को कहते हैं", "Glass city of India is which city", "फिरोजाबाद", "Firozabad"], ["कालीन नगरी किस शहर को कहते हैं", "Carpet city of India is which city", "भदोही", "Bhadohi"], ["रेशम नगरी किस शहर को कहते हैं", "Silk city of India is which city", "भागलपुर", "Bhagalpur"], ["हौजरी उद्योग के लिए प्रसिद्ध शहर कौन सा है", "City famous for hosiery industry is", "तिरुपुर", "Tirupur"], ["भारत का डेट्रॉइट किस शहर को कहते हैं", "Detroit of India is which city", "चेन्नई", "Chennai"], ["साइकिल उद्योग के लिए प्रसिद्ध शहर कौन सा है", "City famous for bicycle industry is", "लुधियाना", "Ludhiana"]], "vishesh": [["पहली सफल सूती वस्त्र मिल 1854 में कहाँ लगी", "First successful cotton mill of 1854 was set up at", "मुंबई", "Mumbai"], ["पहली जूट मिल 1855 में कहाँ लगी", "First jute mill of 1855 was set up at", "रिशरा", "Rishra"], ["भारत का पहला सीमेंट कारखाना 1904 में कहाँ लगा", "India's first cement plant of 1904 was set up at", "चेन्नई", "Chennai"], ["भारत की सबसे पुरानी तेल रिफाइनरी कहाँ है", "India's oldest oil refinery is at", "डिगबोई", "Digboi"], ["सिंदरी उर्वरक संयंत्र किस वर्ष शुरू हुआ", "Sindri fertiliser plant started in which year", "1951", "1951"], ["जमशेदपुर इस्पात संयंत्र की स्थापना किस वर्ष हुई", "Jamshedpur steel plant was set up in which year", "1907", "1907"], ["रानीगंज में कोयला खनन किस वर्ष शुरू हुआ", "Coal mining at Raniganj began in which year", "1774", "1774"], ["लौह अयस्क का सबसे बड़ा उत्पादक राज्य कौन सा है", "Largest iron ore producing state is", "ओडिशा", "Odisha"], ["बॉक्साइट किस धातु का अयस्क है", "Bauxite is the ore of which metal", "एल्युमिनियम", "Aluminium"], ["कच्चे जूट का सबसे बड़ा उत्पादक देश कौन सा है", "Largest producer of raw jute is which country", "भारत", "India"], ["जूट मिलें मुख्य रूप से किस नदी के किनारे हैं", "Jute mills mainly line which river", "हुगली", "Hooghly"], ["विश्व का सबसे बड़ा एकल-स्थल रिफाइनरी परिसर कहाँ है", "World's largest single-site refinery complex is at", "जामनगर", "Jamnagar"], ["BALCO का कोरबा संयंत्र किस राज्य में है", "BALCO Korba plant is in which state", "छत्तीसगढ़", "Chhattisgarh"], ["पन्ना हीरा खदान किस राज्य में है", "Panna diamond mines are in which state", "मध्य प्रदेश", "Madhya Pradesh"], ["मुंबई हाई तेल क्षेत्र किस सागर में है", "Mumbai High oil field lies in which sea", "अरब सागर", "Arabian Sea"]]};
+      function erUdyogState() {
+        if (!window.__erUdyog) window.__erUdyog = { tab: "ispat", quiz: null };
+        return window.__erUdyog;
+      }
+      function erUdyogBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erUdyogBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erUdyogQuizMake(tab) {
+        var list = ER_UDYOG[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erUdyogQuizHtml() {
+        var st = erUdyogState(), qz = st.quiz;
+        if (!qz) {
+          var best = erUdyogBest();
+          return '<button type="button" data-udyog-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-udyog-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-udyog-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erUdyogHtml() {
+        var st = erUdyogState();
+        var tabs = ER_UDYOG_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-udyog-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_UDYOG[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-udyog-card" data-home-extra aria-label="' +
+          erST("🏭 उद्योग-खनिज केंद्र", "Industries & Minerals Centre") + '">' +
+          "<h2>" + erST("🏭 उद्योग-खनिज केंद्र", "Industries & Minerals Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में इस्पात संयंत्र, खनिज स्थान और औद्योगिक शहर सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Steel plants, mineral places and industrial cities are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-udyog-quiz" style="margin-top:14px">' +
+          erUdyogQuizHtml() + "</div></section>";
+      }
+      function erUdyogRefresh() {
+        var card = document.getElementById("er-udyog-card");
+        if (card) card.outerHTML = erUdyogHtml();
+      }
+      function erUdyogQuizStart() {
+        var st = erUdyogState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erUdyogQuizMake(st.tab) };
+        erUdyogRefresh();
+      }
+      function erUdyogQuizAnswer(val) {
+        var st = erUdyogState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erUdyogBest()) {
+            try {
+              localStorage.setItem("erUdyogBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erUdyogQuizMake(st.tab);
+        erUdyogRefresh();
+      }
+      function erUdyogQuizStop() {
+        erUdyogState().quiz = null;
+        erUdyogRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8294,7 +8429,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8331,6 +8466,7 @@
         "er-van-card": "bharat",
         "er-tyohar-card": "bharat",
         "er-bandh-card": "bharat",
+        "er-udyog-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
