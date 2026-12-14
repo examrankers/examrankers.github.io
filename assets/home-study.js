@@ -6701,6 +6701,142 @@
         erInvState().quiz = null;
         erInvRefresh();
       }
+      /* Rashtriya pratik kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         rashtriya pratik, Bharat ke pratham,
+         rajya-rajdhani aur sthapna varsh ke
+         sawal seedhe aate hain (research: kai
+         sources) — 60 tathya 4 samoohon mein
+         + chhipaakar abhyaas (streak, best
+         erRasBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_RAS_TABS = [["pratik", "राष्ट्रीय प्रतीक", "National Symbols"], ["pratham", "भारत के प्रथम", "First in India"], ["rajya", "राज्य व राजधानी", "States & Capitals"], ["sthapna", "राज्य स्थापना वर्ष", "State Formation Years"]];
+      var ER_RAS = {"pratik": [["राष्ट्रीय ध्वज की लंबाई-चौड़ाई का अनुपात", "National flag length-to-width ratio", "3 : 2", "3 : 2"], ["राष्ट्रीय ध्वज के चक्र में तीलियाँ", "Spokes in the flag chakra", "24 तीलियाँ", "24 spokes"], ["राष्ट्रगान गाने का समय", "Time to sing the national anthem", "लगभग 52 सेकंड", "About 52 seconds"], ["राष्ट्रगीत 'वंदे मातरम्' के रचयिता", "Composer of Vande Mataram", "बंकिम चंद्र चट्टोपाध्याय", "Bankim Chandra Chattopadhyay"], ["राष्ट्रीय पशु", "National animal", "बंगाल बाघ", "Bengal tiger"], ["राष्ट्रीय पक्षी", "National bird", "मोर", "Indian peacock"], ["राष्ट्रीय फूल", "National flower", "कमल", "Lotus"], ["राष्ट्रीय वृक्ष", "National tree", "बरगद", "Banyan"], ["राष्ट्रीय फल", "National fruit", "आम", "Mango"], ["राष्ट्रीय नदी", "National river", "गंगा", "Ganga"], ["राष्ट्रीय जलीय जीव", "National aquatic animal", "गंगा डॉल्फिन", "Ganges river dolphin"], ["राष्ट्रीय विरासत पशु", "National heritage animal", "भारतीय हाथी", "Indian elephant"], ["राष्ट्रीय कैलेंडर", "National calendar", "शक संवत", "Saka calendar"], ["रुपया चिह्न (₹) के डिज़ाइनर", "Designer of the rupee symbol", "उदय कुमार, 2010", "Udaya Kumar, 2010"], ["'सत्यमेव जयते' किस उपनिषद से है", "Satyameva Jayate source", "मुंडक उपनिषद", "Mundaka Upanishad"]], "pratham": [["भारत के प्रथम राष्ट्रपति", "First President of India", "डॉ. राजेंद्र प्रसाद", "Dr Rajendra Prasad"], ["भारत के प्रथम प्रधानमंत्री", "First Prime Minister of India", "जवाहरलाल नेहरू", "Jawaharlal Nehru"], ["भारत की प्रथम महिला प्रधानमंत्री", "First woman Prime Minister", "इंदिरा गांधी", "Indira Gandhi"], ["भारत की प्रथम महिला राष्ट्रपति", "First woman President", "प्रतिभा पाटिल", "Pratibha Patil"], ["भारत के प्रथम अंतरिक्ष यात्री", "First Indian in space", "राकेश शर्मा, 1984", "Rakesh Sharma, 1984"], ["भारत की प्रथम महिला अंतरिक्ष यात्री", "First Indian woman in space", "कल्पना चावला", "Kalpana Chawla"], ["एवरेस्ट पर चढ़ने वाले प्रथम भारतीय", "First Indian on Everest", "तेनजिंग नोर्गे, 1953", "Tenzing Norgay, 1953"], ["एवरेस्ट पर चढ़ने वाली प्रथम भारतीय महिला", "First Indian woman on Everest", "बछेंद्री पाल, 1984", "Bachendri Pal, 1984"], ["नोबेल पुरस्कार पाने वाले प्रथम भारतीय", "First Indian Nobel laureate", "रवींद्रनाथ ठाकुर, 1913", "Rabindranath Tagore, 1913"], ["ओलंपिक व्यक्तिगत स्वर्ण जीतने वाले प्रथम भारतीय", "First Indian individual Olympic gold", "अभिनव बिंद्रा, 2008", "Abhinav Bindra, 2008"], ["प्रथम भारतीय मिस वर्ल्ड", "First Indian Miss World", "रीता फारिया, 1966", "Reita Faria, 1966"], ["प्रथम भारतीय मिस यूनिवर्स", "First Indian Miss Universe", "सुष्मिता सेन, 1994", "Sushmita Sen, 1994"], ["भारत के प्रथम मुख्य न्यायाधीश", "First Chief Justice of India", "हीरालाल जे. कानिया", "Hiralal J. Kania"], ["भारत के प्रथम मुख्य चुनाव आयुक्त", "First Chief Election Commissioner", "सुकुमार सेन", "Sukumar Sen"], ["भारत के प्रथम उपराष्ट्रपति", "First Vice-President of India", "डॉ. सर्वपल्ली राधाकृष्णन", "Dr Sarvepalli Radhakrishnan"]], "rajya": [["अरुणाचल प्रदेश की राजधानी", "Capital of Arunachal Pradesh", "ईटानगर", "Itanagar"], ["असम की राजधानी", "Capital of Assam", "दिसपुर", "Dispur"], ["छत्तीसगढ़ की राजधानी", "Capital of Chhattisgarh", "रायपुर", "Raipur"], ["झारखंड की राजधानी", "Capital of Jharkhand", "रांची", "Ranchi"], ["उत्तराखंड की राजधानी", "Capital of Uttarakhand", "देहरादून", "Dehradun"], ["हिमाचल प्रदेश की राजधानी", "Capital of Himachal Pradesh", "शिमला", "Shimla"], ["मेघालय की राजधानी", "Capital of Meghalaya", "शिलांग", "Shillong"], ["मिज़ोरम की राजधानी", "Capital of Mizoram", "आइज़ोल", "Aizawl"], ["नागालैंड की राजधानी", "Capital of Nagaland", "कोहिमा", "Kohima"], ["त्रिपुरा की राजधानी", "Capital of Tripura", "अगरतला", "Agartala"], ["मणिपुर की राजधानी", "Capital of Manipur", "इम्फाल", "Imphal"], ["सिक्किम की राजधानी", "Capital of Sikkim", "गंगटोक", "Gangtok"], ["गोवा की राजधानी", "Capital of Goa", "पणजी", "Panaji"], ["केरल की राजधानी", "Capital of Kerala", "तिरुवनंतपुरम", "Thiruvananthapuram"], ["ओडिशा की राजधानी", "Capital of Odisha", "भुवनेश्वर", "Bhubaneswar"]], "sthapna": [["गुजरात व महाराष्ट्र राज्य बने", "Gujarat and Maharashtra formed", "1 मई 1960", "1 May 1960"], ["नागालैंड राज्य बना", "Nagaland state formed", "1963", "1963"], ["हरियाणा राज्य बना", "Haryana state formed", "1 नवंबर 1966", "1 November 1966"], ["हिमाचल प्रदेश पूर्ण राज्य बना", "Himachal Pradesh full statehood", "1971", "1971"], ["मणिपुर, मेघालय व त्रिपुरा राज्य बने", "Manipur, Meghalaya, Tripura states", "1972", "1972"], ["सिक्किम भारत का राज्य बना", "Sikkim became an Indian state", "1975", "1975"], ["अरुणाचल प्रदेश व मिज़ोरम राज्य बने", "Arunachal and Mizoram states", "1987", "1987"], ["गोवा पूर्ण राज्य बना", "Goa full statehood", "30 मई 1987", "30 May 1987"], ["छत्तीसगढ़ राज्य बना", "Chhattisgarh state formed", "1 नवंबर 2000", "1 November 2000"], ["उत्तराखंड राज्य बना", "Uttarakhand state formed", "9 नवंबर 2000", "9 November 2000"], ["झारखंड राज्य बना", "Jharkhand state formed", "15 नवंबर 2000", "15 November 2000"], ["तेलंगाना राज्य बना", "Telangana state formed", "2 जून 2014", "2 June 2014"], ["भाषा आधार पर प्रथम राज्य आंध्र प्रदेश", "First linguistic state Andhra Pradesh", "1956 में पुनर्गठन", "Reorganised in 1956"], ["राज्य पुनर्गठन अधिनियम लागू हुआ", "States Reorganisation Act in force", "1 नवंबर 1956", "1 November 1956"], ["पंजाब पुनर्गठन से पंजाब व हरियाणा अलग हुए", "Punjab reorganisation year", "पंजाब पुनर्गठन अधिनियम, 1966", "Punjab Reorganisation Act, 1966"]]};
+      function erRasState() {
+        if (!window.__erRas) window.__erRas = { tab: "pratik", quiz: null };
+        return window.__erRas;
+      }
+      function erRasBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erRasBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erRasQuizMake(tab) {
+        var list = ER_RAS[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erRasQuizHtml() {
+        var st = erRasState(), qz = st.quiz;
+        if (!qz) {
+          var best = erRasBest();
+          return '<button type="button" data-ras-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-ras-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-ras-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erRasHtml() {
+        var st = erRasState();
+        var tabs = ER_RAS_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-ras-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_RAS[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-ras-card" data-home-extra aria-label="' +
+          erST("🇮🇳 राष्ट्रीय प्रतीक केंद्र", "National Symbols Centre") + '">' +
+          "<h2>" + erST("🇮🇳 राष्ट्रीय प्रतीक केंद्र", "National Symbols Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में राष्ट्रीय प्रतीक, भारत के प्रथम और राज्य-राजधानी के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "National symbols, firsts in India and state capitals are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-ras-quiz" style="margin-top:14px">' +
+          erRasQuizHtml() + "</div></section>";
+      }
+      function erRasRefresh() {
+        var card = document.getElementById("er-ras-card");
+        if (card) card.outerHTML = erRasHtml();
+      }
+      function erRasQuizStart() {
+        var st = erRasState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erRasQuizMake(st.tab) };
+        erRasRefresh();
+      }
+      function erRasQuizAnswer(val) {
+        var st = erRasState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erRasBest()) {
+            try {
+              localStorage.setItem("erRasBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erRasQuizMake(st.tab);
+        erRasRefresh();
+      }
+      function erRasQuizStop() {
+        erRasState().quiz = null;
+        erRasRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7481,7 +7617,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -7512,6 +7648,7 @@
         "er-comm-card": "arth", "er-agr-card": "arth",
         "er-rail-card": "arth", "er-bank-card": "arth",
         "er-inv-card": "vigyan",
+        "er-ras-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
