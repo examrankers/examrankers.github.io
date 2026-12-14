@@ -7379,6 +7379,141 @@
         erTyoharState().quiz = null;
         erTyoharRefresh();
       }
+      /* Bandh-pariyojana kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         prasiddh bandh, unki nadi aur rajya
+         seedhe poochhe jate hain (research:
+         kai sources) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak,
+         best erBandhBest mein). Kisi site se
+         copy nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_BANDH_TABS = [["prasiddh", "प्रसिद्ध बांध", "Famous Dams"], ["nadi", "बांध–नदी", "Dam and River"], ["rajya", "बांध–राज्य", "Dam and State"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_BANDH = {"prasiddh": [["भारत का सबसे ऊँचा बांध, 260.5 मीटर", "Tallest dam of India, 260.5 metres", "टिहरी बांध", "Tehri Dam"], ["भारत का सबसे लंबा बांध, लगभग 25.8 किमी", "Longest dam of India, about 25.8 km", "हीराकुंड बांध", "Hirakud Dam"], ["सतलुज नदी पर 226 मीटर ऊँचा बांध", "226 metre high dam on the Sutlej", "भाखड़ा बांध", "Bhakra Dam"], ["गुजरात में नर्मदा नदी पर बना बांध", "Dam on the Narmada in Gujarat", "सरदार सरोवर बांध", "Sardar Sarovar Dam"], ["कृष्णा नदी पर विश्व का सबसे बड़ा चिनाई बांध", "World's largest masonry dam on the Krishna", "नागार्जुन सागर बांध", "Nagarjuna Sagar Dam"], ["कावेरी नदी पर 1934 में बना बांध", "Dam built on the Kaveri in 1934", "मेट्टूर बांध", "Mettur Dam"], ["कावेरी पर लगभग दूसरी सदी का प्राचीन बांध", "Ancient dam on the Kaveri from about the 2nd century", "कल्लनई बांध", "Kallanai Dam"], ["1953 में पूरा हुआ पंपा सागर जलाशय वाला बांध", "Dam completed in 1953 forming Pampa Sagar", "तुंगभद्रा बांध", "Tungabhadra Dam"], ["राजस्थान में चंबल नदी पर बना बांध", "Dam on the Chambal in Rajasthan", "राणा प्रताप सागर बांध", "Rana Pratap Sagar Dam"], ["महाराष्ट्र में कोयना नदी पर बना बांध", "Dam on the Koyna river in Maharashtra", "कोयना बांध", "Koyna Dam"], ["गुजरात में तापी नदी पर बना बांध", "Dam on the Tapti in Gujarat", "उकाई बांध", "Ukai Dam"], ["उत्तर प्रदेश में रिहंद नदी पर बना बांध", "Dam on the Rihand in Uttar Pradesh", "रिहंद बांध", "Rihand Dam"], ["हिमाचल प्रदेश में व्यास नदी पर बना बांध", "Dam on the Beas in Himachal Pradesh", "पोंग बांध", "Pong Dam"], ["पंजाब में रावी नदी पर बना बांध", "Dam on the Ravi in Punjab", "रणजीत सागर बांध", "Ranjit Sagar Dam"], ["जम्मू-कश्मीर में किशनगंगा नदी पर बना बांध", "Dam on the Kishanganga in Jammu and Kashmir", "किशनगंगा बांध", "Kishanganga Dam"]], "nadi": [["भाखड़ा बांध किस नदी पर है", "Bhakra Dam is on which river", "सतलुज नदी", "Sutlej river"], ["हीराकुंड बांध किस नदी पर है", "Hirakud Dam is on which river", "महानदी", "Mahanadi"], ["टिहरी बांध किस नदी पर है", "Tehri Dam is on which river", "भागीरथी नदी", "Bhagirathi river"], ["सरदार सरोवर बांध किस नदी पर है", "Sardar Sarovar Dam is on which river", "नर्मदा नदी", "Narmada river"], ["नागार्जुन सागर बांध किस नदी पर है", "Nagarjuna Sagar Dam is on which river", "कृष्णा नदी", "Krishna river"], ["मेट्टूर बांध किस नदी पर है", "Mettur Dam is on which river", "कावेरी नदी", "Kaveri river"], ["उकाई बांध किस नदी पर है", "Ukai Dam is on which river", "तापी नदी", "Tapti river"], ["कोयना बांध किस नदी पर है", "Koyna Dam is on which river", "कोयना नदी", "Koyna river"], ["रिहंद बांध किस नदी पर है", "Rihand Dam is on which river", "रिहंद नदी", "Rihand river"], ["पोंग बांध किस नदी पर है", "Pong Dam is on which river", "व्यास नदी", "Beas river"], ["रणजीत सागर बांध किस नदी पर है", "Ranjit Sagar Dam is on which river", "रावी नदी", "Ravi river"], ["मैथन बांध किस नदी पर है", "Maithon Dam is on which river", "बराकर नदी", "Barakar river"], ["पंचेत बांध किस नदी पर है", "Panchet Dam is on which river", "दामोदर नदी", "Damodar river"], ["तुंगभद्रा बांध किस नदी पर है", "Tungabhadra Dam is on which river", "तुंगभद्रा नदी", "Tungabhadra river"], ["इडुक्की बांध किस नदी पर है", "Idukki Dam is on which river", "पेरियार नदी", "Periyar river"]], "rajya": [["टिहरी बांध किस राज्य में है", "Tehri Dam is in which state", "उत्तराखंड", "Uttarakhand"], ["भाखड़ा बांध किस राज्य में है", "Bhakra Dam is in which state", "हिमाचल प्रदेश", "Himachal Pradesh"], ["हीराकुंड बांध किस राज्य में है", "Hirakud Dam is in which state", "ओडिशा", "Odisha"], ["सरदार सरोवर बांध किस राज्य में है", "Sardar Sarovar Dam is in which state", "गुजरात", "Gujarat"], ["मेट्टूर बांध किस राज्य में है", "Mettur Dam is in which state", "तमिलनाडु", "Tamil Nadu"], ["कोयना बांध किस राज्य में है", "Koyna Dam is in which state", "महाराष्ट्र", "Maharashtra"], ["रिहंद बांध किस राज्य में है", "Rihand Dam is in which state", "उत्तर प्रदेश", "Uttar Pradesh"], ["रणजीत सागर बांध किस राज्य में है", "Ranjit Sagar Dam is in which state", "पंजाब", "Punjab"], ["मैथन बांध किस राज्य में है", "Maithon Dam is in which state", "झारखंड", "Jharkhand"], ["फरक्का बांध किस राज्य में है", "Farakka Barrage is in which state", "पश्चिम बंगाल", "West Bengal"], ["इडुक्की बांध किस राज्य में है", "Idukki Dam is in which state", "केरल", "Kerala"], ["तुंगभद्रा बांध किस राज्य में है", "Tungabhadra Dam is in which state", "कर्नाटक", "Karnataka"], ["नागार्जुन सागर बांध किस राज्य की सीमा पर है", "Nagarjuna Sagar Dam is on the border of which state", "तेलंगाना", "Telangana"], ["इंदिरा सागर बांध किस राज्य में है", "Indira Sagar Dam is in which state", "मध्य प्रदेश", "Madhya Pradesh"], ["सलाल बांध किस केंद्र शासित प्रदेश में है", "Salal Dam is in which Union Territory", "जम्मू और कश्मीर", "Jammu and Kashmir"]], "vishesh": [["दामोदर घाटी निगम की स्थापना किस वर्ष हुई", "Damodar Valley Corporation was set up in which year", "1948", "1948"], ["स्वतंत्र भारत की पहली बहुउद्देशीय नदी घाटी परियोजना", "First multipurpose river valley project of independent India", "दामोदर घाटी परियोजना", "Damodar Valley Project"], ["दामोदर घाटी निगम किस अमेरिकी मॉडल पर बना", "Damodar Valley Corporation was modelled on which American authority", "टेनेसी घाटी प्राधिकरण", "Tennessee Valley Authority"], ["टिहरी बांध की ऊँचाई कितनी है", "Height of Tehri Dam is", "260.5 मीटर", "260.5 metres"], ["हीराकुंड बांध की कुल लंबाई कितनी है", "Total length of Hirakud Dam is", "25.8 किलोमीटर", "25.8 kilometres"], ["भाखड़ा जलाशय गोबिंद सागर किसके नाम पर है", "Bhakra reservoir Gobind Sagar is named after", "गुरु गोबिंद सिंह", "Guru Gobind Singh"], ["नेहरू ने बांधों को क्या कहा था", "Nehru called dams the", "आधुनिक भारत के मंदिर", "Temples of Modern India"], ["सरदार सरोवर बांध का लोकार्पण किस वर्ष हुआ", "Sardar Sarovar Dam was inaugurated in which year", "2017", "2017"], ["कल्लनई बांध किस चोल राजा ने बनवाया", "Kallanai Dam was built by which Chola king", "करिकाल चोल", "Karikala Chola"], ["कृष्ण राजा सागर बांध के प्रसिद्ध अभियंता", "Famous engineer of Krishna Raja Sagara Dam", "एम. विश्वेश्वरैया", "M. Visvesvaraya"], ["क्षमता के हिसाब से भारत का सबसे बड़ा जलाशय", "Largest reservoir of India by capacity", "इंदिरा सागर जलाशय", "Indira Sagar Reservoir"], ["मेट्टूर बांध किस वर्ष पूरा हुआ", "Mettur Dam was completed in which year", "1934", "1934"], ["नागार्जुन सागर की नहरों में पानी किस वर्ष छोड़ा गया", "Water was released into Nagarjuna Sagar canals in which year", "1967", "1967"], ["दामोदर घाटी निगम का पहला बांध कौन सा था", "First dam built under Damodar Valley Corporation was", "तिलैया बांध", "Tilaiya Dam"], ["हीराकुंड बांध का उद्घाटन किस वर्ष हुआ", "Hirakud Dam was inaugurated in which year", "1957", "1957"]]};
+      function erBandhState() {
+        if (!window.__erBandh) window.__erBandh = { tab: "prasiddh", quiz: null };
+        return window.__erBandh;
+      }
+      function erBandhBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erBandhBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erBandhQuizMake(tab) {
+        var list = ER_BANDH[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erBandhQuizHtml() {
+        var st = erBandhState(), qz = st.quiz;
+        if (!qz) {
+          var best = erBandhBest();
+          return '<button type="button" data-bandh-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-bandh-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-bandh-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erBandhHtml() {
+        var st = erBandhState();
+        var tabs = ER_BANDH_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-bandh-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_BANDH[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-bandh-card" data-home-extra aria-label="' +
+          erST("🌊 बांध-परियोजना केंद्र", "Dams & Projects Centre") + '">' +
+          "<h2>" + erST("🌊 बांध-परियोजना केंद्र", "Dams & Projects Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में प्रसिद्ध बांध, उनकी नदी और राज्य सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Famous dams, their rivers and states are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-bandh-quiz" style="margin-top:14px">' +
+          erBandhQuizHtml() + "</div></section>";
+      }
+      function erBandhRefresh() {
+        var card = document.getElementById("er-bandh-card");
+        if (card) card.outerHTML = erBandhHtml();
+      }
+      function erBandhQuizStart() {
+        var st = erBandhState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erBandhQuizMake(st.tab) };
+        erBandhRefresh();
+      }
+      function erBandhQuizAnswer(val) {
+        var st = erBandhState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erBandhBest()) {
+            try {
+              localStorage.setItem("erBandhBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erBandhQuizMake(st.tab);
+        erBandhRefresh();
+      }
+      function erBandhQuizStop() {
+        erBandhState().quiz = null;
+        erBandhRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8159,7 +8294,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8195,6 +8330,7 @@
         "er-jheel-card": "bharat",
         "er-van-card": "bharat",
         "er-tyohar-card": "bharat",
+        "er-bandh-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
