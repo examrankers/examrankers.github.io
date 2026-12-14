@@ -2670,6 +2670,28 @@
             typeof erUpscQuizStop === "function") {
           erUpscQuizStop(); return;
         }
+        var spscTab = t.closest("[data-spsc-tab]");
+        if (spscTab && !spscTab.disabled &&
+            typeof erSpscState === "function") {
+          erSpscState().tab = spscTab.getAttribute("data-spsc-tab");
+          erSpscState().quiz = null;
+          erSpscRefresh(); return;
+        }
+        var spscStart = t.closest("[data-spsc-quiz-start]");
+        if (spscStart && !spscStart.disabled &&
+            typeof erSpscQuizStart === "function") {
+          erSpscQuizStart(); return;
+        }
+        var spscOpt = t.closest("[data-spsc-opt]");
+        if (spscOpt && !spscOpt.disabled &&
+            typeof erSpscQuizAnswer === "function") {
+          erSpscQuizAnswer(spscOpt.getAttribute("data-spsc-opt")); return;
+        }
+        var spscStop = t.closest("[data-spsc-quiz-stop]");
+        if (spscStop && !spscStop.disabled &&
+            typeof erSpscQuizStop === "function") {
+          erSpscQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
