@@ -8460,6 +8460,143 @@
         erSharirState().quiz = null;
         erSharirRefresh();
       }
+      /* Vitamin-rog kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         vitamin-kami rog, rasayanik naam,
+         poshak tatva aur rog-rogjanak tathya
+         seedhe poochhe jate hain (research:
+         kai sources; A-ratoundhi, C-scurvy,
+         D-rickets) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak,
+         best erVitBest mein). Kisi site se
+         copy nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_VIT_TABS = [["kami", "विटामिन-कमी रोग", "Vitamin Deficiency"], ["srot", "विटामिन-नाम व स्रोत", "Names & Sources"], ["poshak", "पोषक तत्व-खनिज", "Nutrients & Minerals"], ["rogjanak", "रोग-रोगजनक", "Diseases & Pathogens"]];
+      var ER_VIT = {"kami": [["विटामिन A की कमी से कौन सा रोग होता है", "Vitamin A deficiency causes", "रतौंधी (रात में कम दिखना)", "night blindness"], ["विटामिन B1 की कमी से कौन सा रोग होता है", "Vitamin B1 deficiency causes", "बेरी-बेरी", "beriberi"], ["विटामिन B2 की कमी से क्या होता है", "Vitamin B2 deficiency causes", "मुँह के कोनों में दरार (कीलोसिस)", "cracks at mouth corners (cheilosis)"], ["विटामिन B3 की कमी से कौन सा रोग होता है", "Vitamin B3 deficiency causes", "पेलाग्रा", "pellagra"], ["विटामिन B6 की कमी से क्या होता है", "Vitamin B6 deficiency causes", "अरक्तता व ऐंठन", "anaemia and convulsions"], ["विटामिन B12 की कमी से कौन सा रोग होता है", "Vitamin B12 deficiency causes", "घातक अरक्तता (परनीशियस एनीमिया)", "pernicious anaemia"], ["विटामिन C की कमी से कौन सा रोग होता है", "Vitamin C deficiency causes", "स्कर्वी (मसूड़ों से खून)", "scurvy (bleeding gums)"], ["बच्चों में विटामिन D की कमी से कौन सा रोग होता है", "Vitamin D deficiency in children causes", "रिकेट्स (हड्डियाँ टेढ़ी)", "rickets (bowed bones)"], ["बड़ों में विटामिन D की कमी से क्या होता है", "Vitamin D deficiency in adults causes", "ऑस्टियोमलेशिया (हड्डियाँ नरम)", "osteomalacia (soft bones)"], ["विटामिन E की कमी से क्या होता है", "Vitamin E deficiency causes", "लाल रक्त कणिकाएँ जल्दी टूटना", "fragility of red blood cells"], ["विटामिन K की कमी से क्या होता है", "Vitamin K deficiency causes", "रक्त का थक्का देर से बनना", "delayed blood clotting"], ["लौह (आयरन) की कमी से कौन सा रोग होता है", "Iron deficiency causes", "एनीमिया (खून की कमी)", "anaemia (low haemoglobin)"], ["आयोडीन की कमी से कौन सा रोग होता है", "Iodine deficiency causes", "घेंघा (गॉइटर)", "goitre"], ["प्रोटीन की भारी कमी से बच्चों में कौन सा रोग होता है", "Severe protein deficiency in children causes", "क्वाशियोरकोर", "kwashiorkor"], ["प्रोटीन व ऊर्जा दोनों की कमी से कौन सा रोग होता है", "Protein and energy deficiency together cause", "मरास्मस (सूखा रोग)", "marasmus"]], "srot": [["विटामिन A का रासायनिक नाम क्या है", "Chemical name of vitamin A is", "रेटिनॉल", "retinol"], ["विटामिन B1 का रासायनिक नाम क्या है", "Chemical name of vitamin B1 is", "थायमिन", "thiamine"], ["विटामिन B2 का रासायनिक नाम क्या है", "Chemical name of vitamin B2 is", "राइबोफ्लेविन", "riboflavin"], ["विटामिन B3 का रासायनिक नाम क्या है", "Chemical name of vitamin B3 is", "नियासिन", "niacin"], ["विटामिन B6 का रासायनिक नाम क्या है", "Chemical name of vitamin B6 is", "पाइरिडॉक्सिन", "pyridoxine"], ["विटामिन B12 का रासायनिक नाम क्या है", "Chemical name of vitamin B12 is", "कोबालामिन", "cobalamin"], ["विटामिन C का रासायनिक नाम क्या है", "Chemical name of vitamin C is", "एस्कॉर्बिक अम्ल", "ascorbic acid"], ["विटामिन D का रासायनिक नाम क्या है", "Chemical name of vitamin D is", "कैल्सिफेरॉल", "calciferol"], ["विटामिन E का रासायनिक नाम क्या है", "Chemical name of vitamin E is", "टोकोफेरॉल", "tocopherol"], ["विटामिन K का रासायनिक नाम क्या है", "Chemical name of vitamin K is", "फिलोक्विनोन", "phylloquinone"], ["वसा में घुलनशील विटामिन कौन से हैं", "Fat-soluble vitamins are", "A, D, E और K", "A, D, E and K"], ["जल में घुलनशील विटामिन कौन से हैं", "Water-soluble vitamins are", "B-समूह और C", "B-group and C"], ["कौन सा विटामिन सूर्य के प्रकाश से त्वचा में बनता है", "Vitamin made in skin by sunlight is", "विटामिन D", "vitamin D"], ["विटामिन C के मुख्य स्रोत कौन से हैं", "Main sources of vitamin C are", "आँवला, नींबू, संतरा, अमरूद", "amla, lemon, orange, guava"], ["विटामिन A के मुख्य स्रोत कौन से हैं", "Main sources of vitamin A are", "गाजर, पपीता, पालक, दूध", "carrot, papaya, spinach, milk"]], "poshak": [["शरीर को ऊर्जा देने वाला मुख्य पोषक तत्व कौन सा है", "Main energy-giving nutrient is", "कार्बोहाइड्रेट", "carbohydrate"], ["शरीर की वृद्धि व मरम्मत के लिए मुख्य पोषक तत्व कौन सा है", "Main nutrient for growth and repair is", "प्रोटीन", "protein"], ["प्रति ग्राम सबसे अधिक ऊर्जा किससे मिलती है", "Most energy per gram comes from", "वसा (9 किलोकैलोरी/ग्राम)", "fat (9 kcal/gram)"], ["कार्बोहाइड्रेट से प्रति ग्राम कितनी ऊर्जा मिलती है", "Energy from carbohydrate per gram is", "4 किलोकैलोरी", "4 kcal"], ["प्रोटीन किन इकाइयों से बनता है", "Proteins are made of which units", "अमीनो अम्ल", "amino acids"], ["मानव शरीर में जल का भाग लगभग कितना है", "Water share in the human body is about", "60–70%", "60-70%"], ["हीमोग्लोबिन बनाने के लिए कौन सा खनिज चाहिए", "Mineral needed to make haemoglobin is", "लौह (आयरन)", "iron"], ["हड्डियों व दाँतों के लिए मुख्य खनिज कौन सा है", "Main mineral for bones and teeth is", "कैल्शियम", "calcium"], ["थायरॉक्सिन हार्मोन के लिए कौन सा खनिज चाहिए", "Mineral needed for thyroxine hormone is", "आयोडीन", "iodine"], ["तंत्रिका आवेग व द्रव संतुलन में मुख्य खनिज कौन से हैं", "Main minerals for nerve impulses and fluid balance are", "सोडियम व पोटैशियम", "sodium and potassium"], ["पौधों के क्लोरोफिल में कौन सा खनिज होता है", "Mineral present in plant chlorophyll is", "मैग्नीशियम", "magnesium"], ["कुल विटामिन कितने माने जाते हैं", "Total recognised vitamins are", "13", "13"], ["पाचन में मदद करने वाला अपचनीय भाग क्या कहलाता है", "Indigestible part aiding digestion is called", "रेशा (फाइबर)", "fibre"], ["सभी पोषक तत्व उचित मात्रा में देने वाला भोजन क्या कहलाता है", "Food giving all nutrients in right amount is called", "संतुलित आहार", "balanced diet"], ["ऊर्जा की इकाई क्या है", "Unit of energy in food is", "किलोकैलोरी", "kilocalorie"]], "rogjanak": [["क्षय रोग (टीबी) किस जीवाणु से होता है", "Tuberculosis is caused by which bacterium", "माइकोबैक्टीरियम ट्यूबरकुलोसिस", "Mycobacterium tuberculosis"], ["हैजा किस जीवाणु से होता है", "Cholera is caused by which bacterium", "विब्रियो कॉलेरी", "Vibrio cholerae"], ["टाइफॉइड किस जीवाणु से होता है", "Typhoid is caused by which bacterium", "साल्मोनेला टाइफी", "Salmonella typhi"], ["टिटनेस किस जीवाणु से होता है", "Tetanus is caused by which bacterium", "क्लॉस्ट्रिडियम टेटनी", "Clostridium tetani"], ["प्लेग किस जीवाणु से होता है", "Plague is caused by which bacterium", "यर्सिनिया पेस्टिस", "Yersinia pestis"], ["कुष्ठ रोग किस जीवाणु से होता है", "Leprosy is caused by which bacterium", "माइकोबैक्टीरियम लेप्री", "Mycobacterium leprae"], ["मलेरिया किस परजीवी से होता है", "Malaria is caused by which parasite", "प्लास्मोडियम", "Plasmodium"], ["मलेरिया किस मच्छर से फैलता है", "Malaria spreads through which mosquito", "मादा एनाफिलीज़ मच्छर", "female Anopheles mosquito"], ["डेंगू किस मच्छर से फैलता है", "Dengue spreads through which mosquito", "एडीज़ मच्छर", "Aedes mosquito"], ["पोलियो किससे होता है", "Polio is caused by", "पोलियो विषाणु", "poliovirus"], ["रेबीज़ मुख्यतः किससे फैलता है", "Rabies mainly spreads through", "पागल कुत्ते के काटने से", "bite of a rabid dog"], ["एड्स किस विषाणु से होता है", "AIDS is caused by which virus", "HIV", "HIV"], ["दाद (रिंगवर्म) किससे होता है", "Ringworm is caused by", "कवक (फंगस)", "fungus"], ["कालाजार किस परजीवी से होता है", "Kala-azar is caused by which parasite", "लीशमैनिया", "Leishmania"], ["अमीबिक पेचिश किस परजीवी से होती है", "Amoebic dysentery is caused by which parasite", "एंटअमीबा हिस्टोलिटिका", "Entamoeba histolytica"]]};
+      function erVitState() {
+        if (!window.__erVit) window.__erVit = { tab: "kami", quiz: null };
+        return window.__erVit;
+      }
+      function erVitBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erVitBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erVitQuizMake(tab) {
+        var list = ER_VIT[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erVitQuizHtml() {
+        var st = erVitState(), qz = st.quiz;
+        if (!qz) {
+          var best = erVitBest();
+          return '<button type="button" data-vit-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-vit-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-vit-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erVitHtml() {
+        var st = erVitState();
+        var tabs = ER_VIT_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-vit-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_VIT[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-vit-card" data-home-extra aria-label="' +
+          erST("🍋 विटामिन-रोग केंद्र", "Vitamin & Disease Centre") + '">' +
+          "<h2>" + erST("🍋 विटामिन-रोग केंद्र", "Vitamin & Disease Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में विटामिन-कमी रोग, पोषक तत्व और रोगजनक सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Vitamin deficiency diseases, nutrients and pathogens are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-vit-quiz" style="margin-top:14px">' +
+          erVitQuizHtml() + "</div></section>";
+      }
+      function erVitRefresh() {
+        var card = document.getElementById("er-vit-card");
+        if (card) card.outerHTML = erVitHtml();
+      }
+      function erVitQuizStart() {
+        var st = erVitState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erVitQuizMake(st.tab) };
+        erVitRefresh();
+      }
+      function erVitQuizAnswer(val) {
+        var st = erVitState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erVitBest()) {
+            try {
+              localStorage.setItem("erVitBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erVitQuizMake(st.tab);
+        erVitRefresh();
+      }
+      function erVitQuizStop() {
+        erVitState().quiz = null;
+        erVitRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9240,7 +9377,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9284,6 +9421,7 @@
         "er-mausam-card": "bharat",
         "er-maapan-card": "vigyan",
         "er-sharir-card": "vigyan",
+        "er-vit-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
