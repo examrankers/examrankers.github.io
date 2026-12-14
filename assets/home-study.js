@@ -8054,6 +8054,141 @@
         erDweepState().quiz = null;
         erDweepRefresh();
       }
+      /* Jalvayu-mausam kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         maansoon, rituen, varsha aur El Nino
+         seedhe poochhe jate hain (research: kai
+         sources; IMD LPA 87 cm) — 60 tathya
+         4 samoohon mein + chhipaakar abhyaas
+         (streak, best erMausamBest mein).
+         Kisi site se copy nahi. English mode
+         mein angrezi, Hindi leak nahi. */
+      var ER_MAUSAM_TABS = [["maansoon", "मानसून", "Monsoon"], ["ritu", "ऋतुएँ", "Seasons"], ["varsha", "वर्षा", "Rainfall"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_MAUSAM = {"maansoon": [["दक्षिण-पश्चिम मानसून सबसे पहले किस राज्य में पहुँचता है", "South-west monsoon first reaches which state", "केरल", "Kerala"], ["केरल में मानसून आगमन की सामान्य तिथि क्या है", "Normal date of monsoon onset over Kerala is", "1 जून", "1 June"], ["मानसून पूरे देश में सामान्यतः कब तक फैल जाता है", "Monsoon normally covers whole country by", "8 जुलाई", "8 July"], ["दक्षिण-पश्चिम मानसून की दो शाखाएँ कौन सी हैं", "Two branches of south-west monsoon are", "अरब सागर और बंगाल की खाड़ी शाखा", "Arabian Sea and Bay of Bengal branches"], ["अरब सागर शाखा सबसे पहले किससे टकराती है", "Arabian Sea branch first strikes", "पश्चिमी घाट", "Western Ghats"], ["बंगाल की खाड़ी शाखा सबसे पहले कहाँ भारी वर्षा करती है", "Bay of Bengal branch first brings heavy rain to", "मेघालय (पूर्वोत्तर भारत)", "Meghalaya (north-east India)"], ["मानसून वापसी सामान्यतः कब शुरू होती है", "Monsoon withdrawal normally begins around", "17 सितंबर", "17 September"], ["मानसून वापसी सबसे पहले कहाँ से शुरू होती है", "Withdrawal first begins from", "पश्चिमी राजस्थान", "Western Rajasthan"], ["मानसून शब्द किस अरबी शब्द से बना है", "Word monsoon comes from Arabic word", "मौसिम", "Mausim"], ["मानसून का अर्थ क्या है", "Monsoon means", "हवाओं का ऋतु अनुसार उलटना", "Seasonal reversal of winds"], ["वर्षा ऋतु में अचानक भारी वर्षा शुरू होने को क्या कहते हैं", "Sudden onset of heavy rain is called", "मानसून का फटना (बर्स्ट)", "Burst of monsoon"], ["वर्षा ऋतु के बीच सूखे दौर को क्या कहते हैं", "Dry spell within rainy season is called", "मानसून विच्छेद (ब्रेक)", "Break in monsoon"], ["उत्तर-पूर्वी मानसून सबसे अधिक वर्षा कहाँ करता है", "North-east monsoon brings most rain to", "तमिलनाडु तट", "Tamil Nadu coast"], ["उत्तर-पूर्वी मानसून का समय क्या है", "North-east monsoon period is", "अक्टूबर–दिसंबर", "October–December"], ["गर्मी में ITCZ कहाँ तक खिसकता है", "In summer ITCZ shifts up to", "गंगा मैदान (20–25° उत्तर)", "Ganga plain (20–25° N)"]], "ritu": [["भारत में IMD के अनुसार मुख्य ऋतुएँ कितनी हैं", "Main seasons in India as per IMD are", "चार ऋतुएँ", "Four seasons"], ["शीत ऋतु का समय क्या है", "Cold weather season period is", "दिसंबर–फरवरी", "December–February"], ["ग्रीष्म ऋतु का समय क्या है", "Hot weather season period is", "मार्च–मई", "March–May"], ["दक्षिण-पश्चिम मानसून ऋतु का समय क्या है", "South-west monsoon season period is", "जून–सितंबर", "June–September"], ["लौटता मानसून ऋतु का समय क्या है", "Retreating monsoon season period is", "अक्टूबर–नवंबर", "October–November"], ["सबसे ठंडा महीना सामान्यतः कौन सा है", "Coldest month generally is", "जनवरी", "January"], ["उत्तरी मैदान में गर्म शुष्क हवा कौन सी है", "Hot dry wind of northern plains is", "लू", "Loo"], ["केरल-कर्नाटक की मानसून-पूर्व वर्षा क्या कहलाती है", "Pre-monsoon showers in Kerala-Karnataka are called", "आम्र वर्षा (मैंगो शावर)", "Mango showers"], ["पश्चिम बंगाल-असम के शाम के तूफान क्या कहलाते हैं", "Evening storms in Bengal-Assam are called", "काल बैसाखी", "Kal Baisakhi"], ["कर्नाटक में कॉफी फूलों वाली वर्षा क्या कहलाती है", "Rain helping coffee blossoms in Karnataka is called", "ब्लॉसम शावर", "Blossom showers"], ["अक्टूबर की उमस भरी गर्मी क्या कहलाती है", "Oppressive humid heat in October is called", "अक्टूबर ताप", "October heat"], ["शीत ऋतु में उत्तर-पश्चिम भारत में वर्षा किससे होती है", "Winter rain in north-west India comes from", "पश्चिमी विक्षोभ", "Western disturbances"], ["पश्चिमी विक्षोभ कहाँ से आते हैं", "Western disturbances originate from", "भूमध्य सागर", "Mediterranean Sea"], ["पश्चिमी विक्षोभ किस फसल के लिए लाभदायक हैं", "Western disturbances benefit which crop", "गेहूँ (रबी)", "Wheat (rabi)"], ["शीत ऋतु में तमिलनाडु में वर्षा किससे होती है", "Winter rain in Tamil Nadu comes from", "उत्तर-पूर्वी मानसून", "North-east monsoon"]], "varsha": [["विश्व में सबसे अधिक औसत वर्षा कहाँ होती है", "Highest average rainfall in world is at", "मॉसिनराम (मेघालय)", "Mawsynram (Meghalaya)"], ["मॉसिनराम किस पहाड़ी क्षेत्र में है", "Mawsynram lies in which hills", "खासी पहाड़ियाँ", "Khasi hills"], ["चेरापूँजी का नया नाम क्या है", "New name of Cherrapunji is", "सोह्रा", "Sohra"], ["भारत की वार्षिक वर्षा का लगभग कितना भाग मानसून से मिलता है", "Share of annual rain from south-west monsoon is about", "75 प्रतिशत", "75 percent"], ["200 सेमी से अधिक वर्षा कहाँ होती है", "Rainfall over 200 cm occurs in", "पश्चिमी तट और पूर्वोत्तर", "West coast and north-east"], ["पश्चिमी घाट के पूर्वी भाग में कम वर्षा क्यों होती है", "Why less rain east of Western Ghats", "वृष्टि छाया क्षेत्र", "Rain shadow area"], ["सबसे कम वर्षा वाला क्षेत्र कौन सा है", "Driest region of India is", "पश्चिमी राजस्थान (थार)", "Western Rajasthan (Thar)"], ["लद्दाख में वर्षा बहुत कम क्यों है", "Why very low rainfall in Ladakh", "हिमालय की वृष्टि छाया", "Rain shadow of Himalaya"], ["गंगा मैदान में वर्षा किस दिशा में घटती है", "Rainfall in Ganga plain decreases towards", "पूर्व से पश्चिम", "East to west"], ["मानसून वर्षा का दीर्घकालीन औसत (LPA) लगभग कितना है", "Long period average of monsoon rain is about", "87 सेमी", "87 cm"], ["सामान्य मानसून वर्षा LPA का कितना प्रतिशत मानी जाती है", "Normal monsoon is what percent of LPA", "96–104 प्रतिशत", "96–104 percent"], ["किस तट पर शीत ऋतु में सबसे अधिक वर्षा होती है", "Which coast gets most winter rain", "कोरोमंडल तट", "Coromandel coast"], ["मेघालय में भारी वर्षा का मुख्य कारण क्या है", "Main cause of heavy rain in Meghalaya is", "कीप आकार की पहाड़ियाँ", "Funnel-shaped hills"], ["मानसून अवदाब अधिकतर कहाँ बनते हैं", "Monsoon depressions mostly form over", "बंगाल की खाड़ी", "Bay of Bengal"], ["भारत की जलवायु किस प्रकार की है", "Climate of India is of which type", "उष्णकटिबंधीय मानसूनी", "Tropical monsoon"]], "vishesh": [["एल नीनो में किस महासागर का जल गर्म होता है", "El Nino warms waters of which ocean", "प्रशांत महासागर", "Pacific Ocean"], ["एल नीनो का भारतीय मानसून पर सामान्य प्रभाव क्या है", "Usual effect of El Nino on Indian monsoon is", "कमजोर मानसून", "Weaker monsoon"], ["ला नीना का भारतीय मानसून पर सामान्य प्रभाव क्या है", "Usual effect of La Nina on Indian monsoon is", "अच्छी वर्षा", "Good rainfall"], ["ला नीना में प्रशांत जल कैसा होता है", "In La Nina Pacific waters are", "सामान्य से ठंडे", "Colder than normal"], ["IOD किस महासागर से जुड़ा है", "IOD is related to which ocean", "हिंद महासागर", "Indian Ocean"], ["सकारात्मक IOD का मानसून पर प्रभाव क्या है", "Effect of positive IOD on monsoon is", "वर्षा में सहायक", "Helps rainfall"], ["शीत ऋतु में उपोष्ण पछुआ जेट कहाँ बहती है", "Winter subtropical westerly jet blows", "हिमालय के दक्षिण में", "South of Himalaya"], ["ग्रीष्म में पछुआ जेट कहाँ खिसक जाती है", "In summer westerly jet shifts", "हिमालय के उत्तर में", "North of Himalaya"], ["ग्रीष्म में प्रायद्वीप पर कौन सी जेट धारा होती है", "Jet stream over peninsula in summer is", "उष्णकटिबंधीय पूर्वी जेट", "Tropical easterly jet"], ["मेडागास्कर के पास उच्च दाब क्षेत्र क्या कहलाता है", "High pressure near Madagascar is called", "मैस्करीन उच्च", "Mascarene High"], ["IMD की स्थापना कब हुई", "IMD was established in", "1875", "1875"], ["IMD का मुख्यालय कहाँ है", "Headquarters of IMD is at", "नई दिल्ली", "New Delhi"], ["चक्रवातों का मौसम मुख्यतः कब होता है", "Cyclone season mainly is", "अक्टूबर–नवंबर और अप्रैल–मई", "October–November and April–May"], ["पूर्वी तट पर चक्रवात अधिक क्यों आते हैं", "Why more cyclones on east coast", "बंगाल की खाड़ी गर्म रहती है", "Bay of Bengal stays warmer"], ["कोपेन वर्गीकरण में अधिकांश भारत की जलवायु क्या है", "Most of India in Koppen classification is", "Aw (उष्णकटिबंधीय सवाना)", "Aw (tropical savanna)"]]};
+      function erMausamState() {
+        if (!window.__erMausam) window.__erMausam = { tab: "maansoon", quiz: null };
+        return window.__erMausam;
+      }
+      function erMausamBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erMausamBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erMausamQuizMake(tab) {
+        var list = ER_MAUSAM[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erMausamQuizHtml() {
+        var st = erMausamState(), qz = st.quiz;
+        if (!qz) {
+          var best = erMausamBest();
+          return '<button type="button" data-mausam-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-mausam-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-mausam-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erMausamHtml() {
+        var st = erMausamState();
+        var tabs = ER_MAUSAM_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-mausam-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_MAUSAM[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-mausam-card" data-home-extra aria-label="' +
+          erST("🌦️ जलवायु-मौसम केंद्र", "Climate & Weather Centre") + '">' +
+          "<h2>" + erST("🌦️ जलवायु-मौसम केंद्र", "Climate & Weather Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में मानसून, ऋतुएँ, वर्षा और एल नीनो सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Monsoon, seasons, rainfall and El Nino are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-mausam-quiz" style="margin-top:14px">' +
+          erMausamQuizHtml() + "</div></section>";
+      }
+      function erMausamRefresh() {
+        var card = document.getElementById("er-mausam-card");
+        if (card) card.outerHTML = erMausamHtml();
+      }
+      function erMausamQuizStart() {
+        var st = erMausamState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erMausamQuizMake(st.tab) };
+        erMausamRefresh();
+      }
+      function erMausamQuizAnswer(val) {
+        var st = erMausamState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erMausamBest()) {
+            try {
+              localStorage.setItem("erMausamBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erMausamQuizMake(st.tab);
+        erMausamRefresh();
+      }
+      function erMausamQuizStop() {
+        erMausamState().quiz = null;
+        erMausamRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8834,7 +8969,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8875,6 +9010,7 @@
         "er-mitti-card": "bharat",
         "er-parvat-card": "bharat",
         "er-dweep-card": "bharat",
+        "er-mausam-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
