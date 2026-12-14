@@ -9423,6 +9423,145 @@
         erDaabState().quiz = null;
         erDaabRefresh();
       }
+      /* Saral machine kendra (14 Dec 2026):
+         site par "ghirni" aur "uttolak" shabd
+         ek bhi baar nahi the, jabki SSC/
+         Railway GS mein lever ki shreniyan,
+         ghirni, dhalan-painch aur karya-shakti
+         ke sootra seedhe poochhe jate hain
+         (research: kai sources; 6 saral
+         machine, MA = bhaar/aayas, 1 hp =
+         746 W) — 60 tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best
+         erYantraBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_YANTRA_TABS = [["uttolak", "उत्तोलक (Lever)", "Levers"], ["ghirni", "घिरनी व पहिया-धुरी", "Pulley & Wheel-Axle"], ["dhalan", "ढलान, पेंच व कीलक", "Incline, Screw & Wedge"], ["karya", "कार्य, शक्ति व दक्षता", "Work, Power & Efficiency"]];
+      var ER_YANTRA = {"uttolak": [["सरल मशीनें कुल कितनी मानी जाती हैं", "How many simple machines are there", "छह — उत्तोलक, घिरनी, पहिया-धुरी, ढलान, कीलक, पेंच", "Six — lever, pulley, wheel-axle, incline, wedge, screw"], ["उत्तोलक (lever) किसे कहते हैं", "What is a lever", "नियत बिंदु (आलंब) पर घूमने वाली दृढ़ छड़", "A rigid bar turning about a fixed fulcrum"], ["आलंब (fulcrum) क्या होता है", "What is the fulcrum", "वह नियत बिंदु जिसके चारों ओर छड़ घूमती है", "The fixed point about which the bar turns"], ["उत्तोलक का संतुलन नियम", "Balance rule of a lever", "आयास × आयास-भुजा = भार × भार-भुजा", "Effort × effort arm = load × load arm"], ["प्रथम श्रेणी उत्तोलक में बीच में क्या होता है", "In a first-class lever, what is in the middle", "आलंब बीच में होता है", "The fulcrum is in the middle"], ["प्रथम श्रेणी उत्तोलक का उदाहरण", "Example of a first-class lever", "झूला-तराज़ू (seesaw), कैंची, प्लास", "Seesaw, scissors, pliers"], ["द्वितीय श्रेणी उत्तोलक में बीच में क्या होता है", "In a second-class lever, what is in the middle", "भार बीच में होता है", "The load is in the middle"], ["द्वितीय श्रेणी उत्तोलक का उदाहरण", "Example of a second-class lever", "ठेला-गाड़ी (wheelbarrow), सरौता, बोतल-खोलनी", "Wheelbarrow, nutcracker, bottle opener"], ["तृतीय श्रेणी उत्तोलक में बीच में क्या होता है", "In a third-class lever, what is in the middle", "आयास बीच में होता है", "The effort is in the middle"], ["तृतीय श्रेणी उत्तोलक का उदाहरण", "Example of a third-class lever", "चिमटी (tweezers), झाड़ू, मछली पकड़ने की छड़", "Tweezers, broom, fishing rod"], ["किस श्रेणी का यांत्रिक लाभ हमेशा 1 से अधिक होता है", "Which lever class always has MA above 1", "द्वितीय श्रेणी का", "The second class"], ["किस श्रेणी का यांत्रिक लाभ हमेशा 1 से कम होता है", "Which lever class always has MA below 1", "तृतीय श्रेणी का — गति व पहुँच बढ़ती है", "The third class — it gains speed and reach"], ["यांत्रिक लाभ (mechanical advantage) का सूत्र", "Formula for mechanical advantage", "यांत्रिक लाभ = भार ÷ आयास", "MA = load ÷ effort"], ["लंबा हैंडल वाली रिंच क्यों आसान पड़ती है", "Why does a long-handled wrench help", "आयास-भुजा लंबी, कम बल में अधिक घूर्णन", "Longer effort arm gives more turning effect for less force"], ["मानव बाँह (forearm) किस श्रेणी का उत्तोलक है", "Human forearm is which lever class", "तृतीय श्रेणी — कोहनी आलंब, मांसपेशी बीच में", "Third class — elbow fulcrum, muscle in the middle"]], "ghirni": [["घिरनी (pulley) क्या होती है", "What is a pulley", "खाँचेदार पहिया जिस पर रस्सी चलती है", "A grooved wheel with a rope over it"], ["नियत घिरनी (fixed pulley) का यांत्रिक लाभ", "MA of a single fixed pulley", "1 — केवल बल की दिशा बदलती है", "1 — it only changes direction of force"], ["नियत घिरनी का रोज़ का उदाहरण", "Daily example of a fixed pulley", "झंडे का खंभा, कुएँ पर रस्सी खींचना", "Flagpole, drawing water from a well"], ["चल घिरनी (movable pulley) का यांत्रिक लाभ", "MA of a single movable pulley", "लगभग 2 — भार दो रस्सियों में बँटता है", "About 2 — load shared by two rope strands"], ["घिरनी-तंत्र का यांत्रिक लाभ किस पर निर्भर है", "Pulley system MA depends on what", "भार संभालने वाली रस्सी-शाखाओं की संख्या पर", "Number of rope strands supporting the load"], ["क्रेन में घिरनियों का समूह क्यों लगता है", "Why do cranes use pulley blocks", "भारी भार कम बल से उठाने के लिए", "To lift heavy loads with less force"], ["पहिया-धुरी (wheel and axle) का उदाहरण", "Example of wheel and axle", "दरवाज़े का हैंडल, स्टीयरिंग, नल की टोंटी", "Door knob, steering wheel, tap"], ["पहिया-धुरी का यांत्रिक लाभ", "MA of wheel and axle", "पहिए की त्रिज्या ÷ धुरी की त्रिज्या", "Wheel radius ÷ axle radius"], ["बड़ा स्टीयरिंग पहिया घुमाना आसान क्यों है", "Why is a big steering wheel easier", "त्रिज्या अधिक, यांत्रिक लाभ अधिक", "Larger radius gives greater MA"], ["पेचकस (screwdriver) किस सरल मशीन का रूप है", "A screwdriver is which simple machine", "पहिया-धुरी — मोटा हैंडल पहिया, पतली छड़ धुरी", "Wheel and axle — handle is wheel, shaft is axle"], ["साइकिल के पैडल किस सिद्धांत पर हैं", "Bicycle pedals work on which principle", "पहिया-धुरी — पैडल-क्रैंक पहिए जैसा", "Wheel and axle — pedal crank acts like the wheel"], ["कुएँ की गरारी (windlass) क्या है", "What is a well windlass", "पहिया-धुरी — हैंडल घुमाने से रस्सी लिपटती है", "Wheel and axle — turning handle winds the rope"], ["घिरनी में घर्षण बढ़ने से क्या होता है", "Effect of friction in a pulley", "दक्षता घटती है, अधिक बल लगाना पड़ता है", "Efficiency falls, more force is needed"], ["लिफ्ट में घिरनी-तंत्र क्यों होता है", "Why do lifts use pulley systems", "केबिन का भार संतुलित कर मोटर का बोझ घटाने", "To balance cabin weight and ease the motor"], ["रस्सी खींचने की दूरी बढ़ने पर बल पर असर", "Pulling more rope does what to force", "बल घटता है — बल के बदले दूरी देनी पड़ती है", "Force falls — distance is traded for force"]], "dhalan": [["ढलान (inclined plane) क्या होता है", "What is an inclined plane", "तिरछी समतल सतह — रैंप या चढ़ाई वाला रास्ता", "A slanted flat surface — ramp or sloping path"], ["ढलान से भारी सामान चढ़ाना आसान क्यों है", "Why does a ramp ease lifting loads", "कम बल लगता है, पर दूरी अधिक चलनी पड़ती है", "Less force needed, but over a longer distance"], ["ढलान का यांत्रिक लाभ", "MA of an inclined plane", "ढलान की लंबाई ÷ ऊँचाई", "Slope length ÷ height"], ["पहाड़ी सड़कें घुमावदार क्यों बनती हैं", "Why do hill roads zigzag", "ढलान लंबा व हल्का हो जाता है, चढ़ाई आसान", "Slope becomes longer and gentler, climb easier"], ["पेंच (screw) किसका रूप है", "A screw is a form of which machine", "ढलान का — बेलन पर लिपटा हुआ ढलान", "Inclined plane wrapped around a cylinder"], ["पेंच का रोज़ का उदाहरण", "Daily example of a screw", "बोल्ट, बोतल का ढक्कन, कार जैक", "Bolt, jar lid, car jack"], ["पेंच की चूड़ी (thread) पास-पास होने से असर", "Effect of closely spaced screw threads", "यांत्रिक लाभ बढ़ता है, घुमाना आसान पड़ता है", "MA increases, turning becomes easier"], ["कीलक (wedge) क्या होता है", "What is a wedge", "दो ढलानों से बनी नुकीली आकृति", "A pointed shape made of two inclined planes"], ["कीलक के उदाहरण", "Examples of a wedge", "कुल्हाड़ी, चाकू, छेनी, कील", "Axe, knife, chisel, nail"], ["कुल्हाड़ी लकड़ी कैसे फाड़ती है", "How does an axe split wood", "कीलक बल को बगल की ओर फैलाकर फाड़ता है", "Wedge spreads force sideways to split"], ["चाकू की धार पतली क्यों रखते हैं", "Why is a knife edge kept thin", "कीलक पतला, यांत्रिक लाभ अधिक, कटाई आसान", "Thinner wedge, greater MA, easier cutting"], ["सीढ़ी किस सरल मशीन का रूप है", "Stairs are a form of which machine", "ढलान का — छोटे-छोटे कदमों में बँटा ढलान", "Inclined plane split into small steps"], ["दरवाज़ा रोकने वाला गुटका (doorstop) क्या है", "A doorstop is which machine", "कीलक — दरवाज़े के नीचे फँसकर रोकता है", "A wedge that jams under the door"], ["सरल मशीन ऊर्जा पैदा करती है क्या", "Does a simple machine create energy", "नहीं — केवल बल की दिशा या मात्रा बदलती है", "No — it only changes force direction or size"], ["दो या अधिक सरल मशीनों का मेल क्या कहलाता है", "Combination of simple machines is called", "संयुक्त मशीन (compound machine), जैसे साइकिल", "Compound machine, such as a bicycle"]], "karya": [["कार्य (work) का सूत्र", "Formula for work", "कार्य = बल × विस्थापन (W = F × d)", "Work = force × displacement (W = F × d)"], ["कार्य की SI इकाई", "SI unit of work", "जूल (J), 1 J = 1 N·m", "Joule (J), 1 J = 1 N·m"], ["दीवार धकेलने पर कार्य कितना होता है", "Work done pushing an unmoving wall", "शून्य — विस्थापन नहीं हुआ", "Zero — there is no displacement"], ["गतिज ऊर्जा (kinetic energy) का सूत्र", "Formula for kinetic energy", "KE = ½mv²", "KE = ½mv²"], ["स्थितिज ऊर्जा (potential energy) का सूत्र", "Formula for potential energy", "PE = mgh", "PE = mgh"], ["शक्ति (power) किसे कहते हैं", "What is power", "कार्य करने की दर — प्रति सेकंड कार्य", "Rate of doing work — work per second"], ["शक्ति का सूत्र", "Formula for power", "शक्ति = कार्य ÷ समय (P = W/t)", "Power = work ÷ time (P = W/t)"], ["शक्ति की SI इकाई", "SI unit of power", "वाट (W), 1 W = 1 J/s", "Watt (W), 1 W = 1 J/s"], ["1 अश्वशक्ति (horsepower) कितने वाट है", "1 horsepower equals how many watts", "लगभग 746 वाट", "About 746 watts"], ["शक्ति का दूसरा सूत्र (बल व वेग से)", "Power from force and velocity", "P = F × v", "P = F × v"], ["दक्षता (efficiency) का सूत्र", "Formula for efficiency", "दक्षता = उपयोगी कार्य ÷ कुल कार्य × 100%", "Efficiency = useful work ÷ total work × 100%"], ["कोई मशीन 100% दक्ष क्यों नहीं होती", "Why is no machine 100% efficient", "घर्षण व ऊष्मा में ऊर्जा नष्ट होती है", "Energy is lost to friction and heat"], ["1 kWh कितने जूल के बराबर है", "1 kWh equals how many joules", "3.6 × 10⁶ जूल", "3.6 × 10⁶ joules"], ["ऊर्जा संरक्षण का नियम क्या कहता है", "Law of conservation of energy", "ऊर्जा न बनती है न नष्ट होती, केवल रूप बदलती है", "Energy is neither created nor destroyed, only transformed"], ["तेज़ दौड़ने वाले की शक्ति अधिक क्यों मानी जाती है", "Why does a fast runner show more power", "वही कार्य कम समय में करता है", "Same work done in less time"]]};
+      function erYantraState() {
+        if (!window.__erYantra) window.__erYantra = { tab: "uttolak", quiz: null };
+        return window.__erYantra;
+      }
+      function erYantraBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erYantraBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erYantraQuizMake(tab) {
+        var list = ER_YANTRA[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erYantraQuizHtml() {
+        var st = erYantraState(), qz = st.quiz;
+        if (!qz) {
+          var best = erYantraBest();
+          return '<button type="button" data-yantra-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-yantra-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-yantra-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erYantraHtml() {
+        var st = erYantraState();
+        var tabs = ER_YANTRA_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-yantra-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_YANTRA[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-yantra-card" data-home-extra aria-label="' +
+          erST("⚙️ सरल मशीन केंद्र", "Simple Machines Centre") + '">' +
+          "<h2>" + erST("⚙️ सरल मशीन केंद्र", "Simple Machines Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में उत्तोलक की श्रेणियाँ, घिरनी, ढलान-पेंच और कार्य-शक्ति के सूत्र सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Lever classes, pulleys, incline and screw, and work-power formulas are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-yantra-quiz" style="margin-top:14px">' +
+          erYantraQuizHtml() + "</div></section>";
+      }
+      function erYantraRefresh() {
+        var card = document.getElementById("er-yantra-card");
+        if (card) card.outerHTML = erYantraHtml();
+      }
+      function erYantraQuizStart() {
+        var st = erYantraState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erYantraQuizMake(st.tab) };
+        erYantraRefresh();
+      }
+      function erYantraQuizAnswer(val) {
+        var st = erYantraState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erYantraBest()) {
+            try {
+              localStorage.setItem("erYantraBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erYantraQuizMake(st.tab);
+        erYantraRefresh();
+      }
+      function erYantraQuizStop() {
+        erYantraState().quiz = null;
+        erYantraRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10203,7 +10342,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10254,6 +10393,7 @@
         "er-ushma-card": "vigyan",
         "er-gati-card": "vigyan",
         "er-daab-card": "vigyan",
+        "er-yantra-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
