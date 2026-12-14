@@ -9843,6 +9843,147 @@
         erParmanuState().quiz = null;
         erParmanuRefresh();
       }
+      /* Aavart kendra (14 Dec 2026):
+         site par "mendleev", "halogen",
+         "utkrisht gas" aur "kshar dhatu"
+         shabd ek bhi baar nahi the,
+         jabki SSC/Railway GS mein
+         samuh-aavart, parivar aur
+         pravrittiyaan seedhe poochhe
+         jate hain (research: kai
+         sources; 118 tatva, 18 samuh,
+         7 aavart) — 60 tathya 4
+         samoohon mein + chhipaakar
+         abhyaas (streak, best
+         erAavartBest mein). Kisi site
+         se copy nahi. English mode
+         mein angrezi, Hindi leak nahi. */
+      var ER_AAVART_TABS = [["itihas", "इतिहास व नियम", "History & Laws"], ["samooh", "समूह व परिवार", "Groups & Families"], ["aavart", "आवर्त व ब्लॉक", "Periods & Blocks"], ["pravritti", "प्रवृत्तियाँ व विशेष", "Trends & Special Facts"]];
+      var ER_AAVART = {"itihas": [["आधुनिक आवर्त सारणी किस आधार पर बनी है", "Modern periodic table is based on", "परमाणु क्रमांक (Z) के बढ़ते क्रम पर", "Increasing atomic number (Z)"], ["मेंडलीव ने 1869 में तत्व किस आधार पर रखे", "Mendeleev (1869) arranged elements by", "परमाणु द्रव्यमान के बढ़ते क्रम पर", "Increasing atomic mass"], ["आधुनिक आवर्त नियम किसने दिया", "Who gave the modern periodic law", "हेनरी मोस्ले ने (1913)", "Henry Moseley (1913)"], ["आवर्त सारणी में कुल तत्व कितने हैं", "Total elements in the periodic table", "118 तत्व", "118 elements"], ["ऊर्ध्वाधर स्तंभों (समूह) की संख्या कितनी है", "Number of vertical columns (groups)", "18 समूह", "18 groups"], ["क्षैतिज पंक्तियों (आवर्त) की संख्या कितनी है", "Number of horizontal rows (periods)", "7 आवर्त", "7 periods"], ["आवर्त सारणी का पहला तत्व कौन सा है", "First element of the periodic table", "हाइड्रोजन (H, Z = 1)", "Hydrogen (H, Z = 1)"], ["118वाँ (अंतिम) तत्व कौन सा है", "The 118th (last) element is", "ओगानेसन (Og)", "Oganesson (Og)"], ["मेंडलीव ने सारणी में खाली स्थान क्यों छोड़े", "Why did Mendeleev leave gaps", "अज्ञात तत्वों के लिए स्थान रखा", "To leave room for undiscovered elements"], ["एका-एल्युमिनियम बाद में कौन सा तत्व निकला", "Eka-aluminium later turned out to be", "गैलियम (Ga)", "Gallium (Ga)"], ["एका-सिलिकॉन बाद में कौन सा तत्व निकला", "Eka-silicon later turned out to be", "जर्मेनियम (Ge)", "Germanium (Ge)"], ["डोबेराइनर ने तत्वों के लिए क्या नियम दिया", "Dobereiner gave which rule for elements", "त्रिक (Triads) का नियम", "Law of Triads"], ["न्यूलैंड्स का प्रसिद्ध नियम कौन सा है", "Newlands' famous rule is", "अष्टक (Octaves) का नियम", "Law of Octaves"], ["समस्थानिकों को आधुनिक सारणी में स्थान कैसे मिलता है", "Where do isotopes sit in the modern table", "एक ही स्थान पर (समान Z)", "At the same place (same Z)"], ["आधुनिक नियम में गुण किसके आवर्ती फलन हैं", "In the modern law, properties are periodic functions of", "परमाणु क्रमांक के", "Atomic number"]], "samooh": [["समूह 1 के तत्व क्या कहलाते हैं", "Group 1 elements are called", "क्षार धातु (Alkali metals)", "Alkali metals"], ["समूह 2 के तत्व क्या कहलाते हैं", "Group 2 elements are called", "क्षारीय मृदा धातु", "Alkaline earth metals"], ["समूह 17 के तत्व क्या कहलाते हैं", "Group 17 elements are called", "हैलोजन", "Halogens"], ["समूह 18 के तत्व क्या कहलाते हैं", "Group 18 elements are called", "उत्कृष्ट गैस (Noble gases)", "Noble gases"], ["समूह 3 से 12 के तत्व क्या कहलाते हैं", "Groups 3 to 12 elements are called", "संक्रमण धातु", "Transition metals"], ["सोडियम किस समूह में है", "Sodium belongs to which group", "समूह 1 में", "Group 1"], ["कैल्शियम किस समूह में है", "Calcium belongs to which group", "समूह 2 में", "Group 2"], ["क्लोरीन किस समूह में है", "Chlorine belongs to which group", "समूह 17 में", "Group 17"], ["हीलियम किस समूह में है", "Helium belongs to which group", "समूह 18 में", "Group 18"], ["हैलोजन शब्द का अर्थ क्या है", "The word halogen means", "लवण बनाने वाले", "Salt formers"], ["उत्कृष्ट गैसें लगभग अक्रिय क्यों होती हैं", "Why are noble gases almost unreactive", "बाहरी कोश पूर्ण भरा होता है", "Their outer shell is completely filled"], ["क्षार धातुओं के आयन पर आवेश कितना होता है", "Charge on alkali metal ions", "धनात्मक +1", "Positive +1"], ["क्षारीय मृदा धातुओं के आयन पर आवेश", "Charge on alkaline earth metal ions", "धनात्मक +2", "Positive +2"], ["हैलोजन आयन पर आवेश कितना होता है", "Charge on halide ions", "ऋणात्मक −1", "Negative −1"], ["हाइड्रोजन की स्थिति विशेष क्यों है", "Why is hydrogen's position special", "समूह 1 में है, पर क्षार धातु नहीं", "In group 1, but not an alkali metal"]], "aavart": [["पहले आवर्त में कितने तत्व हैं", "How many elements in period 1", "केवल 2 तत्व (H, He)", "Only 2 elements (H, He)"], ["दूसरे व तीसरे आवर्त में प्रत्येक में कितने तत्व", "Elements in each of periods 2 and 3", "8–8 तत्व", "8 elements each"], ["चौथे व पाँचवें आवर्त में प्रत्येक में कितने तत्व", "Elements in each of periods 4 and 5", "18–18 तत्व", "18 elements each"], ["छठे व सातवें आवर्त में प्रत्येक में कितने तत्व", "Elements in each of periods 6 and 7", "32–32 तत्व", "32 elements each"], ["आवर्त संख्या क्या बताती है", "Period number tells us", "कोशों (shells) की संख्या", "The number of shells"], ["s-ब्लॉक में कौन से समूह आते हैं", "Which groups form the s-block", "समूह 1 व 2", "Groups 1 and 2"], ["p-ब्लॉक में कौन से समूह आते हैं", "Which groups form the p-block", "समूह 13 से 18", "Groups 13 to 18"], ["d-ब्लॉक में कौन से समूह आते हैं", "Which groups form the d-block", "समूह 3 से 12", "Groups 3 to 12"], ["f-ब्लॉक में कौन सी श्रेणियाँ आती हैं", "Which series form the f-block", "लैंथेनाइड व एक्टिनाइड", "Lanthanides and actinides"], ["लैंथेनाइड श्रेणी किस आवर्त में है", "Lanthanide series is in which period", "छठे आवर्त में", "Period 6"], ["एक्टिनाइड श्रेणी किस आवर्त में है", "Actinide series is in which period", "सातवें आवर्त में", "Period 7"], ["सबसे हल्की धातु कौन सी है", "The lightest metal is", "लिथियम (Li)", "Lithium (Li)"], ["कमरे के ताप पर द्रव रहने वाली धातु", "Metal liquid at room temperature", "पारा (Hg)", "Mercury (Hg)"], ["कमरे के ताप पर द्रव रहने वाली अधातु", "Non-metal liquid at room temperature", "ब्रोमीन (Br)", "Bromine (Br)"], ["सामान्य रूप से मिलने वाला सबसे भारी प्राकृतिक तत्व", "Heaviest naturally occurring element in common use", "यूरेनियम (U)", "Uranium (U)"]], "pravritti": [["आवर्त में बाएँ से दाएँ जाने पर परमाणु आकार", "Atomic size across a period, left to right", "परमाणु आकार घटता जाता है", "Atomic size decreases"], ["समूह में ऊपर से नीचे जाने पर परमाणु आकार", "Atomic size down a group", "परमाणु आकार बढ़ता जाता है", "Atomic size increases"], ["आवर्त में बाएँ से दाएँ धात्विक गुण", "Metallic character across a period", "धात्विक गुण घटता जाता है", "Metallic character decreases"], ["समूह में ऊपर से नीचे धात्विक गुण", "Metallic character down a group", "धात्विक गुण बढ़ता जाता है", "Metallic character increases"], ["सबसे अधिक विद्युत-ऋणात्मक तत्व कौन सा है", "Most electronegative element is", "फ्लोरीन (F)", "Fluorine (F)"], ["आवर्त में बाएँ से दाएँ विद्युत-ऋणात्मकता", "Electronegativity across a period", "विद्युत-ऋणात्मकता बढ़ती जाती है", "Electronegativity increases"], ["समूह में ऊपर से नीचे विद्युत-ऋणात्मकता", "Electronegativity down a group", "विद्युत-ऋणात्मकता घटती जाती है", "Electronegativity decreases"], ["आवर्त में बाएँ से दाएँ आयनन ऊर्जा", "Ionisation energy across a period", "आयनन ऊर्जा बढ़ती है", "Ionisation energy increases"], ["उपधातु (metalloid) का एक उदाहरण क्या है", "An example of a metalloid", "सिलिकॉन (Si)", "Silicon (Si)"], ["विद्युत की सबसे अच्छी चालक धातु कौन सी है", "Best conducting metal for electricity", "चाँदी (Ag)", "Silver (Ag)"], ["कार्बन का सबसे कठोर प्राकृतिक रूप कौन सा है", "Hardest natural form of carbon", "हीरा (Diamond)", "Diamond"], ["विद्युत चालक अधातु का उदाहरण क्या है", "An example of a conducting non-metal", "ग्रेफाइट (कार्बन)", "Graphite (carbon)"], ["ब्रह्मांड में सबसे प्रचुर तत्व कौन सा है", "Most abundant element in the universe", "हाइड्रोजन", "Hydrogen"], ["भूपर्पटी में सबसे प्रचुर तत्व कौन सा है", "Most abundant element in Earth's crust", "ऑक्सीजन", "Oxygen"], ["भूपर्पटी में सबसे प्रचुर धातु कौन सी है", "Most abundant metal in Earth's crust", "एल्युमिनियम (Al)", "Aluminium (Al)"]]};
+      function erAavartState() {
+        if (!window.__erAavart) window.__erAavart = { tab: "itihas", quiz: null };
+        return window.__erAavart;
+      }
+      function erAavartBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erAavartBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erAavartQuizMake(tab) {
+        var list = ER_AAVART[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erAavartQuizHtml() {
+        var st = erAavartState(), qz = st.quiz;
+        if (!qz) {
+          var best = erAavartBest();
+          return '<button type="button" data-aavart-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-aavart-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-aavart-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erAavartHtml() {
+        var st = erAavartState();
+        var tabs = ER_AAVART_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-aavart-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_AAVART[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-aavart-card" data-home-extra aria-label="' +
+          erST("🧪 आवर्त सारणी केंद्र", "Periodic Table Centre") + '">' +
+          "<h2>" + erST("🧪 आवर्त सारणी केंद्र", "Periodic Table Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में समूह-आवर्त, हैलोजन-उत्कृष्ट गैस और मेंडलीव-मोस्ले के नियम सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Groups and periods, halogens and noble gases, and the Mendeleev-Moseley laws are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-aavart-quiz" style="margin-top:14px">' +
+          erAavartQuizHtml() + "</div></section>";
+      }
+      function erAavartRefresh() {
+        var card = document.getElementById("er-aavart-card");
+        if (card) card.outerHTML = erAavartHtml();
+      }
+      function erAavartQuizStart() {
+        var st = erAavartState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erAavartQuizMake(st.tab) };
+        erAavartRefresh();
+      }
+      function erAavartQuizAnswer(val) {
+        var st = erAavartState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erAavartBest()) {
+            try {
+              localStorage.setItem("erAavartBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erAavartQuizMake(st.tab);
+        erAavartRefresh();
+      }
+      function erAavartQuizStop() {
+        erAavartState().quiz = null;
+        erAavartRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10623,7 +10764,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card","er-aavart-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10677,6 +10818,7 @@
         "er-yantra-card": "vigyan",
         "er-bijli-card": "vigyan",
         "er-parmanu-card": "vigyan",
+        "er-aavart-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
