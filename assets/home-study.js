@@ -6837,6 +6837,141 @@
         erRasState().quiz = null;
         erRasRefresh();
       }
+      /* Parvat-shikhar kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         shikhar, shreni, himnad aur ghati-
+         pathar ke sawal seedhe aate hain
+         (research: kai sources) — 60 tathya
+         4 samoohon mein + chhipaakar abhyaas
+         (streak, best erParBest mein). Kisi
+         site se copy nahi. English mode mein
+         angrezi, Hindi leak nahi. */
+      var ER_PAR_TABS = [["shikhar", "ऊँचे शिखर", "Highest Peaks"], ["shreni", "पर्वत श्रेणियाँ", "Mountain Ranges"], ["himnad", "हिमनद", "Glaciers"], ["ghati", "घाटियाँ व पठार", "Valleys & Plateaus"]];
+      var ER_PAR = {"shikhar": [["विश्व का सबसे ऊँचा शिखर", "World's highest peak", "माउंट एवरेस्ट (8,848.86 मी)", "Mount Everest (8,848.86 m)"], ["विश्व का दूसरा सबसे ऊँचा शिखर", "World's second highest peak", "K2 (8,611 मी)", "K2 (8,611 m)"], ["भारत का सबसे ऊँचा शिखर", "India's highest peak", "कंचनजंघा (8,586 मी)", "Kanchenjunga (8,586 m)"], ["पूरी तरह भारत में स्थित सबसे ऊँचा शिखर", "Highest peak entirely in India", "नंदा देवी (7,816 मी)", "Nanda Devi (7,816 m)"], ["दक्षिण भारत का सबसे ऊँचा शिखर", "Highest peak of South India", "अनामुड़ी (2,695 मी)", "Anamudi (2,695 m)"], ["पूर्वी घाट का सबसे ऊँचा शिखर", "Highest peak of Eastern Ghats", "महेंद्रगिरि (1,501 मी)", "Mahendragiri (1,501 m)"], ["अरावली का सबसे ऊँचा शिखर", "Highest peak of Aravalli", "गुरु शिखर (1,722 मी)", "Guru Shikhar (1,722 m)"], ["सतपुड़ा का सबसे ऊँचा शिखर", "Highest peak of Satpura", "धूपगढ़ (1,350 मी)", "Dhupgarh (1,350 m)"], ["नीलगिरि का सबसे ऊँचा शिखर", "Highest peak of Nilgiri", "दोड्डाबेट्टा (2,637 मी)", "Doddabetta (2,637 m)"], ["छोटानागपुर पठार का सबसे ऊँचा शिखर", "Highest peak of Chotanagpur plateau", "पारसनाथ (1,365 मी)", "Parasnath (1,365 m)"], ["अफ्रीका का सबसे ऊँचा शिखर", "Highest peak of Africa", "किलिमंजारो", "Kilimanjaro"], ["यूरोप का सबसे ऊँचा शिखर", "Highest peak of Europe", "माउंट एल्ब्रस", "Mount Elbrus"], ["उत्तरी अमेरिका का सबसे ऊँचा शिखर", "Highest peak of North America", "देनाली (माउंट मैकिन्ले)", "Denali (Mount McKinley)"], ["दक्षिण अमेरिका का सबसे ऊँचा शिखर", "Highest peak of South America", "अकोंकागुआ", "Aconcagua"], ["ऑस्ट्रेलिया का सबसे ऊँचा शिखर", "Highest peak of Australia", "माउंट कोसियुस्को", "Mount Kosciuszko"]], "shreni": [["विश्व की सबसे ऊँची पर्वत श्रेणी", "World's highest mountain range", "हिमालय", "Himalayas"], ["विश्व की सबसे लंबी पर्वत श्रेणी", "World's longest mountain range", "एंडीज (दक्षिण अमेरिका)", "Andes (South America)"], ["भारत की सबसे पुरानी पर्वत श्रेणी", "India's oldest mountain range", "अरावली", "Aravalli"], ["हिमालय की सबसे उत्तरी श्रेणी", "Northernmost Himalayan range", "महान हिमालय (हिमाद्रि)", "Great Himalayas (Himadri)"], ["हिमालय की सबसे दक्षिणी श्रेणी", "Southernmost Himalayan range", "शिवालिक", "Shivalik"], ["मध्य हिमालय का दूसरा नाम", "Another name of Middle Himalayas", "हिमाचल श्रेणी", "Himachal range"], ["पश्चिमी घाट का दूसरा नाम", "Another name of Western Ghats", "सह्याद्रि", "Sahyadri"], ["नीलगिरि में मिलने वाली श्रेणियाँ", "Ranges meeting at Nilgiri", "पूर्वी घाट व पश्चिमी घाट", "Eastern and Western Ghats"], ["उत्तर अमेरिका की प्रमुख श्रेणी", "Major range of North America", "रॉकी पर्वत", "Rocky Mountains"], ["यूरोप की प्रमुख श्रेणी", "Major range of Europe", "आल्प्स", "Alps"], ["रूस की श्रेणी, यूरोप-एशिया सीमा", "Russian range, Europe-Asia border", "यूराल", "Ural"], ["ऑस्ट्रेलिया की प्रमुख श्रेणी", "Major range of Australia", "ग्रेट डिवाइडिंग रेंज", "Great Dividing Range"], ["काराकोरम का सबसे ऊँचा शिखर", "Highest Karakoram peak", "K2", "K2"], ["विंध्य व सतपुड़ा के बीच बहने वाली नदी", "River between Vindhya and Satpura", "नर्मदा", "Narmada"], ["मैकाल श्रेणी का प्रसिद्ध शिखर", "Famous Maikal range peak", "अमरकंटक", "Amarkantak"]], "himnad": [["भारत का सबसे लंबा हिमनद", "India's longest glacier", "सियाचिन हिमनद", "Siachen Glacier"], ["सियाचिन हिमनद की लंबाई", "Length of Siachen Glacier", "लगभग 76 किमी", "About 76 km"], ["गंगा का उद्गम हिमनद", "Glacier origin of Ganga", "गंगोत्री हिमनद", "Gangotri Glacier"], ["यमुना का उद्गम हिमनद", "Glacier origin of Yamuna", "यमुनोत्री हिमनद", "Yamunotri Glacier"], ["अलकनंदा का उद्गम हिमनद", "Glacier origin of Alaknanda", "सतोपंथ हिमनद", "Satopanth Glacier"], ["मंदाकिनी का उद्गम हिमनद", "Glacier origin of Mandakini", "चोराबाड़ी हिमनद", "Chorabari Glacier"], ["जास्कर श्रेणी का प्रसिद्ध हिमनद", "Famous Zanskar range glacier", "द्रांग-द्रुंग हिमनद", "Drang-Drung Glacier"], ["विश्व का सबसे बड़ा हिमनद क्षेत्र (ध्रुवों के बाहर)", "Largest glacier region outside poles", "काराकोरम", "Karakoram"], ["हिमनद द्वारा बनी घाटी का आकार", "Valley shape made by glacier", "U-आकार की घाटी", "U-shaped valley"], ["हिमनद के सिरे पर जमा मलबा", "Debris deposited at glacier end", "हिमोढ़ (मोरेन)", "Moraine"], ["हिमनद से बना गहरा गड्ढा-झील", "Lake formed in glacier hollow", "सर्क झील", "Cirque lake"], ["पिंडारी हिमनद किस राज्य में है", "Pindari Glacier is in which state", "उत्तराखंड", "Uttarakhand"], ["मिलाम हिमनद किस राज्य में है", "Milam Glacier is in which state", "उत्तराखंड", "Uttarakhand"], ["बालटोरो हिमनद किस श्रेणी में है", "Baltoro Glacier is in which range", "काराकोरम", "Karakoram"], ["हिमनद के पिघलने से बनी धारा का नाम", "Stream from melting glacier", "हिमनदीय धारा", "Glacial stream"]], "ghati": [["फूलों की घाटी किस राज्य में है", "Valley of Flowers is in which state", "उत्तराखंड", "Uttarakhand"], ["कश्मीर घाटी किस नदी से बनी है", "Kashmir Valley formed by which river", "झेलम नदी", "Jhelum river"], ["कुल्लू घाटी किस नदी के किनारे है", "Kullu Valley is on which river", "ब्यास नदी", "Beas river"], ["कांगड़ा घाटी किस राज्य में है", "Kangra Valley is in which state", "हिमाचल प्रदेश", "Himachal Pradesh"], ["दून घाटी का प्रसिद्ध नगर", "Famous town of Doon Valley", "देहरादून", "Dehradun"], ["भारत का सबसे बड़ा पठार", "India's largest plateau", "दक्कन का पठार", "Deccan Plateau"], ["खनिजों का भंडार कहलाने वाला पठार", "Plateau called storehouse of minerals", "छोटानागपुर पठार", "Chotanagpur Plateau"], ["मेघालय पठार की पहाड़ियाँ", "Hills of Meghalaya plateau", "गारो, खासी, जयंतिया", "Garo, Khasi, Jaintia"], ["विश्व का सबसे ऊँचा पठार", "World's highest plateau", "तिब्बत का पठार", "Tibetan Plateau"], ["मालवा पठार किस नदी के बीच है", "Malwa plateau lies between", "नर्मदा व चंबल के बीच", "Between Narmada and Chambal"], ["बुंदेलखंड पठार किन राज्यों में है", "Bundelkhand plateau states", "उत्तर प्रदेश व मध्य प्रदेश", "Uttar Pradesh and Madhya Pradesh"], ["बघेलखंड पठार किस राज्य में मुख्य है", "Baghelkhand plateau mainly in", "मध्य प्रदेश", "Madhya Pradesh"], ["लद्दाख को कहा जाता है", "Ladakh is called", "ठंडा रेगिस्तान", "Cold desert"], ["स्पीति घाटी किस राज्य में है", "Spiti Valley is in which state", "हिमाचल प्रदेश", "Himachal Pradesh"], ["चंबा घाटी किस नदी से जुड़ी है", "Chamba Valley linked to which river", "रावी नदी", "Ravi river"]]};
+      function erParState() {
+        if (!window.__erPar) window.__erPar = { tab: "shikhar", quiz: null };
+        return window.__erPar;
+      }
+      function erParBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erParBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erParQuizMake(tab) {
+        var list = ER_PAR[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erParQuizHtml() {
+        var st = erParState(), qz = st.quiz;
+        if (!qz) {
+          var best = erParBest();
+          return '<button type="button" data-par-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-par-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-par-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erParHtml() {
+        var st = erParState();
+        var tabs = ER_PAR_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-par-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_PAR[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-par-card" data-home-extra aria-label="' +
+          erST("🏔️ पर्वत-शिखर केंद्र", "Mountains & Peaks Centre") + '">' +
+          "<h2>" + erST("🏔️ पर्वत-शिखर केंद्र", "Mountains & Peaks Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में शिखर, पर्वत श्रेणी और हिमनद के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Peaks, mountain ranges and glaciers are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-par-quiz" style="margin-top:14px">' +
+          erParQuizHtml() + "</div></section>";
+      }
+      function erParRefresh() {
+        var card = document.getElementById("er-par-card");
+        if (card) card.outerHTML = erParHtml();
+      }
+      function erParQuizStart() {
+        var st = erParState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erParQuizMake(st.tab) };
+        erParRefresh();
+      }
+      function erParQuizAnswer(val) {
+        var st = erParState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erParBest()) {
+            try {
+              localStorage.setItem("erParBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erParQuizMake(st.tab);
+        erParRefresh();
+      }
+      function erParQuizStop() {
+        erParState().quiz = null;
+        erParRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7617,7 +7752,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -7649,6 +7784,7 @@
         "er-rail-card": "arth", "er-bank-card": "arth",
         "er-inv-card": "vigyan",
         "er-ras-card": "bharat",
+        "er-par-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
