@@ -9702,6 +9702,147 @@
         erBijliState().quiz = null;
         erBijliRefresh();
       }
+      /* Parmanu kendra (14 Dec 2026):
+         site par "proton", "neutron",
+         "samasthanik" aur "radiodharmi"
+         shabd ek bhi baar nahi the,
+         jabki SSC/Railway GS mein
+         parmanu sanrachna, samasthanik-
+         sambharik aur alpha-beta-gamma
+         seedhe poochhe jate hain
+         (research: kai sources; Z, A,
+         2n2, C-14, Co-60) — 60 tathya
+         4 samoohon mein + chhipaakar
+         abhyaas (streak, best
+         erParmanuBest mein). Kisi site
+         se copy nahi. English mode
+         mein angrezi, Hindi leak nahi. */
+      var ER_PARMANU_TABS = [["kan", "कण व परमाणु मॉडल", "Particles & Atomic Models"], ["sankhya", "परमाणु क्रमांक व कोश", "Atomic Number & Shells"], ["samasthanik", "समस्थानिक व समभारिक", "Isotopes & Isobars"], ["vikiran", "रेडियोधर्मिता व उपयोग", "Radioactivity & Uses"]];
+      var ER_PARMANU = {"kan": [["परमाणु के केंद्र में क्या होता है", "What is at the centre of an atom", "नाभिक — प्रोटॉन व न्यूट्रॉन", "Nucleus — protons and neutrons"], ["प्रोटॉन पर आवेश कितना होता है", "Charge on a proton", "धनात्मक (+1)", "Positive (+1)"], ["न्यूट्रॉन पर आवेश कितना होता है", "Charge on a neutron", "कोई आवेश नहीं (उदासीन)", "No charge (neutral)"], ["इलेक्ट्रॉन पर आवेश कितना होता है", "Charge on an electron", "ऋणात्मक (−1)", "Negative (−1)"], ["इलेक्ट्रॉन की खोज किसने की", "Who discovered the electron", "जे. जे. थॉमसन ने", "J. J. Thomson"], ["प्रोटॉन की खोज किसने की", "Who discovered the proton", "अर्नेस्ट रदरफोर्ड ने", "Ernest Rutherford"], ["न्यूट्रॉन की खोज किसने की", "Who discovered the neutron", "जेम्स चैडविक ने (1932)", "James Chadwick (1932)"], ["नाभिक की खोज किस प्रयोग से हुई", "Nucleus was found by which experiment", "रदरफोर्ड के स्वर्ण पन्नी प्रयोग से", "Rutherford's gold foil experiment"], ["थॉमसन के मॉडल को क्या कहते हैं", "Thomson's model is called", "प्लम पुडिंग (तरबूज) मॉडल", "Plum pudding model"], ["बोहर मॉडल में इलेक्ट्रॉन कहाँ रहते हैं", "In Bohr model electrons stay in", "निश्चित ऊर्जा कोशों (कक्षाओं) में", "Fixed energy shells (orbits)"], ["प्रोटॉन व न्यूट्रॉन को साथ क्या कहते हैं", "Protons and neutrons together are called", "न्यूक्लिऑन", "Nucleons"], ["इलेक्ट्रॉन का द्रव्यमान प्रोटॉन से कितना", "Electron mass compared to proton", "लगभग 1/1840 गुना", "About 1/1840 of it"], ["सबसे हल्का परमाणु कौन सा है", "Lightest atom is", "हाइड्रोजन का", "Hydrogen"], ["परमाणु का अधिकांश द्रव्यमान कहाँ है", "Most of atom's mass is in", "नाभिक में", "The nucleus"], ["उदासीन परमाणु में इलेक्ट्रॉन कितने होते हैं", "Electrons in a neutral atom equal", "प्रोटॉन की संख्या के बराबर", "The number of protons"]], "sankhya": [["परमाणु क्रमांक (Z) किसके बराबर है", "Atomic number Z equals", "प्रोटॉन की संख्या के", "Number of protons"], ["द्रव्यमान संख्या (A) किसके बराबर है", "Mass number A equals", "प्रोटॉन + न्यूट्रॉन के", "Protons + neutrons"], ["न्यूट्रॉन की संख्या का सूत्र", "Formula for number of neutrons", "A − Z", "A − Z"], ["तत्व की पहचान किससे तय होती है", "Identity of an element is fixed by", "परमाणु क्रमांक (Z) से", "Atomic number (Z)"], ["कोश n में अधिकतम इलेक्ट्रॉन कितने", "Maximum electrons in shell n", "2n²", "2n²"], ["K कोश में अधिकतम इलेक्ट्रॉन", "Maximum electrons in K shell", "2", "2"], ["L कोश में अधिकतम इलेक्ट्रॉन", "Maximum electrons in L shell", "8", "8"], ["M कोश में अधिकतम इलेक्ट्रॉन", "Maximum electrons in M shell", "18", "18"], ["सोडियम (Z=11) का इलेक्ट्रॉन विन्यास", "Electron configuration of sodium (Z=11)", "2, 8, 1", "2, 8, 1"], ["ऑक्सीजन (Z=8) का इलेक्ट्रॉन विन्यास", "Electron configuration of oxygen (Z=8)", "2, 6", "2, 6"], ["कैल्शियम (Z=20) का इलेक्ट्रॉन विन्यास", "Electron configuration of calcium (Z=20)", "2, 8, 8, 2", "2, 8, 8, 2"], ["संयोजकता इलेक्ट्रॉन किस कोश में होते हैं", "Valence electrons are in which shell", "सबसे बाहरी कोश में", "The outermost shell"], ["धनायन कैसे बनता है", "How is a cation formed", "इलेक्ट्रॉन खोने से", "By losing electrons"], ["ऋणायन कैसे बनता है", "How is an anion formed", "इलेक्ट्रॉन पाने से", "By gaining electrons"], ["परमाणु आकार का क्रम कितना है", "Order of size of an atom", "लगभग 10⁻¹⁰ मीटर", "About 10⁻¹⁰ metre"]], "samasthanik": [["समस्थानिक किसे कहते हैं", "What are isotopes", "समान Z, भिन्न A वाले परमाणु", "Same Z, different A"], ["समभारिक किसे कहते हैं", "What are isobars", "समान A, भिन्न Z वाले परमाणु", "Same A, different Z"], ["समन्यूट्रॉनिक किसे कहते हैं", "What are isotones", "समान न्यूट्रॉन संख्या वाले परमाणु", "Same number of neutrons"], ["हाइड्रोजन के समस्थानिक कितने हैं", "How many isotopes of hydrogen", "तीन — प्रोटियम, ड्यूटेरियम, ट्रिटियम", "Three — protium, deuterium, tritium"], ["ड्यूटेरियम में न्यूट्रॉन कितने हैं", "Neutrons in deuterium", "1", "1"], ["ट्रिटियम में न्यूट्रॉन कितने हैं", "Neutrons in tritium", "2", "2"], ["कार्बन-14 का उपयोग किसमें होता है", "Carbon-14 is used in", "जीवाश्मों की आयु ज्ञात करने में", "Dating fossils"], ["कैंसर उपचार में कौन सा समस्थानिक", "Isotope used in cancer treatment", "कोबाल्ट-60", "Cobalt-60"], ["थायरॉयड उपचार में कौन सा समस्थानिक", "Isotope used for thyroid treatment", "आयोडीन-131", "Iodine-131"], ["परमाणु ईंधन में कौन सा यूरेनियम", "Uranium used as nuclear fuel", "यूरेनियम-235", "Uranium-235"], ["समस्थानिकों के रासायनिक गुण कैसे होते हैं", "Chemical properties of isotopes are", "समान होते हैं", "The same"], ["समस्थानिकों में भिन्न क्या होता है", "What differs among isotopes", "न्यूट्रॉन की संख्या व द्रव्यमान", "Neutron number and mass"], ["भारी जल का सूत्र क्या है", "Formula of heavy water", "D₂O", "D₂O"], ["क्लोरीन के समस्थानिक कौन से हैं", "Isotopes of chlorine are", "Cl-35 व Cl-37", "Cl-35 and Cl-37"], ["समभारिक का एक उदाहरण क्या है", "An example of isobars", "आर्गन-40 व कैल्शियम-40", "Argon-40 and calcium-40"]], "vikiran": [["रेडियोधर्मिता की खोज किसने की", "Who discovered radioactivity", "हेनरी बेक्वेरल ने (1896)", "Henri Becquerel (1896)"], ["अल्फा कण क्या होता है", "What is an alpha particle", "हीलियम नाभिक (2 प्रोटॉन, 2 न्यूट्रॉन)", "Helium nucleus (2 protons, 2 neutrons)"], ["बीटा कण क्या होता है", "What is a beta particle", "तेज़ गति वाला इलेक्ट्रॉन", "A fast-moving electron"], ["गामा किरण क्या होती है", "What is a gamma ray", "उच्च ऊर्जा विद्युत-चुंबकीय विकिरण", "High-energy electromagnetic radiation"], ["सबसे अधिक भेदन क्षमता किसकी है", "Highest penetrating power is of", "गामा किरणों की", "Gamma rays"], ["अल्फा कण किससे रुक जाता है", "Alpha particle is stopped by", "कागज़ की शीट से", "A sheet of paper"], ["बीटा कण किससे रुकता है", "Beta particle is stopped by", "एल्युमिनियम की पतली परत से", "A thin aluminium sheet"], ["अर्ध-आयु किसे कहते हैं", "What is half-life", "आधी मात्रा क्षय होने का समय", "Time for half the amount to decay"], ["अल्फा क्षय में Z व A पर असर", "Effect of alpha decay on Z and A", "Z घटता 2, A घटता 4", "Z decreases by 2, A by 4"], ["बीटा क्षय में Z व A पर असर", "Effect of beta decay on Z and A", "Z बढ़ता 1, A अपरिवर्तित", "Z increases by 1, A unchanged"], ["नाभिकीय विखंडन किसे कहते हैं", "What is nuclear fission", "भारी नाभिक का दो हल्के नाभिकों में टूटना", "Heavy nucleus splitting into two lighter nuclei"], ["नाभिकीय संलयन किसे कहते हैं", "What is nuclear fusion", "हल्के नाभिकों का जुड़कर भारी नाभिक बनना", "Light nuclei joining into a heavier nucleus"], ["सूर्य की ऊर्जा किस प्रक्रिया से आती है", "Sun's energy comes from", "नाभिकीय संलयन से", "Nuclear fusion"], ["E = mc² समीकरण किसने दिया", "Who gave E = mc²", "अल्बर्ट आइंस्टीन ने", "Albert Einstein"], ["रेडियोधर्मिता की SI इकाई क्या है", "SI unit of radioactivity", "बेक्वेरल (Bq)", "Becquerel (Bq)"]]};
+      function erParmanuState() {
+        if (!window.__erParmanu) window.__erParmanu = { tab: "kan", quiz: null };
+        return window.__erParmanu;
+      }
+      function erParmanuBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erParmanuBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erParmanuQuizMake(tab) {
+        var list = ER_PARMANU[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erParmanuQuizHtml() {
+        var st = erParmanuState(), qz = st.quiz;
+        if (!qz) {
+          var best = erParmanuBest();
+          return '<button type="button" data-parmanu-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-parmanu-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-parmanu-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erParmanuHtml() {
+        var st = erParmanuState();
+        var tabs = ER_PARMANU_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-parmanu-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_PARMANU[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-parmanu-card" data-home-extra aria-label="' +
+          erST("⚛️ परमाणु केंद्र", "Atom Centre") + '">' +
+          "<h2>" + erST("⚛️ परमाणु केंद्र", "Atom Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में प्रोटॉन-न्यूट्रॉन, समस्थानिक-समभारिक और रेडियोधर्मिता सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Protons and neutrons, isotopes and isobars, and radioactivity are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-parmanu-quiz" style="margin-top:14px">' +
+          erParmanuQuizHtml() + "</div></section>";
+      }
+      function erParmanuRefresh() {
+        var card = document.getElementById("er-parmanu-card");
+        if (card) card.outerHTML = erParmanuHtml();
+      }
+      function erParmanuQuizStart() {
+        var st = erParmanuState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erParmanuQuizMake(st.tab) };
+        erParmanuRefresh();
+      }
+      function erParmanuQuizAnswer(val) {
+        var st = erParmanuState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erParmanuBest()) {
+            try {
+              localStorage.setItem("erParmanuBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erParmanuQuizMake(st.tab);
+        erParmanuRefresh();
+      }
+      function erParmanuQuizStop() {
+        erParmanuState().quiz = null;
+        erParmanuRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10482,7 +10623,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10535,6 +10676,7 @@
         "er-daab-card": "vigyan",
         "er-yantra-card": "vigyan",
         "er-bijli-card": "vigyan",
+        "er-parmanu-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
