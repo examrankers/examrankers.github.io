@@ -2230,6 +2230,28 @@
             typeof erPanchayatQuizStop === "function") {
           erPanchayatQuizStop(); return;
         }
+        var rajyaTab = t.closest("[data-rajya-tab]");
+        if (rajyaTab && !rajyaTab.disabled &&
+            typeof erRajyaState === "function") {
+          erRajyaState().tab = rajyaTab.getAttribute("data-rajya-tab");
+          erRajyaState().quiz = null;
+          erRajyaRefresh(); return;
+        }
+        var rajyaStart = t.closest("[data-rajya-quiz-start]");
+        if (rajyaStart && !rajyaStart.disabled &&
+            typeof erRajyaQuizStart === "function") {
+          erRajyaQuizStart(); return;
+        }
+        var rajyaOpt = t.closest("[data-rajya-opt]");
+        if (rajyaOpt && !rajyaOpt.disabled &&
+            typeof erRajyaQuizAnswer === "function") {
+          erRajyaQuizAnswer(rajyaOpt.getAttribute("data-rajya-opt")); return;
+        }
+        var rajyaStop = t.closest("[data-rajya-quiz-stop]");
+        if (rajyaStop && !rajyaStop.disabled &&
+            typeof erRajyaQuizStop === "function") {
+          erRajyaQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
