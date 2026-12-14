@@ -10127,6 +10127,150 @@
         erSansadState().quiz = null;
         erSansadRefresh();
       }
+      /* Nyay kendra (14 Dec 2026):
+         site par "nyaypalika" shabd
+         0 baar tha, "uchch
+         nyayalaya" bhi 0, jabki
+         SSC/Railway GS mein
+         nyayadhish sankhya,
+         sevanivritti aayu, rit aur
+         prasiddh mamle seedhe
+         poochhe jate hain
+         (research: kai sources;
+         34, 65/62, 25, anuchhed
+         32/124/226) — 60 tathya
+         4 samoohon mein +
+         chhipaakar abhyaas (streak,
+         best erNyayBest mein).
+         Kisi site se copy nahi.
+         English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_NYAY_TABS = [["sarvochch", "सर्वोच्च न्यायालय", "Supreme Court"], ["uchch", "उच्च न्यायालय", "High Courts"], ["rit", "रिट", "Writs"], ["niyam", "शक्तियाँ व मामले", "Powers & Cases"]];
+      var ER_NYAY = {"sarvochch": [["सर्वोच्च न्यायालय की वर्तमान स्वीकृत संख्या कितनी है", "Present sanctioned strength of the Supreme Court", "34 न्यायाधीश (मुख्य न्यायाधीश + 33)", "34 judges (CJI + 33)"], ["सर्वोच्च न्यायालय की स्थापना कब हुई", "Supreme Court was established on", "28 जनवरी 1950", "28 January 1950"], ["सर्वोच्च न्यायालय के अनुच्छेद कौन से हैं", "Articles for the Supreme Court", "अनुच्छेद 124 से 147", "Articles 124 to 147"], ["सर्वोच्च न्यायालय न्यायाधीश की सेवानिवृत्ति आयु कितनी है", "Retirement age of a Supreme Court judge", "65 वर्ष", "65 years"], ["भारत के पहले मुख्य न्यायाधीश कौन थे", "First Chief Justice of India", "हीरालाल जे. कानिया", "H. J. Kania"], ["सर्वोच्च न्यायालय के न्यायाधीशों की नियुक्ति कौन करता है", "Who appoints Supreme Court judges", "राष्ट्रपति द्वारा नियुक्ति होती है", "Appointed by the President"], ["न्यायाधीश बनने हेतु उच्च न्यायालय न्यायाधीश का अनुभव कितना चाहिए", "High Court judge experience needed for Supreme Court", "उच्च न्यायालय न्यायाधीश के रूप में 5 वर्ष", "5 years as a High Court judge"], ["न्यायाधीश बनने हेतु वकालत का अनुभव कितना चाहिए", "Advocacy experience needed for Supreme Court judge", "उच्च न्यायालय में अधिवक्ता के रूप में 10 वर्ष", "10 years as a High Court advocate"], ["तीसरी योग्यता के रूप में कौन नियुक्त हो सकता है", "Third qualification route for a Supreme Court judge", "प्रतिष्ठित विधिवेत्ता (राष्ट्रपति की राय में)", "A distinguished jurist (in President's opinion)"], ["सर्वोच्च न्यायालय का मुख्यालय कहाँ है", "Seat of the Supreme Court", "दिल्ली (अनुच्छेद 130)", "Delhi (Article 130)"], ["सर्वोच्च न्यायालय अभिलेख न्यायालय किस अनुच्छेद से है", "Supreme Court is a court of record under", "अनुच्छेद 129", "Article 129"], ["न्यायाधीश को किस आधार पर हटाया जा सकता है", "Ground for removing a Supreme Court judge", "सिद्ध कदाचार या असमर्थता पर संसद द्वारा", "Proved misbehaviour or incapacity, by Parliament"], ["न्यायाधीश त्यागपत्र किसे देता है", "A Supreme Court judge resigns to", "राष्ट्रपति को त्यागपत्र देकर", "By resigning to the President"], ["शुरुआत में सर्वोच्च न्यायालय में कितने न्यायाधीश थे", "Initial strength of the Supreme Court", "8 न्यायाधीश (मुख्य न्यायाधीश + 7)", "8 judges (CJI + 7)"], ["सर्वोच्च न्यायालय कॉलेजियम में मुख्य न्यायाधीश के साथ कितने वरिष्ठ न्यायाधीश होते हैं", "Senior judges with CJI in Supreme Court collegium", "4 वरिष्ठतम न्यायाधीश", "4 senior-most judges"]], "uchch": [["भारत में कुल उच्च न्यायालय कितने हैं", "Total High Courts in India", "25 उच्च न्यायालय", "25 High Courts"], ["उच्च न्यायालयों के अनुच्छेद कौन से हैं", "Articles for High Courts", "अनुच्छेद 214 से 231", "Articles 214 to 231"], ["उच्च न्यायालय न्यायाधीश की सेवानिवृत्ति आयु कितनी है", "Retirement age of a High Court judge", "62 वर्ष", "62 years"], ["सबसे पुराने उच्च न्यायालय कौन से हैं", "Oldest High Courts of India", "कलकत्ता, बंबई और मद्रास (1862)", "Calcutta, Bombay and Madras (1862)"], ["सबसे बड़ा उच्च न्यायालय कौन सा है", "Largest High Court in India", "इलाहाबाद उच्च न्यायालय", "Allahabad High Court"], ["उच्च न्यायालय न्यायाधीश शपथ किसके सामने लेता है", "High Court judge takes oath before", "राज्यपाल के सामने शपथ", "Oath before the Governor"], ["उच्च न्यायालय न्यायाधीशों की नियुक्ति कौन करता है", "Who appoints High Court judges", "राष्ट्रपति नियुक्त करते हैं", "The President appoints them"], ["उच्च न्यायालय न्यायाधीश की योग्यता क्या है", "Qualification for a High Court judge", "न्यायिक पद या वकालत में 10 वर्ष का अनुभव", "10 years in judicial office or advocacy"], ["उच्च न्यायालय अभिलेख न्यायालय किस अनुच्छेद से है", "High Court is a court of record under", "अनुच्छेद 215", "Article 215"], ["अधीनस्थ न्यायालयों पर अधीक्षण किस अनुच्छेद से है", "Supervision over subordinate courts is under", "अनुच्छेद 227", "Article 227"], ["दो राज्यों हेतु साझा उच्च न्यायालय किस अनुच्छेद से बनता है", "Common High Court for states is under", "अनुच्छेद 231", "Article 231"], ["न्यायाधीश का स्थानांतरण किस अनुच्छेद से होता है", "Transfer of a High Court judge is under", "अनुच्छेद 222", "Article 222"], ["अतिरिक्त न्यायाधीश अधिकतम कितने समय हेतु नियुक्त होते हैं", "Additional judges are appointed for at most", "2 वर्ष तक (अनुच्छेद 224)", "Up to 2 years (Article 224)"], ["पंजाब और हरियाणा उच्च न्यायालय कहाँ स्थित है", "Punjab and Haryana High Court is at", "चंडीगढ़ में स्थित है", "Located at Chandigarh"], ["2019 में अलग बना नया उच्च न्यायालय कौन सा है", "High Court separated in 2019", "आंध्र प्रदेश उच्च न्यायालय (2019)", "Andhra Pradesh High Court (2019)"]], "rit": [["रिट कुल कितने प्रकार की होती हैं", "How many types of writs are there", "5 प्रकार की रिट", "5 types of writs"], ["बंदी प्रत्यक्षीकरण (Habeas Corpus) का अर्थ क्या है", "Meaning of Habeas Corpus", "बंदी को सशरीर प्रस्तुत करो", "Produce the detained person in court"], ["परमादेश (Mandamus) का अर्थ क्या है", "Meaning of Mandamus", "हम आदेश देते हैं", "We command"], ["प्रतिषेध (Prohibition) रिट का अर्थ क्या है", "Meaning of Prohibition writ", "कार्यवाही पर रोक / निषेध", "To stop the proceedings"], ["उत्प्रेषण (Certiorari) रिट का अर्थ क्या है", "Meaning of Certiorari writ", "अभिलेख मँगाकर निर्णय रद्द करना", "Quashing an order after calling records"], ["अधिकार पृच्छा (Quo Warranto) का अर्थ क्या है", "Meaning of Quo Warranto", "किस अधिकार से पद धारण किया है", "By what authority is the office held"], ["सर्वोच्च न्यायालय रिट किस अनुच्छेद से जारी करता है", "Supreme Court issues writs under", "अनुच्छेद 32 से रिट", "Writs under Article 32"], ["उच्च न्यायालय रिट किस अनुच्छेद से जारी करता है", "High Court issues writs under", "अनुच्छेद 226 से रिट", "Writs under Article 226"], ["अनुच्छेद 32 को संविधान की आत्मा किसने कहा", "Who called Article 32 the soul of the Constitution", "डॉ. भीमराव अंबेडकर ने", "Dr. B. R. Ambedkar"], ["किस न्यायालय की रिट शक्ति अधिक व्यापक है", "Whose writ power is wider", "उच्च न्यायालय की (अन्य प्रयोजन हेतु भी)", "High Court (for other purposes too)"], ["बंदी प्रत्यक्षीकरण किसके विरुद्ध जारी होती है", "Habeas Corpus is issued against", "अवैध बंदीकरण के विरुद्ध", "Against illegal detention"], ["परमादेश रिट किसे आदेश देती है", "Mandamus orders whom", "लोक अधिकारी को कर्तव्य पालन का आदेश", "Orders a public official to do duty"], ["अधिकार पृच्छा से क्या जाँचा जाता है", "Quo Warranto examines what", "लोक पद धारण की वैधता", "Legality of holding a public office"], ["प्रतिषेध रिट कौन किसे जारी करता है", "Prohibition is issued by whom to whom", "उच्च न्यायालय से अधीनस्थ न्यायालय को", "High Court to a subordinate court"], ["PIL का पूरा नाम क्या है", "Full form of PIL", "जनहित याचिका", "Public Interest Litigation"]], "niyam": [["मूल क्षेत्राधिकार (केंद्र-राज्य विवाद) किस अनुच्छेद में है", "Original jurisdiction (Centre-State disputes) is under", "अनुच्छेद 131", "Article 131"], ["राष्ट्रपति को परामर्श देने की शक्ति किस अनुच्छेद में है", "Advisory power to the President is under", "अनुच्छेद 143", "Article 143"], ["विशेष अनुमति याचिका (SLP) किस अनुच्छेद में है", "Special Leave Petition is under", "अनुच्छेद 136", "Article 136"], ["पूर्ण न्याय हेतु आदेश किस अनुच्छेद से दिया जाता है", "Complete justice orders are under", "अनुच्छेद 142", "Article 142"], ["सर्वोच्च न्यायालय का निर्णय सब पर बाध्यकारी किस अनुच्छेद से है", "Supreme Court law binds all courts under", "अनुच्छेद 141", "Article 141"], ["मूल संरचना का सिद्धांत किस मामले से आया", "Basic structure doctrine came from which case", "केशवानंद भारती मामला (1973)", "Kesavananda Bharati case (1973)"], ["गोलकनाथ मामला किस वर्ष का है", "Golaknath case was in which year", "1967 का गोलकनाथ मामला", "Golaknath case of 1967"], ["मिनर्वा मिल्स मामला किस वर्ष का है", "Minerva Mills case was in which year", "1980 का मिनर्वा मिल्स मामला", "Minerva Mills case of 1980"], ["अनुच्छेद 21 का विस्तार किस प्रसिद्ध मामले से हुआ", "Article 21 was expanded by which famous case", "मेनका गांधी मामला (1978)", "Maneka Gandhi case (1978)"], ["निजता का अधिकार किस मामले से मौलिक अधिकार बना", "Right to privacy became fundamental in which case", "पुट्टस्वामी मामला (2017)", "Puttaswamy case (2017)"], ["NJAC को किस वर्ष रद्द किया गया", "NJAC was struck down in which year", "2015 में NJAC रद्द हुआ", "NJAC struck down in 2015"], ["न्यायिक पुनरावलोकन का मुख्य आधार अनुच्छेद कौन सा है", "Main basis of judicial review is which Article", "अनुच्छेद 13 आधार है", "Article 13 is the basis"], ["अधीनस्थ न्यायालयों के अनुच्छेद कौन से हैं", "Articles for subordinate courts", "अनुच्छेद 233 से 237", "Articles 233 to 237"], ["जिला न्यायाधीश की नियुक्ति कौन करता है", "Who appoints a District Judge", "राज्यपाल, उच्च न्यायालय से परामर्श कर", "Governor, consulting the High Court"], ["लोक अदालत किस अधिनियम के अंतर्गत है", "Lok Adalat is under which Act", "विधिक सेवा प्राधिकरण अधिनियम, 1987", "Legal Services Authorities Act, 1987"]]};
+      function erNyayState() {
+        if (!window.__erNyay) window.__erNyay = { tab: "sarvochch", quiz: null };
+        return window.__erNyay;
+      }
+      function erNyayBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erNyayBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erNyayQuizMake(tab) {
+        var list = ER_NYAY[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erNyayQuizHtml() {
+        var st = erNyayState(), qz = st.quiz;
+        if (!qz) {
+          var best = erNyayBest();
+          return '<button type="button" data-nyay-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-nyay-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-nyay-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erNyayHtml() {
+        var st = erNyayState();
+        var tabs = ER_NYAY_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-nyay-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_NYAY[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-nyay-card" data-home-extra aria-label="' +
+          erST("⚖️ न्यायपालिका केंद्र", "Judiciary Centre") + '">' +
+          "<h2>" + erST("⚖️ न्यायपालिका केंद्र", "Judiciary Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में न्यायाधीशों की संख्या, सेवानिवृत्ति आयु, रिट और प्रसिद्ध मामलों के अनुच्छेद सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Judge strength, retirement ages, writs and famous case Articles are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-nyay-quiz" style="margin-top:14px">' +
+          erNyayQuizHtml() + "</div></section>";
+      }
+      function erNyayRefresh() {
+        var card = document.getElementById("er-nyay-card");
+        if (card) card.outerHTML = erNyayHtml();
+      }
+      function erNyayQuizStart() {
+        var st = erNyayState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erNyayQuizMake(st.tab) };
+        erNyayRefresh();
+      }
+      function erNyayQuizAnswer(val) {
+        var st = erNyayState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erNyayBest()) {
+            try {
+              localStorage.setItem("erNyayBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erNyayQuizMake(st.tab);
+        erNyayRefresh();
+      }
+      function erNyayQuizStop() {
+        erNyayState().quiz = null;
+        erNyayRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10907,7 +11051,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card","er-aavart-card","er-sansad-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card","er-parmanu-card","er-aavart-card","er-sansad-card","er-nyay-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10963,6 +11107,7 @@
         "er-parmanu-card": "vigyan",
         "er-aavart-card": "vigyan",
         "er-sansad-card": "bharat",
+        "er-nyay-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
