@@ -8734,6 +8734,144 @@
         erPadapState().quiz = null;
         erPadapRefresh();
       }
+      /* Jantu-jagat kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         jantu sangh, kasheruki varg, rashtriya
+         jantu-pakshi aur anukoolan tathya
+         seedhe poochhe jate hain (research:
+         kai sources; arthropoda sabse bada
+         sangh, platypus anda deta hai) — 60
+         tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erJantuBest
+         mein). Kisi site se copy nahi.
+         English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_JANTU_TABS = [["sangh", "संघ व उदाहरण", "Phyla & Examples"], ["kasheruki", "कशेरुकी वर्ग", "Vertebrate Classes"], ["vishesh", "विशेष तथ्य", "Special Facts"], ["jeevan", "जीवन व अनुकूलन", "Life & Adaptation"]];
+      var ER_JANTU = {"sangh": [["स्पंज किस संघ का जंतु है", "Sponge belongs to which phylum", "पोरीफेरा", "Porifera"], ["जेलीफ़िश व हाइड्रा किस संघ में आते हैं", "Jellyfish and Hydra belong to", "सीलेंट्रेटा (निडेरिया)", "Cnidaria (Coelenterata)"], ["फ़ीताकृमि (टेपवर्म) किस संघ का है", "Tapeworm belongs to which phylum", "प्लैटीहेल्मिंथीज़ (चपटे कृमि)", "Platyhelminthes (flatworms)"], ["ऐस्कैरिस (गोलकृमि) किस संघ का है", "Ascaris (roundworm) belongs to", "ऐस्केहेल्मिंथीज़ (निमैटोडा)", "Aschelminthes (Nematoda)"], ["केंचुआ किस संघ का जंतु है", "Earthworm belongs to which phylum", "ऐनेलिडा", "Annelida"], ["झींगा, केकड़ा व तिलचट्टा किस संघ में हैं", "Prawn, crab and cockroach belong to", "आर्थ्रोपोडा", "Arthropoda"], ["घोंघा व ऑक्टोपस किस संघ के हैं", "Snail and octopus belong to", "मोलस्का", "Mollusca"], ["तारामछली (स्टारफ़िश) किस संघ की है", "Starfish belongs to which phylum", "एकाइनोडर्मेटा", "Echinodermata"], ["सबसे बड़ा जंतु संघ कौन सा है", "Largest animal phylum is", "आर्थ्रोपोडा (सबसे बड़ा संघ)", "Arthropoda (largest phylum)"], ["कशेरुकी जंतु किस संघ में आते हैं", "Vertebrates belong to which phylum", "कॉर्डेटा", "Chordata"], ["जोंक (लीच) किस संघ की है", "Leech belongs to which phylum", "ऐनेलिडा (जोंक)", "Annelida (leech)"], ["मकड़ी के कितने पैर होते हैं", "How many legs does a spider have", "आठ पैर", "eight legs"], ["कीटों के कितने पैर होते हैं", "How many legs do insects have", "छह पैर", "six legs"], ["केंचुए में श्वसन किससे होता है", "Earthworm breathes through its", "त्वचा से", "skin"], ["मोती किस जंतु से प्राप्त होता है", "Pearl is obtained from which animal", "सीप (ऑयस्टर) से", "oyster"]], "kasheruki": [["मछलियाँ किस वर्ग में आती हैं", "Fishes belong to which class", "मत्स्य वर्ग (पिसीज़)", "Pisces"], ["मेंढक किस वर्ग का जंतु है", "Frog belongs to which class", "उभयचर (एम्फ़िबिया)", "Amphibia"], ["साँप व छिपकली किस वर्ग में हैं", "Snake and lizard belong to", "सरीसृप (रेप्टीलिया)", "Reptilia"], ["पक्षी किस वर्ग में आते हैं", "Birds belong to which class", "एवीज़ (पक्षी वर्ग)", "Aves"], ["मनुष्य किस वर्ग का है", "Humans belong to which class", "स्तनधारी (मैमेलिया)", "Mammalia"], ["मछली में श्वसन किससे होता है", "Fish breathe through", "गलफड़ों (गिल) से", "gills"], ["मेंढक के हृदय में कितने कक्ष होते हैं", "How many chambers does a frog heart have", "तीन कक्ष", "three chambers"], ["पक्षियों व स्तनधारियों के हृदय में कितने कक्ष होते हैं", "Bird and mammal hearts have how many chambers", "चार कक्ष", "four chambers"], ["अंडे देने वाला स्तनधारी कौन सा है", "Which mammal lays eggs", "प्लैटीपस", "platypus"], ["चमगादड़ किस वर्ग का जंतु है", "Bat belongs to which class", "स्तनधारी (चमगादड़)", "mammal (bat)"], ["व्हेल किस वर्ग की है", "Whale belongs to which class", "स्तनधारी (व्हेल)", "mammal (whale)"], ["समुद्री घोड़ा (सी हॉर्स) किस वर्ग का है", "Sea horse belongs to which class", "मछली वर्ग", "fish class"], ["मगरमच्छ के हृदय में कितने कक्ष होते हैं", "How many chambers does a crocodile heart have", "चार कक्ष (मगरमच्छ)", "four chambers (crocodile)"], ["गर्म रक्त वाले (समतापी) जंतु कौन से वर्ग हैं", "Warm-blooded classes are", "पक्षी व स्तनधारी", "birds and mammals"], ["मेंढक का लार्वा क्या कहलाता है", "Larva of a frog is called", "टैडपोल", "tadpole"]], "vishesh": [["विश्व का सबसे बड़ा स्थलीय जंतु कौन सा है", "Largest land animal in the world is", "अफ़्रीकी हाथी", "African elephant"], ["विश्व का सबसे बड़ा जंतु कौन सा है", "Largest animal in the world is", "नीली व्हेल", "blue whale"], ["सबसे तेज़ दौड़ने वाला स्थलीय जंतु कौन सा है", "Fastest land animal is", "चीता", "cheetah"], ["सबसे बड़ा पक्षी कौन सा है", "Largest bird is", "शुतुरमुर्ग", "ostrich"], ["सबसे छोटा पक्षी कौन सा है", "Smallest bird is", "हमिंगबर्ड", "hummingbird"], ["भारत का राष्ट्रीय जंतु कौन सा है", "National animal of India is", "बंगाल टाइगर", "Bengal tiger"], ["भारत का राष्ट्रीय पक्षी कौन सा है", "National bird of India is", "भारतीय मोर", "Indian peacock"], ["भारत का राष्ट्रीय जलीय जंतु कौन सा है", "National aquatic animal of India is", "गंगा डॉल्फ़िन", "Ganga dolphin"], ["जिराफ़ की गर्दन में कितनी कशेरुकाएँ होती हैं", "How many neck vertebrae does a giraffe have", "सात कशेरुकाएँ", "seven vertebrae"], ["ऑक्टोपस के कितने हृदय होते हैं", "How many hearts does an octopus have", "तीन हृदय", "three hearts"], ["केंचुए को किसान का मित्र क्यों कहते हैं", "Earthworm is called farmer's friend because it", "मिट्टी को उपजाऊ बनाता है", "makes soil fertile"], ["रेशम किस कीट से मिलता है", "Silk is obtained from which insect", "रेशम कीट से", "silkworm"], ["शहद बनाने वाली मक्खी क्या कहलाती है", "Honey-making insect is called", "मधुमक्खी", "honey bee"], ["लाख (लैक) किस कीट से मिलती है", "Lac is obtained from which insect", "लाख कीट से", "lac insect"], ["विद्युत किरण (इलेक्ट्रिक रे) क्या उत्पन्न करती है", "Electric ray produces", "बिजली का झटका", "electric shock"]], "jeevan": [["मेंढक जल व थल दोनों पर रहता है, इसलिए वह है", "Frog lives in water and on land, so it is", "उभयचर जंतु", "amphibious animal"], ["ऊँट के कूबड़ में क्या संग्रहित होता है", "What is stored in a camel's hump", "वसा", "fat"], ["ध्रुवीय भालू का सफ़ेद रंग किसमें मदद करता है", "Polar bear's white colour helps in", "बर्फ़ में छिपने में", "camouflage in snow"], ["मछली के शरीर की धारारेखीय आकृति किसमें सहायक है", "Streamlined body of fish helps in", "तैरने में", "swimming"], ["चमगादड़ अंधेरे में रास्ता किससे खोजता है", "Bat finds its way in darkness by", "पराश्रव्य ध्वनि (इकोलोकेशन) से", "echolocation (ultrasound)"], ["साँप जीभ से क्या सूँघता है", "Snake uses its tongue to", "गंध पहचानने के लिए", "smell its surroundings"], ["तितली के जीवन चक्र की अवस्थाएँ कितनी होती हैं", "How many stages are in a butterfly life cycle", "चार अवस्थाएँ", "four stages"], ["रेशम कीट के लार्वा को क्या कहते हैं", "Larva of silkworm is called", "कैटरपिलर", "caterpillar"], ["मच्छर का लार्वा कहाँ पलता है", "Mosquito larva grows in", "रुके हुए पानी में", "stagnant water"], ["हाइबरनेशन (शीतनिद्रा) किस जंतु में मिलती है", "Hibernation is seen in which animal", "भालू में", "bear"], ["ग्रीष्मनिद्रा (एस्टिवेशन) किसमें मिलती है", "Aestivation is seen in", "मेंढक व घोंघे में", "frog and snail"], ["कंगारू अपने बच्चे को कहाँ रखता है", "Kangaroo keeps its baby in", "थैली (मार्सूपियम) में", "pouch (marsupium)"], ["मछली जल में घुली ऑक्सीजन किससे लेती है", "Fish takes dissolved oxygen through", "गलफड़ों से (ऑक्सीजन)", "gills (oxygen)"], ["पक्षियों की हड्डियाँ कैसी होती हैं", "Bones of birds are", "खोखली व हल्की", "hollow and light"], ["गिरगिट रंग क्यों बदलता है", "Chameleon changes colour for", "छिपने व संवाद हेतु", "camouflage and communication"]]};
+      function erJantuState() {
+        if (!window.__erJantu) window.__erJantu = { tab: "sangh", quiz: null };
+        return window.__erJantu;
+      }
+      function erJantuBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erJantuBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erJantuQuizMake(tab) {
+        var list = ER_JANTU[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erJantuQuizHtml() {
+        var st = erJantuState(), qz = st.quiz;
+        if (!qz) {
+          var best = erJantuBest();
+          return '<button type="button" data-jantu-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-jantu-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-jantu-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erJantuHtml() {
+        var st = erJantuState();
+        var tabs = ER_JANTU_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-jantu-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_JANTU[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-jantu-card" data-home-extra aria-label="' +
+          erST("🦁 जंतु-जगत केंद्र", "Animal Kingdom Centre") + '">' +
+          "<h2>" + erST("🦁 जंतु-जगत केंद्र", "Animal Kingdom Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में जंतु संघ, कशेरुकी वर्ग और अनुकूलन सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Animal phyla, vertebrate classes and adaptation are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-jantu-quiz" style="margin-top:14px">' +
+          erJantuQuizHtml() + "</div></section>";
+      }
+      function erJantuRefresh() {
+        var card = document.getElementById("er-jantu-card");
+        if (card) card.outerHTML = erJantuHtml();
+      }
+      function erJantuQuizStart() {
+        var st = erJantuState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erJantuQuizMake(st.tab) };
+        erJantuRefresh();
+      }
+      function erJantuQuizAnswer(val) {
+        var st = erJantuState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erJantuBest()) {
+            try {
+              localStorage.setItem("erJantuBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erJantuQuizMake(st.tab);
+        erJantuRefresh();
+      }
+      function erJantuQuizStop() {
+        erJantuState().quiz = null;
+        erJantuRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9514,7 +9652,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9560,6 +9698,7 @@
         "er-sharir-card": "vigyan",
         "er-vit-card": "vigyan",
         "er-padap-card": "vigyan",
+        "er-jantu-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
