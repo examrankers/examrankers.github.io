@@ -9562,6 +9562,146 @@
         erYantraState().quiz = null;
         erYantraRefresh();
       }
+      /* Vidyut-chumbakatva kendra (14 Dec 2026):
+         site par "transformer", "generator",
+         "fuse" aur "ampere" shabd ek bhi baar
+         nahi the, jabki SSC/Railway GS mein
+         Ohm niyam, shreni-samanantar kram,
+         Fleming niyam aur motor-generator-
+         transformer seedhe poochhe jate hain
+         (research: kai sources; V = IR,
+         P = VI, F = BIL, Vs/Vp = Ns/Np) —
+         60 tathya 4 samoohon mein +
+         chhipaakar abhyaas (streak, best
+         erBijliBest mein). Kisi site se copy
+         nahi. English mode mein angrezi,
+         Hindi leak nahi. */
+      var ER_BIJLI_TABS = [["dhara", "धारा व ओम नियम", "Current & Ohm's Law"], ["paripath", "परिपथ, शक्ति व ऊष्मा", "Circuits, Power & Heat"], ["chumbak", "चुंबकत्व", "Magnetism"], ["upkaran", "मोटर, जनरेटर व सुरक्षा", "Motor, Generator & Safety"]];
+      var ER_BIJLI = {"dhara": [["विद्युत धारा किसे कहते हैं", "What is electric current", "आवेश के प्रवाह की दर, I = Q/t", "Rate of flow of charge, I = Q/t"], ["धारा की SI इकाई क्या है", "SI unit of current", "एम्पियर (A)", "Ampere (A)"], ["विभवांतर की SI इकाई क्या है", "SI unit of potential difference", "वोल्ट (V)", "Volt (V)"], ["प्रतिरोध की SI इकाई क्या है", "SI unit of resistance", "ओम (Ω)", "Ohm (Ω)"], ["आवेश की SI इकाई क्या है", "SI unit of charge", "कूलॉम (C)", "Coulomb (C)"], ["ओम का नियम क्या है", "What is Ohm's law", "स्थिर ताप पर V = IR", "At constant temperature, V = IR"], ["1 वोल्ट किसके बराबर है", "1 volt equals", "1 जूल प्रति कूलॉम", "1 joule per coulomb"], ["1 एम्पियर किसके बराबर है", "1 ampere equals", "1 कूलॉम प्रति सेकंड", "1 coulomb per second"], ["प्रतिरोध का सूत्र लंबाई-क्षेत्रफल से", "Resistance from length and area", "R = ρL/A", "R = ρL/A"], ["तार लंबा करने से प्रतिरोध पर असर", "Effect of a longer wire on resistance", "प्रतिरोध बढ़ता है", "Resistance increases"], ["तार मोटा करने से प्रतिरोध पर असर", "Effect of a thicker wire on resistance", "प्रतिरोध घटता है", "Resistance decreases"], ["धातु का ताप बढ़ने से प्रतिरोध", "Metal resistance when heated", "सामान्यतः बढ़ता है", "Generally increases"], ["एमीटर परिपथ में कैसे जुड़ता है", "How is an ammeter connected", "श्रेणी में, बहुत कम प्रतिरोध के साथ", "In series, with very low resistance"], ["वोल्टमीटर परिपथ में कैसे जुड़ता है", "How is a voltmeter connected", "समानांतर में, बहुत अधिक प्रतिरोध के साथ", "In parallel, with very high resistance"], ["परंपरागत धारा की दिशा किस ओर मानी जाती है", "Direction of conventional current", "धन आवेश के प्रवाह की ओर", "Direction of positive charge flow"]], "paripath": [["श्रेणी क्रम में कुल प्रतिरोध", "Total resistance in series", "R = R1 + R2 + R3", "R = R1 + R2 + R3"], ["श्रेणी क्रम में हर प्रतिरोधक में क्या समान रहता है", "What stays same in series", "धारा समान, विभव बँटता है", "Current same, voltage divides"], ["समानांतर क्रम में कुल प्रतिरोध का सूत्र", "Total resistance in parallel", "1/R = 1/R1 + 1/R2 + 1/R3", "1/R = 1/R1 + 1/R2 + 1/R3"], ["समानांतर क्रम में हर शाखा में क्या समान रहता है", "What stays same in parallel", "विभव समान, धारा बँटती है", "Voltage same, current divides"], ["घर की वायरिंग किस क्रम में होती है", "House wiring connection", "समानांतर क्रम में", "In parallel"], ["विद्युत शक्ति का मूल सूत्र", "Basic formula for electric power", "P = VI", "P = VI"], ["शक्ति के अन्य दो रूप कौन से हैं", "Other two forms of power", "P = I²R और P = V²/R", "P = I²R and P = V²/R"], ["विद्युत ऊर्जा का सूत्र", "Formula for electric energy", "E = Pt", "E = Pt"], ["जूल ऊष्मा नियम क्या है", "Joule's law of heating", "H = I²Rt", "H = I²Rt"], ["हीटर व इस्त्री किस प्रभाव पर चलते हैं", "Heater and iron work on which effect", "धारा के ऊष्मीय प्रभाव पर", "Heating effect of current"], ["फ्यूज तार की खासियत क्या है", "Special feature of fuse wire", "निम्न गलनांक वाली मिश्रधातु", "Low-melting-point alloy"], ["फ्यूज किस तार में लगता है", "Fuse is placed in which wire", "सजीव (live) तार में श्रेणी में", "In series with the live wire"], ["भूसंपर्कन (earthing) का काम क्या है", "Purpose of earthing", "रिसाव धारा को ज़मीन में भेजकर सुरक्षा", "Sends leakage current to earth for safety"], ["भारत में घरेलू आपूर्ति की आवृत्ति", "Frequency of Indian domestic supply", "50 Hz प्रत्यावर्ती धारा", "50 Hz alternating current"], ["एक यूनिट बिजली किसके बराबर है", "One unit of electricity equals", "1 kWh = 3.6 × 10⁶ जूल", "1 kWh = 3.6 × 10⁶ joules"]], "chumbak": [["चुंबकीय क्षेत्र की SI इकाई क्या है", "SI unit of magnetic field", "टेस्ला (T)", "Tesla (T)"], ["चुंबक के समान ध्रुवों में क्या होता है", "Like poles of magnets", "एक-दूसरे को प्रतिकर्षित करते हैं", "Repel each other"], ["चुंबक के विपरीत ध्रुवों में क्या होता है", "Unlike poles of magnets", "एक-दूसरे को आकर्षित करते हैं", "Attract each other"], ["चुंबकीय क्षेत्र रेखाएँ कहाँ से कहाँ जाती हैं", "Direction of magnetic field lines outside", "बाहर उत्तर ध्रुव से दक्षिण ध्रुव की ओर", "North pole to south pole outside"], ["धारा वाले सीधे तार के चारों ओर क्षेत्र का आकार", "Field shape around a straight current wire", "समकेंद्रीय वृत्त", "Concentric circles"], ["दायाँ-हाथ अंगूठा नियम क्या बताता है", "Right-hand thumb rule gives", "धारा वाले तार के क्षेत्र की दिशा", "Direction of field around a current wire"], ["परिनालिका (solenoid) क्या होती है", "What is a solenoid", "कुंडली के अनेक फेरे वाली नली जैसी रचना", "A coil of many turns like a tube"], ["विद्युत चुंबक मज़बूत कैसे होता है", "How is an electromagnet strengthened", "धारा, फेरे बढ़ाकर व नरम लोहे की क्रोड से", "More current, more turns, soft-iron core"], ["धारा वाले चालक पर बल कब अधिकतम होता है", "Force on current conductor is maximum when", "चालक क्षेत्र के लंबवत हो, F = BIL", "Conductor perpendicular to field, F = BIL"], ["फ्लेमिंग का बायाँ-हाथ नियम किसके लिए है", "Fleming's left-hand rule is for", "मोटर में बल/गति की दिशा", "Force/motion direction in a motor"], ["फ्लेमिंग का दायाँ-हाथ नियम किसके लिए है", "Fleming's right-hand rule is for", "जनरेटर में प्रेरित धारा की दिशा", "Induced current direction in a generator"], ["विद्युत चुंबकीय प्रेरण किसने खोजा", "Who discovered electromagnetic induction", "माइकल फैराडे ने", "Michael Faraday"], ["धारा से चुंबकीय प्रभाव किसने दिखाया", "Who showed magnetic effect of current", "हैंस क्रिश्चियन ओर्स्टेड ने", "Hans Christian Oersted"], ["दिक्सूचक सुई किस दिशा में ठहरती है", "Compass needle settles along", "पृथ्वी के चुंबकीय क्षेत्र की दिशा में", "Earth's magnetic field direction"], ["चुंबक तोड़ने से क्या होता है", "What happens when a magnet is broken", "हर टुकड़ा नया चुंबक बनता है", "Each piece becomes a new magnet"]], "upkaran": [["विद्युत मोटर ऊर्जा का कौन सा रूपांतरण करती है", "Electric motor converts", "विद्युत ऊर्जा को यांत्रिक ऊर्जा में", "Electrical energy into mechanical energy"], ["जनरेटर ऊर्जा का कौन सा रूपांतरण करता है", "Generator converts", "यांत्रिक ऊर्जा को विद्युत ऊर्जा में", "Mechanical energy into electrical energy"], ["जनरेटर किस सिद्धांत पर चलता है", "Generator works on which principle", "विद्युत चुंबकीय प्रेरण पर", "Electromagnetic induction"], ["ट्रांसफॉर्मर किस सिद्धांत पर चलता है", "Transformer works on which principle", "अन्योन्य प्रेरण पर, केवल AC पर", "Mutual induction, only on AC"], ["उच्चायी (step-up) ट्रांसफॉर्मर क्या करता है", "Step-up transformer does what", "वोल्टता बढ़ाता, धारा घटाता है", "Raises voltage, lowers current"], ["अपचायी (step-down) ट्रांसफॉर्मर क्या करता है", "Step-down transformer does what", "वोल्टता घटाता, धारा बढ़ाता है", "Lowers voltage, raises current"], ["ट्रांसफॉर्मर में वोल्टता अनुपात किसके बराबर है", "Transformer voltage ratio equals", "Vs/Vp = Ns/Np (फेरों का अनुपात)", "Vs/Vp = Ns/Np (turns ratio)"], ["लंबी दूरी तक बिजली ऊँची वोल्टता पर क्यों भेजते हैं", "Why transmit power at high voltage", "धारा घटती है, तार में ऊष्मा-हानि कम होती है", "Lower current means less heat loss in wires"], ["DC का पूरा अर्थ क्या है", "DC stands for", "दिष्ट धारा — एक ही दिशा में बहती है", "Direct current — flows one way"], ["AC का पूरा अर्थ क्या है", "AC stands for", "प्रत्यावर्ती धारा — दिशा बदलती रहती है", "Alternating current — reverses direction"], ["बैटरी किस प्रकार की धारा देती है", "Battery supplies which current", "दिष्ट धारा (DC)", "Direct current (DC)"], ["LED का पूरा नाम क्या है", "LED stands for", "Light Emitting Diode", "Light Emitting Diode"], ["घर में लघुपथन (short circuit) कब होता है", "Short circuit happens when", "सजीव व उदासीन तार सीधे छू जाएँ", "Live and neutral wires touch directly"], ["अतिभारण (overloading) किसे कहते हैं", "What is overloading", "एक परिपथ में क्षमता से अधिक उपकरण चलाना", "Running too many appliances on one circuit"], ["बिजली के तारों पर PVC आवरण क्यों होता है", "Why PVC covering on electric wires", "विद्युतरोधी है, झटके से बचाता है", "It insulates and prevents shocks"]]};
+      function erBijliState() {
+        if (!window.__erBijli) window.__erBijli = { tab: "dhara", quiz: null };
+        return window.__erBijli;
+      }
+      function erBijliBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erBijliBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erBijliQuizMake(tab) {
+        var list = ER_BIJLI[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erBijliQuizHtml() {
+        var st = erBijliState(), qz = st.quiz;
+        if (!qz) {
+          var best = erBijliBest();
+          return '<button type="button" data-bijli-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-bijli-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-bijli-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erBijliHtml() {
+        var st = erBijliState();
+        var tabs = ER_BIJLI_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-bijli-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_BIJLI[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-bijli-card" data-home-extra aria-label="' +
+          erST("⚡ विद्युत-चुंबकत्व केंद्र", "Electricity & Magnetism Centre") + '">' +
+          "<h2>" + erST("⚡ विद्युत-चुंबकत्व केंद्र", "Electricity & Magnetism Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में ओम नियम, श्रेणी-समानांतर क्रम, फ्लेमिंग नियम और मोटर-जनरेटर-ट्रांसफॉर्मर सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Ohm's law, series-parallel circuits, Fleming's rules and motor-generator-transformer are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-bijli-quiz" style="margin-top:14px">' +
+          erBijliQuizHtml() + "</div></section>";
+      }
+      function erBijliRefresh() {
+        var card = document.getElementById("er-bijli-card");
+        if (card) card.outerHTML = erBijliHtml();
+      }
+      function erBijliQuizStart() {
+        var st = erBijliState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erBijliQuizMake(st.tab) };
+        erBijliRefresh();
+      }
+      function erBijliQuizAnswer(val) {
+        var st = erBijliState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erBijliBest()) {
+            try {
+              localStorage.setItem("erBijliBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erBijliQuizMake(st.tab);
+        erBijliRefresh();
+      }
+      function erBijliQuizStop() {
+        erBijliState().quiz = null;
+        erBijliRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -10342,7 +10482,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card","er-daab-card","er-yantra-card","er-bijli-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -10394,6 +10534,7 @@
         "er-gati-card": "vigyan",
         "er-daab-card": "vigyan",
         "er-yantra-card": "vigyan",
+        "er-bijli-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
