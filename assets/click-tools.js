@@ -2692,6 +2692,28 @@
             typeof erSpscQuizStop === "function") {
           erSpscQuizStop(); return;
         }
+        var agindiaTab = t.closest("[data-agindia-tab]");
+        if (agindiaTab && !agindiaTab.disabled &&
+            typeof erAgindiaState === "function") {
+          erAgindiaState().tab = agindiaTab.getAttribute("data-agindia-tab");
+          erAgindiaState().quiz = null;
+          erAgindiaRefresh(); return;
+        }
+        var agindiaStart = t.closest("[data-agindia-quiz-start]");
+        if (agindiaStart && !agindiaStart.disabled &&
+            typeof erAgindiaQuizStart === "function") {
+          erAgindiaQuizStart(); return;
+        }
+        var agindiaOpt = t.closest("[data-agindia-opt]");
+        if (agindiaOpt && !agindiaOpt.disabled &&
+            typeof erAgindiaQuizAnswer === "function") {
+          erAgindiaQuizAnswer(agindiaOpt.getAttribute("data-agindia-opt")); return;
+        }
+        var agindiaStop = t.closest("[data-agindia-quiz-stop]");
+        if (agindiaStop && !agindiaStop.disabled &&
+            typeof erAgindiaQuizStop === "function") {
+          erAgindiaQuizStop(); return;
+        }
         var cert = t.closest("[data-cert-open]");
         if (cert && !cert.disabled && typeof erCertOpen === "function") {
           erCertOpen(); return;
