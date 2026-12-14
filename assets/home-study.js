@@ -9148,6 +9148,143 @@
         erUshmaState().quiz = null;
         erUshmaRefresh();
       }
+      /* Bal-gati kendra (14 Dec 2026):
+         site par "gurutva" shabd keval 1 baar
+         tha, jabki SSC/Railway GS mein gati ke
+         samikaran, Newton ke niyam, gurutva aur
+         gharshan seedhe poochhe jate hain
+         (research: kai sources; g 9.8, G
+         6.67e-11, palayan veg 11.2 km/s) — 60
+         tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erGatiBest mein).
+         Kisi site se copy nahi. English mode
+         mein angrezi, Hindi leak nahi. */
+      var ER_GATI_TABS = [["gati", "गति व त्वरण", "Motion & Acceleration"], ["newton", "न्यूटन के नियम", "Newton's Laws"], ["gurutva", "गुरुत्व व भार", "Gravitation & Weight"], ["gharshan", "घर्षण व रोज़", "Friction & Daily Life"]];
+      var ER_GATI = {"gati": [["चाल (speed) किसे कहते हैं", "What is speed", "दूरी ÷ समय, अदिश राशि (m/s)", "Distance ÷ time, a scalar (m/s)"], ["वेग (velocity) किसे कहते हैं", "What is velocity", "विस्थापन ÷ समय, सदिश राशि", "Displacement ÷ time, a vector"], ["त्वरण (acceleration) किसे कहते हैं", "What is acceleration", "वेग परिवर्तन ÷ समय (m/s²)", "Change in velocity ÷ time (m/s²)"], ["km/h को m/s में बदलना", "Converting km/h to m/s", "5/18 से गुणा करो", "Multiply by 5/18"], ["m/s को km/h में बदलना", "Converting m/s to km/h", "18/5 से गुणा करो", "Multiply by 18/5"], ["गति का पहला समीकरण", "First equation of motion", "v = u + at", "v = u + at"], ["गति का दूसरा समीकरण", "Second equation of motion", "s = ut + ½at²", "s = ut + ½at²"], ["गति का तीसरा समीकरण", "Third equation of motion", "v² = u² + 2as", "v² = u² + 2as"], ["एकसमान वेग से चलती वस्तु का त्वरण", "Acceleration of a body moving with uniform velocity", "शून्य होता है", "It is zero"], ["दूरी-समय graph की ढाल क्या देती है", "Slope of a distance-time graph gives", "चाल देती है", "It gives speed"], ["वेग-समय graph के नीचे का क्षेत्रफल", "Area under a velocity-time graph", "विस्थापन देता है", "It gives displacement"], ["गाड़ी ने कुल कितनी दूरी तय की, यह कौन बताता है", "What tells the total distance travelled by a vehicle", "Odometer बताता है", "The odometer"], ["गाड़ी की उसी क्षण की चाल कौन बताता है", "What shows a vehicle's speed at that instant", "Speedometer बताता है", "The speedometer"], ["एकसमान चाल से वृत्त में घूमती वस्तु का वेग", "Velocity of a body moving in a circle at uniform speed", "दिशा बदलने से वेग बदलता रहता है", "Velocity keeps changing as direction changes"], ["औसत चाल कैसे निकालते हैं", "How is average speed found", "कुल दूरी ÷ कुल समय", "Total distance ÷ total time"]], "newton": [["न्यूटन का पहला नियम क्या कहता है", "What does Newton's first law say", "बाहरी बल न लगे तो अवस्था नहीं बदलती — जड़त्व का नियम", "State does not change without external force — law of inertia"], ["चलती बस अचानक रुके तो यात्री आगे क्यों झुकते हैं", "Why do passengers lurch forward when a bus stops suddenly", "शरीर गति की अवस्था बनाए रखना चाहता है", "The body tends to maintain its state of motion"], ["खड़ी बस अचानक चले तो यात्री पीछे क्यों झुकते हैं", "Why do passengers lean back when a bus starts suddenly", "शरीर विराम की अवस्था बनाए रखना चाहता है", "The body tends to maintain its state of rest"], ["कालीन पीटने से धूल क्यों झड़ती है", "Why does dust fall when a carpet is beaten", "धूल जड़त्व से वहीं रहती है, कालीन हट जाता है", "Dust stays by inertia while the carpet moves away"], ["न्यूटन का दूसरा नियम सूत्र में", "Newton's second law as a formula", "F = ma (बल = द्रव्यमान × त्वरण)", "F = ma (force = mass × acceleration)"], ["बल की SI इकाई और उसका मान", "SI unit of force and its value", "newton (N), 1 N = 1 kg·m/s²", "newton (N), 1 N = 1 kg·m/s²"], ["संवेग (momentum) का सूत्र व इकाई", "Formula and unit of momentum", "p = mv, इकाई kg·m/s", "p = mv, unit kg·m/s"], ["आवेग (impulse) किसके बराबर होता है", "Impulse equals what", "बल × समय = संवेग परिवर्तन", "Force × time = change in momentum"], ["गेंद पकड़ते समय हाथ पीछे क्यों खींचते हैं", "Why are hands pulled back while catching a ball", "समय बढ़ने से लगने वाला बल घट जाता है", "More time reduces the force felt"], ["न्यूटन का तीसरा नियम क्या कहता है", "What does Newton's third law say", "हर क्रिया की बराबर व विपरीत प्रतिक्रिया, अलग वस्तुओं पर", "Every action has an equal opposite reaction, on different bodies"], ["Rocket ऊपर किस नियम से उठता है", "By which law does a rocket rise", "गैस नीचे, rocket ऊपर — तीसरा नियम", "Gas goes down, rocket goes up — third law"], ["बंदूक चलाने पर कंधे को झटका क्यों लगता है", "Why does a gun kick back on firing", "गोली आगे, बंदूक पीछे — प्रतिक्षेप (recoil)", "Bullet forward, gun backward — recoil"], ["तैराक आगे कैसे बढ़ता है", "How does a swimmer move forward", "पानी को पीछे धकेलता है, पानी उसे आगे धकेलता है", "Pushes water back, water pushes him forward"], ["चलते समय पैर ज़मीन के साथ क्या करता है", "What does the foot do to the ground while walking", "ज़मीन को पीछे धकेलता है, ज़मीन आगे धकेलती है", "Pushes ground backward, ground pushes forward"], ["जड़त्व किस पर निर्भर करता है", "Inertia depends on what", "द्रव्यमान पर — भारी वस्तु का जड़त्व अधिक", "On mass — heavier body, more inertia"]], "gurutva": [["गुरुत्वाकर्षण का सार्वत्रिक नियम सूत्र में", "Universal law of gravitation as a formula", "F = G·m₁m₂/r²", "F = G·m₁m₂/r²"], ["सार्वत्रिक गुरुत्वीय नियतांक G का मान", "Value of the universal gravitational constant G", "6.67×10⁻¹¹ N·m²/kg²", "6.67×10⁻¹¹ N·m²/kg²"], ["G का मान सबसे पहले किसने मापा", "Who first measured the value of G", "Henry Cavendish ने", "Henry Cavendish"], ["पृथ्वी पर g का लगभग मान", "Approximate value of g on Earth", "9.8 m/s²", "9.8 m/s²"], ["g सबसे अधिक कहाँ होता है", "Where is g maximum", "ध्रुवों पर सबसे अधिक", "Maximum at the poles"], ["g सबसे कम कहाँ होता है", "Where is g minimum", "भूमध्य रेखा पर सबसे कम", "Minimum at the equator"], ["पृथ्वी के केंद्र पर g कितना होता है", "What is g at the centre of the Earth", "केंद्र पर शून्य होता है", "Zero at the centre"], ["भार (weight) का सूत्र व इकाई", "Formula and unit of weight", "W = mg, इकाई newton", "W = mg, unit newton"], ["द्रव्यमान (mass) जगह बदलने से क्या होता है", "What happens to mass when place changes", "हर जगह एक समान रहता है (kg)", "It stays the same everywhere (kg)"], ["चाँद पर भार पृथ्वी की तुलना में", "Weight on the Moon compared with Earth", "लगभग छठा भाग (1/6) रह जाता है", "About one-sixth (1/6)"], ["पृथ्वी से पलायन वेग कितना है", "Escape velocity from Earth", "11.2 km/s", "11.2 km/s"], ["निर्वात में भारी व हल्की वस्तु गिराने पर", "Heavy and light bodies dropped in vacuum", "दोनों एक साथ, एक ही त्वरण g से गिरती हैं", "Both fall together with the same acceleration g"], ["Lift ऊपर त्वरित हो तो आभासी भार", "Apparent weight when a lift accelerates upward", "बढ़ जाता है — m(g+a)", "It increases — m(g+a)"], ["मुक्त पतन (free fall) में भार कैसा लगता है", "How does weight feel in free fall", "भारहीनता — आभासी भार शून्य", "Weightlessness — apparent weight zero"], ["भूस्थिर उपग्रह की कक्षा कितनी ऊँची होती है", "How high is a geostationary satellite orbit", "लगभग 36,000 km, अवधि 24 घंटे", "About 36,000 km, period 24 hours"]], "gharshan": [["घर्षण बल किस दिशा में लगता है", "In which direction does friction act", "गति की विपरीत दिशा में", "Opposite to the direction of motion"], ["तीनों घर्षणों का क्रम (अधिक से कम)", "Order of the three frictions (most to least)", "स्थैतिक > सर्पी > लोटनिक", "Static > sliding > rolling"], ["पहिए लगने से भारी सामान आसान क्यों होता है", "Why do wheels make heavy loads easier", "लोटनिक घर्षण सबसे कम होता है", "Rolling friction is the least"], ["Machine में ball bearing क्यों लगाते हैं", "Why are ball bearings used in machines", "सर्पी घर्षण को लोटनिक में बदलकर घटाते हैं", "They turn sliding friction into rolling friction"], ["तेल व grease लगाने से घर्षण का क्या होता है", "What do oil and grease do to friction", "स्नेहन से घर्षण घट जाता है", "Lubrication reduces friction"], ["टायरों पर गहरी नालियाँ (tread) क्यों होती हैं", "Why do tyres have deep treads", "पकड़ बढ़ाने के लिए घर्षण बढ़ता है", "To increase friction and grip"], ["चलना किस बल के कारण संभव है", "Walking is possible because of which force", "पैर व ज़मीन के बीच घर्षण के कारण", "Friction between foot and ground"], ["गाड़ी के brake किस सिद्धांत पर रुकते हैं", "Vehicle brakes stop by which principle", "घर्षण गति को रोकता है", "Friction opposes and stops motion"], ["Pencil से लिखना किसके कारण संभव है", "Writing with a pencil is possible due to", "कागज़ व नोक के बीच घर्षण से", "Friction between paper and tip"], ["माचिस की तीली रगड़ने से क्यों जलती है", "Why does a matchstick light on striking", "घर्षण से उत्पन्न ऊष्मा से", "Heat produced by friction"], ["हवाई जहाज़ व तेज़ गाड़ियाँ धारारेखीय क्यों होती हैं", "Why are aeroplanes and fast cars streamlined", "हवा का घर्षण (drag) घटाने के लिए", "To reduce air friction (drag)"], ["घर्षण का एक नुकसान क्या है", "One disadvantage of friction", "ऊर्जा ऊष्मा बनकर व्यर्थ जाती है, पुर्ज़े घिसते हैं", "Energy is wasted as heat, parts wear out"], ["सीमांत घर्षण का सूत्र क्या है", "Formula for limiting friction", "f = μN (μ घर्षण गुणांक)", "f = μN (μ is coefficient of friction)"], ["घर्षण संपर्क क्षेत्रफल पर निर्भर करता है क्या", "Does friction depend on contact area", "नहीं — सतह की प्रकृति व अभिलंब बल पर निर्भर है", "No — it depends on surface nature and normal force"], ["सतह को polish करने से घर्षण का क्या होता है", "What does polishing a surface do to friction", "सतह चिकनी होने से घर्षण घटता है", "Smoother surface means less friction"]]};
+      function erGatiState() {
+        if (!window.__erGati) window.__erGati = { tab: "gati", quiz: null };
+        return window.__erGati;
+      }
+      function erGatiBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erGatiBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erGatiQuizMake(tab) {
+        var list = ER_GATI[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erGatiQuizHtml() {
+        var st = erGatiState(), qz = st.quiz;
+        if (!qz) {
+          var best = erGatiBest();
+          return '<button type="button" data-gati-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-gati-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-gati-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erGatiHtml() {
+        var st = erGatiState();
+        var tabs = ER_GATI_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-gati-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_GATI[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-gati-card" data-home-extra aria-label="' +
+          erST("🏃 बल-गति केंद्र", "Force & Motion Centre") + '">' +
+          "<h2>" + erST("🏃 बल-गति केंद्र", "Force & Motion Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में गति, न्यूटन के नियम, गुरुत्व और घर्षण सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Motion, Newton's laws, gravitation and friction are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-gati-quiz" style="margin-top:14px">' +
+          erGatiQuizHtml() + "</div></section>";
+      }
+      function erGatiRefresh() {
+        var card = document.getElementById("er-gati-card");
+        if (card) card.outerHTML = erGatiHtml();
+      }
+      function erGatiQuizStart() {
+        var st = erGatiState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erGatiQuizMake(st.tab) };
+        erGatiRefresh();
+      }
+      function erGatiQuizAnswer(val) {
+        var st = erGatiState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erGatiBest()) {
+            try {
+              localStorage.setItem("erGatiBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erGatiQuizMake(st.tab);
+        erGatiRefresh();
+      }
+      function erGatiQuizStop() {
+        erGatiState().quiz = null;
+        erGatiRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9928,7 +10065,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card","er-gati-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9977,6 +10114,7 @@
         "er-jantu-card": "vigyan",
         "er-prakash-card": "vigyan",
         "er-ushma-card": "vigyan",
+        "er-gati-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
