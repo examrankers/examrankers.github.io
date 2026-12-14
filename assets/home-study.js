@@ -6567,6 +6567,140 @@
         erBankState().quiz = null;
         erBankRefresh();
       }
+      /* Aavishkar kendra (14 Dec 2026): SSC, Railway
+         aur anya parikshaon mein aavishkarak
+         aur varsh ke sawal seedhe aate hain
+         (research: kai sources) — 60 tathya
+         4 samoohon mein + chhipaakar abhyaas
+         (streak, best erInvBest mein). Kisi
+         site se copy nahi. English mode mein
+         angrezi, Hindi leak nahi. */
+      var ER_INV_TABS = [["machine", "यंत्र व मशीन", "Machines & Instruments"], ["elec", "बिजली व संचार", "Electricity & Communication"], ["med", "चिकित्सा व विज्ञान", "Medicine & Science"], ["daily", "परिवहन व रोज़मर्रा", "Transport & Daily Life"]];
+      var ER_INV = {"machine": [["छपाई मशीन (Printing Press)", "Printing press", "Johannes Gutenberg, लगभग 1440", "Johannes Gutenberg, around 1440"], ["दूरबीन (Telescope)", "Telescope", "Hans Lippershey, 1608", "Hans Lippershey, 1608"], ["सूक्ष्मदर्शी (Microscope)", "Microscope", "Zacharias Janssen, लगभग 1590", "Zacharias Janssen, around 1590"], ["वायुदाबमापी (Barometer)", "Barometer", "Evangelista Torricelli, 1643", "Evangelista Torricelli, 1643"], ["गणना यंत्र (Calculator)", "Calculating machine", "Blaise Pascal, 1642", "Blaise Pascal, 1642"], ["पेंडुलम घड़ी", "Pendulum clock", "Christiaan Huygens, 1656", "Christiaan Huygens, 1656"], ["पारा तापमापी", "Mercury thermometer", "Daniel Gabriel Fahrenheit, 1714", "Daniel Gabriel Fahrenheit, 1714"], ["सुधरा भाप इंजन", "Improved steam engine", "James Watt, 1776", "James Watt, 1776"], ["सिलाई मशीन", "Sewing machine", "Elias Howe, 1846", "Elias Howe, 1846"], ["डायनामाइट", "Dynamite", "Alfred Nobel, 1867", "Alfred Nobel, 1867"], ["टाइपराइटर", "Typewriter", "Christopher Sholes, 1868", "Christopher Sholes, 1868"], ["ज़िप (Zipper)", "Zipper", "Whitcomb Judson, 1893", "Whitcomb Judson, 1893"], ["सुरक्षा रेज़र", "Safety razor", "King Camp Gillette, 1901", "King Camp Gillette, 1901"], ["बॉलपेन", "Ballpoint pen", "László Bíró, 1938", "László Bíró, 1938"], ["विश्लेषणात्मक इंजन (Computer का आधार)", "Analytical Engine (computer basis)", "Charles Babbage ने रूपरेखा बनाई", "Designed by Charles Babbage"]], "elec": [["बैटरी (विद्युत सेल)", "Battery (electric cell)", "Alessandro Volta, 1800", "Alessandro Volta, 1800"], ["विद्युत मोटर", "Electric motor", "Michael Faraday, 1821", "Michael Faraday, 1821"], ["टेलीग्राफ", "Telegraph", "Samuel Morse, 1837", "Samuel Morse, 1837"], ["फोनोग्राफ", "Phonograph", "Thomas Edison, 1877", "Thomas Edison, 1877"], ["टेलीफोन", "Telephone", "Alexander Graham Bell, 1876", "Alexander Graham Bell, 1876"], ["व्यावहारिक बिजली बल्ब", "Practical electric bulb", "Thomas Edison, 1879", "Thomas Edison, 1879"], ["चलचित्र (Cinema)", "Cinematograph", "Lumière बंधु, 1895", "Lumière brothers, 1895"], ["रेडियो", "Radio", "Guglielmo Marconi, 1895", "Guglielmo Marconi, 1895"], ["टेलीविज़न", "Television", "John Logie Baird, 1926", "John Logie Baird, 1926"], ["ट्रांजिस्टर", "Transistor", "Bardeen, Brattain व Shockley, 1947", "Bardeen, Brattain and Shockley, 1947"], ["एकीकृत परिपथ (IC)", "Integrated circuit (IC)", "Jack Kilby, 1958", "Jack Kilby, 1958"], ["लेज़र", "Laser", "Theodore Maiman, 1960", "Theodore Maiman, 1960"], ["ई-मेल", "Email", "Ray Tomlinson, 1971", "Ray Tomlinson, 1971"], ["मोबाइल फोन", "Mobile phone", "Martin Cooper, 1973", "Martin Cooper, 1973"], ["वर्ल्ड वाइड वेब", "World Wide Web", "Tim Berners-Lee, 1989", "Tim Berners-Lee, 1989"]], "med": [["चेचक का टीका", "Smallpox vaccine", "Edward Jenner, 1796", "Edward Jenner, 1796"], ["स्टेथोस्कोप", "Stethoscope", "René Laennec, 1816", "René Laennec, 1816"], ["ईथर निश्चेतक", "Ether anaesthesia", "William Morton, 1846", "William Morton, 1846"], ["विकासवाद का सिद्धांत", "Theory of evolution", "Charles Darwin, 1859", "Charles Darwin, 1859"], ["एंटीसेप्टिक शल्य-चिकित्सा", "Antiseptic surgery", "Joseph Lister, 1867", "Joseph Lister, 1867"], ["आवर्त सारणी", "Periodic table", "Dmitri Mendeleev, 1869", "Dmitri Mendeleev, 1869"], ["रेबीज़ का टीका", "Rabies vaccine", "Louis Pasteur, 1885", "Louis Pasteur, 1885"], ["एक्स-रे", "X-rays", "Wilhelm Röntgen, 1895", "Wilhelm Röntgen, 1895"], ["रेडियम व पोलोनियम", "Radium and polonium", "Marie Curie, 1898", "Marie Curie, 1898"], ["रक्त समूह", "Blood groups", "Karl Landsteiner, 1901", "Karl Landsteiner, 1901"], ["सापेक्षता का सिद्धांत", "Theory of relativity", "Albert Einstein, 1905", "Albert Einstein, 1905"], ["इंसुलिन", "Insulin", "Banting व Best, 1921", "Banting and Best, 1921"], ["पेनिसिलिन", "Penicillin", "Alexander Fleming, 1928", "Alexander Fleming, 1928"], ["DNA की संरचना", "DNA structure", "Watson व Crick, 1953", "Watson and Crick, 1953"], ["पोलियो का टीका", "Polio vaccine", "Jonas Salk, 1955", "Jonas Salk, 1955"]], "daily": [["गर्म हवा का गुब्बारा", "Hot-air balloon", "Montgolfier बंधु, 1783", "Montgolfier brothers, 1783"], ["घर्षण माचिस", "Friction match", "John Walker, 1826", "John Walker, 1826"], ["फोटोग्राफी", "Photography", "Louis Daguerre, 1839", "Louis Daguerre, 1839"], ["सुरक्षित लिफ्ट", "Safety elevator", "Elisha Otis, 1852", "Elisha Otis, 1852"], ["पहली मोटर कार", "First automobile", "Karl Benz, 1885", "Karl Benz, 1885"], ["सुरक्षा साइकिल", "Safety bicycle", "John Kemp Starley, 1885", "John Kemp Starley, 1885"], ["हवा भरा टायर", "Pneumatic tyre", "John Boyd Dunlop, 1888", "John Boyd Dunlop, 1888"], ["Kodak कैमरा", "Kodak camera", "George Eastman, 1888", "George Eastman, 1888"], ["डीज़ल इंजन", "Diesel engine", "Rudolf Diesel, 1892", "Rudolf Diesel, 1892"], ["वायुयान", "Aeroplane", "Wright बंधु, 1903", "Wright brothers, 1903"], ["वातानुकूलक (AC)", "Air conditioner", "Willis Carrier, 1902", "Willis Carrier, 1902"], ["जेट इंजन का पेटेंट", "Jet engine patent", "Frank Whittle, 1930", "Frank Whittle, 1930"], ["हेलीकॉप्टर", "Helicopter", "Igor Sikorsky, 1939", "Igor Sikorsky, 1939"], ["माइक्रोवेव ओवन", "Microwave oven", "Percy Spencer, 1945", "Percy Spencer, 1945"], ["रेफ्रिजरेटर का पेटेंट", "Refrigerator patent", "Jacob Perkins, 1834", "Jacob Perkins, 1834"]]};
+      function erInvState() {
+        if (!window.__erInv) window.__erInv = { tab: "machine", quiz: null };
+        return window.__erInv;
+      }
+      function erInvBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erInvBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erInvQuizMake(tab) {
+        var list = ER_INV[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erInvQuizHtml() {
+        var st = erInvState(), qz = st.quiz;
+        if (!qz) {
+          var best = erInvBest();
+          return '<button type="button" data-inv-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-inv-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-inv-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erInvHtml() {
+        var st = erInvState();
+        var tabs = ER_INV_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-inv-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_INV[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-inv-card" data-home-extra aria-label="' +
+          erST("💡 आविष्कार केंद्र", "Inventions Centre") + '">' +
+          "<h2>" + erST("💡 आविष्कार केंद्र", "Inventions Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में आविष्कार और आविष्कारक के सवाल सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Inventions and inventors are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-inv-quiz" style="margin-top:14px">' +
+          erInvQuizHtml() + "</div></section>";
+      }
+      function erInvRefresh() {
+        var card = document.getElementById("er-inv-card");
+        if (card) card.outerHTML = erInvHtml();
+      }
+      function erInvQuizStart() {
+        var st = erInvState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erInvQuizMake(st.tab) };
+        erInvRefresh();
+      }
+      function erInvQuizAnswer(val) {
+        var st = erInvState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erInvBest()) {
+            try {
+              localStorage.setItem("erInvBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erInvQuizMake(st.tab);
+        erInvRefresh();
+      }
+      function erInvQuizStop() {
+        erInvState().quiz = null;
+        erInvRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -7347,7 +7481,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -7377,6 +7511,7 @@
         "er-energy-card": "arth", "er-agri-card": "arth",
         "er-comm-card": "arth", "er-agr-card": "arth",
         "er-rail-card": "arth", "er-bank-card": "arth",
+        "er-inv-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
