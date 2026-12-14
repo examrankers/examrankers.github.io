@@ -674,7 +674,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       window.__erLoginRows = allRows;
       paintLogin();
     }).catch(function (err) {
-      var m = err && err.message;
+      var m = err && (err.code || err.message);
       box.innerHTML = '<div class="note"><b>List अभी नहीं दिख रही।</b> ' + esc(
         m === "not-logged-in" ? "इस browser में Google/Firebase session नहीं है, इसलिए list पढ़ी नहीं जा सकती। ऊपर “Google login फिर करो” दबाकर अपना admin account चुनो — list यहीं खुल जाएगी।" :
         m === "not-admin" ? "इस account को login list देखने की अनुमति नहीं है। Admin email से login करो।" :
@@ -780,7 +780,18 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
         esc(user.email || "") + ") — admin account से login करो।</span>";
     } else {
       el.innerHTML = '<span class="health-bad">Google/Firebase session नहीं है — ' +
-        "“Google login फिर करो” दबाओ, वरना login list और live नहीं चलेंगे।</span>";
+        "नीचे बड़ा button दबाकर अपना admin account चुनो, तभी login list " +
+        "और edit live चलेंगे।</span>";
+    }
+    var pb = $("panel-google");
+    if (pb) {
+      var okSession = !!(user &&
+        String(user.email || "").trim().toLowerCase() === admin);
+      pb.textContent = okSession ? "Google login फिर करो"
+        : "👉 पहले यहाँ दबाकर admin login करो";
+      pb.style.cssText = okSession ? "" :
+        "display:block;width:100%;padding:16px;font-size:18px;" +
+        "font-weight:700;margin-top:10px";
     }
   }
   window.__erPanelAuthRefresh = function () {
@@ -1249,7 +1260,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       $("save-msg").innerHTML =
         '<div class="ok">हो गया — बदलाव सबके लिए live हैं। Site खोलकर देखो।</div>';
     }).catch(function (err) {
-      var m = err && err.message;
+      var m = err && (err.code || err.message);
       $("save-msg").innerHTML = '<div class="note">' + esc(
         m === "permission-denied" ? "Server ने अनुमति नहीं दी — ऊपर “Google login फिर करो” दबाकर admin account चुनो, फिर live करो।" :
         m === "setup-pending" ? "Setup अभी बाकी है।" :
