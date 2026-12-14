@@ -9010,6 +9010,144 @@
         erPrakashState().quiz = null;
         erPrakashRefresh();
       }
+      /* Ushma-taap kendra (14 Dec 2026):
+         site par "ushma" shabd zero baar tha,
+         jabki SSC/Railway GS mein taap, ushma
+         sancharan, avastha parivartan aur
+         vishisht ushma seedhe poochhe jate hain
+         (research: kai sources; paani vishisht
+         ushma 4186, gupt ushma 80/540 cal/g,
+         trik bindu 0.01C) — 60 tathya 4 samoohon
+         mein + chhipaakar abhyaas (streak, best
+         erUshmaBest mein). Kisi site se copy
+         nahi. English mode mein angrezi, Hindi
+         leak nahi. */
+      var ER_USHMA_TABS = [["taap", "ताप व माप", "Temperature & Scales"], ["sancharan", "ऊष्मा संचरण", "Heat Transfer"], ["avastha", "अवस्था परिवर्तन", "Change of State"], ["roz", "विशिष्ट ऊष्मा व रोज़", "Specific Heat & Daily Life"]];
+      var ER_USHMA = {"taap": [["तापमान की SI इकाई", "SI unit of temperature", "kelvin (K)", "kelvin (K)"], ["ऊष्मा की SI इकाई", "SI unit of heat", "joule (J)", "joule (J)"], ["परम शून्य (absolute zero) कितना होता है", "What is absolute zero", "−273.15°C (0 K)", "−273.15°C (0 K)"], ["किस ताप पर Celsius और Fahrenheit बराबर होते हैं", "At what temperature are Celsius and Fahrenheit equal", "−40° पर दोनों बराबर", "Both equal at −40°"], ["मानव शरीर का सामान्य तापमान", "Normal human body temperature", "37°C (98.6°F)", "37°C (98.6°F)"], ["पानी का हिमांक (सामान्य दाब पर)", "Freezing point of water (normal pressure)", "0°C / 32°F", "0°C / 32°F"], ["पानी का क्वथनांक (सामान्य दाब पर)", "Boiling point of water (normal pressure)", "100°C / 212°F", "100°C / 212°F"], ["पानी का त्रिक बिंदु (triple point)", "Triple point of water", "0.01°C (273.16 K)", "0.01°C (273.16 K)"], ["Celsius को Kelvin में बदलना", "Converting Celsius to Kelvin", "273.15 जोड़ो", "Add 273.15"], ["Celsius को Fahrenheit में बदलना", "Converting Celsius to Fahrenheit", "×9/5 + 32 करो", "Multiply by 9/5, add 32"], ["1 calorie बराबर कितने joule", "One calorie equals how many joules", "4.186 J", "4.186 J"], ["चिकित्सा तापमापी (clinical thermometer) का परास", "Range of a clinical thermometer", "35°C से 42°C", "35°C to 42°C"], ["पारा (mercury) किस ताप पर जम जाता है", "At what temperature does mercury freeze", "लगभग −39°C पर", "At about −39°C"], ["बहुत ठंडे प्रदेशों में कौन सा तापमापी चलता है", "Which thermometer works in very cold regions", "Alcohol thermometer (पारा जम जाता है)", "Alcohol thermometer (mercury freezes)"], ["भट्टी व सूर्य जैसा उच्च ताप किससे मापते हैं", "What measures very high temperature like a furnace", "Pyrometer से", "With a pyrometer"]], "sancharan": [["ठोस में ऊष्मा मुख्यतः किस विधि से जाती है", "Heat travels through solids mainly by", "चालन (conduction)", "Conduction"], ["द्रव व गैस में ऊष्मा किस विधि से फैलती है", "Heat spreads in liquids and gases by", "संवहन (convection)", "Convection"], ["बिना किसी माध्यम के ऊष्मा किस विधि से जाती है", "Heat travels without a medium by", "विकिरण (radiation)", "Radiation"], ["कौन सी सतह ऊष्मा सबसे अधिक अवशोषित करती है", "Which surface absorbs heat the most", "काली व खुरदरी सतह", "Black, rough surface"], ["चमकीली सफेद सतह विकिरण के साथ क्या करती है", "What does a shiny white surface do to radiation", "अधिकांश परावर्तित कर देती है", "Reflects most of it"], ["गर्मियों में हल्के रंग के कपड़े क्यों आरामदायक हैं", "Why are light-coloured clothes comfortable in summer", "कम ऊष्मा अवशोषित करते हैं", "They absorb less heat"], ["समुद्र समीर (sea breeze) दिन में किस ओर बहती है", "Sea breeze blows in which direction by day", "समुद्र से स्थल की ओर", "From sea towards land"], ["स्थल समीर (land breeze) रात में किस ओर बहती है", "Land breeze blows in which direction at night", "स्थल से समुद्र की ओर", "From land towards sea"], ["बर्तन का हैंडल लकड़ी या plastic का क्यों होता है", "Why are utensil handles wood or plastic", "ये ऊष्मा के कुचालक हैं", "They are poor conductors of heat"], ["ऊनी कपड़े शरीर गर्म क्यों रखते हैं", "Why do woollen clothes keep the body warm", "रेशों में हवा फँसाकर ऊष्मा रोकते हैं", "Trapped air in fibres blocks heat loss"], ["Thermos flask ऊष्मा कैसे रोकता है", "How does a thermos flask stop heat flow", "निर्वात व चमकीली दीवार से तीनों विधियाँ रुकती हैं", "Vacuum and shiny walls block all three modes"], ["बर्फ को बुरादे में लपेटकर क्यों रखते हैं", "Why is ice wrapped in sawdust", "बुरादा कुचालक है, बर्फ धीरे पिघलती है", "Sawdust insulates, ice melts slowly"], ["धातुएँ ऊष्मा के मामले में कैसी होती हैं", "Metals are what kind of heat conductors", "ऊष्मा की सुचालक", "Good conductors of heat"], ["Refrigerator का freezer ऊपर क्यों होता है", "Why is the freezer at the top of a refrigerator", "ठंडी हवा संवहन से नीचे फैलती है", "Cold air sinks and spreads by convection"], ["कमरे का heater नीचे रखने से पूरा कमरा क्यों गर्म होता है", "Why does a heater near the floor warm the whole room", "गर्म हवा ऊपर उठकर संवहन धारा बनाती है", "Warm air rises, setting up convection currents"]], "avastha": [["ठोस का द्रव बनना क्या कहलाता है", "Solid changing into liquid is called", "गलन (melting)", "Melting (fusion)"], ["द्रव का गैस बनना क्या कहलाता है", "Liquid changing into gas is called", "वाष्पीकरण (vaporisation)", "Vaporisation"], ["गैस का द्रव बनना क्या कहलाता है", "Gas changing into liquid is called", "संघनन (condensation)", "Condensation"], ["कपूर व शुष्क बर्फ सीधे गैस बनते हैं — यह क्या है", "Camphor and dry ice turn straight into gas — this is", "ऊर्ध्वपातन (sublimation)", "Sublimation"], ["बर्फ की गलन गुप्त ऊष्मा कितनी है", "Latent heat of fusion of ice", "80 cal/g (3.34×10⁵ J/kg)", "80 cal/g (3.34×10⁵ J/kg)"], ["पानी की वाष्पन गुप्त ऊष्मा कितनी है", "Latent heat of vaporisation of water", "540 cal/g (22.6×10⁵ J/kg)", "540 cal/g (22.6×10⁵ J/kg)"], ["100°C की भाप 100°C के पानी से अधिक क्यों जलाती है", "Why does steam at 100°C burn more than water at 100°C", "भाप में गुप्त ऊष्मा अतिरिक्त होती है", "Steam carries extra latent heat"], ["0°C की बर्फ 0°C के पानी से अधिक ठंडा क्यों करती है", "Why does ice at 0°C cool more than water at 0°C", "बर्फ पिघलने में गुप्त ऊष्मा लेती है", "Ice absorbs latent heat while melting"], ["पहाड़ों पर पानी का क्वथनांक क्यों घट जाता है", "Why does water boil at a lower temperature in hills", "ऊँचाई पर वायुदाब कम होता है", "Air pressure is lower at height"], ["Pressure cooker में खाना जल्दी क्यों पकता है", "Why does food cook faster in a pressure cooker", "दाब बढ़ने से क्वथनांक बढ़ जाता है", "Higher pressure raises the boiling point"], ["पसीना व मिट्टी का घड़ा ठंडक क्यों देते हैं", "Why do sweat and an earthen pot give cooling", "वाष्पन ठंडक पैदा करता है", "Evaporation produces cooling"], ["पाला (frost) कैसे बनता है", "How does frost form", "जलवाष्प सीधे बर्फ बन जाता है (निक्षेपण)", "Water vapour turns directly into ice (deposition)"], ["आर्द्र दिन में कपड़े देर से क्यों सूखते हैं", "Why do clothes dry slowly on a humid day", "आर्द्रता अधिक होने से वाष्पन धीमा होता है", "High humidity slows evaporation"], ["अवस्था परिवर्तन के समय तापमान का क्या होता है", "What happens to temperature during a change of state", "तापमान स्थिर रहता है", "Temperature stays constant"], ["बर्फ में नमक मिलाने से क्या होता है", "What happens when salt is mixed with ice", "गलनांक घट जाता है, मिश्रण और ठंडा होता है", "Melting point falls, mixture gets colder"]], "roz": [["पानी की विशिष्ट ऊष्मा कितनी है", "Specific heat of water", "4186 J/kg·K — सामान्य पदार्थों में सबसे अधिक", "4186 J/kg·K — highest among common substances"], ["तटीय क्षेत्रों की जलवायु सम क्यों रहती है", "Why is coastal climate moderate", "पानी धीरे गर्म व धीरे ठंडा होता है", "Water heats and cools slowly"], ["रेत दिन में जल्दी गर्म व रात में जल्दी ठंडी क्यों होती है", "Why does sand heat and cool quickly", "रेत की विशिष्ट ऊष्मा कम है", "Sand has low specific heat"], ["पानी का घनत्व सबसे अधिक किस ताप पर होता है", "Water has maximum density at", "4°C पर", "At 4°C"], ["बर्फ पानी पर क्यों तैरती है", "Why does ice float on water", "जमने पर फैलती है, घनत्व घट जाता है", "It expands on freezing, density decreases"], ["झील ऊपर से जमती है, मछलियाँ नीचे कैसे जीवित रहती हैं", "A lake freezes on top; how do fish survive below", "नीचे का पानी लगभग 4°C रहता है", "Water below stays near 4°C"], ["रेल पटरियों के जोड़ों में अंतराल क्यों छोड़ा जाता है", "Why are gaps left between rail joints", "गर्मी में तापीय प्रसार की जगह के लिए", "Room for thermal expansion in heat"], ["द्विधात्वीय पट्टी (bimetallic strip) कहाँ लगती है", "Where is a bimetallic strip used", "Thermostat व ताप-नियंत्रण में", "In thermostats and temperature control"], ["धातु का ढक्कन गर्म पानी में डालने से ढीला क्यों पड़ता है", "Why does a metal lid loosen in hot water", "धातु प्रसारित होकर फैल जाती है", "The metal expands on heating"], ["काँच के गिलास में उबलता पानी डालने से वह चटक क्यों सकता है", "Why can a glass crack with boiling water", "असमान प्रसार से तनाव पड़ता है", "Uneven expansion creates stress"], ["गर्म हवा का गुब्बारा ऊपर क्यों उठता है", "Why does a hot-air balloon rise", "गर्म हवा हल्की होकर ऊपर उठती है", "Hot air is lighter and rises"], ["कार के radiator में पानी शीतलक क्यों है", "Why is water the coolant in a car radiator", "उच्च विशिष्ट ऊष्मा से अधिक ऊष्मा ले जाता है", "High specific heat carries away more heat"], ["ऊष्मा का सूत्र Q किससे दिया जाता है", "Heat taken by a body is given by", "Q = mcΔT", "Q = mcΔT"], ["ऊष्मा स्वयं किस दिशा में बहती है", "Heat flows on its own in which direction", "गर्म वस्तु से ठंडी वस्तु की ओर", "From hot body to cold body"], ["दो वस्तुओं का ताप बराबर हो जाने पर क्या होता है", "When two bodies reach equal temperature", "ऊष्मा प्रवाह रुक जाता है — तापीय साम्य", "Heat flow stops — thermal equilibrium"]]};
+      function erUshmaState() {
+        if (!window.__erUshma) window.__erUshma = { tab: "taap", quiz: null };
+        return window.__erUshma;
+      }
+      function erUshmaBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erUshmaBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erUshmaQuizMake(tab) {
+        var list = ER_USHMA[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erUshmaQuizHtml() {
+        var st = erUshmaState(), qz = st.quiz;
+        if (!qz) {
+          var best = erUshmaBest();
+          return '<button type="button" data-ushma-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-ushma-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-ushma-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erUshmaHtml() {
+        var st = erUshmaState();
+        var tabs = ER_USHMA_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-ushma-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_USHMA[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-ushma-card" data-home-extra aria-label="' +
+          erST("🌡️ ऊष्मा-ताप केंद्र", "Heat & Temperature Centre") + '">' +
+          "<h2>" + erST("🌡️ ऊष्मा-ताप केंद्र", "Heat & Temperature Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में ताप, ऊष्मा संचरण और अवस्था परिवर्तन सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Temperature, heat transfer and change of state are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-ushma-quiz" style="margin-top:14px">' +
+          erUshmaQuizHtml() + "</div></section>";
+      }
+      function erUshmaRefresh() {
+        var card = document.getElementById("er-ushma-card");
+        if (card) card.outerHTML = erUshmaHtml();
+      }
+      function erUshmaQuizStart() {
+        var st = erUshmaState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erUshmaQuizMake(st.tab) };
+        erUshmaRefresh();
+      }
+      function erUshmaQuizAnswer(val) {
+        var st = erUshmaState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erUshmaBest()) {
+            try {
+              localStorage.setItem("erUshmaBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erUshmaQuizMake(st.tab);
+        erUshmaRefresh();
+      }
+      function erUshmaQuizStop() {
+        erUshmaState().quiz = null;
+        erUshmaRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -9790,7 +9928,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card","er-mausam-card","er-maapan-card","er-sharir-card","er-vit-card","er-padap-card","er-jantu-card","er-prakash-card","er-ushma-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -9838,6 +9976,7 @@
         "er-padap-card": "vigyan",
         "er-jantu-card": "vigyan",
         "er-prakash-card": "vigyan",
+        "er-ushma-card": "vigyan",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
