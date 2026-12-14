@@ -7919,6 +7919,141 @@
         erParvatState().quiz = null;
         erParvatRefresh();
       }
+      /* Dweep-tat kendra (14 Dec 2026):
+         SSC, Railway aur anya parikshaon mein
+         dweep samooh, tat rekha aur bandargah
+         seedhe poochhe jate hain (research: kai
+         sources; 2025 ki nayi tat map bhi) —
+         60 tathya 4 samoohon mein + chhipaakar
+         abhyaas (streak, best erDweepBest mein).
+         Kisi site se copy nahi. English mode
+         mein angrezi, Hindi leak nahi. */
+      var ER_DWEEP_TABS = [["dweep", "द्वीप समूह", "Island Groups"], ["tat", "तटीय मैदान", "Coastal Plains"], ["bandargah", "प्रमुख बंदरगाह", "Major Ports"], ["vishesh", "विशेष तथ्य", "Special Facts"]];
+      var ER_DWEEP = {"dweep": [["अंडमान-निकोबार द्वीप समूह किस सागर में है", "Andaman-Nicobar islands lie in which sea", "बंगाल की खाड़ी", "Bay of Bengal"], ["अंडमान-निकोबार में कुल कितने द्वीप हैं", "Total islands in Andaman-Nicobar are", "572 द्वीप", "572 islands"], ["अंडमान और निकोबार को कौन सा चैनल अलग करता है", "Channel separating Andaman from Nicobar is", "10 डिग्री चैनल", "Ten Degree Channel"], ["भारत का सबसे दक्षिणी बिंदु कौन सा है", "Southernmost point of India is", "इंदिरा पॉइंट", "Indira Point"], ["इंदिरा पॉइंट किस द्वीप पर है", "Indira Point is on which island", "ग्रेट निकोबार", "Great Nicobar"], ["भारत का एकमात्र सक्रिय ज्वालामुखी किस द्वीप पर है", "India's only active volcano is on which island", "बैरन द्वीप", "Barren Island"], ["लक्षद्वीप किस सागर में स्थित है", "Lakshadweep lies in which sea", "अरब सागर", "Arabian Sea"], ["लक्षद्वीप द्वीप किससे बने हैं", "Lakshadweep islands are made of", "प्रवाल (कोरल)", "Coral"], ["लक्षद्वीप की राजधानी कौन सी है", "Capital of Lakshadweep is", "कवरत्ती", "Kavaratti"], ["लक्षद्वीप का सबसे बड़ा द्वीप कौन सा है", "Largest island of Lakshadweep is", "आंद्रोत", "Andrott"], ["मिनिकॉय को शेष लक्षद्वीप से कौन सा चैनल अलग करता है", "Channel separating Minicoy from rest of Lakshadweep is", "9 डिग्री चैनल", "Nine Degree Channel"], ["लक्षद्वीप को मालदीव से कौन सा चैनल अलग करता है", "Channel separating Lakshadweep from Maldives is", "8 डिग्री चैनल", "Eight Degree Channel"], ["अंडमान-निकोबार की राजधानी कौन सी है", "Capital of Andaman-Nicobar is", "श्री विजया पुरम", "Sri Vijaya Puram"], ["सेलुलर जेल किस द्वीप समूह में है", "Cellular Jail is in which island group", "अंडमान द्वीप समूह", "Andaman islands"], ["अंडमान की सबसे ऊँची चोटी कौन सी है", "Highest peak of Andaman is", "सैडल पीक", "Saddle Peak"]], "tat": [["भारत की तट रेखा की पारंपरिक लंबाई कितनी है", "Traditional length of India's coastline is", "7,516.6 किमी", "7,516.6 km"], ["2025 की नई माप से भारत की तट रेखा कितनी है", "India's coastline by 2025 remeasurement is", "11,098.81 किमी", "11,098.81 km"], ["सबसे लंबी तट रेखा वाला राज्य कौन सा है", "State with the longest coastline is", "गुजरात", "Gujarat"], ["सबसे छोटी तट रेखा वाला तटीय राज्य कौन सा है", "Coastal state with the shortest coastline is", "गोवा", "Goa"], ["भारत में कितने तटीय राज्य हैं", "How many coastal states does India have", "9 तटीय राज्य", "9 coastal states"], ["केरल तट को क्या कहते हैं", "Kerala coast is called", "मालाबार तट", "Malabar Coast"], ["तमिलनाडु तट को क्या कहते हैं", "Tamil Nadu coast is called", "कोरोमंडल तट", "Coromandel Coast"], ["महाराष्ट्र-गोवा तट को क्या कहते हैं", "Maharashtra-Goa coast is called", "कोंकण तट", "Konkan Coast"], ["कर्नाटक तट को क्या कहते हैं", "Karnataka coast is called", "कनारा तट", "Kanara Coast"], ["आंध्र-ओडिशा तट को क्या कहते हैं", "Andhra-Odisha coast is called", "उत्तरी सरकार तट", "Northern Circars Coast"], ["पश्चिमी तटीय मैदान पूर्वी से कैसा है", "Western coastal plain compared to eastern is", "संकरा", "Narrower"], ["पूर्वी तट पर सबसे बड़ी झील-खाड़ी कौन सी है", "Largest lagoon on the east coast is", "चिल्का झील", "Chilika Lake"], ["कच्छ की खाड़ी किस राज्य में है", "Gulf of Kutch is in which state", "गुजरात राज्य", "Gujarat state"], ["मन्नार की खाड़ी किनके बीच है", "Gulf of Mannar lies between", "भारत और श्रीलंका", "India and Sri Lanka"], ["पाक जलडमरूमध्य किनके बीच है", "Palk Strait lies between", "तमिलनाडु और श्रीलंका", "Tamil Nadu and Sri Lanka"]], "bandargah": [["भारत का सबसे बड़ा बंदरगाह (माल ढुलाई) कौन सा है", "India's largest port by cargo is", "दीनदयाल (कांडला)", "Deendayal (Kandla)"], ["कांडला बंदरगाह किस खाड़ी में है", "Kandla port lies in which gulf", "कच्छ की खाड़ी में", "In Gulf of Kutch"], ["मुंबई बंदरगाह किस प्रकार का है", "Mumbai port is which type", "प्राकृतिक बंदरगाह", "Natural harbour"], ["जवाहरलाल नेहरू बंदरगाह कहाँ है", "Jawaharlal Nehru Port is at", "न्हावा शेवा", "Nhava Sheva"], ["मोरमुगाओ बंदरगाह किस राज्य में है", "Mormugao port is in which state", "गोवा राज्य", "Goa state"], ["नया मंगलौर बंदरगाह किस राज्य में है", "New Mangalore port is in which state", "कर्नाटक", "Karnataka"], ["कोच्चि बंदरगाह किस राज्य में है", "Kochi port is in which state", "केरल राज्य", "Kerala state"], ["चेन्नई बंदरगाह किस प्रकार का है", "Chennai port is which type", "कृत्रिम बंदरगाह", "Artificial harbour"], ["कामराजार बंदरगाह का पुराना नाम क्या है", "Old name of Kamarajar port is", "एन्नोर", "Ennore"], ["विशाखापत्तनम बंदरगाह किस राज्य में है", "Visakhapatnam port is in which state", "आंध्र प्रदेश", "Andhra Pradesh"], ["पारादीप बंदरगाह किस राज्य में है", "Paradip port is in which state", "ओडिशा", "Odisha"], ["कोलकाता बंदरगाह किस नदी पर है", "Kolkata port lies on which river", "हुगली नदी", "Hooghly river"], ["भारत का सबसे पुराना प्रमुख बंदरगाह कौन सा है", "Oldest major port of India is", "कोलकाता बंदरगाह", "Kolkata port"], ["वी.ओ. चिदंबरनार बंदरगाह का पुराना नाम क्या है", "Old name of V.O. Chidambaranar port is", "तूतीकोरिन", "Tuticorin"], ["भारत में प्रमुख बंदरगाह कितने हैं", "How many major ports does India have", "12 प्रमुख बंदरगाह", "12 major ports"]], "vishesh": [["भारत का सबसे बड़ा द्वीप कौन सा है", "Largest island of India is", "मध्य अंडमान", "Middle Andaman"], ["श्रीहरिकोटा द्वीप किस राज्य में है", "Sriharikota island is in which state", "आंध्र प्रदेश राज्य", "Andhra Pradesh state"], ["माजुली द्वीप किस नदी में है", "Majuli island lies in which river", "ब्रह्मपुत्र", "Brahmaputra"], ["माजुली किसके लिए प्रसिद्ध है", "Majuli is famous as", "सबसे बड़ा नदी द्वीप", "Largest river island"], ["एलीफेंटा द्वीप कहाँ स्थित है", "Elephanta island is located near", "मुंबई के पास", "Near Mumbai"], ["रामेश्वरम द्वीप किस राज्य में है", "Rameswaram island is in which state", "तमिलनाडु", "Tamil Nadu"], ["दीव द्वीप किस केंद्र शासित प्रदेश में है", "Diu island is in which UT", "दादरा और नगर हवेली तथा दमन और दीव", "Dadra and Nagar Haveli and Daman and Diu"], ["साल्सेट द्वीप पर कौन सा शहर है", "Which city lies on Salsette island", "मुंबई शहर", "Mumbai city"], ["भारत की मुख्य भूमि का सबसे दक्षिणी बिंदु कौन सा है", "Southernmost point of mainland India is", "कन्याकुमारी", "Kanyakumari"], ["सागरमाला कार्यक्रम किससे जुड़ा है", "Sagarmala programme is related to", "बंदरगाह विकास", "Port development"], ["मुंड्रा बंदरगाह किस राज्य में है", "Mundra port is in which state", "गुजरात", "Gujarat"], ["भारत का सबसे गहरा बंदरगाह कौन सा माना जाता है", "Deepest port of India is considered", "विशाखापत्तनम", "Visakhapatnam"], ["पूर्वी तट पर प्राकृतिक बंदरगाह कौन सा है", "Natural harbour on the east coast is", "विशाखापत्तनम बंदरगाह", "Visakhapatnam port"], ["अंडमान द्वीप समूह किस पर्वत श्रृंखला का विस्तार है", "Andaman islands are extension of which range", "अराकान योमा", "Arakan Yoma"], ["लक्षद्वीप में कुल कितने द्वीप हैं", "Total islands in Lakshadweep are", "36 द्वीप", "36 islands"]]};
+      function erDweepState() {
+        if (!window.__erDweep) window.__erDweep = { tab: "dweep", quiz: null };
+        return window.__erDweep;
+      }
+      function erDweepBest() {
+        try {
+          var v = JSON.parse(localStorage.getItem("erDweepBest") || "0");
+          return typeof v === "number" ? v : 0;
+        } catch (e) { return 0; }
+      }
+      function erDweepQuizMake(tab) {
+        var list = ER_DWEEP[tab];
+        var idx = Math.floor(Math.random() * list.length);
+        var item = list[idx];
+        var others = erFmlShuffle(list.filter(function (x, i) {
+          return i !== idx;
+        }).slice()).slice(0, 3);
+        var opts = erFmlShuffle(others.concat([item]).slice());
+        return { nameHi: item[0], nameEn: item[1],
+          ansHi: item[2], ansEn: item[3],
+          optsHi: opts.map(function (o) { return o[2]; }),
+          optsEn: opts.map(function (o) { return o[3]; }) };
+      }
+      function erDweepQuizHtml() {
+        var st = erDweepState(), qz = st.quiz;
+        if (!qz) {
+          var best = erDweepBest();
+          return '<button type="button" data-dweep-quiz-start="1" ' +
+            'style="min-height:44px;padding:8px 16px;border-radius:999px;' +
+            'border:0;background:#f97316;color:#fff;font-weight:700">' +
+            erST("छिपाकर अभ्यास शुरू करो", "Start recall practice") +
+            "</button>" + (best
+              ? ' <span style="color:var(--muted)">' +
+                erST("सबसे लंबी streak: ", "Best streak: ") +
+                '<b class="num">' + best + "</b></span>" : "");
+        }
+        var curOpts = erST("hi", "en") === "en" ? qz.cur.optsEn : qz.cur.optsHi;
+        var opts = curOpts.map(function (o) {
+          return '<button type="button" data-dweep-opt="' + esc(o) + '" ' +
+            'style="min-height:44px;padding:8px 12px;border-radius:12px;' +
+            'border:1.5px solid var(--line);background:transparent;' +
+            'color:inherit;text-align:left;font-weight:700">' + esc(o) + "</button>";
+        }).join("");
+        var ask = erST("इसका सही विवरण चुनो:", "Choose the correct detail for this:");
+        return '<p style="margin:0 0 4px;color:var(--muted)">' + ask +
+          '</p><p style="margin:0 0 10px;font-size:1.05rem"><b>' +
+          esc(erST(qz.cur.nameHi, qz.cur.nameEn)) + "</b></p>" +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+          opts + "</div>" +
+          (qz.msg ? '<p style="margin:10px 0 0">' + qz.msg + "</p>" : "") +
+          '<p style="margin:10px 0 0;color:var(--muted)">' +
+          erST("Score ", "Score ") + '<b class="num">' + qz.score +
+          "/" + qz.total + "</b> · streak " +
+          '<b class="num">' + qz.streak + "</b> " +
+          '<button type="button" data-dweep-quiz-stop="1" ' +
+          'style="min-height:36px;padding:4px 12px;border-radius:999px;' +
+          'border:1.5px solid var(--line);background:transparent;' +
+          'color:inherit">' + erST("बंद करो", "Stop") + "</button></p>";
+      }
+      function erDweepHtml() {
+        var st = erDweepState();
+        var tabs = ER_DWEEP_TABS.map(function (t) {
+          var on = st.tab === t[0];
+          return '<button type="button" data-dweep-tab="' + t[0] + '" ' +
+            'aria-pressed="' + on + '" style="min-height:44px;padding:8px 12px;' +
+            'border-radius:999px;border:1.5px solid ' +
+            (on ? "#f97316" : "var(--line)") + ';background:' +
+            (on ? "rgba(249,115,22,.12)" : "transparent") +
+            ';color:inherit;font-weight:' + (on ? "700" : "400") + '">' +
+            erST(t[1], t[2]) + "</button>";
+        }).join("");
+        var rows = ER_DWEEP[st.tab].map(function (r) {
+          return '<div style="display:flex;justify-content:space-between;' +
+            'gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)">' +
+            "<span>" + esc(erST(r[0], r[1])) + "</span>" +
+            '<b style="text-align:right">' + esc(erST(r[2], r[3])) + "</b></div>";
+        }).join("");
+        return '<section class="tb-card" id="er-dweep-card" data-home-extra aria-label="' +
+          erST("🏝️ द्वीप-तट केंद्र", "Islands & Coast Centre") + '">' +
+          "<h2>" + erST("🏝️ द्वीप-तट केंद्र", "Islands & Coast Centre") + "</h2>" +
+          '<p style="margin:0 0 10px;color:var(--muted)">' +
+          erST("SSC, Railway और अन्य परीक्षाओं में द्वीप समूह, तट रेखा और प्रमुख बंदरगाह सीधे पूछे जाते हैं — रोज़ एक समूह देखो, फिर छिपाकर अभ्यास करो।",
+               "Island groups, coastline and major ports are asked directly in SSC, Railway and other exams — glance at one group daily, then practise from memory.") +
+          "</p>" +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+          tabs + "</div>" + rows +
+          '<div id="er-dweep-quiz" style="margin-top:14px">' +
+          erDweepQuizHtml() + "</div></section>";
+      }
+      function erDweepRefresh() {
+        var card = document.getElementById("er-dweep-card");
+        if (card) card.outerHTML = erDweepHtml();
+      }
+      function erDweepQuizStart() {
+        var st = erDweepState();
+        st.quiz = { score: 0, total: 0, streak: 0, msg: "",
+          cur: erDweepQuizMake(st.tab) };
+        erDweepRefresh();
+      }
+      function erDweepQuizAnswer(val) {
+        var st = erDweepState(), qz = st.quiz;
+        if (!qz) return;
+        qz.total++;
+        var ans = erST(qz.cur.ansHi, qz.cur.ansEn);
+        if (val === ans) {
+          qz.score++; qz.streak++;
+          qz.msg = "✅ " + erST("सही!", "Correct!");
+          if (qz.streak > erDweepBest()) {
+            try {
+              localStorage.setItem("erDweepBest", JSON.stringify(qz.streak));
+            } catch (e) {}
+          }
+        } else {
+          qz.streak = 0;
+          qz.msg = "❌ " + erST("गलत — सही उत्तर: ", "Wrong — correct answer: ") +
+            "<b>" + esc(ans) + "</b>";
+        }
+        qz.cur = erDweepQuizMake(st.tab);
+        erDweepRefresh();
+      }
+      function erDweepQuizStop() {
+        erDweepState().quiz = null;
+        erDweepRefresh();
+      }
       function erReminderHtml() {
         erReminderArm();
         var r = erReminderLoad();
@@ -8699,7 +8834,7 @@
         "er-agri-card","er-comm-card","er-space-card","er-def-card",
         "er-cen-card","er-env-card","er-agr-card","er-art-card",
         "er-wld-card","er-org-card","er-maha-card","er-yoj-card",
-        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card"];
+        "er-din-card","er-cmp-card","er-rail-card","er-bank-card","er-inv-card","er-ras-card","er-par-card","er-jheel-card","er-van-card","er-tyohar-card","er-bandh-card","er-udyog-card","er-mitti-card","er-parvat-card","er-dweep-card"];
       /* Samooh: 37 kendra 6 samoohon mein, taaki homepage par
          bheed kam lage. Chip dabane par keval usi samooh ke
          kendra dikhte hain; khoj uske upar bhi kaam karti hai. */
@@ -8739,6 +8874,7 @@
         "er-udyog-card": "bharat",
         "er-mitti-card": "bharat",
         "er-parvat-card": "bharat",
+        "er-dweep-card": "bharat",
         "er-sport-card": "samanya", "er-award-card": "samanya",
         "er-def-card": "samanya", "er-wld-card": "samanya",
         "er-org-card": "samanya", "er-yoj-card": "samanya",
