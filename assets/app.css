@@ -1679,3 +1679,70 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   .er-hero h1{font-size:clamp(29px,8.4vw,38px)}
   .cat-card:hover,.series-card:hover,.er-cat-card:hover{transform:none}
 }
+
+/* ===== Mobile interface overhaul (15 Dec 2026) =====
+   One compact header row + slim search, smaller hero, clean drawer,
+   one-line chip rows, safe bottom nav. Desktop untouched. */
+@media (max-width:760px){
+  /* --- Header: single row (menu, logo+name, language, bell, profile) --- */
+  .topbar-in{flex-wrap:wrap!important;padding:6px 10px!important;row-gap:6px!important;column-gap:6px!important}
+  #menu-btn{order:1;width:40px!important;height:40px!important;flex:0 0 auto}
+  .topbar-brand{order:2;display:flex!important;align-items:center;gap:7px;padding:0!important;flex:0 1 auto;min-width:0}
+  .topbar-brand .brand-mark{width:34px!important;height:34px!important;flex:0 0 auto}
+  .topbar-brand .brand-text{display:block!important}
+  .topbar-brand .brand-text b{font-size:16px!important;white-space:nowrap}
+  .topnav{display:none!important}
+  .top-icons{order:3;margin-left:auto!important;flex:0 0 auto!important;gap:4px!important;align-items:center}
+  .top-icons .fs-global-btn,.top-icons #lang-btn{display:none!important}
+  .er-ui-lang button{padding:6px 8px!important;font-size:12.5px!important;min-height:36px!important}
+  .top-icon-btn,.profile-wrap>button{width:36px!important;height:36px!important;flex:0 0 auto}
+  /* Logged in: My Tests lives in profile menu + bottom nav; keep header one row */
+  body.er-logged-in .er-login-btn{display:none!important}
+  /* Logged out: login stays visible, bell yields its space */
+  body:not(.er-logged-in) .bell-wrap{display:none!important}
+  .er-login-btn{padding:6px 9px!important;font-size:12.5px!important;min-height:38px!important}
+  .header-search{order:4;flex:1 1 100%!important;height:42px!important;border-radius:13px!important}
+  .header-search input{font-size:15px!important}
+  /* --- Hero: compact, no duplicate search (header search remains) --- */
+  .er-hero{padding:20px 16px 18px!important;border-radius:0 0 24px 24px!important;gap:14px!important}
+  .er-hero h1{font-size:27px!important;margin:10px 0 8px!important;line-height:1.22!important}
+  .er-hero p{font-size:14.5px!important;line-height:1.55!important;margin-bottom:14px!important}
+  .er-hero .er-free-pill{font-size:11.5px!important;padding:5px 10px!important}
+  .er-hero-ctas{gap:9px!important;margin-bottom:12px!important}
+  .er-hero-ctas>*{flex:1 1 100%!important;min-height:50px!important}
+  .er-hero-search{display:none!important}
+  .er-hero-pop{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-top:10px!important;padding-bottom:2px}
+  .er-hero-pop::-webkit-scrollbar{display:none}
+  .er-hero-pop>*{flex:0 0 auto}
+  /* --- Category pills / year chips / filter chips: one scroll row --- */
+  .er-cat-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px!important}
+  .er-cat-pills::-webkit-scrollbar{display:none}
+  .er-cat-pills>*{flex:0 0 auto;min-height:42px!important}
+  /* --- Cards: full width, comfortable tap area --- */
+  .series-card,.er-cat-card,.cat-card{padding:15px!important;border-radius:18px!important}
+  .wrap{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  /* --- Drawer above bottom nav, roomy items --- */
+  #sidebar,.sidebar{width:min(85vw,308px)!important;z-index:120!important}
+  .sidebar-scrim{z-index:110!important}
+  .side-item{min-height:50px!important;font-size:15.5px!important}
+  .er-mnav{z-index:64}
+  .er-mnav-btn{min-height:54px!important;font-size:11.5px!important}
+  /* --- Generic mobile buttons/chips --- */
+  .btn,.cyan-btn{min-height:48px!important}
+  select{min-height:44px}
+}
+@media (max-width:400px){
+  .topbar-brand .brand-text b{font-size:14.5px!important}
+  .er-ui-lang button{padding:6px 6px!important;font-size:12px!important}
+}
+@media (max-width:400px){
+  .bell-wrap{display:none!important}
+  .topbar-brand .brand-text b{font-size:13.5px!important}
+  .topbar-brand{gap:5px!important}
+  .er-ui-lang button{padding:6px 5px!important;font-size:11.5px!important}
+}
+@media (max-width:760px){
+  .er-hero{grid-template-columns:1fr!important}
+  .er-hero>*{min-width:0!important;max-width:100%!important}
+  .er-hero p,.er-hero h1{overflow-wrap:break-word}
+}
