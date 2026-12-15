@@ -548,9 +548,8 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
             '<button class="er-pyq-all" type="button" data-pyq-all>' +
               (erPyqEn ? "View all PYQ papers" : "सभी PYQ पेपर देखें") + ' →</button>' +
           '</div>' +
-          '<div class="er-pyq-grid">' + erPyqExamCards() + '</div>' +
-          '<div class="er-pyq-years"><span class="er-pyq-years-label">' +
-            (erPyqEn ? "Year" : "साल") + '</span>' + erPyqYearChips() + '</div>';
+          '<p class="er-pyq-subj-note">' + (erPyqEn ? "Subject-wise PYQ — choose a subject, then a chapter, then Part 1, Part 2…" : "Subject-wise PYQ — पहले Subject चुनो, फिर Chapter, फिर Part 1, Part 2…") + '</p>' +
+          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "गणित") + '</b><span class="num">2,878</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">17</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "रीज़निंग") + '</b><span class="num">2,523</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">15</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "सामान्य जागरूकता") + '</b><span class="num">5,491</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">2,373</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">12</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
         var erPyqSectionHtml =
           '<section class="er-pyq-section" data-home-extra aria-label="PYQ Previous Year Papers">' +
           erPyqHeadInner + '</section>';
@@ -596,6 +595,14 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
 
         app.querySelectorAll("[data-open-exam]").forEach(function (b) {
           b.addEventListener("click", function () { renderHome(b.getAttribute("data-open-exam")); });
+        });
+        app.querySelectorAll("[data-pyq-subject]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var subj = b.getAttribute("data-pyq-subject");
+            if (window.erLoadHomeSearch) window.erLoadHomeSearch(function () {
+              if (window.erPyqSubject) window.erPyqSubject(subj);
+            });
+          });
         });
         app.querySelectorAll("[data-pyq-exam],[data-pyq-year],[data-pyq-all]").forEach(function (b) {
           b.addEventListener("click", function () {

@@ -253,3 +253,11 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
   .er-pyq-exam b{font-size:.94rem}
 }
 @media (max-width:380px){.er-pyq-grid{grid-template-columns:1fr}}
+
+.er-pyq-subj-note{margin:10px 0;font-weight:600}
+.er-pyq-subj-grid,.er-pyq-ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.er-pyq-subj,.er-pyq-ch{text-align:left;background:var(--card,#fff);border:1px solid var(--line,#e3e6f0);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.er-pyq-subj b,.er-pyq-ch b{display:block;font-size:1.05rem;margin-bottom:6px}
+.er-pyq-subj .tag-free{margin-left:6px}
+.er-pyq-page{max-width:900px;margin:0 auto;padding:12px}
+@media(max-width:480px){.er-pyq-subj-grid,.er-pyq-ch-grid{grid-template-columns:1fr 1fr}}

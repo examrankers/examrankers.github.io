@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v282";
+var CACHE = "examrankers-v283";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -89,7 +89,8 @@ self.addEventListener("fetch", function (e) {
   if (url.pathname.endsWith("/sw.js") ||
       url.pathname.endsWith("/admin-login.html")) return;
   var isPage = req.mode === "navigate" || url.pathname.endsWith(".html") ||
-               url.pathname.endsWith("/");
+               url.pathname.endsWith("/") || url.pathname.endsWith(".js") ||
+               url.pathname.endsWith(".css");
   if (isPage) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req).then(function (res) {
@@ -104,7 +105,7 @@ self.addEventListener("fetch", function (e) {
               { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
           });
       });
-      return hit || net;
+      return net.catch(function () { return hit; });
     }));
     return;
   }

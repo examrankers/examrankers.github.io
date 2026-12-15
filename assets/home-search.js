@@ -701,3 +701,118 @@
         applyHomeSearch();
         window.scrollTo(0, 0);
       };
+
+/* PYQ Subject-wise (15 Dec 2026): Subject -> Chapter -> Part 1/2...
+   Chapter index assets/pyq-chapters.js (lazy) — asal original
+   papers ke sawal, chapter shabd-milan se bandhe hue; jinka
+   chapter pakka nahi woh "Mixed Questions" mein hain. */
+(function () {
+  var NAMES = { Maths: ["गणित", "Maths"], Reasoning: ["रीज़निंग", "Reasoning"],
+    GK: ["सामान्य जागरूकता", "General Awareness"], English: ["English", "English"] };
+  function en() { return window.erUiLangPref === "en"; }
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function loadIdx(cb) {
+    if (window.__ER_PYQ_CH) return cb();
+    var s = document.createElement("script");
+    s.src = "assets/pyq-chapters.js"; s.onload = cb;
+    s.onerror = function () { cb(); };
+    document.head.appendChild(s);
+  }
+  function appEl() { return document.getElementById("app"); }
+  window.erPyqSubject = function (subj) {
+    loadIdx(function () {
+      var data = window.__ER_PYQ_CH; if (!data) return;
+      var chs = data.subjects[subj] || {};
+      var names = Object.keys(chs).sort(function (a, b) { return chs[b].length - chs[a].length; });
+      var total = names.reduce(function (n, c) { return n + chs[c].length; }, 0);
+      var h = '<div class="view-in er-pyq-page"><p><button class="btn btn-ghost" type="button" data-pyq-back>← ' +
+        (en() ? "Back" : "वापस") + '</button></p>' +
+        '<h2>PYQ · ' + esc(en() ? NAMES[subj][1] : NAMES[subj][0]) + '</h2>' +
+        '<p><b class="num">' + total.toLocaleString("en-IN") + '</b> ' +
+        (en() ? "PYQ questions · choose a chapter" : "PYQ सवाल · Chapter चुनो") +
+        ' <span class="tag-free">FREE</span> हिंदी + English</p><div class="er-pyq-ch-grid">';
+      names.forEach(function (c) {
+        var parts = Math.ceil(chs[c].length / 25);
+        h += '<button class="er-pyq-ch" type="button" data-pyq-ch="' + esc(c) + '"><b>' + esc(c) +
+          '</b><span><span class="num">' + chs[c].length.toLocaleString("en-IN") + '</span> ' +
+          (en() ? "questions" : "सवाल") + ' · Part 1–' + parts + '</span></button>';
+      });
+      h += '</div></div>';
+      appEl().innerHTML = h; window.scrollTo(0, 0);
+      appEl().querySelector("[data-pyq-back]").addEventListener("click", function () { renderHome(); });
+      appEl().querySelectorAll("[data-pyq-ch]").forEach(function (b) {
+        b.addEventListener("click", function () { erPyqChapter(subj, b.getAttribute("data-pyq-ch")); });
+      });
+    });
+  };
+  function erPyqChapter(subj, ch) {
+    var data = window.__ER_PYQ_CH, refs = data.subjects[subj][ch] || [];
+    var parts = Math.ceil(refs.length / 25);
+    var h = '<div class="view-in er-pyq-page"><p><button class="btn btn-ghost" type="button" data-pyq-back>← ' +
+      (en() ? "Back" : "वापस") + '</button></p>' +
+      '<h2>' + esc(ch) + '</h2><p><b class="num">' + refs.length.toLocaleString("en-IN") + '</b> ' +
+      (en() ? "PYQ questions" : "PYQ सवाल") + ' <span class="tag-free">FREE</span> हिंदी + English</p>' +
+      '<div class="er-pyq-ch-grid">';
+    for (var i = 0; i < parts; i++) {
+      var n = Math.min(25, refs.length - i * 25);
+      h += '<button class="er-pyq-ch" type="button" data-pyq-part="' + i + '"><b>Part ' + (i + 1) +
+        '</b><span><span class="num">' + n + '</span> ' + (en() ? "questions" : "सवाल") +
+        ' · <span class="num">' + n + '</span> ' + (en() ? "minutes" : "मिनट") + '</span></button>';
+    }
+    h += '</div></div>';
+    appEl().innerHTML = h; window.scrollTo(0, 0);
+    appEl().querySelector("[data-pyq-back]").addEventListener("click", function () { window.erPyqSubject(subj); });
+    appEl().querySelectorAll("[data-pyq-part]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        erPyqPartInstructions(subj, ch, parseInt(b.getAttribute("data-pyq-part"), 10));
+      });
+    });
+  }
+  function erPyqPartInstructions(subj, ch, part) {
+    var data = window.__ER_PYQ_CH, refs = (data.subjects[subj][ch] || []).slice(part * 25, part * 25 + 25);
+    var h = '<div class="view-in er-pyq-page"><p><button class="btn btn-ghost" type="button" data-pyq-back>← ' +
+      (en() ? "Back" : "वापस") + '</button></p>' +
+      '<h2>Instructions</h2><p><b>' + esc(ch) + ' · Part ' + (part + 1) + '</b></p>' +
+      '<p><span class="num">' + refs.length + '</span> ' + (en() ? "questions" : "सवाल") +
+      ' · <span class="num">' + refs.length + '</span> ' + (en() ? "minutes" : "मिनट") +
+      ' · हिंदी + English · <span class="tag-free">FREE</span></p>' +
+      '<p>' + (en() ? "These are real previous-year questions. Solution comes with every question."
+                     : "ये पिछले सालों के असली सवाल हैं। हर सवाल के साथ हल मिलेगा।") + '</p>' +
+      '<p><button class="btn btn-primary" type="button" data-pyq-start>' +
+      (en() ? "Start Test" : "Test शुरू करो") + '</button></p></div>';
+    appEl().innerHTML = h; window.scrollTo(0, 0);
+    appEl().querySelector("[data-pyq-back]").addEventListener("click", function () { erPyqChapter(subj, ch); });
+    appEl().querySelector("[data-pyq-start]").addEventListener("click", function () {
+      erPyqStartPart(subj, ch, part, refs);
+    });
+  }
+  function erPyqStartPart(subj, ch, part, refs) {
+    var data = window.__ER_PYQ_CH;
+    var need = {};
+    refs.forEach(function (r) { need[data.papers[r[0]]] = 1; });
+    var ids = Object.keys(need), done = 0;
+    function go() {
+      var qs = [], srcIds = [], origIdx = [];
+      refs.forEach(function (r) {
+        var t = typeof getTest === "function" ? getTest(data.papers[r[0]]) : null;
+        if (t && t.questions && t.questions[r[1]] && !t.questions[r[1]].del) {
+          qs.push(t.questions[r[1]]); srcIds.push(data.papers[r[0]]); origIdx.push(r[1]);
+        }
+      });
+      if (!qs.length) { window.erPyqSubject(subj); return; }
+      var base = typeof getTest === "function" ? (getTest(srcIds[0]) || {}) : {};
+      var st = Object.assign({}, base, { id: "pyq-" + subj + "-" + ch.replace(/\W+/g, "-") + "-p" + (part + 1),
+        name: ch + " PYQ — Part " + (part + 1), questions: qs,
+        minutes: Math.max(5, qs.length),
+        sections: [{ name: en() ? NAMES[subj][1] : NAMES[subj][0], from: 0, to: qs.length - 1 }],
+        retryOnly: true, __srcIds: srcIds, __origIdx: origIdx });
+      if (window.erLoadTestUi) window.erLoadTestUi(function () { startTest(st, "practice", null, "both"); });
+      else startTest(st, "practice", null, "both");
+    }
+    if (!ids.length) return go();
+    ids.forEach(function (id) {
+      withTestData(id, function () { if (++done >= ids.length) go(); });
+    });
+  }
+})();
