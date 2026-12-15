@@ -10,13 +10,13 @@
          सब असली डेटा से; स्थिति अपने attempts/progress से। */
       var ER_SF = 1;
       var ER_SF2 = 1;
-      var erSf = { year: "all", cat: "all", dur: "all", qty: "all", status: "all", lang: "all", type: "all", pace: "all", sort: "default" };
+      var erSf = { year: "all", cat: "all", exam: "all", dur: "all", qty: "all", status: "all", lang: "all", type: "all", pace: "all", sort: "default" };
       function erSfActive() {
-        return erSf.year !== "all" || erSf.cat !== "all" || erSf.dur !== "all" || erSf.qty !== "all" || erSf.status !== "all" ||
+        return erSf.year !== "all" || erSf.cat !== "all" || erSf.exam !== "all" || erSf.dur !== "all" || erSf.qty !== "all" || erSf.status !== "all" ||
           erSf.lang !== "all" || erSf.type !== "all" || erSf.pace !== "all" || erSf.sort !== "default";
       }
       function erSfReset() {
-        erSf = { year: "all", cat: "all", dur: "all", qty: "all", status: "all", lang: "all", type: "all", pace: "all", sort: "default" };
+        erSf = { year: "all", cat: "all", exam: "all", dur: "all", qty: "all", status: "all", lang: "all", type: "all", pace: "all", sort: "default" };
         erSfSync();
       }
       function erSfSync() {
@@ -183,19 +183,39 @@
                 '<span class="num">' + y + '</span>' +
                 '<small class="num">' + counts[y] + "</small>");
             }).join("")) +
-          acc("cat", erSfL("\u092a\u0930\u0940\u0915\u094d\u0937\u093e", "Exam"), S.all,
-            erSfChip("cat", "all", S.all) +
-            catLabels.filter(function (x) {
-              return catCounts[x[0]];
-            }).map(function (x) {
-              return erSfChip("cat", x[0],
-                x[1] + cnt(catCounts, x[0]));
-            }).join("")) +
+          (scope === "papers"
+            ? acc("exam", erSfL("\u092a\u0930\u0940\u0915\u094d\u0937\u093e", "Exam"), S.all,
+                erSfChip("exam", "all", S.all) +
+                (function () {
+                  var ec = {};
+                  list.forEach(function (c) {
+                    var k = examKeyOf(c.id); ec[k] = (ec[k] || 0) + 1;
+                  });
+                  var out = [];
+                  EXAM_CATALOG.forEach(function (cat) {
+                    cat.exams.forEach(function (def) {
+                      if (ec[def.key]) out.push([def.key, def.title, ec[def.key]]);
+                    });
+                  });
+                  out.sort(function (a, b) { return b[2] - a[2]; });
+                  return out.map(function (x) {
+                    return erSfChip("exam", x[0],
+                      x[1] + '<small class="num">' + x[2] + "</small>");
+                  }).join("");
+                })())
+            : acc("cat", erSfL("\u092a\u0930\u0940\u0915\u094d\u0937\u093e", "Exam"), S.all,
+                erSfChip("cat", "all", S.all) +
+                catLabels.filter(function (x) {
+                  return catCounts[x[0]];
+                }).map(function (x) {
+                  return erSfChip("cat", x[0],
+                    x[1] + cnt(catCounts, x[0]));
+                }).join(""))) +
           (durChips ? acc("dur", erSfL("\u0938\u092e\u092f", "Time"), S.all,
             erSfChip("dur", "all", S.all) + durChips) : "") +
           (qtyChips ? acc("qty", erSfL("\u0938\u0935\u093e\u0932", "Questions"), S.all,
             erSfChip("qty", "all", S.all) + qtyChips) : "") +
-          (paceChips ? acc("pace", erSfL("\u0917\u0924\u093f", "Pace"), S.allPace,
+          (scope !== "papers" && paceChips ? acc("pace", erSfL("\u0917\u0924\u093f", "Pace"), S.allPace,
             erSfChip("pace", "all", S.allPace) + paceChips) : "") +
           acc("status", erSfL("\u0938\u094d\u0925\u093f\u0924\u093f", "Status"), S.all,
             erSfChip("status", "all", S.all) +
@@ -354,6 +374,7 @@
             pyq: card.getAttribute("data-pyq"),
             year: card.getAttribute("data-sf-year"),
             cat: card.getAttribute("data-sf-cat"),
+            exam: card.getAttribute("data-sf-exam"),
             min: +card.getAttribute("data-sf-min") || 10,
             q: +card.getAttribute("data-sf-q") || 0,
             lang: card.getAttribute("data-sf-lang"),
@@ -514,6 +535,28 @@
             x.setAttribute("aria-pressed", on ? "true" : "false");
           });
         }
+        var pyqHead = document.getElementById("er-pyq-head");
+        if (pyqHead) pyqHead.hidden = mode !== "papers";
+        /* PYQ page par ginati sirf asal paper ki (15 Dec 2026):
+           exam head / saal divider / category band ke count
+           mode ke hisaab se badalte hain — mock/practice
+           PYQ ginati mein nahi ghuste. */
+        if (mode === "papers" || mode === "search") {
+          var pyqMode = mode === "papers";
+          app.querySelectorAll("[data-ec-all]").forEach(function (el) {
+            el.innerHTML = pyqMode ? el.getAttribute("data-ec-pyq")
+                                   : el.getAttribute("data-ec-all");
+          });
+          app.querySelectorAll("[data-yc-all]").forEach(function (el) {
+            el.textContent = (pyqMode ? el.getAttribute("data-yc-pyq")
+                                      : el.getAttribute("data-yc-all")) +
+              (erSfEn() ? " papers" : " \u092a\u0947\u092a\u0930");
+          });
+          app.querySelectorAll("#test-sections [data-bc-all]").forEach(function (el) {
+            el.innerHTML = pyqMode ? el.getAttribute("data-bc-pyq")
+                                   : el.getAttribute("data-bc-all");
+          });
+        }
         var sfBar = document.getElementById("er-sf");
         if (sfBar) {
           var sfScope = mode === "papers" ? "papers" : "all";
@@ -544,6 +587,7 @@
             }
             if (show && erSf.year !== "all" && cd.year !== erSf.year) show = false;
             if (show && erSf.cat !== "all" && cd.cat !== erSf.cat) show = false;
+            if (show && erSf.exam !== "all" && cd.exam !== erSf.exam) show = false;
             if (show && erSf.dur !== "all" && erSfDurBucket(cd.min) !== erSf.dur) show = false;
             if (show && erSf.qty !== "all" && erSfQtyBucket(cd.q) !== erSf.qty) show = false;
             if (show && erSf.lang !== "all" && cd.lang !== erSf.lang) show = false;
@@ -621,8 +665,8 @@
                      visible + " tests found for \u201c" + input.value.trim() + "\u201d"))
             : (erSfActive() ? erSfL("छँटाई के बाद " + visible + " टेस्ट मिले",
                                     visible + " tests after filtering")
-              : (mode === "papers" ? erSfL("Previous Year Papers — " + visible + " पेपर",
-                                           "Previous Year Papers — " + visible + " papers") : ""));
+              : (mode === "papers" ? erSfL("PYQ — Previous Year Papers · " + visible + " पेपर",
+                                           "PYQ — Previous Year Papers · " + visible + " papers") : ""));
         }
       }
       function clearHomeSearch(focusIt) {
@@ -637,3 +681,23 @@
         applyHomeSearch();
         if (focusIt) input.focus();
       }
+
+      /* PYQ section se seedha wahi exam/saal filter laga kar
+         PYQ page kholo (15 Dec 2026). */
+      window.erPyqOpen = function (examKey, year) {
+        erSfReset();
+        if (examKey) erSf.exam = examKey;
+        if (year) erSf.year = String(year);
+        showAllPapers = true;
+        erSideOnly = "papers";
+        openExamKey = null;
+        if (typeof setTabs === "function") setTabs("papers");
+        if (typeof erSaveView === "function")
+          erSaveView({ v: "home", exam: "", all: true, side: "papers" });
+        try {
+          if (window.location.hash !== "#previous-year-papers")
+            history.pushState(null, "", "#previous-year-papers");
+        } catch (e) {}
+        applyHomeSearch();
+        window.scrollTo(0, 0);
+      };

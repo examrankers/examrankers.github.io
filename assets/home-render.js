@@ -182,7 +182,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
             (erDoneSet[c.id] ? "1" : "0") +
             '" data-sf-resume="' + (prog ? "1" : "0") + '" data-sf-q="' + st.q +
             '" data-sf-min="' + st.min + '" data-sf-idx="' + item.idx + '" data-sf-cat="' + st.cat + '" data-sf-fav="' + (erFavSet[c.id] ? "1" : "0") +
-            '" data-pyq="' + st.pyq + '"';
+            '" data-pyq="' + st.pyq + '" data-sf-exam="' + def.key + '"';
           erPendingCards[item.idx] = function () {
             var enParts = (c.en || "").split("\u00b7");
             var dateLine = enParts.length > 1 ? enParts.slice(1).join("\u00b7").trim() : "";
@@ -213,22 +213,23 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         function examHtml(def, catTitle) {
           var items = byExam[def.key];
           if (!items || !items.length) return "";
-          var qn = 0;
-          items.forEach(function (it) { qn += it.c.questions.length; });
+          var qn = 0, pn = 0, pqn = 0;
+          items.forEach(function (it) { qn += it.c.questions.length;
+            if (erIsPyq(it.c)) { pn++; pqn += it.c.questions.length; } });
           var cards = "", lastYg = null;
           var isYctExam = def.key === "ycthin" || def.key === "reasoning" || def.key === "pcsgs" || def.key === "secctl" || def.key === "upsi" || def.key === "lekhpal" || def.key === "mppsc" || def.key === "railsubj";
           items.forEach(function (it, ii) {
             var yg = isYctExam ? yctChapterOfId(it.c.id).chapter : (it.sk.grp || 0) + "-" + it.sk.year;
             if (yg !== lastYg) {
               lastYg = yg;
-              var yc = 0;
-              for (var j = ii; j < items.length && (isYctExam ? yctChapterOfId(items[j].c.id).chapter : (items[j].sk.grp || 0) + "-" + items[j].sk.year) === yg; j++) yc++;
-              cards += '<div class="year-divider" data-yg="' + def.key + "-" + yg + '"><b class="num">' + esc(isYctExam ? yctChapterLabel(it) : (it.sk.label || it.sk.year)) + '</b><span>' + yc + ' पेपर</span></div>';
+              var yc = 0, ypc = 0;
+              for (var j = ii; j < items.length && (isYctExam ? yctChapterOfId(items[j].c.id).chapter : (items[j].sk.grp || 0) + "-" + items[j].sk.year) === yg; j++) { yc++; if (erIsPyq(items[j].c)) ypc++; }
+              cards += '<div class="year-divider" data-yg="' + def.key + "-" + yg + '"><b class="num">' + esc(isYctExam ? yctChapterLabel(it) : (it.sk.label || it.sk.year)) + '</b><span data-yc-all="' + yc + '" data-yc-pyq="' + ypc + '">' + yc + ' पेपर</span></div>';
             }
             cards += cardHtml(it, def, catTitle);
           });
           return '<div class="exam-block" id="exam-' + def.key + '">' +
-            '<div class="exam-head"><h3>' + esc(def.title) + '</h3><span class="exam-line"></span><span class="exam-count num">' + items.length + ' पेपर · ' + qn + ' सवाल</span></div>' +
+            '<div class="exam-head"><h3>' + esc(def.title) + '</h3><span class="exam-line"></span><span class="exam-count num" data-ec-all="' + items.length + ' पेपर · ' + qn + ' सवाल" data-ec-pyq="' + pn + ' PYQ पेपर · ' + pqn + ' सवाल">' + items.length + ' पेपर · ' + qn + ' सवाल</span></div>' +
             '<div class="cat-grid">' + cards + '</div></div>';
         }
 
@@ -297,20 +298,21 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         var seriesHtml = "", examCount = 0, openCat = null, openDef = null, openItems = null;
         var catInfos = [];
         EXAM_CATALOG.forEach(function (cat) {
-          var cards = "", tn = 0, qn = 0, defs = [];
+          var cards = "", tn = 0, qn = 0, ptn = 0, pqn2 = 0, defs = [];
           cat.exams.forEach(function (def) {
             if (byExam[def.key] && byExam[def.key].length) {
               cards += seriesCardHtml(def); examCount++;
               defs.push(def);
               tn += byExam[def.key].length;
-              byExam[def.key].forEach(function (it) { qn += it.c.questions.length; });
+              byExam[def.key].forEach(function (it) { qn += it.c.questions.length;
+                if (erIsPyq(it.c)) { ptn++; pqn2 += it.c.questions.length; } });
               if (def.key === openExamKey) { openCat = cat; openDef = def; openItems = byExam[def.key]; }
             }
           });
           if (!defs.length) return;
           var band = '<div class="cat-band"><span class="cat-band-ic">' + (catIcons[cat.cat] || bookIc) + '</span>' +
             '<div class="cat-band-text"><h2>' + esc(cat.title) + '</h2><p>' + esc(cat.sub) + '</p></div>' +
-            '<span class="cat-band-count num">' + tn + ' टेस्ट<br>' + qn + ' सवाल</span></div>';
+            '<span class="cat-band-count num" data-bc-all="' + tn + ' टेस्ट<br>' + qn + ' सवाल" data-bc-pyq="' + ptn + ' PYQ पेपर<br>' + pqn2 + ' सवाल">' + tn + ' टेस्ट<br>' + qn + ' सवाल</span></div>';
           catInfos.push({ cat: cat, band: band, defs: defs, cards: cards });
         });
         /* homepage arrangement (arrangement research): bade exam
@@ -443,7 +445,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
             '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · पिछले साल के असली पेपर (PYQ) · हर सवाल का विस्तृत हल। टेस्ट देने के लिए Google से लॉगिन करो — लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
             '<div class="er-hero-ctas">' +
               '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
-              '<button class="er-cta-secondary" type="button" data-er-allpapers>Previous-Year Papers देखें</button>' +
+              '<button class="er-cta-secondary" type="button" data-er-allpapers>PYQ Papers देखें</button>' +
             '</div>' +
             '<div class="er-hero-search">' + searchIc +
               '<input id="er-hero-search" type="search" autocomplete="off" placeholder="SSC CGL, RRB NTPC, ALP खोजें…" aria-label="टेस्ट खोजें">' +
@@ -483,6 +485,78 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               '</button>';
             }).join("") +
             '</div></section>';
+
+        /* ===== PYQ section (15 Dec 2026, Amarjeet: "PYQ section
+           bana do"): homepage par bada PYQ hissa aur Previous
+           Year Papers page ke upar wahi exam/year chunav.
+           Ginati asal data se — sirf original paper (erIsPyq),
+           mock/practice PYQ mein nahi milte. Card dabane par
+           wahi exam/saal filter lag kar PYQ page khulta hai
+           (home-search erPyqOpen). */
+        var erPyqEn = window.erUiLangPref === "en";
+        var erPyqExams = [], erPyqYears = {}, erPyqTotal = 0, erPyqQ = 0;
+        EXAM_CATALOG.forEach(function (cat) {
+          cat.exams.forEach(function (def) {
+            var items = (byExam[def.key] || []).filter(function (it) { return erIsPyq(it.c); });
+            if (!items.length) return;
+            var q = 0, yrs = {};
+            items.forEach(function (it) {
+              q += it.c.questions.length;
+              var y = paperYear(it.c);
+              if (y) { yrs[y] = 1; erPyqYears[y] = (erPyqYears[y] || 0) + 1; }
+            });
+            erPyqTotal += items.length; erPyqQ += q;
+            erPyqExams.push({ key: def.key, title: def.title, cat: cat.cat,
+              n: items.length, q: q, icon: items[0].c.icon,
+              years: Object.keys(yrs).sort(function (a, b) { return b - a; }) });
+          });
+        });
+        erPyqExams.sort(function (a, b) { return b.n - a.n; });
+        var erPyqYearList = Object.keys(erPyqYears).sort(function (a, b) { return b - a; });
+        function erPyqExamCards() {
+          return erPyqExams.map(function (e) {
+            return '<button class="er-pyq-exam" type="button" data-pyq-exam="' + e.key + '">' +
+              '<span class="er-pyq-exam-top"><span class="er-pyq-exam-ic">' + e.icon + '</span>' +
+              '<span class="tag-free">FREE</span></span>' +
+              '<b>' + esc(e.title) + '</b>' +
+              '<span class="er-pyq-exam-meta"><span class="num">' + e.n + '</span> PYQ ' +
+              (erPyqEn ? "papers" : "पेपर") + ' · <span class="num">' + erFmt(e.q) + '</span> ' +
+              (erPyqEn ? "questions" : "सवाल") + '</span>' +
+              '<span class="er-pyq-exam-years num">' + e.years.slice(0, 4).join(" · ") +
+              (e.years.length > 4 ? " …" : "") + '</span>' +
+              '<span class="er-pyq-exam-lang">' + icGlobe + 'हिंदी + English</span>' +
+              '</button>';
+          }).join("");
+        }
+        function erPyqYearChips() {
+          return erPyqYearList.map(function (y) {
+            return '<button class="er-pyq-year" type="button" data-pyq-year="' + y + '">' +
+              '<span class="num">' + y + '</span><small class="num">' + erPyqYears[y] + '</small></button>';
+          }).join("");
+        }
+        var erPyqHeadInner =
+          '<div class="er-pyq-band">' +
+            '<div class="er-pyq-band-text">' +
+              '<span class="er-pyq-kicker">PYQ · Previous Year Papers</span>' +
+              '<h2>' + (erPyqEn ? "Real papers from past years" : "पिछले सालों के असली पेपर") + '</h2>' +
+              '<p><b class="num">' + erPyqTotal + '</b> ' + (erPyqEn ? "original papers" : "असली पेपर") +
+              ' · <b class="num">' + erFmt(erPyqQ) + '</b> ' + (erPyqEn ? "questions" : "सवाल") +
+              ' · ' + (erPyqEn ? "detailed solution with every question" : "हर सवाल का विस्तृत हल") + '</p>' +
+              '<span class="er-pyq-badges"><span class="tag-free">FREE</span>' +
+              '<span class="er-pyq-lang">' + icGlobe + 'हिंदी + English</span></span>' +
+            '</div>' +
+            '<button class="er-pyq-all" type="button" data-pyq-all>' +
+              (erPyqEn ? "View all PYQ papers" : "सभी PYQ पेपर देखें") + ' →</button>' +
+          '</div>' +
+          '<div class="er-pyq-grid">' + erPyqExamCards() + '</div>' +
+          '<div class="er-pyq-years"><span class="er-pyq-years-label">' +
+            (erPyqEn ? "Year" : "साल") + '</span>' + erPyqYearChips() + '</div>';
+        var erPyqSectionHtml =
+          '<section class="er-pyq-section" data-home-extra aria-label="PYQ Previous Year Papers">' +
+          erPyqHeadInner + '</section>';
+        var erPyqPageHeadHtml =
+          '<section class="er-pyq-section er-pyq-pagehead" id="er-pyq-head" hidden aria-label="PYQ Previous Year Papers">' +
+          erPyqHeadInner + '</section>';
         var erHowHtml = '';
         /* "लोकप्रिय टेस्ट" ki 6 rows hatayi (homepage clean, 11 Dec 2026) —
            wahi 6 pehle paper series catalogue mein neeche pehle se hain.
@@ -498,8 +572,10 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           erHeroHtml +
           adhureHtml +
           '<p class="search-count num" id="search-count" aria-live="polite"></p>' +
+          erPyqPageHeadHtml +
           erSfBarHtml() +
           erCatHtml +
+          erPyqSectionHtml +
           (openExamKey && openDef && typeof window.erSeriesPageHtml === "function" ?
             window.erSeriesPageHtml(openDef, openCat, openItems, {
               savedById: savedById, icTranslate: icTranslate,
@@ -520,6 +596,19 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
 
         app.querySelectorAll("[data-open-exam]").forEach(function (b) {
           b.addEventListener("click", function () { renderHome(b.getAttribute("data-open-exam")); });
+        });
+        app.querySelectorAll("[data-pyq-exam],[data-pyq-year],[data-pyq-all]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var ex = b.getAttribute("data-pyq-exam");
+            var yr = b.getAttribute("data-pyq-year");
+            if (typeof window.erPyqOpen === "function") window.erPyqOpen(ex, yr);
+            else if (typeof erLoadHomeSearch === "function")
+              erLoadHomeSearch(function (ok) {
+                if (ok && typeof window.erPyqOpen === "function") window.erPyqOpen(ex, yr);
+                else if (typeof erSideAction === "function") erSideAction("papers");
+              });
+            else if (typeof erSideAction === "function") erSideAction("papers");
+          });
         });
         app.querySelectorAll("[data-cat-filter]").forEach(function (b) {
           b.addEventListener("click", function () {

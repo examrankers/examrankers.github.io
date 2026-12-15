@@ -216,3 +216,40 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
 @media(max-width:640px){
 .tb-home .cat-block{contain-intrinsic-size:auto 420px}
 }
+
+/* ===== PYQ section (15 Dec 2026) ===== */
+.er-pyq-section{margin:18px 0 8px}
+.er-pyq-band{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#141b4d,#3b2a8f 58%,#5b3df0);color:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 14px 34px rgba(38,28,120,.28)}
+.er-pyq-kicker{display:inline-block;font-weight:800;letter-spacing:.06em;font-size:.78rem;text-transform:uppercase;color:#ffb26b}
+.er-pyq-band h2{margin:4px 0 6px;font-size:1.55rem;line-height:1.2;color:#fff}
+.er-pyq-band p{margin:0;color:#e6e2ff;font-size:.98rem}
+.er-pyq-badges{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.er-pyq-lang{display:inline-flex;gap:5px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.er-pyq-lang svg{width:15px;height:15px}
+.er-pyq-all{background:#ff7a1a;color:#fff;border:0;border-radius:14px;padding:14px 20px;font-weight:800;font-size:1rem;cursor:pointer;min-height:52px;box-shadow:0 8px 20px rgba(255,122,26,.35)}
+.er-pyq-all:hover{background:#f96d0d}
+.er-pyq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.er-pyq-exam{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;background:var(--card,#fff);border:1.5px solid var(--line,#e3e0f5);border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;min-height:118px}
+.er-pyq-exam:hover{border-color:#5b3df0;box-shadow:0 8px 22px rgba(59,42,143,.14)}
+.er-pyq-exam-top{display:flex;justify-content:space-between;align-items:center;width:100%}
+.er-pyq-exam-ic{font-size:1.35rem;line-height:1}
+.er-pyq-exam b{font-size:1.02rem;line-height:1.25}
+.er-pyq-exam-meta{color:var(--muted,#5a5f7a);font-size:.9rem}
+.er-pyq-exam-years{color:#3b2a8f;font-weight:700;font-size:.86rem}
+.er-pyq-exam-lang{display:inline-flex;gap:5px;align-items:center;color:var(--muted,#5a5f7a);font-size:.82rem;font-weight:600}
+.er-pyq-exam-lang svg{width:14px;height:14px}
+.er-pyq-years{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.er-pyq-years-label{font-weight:800;color:var(--ink,#1c1e33)}
+.er-pyq-year{display:inline-flex;gap:6px;align-items:baseline;background:var(--card,#fff);border:1.5px solid var(--line,#e3e0f5);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;color:inherit;min-height:42px}
+.er-pyq-year small{color:#f96d0d;font-weight:800}
+.er-pyq-year:hover{border-color:#ff7a1a}
+.er-pyq-pagehead{margin-top:6px}
+@media (max-width:640px){
+  .er-pyq-band{padding:16px;border-radius:16px}
+  .er-pyq-band h2{font-size:1.3rem}
+  .er-pyq-all{width:100%}
+  .er-pyq-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .er-pyq-exam{padding:12px;min-height:108px}
+  .er-pyq-exam b{font-size:.94rem}
+}
+@media (max-width:380px){.er-pyq-grid{grid-template-columns:1fr}}
