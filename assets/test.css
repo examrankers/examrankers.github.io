@@ -2061,3 +2061,42 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .palette-rail{max-height:none!important}
   html body .palette-body h3,html body .palette-body h4{font-size:14px!important;margin:4px 0 6px!important}
 }
+
+/* Mobile bada update 17 Dec 0243: Instructions page overhaul (2561px, panel 288px chauda) */
+@media(max-width:640px){
+  html body .instr-col{padding:14px 12px 34px!important}
+  html body .instr-title{font-size:19px!important;line-height:1.3!important;gap:8px!important}
+  html body .instr-sub{font-size:13px!important;line-height:1.45!important;margin-top:4px!important}
+  html body .instr-sec-line{font-size:13px!important;line-height:1.5!important;margin-top:8px!important;padding:8px 10px!important}
+  html body .instr-lang-row{gap:7px!important;margin-top:10px!important}
+  html body .instr-lang-row label{font-size:13.5px!important}
+  html body .instr-lang-row button,html body .instr-lang-row select{min-height:44px!important;font-size:13px!important;padding:7px 10px!important}
+  html body .instr-notes{margin-top:10px!important;gap:7px!important;font-size:12.5px!important;line-height:1.45!important}
+  html body .instr-panel{margin-top:14px!important;padding-top:12px!important}
+  html body .instr-panel h2{font-size:16px!important;margin-bottom:8px!important}
+  html body .instr-list{font-size:13.5px!important;padding-left:18px!important}
+  html body .instr-list li{margin-bottom:5px!important;line-height:1.45!important}
+  html body .marking-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  html body .marking-cell{padding:7px 4px!important;text-align:center!important}
+  html body .marking-cell .num{font-size:15px!important;line-height:1.2!important}
+  html body .marking-cell span{font-size:10px!important;line-height:1.3!important}
+  html body .mode-row{gap:7px!important}
+  html body .mode-card{padding:8px 9px!important;min-height:56px!important}
+  html body .mode-card b{font-size:12.5px!important;line-height:1.3!important}
+  html body .mode-card span{font-size:10.5px!important;line-height:1.3!important}
+  html body .er-off-panel{padding:11px 12px!important;margin-top:14px!important}
+  html body .er-off-panel p{font-size:12.5px!important;line-height:1.45!important;margin:5px 0 8px!important}
+  html body .instr-agree{font-size:13.5px!important;line-height:1.45!important;gap:8px!important}
+  html body .instr-foot-btns{gap:8px!important}
+  html body .instr-foot-btns button,html body .instr-foot-btns a{min-height:48px!important;font-size:14.5px!important}
+  html body .pal-legend-rows{font-size:12.5px!important}
+}
+@media(max-width:640px){
+  html body .instr-page{padding-left:0!important;padding-right:0!important}
+  html body .instr-col{padding:12px 12px 30px!important}
+  html body .instr-title{flex-wrap:nowrap!important;align-items:flex-start!important}
+  html body .instr-title .free-pill{flex:0 0 auto!important;margin-top:3px!important;font-size:11px!important;padding:3px 9px!important}
+  html body .instr-sec-line{padding:7px 9px!important}
+  html body .instr-panel .instr-list{columns:1!important}
+  html body .mode-card{min-height:60px!important}
+}

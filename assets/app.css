@@ -1746,3 +1746,26 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   .er-hero>*{min-width:0!important;max-width:100%!important}
   .er-hero p,.er-hero h1{overflow-wrap:break-word}
 }
+
+/* Mobile bada update 17 Dec 0243: test list page overhaul (row 339px, list 14324px) */
+@media(max-width:640px){
+  html body .test-list{gap:10px!important;margin-top:10px!important}
+  html body .test-row{padding:12px 13px!important;gap:8px!important;border-radius:14px!important}
+  html body .test-row h3{font-size:15px!important;line-height:1.32!important;gap:6px!important}
+  html body .test-row .tag-free,html body .test-row .tag-type{font-size:10px!important;padding:2px 7px!important}
+  html body .test-meta{font-size:12.5px!important;line-height:1.45!important;margin-top:4px!important}
+  html body .test-lang{font-size:12px!important;margin-top:5px!important;padding:2px 8px!important}
+  html body .test-sections{font-size:12.5px!important;line-height:1.45!important;margin-top:5px!important}
+  html body .test-row-actions-main{gap:8px!important;align-items:stretch!important}
+  html body .test-row .start-now{min-height:44px!important;padding:8px 14px!important;font-size:14.5px!important;border-radius:10px!important}
+  html body .test-row .er-off-dl{min-height:44px!important;padding:7px 10px!important;font-size:13px!important}
+  html body .test-row .er-fav-btn{width:44px!important;height:44px!important;min-width:44px!important}
+  html body .series-filter,html body .series-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px!important}
+  html body .series-filter::-webkit-scrollbar,html body .series-tabs::-webkit-scrollbar{display:none}
+  html body .series-filter>*,html body .series-tabs>*{flex:0 0 auto!important}
+  html body .series-tab-note{font-size:12.5px!important;line-height:1.4!important;padding:7px 10px!important;margin-top:6px!important}
+  html body .resume-section{padding:12px 13px!important;margin-top:12px!important}
+  html body .resume-row{padding:10px 12px!important}
+  html body .sections-info{padding:10px 12px!important;margin-top:9px!important}
+  html body .sections-info dl{gap:7px 12px!important}
+}
