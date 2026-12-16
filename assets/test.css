@@ -2223,3 +2223,82 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .player-page:has(.sol-body) .sec-prog-row{flex:0 0 63%!important;scroll-snap-align:start;min-height:52px!important}
   html body .player-page:has(.sol-body) .palette-head{height:44px!important;padding:4px 6px 4px 10px!important;box-sizing:border-box!important}
 }
+
+/* Mobile bada update 17 Dec 0358: Instructions poori screen overhaul.
+   Pehle (360px): kul 2,367px — topbar 62, title/sub/section ~160,
+   lang+note ~170, offline panel 191 (button ek ke neeche ek),
+   7 panel (Instructions 277, Mode 185, Marking 107, Pacing 204,
+   Guess 168, Palette 154) bade margin/padding ke saath.
+   Ab: sab ek saath compact, offline button ek line mein,
+   koi jaankari/feature hata nahi, tap target 44px+. */
+@media(max-width:640px){
+  html body .instr-topbar{min-height:52px!important;padding:0 10px!important;gap:6px!important}
+  html body .instr-back{width:40px!important;height:40px!important;min-height:40px!important}
+  html body .instr-tab{min-height:48px!important;padding:0 8px!important;font-size:14px!important}
+  html body .instr-avatar{width:32px!important;height:32px!important}
+  html body .instr-progress{top:52px!important}
+  html body .instr-col{padding:12px 14px 20px!important}
+  html body .instr-title{font-size:20px!important;line-height:1.25!important;gap:8px!important}
+  html body .instr-sub{font-size:13px!important;line-height:1.4!important;margin-top:4px!important}
+  html body .instr-sec-line{font-size:12.5px!important;line-height:1.45!important;margin:8px 0 0!important}
+  html body .instr-lang-row{margin-top:10px!important;gap:8px!important;flex-wrap:nowrap!important}
+  html body .instr-lang-row label{font-size:13px!important;flex:0 0 auto!important}
+  html body .instr-lang-select{flex:1 1 auto!important;min-width:0!important;width:auto!important;min-height:44px!important;font-size:13.5px!important;padding:6px 8px!important}
+  html body .instr-notes{margin-top:10px!important;gap:8px!important}
+  html body .instr-notes .lang-note{padding:9px 11px!important;font-size:12.5px!important;line-height:1.45!important}
+  html body .instr-page .er-off-panel{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:10px 12px!important;margin-top:12px!important}
+  html body .instr-page .er-off-panel h2{flex:1 1 100%!important;font-size:16px!important;margin:0!important}
+  html body .instr-page .er-off-panel p{flex:1 1 100%!important;font-size:12.5px!important;line-height:1.4!important;margin:0!important}
+  html body .instr-page .er-off-panel .er-off-btn,html body .instr-page .er-off-panel .er-os-btn{flex:1 1 0!important;min-height:44px!important;font-size:13.5px!important;padding:8px 6px!important;white-space:nowrap!important}
+  html body .instr-panel{margin-top:14px!important;padding-top:12px!important}
+  html body .instr-panel h2{font-size:16px!important;margin:0 0 8px!important}
+  html body .instr-list{font-size:13.5px!important;padding-left:18px!important}
+  html body .instr-list li{margin-bottom:5px!important;line-height:1.45!important}
+  html body .instr-panel .mode-row{gap:7px!important;margin-bottom:2px!important}
+  html body .instr-panel .mode-card{padding:7px 9px!important;min-height:52px!important}
+  html body .instr-panel .mode-card b{font-size:12.5px!important;line-height:1.25!important}
+  html body .instr-panel .mode-card span{font-size:10.5px!important;line-height:1.3!important}
+  html body .instr-panel .marking-grid{gap:6px!important}
+  html body .instr-panel .marking-cell{padding:6px 3px!important}
+  html body .instr-panel .marking-cell b,html body .instr-panel .marking-cell .num{font-size:14px!important;line-height:1.2!important}
+  html body .instr-panel .marking-cell span{font-size:9.5px!important;line-height:1.3!important}
+  html body .instr-panel .pace-plan-line{font-size:12px!important;line-height:1.4!important;margin:0 0 7px!important}
+  html body .instr-panel .pal-legend-rows{gap:5px 10px!important}
+  html body .instr-panel .pal-legend-row{font-size:11.5px!important;line-height:1.35!important;gap:7px!important}
+  html body .declare-box{margin-top:12px!important;font-size:13px!important;line-height:1.45!important;min-height:44px!important;gap:9px!important}
+  html body .instr-footer{padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;gap:6px 12px!important}
+  html body .instr-foot-meta{font-size:13px!important;gap:12px!important}
+  html body .instr-foot-meta b{font-size:14px!important}
+  html body .instr-foot-time{font-size:13px!important;gap:7px!important}
+  html body .instr-foot-time b{font-size:18px!important}
+  html body .instr-foot-btns{gap:8px!important}
+  html body .instr-foot-btns .btn,html body .instr-foot-btns button{flex:1 1 0!important;min-height:48px!important;font-size:15px!important;padding:8px 10px!important}
+}
+@media(max-width:640px){
+  /* Instructions: Pacing+Guess aur Palette+Declaration jodi mein
+     side-by-side (keval jab offline panel maujood ho, warna purana
+     ek-ke-neeche-ek kram). Andar ke grid ek column mein sikudte hain. */
+  html body .instr-col>div:has(>.er-off-panel):has(>.instr-panel){display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:14px!important;align-items:start!important}
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(-n+4){grid-column:1/-1!important}
+  html body .instr-panel h2{line-height:1.25!important}
+  html body .instr-list{font-size:13px!important}
+  html body .instr-list li{line-height:1.42!important;margin-bottom:4px!important}
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(5) .marking-grid,
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(6) .marking-grid{grid-template-columns:1fr 1fr!important}
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(7) .pal-legend-rows{grid-template-columns:1fr!important;gap:6px!important}
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(8) .ready-row button,
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(8) .ready-row .btn{width:100%!important;min-height:48px!important;white-space:normal!important}
+}
+@media(max-width:640px){
+  html body .instr-footer{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+  html body .instr-foot-meta{flex:1 1 auto!important;min-width:0!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+  html body .instr-foot-time{flex:0 0 auto!important;order:initial!important;white-space:nowrap!important}
+  html body .instr-foot-btns{flex:1 1 100%!important;display:flex!important}
+}
+@media(max-width:640px){
+  html body .instr-foot-meta{font-size:11.5px!important;gap:8px!important}
+  html body .instr-foot-meta b{font-size:12.5px!important}
+  html body .instr-foot-time{font-size:11.5px!important;gap:5px!important}
+  html body .instr-foot-time b{font-size:16px!important}
+  html body .instr-foot-btns .btn,html body .instr-foot-btns button{min-height:46px!important}
+}
