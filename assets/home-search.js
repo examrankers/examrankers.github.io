@@ -708,7 +708,7 @@
    chapter pakka nahi woh "Mixed Questions" mein hain. */
 (function () {
   var NAMES = { Maths: ["गणित", "Maths"], Reasoning: ["रीज़निंग", "Reasoning"],
-    GK: ["सामान्य जागरूकता", "General Awareness"], English: ["English", "English"] };
+    GK: ["सामान्य जागरूकता", "General Awareness"], English: ["English", "English"], Science: ["विज्ञान", "Science"] };
   function en() { return window.erUiLangPref === "en"; }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
