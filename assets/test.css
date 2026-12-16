@@ -1987,3 +1987,77 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .instr-foot-meta b{font-size:12px!important}
   html body .instr-foot-time b{font-size:14px!important}
 }
+
+/* --- Mobile Instructions/Result/Solutions bada sudhaar (17 Dec 01:58 run) ---
+   Pehle (360px): Instructions kul 2,421px (title/notes/panel lambe, mode
+   card 197px), Result kul 4,196px (er-next har card 242px, teeno 745px),
+   Solutions kul 3,822px (neeche palette-rail 607px).
+   Ab: Instructions compact title/meta/notes/panel, mode card patle;
+   Result ke agle-test card ek-line compact row, report tile 4 ek line;
+   Solutions palette chhota grid, dohra faasla khatm. Koi feature hata nahi. */
+@media(max-width:640px){
+  /* Instructions: pehli screen par zyada jaankari */
+  html body .instr-col{padding:12px 12px 20px!important}
+  html body .instr-title{font-size:19px!important;line-height:1.22!important;margin:0 0 6px!important}
+  html body .instr-meta,html body .instr-sub{font-size:13px!important;line-height:1.45!important;margin:4px 0!important}
+  html body .instr-lang-row{margin-top:8px!important;gap:8px!important}
+  html body .instr-lang-row select,html body .instr-lang-select{min-height:44px!important;font-size:14px!important}
+  html body .instr-notes{margin-top:10px!important;gap:8px!important}
+  html body .instr-notes .lang-note,html body .lang-note{font-size:12px!important;line-height:1.45!important;padding:8px 10px!important}
+  html body .instr-panel{margin-top:10px!important;padding-top:9px!important}
+  html body .instr-panel h2{font-size:15.5px!important;margin:0 0 6px!important}
+  html body .instr-list{font-size:13px!important;line-height:1.45!important;padding-left:18px!important}
+  html body .instr-list li{margin-bottom:3px!important}
+  html body .mode-row{gap:7px!important;margin-bottom:4px!important}
+  html body .mode-card{padding:8px 10px!important;border-radius:11px!important}
+  html body .mode-card b{font-size:13.5px!important;line-height:1.25!important}
+  html body .mode-card span{font-size:11.5px!important;line-height:1.3!important}
+  html body .marking-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  html body .marking-grid>*{padding:8px 9px!important;font-size:12.5px!important;line-height:1.4!important}
+  html body .pace-plan-line{font-size:12.5px!important;line-height:1.45!important;margin:0 0 7px!important}
+  html body .pal-legend-row{font-size:12px!important}
+  html body .instr-check,html body .instr-agree{font-size:13px!important;line-height:1.45!important;gap:8px!important}
+  /* Result: agle test compact row, tiles ek line */
+  html body .report-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  html body .report-tile{padding:7px 2px!important;border-radius:10px!important}
+  html body .report-tile .big{font-size:19px!important;line-height:1.1!important}
+  html body .report-tile .lbl,html body .report-tile small{font-size:10px!important;line-height:1.25!important;display:block}
+  html body .er-next-grid{gap:8px!important;margin-top:8px!important}
+  html body .er-next-card{gap:5px!important;padding:10px 12px!important;border-radius:13px!important}
+  html body .er-next-reason{font-size:11px!important;padding:2px 9px!important}
+  html body .er-next-card h3{font-size:14.5px!important;line-height:1.3!important}
+  html body .er-next-meta{font-size:12px!important;gap:3px 10px!important}
+  html body .er-next-card button,html body .er-next-card a{min-height:42px!important;padding:8px 12px!important;font-size:13.5px!important}
+  html body .thanks-card h1{font-size:21px!important}
+  html body .thanks-card>div button,html body .thanks-card>div a{min-height:44px!important}
+  /* Solutions: neeche palette compact, sawal tak jaldi pahunche */
+  html body .palette-rail{padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+  html body .palette-body{padding:6px 0!important}
+  html body .palette-rail .palette-body:last-child{padding-bottom:10px!important}
+  html body .pal-grid2{gap:6px!important}
+  html body .pal-grid2 button,html body .pal-btn{min-width:38px!important;min-height:38px!important;font-size:13px!important;padding:4px!important}
+  html body .sec-prog{gap:6px!important;padding:6px 0!important}
+  html body .sol-body{font-size:14px!important;line-height:1.55!important}
+  html body .key-points li{margin-bottom:6px!important;line-height:1.5!important}
+}
+@media(max-width:380px){
+  html body .report-tile .big{font-size:17px!important}
+  html body .instr-title{font-size:18px!important}
+}
+@media(max-width:640px){
+  /* Result table pankti aur patli, er-next button side mein */
+  html body .resp-table tr{margin-bottom:6px!important}
+  html body .resp-table td{padding:4px 7px!important;font-size:12.5px!important}
+  html body .resp-table td:first-child{padding:6px 9px!important;font-size:13.5px!important}
+  html body .er-next-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:10px!important}
+  html body .er-next-reason,html body .er-next-card h3,html body .er-next-meta{grid-column:1!important}
+  html body .er-next-card button,html body .er-next-card a{grid-column:2!important;grid-row:1/4!important;min-height:48px!important;white-space:normal!important;max-width:118px}
+  /* Instructions panel list do column jahan chhoti line hain */
+  html body .instr-panel .pal-legend-rows{gap:5px 10px!important}
+  html body .instr-panel{margin-top:8px!important;padding-top:8px!important}
+  html body .instr-list li{line-height:1.42!important}
+  html body .mode-card span{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* Solutions palette rail ki unchai content jitni */
+  html body .palette-rail{max-height:none!important}
+  html body .palette-body h3,html body .palette-body h4{font-size:14px!important;margin:4px 0 6px!important}
+}
