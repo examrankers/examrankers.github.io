@@ -174,8 +174,14 @@
          sahi label/note lagta hai. */
       function erSolEnOnly(q) {
         var e = String((q && q.e) || "");
-        return !/[\u0900-\u097F]/.test(e) && /[A-Za-z]{3,}/.test(e) &&
-          !String((q && (q.e_en || q.ee)) || "").trim();
+        if (String((q && (q.e_en || q.ee)) || "").trim()) return false;
+        var dev = (e.match(/[\u0900-\u097F]/g) || []).length;
+        var lat = (e.match(/[A-Za-z]/g) || []).length;
+        if (!/[A-Za-z]{3,}/.test(e)) return false;
+        if (dev === 0) return true;
+        /* English solution with a few stray Hindi words (e.g. a placeholder
+           or a Hindi meaning in brackets) is still English-only. */
+        return lat >= 300 && dev / (dev + lat) < 0.25;
       }
       function qEnExp(q) {
         return q.e_en || q.ee || (erSolEnOnly(q) ? q.e : "");
