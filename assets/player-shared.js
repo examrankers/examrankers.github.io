@@ -165,7 +165,21 @@
         });
         return h + '</div>';
       }
-      function qEnExp(q) { return q.e_en || q.ee || ""; }
+      /* Solution bhasha pehchan (17 Dec 2026): kuch papers
+         (NDA/CDS jaise English-only, PYQ mein 1,830 sawal) mein
+         hal sirf English mein q.e mein hai aur ee khaali hai.
+         Pehle English mode mein galat note aata tha ki English
+         hal nahi hai aur Hindi hal dikhaya ja raha hai, jabki
+         dikh raha hal English hi tha. Ab bhasha pehchankar
+         sahi label/note lagta hai. */
+      function erSolEnOnly(q) {
+        var e = String((q && q.e) || "");
+        return !/[\u0900-\u097F]/.test(e) && /[A-Za-z]{3,}/.test(e) &&
+          !String((q && (q.e_en || q.ee)) || "").trim();
+      }
+      function qEnExp(q) {
+        return q.e_en || q.ee || (erSolEnOnly(q) ? q.e : "");
+      }
       function stemFigHtml(q, lang) {
         var hi = figSrcs(q.img), en = figSrcs(q.imgE || q.img), list;
         if (lang === "en") list = en;
@@ -851,7 +865,8 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         var steps = solStepsOf(solParts.main);
         var enParts = enExp ? solPartsOf(enExp) : null;
         var enSteps = enParts ? solStepsOf(enParts.main).filter(function (s) { return s.trim(); }) : [];
-        var hiSteps = steps.filter(function (s) { return String(s || "").trim(); });
+        var hiSteps = erSolEnOnly(q) ? []
+          : steps.filter(function (s) { return String(s || "").trim(); });
         var isCalc = /=/.test(q.e || "") && /[0-9]/.test(q.e || "");
         var html = '<div class="sol"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (enMode ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (enMode ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>';
         if (!hideAns && !q.del) {
@@ -866,6 +881,8 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         }
         if (enMode && !enSteps.length && hiSteps.length)
           html += '<p class="lang-note">English solution is not available for this question — the Hindi solution is shown below.</p>';
+        if (!enMode && !hiSteps.length && enSteps.length)
+          html += '<p class="lang-note">इस सवाल का हिंदी हल उपलब्ध नहीं है — English हल नीचे दिखाया गया है।</p>';
         html += '<div class="sol-head">' + (both ? 'मुख्य बिंदु / Key Points' : (enMode && enSteps.length ? 'Key Points' : (enMode ? 'मुख्य बिंदु' : 'Key Points'))) +
           (enMode && enSteps.length ? (isCalc ? ' (step-by-step solution):' : ' (understand step by step):')
             : (isCalc ? ' (चरण-दर-चरण हल):' : ' (चरण-दर-चरण समझें):')) + '</div>';
@@ -875,7 +892,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           enSteps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
         else if (both && enSteps.length) html += solPairStepsHtml(steps, enSteps);
         else steps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
-        if (steps.length === 1 && !q.del && !both && !enMode) {
+        if (hiSteps.length === 1 && !q.del && !both && !enMode) {
           html += '<li>इसलिए सही उत्तर विकल्प (' + letters[q.a] + ') — “' + esc(opts[q.a]) + '” ही होगा।</li>';
         }
         html += '</ol>';
@@ -884,7 +901,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           html += '<div class="sol-note"><b>मुख्य गणना / नियम:</b> ' + esc(fm[0].trim()) + '</div>';
         }
         html += both ? solExtraBothHtml(solParts.extra, enParts.extra)
-          : (enMode && enSteps.length) ? solExtraHtml(enParts.extra, "en")
+          : (enSteps.length && (enMode || !hiSteps.length)) ? solExtraHtml(enParts.extra, "en")
           : solExtraHtml(solParts.extra, "hi");
         if (enMode && enSteps.length && hiSteps.length && !sameLangText(q.e, enExp)) {
           html += '<div class="sol-head"><span class="en-chip">हिंदी</span>मुख्य बिंदु</div>' +

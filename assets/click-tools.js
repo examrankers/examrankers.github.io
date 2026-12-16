@@ -169,7 +169,7 @@
             var cat = ok ? findCat(qp[0]) : null;
             var qq = cat && cat.questions ? cat.questions[+qp[1]] : null;
             if (!qq || !qBox) { qsa.textContent = "जवाब देखो"; return; }
-            qBox.innerHTML = detailedSolHtml(qq, false, qq.ee, window.erUiLangPref === "en" ? "en" : "both");
+            qBox.innerHTML = detailedSolHtml(qq, false, (typeof qEnExp === "function" ? qEnExp(qq) : qq.ee), window.erUiLangPref === "en" ? "en" : "both");
             qBox.hidden = false;
             qsa.textContent = "जवाब छिपाओ";
           });

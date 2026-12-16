@@ -4635,7 +4635,8 @@
         var solBoth = lang === "both" && !!enExp && !sameLangText(q.e, enExp);
         var enParts = enExp ? solPartsOf(enExp) : null;
         var enSteps = enParts ? solStepsOf(enParts.main).filter(function (s) { return s.trim(); }) : [];
-        var hiSteps = steps.filter(function (s) { return String(s || "").trim(); });
+        var hiSteps = (typeof erSolEnOnly === "function" && erSolEnOnly(q)) ? []
+          : steps.filter(function (s) { return String(s || "").trim(); });
         /* Solution bhasha (12 Dec 2026): English medium mein English
            solution pehle, Hindi neeche; Hindi medium mein Hindi pehle,
            English neeche; dono mode mein Hindi / English slash jodi.
@@ -4678,7 +4679,7 @@
           keyPoints += '<li>इसलिए सही उत्तर विकल्प (' + letters[q.a] + ') — “' + esc(optTextLabel(q, q.a, "hi")) + '” ही होगा।</li>';
         }
         var fm = String(q.e || "").match(/[^।;]*=[^।;]*/);
-        if (fm && isCalc && lang !== "en") keyPoints += '<li><b>मुख्य गणना / नियम:</b> ' + esc(fm[0].trim()) + '</li>';
+        if (fm && isCalc && lang !== "en" && hiSteps.length) keyPoints += '<li><b>मुख्य गणना / नियम:</b> ' + esc(fm[0].trim()) + '</li>';
         keyPoints += lang === "en"
           ? '<li><b>Remember:</b> try solving it yourself first.</li>'
           : '<li><b>याद रखें:</b> पहले स्वयं हल करें।</li>';
@@ -4731,8 +4732,8 @@
           var ySteps = (solBoth && enSteps.length)
             ? solPairStepsHtml(yHiSteps, enSteps)
             : yHiSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
-          if (!ySteps && !(lang === "en" && enSteps.length))
-            ySteps = '';
+          if (!ySteps && enSteps.length)
+            ySteps = enSteps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join("");
           /* Solution bhasha: English medium mein English pehle, Hindi
              neeche; Hindi medium mein Hindi pehle, English neeche;
              dono mein Hindi / English slash jodi. */
