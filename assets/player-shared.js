@@ -342,7 +342,7 @@
         return rows.slice(0, 3);
       }
       function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx) {
-        var langOpts = [["both", "Hindi + English"], ["hi", "Hindi"], ["en", "English"]].map(function (o) {
+        var langOpts = [["both", "हिं+En"], ["hi", "हिंदी"], ["en", "English"]].map(function (o) {
           return '<option value="' + o[0] + '"' + (lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join("");
         var fOpts = filterOpts.map(function (o) {
@@ -352,7 +352,17 @@
         var curSec = sectionIndexOf(t, currentIdx || 0);
         var pills = secs.map(function (sec, k) {
           var ER_SEC_EN={"रीज़निंग":"Reasoning","सामान्य जागरूकता":"General Awareness","मात्रात्मक योग्यता":"Quantitative Aptitude","अंग्रेज़ी":"English","गणित":"Maths","सामान्य ज्ञान":"General Knowledge","सामान्य विज्ञान":"General Science","संख्यात्मक योग्यता":"Numerical Ability","अंकगणित":"Arithmetic","विज्ञान":"Science","अंग्रेज़ी/हिंदी":"English/Hindi"};
-          return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0">' + esc(ER_SEC_EN[sec.name] || erSecDisplayName(sec.name)) + '</span>';
+          var full = ER_SEC_EN[sec.name] || erSecDisplayName(sec.name);
+          /* Mobile strip (17 Dec 2026): chaaron section ek line mein
+             poore dikhein, isliye pill par chhota naam, poora naam
+             title/aria mein. Desktop par bhi yahi saaf chhota naam. */
+          var short = full;
+          if (/general awareness|general knowledge/i.test(full)) short = "GK";
+          else if (/quantitative|numerical|arithmetic/i.test(full)) short = "Maths";
+          else if (/reasoning/i.test(full)) short = "Reasoning";
+          else if (/english/i.test(full) && /hindi/i.test(full)) short = "Eng/Hindi";
+          else if (full.length > 13) short = full.split(/[\s/&]+/)[0];
+          return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0" title="' + esc(full) + '" aria-label="' + esc(full) + '">' + esc(short) + '</span>';
         }).join("");
         return '<div class="tb-sections">' +
           '<div><span class="sections-label">SECTIONS</span>' + pills +

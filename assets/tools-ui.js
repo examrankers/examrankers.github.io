@@ -4902,9 +4902,9 @@
             roughSolHtml(r, i, lang === "en" || window.erUiLangPref === "en"));
         }
 
-        var solFilterOpts = [["all", "Filter: All"], ["correct", "Filter: Correct"], ["incorrect", "Filter: Incorrect"], ["unattempted", "Filter: Unattempted"]];
-        if (t.theme === "yct") solFilterOpts.push(["saved", "Filter: Saved"]);
-        if (roughCountOf(r) > 0) solFilterOpts.push(["rough", "Filter: Rough Work (" + roughCountOf(r) + ")"]);
+        var solFilterOpts = [["all", "All"], ["correct", "Correct"], ["incorrect", "Incorrect"], ["unattempted", "Unattempted"]];
+        if (t.theme === "yct") solFilterOpts.push(["saved", "Saved"]);
+        if (roughCountOf(r) > 0) solFilterOpts.push(["rough", "Rough Work (" + roughCountOf(r) + ")"]);
         var summaryRowsHtml = getSections(t).map(function (sec, k) {
           var st = sectionStats(t, r, sec);
           return '<tr><td data-label="S. No." class="num">' + (k + 1) + '</td><td data-label="Section">' + esc(sec.name) + '</td>' +

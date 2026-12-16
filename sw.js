@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v284";
+var CACHE = "examrankers-v285";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -93,7 +93,10 @@ self.addEventListener("fetch", function (e) {
                url.pathname.endsWith(".css");
   if (isPage) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(req).then(function (res) {
+      /* 17 Dec 2026: page/JS/CSS hamesha server se revalidate —
+         HTTP cache (GitHub Pages 10 minute) purana design phone
+         par atkaye nahi. Offline par neeche cache fallback hai. */
+      var net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         putSafe(req.url.split("?")[0], res);
         return res;
       }).catch(function () {

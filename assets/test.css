@@ -1811,3 +1811,105 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .player-page .q-tools>*{width:auto!important}
   html body .player-page .section-pill{word-break:normal!important;overflow-wrap:break-word!important}
 }
+
+/* ===== Mobile bada sudhaar (17 Dec 2026) =====
+   Audit 360px par mili asal dikkat: section naam kate hue
+   ("Gener Awarer"), bhasha select "H.." kata, Filter select
+   strip se bahar, Bookmark Tools se takrata, footer label kate,
+   option shabdon ke beech bade faasle, Result mein score pehli
+   screen par nahi, Instructions footer mein text overlap aur
+   "Question Paper" tab kata. Neeche sab ek saath theek.
+   Desktop bilkul nahi chhua. */
+@media (max-width:760px){
+  /* --- Section strip: chaaron section + bhasha + filter, ek line --- */
+  html body .player-page .tb-sections{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;overflow:hidden!important;padding:6px!important}
+  html body .player-page .tb-sections>div:first-child{display:flex!important;flex:1 1 auto!important;min-width:0!important;gap:4px!important;align-items:center!important}
+  html body .player-page .sections-label{display:none!important}
+  html body .player-page .section-pill{flex:0 1 auto!important;width:auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11.5px!important;font-weight:700!important;line-height:1.2!important;padding:8px 8px!important;border-radius:999px!important;text-align:center!important}
+  html body .player-page .tb-sections-right{display:flex!important;flex:0 0 auto!important;gap:4px!important;align-items:center!important;margin-left:0!important;width:auto!important}
+  html body .player-page .tb-sections-right .view-select{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;font-size:11.5px!important;font-weight:700!important;padding:7px 2px!important;border-radius:10px!important}
+  html body .player-page #player-lang{width:56px!important;max-width:56px!important}
+  html body .player-page #player-filter{width:74px!important;max-width:74px!important}
+  /* --- Tools row: Pause / Mark / Bookmark / Tools, koi takraav nahi --- */
+  html body .player-page .q-tools{display:flex!important;flex-wrap:nowrap!important;gap:5px!important}
+  html body .player-page .q-tools>*{flex:1 1 0!important;width:auto!important;min-width:0!important;box-sizing:border-box!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11.5px!important;padding:8px 2px!important}
+  html body .player-page .q-tools #btn-bookmark{flex:1.3 1 0!important}
+  html body .player-page .q-tools.tools-open{flex-wrap:wrap!important}
+  /* --- Footer: paanchon label poore --- */
+  html body .player-page .player-footer{gap:5px!important;padding:7px 6px calc(7px + env(safe-area-inset-bottom))!important}
+  html body .player-page .player-footer .foot-btn{font-size:10.5px!important;letter-spacing:-.4px!important;padding:11px 1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .player-page .player-footer .foot-prev{flex:.95 1 0!important}
+  html body .player-page .player-footer .foot-next{flex:1.5 1 0!important;font-size:11px!important}
+  html body .player-page .player-footer .pal-toggle{flex:1.35 1 0!important}
+  html body .player-page .player-footer #btn-qpaper{flex:.75 1 0!important}
+  html body .player-page .player-footer .foot-submit{flex:.9 1 0!important}
+  /* --- Sawal/option text: justify ke bade faasle band --- */
+  html body .player-page .q-text,html body .player-page .opt-text,html body .player-page .opt-row{text-align:left!important;word-spacing:normal!important;letter-spacing:normal!important}
+  html body .player-page .opt-row{min-height:50px!important;padding:10px 12px!important}
+  /* --- Palette legend compact do column --- */
+  html body .pal-legend-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 10px!important}
+  html body .pal-legend-row{font-size:12.5px!important;gap:7px!important}
+  html body .pal-sq{width:20px!important;height:20px!important}
+  /* --- Instructions: tab kata nahi, footer overlap nahi, mode 2x2 --- */
+  html body .instr-topbar{gap:4px!important;padding:0 8px!important}
+  html body .instr-tab{font-size:13.5px!important;padding:0 7px!important;white-space:nowrap!important}
+  html body .instr-avatar{width:36px!important;height:36px!important}
+  html body .instr-col{padding:16px 14px 28px!important}
+  html body .instr-title{font-size:21px!important}
+  html body .instr-lang-row{gap:8px!important;margin-top:12px!important}
+  html body .instr-lang-row .instr-lang-select{flex:1 1 180px!important;min-width:0!important}
+  html body .mode-row{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  html body .mode-card{padding:11px 12px!important}
+  html body .mode-card b{font-size:14.5px!important}
+  html body .mode-card span{font-size:12px!important;line-height:1.35!important;display:block}
+  html body .instr-footer{gap:6px 12px!important;padding:9px 12px calc(9px + env(safe-area-inset-bottom))!important}
+  html body .instr-foot-meta{gap:12px!important;font-size:12.5px!important;flex-wrap:wrap!important}
+  html body .instr-foot-meta b{font-size:14px!important}
+  html body .instr-foot-time{order:0!important;flex:0 1 auto!important;margin-left:auto!important;font-size:12.5px!important;gap:6px!important}
+  html body .instr-foot-time b{font-size:16px!important}
+  html body .instr-foot-btns{flex:1 1 100%!important;margin-left:0!important}
+  html body .instr-foot-btns button{flex:1 1 0!important;min-height:48px!important}
+  /* --- Result: Report Card (score) sabse upar, button 2 column --- */
+  html body .view-in:has(.thanks-card){display:flex!important;flex-direction:column!important}
+  html body .view-in:has(.thanks-card)>section:nth-child(2){order:-1!important}
+  html body .thanks-card h1{font-size:24px!important;margin:0 0 4px!important}
+  html body .thanks-card>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:12px!important}
+  html body .thanks-card>div button,html body .thanks-card>div a{min-height:46px!important;font-size:13.5px!important;padding:8px 6px!important;white-space:normal!important}
+  html body .thanks-card>div p{grid-column:1/-1!important;margin:0!important}
+  html body .report-tiles{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+  html body .report-tile{padding:10px 8px!important}
+  html body .report-tile .big{font-size:26px!important}
+}
+@media (max-width:380px){
+  html body .player-page .section-pill{font-size:10.5px!important;padding:8px 6px!important}
+  html body .player-page #player-lang{width:50px!important;max-width:50px!important}
+  html body .player-page #player-filter{width:66px!important;max-width:66px!important}
+  html body .player-page .q-tools>*{font-size:11px!important}
+}
+@media (max-width:760px){
+  /* Strip do pankt: pehli mein chaaron section barabar, doosri
+     mein bhasha + filter poore naam ke saath (kata nahi). */
+  html body .player-page .tb-sections{flex-wrap:wrap!important;row-gap:5px!important}
+  html body .player-page .tb-sections>div:first-child{flex:1 1 100%!important}
+  html body .player-page .section-pill{flex:1 1 0!important;font-size:12px!important;padding:8px 4px!important}
+  html body .player-page .tb-sections-right{flex:1 1 100%!important;justify-content:flex-end!important}
+  html body .player-page #player-lang{width:104px!important;max-width:104px!important}
+  html body .player-page #player-filter{width:132px!important;max-width:132px!important}
+  html body .player-page .tb-sections-right .view-select{font-size:12px!important;padding:6px 6px!important;min-height:34px!important}
+  html body .player-page .player-footer .foot-btn{font-size:10px!important}
+  html body .player-page .player-footer .foot-next{flex:1.65 1 0!important;font-size:10.5px!important}
+  html body .player-page .opt-row{min-height:46px!important}
+}
+@media (max-width:760px){
+  /* er-fit wale purane niyam se upar: strip do pankt, filter dikhe */
+  html body .player-page.er-fit .tb-sections{flex-wrap:wrap!important}
+  html body .player-page.er-fit .tb-sections>div:first-child{flex:1 1 100%!important;width:100%!important}
+  html body .player-page.er-fit .tb-sections-right{flex:1 1 100%!important;width:100%!important;justify-content:flex-end!important}
+  html body .player-page.er-fit .tb-sections-right .view-select{display:block!important;flex:0 0 auto!important}
+  html body .player-page.er-fit #player-lang{width:104px!important;max-width:104px!important;flex-basis:104px!important}
+  html body .player-page.er-fit #player-filter{width:132px!important;max-width:132px!important;flex-basis:132px!important}
+  html body .instr-foot-meta{flex-direction:row!important;flex-wrap:nowrap!important;gap:14px!important;white-space:nowrap!important}
+}
+@media (max-width:760px){
+  html body .player-page[class][class][class] #player-filter{display:block!important}
+}
