@@ -1927,3 +1927,63 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .mode-row{gap:8px!important}
   html body .mode-card{padding:10px!important;min-height:0!important}
 }
+
+/* --- Mobile Result/Submit/Instructions bada sudhaar (17 Dec 01:43 run) ---
+   Pehle: section table ki har pankti 305px (har cell alag line), Result
+   kul 6,020px, Submit modal table 1,447px, Instructions footer par
+   "100 Questions / 200 Marks / Total Time Left" ek dusre par chadha.
+   Ab: har section ek compact card (naam upar, aankde 3-column grid),
+   donut side-by-side, footer do saaf pankt mein bina overlap. */
+@media(max-width:640px){
+  /* Section/summary tables: compact grid cards */
+  html body .resp-table{display:block!important;width:100%!important}
+  html body .resp-table thead{display:none!important}
+  html body .resp-table tbody{display:block!important}
+  html body .resp-table tr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    border:1px solid #e2e8f0!important;border-radius:10px!important;margin:0 0 8px!important;overflow:hidden!important;background:#fff}
+  html body .resp-table td{display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:center!important;gap:1px!important;width:auto!important;padding:6px 8px!important;
+    border:0!important;border-top:1px solid #edf1f6!important;text-align:left!important;
+    font-size:13px!important;font-weight:700!important;color:#141a24!important;word-break:normal!important}
+  html body .resp-table td::before{content:attr(data-label)!important;min-width:0!important;
+    font-size:10px!important;font-weight:700!important;letter-spacing:.02em;color:#7a879c!important;text-transform:uppercase}
+  html body .resp-table td:first-child{grid-column:1/-1!important;border-top:0!important;background:#f4f6fb!important;
+    font-size:14.5px!important;padding:8px 10px!important}
+  html body .resp-table td:first-child::before{display:none!important}
+  html body .resp-table tr.worst-row{border-color:#f3b8b8!important}
+  html body .resp-table tr.worst-row td:first-child{background:#fdf0f0!important}
+  /* Result cards compact */
+  html body .tb-card{padding:14px 12px!important;margin-top:12px!important}
+  html body .tb-card h2,html body .tb-card h3{font-size:17px!important;margin:0 0 10px!important}
+  html body .report-tile{padding:8px 4px!important}
+  html body .report-tile .big{font-size:23px!important}
+  html body .donut-grid{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:10px!important}
+  html body .donut-card{padding:10px 6px!important}
+  html body .donut-card svg{width:92px!important;height:92px!important}
+  html body .er-next-grid{gap:10px!important;margin-top:10px!important}
+  html body .prev-cmp-row{flex-direction:row!important;justify-content:space-between!important;gap:10px!important;font-size:13px!important}
+  html body .prev-cmp-row>span:last-child{text-align:right!important;white-space:nowrap!important}
+  /* Instructions: footer overlap khatm, panels compact */
+  html body .instr-footer{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    gap:4px 10px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+  html body .instr-foot-meta{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    gap:10px!important;font-size:11.5px!important;white-space:nowrap!important;align-items:center!important;min-width:0!important}
+  html body .instr-foot-meta b{font-size:13px!important}
+  html body .instr-foot-time{display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    gap:5px!important;font-size:0!important;white-space:nowrap!important;margin:0!important}
+  html body .instr-foot-time b{font-size:16px!important}
+  html body .instr-foot-btns{grid-column:1/-1!important;display:flex!important;gap:10px!important;margin:0!important}
+  html body .instr-foot-btns button,html body .instr-foot-btns .btn{flex:1 1 0!important;min-height:46px!important}
+  html body .instr-title{font-size:20px!important;line-height:1.25!important}
+  html body .instr-notes,html body .lang-note{font-size:12.5px!important;line-height:1.5!important;padding:10px 12px!important}
+  html body .pal-legend-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 10px!important}
+  html body .marking-grid{gap:8px!important}
+  /* Submit modal table bhi compact, modal poori screen mein */
+  html body .modal-card{max-height:94dvh!important}
+  html body .modal-body{overflow-y:auto!important}
+}
+@media(max-width:640px){
+  html body .instr-foot-meta{gap:7px!important;font-size:10px!important}
+  html body .instr-foot-meta b{font-size:12px!important}
+  html body .instr-foot-time b{font-size:14px!important}
+}
