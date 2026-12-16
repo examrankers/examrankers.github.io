@@ -261,3 +261,41 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
 .er-pyq-subj .tag-free{margin-left:6px}
 .er-pyq-page{max-width:900px;margin:0 auto;padding:12px}
 @media(max-width:480px){.er-pyq-subj-grid,.er-pyq-ch-grid{grid-template-columns:1fr 1fr}}
+
+/* --- Mobile homepage first screen (17 Dec): compact hero, 2-col exam cards --- */
+@media(max-width:640px){
+  html body .tb-home .er-hero{padding:16px 14px 14px!important;gap:10px!important;border-radius:18px!important}
+  html body .tb-home .er-hero .er-free-pill{font-size:11px!important;padding:4px 9px!important;letter-spacing:.02em!important}
+  html body .tb-home .er-hero h1{font-size:24px!important;line-height:1.2!important;margin:8px 0 6px!important}
+  html body .tb-home .er-hero p{font-size:13.5px!important;line-height:1.5!important;margin-bottom:12px!important}
+  html body .tb-home .er-hero-ctas{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin-bottom:10px!important}
+  html body .tb-home .er-hero-ctas>*{flex:1 1 0!important;min-width:0!important;min-height:48px!important;font-size:14.5px!important;padding:8px 6px!important;white-space:normal!important;line-height:1.25!important}
+  html body .tb-home .er-hero-pop{margin-top:2px!important;gap:6px!important;font-size:12.5px!important}
+  html body .tb-home .er-hero-pop button{min-height:38px!important;padding:6px 12px!important;font-size:13px!important}
+  html body .tb-home .er-rank-card{padding:12px 14px!important}
+  html body .tb-home .er-rank-card h3{font-size:13px!important;margin:0 0 2px!important}
+  html body .tb-home .er-rank-big{font-size:27px!important;line-height:1.15!important}
+  html body .tb-home .er-rank-bars,html body .tb-home .er-rank-labels{display:none!important}
+  html body .tb-home .er-rank-foot{font-size:12px!important;margin-top:4px!important}
+  html body .tb-home .er-sec-head{margin:14px 0 8px!important}
+  html body .tb-home .er-sec-head h2{font-size:18px!important;margin:0!important}
+  html body .tb-home .er-cat-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:0!important}
+  html body .tb-home .er-cat-card{padding:11px!important;gap:3px!important;border-radius:14px!important;min-width:0!important}
+  html body .tb-home .er-cat-card h3{font-size:15px!important;margin:2px 0 0!important;line-height:1.25!important}
+  html body .tb-home .er-cat-exams{font-size:11.5px!important;line-height:1.35!important;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html body .tb-home .er-cat-counts{font-size:12px!important;padding-top:5px!important;line-height:1.4!important}
+  html body .tb-home .er-pyq-section{margin-top:16px!important}
+  html body .tb-home .er-pyq-band{padding:14px!important;gap:10px!important}
+  html body .tb-home .er-pyq-band h2{font-size:18px!important;margin:4px 0!important}
+  html body .tb-home .er-pyq-band p{font-size:13px!important;line-height:1.5!important;margin:0 0 8px!important}
+  html body .tb-home .er-pyq-all{min-height:46px!important;font-size:14.5px!important}
+  html body .tb-home .er-pyq-subj-note{font-size:13px!important;line-height:1.45!important;margin:10px 0 8px!important}
+  html body .tb-home .er-pyq-subj-grid{gap:8px!important}
+  html body .tb-home .er-pyq-subj{padding:11px!important;border-radius:13px!important}
+  html body .tb-home .er-pyq-subj b{font-size:15px!important;margin-bottom:3px!important}
+  html body .tb-home .cat-block{margin-top:14px!important;contain-intrinsic-size:auto 340px!important}
+  html body .tb-home .series-card{padding:13px!important}
+  html body .tb-home .series-card h3{font-size:15px!important;line-height:1.3!important}
+  html body .tb-home .series-bullets{font-size:12.5px!important;line-height:1.45!important}
+  html body .tb-home .er-qotd{margin-top:16px!important}
+}
