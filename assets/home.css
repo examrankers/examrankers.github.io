@@ -339,3 +339,25 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
   html body .tb-home .series-body{padding:6px 2px 0!important}
   html body .tb-home .series-cta{margin-top:5px!important}
 }
+
+/* Mobile big update 2026-12-17: tighter series/category/PYQ home blocks */
+@media(max-width:640px){
+  html body .tb-home .er-rank-card{padding:9px 12px!important;border-radius:15px!important}
+  html body .tb-home .er-rank-big{font-size:24px!important;margin:1px 0 4px!important}
+  html body .tb-home .er-rank-foot{gap:6px!important}
+  html body .tb-home .er-rank-foot>*{font-size:11.5px!important;padding:4px 9px!important;min-height:30px!important}
+  html body .tb-home .er-cat-ic{width:32px!important;height:32px!important}
+  html body .tb-home .er-cat-ic svg{width:17px!important;height:17px!important}
+  html body .tb-home .er-pyq-subj{padding:9px 10px!important}
+  html body .tb-home .cat-band{padding:0 0 6px!important;gap:8px!important}
+  html body .tb-home .cat-band-ic{width:28px!important;height:28px!important;flex:0 0 28px!important}
+  html body .tb-home .series-card{padding:9px 11px 10px!important;border-radius:16px!important}
+  html body .tb-home .series-band{padding:2px 8px!important;min-height:0!important}
+  html body .tb-home .series-badge{width:22px!important;height:22px!important}
+  html body .tb-home .series-body{padding-top:4px!important}
+  html body .tb-home .series-counts{font-size:13px!important;margin-top:1px!important}
+  html body .tb-home .series-tabs-line{font-size:11.5px!important;line-height:1.4!important;margin-top:2px!important}
+  html body .tb-home .series-cta{min-height:42px!important;padding:8px 12px!important;font-size:13.5px!important;border-radius:11px!important;margin-top:4px!important}
+  html body .tb-home .hh-more{min-height:43px!important;padding:8px 15px!important;margin-top:8px!important;font-size:13px!important}
+  html body .tb-home .site-foot{padding:14px 10px 6px!important;margin-top:20px!important}
+}

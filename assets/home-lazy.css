@@ -229,3 +229,25 @@
   html body .cat-card .card-foot{padding-top:6px!important}
   html body .cat-card .card-lang{min-height:34px!important}
 }
+
+/* Mobile big update 2026-12-17: My Study two-column centre tiles, compact study cards */
+@media(max-width:640px){
+  html body .er-study-jumps{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;margin:8px 0 0!important;padding-bottom:2px!important}
+  html body .er-study-jumps::-webkit-scrollbar{display:none!important}
+  html body .er-study-jump{flex:0 0 auto!important;min-height:41px!important;padding:8px 13px!important;font-size:13.5px!important}
+  html body .er-study-group{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:18px!important;align-items:start!important}
+  html body .er-study-group>h3{grid-column:1/-1!important;font-size:19px!important;margin:0!important}
+  html body .er-study-group>.tb-card:not(.er-kendra-closed){grid-column:1/-1!important}
+  html body .er-study .tb-card{padding:12px!important;margin-top:0!important;border-radius:16px!important}
+  html body .er-study .tb-card>h2{font-size:17px!important;line-height:1.35!important;margin:0 0 6px!important}
+  html body .er-study .tb-card p{font-size:13.5px!important;line-height:1.5!important}
+  html body .er-study-group>.tb-card.er-kendra-closed{margin-top:0!important;padding:9px!important;min-height:0!important}
+  html body .er-study .tb-card.er-kendra-closed>h2{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;font-size:14px!important;line-height:1.32!important;margin:0!important}
+  html body .er-kendra-closed .er-kendra-pin{position:static!important;order:3!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important;padding:0!important;margin:0!important}
+  html body .er-kendra-closed .er-kendra-toggle{order:2!important;flex:1 1 calc(100% - 48px)!important;width:auto!important;max-width:calc(100% - 48px)!important;min-height:40px!important;padding:7px 8px!important;font-size:13px!important;margin:0!important;white-space:nowrap!important}
+  html body .er-hub-grid{gap:8px!important;margin-top:9px!important}
+  html body .er-hub-tile{padding:10px 11px!important;border-radius:14px!important;min-height:0!important}
+  html body .er-hub-tile b{font-size:14px!important;line-height:1.35!important}
+  html body .er-hub-tile span{font-size:12px!important;line-height:1.4!important}
+  html body .er-study .tb-card button{min-height:41px!important}
+}
