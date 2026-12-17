@@ -3457,3 +3457,37 @@ html body .instr-page:not(#er-nope) .instr-panel{padding:10px!important;margin-t
 html body .instr-page:not(#er-nope) .instr-lang-select{min-height:40px!important;font-size:13.5px!important}
 html body .instr-page:not(#er-nope) .instr-declare,html body .instr-page:not(#er-nope) .declare-bar{padding:8px 10px!important;gap:8px!important}
 }
+/* Mobile BADA sudhaar 18 Dec 0443: Result dock, Series tabs, PYQ chapter,
+   Instructions fold - phone par kasa hua, tap bade, dhaka hissa kam */
+@media (max-width:640px){
+html body .view-in:not(#er-nope) .thanks-card.thanks-card>div[style]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;padding:6px!important;left:8px!important;right:8px!important;width:auto!important;box-sizing:border-box!important;border-radius:16px!important}
+html body .view-in:not(#er-nope) .thanks-card.thanks-card>div[style]>button.cyan-btn,.view-in:not(#er-nope) .thanks-card.thanks-card>div[style]>button.outline-cyan-btn{min-height:36px!important;height:auto!important;padding:5px 3px!important;font-size:12px!important;line-height:1.18!important;white-space:normal!important;width:100%!important;box-sizing:border-box!important}
+html body .view-in:not(#er-nope) .thanks-card>div>*:not(button){grid-column:1/-1!important;font-size:11px!important;line-height:1.3!important;margin:0!important}
+html body .view-in:not(#er-nope) .er-next-grid{gap:7px!important}
+html body .view-in:not(#er-nope) .er-next-card{padding:8px 10px!important}
+html body .tb-home:not(#er-nope) .series-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+html body .tb-home:not(#er-nope) .series-tabs>button{height:36px!important;min-height:36px!important;width:100%!important;padding:5px 8px!important;font-size:12.5px!important;line-height:1.2!important;box-sizing:border-box!important}
+html body .tb-home:not(#er-nope) .series-filter>button{height:36px!important;min-height:36px!important;padding:5px 11px!important;font-size:12.5px!important}
+html body .tb-home:not(#er-nope) .series-stats button.sections-info-btn.sections-info-btn{height:36px!important;min-height:36px!important;padding:5px 9px!important;font-size:12px!important;line-height:1.2!important}
+html body .view-in:not(#er-nope) .er-offs-panel{padding:0 10px!important}
+html body .view-in:not(#er-nope) .er-series-fold-head{min-height:42px!important;padding:6px 0!important;margin:0!important;align-items:center!important}
+html body .tb-home:not(#er-nope) .series-tab-note{font-size:11.5px!important;line-height:1.35!important;margin:4px 0!important}
+html body .view-in:not(#er-nope) .er-pyq-ch-grid{gap:6px!important}
+html body .view-in:not(#er-nope) .er-pyq-ch{padding:7px 9px!important;min-height:0!important;font-size:13.5px!important;line-height:1.28!important}
+html body .view-in:not(#er-nope) .er-pyq-ch small,html body .view-in:not(#er-nope) .er-pyq-ch span{font-size:11.5px!important;line-height:1.3!important}
+html body .view-in:not(#er-nope) .er-pyq-page .btn-ghost{min-height:38px!important}
+html body .er-pyq-page:not(#er-nope) .instr-lang-select{min-height:40px!important;height:40px!important;font-size:13.5px!important}
+html body .tb-home:not(#er-nope) .er-pyq-subj-grid{gap:6px!important}
+html body .tb-home:not(#er-nope) .er-pyq-subj{padding:6px 8px!important;min-height:0!important}
+html body .view-in:not(#er-nope) .er-pyq-ch-grid{align-items:start!important}
+html body .view-in:not(#er-nope) .er-pyq-ch h3,html body .view-in:not(#er-nope) .er-pyq-ch strong,html body .view-in:not(#er-nope) .er-pyq-ch b{font-size:14px!important;line-height:1.25!important;margin:0!important}
+html body .tb-home:not(#er-nope) .er-cat-pill{min-height:36px!important}
+html body .instr-page:not(#er-nope) .instr-lang-row{gap:3px!important}
+html body .instr-page:not(#er-nope) .instr-panel{padding:9px!important;margin-top:6px!important}
+html body .instr-page:not(#er-nope) .mode-card{min-height:58px!important;padding:7px 9px!important}
+html body .instr-page:not(#er-nope) .mode-card p,html body .instr-page:not(#er-nope) .mode-card small{font-size:11.5px!important;line-height:1.3!important;margin:2px 0 0!important}
+html body .instr-page:not(#er-nope) .marking-cell{padding:6px 3px!important}
+html body .instr-page:not(#er-nope) .instr-panel.er-instr-fold{padding:6px 9px!important;align-self:start!important}
+html body .instr-page:not(#er-nope) .er-instr-fold-head{min-height:38px!important;font-size:13px!important;line-height:1.3!important;padding:0!important;margin:0!important;align-items:center!important}
+html body .instr-page:not(#er-nope) .instr-panel.er-instr-fold h2{font-size:13px!important;line-height:1.3!important;margin:0!important}
+}
