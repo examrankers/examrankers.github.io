@@ -2611,3 +2611,33 @@ html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!i
   html body .er-result-toggle{display:block!important;width:100%!important;min-height:52px!important;height:auto!important;margin:8px 0 2px!important;padding:10px 12px!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;text-align:left!important;border-radius:12px!important;white-space:normal!important}
   html body .er-result-closed{display:none!important}
 }
+
+/* Mobile Solutions bada update 17 Dec 2026 (1443 run): palette
+   hal ke neeche 552px dabi thi; ab phone par neeche se khulne
+   wali sheet, footer mein ☰ Questions button. Desktop jaisa tha. */
+.er-sol-pal-btn,.er-sol-scrim{display:none!important}
+@media(max-width:640px){
+  html body .player-page.er-sol-page .palette-rail{
+    position:fixed!important;left:0!important;right:0!important;
+    bottom:0!important;top:auto!important;z-index:80!important;
+    max-height:82dvh!important;overflow-y:auto!important;
+    transform:translateY(106%)!important;
+    transition:transform .28s ease!important;
+    border-radius:20px 20px 0 0!important;
+    box-shadow:0 -18px 44px rgba(8,16,44,.4)!important;
+    padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;
+    margin:0!important}
+  html body .player-page.er-sol-page.er-sol-pal-open .palette-rail{
+    transform:translateY(0)!important}
+  html body .player-page.er-sol-page .er-sol-scrim{
+    display:block!important;position:fixed!important;inset:0!important;
+    z-index:79!important;background:rgba(6,12,34,.5)!important;
+    opacity:0!important;pointer-events:none!important;
+    transition:opacity .28s ease!important}
+  html body .player-page.er-sol-page.er-sol-pal-open .er-sol-scrim{
+    opacity:1!important;pointer-events:auto!important}
+  html body .player-page.er-sol-page .player-footer .er-sol-pal-btn{
+    display:inline-flex!important;flex:1.25 1 0!important}
+  html body .player-page.er-sol-page .player-footer .foot-btn{
+    font-size:11px!important;letter-spacing:-.3px!important}
+}

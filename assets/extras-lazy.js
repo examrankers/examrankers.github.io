@@ -994,3 +994,72 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile Solutions bada update (17 Dec 2026): Solutions page
+   2,762px (360px) tha — sawalon ki palette (section summary +
+   25 number, 552px) hal ke sabse neeche dabi thi, kisi sawal par
+   jaane ke liye poora page scroll karna padta tha. Ab phone par
+   palette neeche se khulne wali sheet hai, footer mein
+   "☰ Questions" button se kahin se bhi khulti hai, number dabane
+   par band hokar wahi sawal khulta hai. Desktop par sab jaisa
+   tha (CSS keval <=640px, button phone par hi dikhta hai). */
+(function () {
+  function refresh() {
+    var page = document.querySelector(".player-page");
+    if (!page || !page.querySelector(".sol-body")) return;
+    var footer = page.querySelector(".player-footer");
+    var rail = page.querySelector(".palette-rail");
+    if (!footer || !rail) return;
+    page.classList.add("er-sol-page");
+    var paper = null;
+    footer.querySelectorAll("button").forEach(function (b) {
+      if (/Question Paper/.test(b.textContent)) paper = b;
+    });
+    if (paper && !paper.dataset.erOrig && window.innerWidth <= 640) {
+      paper.dataset.erOrig = paper.textContent;
+      paper.textContent = "Paper";
+    }
+    if (!footer.querySelector(".er-sol-pal-btn")) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "foot-btn foot-light er-sol-pal-btn";
+      btn.textContent = "☰ Questions";
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var open = page.classList.toggle("er-sol-pal-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      if (paper) footer.insertBefore(btn, paper);
+      else footer.appendChild(btn);
+    }
+    if (!page.querySelector(".er-sol-scrim")) {
+      var scrim = document.createElement("div");
+      scrim.className = "er-sol-scrim";
+      scrim.addEventListener("click", function () {
+        page.classList.remove("er-sol-pal-open");
+      });
+      page.appendChild(scrim);
+    }
+    if (!rail.dataset.erSolBound) {
+      rail.dataset.erSolBound = "1";
+      rail.addEventListener("click", function (e) {
+        if (e.target.closest(".pal-tile, .pal-close"))
+          page.classList.remove("er-sol-pal-open");
+      });
+    }
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
