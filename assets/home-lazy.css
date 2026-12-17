@@ -215,7 +215,6 @@
   html body .cat-card .card-foot{gap:8px!important;align-items:center!important;margin-top:1px!important}
   html body .cat-card .card-lang{font-size:12px!important;min-height:0!important;gap:5px!important}
   html body .cat-card .cat-go{min-height:40px!important;padding:8px 15px!important;font-size:13.5px!important;border-radius:11px!important}
-  html body .er-sf{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 10px!important;padding:6px 10px!important}
   html body .er-sf-acc{border-top:0!important;min-width:0!important}
   html body .er-sf-acc+.er-sf-acc{border-top:0!important}
   html body .er-sf-head{min-height:44px!important;padding:7px 4px!important;gap:6px!important}
@@ -409,7 +408,6 @@
   html body .er-pyq-pagehead .er-pyq-all{min-height:42px!important;padding:8px 14px!important}
   html body .er-pyq-subj-grid{gap:7px!important;margin-top:8px!important}
   html body .er-pyq-subj-grid>*{padding:9px 10px!important;min-height:0!important;border-radius:13px!important}
-  html body .er-sf{padding:4px 8px!important;margin-top:8px!important}
   html body .er-sf-head{min-height:40px!important;padding:7px 4px!important}
   html body .exam-block{margin-top:10px!important}
   html body .exam-block .cat-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
@@ -494,7 +492,6 @@
   html body .er-pyq-subj b{font-size:14px!important}
   html body .er-pyq-subj span{font-size:11px!important}
   /* Filters: two columns instead of six stacked rows */
-  html body .er-sf{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 6px!important;padding:4px 6px!important}
   html body .er-sf-acc{border-top:0!important;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent)!important;min-width:0!important}
   html body .er-sf-head{min-height:40px!important;padding:7px 4px!important;gap:5px!important}
   html body .er-sf-head .er-sf-label{min-width:0!important;font-size:12.5px!important;white-space:nowrap!important}
@@ -748,7 +745,6 @@
   html body #sidebar .side-item svg{width:17px!important;height:17px!important}
   html body #sidebar .side-stats{margin:8px 12px 10px!important;padding:8px 10px!important;font-size:11px!important;line-height:1.45!important;border-radius:12px!important}
   /* --- Filter: ek hi patti, side scroll; khulne par panel poori chaudaai --- */
-  html body .er-sf{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:6px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
   html body .er-sf::-webkit-scrollbar{display:none!important}
   html body .er-sf-acc{flex:0 0 auto!important;border:1px solid var(--line)!important;border-radius:999px!important;min-width:0!important}
   html body .er-sf-acc+.er-sf-acc{border-top:1px solid var(--line)!important}
@@ -806,15 +802,8 @@ html body .tb-home #er-my-study#er-my-study .er-study-jumps{gap:6px!important;ma
 html body .tb-home #er-my-study#er-my-study .er-study-jump{min-height:34px!important;height:34px!important;font-size:12px!important;padding:0 8px!important;border-radius:11px!important}
 html body .tb-home #er-my-study#er-my-study .er-study-group{gap:6px!important;margin-top:8px!important}
 html body .tb-home #er-my-study#er-my-study .er-study-group>h3{font-size:14.5px!important;margin:0!important;line-height:1.3!important}
-html body .tb-home #er-my-study#er-my-study .tb-card{padding:8px 10px!important;border-radius:14px!important}
-html body .tb-home #er-my-study#er-my-study .tb-card h2{font-size:14.5px!important;line-height:1.3!important;margin:0 0 4px!important}
-html body .tb-home #er-my-study#er-my-study .tb-card p{font-size:11.5px!important;line-height:1.4!important}
-html body .tb-home #er-my-study#er-my-study .tb-card label{font-size:11px!important;line-height:1.35!important}
-html body .tb-home #er-my-study#er-my-study .tb-card input[type=number],html body .tb-home #er-my-study#er-my-study .tb-card input[type=text],html body .tb-home #er-my-study#er-my-study .tb-card input[type=date],html body .tb-home #er-my-study#er-my-study .tb-card input[type=time],html body .tb-home #er-my-study#er-my-study .tb-card select{min-height:32px!important;height:32px!important;font-size:12px!important;padding:0 8px!important;border-radius:9px!important}
-html body .tb-home #er-my-study#er-my-study .tb-card button,html body .tb-home #er-my-study#er-my-study .tb-card .btn,html body .tb-home #er-my-study#er-my-study .tb-card .outline-cyan-btn{min-height:32px!important;font-size:12px!important;padding:4px 10px!important;border-radius:10px!important}
 html body .tb-home #er-my-study#er-my-study .er-study-group:not(:has(>.er-kendra-closed))>.tb-card:nth-child(5) label{font-size:11px!important;line-height:1.32!important;padding:5px!important;gap:4px!important;border-radius:10px!important}
 html body .tb-home #er-my-study#er-my-study .er-study-group:not(:has(>.er-kendra-closed))>.tb-card:nth-child(5) input[type=checkbox]{width:16px!important;height:16px!important;flex:0 0 16px!important}
-html body .tb-home #er-my-study#er-my-study .tb-card.er-kendra-closed{padding:6px 5px!important;border-radius:12px!important}
 html body .tb-home #er-my-study#er-my-study .er-kendra-closed h2{font-size:10.5px!important;line-height:1.3!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:41px!important;margin:0 0 3px!important}
 html body .tb-home #er-my-study#er-my-study .er-kendra-toggle{min-height:22px!important;height:22px!important;font-size:10px!important;padding:0 7px!important;border-radius:8px!important}
 html body .tb-home #er-my-study#er-my-study .er-kendra-pin{min-height:22px!important;height:22px!important;width:22px!important;font-size:11px!important;padding:0!important}
@@ -862,7 +851,6 @@ html body .test-row.test-row .start-now{min-height:34px!important;height:34px!im
 html body .test-row.test-row .er-off-dl{min-height:34px!important;height:34px!important;font-size:11.5px!important;padding:4px 8px!important;border-radius:10px!important}
 html body .test-row.test-row .er-fav-btn{flex:0 0 34px!important;width:34px!important;height:34px!important;min-height:34px!important;min-width:34px!important}
 /* My Study kendra tile aur ghane */
-html body .tb-home #er-my-study#er-my-study .tb-card.er-kendra-closed{padding:5px 5px!important}
 html body .tb-home #er-my-study#er-my-study .er-kendra-closed h2{font-size:10px!important;line-height:1.28!important;-webkit-line-clamp:2!important;min-height:26px!important;margin:0 0 2px!important}
 html body .tb-home #er-my-study#er-my-study .er-kendra-toggle{min-height:20px!important;height:20px!important;font-size:9.5px!important}
 html body .tb-home #er-my-study#er-my-study .er-kendra-pin{min-height:20px!important;height:20px!important;width:20px!important}
@@ -950,3 +938,35 @@ html body .tb-home.tb-home .series-tabs-line{white-space:nowrap!important;font-s
 }
 
 @media(max-width:640px){html body .view-in.view-in .thanks-card .outline-cyan-btn{font-size:11.5px!important;padding:5px 3px!important;white-space:normal!important;line-height:1.2!important;min-height:42px!important}}
+
+@media(max-width:640px){
+/* Mobile list journey: series + PYQ + My Study + home, nothing clipped */
+html body .tb-home.tb-home .series-head{padding:9px 11px!important;gap:3px!important}
+html body .tb-home.tb-home .series-head h1,html body .tb-home.tb-home .series-head h2{font-size:18px!important;line-height:1.25!important;margin:0!important}
+html body .tb-home.tb-home .series-head p,html body .tb-home.tb-home .series-head .series-meta{font-size:11px!important;line-height:1.35!important;flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;gap:2px 8px!important}
+html body .tb-home.tb-home .series-head button{min-height:34px!important;height:auto!important;font-size:11.5px!important;padding:4px 8px!important;white-space:normal!important}
+html body .tb-home.tb-home .series-tabs,html body .tb-home.tb-home .series-type-tabs,html body .tb-home.tb-home [class*=type-tabs]{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;overflow:visible!important;padding:0!important}
+html body .tb-home.tb-home .series-tabs>button,html body .tb-home.tb-home .series-type-tabs>button,html body .tb-home.tb-home [class*=type-tabs]>button{min-height:38px!important;height:auto!important;font-size:12px!important;padding:5px 6px!important;white-space:normal!important;line-height:1.25!important}
+html body .tb-home.tb-home .er-offs-panel{padding:9px 11px!important;gap:5px!important;margin:7px 0!important}
+html body .tb-home.tb-home .er-offs-panel p{font-size:11.5px!important;line-height:1.38!important;margin:0!important}
+html body .tb-home.tb-home .er-offs-panel button{min-height:38px!important;height:auto!important;font-size:12px!important;padding:5px 6px!important;line-height:1.25!important}
+html body .test-row.test-row{padding:7px 9px!important;gap:2px!important;margin-bottom:6px!important;border-radius:12px!important}
+html body .test-row.test-row h3{font-size:12.5px!important;line-height:1.28!important;padding-right:34px!important}
+html body .test-row.test-row .test-meta{font-size:10.5px!important;line-height:1.32!important;flex-wrap:wrap!important;white-space:normal!important}
+html body .test-row.test-row .test-lang{top:34px!important;font-size:9.5px!important;padding:0 6px!important}
+html body .test-row.test-row .test-row-actions,html body .test-row.test-row .test-row-actions-main{gap:5px!important;margin-top:2px!important}
+html body .test-row.test-row .start-now,html body .test-row.test-row .er-off-dl{min-height:36px!important;height:36px!important;font-size:12.5px!important}
+html body .tb-home.tb-home .series-tabs-line{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:9.5px!important;line-height:1.32!important;letter-spacing:0!important}
+html body .tb-home.tb-home .er-cat-counts{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10px!important;line-height:1.32!important;letter-spacing:0!important}
+html body .tb-home.tb-home .series-cta{min-height:32px!important;height:32px!important}
+html body .tb-home.tb-home .er-hero-pop button{min-height:32px!important;height:32px!important}
+html body .tb-home #er-my-study#er-my-study #er-examkit-card label:has(>input[type=checkbox]){font-size:11px!important;line-height:1.3!important;padding:5px 6px!important;}
+
+html body .tb-home.tb-home .er-hero{padding:9px 11px!important;gap:4px!important}
+html body .tb-home.tb-home .er-hero h1{font-size:19px!important}
+html body .tb-home.tb-home .er-pyq-band{padding:8px 10px!important}
+html body .tb-home.tb-home .er-qotd,html body .tb-home.tb-home .er-cd{padding:9px 11px!important;gap:5px!important}
+html body .tb-home.tb-home .cat-block{margin-bottom:5px!important}
+html body .tb-home.tb-home .series-head>*{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}
+
+}
