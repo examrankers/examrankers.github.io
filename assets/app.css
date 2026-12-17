@@ -2747,3 +2747,20 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav .er-mnav-btn{min-height:50px!important;font-size:11px!important;padding:3px 2px!important}
   html body .er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav .er-mnav-btn svg{width:20px!important;height:20px!important}
 }
+
+/* Mobile bada sudhaar (17 Dec 2026, 20:58 run): Result screen ke toote
+   Analysis/Solutions/Reattempt button (2-4px chaade the, galti-notebook
+   note unhe daba raha tha) aur agle-Test card ke upar-chadhe Start/Offline
+   button theek. Keval mobile. */
+@media(max-width:640px){
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div{flex-wrap:wrap!important;gap:5px!important;padding:7px!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div>button{flex:1 1 30%!important;min-width:0!important;min-height:42px!important;height:auto!important;font-size:11.5px!important;line-height:1.25!important;padding:5px 4px!important;white-space:normal!important;overflow-wrap:break-word!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div>button:nth-child(4){flex:1 1 30%!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div>.card-sub{flex:1 1 100%!important;order:99!important;margin:0!important;font-size:11px!important;line-height:1.35!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in:has(.thanks-card){padding-bottom:185px!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;overflow:visible!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-card{display:flex!important;flex-direction:column!important;gap:5px!important;width:auto!important;min-width:0!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-card>*{grid-area:auto!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-start,html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-card .er-off-dl{width:100%!important;min-height:42px!important;height:42px!important;margin-top:2px!important;justify-content:center!important}
+  html body .instr-page.instr-page.instr-page.instr-page.instr-page .instr-col{padding-bottom:120px!important}
+}
