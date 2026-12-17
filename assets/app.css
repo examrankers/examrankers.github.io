@@ -1898,3 +1898,31 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .er-pyq-page.er-pyq-page p:has(>[data-pyq-random])>span{font-size:11.5px!important;line-height:1.35!important}
   html body .er-pyq-page.er-pyq-page .er-parts-more,html body .er-papers-more{min-height:46px!important;width:100%!important}
 }
+
+/* Mobile Result + Solutions bada update (17 Dec 2026, 15:43 run):
+   Solutions par section pill aur dono select do pankti (88px) lete
+   the, sawal uske neeche se shuru hota tha; Result ki neeche wali
+   action patti mein "chhoote sawaal phir se" wala button label
+   4 pankti mein tootkar poori patti 65px unchi kar deta tha, aur
+   "agla Test" card 253px lamba tha. Ab phone par Solutions ke
+   chaaron section aur dono select ek hi pankti mein, Result ke
+   button ek pankti mein barabar unchai ke, agla-Test card compact.
+   Desktop jaisa tha. */
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page .tb-sections{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;gap:4px!important;padding:6px!important;align-items:center!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections::-webkit-scrollbar{display:none!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections>div:first-child{flex:0 0 auto!important;width:auto!important;display:flex!important;gap:4px!important}
+  html body .player-page.er-sol-page.er-sol-page .section-pill{flex:0 0 auto!important;min-height:36px!important;padding:7px 8px!important;font-size:11.5px!important;white-space:nowrap!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections-right{flex:0 0 auto!important;width:auto!important;display:flex!important;gap:4px!important}
+  html body .player-page.er-sol-page.er-sol-page .view-select{flex:0 0 76px!important;width:76px!important;min-width:0!important;max-width:76px!important;min-height:36px!important;height:36px!important;font-size:11.5px!important;padding:4px 16px 4px 6px!important}
+  html body .player-page.er-sol-page.er-sol-page .sol-body{font-size:13.5px!important;line-height:1.5!important}
+  html body .player-page.er-sol-page.er-sol-page .key-points li{font-size:13.5px!important;line-height:1.48!important}
+  html body .view-in.view-in.view-in .thanks-card>div{gap:6px!important;flex-wrap:nowrap!important}
+  html body .view-in.view-in.view-in .thanks-card>div>button{flex:1 1 0!important;min-width:0!important;min-height:50px!important;font-size:10.5px!important;letter-spacing:-.2px!important;line-height:1.3!important;padding:5px 1px!important;overflow-wrap:normal!important;word-break:normal!important}
+  html body .view-in.view-in.view-in .thanks-card>div>button:nth-child(4){flex:1.9 1 0!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-grid{gap:8px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-card{padding:9px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-reason{font-size:11.5px!important;line-height:1.35!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-meta{font-size:11.5px!important;line-height:1.42!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-start{min-height:44px!important}
+}
