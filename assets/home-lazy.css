@@ -565,3 +565,56 @@
   html body .er-sf-head{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important}
   html body .er-sf-acc:has(>.er-sf-panel:not([hidden])){grid-column:1/-1!important}
 }
+
+/* Mobile big update 0843: paper/test card overhaul - FREE badge and marks no longer cut, cards shorter everywhere */
+@media(max-width:640px){
+  html body .cat-grid{gap:8px!important}
+  html body .cat-card{padding:9px 10px!important;border-radius:14px!important;min-width:0!important}
+  html body .cat-card-main{gap:4px!important;min-width:0!important;width:100%!important;text-align:left!important}
+  html body .cat-card .card-top{display:flex!important;justify-content:flex-start!important;align-items:center!important;min-height:20px!important;gap:0!important;padding-right:30px!important;margin:0!important}
+  html body .cat-card .card-ic{display:none!important}
+  html body .cat-card .card-tags{display:flex!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:4px!important;margin-right:0!important;min-width:0!important;overflow:visible!important}
+  html body .cat-card .tag-type,html body .cat-card .tag-free{font-size:8.5px!important;padding:2px 6px!important;line-height:1.3!important;white-space:nowrap!important;letter-spacing:.02em!important}
+  html body .cat-card>.er-fav-btn{top:6px!important;right:6px!important;width:28px!important;height:28px!important;min-height:28px!important;min-width:28px!important;padding:5px!important}
+  html body .cat-card h3{font-size:13.5px!important;line-height:1.3!important;margin:0!important;overflow-wrap:anywhere!important}
+  html body .cat-card .card-date{font-size:11px!important;line-height:1.3!important}
+  html body .cat-card .card-meta2{display:flex!important;flex-wrap:wrap!important;gap:2px 7px!important;font-size:11px!important;line-height:1.3!important;white-space:normal!important;overflow:visible!important}
+  html body .cat-card .card-meta2>span,html body .cat-card .card-meta2>.neg{padding:0!important;white-space:nowrap!important}
+  html body .cat-card .test-sections{display:block!important;white-space:normal!important;overflow:visible!important;font-size:10.5px!important;line-height:1.4!important;margin:0!important}
+  html body .cat-card .test-sections>*{font-size:10.5px!important;padding:2px 6px!important}
+  html body .cat-card .card-foot{gap:7px!important;margin-top:0!important;padding-top:5px!important}
+  html body .cat-card .card-lang{font-size:11px!important;padding:3px 7px!important;min-height:26px!important}
+  html body .cat-card .cat-go{min-height:34px!important;height:34px!important;padding:5px 12px!important;font-size:12.5px!important;border-radius:10px!important;white-space:nowrap!important}
+  /* PYQ band + subject cards compact, subject text one/two clean lines */
+  html body .er-pyq-band{padding:12px!important;gap:8px!important}
+  html body .er-pyq-kicker{font-size:10px!important;letter-spacing:.08em!important}
+  html body .er-pyq-band h2{font-size:18px!important;line-height:1.25!important;margin:2px 0!important}
+  html body .er-pyq-band p{font-size:12px!important;line-height:1.4!important;margin:2px 0!important}
+  html body .er-pyq-badges{gap:6px!important;margin-top:5px!important}
+  html body .er-pyq-badges .tag-free,html body .er-pyq-lang{font-size:10.5px!important;padding:3px 9px!important}
+  html body .er-pyq-all{min-height:40px!important;height:40px!important;padding:7px 12px!important;font-size:13.5px!important;border-radius:11px!important}
+  html body .er-pyq-subj-grid{gap:7px!important}
+  html body .er-pyq-subj{padding:8px 9px!important;min-height:0!important;font-size:11px!important;line-height:1.35!important}
+  html body .er-pyq-subj b{font-size:14px!important;line-height:1.25!important;padding-right:44px!important}
+}
+@media(max-width:640px){
+  html body .tb-home .exam-block .cat-card .card-top{justify-content:flex-start!important}
+  html body .tb-home .exam-block .cat-card .card-tags{justify-content:flex-start!important;margin-right:0!important}
+  html body .tb-home .exam-block .cat-card .card-meta2{display:flex!important;flex-wrap:wrap!important;gap:2px 7px!important;height:auto!important;min-height:0!important;overflow:visible!important;white-space:normal!important;font-size:11px!important;align-items:flex-start!important}
+  html body .tb-home .exam-block .cat-card .test-sections{display:block!important;max-width:100%!important;width:auto!important;height:auto!important;min-height:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10.5px!important;line-height:1.4!important;margin:0!important}
+  html body .tb-home .exam-block .cat-card .card-foot{margin-top:1px!important;padding-top:5px!important}
+  html body .tb-home .exam-block .cat-card .cat-go{min-height:34px!important;height:34px!important;padding:5px 12px!important;font-size:12.5px!important;width:auto!important}
+  html body .tb-home .exam-block .cat-card .card-lang{min-height:26px!important;font-size:11px!important}
+}
+@media(max-width:640px){
+  html body .tb-home .exam-block .cat-card .test-sections{display:none!important}
+  html body .tb-home .exam-block .cat-card .tag-type,html body .tb-home .exam-block .cat-card .tag-free{font-size:8px!important;padding:2px 5px!important}
+  html body .tb-home .exam-block .cat-card>.er-fav-btn{width:26px!important;height:26px!important;min-height:26px!important;min-width:26px!important;top:6px!important;right:6px!important}
+  html body .tb-home .exam-block .cat-card .card-top{padding-right:28px!important}
+  html body .tb-home .exam-block .cat-card .card-lang{flex:0 0 30px!important;width:30px!important;justify-content:center!important;overflow:hidden!important;padding:3px!important}
+  html body .tb-home .exam-block .cat-card h3{font-size:13px!important;line-height:1.3!important}
+}
+@media(max-width:640px){
+  html body .tb-home .exam-block .cat-card .card-lang{font-size:0!important;color:transparent!important}
+  html body .tb-home .exam-block .cat-card .card-lang svg{width:16px!important;height:16px!important;color:#0e7490!important;flex:0 0 16px!important}
+}
