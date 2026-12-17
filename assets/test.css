@@ -2665,3 +2665,70 @@ html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!i
   html body .instr-page .instr-foot-btns{flex:0 0 auto!important;width:auto!important;gap:6px!important}
   html body .instr-page .instr-foot-btns button{min-height:44px!important;height:44px!important;min-width:66px!important;padding:6px 8px!important;font-size:13px!important}
 }
+
+/* Mobile BADA update 17 Dec 2026 (2013 run): poora test flow ek saath —
+   upar ki pattiyan patli karke sawal ko ~60px zyada jagah, option sawal ke
+   turant neeche (gap 4px), Instructions mein Language poori chaudi (kata
+   nahi) aur neeche ki do pattiyon ke peeche content nahi chhupta, Result
+   ki action patti bottom-nav ke upar saaf aur page ke aakhir mein jagah,
+   Solutions mein dohra scrollbar nahi. Keval mobile (<=640px). */
+@media(max-width:640px){
+  /* --- Test screen: upar ki jagah sawal ko do --- */
+  html body .player-page .tb-topbar{min-height:40px!important;height:40px!important;padding:3px 8px!important}
+  html body .player-page .tb-sections{padding:4px 6px!important;gap:4px!important}
+  html body .player-page .tb-sections button,
+  html body .player-page .tb-sections select{min-height:30px!important;height:30px!important;padding:3px 10px!important;font-size:12.5px!important}
+  html body .player-page .q-area{padding:6px 8px!important;gap:4px!important}
+  html body .player-page .q-head-row{padding:4px 6px!important;gap:4px 6px!important;margin:0!important}
+  html body .player-page .q-head-row .q-tools button{min-height:30px!important;height:30px!important;padding:2px 4px!important;font-size:12px!important}
+  html body .player-page .er-stem{flex:1 1 auto!important;min-height:0!important;max-height:none!important;padding:2px 2px 4px!important;margin:0!important;overflow-y:auto!important;scrollbar-width:thin!important}
+  html body .player-page .er-stem .q-text{font-size:14.5px!important;line-height:1.48!important;margin:0 0 4px!important}
+  html body .player-page .opt-rows{gap:4px!important;margin:0!important}
+  html body .player-page .opt-row{padding:6px 9px!important;min-height:42px!important;font-size:13.5px!important;line-height:1.38!important}
+  html body .player-page .conf-row{gap:5px!important;margin:0!important}
+  html body .player-page .conf-pill{min-height:30px!important;height:30px!important;padding:2px 4px!important;font-size:12px!important}
+  html body .player-page .player-footer{padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important;gap:5px!important}
+  html body .player-page .player-footer .foot-btn{min-height:44px!important;height:44px!important;padding:4px 2px!important;font-size:11px!important;line-height:1.15!important}
+  /* --- Instructions: Language poori chaudi, content pattiyon ke peeche nahi --- */
+  html body .instr-page .instr-lang-row{flex-wrap:wrap!important;gap:5px!important}
+  html body .instr-page .instr-lang-row label,
+  html body .instr-page .instr-lang-row>span{flex:1 1 100%!important;white-space:normal!important}
+  html body .instr-page .instr-lang-select{flex:1 1 100%!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;font-size:14px!important;padding:6px 32px 6px 10px!important}
+  html body .instr-page{padding-bottom:148px!important}
+  html body .instr-page .er-instr-declare{bottom:56px!important}
+  html body .instr-page .instr-footer{min-height:50px!important}
+  /* --- Result: action patti saaf, aakhri card dhaka nahi --- */
+  html body .view-in:has(.thanks-card){padding-bottom:156px!important}
+  html body .thanks-card>div[style]{bottom:62px!important;padding:6px!important;gap:6px!important}
+  html body .thanks-card>div[style] button{min-height:44px!important;padding:6px 4px!important;font-size:11.5px!important;line-height:1.15!important}
+  /* --- Solutions: ek hi scrollbar --- */
+  html body .player-page.er-sol-page .er-stem{max-height:34dvh!important}
+  html body .player-page.er-sol-page .q-text{overflow:visible!important;max-height:none!important}
+}
+@media(max-width:640px){
+  html body .player-page.player-page.player-page .tb-topbar{min-height:40px!important;height:40px!important;padding:3px 6px!important}
+  html body .player-page.player-page.player-page .tb-topbar button{min-height:34px!important;height:34px!important}
+  html body .player-page.player-page.player-page .tb-sections{padding:4px 6px!important}
+  html body .player-page.player-page.player-page .tb-sections>div{height:30px!important}
+  html body .player-page.player-page.player-page .tb-sections button,
+  html body .player-page.player-page.player-page .tb-sections select{min-height:30px!important;height:30px!important;padding:2px 9px!important;font-size:12.5px!important}
+  html body .player-page.player-page.player-page .q-head-row{gap:4px 5px!important}
+  html body .player-page.player-page.player-page .q-timer{min-height:26px!important;height:26px!important;padding:2px 8px!important}
+  html body .player-page.player-page.player-page .q-tools button{min-height:30px!important;height:30px!important;padding:2px 4px!important;font-size:12px!important}
+  html body .player-page.player-page.player-page .opt-row{padding:5px 26px 5px 8px!important;gap:5px!important;min-height:40px!important}
+  html body .player-page.player-page.player-page .opt-row .radio{width:18px!important;height:18px!important;flex:0 0 18px!important}
+  html body .player-page.player-page.player-page .opt-row .opt-letter{width:14px!important;flex:0 0 14px!important}
+  html body .player-page.player-page.player-page .opt-text{font-size:13.5px!important;line-height:1.36!important}
+  html body .player-page.player-page.player-page .conf-pill{min-height:30px!important;height:30px!important;padding:2px!important;font-size:12px!important}
+  html body .player-page.player-page.player-page .player-footer{padding:5px 7px calc(5px + env(safe-area-inset-bottom))!important}
+  html body .player-page.player-page.player-page .player-footer .foot-btn{min-height:44px!important;height:44px!important}
+}
+@media(max-width:640px){
+  html body .player-page.player-page.player-page .q-area{gap:3px!important}
+  html body .player-page.player-page.player-page .er-stem .q-text{font-size:14px!important;line-height:1.45!important}
+  html body .player-page.player-page.player-page .opt-wrap{margin:0!important}
+  html body .player-page.player-page.player-page .opt-text{font-size:13px!important;line-height:1.34!important}
+  html body .thanks-card.thanks-card>div[style]{display:flex!important}
+  html body .thanks-card.thanks-card>div[style] button{flex:1 1 0!important;min-width:0!important;font-size:11px!important;padding:5px 3px!important}
+  html body .thanks-card.thanks-card>div[style] button:nth-child(4){flex:1.45 1 0!important}
+}
