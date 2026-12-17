@@ -2556,3 +2556,13 @@ html body .player-page.player-page .er-elim,html body .player-page.player-page b
 /* Result action buttons fully readable */
 html body .view-in.view-in .thanks-card .outline-cyan-btn{font-size:11.5px!important;padding:5px 3px!important;white-space:normal!important;line-height:1.2!important;min-height:42px!important}
 }
+@media(max-width:640px){
+/* Mobile Result overhaul: section tables + cards compact, actions stay readable */
+html body .view-in.view-in:has(.thanks-card) .tb-card{padding:8px 10px!important;margin-bottom:7px!important;border-radius:13px!important}
+html body .view-in.view-in:has(.thanks-card) .tb-card h3{font-size:13.5px!important;line-height:1.25!important;margin:0 0 4px!important}
+html body .view-in.view-in:has(.thanks-card) table{font-size:11px!important;line-height:1.3!important}
+html body .view-in.view-in:has(.thanks-card) th,html body .view-in.view-in:has(.thanks-card) td{padding:4px 3px!important}
+html body .view-in.view-in:has(.thanks-card) .tb-card p{font-size:11.5px!important;line-height:1.35!important;margin:2px 0!important}
+html body .view-in.view-in .er-next-grid{gap:6px!important}
+html body .view-in.view-in .er-next-grid>*{padding:7px 9px!important}
+}

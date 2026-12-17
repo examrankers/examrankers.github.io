@@ -1005,3 +1005,39 @@ html body .topbar.topbar .header-search{height:33px!important;min-height:33px!im
 html body .topbar.topbar .header-search input{height:33px!important;min-height:33px!important;font-size:13px!important;padding-top:0!important;padding-bottom:0!important}
 html body .tb-home.tb-home .er-pyq-ch{min-height:52px!important;padding:8px 10px!important}
 }
+@media(max-width:640px){
+/* Mobile long-list overhaul: PYQ cards, series rows, My Study density + render speed */
+html body .tb-home.tb-home .exam-block.exam-block .cat-card{content-visibility:auto!important;contain-intrinsic-size:auto 102px!important;padding:5px 6px!important;gap:1px!important;border-radius:11px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card-main{gap:1px!important;padding:0!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-top{min-height:14px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-ic{display:none!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .tag-type,html body .tb-home.tb-home .exam-block.exam-block .cat-card .tag-free{font-size:7.5px!important;padding:0 4px!important;line-height:1.5!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card h3{font-size:11px!important;line-height:1.22!important;margin:0!important;padding-right:24px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-date{display:none!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-meta2{font-size:9px!important;line-height:1.28!important;gap:0 4px!important;margin:0!important;flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-meta2 svg{width:9px!important;height:9px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .test-sections{font-size:8.5px!important;line-height:1.25!important;margin:0!important;white-space:normal!important;overflow:visible!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-foot{gap:4px!important;margin-top:2px!important;align-items:center!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-lang{flex-basis:18px!important;width:18px!important;height:18px!important;min-height:18px!important;font-size:9px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .cat-go{min-height:30px!important;height:30px!important;padding:0 8px!important;font-size:11.5px!important;border-radius:9px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card>.er-fav-btn{width:28px!important;height:28px!important;min-height:28px!important;top:4px!important;right:4px!important}
+html body .test-row.test-row{content-visibility:auto!important;contain-intrinsic-size:auto 94px!important;padding:6px 8px!important;gap:1px!important;margin-bottom:5px!important}
+html body .test-row.test-row h3{font-size:12px!important;line-height:1.24!important;padding-right:30px!important}
+html body .test-row.test-row h3 .tag-free,html body .test-row.test-row h3 .tag-type{font-size:7.5px!important;padding:0 4px!important}
+html body .test-row.test-row .test-meta{font-size:10px!important;line-height:1.28!important;margin:0!important}
+html body .test-row.test-row .test-lang{top:30px!important;font-size:9px!important;padding:0 5px!important}
+html body .test-row.test-row .test-row-actions,html body .test-row.test-row .test-row-actions-main{margin-top:1px!important;gap:4px!important}
+html body .test-row.test-row .start-now,html body .test-row.test-row .er-off-dl{min-height:34px!important;height:34px!important;font-size:12px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .tb-card{margin-bottom:7px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .tb-card h2,html body .tb-home.tb-home #er-my-study#er-my-study .tb-card h3{font-size:13.5px!important;line-height:1.25!important;margin:0 0 3px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .tb-card p{font-size:11px!important;line-height:1.35!important;margin:2px 0!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .er-hub-grid{gap:5px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .er-hub-tile{padding:6px 7px!important;font-size:11px!important;line-height:1.3!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-examkit-card label:has(>input[type=checkbox]){padding:3px 5px!important;font-size:10px!important}
+}
+@media(max-width:640px){
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-foot{height:30px!important;min-height:30px!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-lang{overflow:hidden!important;line-height:18px!important;text-align:center!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card .cat-go>span{line-height:1.2!important}
+html body .tb-home.tb-home .exam-block.exam-block .cat-card-main>*{margin-top:0!important;margin-bottom:0!important}
+}
