@@ -2460,3 +2460,34 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .resp-table td:first-child{padding:3px 6px 1px!important;font-size:12.5px!important}
   html body .resp-table td{font-size:12.5px!important}
 }
+@media(max-width:640px){
+/* Result / Report Card */
+html body .view-in.view-in .tb-card{padding:10px 11px!important;margin-bottom:8px!important;border-radius:14px!important}
+html body .view-in.view-in .tb-card h2{font-size:16px!important;line-height:1.25!important;margin:0 0 6px!important}
+html body .view-in.view-in .tb-card h3{font-size:14px!important;line-height:1.3!important;margin:0 0 5px!important}
+html body .view-in.view-in .report-tile{padding:6px 3px!important;border-radius:11px!important}
+html body .view-in.view-in .report-tile .big{font-size:19px!important;line-height:1.15!important}
+html body .view-in.view-in .report-tile .lbl{font-size:11px!important;margin-top:1px!important;line-height:1.25!important}
+html body .view-in.view-in .report-tile .sub2{font-size:10px!important;line-height:1.25!important}
+html body .view-in.view-in .thanks-card{padding:9px 11px!important}
+html body .view-in.view-in .thanks-card h2{font-size:19px!important;margin:0 0 2px!important}
+html body .view-in.view-in .thanks-card p{font-size:12px!important;line-height:1.35!important;margin:0!important}
+html body .view-in.view-in .tb-card table{font-size:11.5px!important}
+html body .view-in.view-in .tb-card th,html body .view-in.view-in .tb-card td{padding:4px 5px!important;line-height:1.3!important}
+html body .view-in.view-in .tb-card p{font-size:12px!important;line-height:1.4!important}
+/* Solutions */
+html body .player-page.player-page .q-area{padding:9px 10px!important}
+html body .player-page.player-page .sol-tab{min-height:36px!important;font-size:13px!important;padding:6px 12px!important}
+html body .player-page.player-page .sol-correct-line{font-size:13px!important;line-height:1.4!important;padding:7px 9px!important;margin:6px 0!important}
+html body .player-page.player-page .sol-subhead{font-size:13px!important;margin:8px 0 3px!important}
+html body .player-page.player-page .key-points{font-size:13px!important;line-height:1.5!important}
+html body .player-page.player-page .key-points li{margin-bottom:4px!important}
+html body .player-page.player-page .sol-extra{padding:8px 9px!important;margin-top:8px!important}
+html body .player-page.player-page .helpful-row{padding:6px 0!important;font-size:12.5px!important;gap:6px!important}
+html body .player-page.player-page .helpful-row button{min-height:34px!important;padding:4px 14px!important}
+html body .player-page.player-page .palette-body{padding:8px!important}
+html body .player-page.player-page .count-boxes{font-size:11px!important;gap:5px!important}
+html body .player-page.player-page .sec-prog{font-size:11.5px!important;line-height:1.4!important;padding:5px 7px!important}
+html body .player-page.player-page .pal-grid2{gap:5px!important}
+html body .player-page.player-page .pal-grid2 button{min-height:34px!important;height:34px!important;font-size:12px!important}
+}
