@@ -1077,3 +1077,32 @@ html body .er-pyq-page .er-pyq-ch-grid.er-parts-collapsed>[data-pyq-part].er-par
 }
 @media(min-width:641px){.er-papers-more,.er-parts-more{display:none!important}}
 html body .er-papers-more.er-papers-more[hidden],html body .er-pyq-page.er-pyq-page .er-parts-more.er-parts-more[hidden]{display:none!important}
+
+/* Mobile HOMEPAGE bada update (17 Dec 2026, 17:43 run):
+   home-lazy sabse baad load hota hai, isliye homepage ke
+   bache hue kasav yahan: hero ke beech ke faasle, series
+   card mein dikhai na dene wali section line ki khaali
+   14px jagah, My Study toggle 52 se 44px, Aaj ka Sawal /
+   Countdown ke andar ke faasle. Desktop jaisa tha. */
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home .er-hero-main{gap:2px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-ctas{margin-top:1px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-pop{margin-top:1px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-counts{margin-top:0!important;padding-top:0!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-badges>*{padding:0 6px!important;line-height:1.5!important}
+  html body .tb-home.tb-home.tb-home .series-band{height:8px!important;min-height:0!important}
+  html body .tb-home.tb-home.tb-home .series-badge{width:12px!important;height:12px!important}
+  html body .tb-home.tb-home.tb-home .series-body{gap:0!important}
+  html body .tb-home.tb-home.tb-home .series-counts{font-size:10px!important;line-height:1.3!important}
+  html body .tb-home.tb-home.tb-home .series-card .test-sections{display:none!important}
+  html body .tb-home.tb-home.tb-home .series-tabs-line{font-size:9.5px!important;line-height:1.3!important}
+  html body .tb-home #er-my-study .er-study-toggle{min-height:44px!important;padding:6px 12px!important;font-size:13px!important;margin:6px 0 0!important}
+  html body .tb-home.tb-home.tb-home .er-qotd,html body .tb-home.tb-home.tb-home .er-cd{gap:4px!important}
+  html body .tb-home.tb-home.tb-home .er-qotd-q{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-qotd-foot{margin-top:0!important}
+  html body .tb-home.tb-home.tb-home .er-cd-sub{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-cd-chips{padding-bottom:0!important}
+  html body .tb-home.tb-home.tb-home .er-cd-row{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-cd-foot{margin-top:0!important}
+  html body .tb-home.tb-home.tb-home .site-foot .foot-line{margin-bottom:4px!important}
+}

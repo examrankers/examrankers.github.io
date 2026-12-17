@@ -2444,3 +2444,89 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .sidebar.open.open .side-stats .row{padding:0!important;line-height:1.35!important}
   html body .sidebar.open.open .side-free{margin-top:5px!important;padding-top:5px!important}
 }
+
+/* Mobile HOMEPAGE bada update (17 Dec 2026, 17:43 run):
+   Phone (360px) par homepage 2611px lamba tha — hero 188px,
+   exam card 93px unche, PYQ subject grid 743px se shuru
+   (pehli screen 740 ke neeche, bina scroll subject tap hi
+   nahi hota tha), pehla series card 936px par, har series
+   card 138px, My Study toggle 52px, Aaj ka Sawal 189px,
+   Countdown 271px, footer 94px. Ab poora homepage kasaa
+   hua: hero/exam-card/PYQ band+subject/pills/series card/
+   My Study/Aaj ka Sawal/Countdown/footer sab chhote, koi
+   cheez hati nahi, PYQ subject pehli screen ke andar.
+   Desktop jaisa tha. */
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero{padding:7px 11px!important;margin-top:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero-main{gap:3px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-free-pill{min-height:18px!important;padding:1px 8px!important;font-size:10.5px!important;line-height:1.35!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero h1{font-size:16.5px!important;line-height:1.18!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero p{font-size:11px!important;line-height:1.3!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero-ctas{gap:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero-ctas button{min-height:32px!important;height:32px!important;padding:4px 8px!important;font-size:12.5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero-pop{gap:5px!important;margin-top:0!important;align-items:center!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-hero-pop button{min-height:24px!important;height:24px!important;padding:2px 8px!important;font-size:11px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-sec-head{margin:7px 0 5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-sec-head h2{font-size:15.5px!important;line-height:1.25!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-grid{gap:7px!important;margin-top:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-card{padding:5px 8px!important;gap:0!important;border-radius:13px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-top{min-height:18px!important;height:18px!important;align-items:center!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-ic{width:16px!important;height:16px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-card .tag-free{padding:0 6px!important;font-size:9.5px!important;line-height:1.5!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-card h3{font-size:13.5px!important;line-height:1.18!important;margin:1px 0 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-exams{display:block!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-counts{display:block!important;font-size:10px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .hh-more{min-height:30px!important;height:30px!important;padding:3px 12px!important;font-size:12px!important;margin-top:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-section{margin-top:8px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-band{padding:7px 10px!important;gap:4px!important;border-radius:14px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-band h2{font-size:15px!important;line-height:1.25!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-band p{font-size:10.5px!important;line-height:1.32!important;margin:1px 0 0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-badges{margin-top:2px!important;gap:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-badges>*{font-size:9.5px!important;padding:1px 6px!important;line-height:1.45!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-all{min-height:30px!important;height:30px!important;padding:3px 10px!important;font-size:12px!important;margin-top:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-subj-note{font-size:11px!important;line-height:1.32!important;margin:5px 0 4px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-subj-grid{gap:6px!important;margin-top:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-pyq-subj{min-height:38px!important;padding:4px 7px!important;gap:0!important;border-radius:11px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-pills{margin-top:7px!important;padding:1px 0!important;gap:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cat-pill{min-height:29px!important;height:29px!important;padding:3px 11px!important;font-size:12px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-block{margin-top:7px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-band{gap:7px!important;padding:0 1px!important;align-items:center!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-band-ic{width:22px!important;height:22px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-band-ic svg{width:14px!important;height:14px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-band-text{min-width:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-band-text h2{font-size:15px!important;line-height:1.22!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .cat-band-text p{font-size:10.5px!important;line-height:1.3!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-grid{gap:7px!important;margin-top:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-card{padding:5px 9px 6px!important;gap:2px!important;border-radius:13px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-band{height:8px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-body{gap:1px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-card h3{font-size:13.5px!important;line-height:1.22!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-counts{font-size:10.5px!important;line-height:1.3!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-tabs-line{font-size:9.5px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-cta{min-height:24px!important;height:24px!important;padding:2px 8px!important;font-size:11px!important;margin-top:2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-home-cat-more{min-height:40px!important;height:40px!important;padding:6px 12px!important;font-size:13px!important;margin-top:7px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study{margin-top:8px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study-toggle{min-height:44px!important;height:44px!important;padding:6px 12px!important;font-size:13px!important;margin-top:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd{margin-top:8px!important;padding:8px 11px!important;border-radius:14px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-top{min-height:22px!important;align-items:center!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-title{font-size:14.5px!important;line-height:1.25!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-chip{font-size:10.5px!important;padding:2px 8px!important;line-height:1.4!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-q{font-size:13px!important;line-height:1.4!important;margin:4px 0 6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-opts{gap:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-opt{min-height:36px!important;height:36px!important;padding:4px 9px!important;font-size:12.5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-foot{margin-top:6px!important;gap:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-foot button{min-height:32px!important;height:32px!important;padding:3px 9px!important;font-size:11px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd{margin-top:8px!important;padding:8px 11px!important;border-radius:14px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-title{font-size:14.5px!important;line-height:1.25!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-sub{font-size:11px!important;line-height:1.35!important;margin:3px 0 5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-chips{gap:5px!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-chip{min-height:28px!important;height:28px!important;padding:3px 9px!important;font-size:11px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-row{gap:7px!important;margin-top:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-field label{font-size:10.5px!important;line-height:1.3!important;margin-bottom:2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-field input,html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-field select{height:34px!important;min-height:34px!important;padding:4px 8px!important;font-size:12.5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-foot{margin-top:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-btn{min-height:36px!important;height:36px!important;padding:5px 12px!important;font-size:13px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .site-foot{margin-top:14px!important;padding:10px 4px 4px!important;font-size:11.5px!important;line-height:1.45!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .site-foot .foot-line{margin-bottom:6px!important;gap:8px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .site-foot .foot-mark{width:26px!important;height:26px!important}
+}
