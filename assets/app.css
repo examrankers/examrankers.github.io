@@ -1979,3 +1979,83 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .view-in.view-in.view-in.view-in .resp-table tbody td::before{white-space:nowrap!important;font-size:8px!important;overflow:visible!important}
   html body .view-in.view-in.view-in.view-in .resp-table tbody td{overflow:visible!important}
 }
+/* Mobile homepage bada sudhaar 17 Dec 1613 */
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home .er-hero{padding:12px 14px 11px!important}
+  html body .tb-home.tb-home.tb-home .er-hero h1{font-size:20px!important;line-height:1.2!important;margin:6px 0 4px!important}
+  html body .tb-home.tb-home.tb-home .er-hero p{font-size:12px!important;line-height:1.42!important;margin:0 0 8px!important}
+  html body .tb-home.tb-home.tb-home .er-free-pill{font-size:10.5px!important;padding:2px 8px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-ctas button{min-height:38px!important;padding:7px 10px!important;font-size:13px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-pop{margin-top:8px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-pop button{min-height:27px!important;padding:3px 9px!important;font-size:11.5px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card{padding:9px 11px 8px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card h3{font-size:15px!important;margin:2px 0 0!important}
+  html body .tb-home.tb-home.tb-home .er-cat-counts{padding-top:4px!important;margin-top:4px!important;font-size:11px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band{padding:11px 13px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band h2{font-size:16.5px!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band p{font-size:11.5px!important;line-height:1.42!important;margin:2px 0 6px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-all{min-height:38px!important;padding:7px 13px!important;font-size:12.5px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj{padding:8px 10px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-pill{min-height:37px!important;padding:6px 13px!important}
+  html body .tb-home.tb-home.tb-home .series-card{padding:8px 11px 9px!important}
+  html body .tb-home.tb-home.tb-home .series-tabs-line{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home .test-sections{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home .series-cta{min-height:33px!important;padding:5px 11px!important}
+}
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home .er-hero-main{gap:7px!important}
+  html body .tb-home.tb-home.tb-home .er-hero h1{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-hero p{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-hero-pop{margin-top:0!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card{gap:2px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card h3{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-cat-counts{margin-top:2px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band{gap:7px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band p{margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj{gap:1px!important}
+  html body .tb-home.tb-home.tb-home .series-card{gap:4px!important}
+  html body .tb-home.tb-home.tb-home .series-body{gap:1px!important}
+}
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home .er-hero-main{gap:5px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card{padding:8px 10px 7px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-exams{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home.tb-home.tb-home .er-cat-counts{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10.5px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj{padding:7px 10px!important;white-space:nowrap!important;overflow:hidden!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj *{white-space:nowrap!important}
+  html body .tb-home.tb-home.tb-home .er-cat-grid{gap:9px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj-grid{gap:8px!important}
+}
+@media(max-width:640px){
+  html body .topbar-in{padding:5px 10px 6px!important;row-gap:5px!important}
+  html body .topbar .icon-btn{width:36px!important;height:36px!important;min-height:36px!important}
+  html body .header-search{height:31px!important;min-height:31px!important}
+  html body .header-search input{height:29px!important}
+  html body .tb-home.tb-home.tb-home .er-hero{padding:10px 13px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-main{gap:4px!important}
+  html body .tb-home.tb-home.tb-home .er-hero h1{font-size:19px!important}
+  html body .tb-home.tb-home.tb-home .er-hero p{line-height:1.38!important}
+  html body .tb-home.tb-home.tb-home .er-hero-ctas button{min-height:36px!important}
+  html body .tb-home.tb-home.tb-home .er-hero-pop button{min-height:25px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-ic{width:22px!important;height:22px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card h3{font-size:14.5px!important;line-height:1.22!important}
+  html body .tb-home.tb-home.tb-home .er-cat-counts{padding-top:3px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band{padding:10px 12px!important;gap:6px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band h2{font-size:16px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band p{font-size:11px!important;line-height:1.38!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-all{min-height:36px!important}
+  html body .tb-home.tb-home.tb-home .series-band{height:8px!important}
+  html body .tb-home.tb-home.tb-home .series-cta{min-height:30px!important}
+}
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home .er-hero h1{font-size:17px!important;white-space:nowrap!important}
+  html body .tb-home.tb-home.tb-home .er-hero h1 br{display:none!important}
+  html body .tb-home.tb-home.tb-home .er-hero p{font-size:11.5px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-counts{font-size:10px!important;letter-spacing:-.02em!important}
+  html body .tb-home.tb-home.tb-home .er-cat-card{padding:8px 9px 7px!important}
+  html body .tb-home.tb-home.tb-home .er-sec-head{margin:12px 0 8px!important}
+  html body .tb-home.tb-home.tb-home .er-sec-head h2{font-size:17px!important;line-height:1.3!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-home-cat-more{min-height:36px!important;padding:6px 16px!important;font-size:13px!important;margin-top:9px!important}
+  html body .tb-home.tb-home.tb-home .cat-block{margin-top:14px!important}
+  html body .tb-home.tb-home.tb-home .series-grid{gap:9px!important}
+}
