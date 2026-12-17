@@ -2248,3 +2248,121 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .instr-page.instr-page.instr-page .er-instr-declare .ready-row button{width:auto!important;height:44px!important;min-height:44px!important;padding:7px 12px!important;font-size:13px!important;line-height:1.25!important;white-space:normal!important;text-align:center!important}
   html body .instr-page.instr-page.instr-page .instr-panel.er-instr-fold h2{font-size:12.5px!important;line-height:1.35!important}
 }
+
+/* Mobile RESULT + SOLUTIONS bada update (17 Dec 2026, 17:13 run):
+   Result 1623px lamba tha (report card 290, section table 347,
+   agla-Test card 255, neeche action patti ~110px unchi) aur
+   Solutions 1915px — Save/Report button sawal ke head par
+   chadhe hue the (Question No. chhupa), dusra filter select
+   side-scroll ke peeche chhupa tha, sawal+option ke baad hal
+   ek screen se bhi neeche shuru hota tha. Ab phone par: Result
+   ke saare card compact, section score kasaa hua, action patti
+   patli ek pankti; Solutions mein chaaron section + dono select
+   bina side-scroll ek pankti mein dikhte hain, q-head saaf
+   (Save/Report apni jagah, koi overlap nahi), sawal/option/hal
+   kasaa hua taaki sahi jawab jaldi dikhe. Desktop jaisa tha. */
+@media(max-width:640px){
+  /* ---- Result ---- */
+  html body .view-in.view-in.view-in:has(.thanks-card) .tb-card{padding:11px 12px!important;margin-top:9px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .tb-card h1{font-size:21px!important;line-height:1.25!important;margin:0!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .tb-card h2{font-size:16.5px!important;line-height:1.3!important;margin:0 0 7px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .card-sub{font-size:12px!important;line-height:1.4!important;margin-top:3px!important}
+  html body .view-in.view-in.view-in .thanks-card>div{gap:5px!important;margin-top:9px!important}
+  html body .view-in.view-in.view-in .thanks-card>div>button{min-height:44px!important;height:44px!important;font-size:10px!important;padding:4px 1px!important;line-height:1.25!important}
+  html body .view-in.view-in.view-in .thanks-card>div>button:nth-child(4){flex:1.55 1 0!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .report-tiles{gap:6px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .report-tile{padding:7px 3px!important;border-radius:11px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .report-tile .big{font-size:21px!important;line-height:1.15!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .report-tile small,html body .view-in.view-in.view-in:has(.thanks-card) .report-tile span{font-size:10.5px!important;line-height:1.3!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .bar-rows{gap:6px!important;margin-top:9px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .bar-row{grid-template-columns:78px minmax(0,1fr) 36px!important;gap:8px!important;font-size:13px!important;line-height:1.3!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .bar-row .cnt{font-size:15px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .guess-line{padding:8px 10px!important;margin-top:9px!important;font-size:12px!important;line-height:1.45!important}
+  html body .view-in.view-in.view-in.view-in:has(.thanks-card) .resp-table tbody td{padding:4px 2px!important;font-size:13px!important}
+  html body .view-in.view-in.view-in.view-in:has(.thanks-card) .resp-table tbody td:first-child{padding:5px 9px 1px!important;font-size:13.5px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-result-toggle{min-height:44px!important;height:44px!important;margin-top:9px!important;font-size:13px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next{padding:11px 12px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-card{padding:8px!important;gap:5px!important}
+  html body .view-in.view-in.view-in:has(.thanks-card) .er-next-start{min-height:42px!important;height:42px!important}
+  /* ---- Solutions ---- */
+  html body .player-page.er-sol-page.er-sol-page{height:auto!important;min-height:calc(100dvh - 16px)!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections{overflow-x:visible!important;gap:3px!important;padding:5px!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections>div:first-child{gap:3px!important;flex:1 1 auto!important;min-width:0!important}
+  html body .player-page.er-sol-page.er-sol-page .section-pill{min-height:32px!important;height:32px!important;padding:5px 6px!important;font-size:10.5px!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections-right{gap:3px!important;flex:0 0 auto!important}
+  html body .player-page.er-sol-page.er-sol-page .tb-sections-right .view-select{flex:0 0 57px!important;width:57px!important;min-width:57px!important;max-width:57px!important;min-height:32px!important;height:32px!important;font-size:10.5px!important;padding:3px 13px 3px 5px!important}
+  html body .player-page.er-sol-page.er-sol-page .player-main{display:block!important}
+  html body .player-page.er-sol-page.er-sol-page .q-area{display:block!important;padding:9px 11px 14px!important}
+  html body .player-page.er-sol-page.er-sol-page .q-head-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;padding:0 0 7px!important}
+  html body .player-page.er-sol-page.er-sol-page .q-no{flex:1 1 auto!important;min-width:0!important;font-size:12.5px!important}
+  html body .player-page.er-sol-page.er-sol-page .q-tools{display:flex!important;width:auto!important;flex:0 0 auto!important;gap:5px!important;position:static!important}
+  html body .player-page.er-sol-page.er-sol-page .q-tools .tool-btn{flex:0 0 auto!important;width:auto!important;min-width:58px!important;min-height:34px!important;height:34px!important;padding:5px 10px!important;font-size:11.5px!important;position:static!important}
+  html body .player-page.er-sol-page.er-sol-page .q-text{font-size:14px!important;line-height:1.5!important;margin:8px 0 0!important}
+  html body .player-page.er-sol-page.er-sol-page .q-passage-en,html body .player-page.er-sol-page.er-sol-page .q-en-inline{font-size:13.5px!important;line-height:1.48!important}
+  html body .player-page.er-sol-page.er-sol-page .opt-rows{gap:6px!important;padding-top:9px!important}
+  html body .player-page.er-sol-page.er-sol-page .opt-row{min-height:44px!important;padding:7px 10px!important;font-size:13px!important;line-height:1.38!important}
+  html body .player-page.er-sol-page.er-sol-page .sol-tabs{margin-top:10px!important;min-height:34px!important}
+  html body .player-page.er-sol-page.er-sol-page .sol-body{padding-top:8px!important;font-size:13.5px!important;line-height:1.5!important}
+  html body .player-page.er-sol-page.er-sol-page .sol-correct-line{padding:8px 10px!important;font-size:13px!important;line-height:1.45!important}
+  html body .player-page.er-sol-page.er-sol-page .key-points li{font-size:13px!important;line-height:1.48!important;margin-bottom:6px!important}
+  html body .player-page.er-sol-page.er-sol-page .sol-extra{padding:9px 10px!important;margin-top:9px!important}
+  html body .player-page.er-sol-page.er-sol-page .helpful-row{min-height:42px!important;padding:6px 0!important}
+  html body .player-page.er-sol-page.er-sol-page .player-footer{position:sticky!important;bottom:0!important}
+}
+@media(max-width:640px){
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .thanks-card>div{gap:4px!important;padding:6px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .thanks-card>div>button{flex:1 1 0!important;min-width:0!important;min-height:46px!important;height:46px!important;font-size:9.5px!important;line-height:1.22!important;padding:3px 1px!important;white-space:normal!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .thanks-card>div>button:nth-child(4){flex:2.3 1 0!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .report-tiles{gap:5px!important;margin-top:8px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .report-tile{padding:6px 2px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .report-tile .big{font-size:20px!important;line-height:1.12!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .report-tile .lbl{font-size:11px!important;line-height:1.25!important;margin-top:2px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .report-tile .sub2{font-size:9.5px!important;line-height:1.25!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .bar-rows{gap:4px!important;margin-top:8px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .guess-line{padding:7px 9px!important;margin-top:8px!important;font-size:11.5px!important;line-height:1.4!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .resp-table tbody td{padding:3px 2px!important;font-size:12.5px!important;line-height:1.2!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .resp-table tbody td:first-child{padding:4px 8px 0!important;font-size:13px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .resp-table tbody td::before{font-size:7.5px!important;margin-bottom:0!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .er-next-grid{gap:7px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .er-next-card{padding:8px!important;gap:4px!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .er-next-card h3{font-size:13.5px!important;line-height:1.35!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections-right .view-select{flex:0 0 56px!important;width:56px!important;min-width:56px!important;max-width:56px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .section-pill{padding:5px 5px!important;font-size:10px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row{flex-wrap:nowrap!important;align-items:flex-start!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no{gap:3px!important;font-size:12px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no .meta-pill{font-size:10px!important;padding:2px 6px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-tools .tool-btn{min-width:52px!important;padding:5px 7px!important}
+}
+@media(max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select{flex:0 0 56px!important;width:56px!important;min-width:56px!important;max-width:56px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row .q-tools.q-tools.q-tools{order:0!important;flex:0 0 auto!important;width:auto!important;margin-left:auto!important;overflow:visible!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row .q-no.q-no.q-no{flex:1 1 auto!important;min-width:0!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .er-next-card>*{margin:0!important}
+  html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .er-next-reason,html body .view-in.view-in.view-in.view-in.view-in:has(.thanks-card) .er-next-meta{font-size:11px!important;line-height:1.35!important}
+}
+@media(max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select:first-child{flex:0 0 66px!important;width:66px!important;min-width:66px!important;max-width:66px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select:last-child{flex:0 0 50px!important;width:50px!important;min-width:50px!important;max-width:50px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .section-pill{padding:5px 4px!important;font-size:9.5px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row .q-no.q-no.q-no{display:block!important;line-height:1.9!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no .meta-pill{display:inline-flex!important;margin:1px 2px!important;vertical-align:middle!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .sol-body p{margin:0 0 7px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .key-points{margin:6px 0!important;padding-left:17px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .sol-en-inline{font-size:12.5px!important;line-height:1.45!important}
+}
+@media(max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select{font-size:9.5px!important;padding-right:11px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no.q-no.q-no .meta-pill.meta-pill.meta-pill{display:inline-flex!important}
+}
+@media(min-width:401px) and (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select:first-child{flex:0 0 84px!important;width:84px!important;min-width:84px!important;max-width:84px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select:last-child{flex:0 0 70px!important;width:70px!important;min-width:70px!important;max-width:70px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .section-pill{font-size:10.5px!important;padding:5px 7px!important}
+}
+@media(max-width:400px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select:first-child{flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .tb-sections .tb-sections-right select.view-select.view-select.view-select.view-select.view-select.view-select.view-select.view-select:last-child{flex:0 0 57px!important;width:57px!important;min-width:57px!important;max-width:57px!important}
+}
+@media(max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row.q-head-row .q-no.q-no.q-no.q-no.q-no{display:block!important}
+}
