@@ -1050,3 +1050,17 @@ html body .tb-home.tb-home #er-my-study#er-my-study.er-kendra-collapsed .er-stud
 html body .tb-home.tb-home #er-my-study#er-my-study .er-kendra-more{display:block!important;width:100%!important;min-height:42px!important;margin-top:9px!important;font-size:13.5px!important;font-weight:700!important;border-radius:11px!important}
 }
 @media(min-width:641px){#er-kendra-more{display:none!important}}
+
+/* Mobile series list collapse (17 Dec 2026): series page par
+   36+ test row phone par ~4,000px lete the, page 5,589px lamba
+   tha. Phone par pehle 10 test, baaki ek bade button se
+   (extras-lazy.js button + ginati sambhalta hai). Adhura
+   (resume wala) test hamesha dikhta hai. Desktop par sab. */
+@media(max-width:640px){
+html body .tb-home .series-panel:not(.er-list-open)>.test-row.er-row-hidden:not(.er-row-keep){display:none!important}
+html body .tb-home .series-panel .er-row-divider-hidden{display:none!important}
+html body .tb-home .er-list-more{display:block!important;width:100%!important;min-height:48px!important;margin:2px 0 14px!important;font-size:14.5px!important;font-weight:800!important;border-radius:12px!important}
+}
+@media(min-width:641px){.er-list-more{display:none!important}}
+
+html body .tb-home .er-list-more[hidden]{display:none!important}

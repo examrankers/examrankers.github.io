@@ -444,11 +444,117 @@
     });
     refresh(root);
   }
-  var mo = new MutationObserver(function () { init(); });
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; init(); }, 120);
+  });
   function start() {
     init();
     if (document.body)
       mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
+/* Mobile series list collapse (17 Dec 2026): ek exam ki series
+   page par 36-109 test row phone par hazaron px lete the.
+   Phone par pehle 10 test dikhte hain, baaki "aur test dekho"
+   button se khulte hain; tab/filter badalne par ginati phir
+   se hoti hai, adhura (resume) test hamesha dikhta hai. */
+(function () {
+  var LIMIT = 10;
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function refreshPanel(panel) {
+    var rows = panel.querySelectorAll(":scope > .test-row");
+    var btn = panel.nextElementSibling;
+    if (!btn || !btn.classList.contains("er-list-more")) btn = null;
+    if (getComputedStyle(panel).display === "none") {
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (rows.length <= LIMIT) {
+      panel.classList.add("er-list-open");
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-ghost er-list-more";
+      btn.addEventListener("click", function () {
+        panel.dataset.erOpen =
+          panel.dataset.erOpen === "1" ? "" : "1";
+        refreshPanel(panel);
+        if (panel.dataset.erOpen !== "1")
+          panel.scrollIntoView({ block: "start" });
+      });
+      panel.parentNode.insertBefore(btn, panel.nextSibling);
+    }
+    rows.forEach(function (r) {
+      if (r.querySelector(".resume-info"))
+        r.classList.add("er-row-keep");
+    });
+    /* ginati ke liye ek pal sab kholo, taaki filter se chhupe
+       row aur collapse se chhupe row alag pehchane jaayein */
+    panel.classList.add("er-list-open");
+    var visible = 0, kept = 0, seen = 0;
+    rows.forEach(function (r) {
+      if (getComputedStyle(r).display === "none" &&
+          !r.classList.contains("er-row-keep")) return;
+      visible++;
+      var keep = visible <= LIMIT ||
+        r.classList.contains("er-row-keep");
+      r.classList.toggle("er-row-hidden", !keep);
+      if (keep) kept++;
+    });
+    var open = panel.dataset.erOpen === "1" || visible <= LIMIT;
+    panel.classList.toggle("er-list-open", open);
+    [...panel.children].forEach(function (c) {
+      if (c.classList.contains("test-row")) seen++;
+      if (c.classList.contains("year-divider"))
+        c.classList.toggle("er-row-divider-hidden",
+          !open && seen >= LIMIT);
+    });
+    if (visible <= LIMIT) { btn.hidden = true; return; }
+    btn.hidden = false;
+    var rest = visible - kept;
+    var label = open
+      ? (isEnglish() ? "Show fewer tests ▴"
+                     : "कम टेस्ट दिखाओ ▴")
+      : (isEnglish() ? "Show " + rest + " more tests ▾"
+                     : "और " + rest + " टेस्ट देखो ▾");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function init() {
+    document.querySelectorAll(".series-panel").forEach(refreshPanel);
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; init(); }, 120);
+  });
+  function start() {
+    init();
+    if (document.body) {
+      mo.observe(document.body, { childList: true, subtree: true });
+      document.addEventListener("click", function (e) {
+        if (e.target.closest("#series-page") &&
+            !e.target.closest(".er-list-more"))
+          setTimeout(init, 90);
+      });
+    }
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);
