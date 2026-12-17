@@ -1557,3 +1557,49 @@ document.addEventListener("click", function (e) {
         if (k === "-" || k === "_") { if (typeof qFontStep === "function") qFontStep(-1); return; }
       });
 
+
+/* Hindi toote-shabd safai (17 Dec 2026 mobile run): kuch papers ke
+   Hindi sawal/option mein PDF se aaye zero-width space shabd ko
+   beech se tod dete hain (jaise "नि <ZWSP> ष्कर्ष", "के वल", "कु छ").
+   Data files badle bina, dikhate samay keval player ke sawal/option/
+   hal wale hisse mein ye toote tukde jode jaate hain. Timer, marks,
+   button aur scoring par koi asar nahi. */
+(function () {
+  var JOIN = [
+    [/([\u0900-\u097F])\s*\u200b\s*([\u0900-\u097F])/g, "$1$2"],
+    [/\u200b/g, ""],
+    [/के वल(?=[\s।,;:!?)\]]|$)/g, "केवल"],
+    [/कु छ(?=[\s।,;:!?)\]]|$)/g, "कुछ"]
+  ];
+  function cleanText(s) {
+    var out = s;
+    for (var i = 0; i < JOIN.length; i++) out = out.replace(JOIN[i][0], JOIN[i][1]);
+    return out;
+  }
+  function cleanRoot(root) {
+    if (!root || root.nodeType !== 1) return;
+    var scope = root.classList && root.classList.contains("player-page") ? root
+      : (root.querySelector ? root.querySelector(".player-page") : null);
+    if (!scope && root.closest) scope = root.closest(".player-page");
+    if (!scope) return;
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || p.closest("script,style,.q-timer,.q-head-row,.player-footer,.tb-topbar,.tb-sections")) return NodeFilter.FILTER_REJECT;
+        return /[\u200b]|के वल|कु छ/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) { var v = cleanText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+  }
+  var queued = false;
+  function queue() {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; cleanRoot(document.body); });
+  }
+  try {
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    queue();
+  } catch (e) {}
+})();
