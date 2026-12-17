@@ -2769,3 +2769,13 @@ html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!i
   html body .player-page.player-page.player-page.player-page.player-page .q-tools button{min-height:28px!important;height:28px!important}
   html body .player-page.player-page.player-page.player-page.player-page .q-timer{min-height:22px!important;height:22px!important}
 }
+
+
+/* Mobile bada sudhaar (17 Dec 2026, 20:43 run): lambe Hindi+English
+   sawal ka zyada hissa ek saath, option text aur chauda. Keval mobile. */
+@media(max-width:640px){
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .er-stem .q-text{font-size:13.6px!important;line-height:1.42!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-row{padding:5px 17px 5px 8px!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-text{font-size:13px!important;line-height:1.33!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .section-pill{padding:3px 8px!important}
+}

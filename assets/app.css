@@ -2733,3 +2733,17 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-item svg{width:28px!important;height:28px!important;padding:5px!important;flex:0 0 28px!important}
   html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-stats{padding:6px 11px!important;margin-top:4px!important}
 }
+
+
+/* Mobile bada sudhaar (17 Dec 2026, 20:43 run): header+mnav patle. Keval mobile. */
+
+@media(max-width:640px){
+  html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .topbar-in{padding:3px 8px 4px!important;row-gap:2px!important;column-gap:5px!important}
+  html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .icon-btn,html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .brand,html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .profile-btn{min-height:30px!important;height:30px!important}
+  html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .brand{font-size:17px!important}
+  html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .brand img{width:26px!important;height:26px!important}
+  html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .header-search{height:27px!important;min-height:27px!important}
+  html body .topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar.topbar .header-search input{font-size:12px!important;height:25px!important}
+  html body .er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav .er-mnav-btn{min-height:50px!important;font-size:11px!important;padding:3px 2px!important}
+  html body .er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav.er-mnav .er-mnav-btn svg{width:20px!important;height:20px!important}
+}
