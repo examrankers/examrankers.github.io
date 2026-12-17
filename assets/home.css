@@ -577,3 +577,24 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
   html body .tb-home .er-qotd>.er-qotd-top{margin-top:0!important}
   html body .tb-home .er-qotd-opts{gap:7px!important}
 }
+/* Mobile big overhaul 0813: homepage hero, category, PYQ subjects, series */
+@media(max-width:640px){
+  html body .tb-home .er-hero{padding:12px 13px 10px!important;gap:6px!important}
+  html body .tb-home .er-hero .er-free-pill{font-size:11px!important;padding:3px 9px!important}
+  html body .tb-home .er-hero h1{font-size:22px!important;line-height:1.18!important;margin:5px 0 3px!important}
+  html body .tb-home .er-hero p{font-size:12.5px!important;line-height:1.4!important;margin:0!important}
+  html body .tb-home .er-hero-ctas{margin-top:8px!important;gap:7px!important}
+  html body .tb-home .er-hero-ctas>*{min-height:40px!important;padding:7px 8px!important;font-size:13px!important}
+  html body .tb-home .er-hero-pop{margin-top:6px!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+  html body .tb-home .er-hero-pop::-webkit-scrollbar{display:none!important}
+  html body .tb-home .er-hero-pop button{flex:0 0 auto!important;min-height:31px!important;padding:4px 10px!important;font-size:12px!important}
+  html body .tb-home .er-cat-grid{gap:7px!important}
+  html body .tb-home .er-cat-card{padding:9px!important;min-height:0!important}
+  html body .tb-home .er-pyq-section{padding:11px!important}
+  html body .tb-home .er-pyq-subj-grid{gap:6px!important}
+  html body .tb-home .er-pyq-subj{padding:8px 9px!important;min-height:0!important}
+  html body .tb-home .series-grid{gap:7px!important}
+  html body .tb-home .series-card{padding:9px!important}
+  html body .tb-home .series-card h3{font-size:13.5px!important;line-height:1.3!important;margin:2px 0!important}
+  html body .tb-home .cat-block{margin-top:10px!important}
+}

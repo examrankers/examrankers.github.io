@@ -486,3 +486,82 @@
   html body .exam-block .cat-card-main{gap:3px!important}
   html body .exam-block .cat-card-main>*{margin-top:2px!important}
 }
+/* Mobile big overhaul 0813: PYQ/test cards, 2-col filters, My Study kendra, hero */
+@media(max-width:640px){
+  /* Hero compact */
+  html body .er-hero{padding:14px 14px 12px!important}
+  html body .er-hero .er-free-pill{font-size:11px!important;padding:3px 9px!important}
+  html body .er-hero h1{font-size:25px!important;line-height:1.16!important;margin:7px 0 5px!important}
+  html body .er-hero p{font-size:12.5px!important;line-height:1.42!important;margin:0 0 9px!important}
+  html body .er-hero-ctas{gap:7px!important}
+  html body .er-hero-ctas>button{min-height:40px!important;padding:8px 10px!important;font-size:13px!important}
+  html body .er-hero-search{margin-top:9px!important}
+  html body .er-hero-search input{min-height:38px!important;font-size:13px!important}
+  /* PYQ subject grid compact */
+  html body .er-pyq-subj-grid{gap:6px!important}
+  html body .er-pyq-subj{padding:8px 9px!important;min-height:0!important}
+  html body .er-pyq-subj b{font-size:14px!important}
+  html body .er-pyq-subj span{font-size:11px!important}
+  /* Filters: two columns instead of six stacked rows */
+  html body .er-sf{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 6px!important;padding:4px 6px!important}
+  html body .er-sf-acc{border-top:0!important;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent)!important;min-width:0!important}
+  html body .er-sf-head{min-height:40px!important;padding:7px 4px!important;gap:5px!important}
+  html body .er-sf-head .er-sf-label{min-width:0!important;font-size:12.5px!important;white-space:nowrap!important}
+  html body .er-sf-sel{font-size:11px!important;padding:2px 7px!important;max-width:54%!important}
+  html body .er-sf-panel{padding:2px 2px 9px!important;gap:5px!important}
+  html body .er-sf-chip{min-height:34px!important;padding:5px 9px!important;font-size:12px!important}
+  html body .er-sf-foot{grid-column:1/-1!important;padding:4px 2px 6px!important}
+  /* Paper/test cards: one-line meta + sections, slim foot */
+  html body .exam-block .cat-grid{gap:7px!important}
+  html body .exam-block .cat-card{padding:8px!important;border-radius:13px!important}
+  html body .exam-block .cat-card .card-top{min-height:0!important;margin-bottom:3px!important}
+  html body .exam-block .cat-card .tag-type,html body .exam-block .cat-card .tag-free{font-size:9px!important;padding:2px 6px!important}
+  html body .exam-block .cat-card h3{font-size:13px!important;line-height:1.28!important;margin:0 0 3px!important}
+  html body .exam-block .cat-card .card-meta2{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;overflow:hidden!important;font-size:10.5px!important;line-height:1.3!important;white-space:nowrap!important}
+  html body .exam-block .cat-card .card-meta2 svg{display:none!important}
+  html body .exam-block .cat-card .test-sections{font-size:9.5px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:2px!important}
+  html body .exam-block .cat-card .card-foot{padding-top:5px!important;margin-top:5px!important;gap:6px!important}
+  html body .exam-block .cat-card .card-lang{font-size:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .exam-block .cat-card .cat-go{min-height:34px!important;padding:6px 10px!important;font-size:12px!important}
+  html body .exam-block .cat-card .er-fav-btn{width:26px!important;height:26px!important;min-height:26px!important}
+  /* Series cards on homepage */
+  html body .series-grid{gap:7px!important}
+  html body .series-card{padding:9px!important}
+  html body .series-card h3{font-size:13.5px!important;line-height:1.3!important}
+  /* My Study: kendra tiles slim, cards compact */
+  html body #er-my-study .er-kendra-closed{padding:6px!important;border-radius:11px!important}
+  html body #er-my-study .er-kendra-closed>h2{font-size:10.5px!important;line-height:1.22!important;gap:3px!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-toggle{min-height:27px!important;height:27px!important;font-size:10.5px!important;padding:2px 3px!important;margin-top:3px!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-pin{min-height:27px!important;height:27px!important;width:27px!important;min-width:27px!important;flex-basis:27px!important;margin-top:3px!important;font-size:13px!important}
+  html body #er-my-study .er-study-group{gap:7px!important}
+  html body #er-my-study .tb-card{padding:9px!important}
+  html body #er-my-study .er-hub-grid{gap:6px!important}
+  html body #er-my-study .er-hub-grid>*{padding:8px!important}
+  html body #er-my-study .er-hub-grid h3{font-size:13px!important;line-height:1.3!important}
+  html body #er-my-study .er-hub-grid p{font-size:11.5px!important;line-height:1.35!important}
+}
+@media(max-width:640px){
+  html body .er-sf-head{flex-wrap:nowrap!important;min-height:38px!important}
+  html body .er-sf-head .er-sf-label{font-size:11.5px!important}
+  html body .er-sf-sel{font-size:10.5px!important;max-width:50%!important}
+  html body .exam-block .cat-card-main{gap:2px!important;padding:0!important}
+  html body .exam-block .cat-card .card-meta2{height:15px!important;align-items:center!important}
+  html body .exam-block .cat-card .card-meta2>span{white-space:nowrap!important;padding:0!important}
+  html body .exam-block .cat-card .test-sections{height:14px!important;align-items:center!important}
+  html body .exam-block .cat-card .test-sections>*{padding:0 4px!important}
+  html body .exam-block .cat-card .card-foot{height:36px!important;align-items:center!important}
+}
+@media(max-width:640px){
+  html body .er-pyq-band{padding:13px!important}
+  html body .er-pyq-band h2{font-size:21px!important;line-height:1.2!important;margin:4px 0!important}
+  html body .er-pyq-all{min-height:38px!important;padding:8px 12px!important;font-size:13px!important;margin-top:9px!important}
+  html body .er-pyq-subj{position:relative!important;text-align:left!important}
+  html body .er-pyq-subj b{display:block!important;padding-right:46px!important}
+  html body .er-pyq-subj .tag-free{position:absolute!important;top:7px!important;right:7px!important;font-size:9px!important;padding:2px 7px!important}
+  html body .er-sf-acc{padding:0!important}
+  html body .er-sf-head{padding:5px 4px!important}
+}
+@media(max-width:640px){
+  html body .er-sf-head{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important}
+  html body .er-sf-acc:has(>.er-sf-panel:not([hidden])){grid-column:1/-1!important}
+}
