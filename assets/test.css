@@ -2402,3 +2402,6 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .player-page.er-fit .player-footer button.foot-btn{font-size:11px!important;padding:11px 5px!important}
   html body .player-page.er-fit .section-pill{font-size:11.5px!important;padding:8px 3px!important}
 }
+@media(max-width:640px){
+  html body .player-page .player-footer .foot-btn,html body .player-page.er-fit .player-footer button.foot-btn{font-size:10.5px!important;letter-spacing:-.5px!important;padding:11px 1px!important}
+}
