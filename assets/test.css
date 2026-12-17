@@ -2346,3 +2346,47 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
   html body .player-page:has(.sol-body) .palette-body{gap:5px!important;padding:6px!important}
   html body .player-page:has(.sol-body) .rail-user{padding:4px 6px!important;font-size:13px!important}
 }
+
+/* Mobile bada update 17 Dec 0458: Analysis page compact (360px).
+   half-q ka path 32-40px patti mein daba tha (label flex-basis 64px,
+   lamba Hindi label + text span sikud gaya) — revision card 1349px. */
+@media(max-width:640px){
+  html body .half-q{flex-wrap:wrap!important;align-items:flex-start!important;gap:4px 10px!important;margin:10px 0 0!important;font-size:13px!important;line-height:1.45!important}
+  html body .half-q>*{min-width:0!important}
+  html body .half-q .half-lbl{flex:0 1 auto!important;max-width:100%!important;font-size:13px!important}
+  html body .half-q>span:not(.half-lbl):not(.half-val){flex:1 1 170px!important}
+  html body .half-q .half-val{flex:0 0 auto!important;margin-left:auto!important}
+  html body .half-q button{flex:0 0 auto!important;min-height:42px!important;font-size:13px!important;padding:6px 14px!important}
+  html body .analysis-head{gap:8px!important}
+  html body .analysis-head .ah-main{gap:9px!important;min-width:0!important}
+  html body .analysis-head h1{font-size:18px!important;line-height:1.3!important}
+  html body .analysis-head .attempt-meta{font-size:12.5px!important;line-height:1.4!important;margin:3px 0 0!important}
+  html body .analysis-head .series-head-ic{width:34px!important;height:34px!important;flex:0 0 auto!important}
+  html body .analysis-head .ah-right{gap:10px!important;margin-left:0!important}
+  html body .analysis-head .ah-right button{min-height:42px!important;font-size:13.5px!important;padding:6px 16px!important}
+  html body .overall-flex{gap:8px!important;margin-top:4px!important;justify-content:center!important}
+  html body .gauge-box{width:176px!important}
+  html body .gauge-box svg{max-height:104px!important;width:100%!important}
+  html body .grade-label{font-size:12.5px!important;padding:3px 12px!important}
+  html body .stat-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;width:100%!important}
+  html body .stat-row2{padding:7px 9px!important;font-size:13px!important;border:1px solid #edf1f6!important;border-radius:10px!important;gap:6px!important}
+  html body .stat-row2 b{font-size:15px!important}
+  html body .sectional-table td{font-size:11.5px!important}
+  html body .sectional-table td:last-child{font-size:10.5px!important;line-height:1.25!important}
+  html body .stack-legend{gap:12px!important;margin-top:8px!important;font-size:12.5px!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+  html body .stack-legend+div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin-top:10px!important}
+  html body .stack-legend+div button{min-height:44px!important;width:auto!important;font-size:12.5px!important;padding:6px 8px!important;line-height:1.25!important}
+}
+@media(max-width:640px){
+  html body .analysis-head .ah-right{flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:space-between!important;width:100%!important}
+  html body .analysis-head .rate-wrap{flex:0 1 auto!important;width:auto!important}
+  html body .analysis-head .rate-stars{width:auto!important}
+}
+@media(max-width:640px){
+  html body .analysis-head .rate-stars{gap:0!important}
+  html body .analysis-head .star-btn{flex:0 0 auto!important;width:36px!important;min-width:36px!important;height:40px!important;padding:4px!important}
+  html body .analysis-head .ah-right button.cyan-btn{flex:0 0 auto!important}
+}
+@media(max-width:640px){
+  html body .analysis-head .star-btn svg{width:22px!important;height:22px!important}
+}
