@@ -1063,3 +1063,75 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile Instructions bada update (17 Dec 2026): Instructions
+   page phone par 1,975px (360px) tha — Declaration aur
+   "I am ready to begin" button y=1,513 par, Offline/Pacing/
+   Guess/Palette ke lambe panel ke neeche dabe the; test shuru
+   karne ke liye poora page scroll karna padta tha. Ab phone par
+   Declaration + Ready button Mode/Marking ke turant baad aata
+   hai, aur Offline/Pacing/Guess/Palette band mile hue bade
+   heading-button hain — dabane par khulte hain, phir band.
+   Desktop par sab jaisa tha (CSS keval <=640px). */
+(function () {
+  var FOLDS = [
+    ["pacing", /Pacing|गति योजना/],
+    ["guess", /Guess|अनुमान रणनीति/],
+    ["palette", /Palette/]
+  ];
+  function tag(panel, kind) {
+    if (!panel || panel.dataset.erFold) return;
+    panel.dataset.erFold = kind;
+    panel.classList.add("er-instr-fold");
+    var head = panel.querySelector("h2, h3");
+    if (!head) return;
+    head.classList.add("er-instr-fold-head");
+    head.setAttribute("role", "button");
+    head.setAttribute("tabindex", "0");
+    head.setAttribute("aria-expanded", "false");
+    var arrow = document.createElement("span");
+    arrow.className = "er-instr-fold-arrow";
+    arrow.textContent = "▾";
+    head.appendChild(arrow);
+    function toggle() {
+      if (window.innerWidth > 640) return;
+      var open = panel.classList.toggle("er-instr-open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      arrow.textContent = open ? "▴" : "▾";
+    }
+    head.addEventListener("click", toggle);
+    head.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+  }
+  function refresh() {
+    var page = document.querySelector(".instr-page");
+    if (!page) return;
+    tag(page.querySelector(".er-off-panel"), "offline");
+    page.querySelectorAll(".instr-panel").forEach(function (panel) {
+      if (panel.querySelector(".declare-box")) {
+        panel.classList.add("er-instr-declare");
+        return;
+      }
+      var head = panel.querySelector("h2, h3");
+      if (!head) return;
+      for (var i = 0; i < FOLDS.length; i++) {
+        if (FOLDS[i][1].test(head.textContent)) { tag(panel, FOLDS[i][0]); break; }
+      }
+    });
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

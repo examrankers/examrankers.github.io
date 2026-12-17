@@ -2641,3 +2641,27 @@ html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!i
   html body .player-page.er-sol-page .player-footer .foot-btn{
     font-size:11px!important;letter-spacing:-.3px!important}
 }
+
+/* Mobile Instructions bada update 17 Dec 2026 (1458 run):
+   Declaration + Ready upar, Offline/Pacing/Guess/Palette band
+   heading-button, neeche ki patti ek pankti. Desktop jaisa tha. */
+@media(max-width:640px){
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(2){order:1!important}
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(3){order:2!important}
+  html body .instr-col>div:has(>.er-off-panel)>:nth-child(4){order:3!important}
+  html body .instr-page .er-instr-declare{order:4!important;grid-column:1/-1!important}
+  html body .instr-page [data-er-fold="offline"]{order:5!important}
+  html body .instr-page [data-er-fold="pacing"]{order:6!important}
+  html body .instr-page [data-er-fold="guess"]{order:7!important}
+  html body .instr-page [data-er-fold="palette"]{order:8!important}
+  html body .instr-page .er-instr-fold:not(.er-instr-open)>*:not(h2):not(h3){display:none!important}
+  html body .instr-page .er-instr-fold-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:48px!important;margin:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+  html body .instr-page .er-instr-fold-arrow{flex:0 0 auto!important;font-size:17px!important;font-weight:800!important;color:#4f46e5!important}
+  html body .instr-page .er-instr-declare .ready-row{margin-top:8px!important}
+  html body .instr-page .er-instr-declare .ready-row button{min-height:56px!important;font-size:16px!important}
+  html body .instr-page .instr-footer{flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
+  html body .instr-page .instr-foot-time{display:none!important}
+  html body .instr-page .instr-foot-meta{flex:1 1 auto!important;min-width:0!important;font-size:10.5px!important;letter-spacing:-.3px!important;gap:5px!important;white-space:nowrap!important;overflow:hidden!important}
+  html body .instr-page .instr-foot-btns{flex:0 0 auto!important;width:auto!important;gap:6px!important}
+  html body .instr-page .instr-foot-btns button{min-height:44px!important;height:44px!important;min-width:66px!important;padding:6px 8px!important;font-size:13px!important}
+}
