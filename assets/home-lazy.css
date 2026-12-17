@@ -1041,3 +1041,12 @@ html body .tb-home.tb-home .exam-block.exam-block .cat-card .card-lang{overflow:
 html body .tb-home.tb-home .exam-block.exam-block .cat-card .cat-go>span{line-height:1.2!important}
 html body .tb-home.tb-home .exam-block.exam-block .cat-card-main>*{margin-top:0!important;margin-bottom:0!important}
 }
+@media(max-width:640px){
+/* Mobile bada update 17 Dec 1213: My Study kendra collapse.
+   97 kendra card phone par ~1,900px lete the; shuru mein 12,
+   baaki "sabhi kendra dekho" button se. Khoj/samuh-chip/pin
+   wale kendra hamesha dikhte hain (extras-lazy.js). */
+html body .tb-home.tb-home #er-my-study#er-my-study.er-kendra-collapsed .er-study-group>.er-kendra-closed:nth-child(n+18):not(.er-kendra-keep){display:none!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .er-kendra-more{display:block!important;width:100%!important;min-height:42px!important;margin-top:9px!important;font-size:13.5px!important;font-weight:700!important;border-radius:11px!important}
+}
+@media(min-width:641px){#er-kendra-more{display:none!important}}

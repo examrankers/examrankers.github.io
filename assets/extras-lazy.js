@@ -367,3 +367,90 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile My Study kendra collapse (17 Dec 2026): 97 kendra card
+   phone par ~1,900px lete the, Practice Centre bahut neeche
+   chala jata tha. Phone par shuru mein 12 kendra, baaki ek
+   button se; khoj/samuh-chip/pin par sab match dikhte hain. */
+(function () {
+  var expanded = false;
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function refresh(root) {
+    var input = root.querySelector("[data-er-kendra-search]");
+    var chip = root.querySelector(
+      ".er-kendra-chip[aria-pressed='true']" +
+      ":not([data-er-kendra-group='all'])");
+    var searching = (input && input.value.trim()) || chip;
+    root.classList.toggle("er-kendra-collapsed",
+      !expanded && !searching);
+    var btn = root.querySelector("#er-kendra-more");
+    if (btn) {
+      var n = root.querySelectorAll(".er-kendra-closed").length;
+      btn.textContent = searching
+        ? (isEnglish() ? "Search results are shown above"
+                       : "खोज के परिणाम ऊपर दिख रहे हैं")
+        : expanded
+          ? (isEnglish() ? "Show fewer centres ▴"
+                         : "कम केंद्र दिखाओ ▴")
+          : (isEnglish() ? "Show all " + n + " centres ▾"
+                         : "सभी " + n + " केंद्र देखो ▾");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+  }
+  function init() {
+    var root = document.getElementById("er-my-study");
+    if (!root || root.querySelector("#er-kendra-more")) return;
+    var cards = root.querySelectorAll(".er-kendra-closed");
+    var search = root.querySelector("#er-kendra-search-card");
+    if (!search || cards.length < 20) return;
+    cards.forEach(function (c) {
+      var pin = c.querySelector(".er-kendra-pin[aria-pressed='true']");
+      if (pin) c.classList.add("er-kendra-keep");
+    });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "er-kendra-more";
+    btn.className = "btn btn-ghost er-kendra-more";
+    btn.addEventListener("click", function () {
+      expanded = !expanded;
+      refresh(root);
+      if (!expanded)
+        search.scrollIntoView({ block: "start" });
+    });
+    search.appendChild(btn);
+    root.addEventListener("input", function (e) {
+      if (e.target.matches("[data-er-kendra-search]"))
+        setTimeout(function () { refresh(root); }, 60);
+    });
+    root.addEventListener("click", function (e) {
+      if (e.target.closest(".er-kendra-chip") ||
+          e.target.closest("[data-er-kendra-all='1']")) {
+        if (e.target.closest("[data-er-kendra-all='1']"))
+          expanded = true;
+        setTimeout(function () { refresh(root); }, 80);
+      }
+      var pin = e.target.closest(".er-kendra-pin");
+      if (pin) setTimeout(function () {
+        var card = pin.closest(".er-kendra-closed");
+        if (card) card.classList.toggle("er-kendra-keep",
+          pin.getAttribute("aria-pressed") === "true");
+      }, 80);
+    });
+    refresh(root);
+  }
+  var mo = new MutationObserver(function () { init(); });
+  function start() {
+    init();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
