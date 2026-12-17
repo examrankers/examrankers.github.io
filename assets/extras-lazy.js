@@ -1135,3 +1135,56 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile Series/Test-list bada update (17 Dec 2026): series page
+   phone par 2,363px (360px) tha — pehla Start Now button y=749
+   par tha, kyunki tabs do pankti (82px), filter ke baad Offline
+   panel (164px) poora khula test list se pehle aata tha. Ab
+   phone par Offline panel band heading-button hai (dabane par
+   khulta hai), tabs/filter ek pankti mein side-scroll hote
+   hain, head aur test-row compact hain — pehla test turant
+   dikhta hai. Desktop par sab jaisa tha (CSS keval <=640px). */
+(function () {
+  function tag(panel) {
+    if (!panel || panel.dataset.erSeriesFold) return;
+    panel.dataset.erSeriesFold = "1";
+    panel.classList.add("er-series-fold");
+    var head = panel.querySelector("h2, h3");
+    if (!head) return;
+    head.classList.add("er-series-fold-head");
+    head.setAttribute("role", "button");
+    head.setAttribute("tabindex", "0");
+    head.setAttribute("aria-expanded", "false");
+    var arrow = document.createElement("span");
+    arrow.className = "er-series-fold-arrow";
+    arrow.textContent = "▾";
+    head.appendChild(arrow);
+    function toggle() {
+      if (window.innerWidth > 640) return;
+      var open = panel.classList.toggle("er-series-open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      arrow.textContent = open ? "▴" : "▾";
+    }
+    head.addEventListener("click", toggle);
+    head.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+  }
+  function refresh() {
+    document.querySelectorAll(".er-offs-panel").forEach(tag);
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
