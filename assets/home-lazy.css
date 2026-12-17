@@ -655,3 +655,48 @@
   html body .tb-home .exam-block .cat-card .card-foot{padding-top:4px!important;margin-top:0!important}
   html body .tb-home .exam-block .cat-card .cat-go{min-height:32px!important;height:32px!important}
 }
+
+/* Mobile big update 0928: full test/paper name on cards + PYQ/My Study overhaul.
+   Card titles were clamped to 2 lines: "SSC CGL Tier 1 2024 - 26 Sep Sh..."
+   hid Shift 1/2/3, so papers looked identical. Show 3 lines, compact the
+   rest of the card, subject cards, PYQ band and My Study tools. */
+@media(max-width:640px){
+  /* --- test / paper cards everywhere --- */
+  html body .tb-home .exam-block .cat-card{padding:8px 9px!important;border-radius:14px!important}
+  html body .tb-home .exam-block .cat-card-main{gap:3px!important}
+  html body .tb-home .exam-block .cat-card .card-top{min-height:19px!important;padding-right:27px!important}
+  html body .tb-home .exam-block .cat-card .tag-type,html body .tb-home .exam-block .cat-card .tag-free{font-size:7.5px!important;padding:2px 5px!important;letter-spacing:.01em!important}
+  html body .tb-home .exam-block .cat-card>.er-fav-btn{width:24px!important;height:24px!important;min-height:24px!important;min-width:24px!important;top:5px!important;right:5px!important;padding:4px!important}
+  html body .tb-home .exam-block .cat-card h3{font-size:13px!important;line-height:1.32!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;margin:1px 0 0!important}
+  html body .tb-home .exam-block .cat-card .card-date{font-size:10.5px!important;line-height:1.3!important}
+  html body .tb-home .exam-block .cat-card .card-meta2{font-size:11px!important;line-height:1.35!important;gap:1px 6px!important}
+  html body .tb-home .exam-block .cat-card .card-foot{padding-top:4px!important;margin-top:1px!important;gap:6px!important}
+  html body .tb-home .exam-block .cat-card .card-lang{flex:0 0 28px!important;width:28px!important;min-height:28px!important;height:28px!important;padding:2px!important}
+  html body .tb-home .exam-block .cat-card .cat-go{min-height:32px!important;height:32px!important;font-size:12px!important;padding:4px 10px!important;flex:1 1 auto!important;justify-content:center!important}
+  /* --- PYQ band + subject cards --- */
+  html body .er-pyq-band{padding:12px!important;gap:6px!important}
+  html body .er-pyq-band h2,html body .er-pyq-band .er-pyq-band-title{font-size:21px!important;line-height:1.25!important;margin:0!important}
+  html body .er-pyq-all{min-height:42px!important;height:42px!important;font-size:14.5px!important}
+  html body .er-pyq-subj-grid{gap:7px!important}
+  html body .er-pyq-subj{padding:9px 10px!important;border-radius:13px!important;min-height:0!important}
+  html body .er-pyq-subj b{font-size:14.5px!important;line-height:1.28!important}
+  html body .er-pyq-subj>span{font-size:11.5px!important;line-height:1.35!important}
+  /* --- My Study tools: goal, timer, reminder, exam-day, calculator --- */
+  html body #er-my-study .er-study-group{gap:7px!important;margin-top:11px!important}
+  html body #er-my-study .tb-card{padding:10px!important;border-radius:14px!important}
+  html body #er-my-study .tb-card>h2{font-size:15px!important;margin:0 0 5px!important}
+  html body #er-my-study .tb-card label{font-size:12px!important;line-height:1.35!important}
+  html body #er-my-study .tb-card input[type=text],html body #er-my-study .tb-card input[type=number],html body #er-my-study .tb-card input[type=date],html body #er-my-study .tb-card input[type=time],html body #er-my-study .tb-card select{min-height:38px!important;height:38px!important;padding:5px 9px!important;font-size:13.5px!important;border-radius:10px!important;box-sizing:border-box!important}
+  html body #er-my-study .tb-card .btn,html body #er-my-study .tb-card .outline-cyan-btn{min-height:38px!important;padding:6px 12px!important;font-size:13px!important}
+  html body #er-my-study .er-study-group:not(:has(>.er-kendra-closed))>.tb-card:nth-child(5) label{padding:7px 8px!important;gap:6px!important;font-size:12px!important}
+  html body #er-my-study .er-study-group:not(:has(>.er-kendra-closed))>.tb-card:nth-child(5) input[type=checkbox]{width:18px!important;height:18px!important;flex:0 0 18px!important;margin-top:1px!important}
+  html body #er-my-study #er-kendra-search-card{padding:10px!important}
+  html body #er-my-study #er-kendra-search-card p{font-size:12px!important;line-height:1.4!important;margin:4px 0!important}
+}
+@media(max-width:640px){
+  html body .tb-home .er-pyq-subj{font-size:11.5px!important;line-height:1.35!important;padding:8px 9px!important;text-align:left!important}
+  html body .tb-home .er-pyq-subj b{display:block!important;font-size:14.5px!important;margin:0 34px 1px 0!important}
+  html body .tb-home .er-pyq-subj .tag-free{font-size:8px!important;padding:2px 6px!important}
+  html body .tb-home .er-pyq-band{padding:11px!important}
+  html body .tb-home .er-pyq-band-text{font-size:12.5px!important;line-height:1.4!important}
+}
