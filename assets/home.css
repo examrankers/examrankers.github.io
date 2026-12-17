@@ -528,3 +528,52 @@ main.wrap:has(.tb-home){padding-top:10px;padding-bottom:18px}
   html body .tb-home .er-pyq-band p{font-size:12.5px!important;line-height:1.4!important;margin:2px 0!important}
   html body .tb-home .er-pyq-badges{margin-top:6px!important}
 }
+
+/* Mobile big update 2026-12-17 07:28: category browsing overhaul.
+   Counts were nowrap+overflow-hidden (clipped "Que"), each category showed
+   one tall series card, countdown chips took 3 rows. Now: counts wrap in
+   full, TWO exam cards side by side per category, one-line chip rail. */
+@media(max-width:640px){
+  html body .tb-home .er-cat-card .er-cat-counts{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;gap:1px 7px!important;font-size:12px!important;line-height:1.35!important}
+  html body .tb-home .er-cat-card .er-cat-exams{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
+  html body .tb-home .series-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:6px!important}
+  html body .tb-home .series-grid.hh-cap:not(.hh-open)>.series-card:nth-child(n+2){display:flex!important}
+  html body .tb-home .series-grid.hh-cap:not(.hh-open)>.series-card:nth-child(n+3){display:none!important}
+  html body .tb-home .series-card{min-width:0!important;padding:8px 10px 9px!important}
+  html body .tb-home .series-card h3{font-size:14px!important;line-height:1.28!important;overflow-wrap:anywhere!important}
+  html body .tb-home .series-counts{flex-wrap:wrap!important;gap:1px 6px!important;font-size:12px!important;line-height:1.35!important}
+  html body .tb-home .series-tabs-line{font-size:11px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+  html body .tb-home .series-cta{min-height:40px!important;padding:7px 6px!important;font-size:12.5px!important;white-space:normal!important;line-height:1.25!important}
+  html body .tb-home .cat-block{contain-intrinsic-size:auto 230px!important}
+  html body .tb-home .er-cd-chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;padding-bottom:2px!important}
+  html body .tb-home .er-cd-chips::-webkit-scrollbar{display:none!important}
+  html body .tb-home .er-cd-chip{flex:0 0 auto!important;min-height:34px!important;padding:5px 11px!important}
+  html body .tb-home .er-cd{padding:11px!important}
+  html body .tb-home .er-cd-field input{min-height:40px!important}
+  html body .tb-home .er-cd-btn{min-height:42px!important}
+  html body .tb-home .er-qotd-opt{min-height:40px!important}
+  html body .tb-home .er-qotd-foot button{min-height:40px!important}
+}
+@media(max-width:640px){
+  /* 07:28 follow-up: two-across series cards must not grow taller */
+  html body .tb-home .series-bolt{display:none!important}
+  html body .tb-home .series-band{min-height:22px!important;margin-bottom:2px!important}
+  html body .tb-home .series-body{gap:2px!important;padding-top:2px!important}
+  html body .tb-home .series-divider{display:none!important}
+  html body .tb-home .series-counts{font-size:11.5px!important}
+  html body .tb-home .series-lang{font-size:11px!important}
+  html body .tb-home .series-tabs-line{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .tb-home .er-cat-card{gap:2px!important;padding:9px 10px!important}
+  html body .tb-home .er-cat-card .er-cat-exams{-webkit-line-clamp:1!important}
+  html body .tb-home .er-cat-card .er-cat-counts{padding-top:4px!important}
+}
+@media(max-width:640px){
+  html body .tb-home .series-body>*{margin-top:0!important;margin-bottom:0!important}
+  html body .tb-home .series-cta{margin-top:5px!important}
+  html body .tb-home .er-cd>*{margin-top:6px!important;margin-bottom:0!important}
+  html body .tb-home .er-cd>.er-cd-title{margin-top:0!important}
+  html body .tb-home .er-cd-sub{line-height:1.35!important}
+  html body .tb-home .er-qotd>*{margin-top:7px!important;margin-bottom:0!important}
+  html body .tb-home .er-qotd>.er-qotd-top{margin-top:0!important}
+  html body .tb-home .er-qotd-opts{gap:7px!important}
+}

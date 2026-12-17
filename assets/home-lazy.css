@@ -388,3 +388,17 @@
 @media(max-width:640px){
   html body .er-offs-panel p{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
 }
+
+/* Mobile big update 2026-12-17 07:28: offline panel one-row actions.
+   Panel was 196px tall pushing the first test below the fold; three save
+   buttons now share one row, size-check is a slim strip. */
+@media(max-width:640px){
+  html body .er-offs-panel{grid-template-columns:1fr 1fr 1fr!important;gap:6px!important;padding:8px 10px!important}
+  html body .er-offs-panel h2{font-size:13px!important;line-height:1.3!important}
+  html body .er-offs-panel p{font-size:11.5px!important;line-height:1.35!important}
+  html body .er-offs-panel .er-offs-btn{min-height:42px!important;padding:5px 4px!important;font-size:12px!important;line-height:1.3!important;white-space:normal!important}
+  html body .er-offs-panel .er-os-btn{grid-column:1/-1!important;min-height:30px!important;padding:3px 8px!important;font-size:11.5px!important}
+}
+@media(max-width:640px){
+  html body .er-offs-status:empty,html body .er-offs-panel [data-er-os-info]:empty{display:none!important}
+}
