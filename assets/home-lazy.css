@@ -970,3 +970,38 @@ html body .tb-home.tb-home .cat-block{margin-bottom:5px!important}
 html body .tb-home.tb-home .series-head>*{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}
 
 }
+
+@media(max-width:640px){
+/* Mobile PYQ + series-head + My Study overhaul: nothing off-screen, lists compact */
+html body .tb-home.tb-home .series-head-ic{display:none!important}
+html body .tb-home.tb-home .series-stats{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:3px!important;align-items:center!important;padding-bottom:0!important}
+html body .tb-home.tb-home .series-stats>*{flex:0 1 auto!important;font-size:10.5px!important;line-height:1.3!important;padding:2px 6px!important;white-space:normal!important}
+html body .tb-home.tb-home .series-stats .sections-info-btn{min-height:34px!important;height:auto!important;font-size:11.5px!important;padding:4px 9px!important;white-space:normal!important;line-height:1.25!important}
+html body .tb-home.tb-home .series-stats .series-progress{flex:1 1 118px!important;display:flex!important;align-items:center!important;gap:6px!important}
+html body .tb-home.tb-home .cat-grid,html body .tb-home.tb-home .exam-block .cat-grid{gap:5px!important}
+html body .tb-home.tb-home .cat-card>.er-fav-btn,html body .tb-home.tb-home .exam-block .cat-card>.er-fav-btn{top:5px!important;right:5px!important;width:30px!important;height:30px!important;min-height:30px!important}
+html body .tb-home.tb-home .cat-card .cat-go,html body .tb-home.tb-home .exam-block .cat-card .cat-go{min-height:34px!important;padding:6px 12px!important;font-size:12.5px!important;border-radius:10px!important}
+html body .tb-home.tb-home .er-sf{gap:4px!important;padding:7px!important;border-radius:14px!important}
+html body .tb-home.tb-home .er-sf-head{min-height:38px!important;padding:5px 7px!important;gap:5px!important;border-radius:10px!important}
+html body .tb-home.tb-home .er-sf-head .er-sf-label{min-width:0!important;font-size:12px!important}
+html body .tb-home.tb-home .er-sf-sel{font-size:11px!important;padding:2px 8px!important;max-width:62%!important}
+html body .tb-home.tb-home .er-sf-chip{min-height:36px!important;padding:5px 10px!important;font-size:12px!important}
+html body .tb-home.tb-home .er-sf-panel{gap:5px!important;padding:2px 6px 9px!important}
+html body .tb-home.tb-home .er-pyq-subj-grid,html body .tb-home.tb-home .er-pyq-ch-grid{gap:6px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .tb-card:not(.er-kendra-closed){padding:9px 10px!important;border-radius:13px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-examkit-card label:has(>input[type=checkbox]){font-size:10.5px!important;line-height:1.28!important;padding:4px 6px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-examkit-card input:not([type=checkbox]){min-height:32px!important;height:32px!important;font-size:12px!important;padding:3px 7px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-examkit-card button{min-height:34px!important;font-size:11.5px!important;padding:4px 10px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-goal-card input{min-height:36px!important;padding:5px 9px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-goal-card .btn{min-height:38px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-custom-card p:has(>button) button{min-height:38px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study #er-kendra-search-card input{min-height:36px!important}
+html body .tb-home.tb-home #er-my-study#er-my-study .er-hub-tile{padding:7px 8px!important}
+}
+@media(max-width:640px){
+html body .topbar.topbar .topbar-in{padding:4px 8px 5px!important;row-gap:4px!important;gap:5px!important}
+html body .topbar.topbar .icon-btn,html body .topbar.topbar .brand,html body .topbar.topbar .profile-btn{min-height:36px!important;height:36px!important}
+html body .topbar.topbar .header-search{height:33px!important;min-height:33px!important;border-radius:11px!important}
+html body .topbar.topbar .header-search input{height:33px!important;min-height:33px!important;font-size:13px!important;padding-top:0!important;padding-bottom:0!important}
+html body .tb-home.tb-home .er-pyq-ch{min-height:52px!important;padding:8px 10px!important}
+}
