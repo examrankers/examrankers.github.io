@@ -2881,3 +2881,15 @@ html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!i
 @media(max-width:640px){
   html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page:not([data-qfont="0"]):not([data-qfont="2"]) .er-stem .q-text{font-size:13.5px!important;line-height:1.38!important}
 }
+
+
+
+
+
+
+/* Mobile bada sudhaar 17 Dec 23:58: lambe sawal ki panktiyaan paas, keval <=640px */
+@media(max-width:640px){
+  html body .er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem.er-stem p{line-height:1.31!important}
+  html body .opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row.opt-row .opt-text{line-height:1.28!important}
+  html body .q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row.q-head-row{padding:1px 5px!important;margin-bottom:3px!important;gap:3px!important}
+}
