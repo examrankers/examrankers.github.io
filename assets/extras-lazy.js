@@ -896,3 +896,101 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile Result bada update (17 Dec 2026): Result page 2,295px
+   (360px) tha — neeche chipki action patti mein 8 button 2 pankti
+   (112px) mein saamagri dhakte the, aur neeche "Section-wise
+   Time" (360px) + "Performance Overview" (249px, Report Card ki
+   dohraai) lambe card the. Ab phone par mukhya button
+   (Analysis/Solutions/Reattempt/chaute sawaal) ek hi pankti mein,
+   Print/Download/Share/Test List "aur vikalp" button ke peeche;
+   dono lambe card bade 52px button se band milein, dabane par
+   khulein. Desktop par sab jaisa tha (CSS keval <=640px). */
+(function () {
+  var SECONDARY = ["btn-print-result", "btn-result-card",
+    "btn-result-share", "btn-to-home"];
+  var CARDS = /^(सेक्शन-वार समय|Section-wise Time|Performance Overview)$/;
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function refresh() {
+    var thanks = document.querySelector(".thanks-card");
+    if (!thanks) return;
+    var bar = thanks.querySelector(":scope > div");
+    if (bar) {
+      var firstSecondary = null;
+      SECONDARY.forEach(function (id) {
+        var el = bar.querySelector("#" + id);
+        if (el) {
+          if (!el.classList.contains("er-result-secondary"))
+            el.classList.add("er-result-secondary");
+          if (!firstSecondary) firstSecondary = el;
+        }
+      });
+      var toggle = bar.querySelector(".er-result-more");
+      if (!toggle) {
+        toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "outline-cyan-btn er-result-more";
+        toggle.addEventListener("click", function () {
+          bar.classList.toggle("er-actions-open");
+          refresh();
+        });
+        if (firstSecondary) bar.insertBefore(toggle, firstSecondary);
+        else bar.appendChild(toggle);
+      } else if (firstSecondary &&
+                 toggle.nextElementSibling !== firstSecondary &&
+                 !bar.classList.contains("er-actions-open")) {
+        bar.insertBefore(toggle, firstSecondary);
+      }
+      var open = bar.classList.contains("er-actions-open");
+      var label = isEnglish()
+        ? (open ? "Fewer options ▴" : "More options ▾")
+        : (open ? "कम विकल्प ▴" : "और विकल्प ▾");
+      if (toggle.textContent !== label) toggle.textContent = label;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    var view = thanks.closest(".view-in") || document;
+    view.querySelectorAll("section.tb-card").forEach(function (card) {
+      var head = card.querySelector("h2, h3");
+      if (!head || !CARDS.test(head.textContent.trim())) return;
+      var btn = card.previousElementSibling;
+      if (!btn || !btn.classList.contains("er-result-toggle")) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-ghost er-result-toggle";
+        btn.addEventListener("click", function () {
+          card.dataset.erResultOpen =
+            card.dataset.erResultOpen === "1" ? "" : "1";
+          refresh();
+        });
+        card.parentNode.insertBefore(btn, card);
+      }
+      var cardOpen = card.dataset.erResultOpen === "1";
+      var closed = !cardOpen;
+      if (card.classList.contains("er-result-closed") !== closed)
+        card.classList.toggle("er-result-closed", closed);
+      var text = head.textContent.trim() + (cardOpen ? " ▴" : " ▾");
+      if (btn.textContent !== text) btn.textContent = text;
+      btn.setAttribute("aria-expanded", cardOpen ? "true" : "false");
+    });
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

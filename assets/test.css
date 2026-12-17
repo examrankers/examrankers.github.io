@@ -2594,3 +2594,20 @@ html body .resp-table td:first-child{grid-column:1/-1!important;padding:6px 9px!
 html body .view-in.view-in .thanks-card.thanks-card>div{gap:6px!important;padding:6px!important}
 html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!important;height:auto!important;font-size:11px!important;line-height:1.2!important;padding:5px 4px!important;border-radius:10px!important;white-space:normal!important;overflow:visible!important}
 }
+
+/* Mobile Result bada update 17 Dec 2026 (1428 run): chipki action
+   patti 8 button/2 pankti/112px se ek pankti; Print/Download/
+   Share/Test List "aur vikalp" ke peeche. Section-wise Time aur
+   Performance Overview card bade button se band. Desktop par
+   toggle chhupa, sab khula jaisa tha. */
+.er-result-toggle,.er-result-more{display:none!important}
+@media(max-width:640px){
+  html body .thanks-card>div{grid-template-columns:repeat(5,1fr)!important}
+  html body .thanks-card>div button,html body .thanks-card>div a{min-height:48px!important;height:48px!important;font-size:10.5px!important}
+  html body .thanks-card>div:not(.er-actions-open) .er-result-secondary{display:none!important}
+  html body .thanks-card>div .er-result-more{display:block!important;background:#eef2ff!important;color:#3730a3!important;border:1.5px solid #c7d2fe!important;font-weight:800!important}
+  html body .view-in:has(.thanks-card){padding-bottom:88px!important}
+  html body .view-in:has(.thanks-card .er-actions-open){padding-bottom:140px!important}
+  html body .er-result-toggle{display:block!important;width:100%!important;min-height:52px!important;height:auto!important;margin:8px 0 2px!important;padding:10px 12px!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;text-align:left!important;border-radius:12px!important;white-space:normal!important}
+  html body .er-result-closed{display:none!important}
+}
