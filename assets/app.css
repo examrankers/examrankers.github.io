@@ -2530,3 +2530,71 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .site-foot .foot-line{margin-bottom:6px!important;gap:8px!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .site-foot .foot-mark{width:26px!important;height:26px!important}
 }
+
+/* Mobile Solutions poora sudhaar (17 Dec 2026): ek sawal 2113px, sahi jawab
+   pehli screen ke neeche tha. Header ek line, lamba sawal card ke andar
+   scroll, option/hal kasaa hua — koi samagri hati nahi. */
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-area{padding:8px 10px 12px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-head-row{gap:4px!important;padding:0 0 6px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-no{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;line-height:1.3!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-no .meta-pill{padding:2px 7px!important;font-size:10px!important;line-height:1.35!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-tools{gap:4px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-tools .tool-btn{min-width:52px!important;min-height:32px!important;height:32px!important;padding:4px 8px!important;font-size:11px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-text{font-size:13.5px!important;line-height:1.42!important;margin:0 0 6px!important;max-height:122px!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-right:2px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-passage-en{font-size:12.5px!important;line-height:1.42!important;margin:0 0 8px!important;max-height:98px!important;overflow-y:auto!important;overscroll-behavior:contain!important;opacity:.94!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .opt-rows{gap:6px!important;margin-top:6px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .opt-row{padding:7px 9px!important;min-height:44px!important;gap:7px!important;align-items:flex-start!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .opt-text{font-size:12.5px!important;line-height:1.38!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .opt-row .radio{width:18px!important;height:18px!important;flex:0 0 18px!important;margin-top:1px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-tabs{margin-top:10px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-tab{min-height:32px!important;height:32px!important;padding:5px 12px!important;font-size:12.5px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-body{padding:10px 4px 4px!important;font-size:13px!important;line-height:1.45!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-body>p{margin:0 0 8px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-body .tool-btn{min-height:36px!important;height:36px!important;padding:5px 12px!important;font-size:13px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-correct-line{padding:8px 10px!important;margin:0 0 10px!important;font-size:13px!important;line-height:1.4!important;border-radius:10px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-subhead{margin:12px 0 6px!important;font-size:13px!important;line-height:1.35!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .key-points{margin:0!important;padding-left:18px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .key-points li{margin:0 0 7px!important;font-size:13px!important;line-height:1.45!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-extra{margin-top:12px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .helpful-row{margin-top:10px!important;padding-top:8px!important;gap:6px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .helpful-btn{min-height:34px!important;height:34px!important;min-width:50px!important;padding:4px 10px!important;font-size:12.5px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .player-footer{gap:5px!important;padding:6px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .player-footer button{flex:1 1 0!important;min-width:0!important;min-height:44px!important;padding:5px 2px!important;font-size:11px!important;white-space:nowrap!important}
+}
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-no .meta-pill{flex:0 0 auto!important;width:auto!important;display:inline-flex!important;align-items:center!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-text,html body .player-page.er-sol-page.er-sol-page.er-sol-page .q-passage-en{scrollbar-width:thin!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .opt-text,html body .player-page.er-sol-page.er-sol-page.er-sol-page .opt-text *{font-size:12.5px!important;line-height:1.38!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .key-points li .sol-en-inline,html body .player-page.er-sol-page.er-sol-page.er-sol-page .sol-correct-line .sol-en-inline{display:inline!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .key-points li>*{margin-top:0!important;margin-bottom:0!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .player-footer button{font-size:10.5px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page .player-footer button:nth-child(3){flex:1.55 1 0!important}
+}
+
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row.q-head-row .q-no.q-no.q-no.q-no.q-no.q-no{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;line-height:1.3!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no.q-no .meta-pill.meta-pill.meta-pill{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;margin:0!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .sol-body.sol-body{padding:10px 4px 4px!important;font-size:13px!important;line-height:1.45!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .key-points.key-points{margin:0!important;padding-left:18px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .key-points.key-points li{margin:0 0 7px!important;padding:0!important;font-size:13px!important;line-height:1.45!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .sol-body.sol-body .sol-en-inline.sol-en-inline{display:inline!important;font-size:12.5px!important;line-height:1.45!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .opt-rows.opt-rows .opt-text.opt-text, html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .opt-rows.opt-rows .opt-text.opt-text *{font-size:12.5px!important;line-height:1.38!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .player-footer.player-footer button{font-size:10.5px!important}
+}
+
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row.q-head-row .q-no.q-no.q-no.q-no.q-no.q-no.q-no{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no.q-no.q-no>*{flex:0 0 auto!important;width:auto!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .player-footer.player-footer .er-sol-pal-btn.er-sol-pal-btn{flex:1.6 1 0!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .player-footer.player-footer button:nth-of-type(3){flex:1.6 1 0!important}
+}
+
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row.q-head-row{flex-wrap:wrap!important}
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-head-row.q-head-row .q-no.q-no.q-no.q-no.q-no.q-no.q-no{flex:1 1 180px!important;min-width:0!important;width:auto!important}
+}
+
+@media (max-width:640px){
+  html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no.q-no.q-no br{display:none!important}
+}
