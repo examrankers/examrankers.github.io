@@ -2669,3 +2669,23 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body header.topbar.topbar.topbar.topbar.topbar .header-search{height:27px!important;min-height:27px!important}
   html body header.topbar.topbar.topbar.topbar.topbar .header-search input{height:25px!important;min-height:25px!important;font-size:12.5px!important}
 }
+
+/* Mobile bada 1858: test screen sawal-option gap khatm, zyada sawal dikhe */
+@media (max-width:640px){
+  html body .player-page.player-page.player-page.player-page .q-area{padding:6px 8px!important;margin:6px!important}
+  html body .player-page.player-page.player-page.player-page .q-head-row{padding:0!important;margin:0 0 4px!important;row-gap:4px!important}
+  html body .player-page.player-page.player-page.player-page .q-head-row button{min-height:32px!important;height:32px!important}
+  html body .player-page.player-page.player-page.player-page .er-stem{padding:0 2px!important;margin:0!important}
+  html body .player-page.player-page.player-page.player-page .q-text{font-size:15px!important;line-height:1.36!important;margin:0!important}
+  html body .player-page.player-page.player-page.player-page[data-qfont="0"] .q-text{font-size:14px!important}
+  html body .player-page.player-page.player-page.player-page[data-qfont="2"] .q-text{font-size:17px!important}
+  html body .player-page.player-page.player-page.player-page .opt-rows{margin:4px 0 0!important;padding:0!important;gap:5px!important}
+  html body .player-page.player-page.player-page.player-page .opt-row{padding:6px 30px 6px 9px!important;min-height:46px!important}
+  html body .player-page.player-page.player-page.player-page .conf-row{margin:6px 0 0!important;padding:0!important}
+  html body .player-page.player-page.player-page.player-page .conf-row button{min-height:34px!important;height:34px!important}
+}
+@media (max-width:640px){
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study{margin-top:8px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study .er-sec-head{margin:3px 0 2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study-toggle{min-height:38px!important;height:38px!important;margin-top:4px!important;padding:4px 10px!important}
+}
