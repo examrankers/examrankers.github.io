@@ -953,3 +953,13 @@ html body .tb-home.tb-home #er-my-study#er-my-study.er-kendra-collapsed .er-stud
 html body .tb-home.tb-home #er-my-study#er-my-study .er-kendra-more{display:block!important;width:100%!important;min-height:42px!important;margin-top:9px!important;font-size:13.5px!important;font-weight:700!important;border-radius:11px!important}
 }
 @media(min-width:641px){#er-kendra-more{display:none!important}}
+
+/* Mobile home bada update (17 Dec 2026): home ke 6 exam-group
+   phone par ~1,432px lete the; pehle 3, baaki bade button se
+   (extras-lazy.js). Desktop par sab dikhte hain. */
+@media(max-width:640px){
+html body .tb-home #series-sections.er-home-cat-collapsed>.cat-block.er-home-cat-hidden{display:none!important}
+html body .tb-home .er-home-cat-more{display:block!important;width:100%!important;min-height:48px!important;height:48px!important;margin:4px 0 14px!important;font-size:14.5px!important;font-weight:800!important;border-radius:12px!important}
+}
+@media(min-width:641px){.er-home-cat-more{display:none!important}}
+html body .er-home-cat-more.er-home-cat-more[hidden]{display:none!important}

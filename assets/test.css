@@ -2579,3 +2579,18 @@ html body .instr-page.instr-page .instr-list li{margin-bottom:3px!important}
 html body .instr-page.instr-page .mode-row>*{font-size:12px!important;line-height:1.35!important}
 html body .instr-page.instr-page .marking-grid>*{font-size:11.5px!important;line-height:1.35!important}
 }
+
+@media(max-width:640px){
+/* Mobile Result bada update (17 Dec 2026): section table 6
+   column mein dab gayi thi, har cell keval 51px chauda tha aur
+   QUESTION/ATTEMPTED/INCORRECT/ACCURACY label kat jaate the.
+   Ab har section card mein 3 column x 2 pankti, poora label
+   bina kate, aankde bade. Neeche wala fixed action bar bhi
+   patla, taaki result ka hissa kam dhake. */
+html body .resp-table tbody tr,html body .resp-table tbody tr:has(>td:nth-child(7):last-child),html body .resp-table tbody tr:has(>td:nth-child(5):last-child){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-bottom:6px!important;padding:0!important}
+html body .resp-table td{padding:4px 7px!important;font-size:12.5px!important;min-width:0!important}
+html body .resp-table td::before{font-size:9px!important;line-height:1.25!important;overflow-wrap:anywhere!important;white-space:normal!important}
+html body .resp-table td:first-child{grid-column:1/-1!important;padding:6px 9px!important;font-size:13.5px!important}
+html body .view-in.view-in .thanks-card.thanks-card>div{gap:6px!important;padding:6px!important}
+html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!important;height:auto!important;font-size:11px!important;line-height:1.2!important;padding:5px 4px!important;border-radius:10px!important;white-space:normal!important;overflow:visible!important}
+}

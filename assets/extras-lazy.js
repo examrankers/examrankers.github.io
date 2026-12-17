@@ -736,3 +736,80 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile home bada update (17 Dec 2026): home par 6 exam-group
+   (SSC, Railways, Subject-wise, Defence, Banking, State) ek ke
+   neeche ek ~1,432px lete the, page 3,439px lamba tha aur
+   "aaj ka sawal" + countdown bahut neeche dab jaate the. Phone
+   par pehle 3 group, baaki ek bade button se. Desktop par sab
+   jaisa tha. */
+(function () {
+  var LIMIT = 3;
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function refresh() {
+    var sec = document.getElementById("series-sections");
+    var btn = document.getElementById("er-home-cat-more");
+    if (!sec || !document.querySelector(".er-hero")) {
+      if (btn) btn.hidden = true;
+      return;
+    }
+    var blocks = Array.prototype.slice.call(
+      sec.querySelectorAll(":scope > .cat-block"));
+    if (blocks.length <= LIMIT) {
+      sec.classList.remove("er-home-cat-collapsed");
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "er-home-cat-more";
+      btn.className = "btn btn-ghost er-home-cat-more";
+      btn.addEventListener("click", function () {
+        var s = document.getElementById("series-sections");
+        if (!s) return;
+        s.dataset.erHomeCatOpen =
+          s.dataset.erHomeCatOpen === "1" ? "" : "1";
+        refresh();
+      });
+      sec.parentNode.insertBefore(btn, sec.nextSibling);
+    } else if (btn.previousElementSibling !== sec) {
+      sec.parentNode.insertBefore(btn, sec.nextSibling);
+    }
+    var open = sec.dataset.erHomeCatOpen === "1";
+    blocks.forEach(function (blk, i) {
+      blk.classList.toggle("er-home-cat-hidden", i >= LIMIT);
+    });
+    sec.classList.toggle("er-home-cat-collapsed", !open);
+    var rest = blocks.length - LIMIT;
+    var label = open
+      ? (isEnglish() ? "Show fewer exam groups ▴"
+                     : "कम परीक्षा-समूह दिखाओ ▴")
+      : (isEnglish()
+          ? "Show " + rest + " more exam groups ▾"
+          : "और " + rest + " परीक्षा-समूह देखो ▾");
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.hidden = false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
