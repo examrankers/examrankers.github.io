@@ -442,7 +442,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
             '<div class="er-hero-main">' +
             '<span class="er-free-pill">SSC · रेलवे · डिफेंस — All Tests बिल्कुल फ्री</span>' +
             '<h1>परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span></h1>' +
-            '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · पिछले साल के असली पेपर (PYQ) · हर सवाल का विस्तृत हल। टेस्ट देने के लिए Google से लॉगिन करो — लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
+            '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
             '<div class="er-hero-ctas">' +
               '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
               '<button class="er-cta-secondary" type="button" data-er-allpapers>PYQ Papers देखें</button>' +
