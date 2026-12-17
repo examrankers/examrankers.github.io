@@ -453,3 +453,36 @@
   html body .exam-block .cat-card-main>*{margin-top:4px!important;margin-bottom:0!important}
   html body .exam-block .cat-card p:has(>.num){display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow:hidden!important;white-space:nowrap!important}
 }
+@media(max-width:640px){
+  /* Mobile bada update 0758: My Study kendra tile asal mein chhote (band haalat mein varnan chhupa, khulne par poora), PYQ paper card compact */
+  html body #er-my-study .er-kendra-closed>*:not(h2){display:none!important}
+  html body #er-my-study .er-kendra-closed{padding:7px!important;border-radius:13px!important}
+  html body #er-my-study .er-kendra-closed>h2{font-size:12px!important;line-height:1.3!important;gap:4px!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-toggle{min-height:34px!important;height:34px!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-pin{min-height:34px!important;height:34px!important;width:34px!important;min-width:34px!important;flex-basis:34px!important}
+  html body .exam-block .cat-card{padding:8px!important}
+  html body .exam-block .cat-card h3{-webkit-line-clamp:2!important;font-size:13px!important}
+  html body .exam-block .cat-card .card-date{display:none!important}
+  html body .exam-block .cat-card .card-meta2{display:flex!important;flex-wrap:wrap!important;gap:2px 7px!important;font-size:11px!important;line-height:1.3!important}
+  html body .exam-block .cat-card .card-meta2 svg{display:none!important}
+  html body .exam-block .cat-card .test-sections{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow:hidden!important;font-size:10.5px!important;line-height:1.3!important}
+  html body .exam-block .cat-card .test-sections>*{padding:2px 5px!important;white-space:nowrap!important}
+  html body .exam-block .cat-card .card-foot{flex-direction:row!important;align-items:center!important;gap:6px!important;padding-top:5px!important}
+  html body .exam-block .cat-card .card-lang{flex:1 1 auto!important;min-width:0!important;font-size:10.5px!important;min-height:0!important}
+  html body .exam-block .cat-card .cat-go{width:auto!important;flex:0 0 auto!important;min-height:38px!important;padding:7px 10px!important;font-size:12px!important;white-space:nowrap!important}
+  html body .er-pyq-pagehead .er-pyq-band p{font-size:12.5px!important;line-height:1.4!important;margin:0!important}
+  html body .er-sf-head{min-height:38px!important}
+}
+@media(max-width:640px){
+  html body #er-my-study .er-kendra-closed>h2{font-size:11px!important;line-height:1.25!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-toggle{min-height:32px!important;height:32px!important;font-size:11px!important;padding:3px 4px!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-pin{min-height:32px!important;height:32px!important;width:32px!important;min-width:32px!important;flex-basis:32px!important}
+  html body #er-my-study .tb-card{padding:10px!important}
+  html body #er-my-study .tb-card>h2{font-size:15px!important;margin:0 0 4px!important}
+  html body #er-my-study .tb-card p{font-size:12.5px!important;line-height:1.4!important}
+  html body #er-my-study #er-examkit-card label{font-size:11.5px!important;line-height:1.35!important;gap:6px!important}
+  html body #er-my-study .er-hub-grid{gap:7px!important}
+  html body #er-my-study .er-hub-grid>*{padding:9px!important;min-height:0!important}
+  html body .exam-block .cat-card-main{gap:3px!important}
+  html body .exam-block .cat-card-main>*{margin-top:2px!important}
+}
