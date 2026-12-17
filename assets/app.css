@@ -3270,3 +3270,61 @@ html body .tb-home:not(#er-nope) .er-hero-main h1{width:100%!important;max-width
 html body .tb-home:not(#er-nope) .er-hero-main h1 br{display:none!important}
 html body .tb-home:not(#er-nope) .er-cd-chips>*{min-height:30px!important;padding:3px 9px!important;font-size:11.5px!important}
 }
+
+/* Mobile bada sudhaar 18 Dec 0343 (keval <=640px): Result ke agle-test card
+   side-scroll mein chhupe the, Solutions mein English section pill kata tha,
+   test ke Pause/Mark/Bookmark/Tools 24px aur Sure/Doubt/Guess 22px chhote the,
+   home card ke naam/tabs-line kate the, "Sabhi dekho" 23px tha, series ke
+   Start/filter button chhote the. Ab sab dikhta hai aur tap bade hain. */
+@media (max-width:640px){
+/* Header: menu/lang/profile tap unche, ek line waisi hi */
+html body .topbar:not(#er-nope) .icon-btn,html body .topbar:not(#er-nope) .profile-btn{min-height:34px!important;height:34px!important}
+html body .topbar:not(#er-nope) .lang-wrap button{min-height:34px!important;height:34px!important}
+/* Home: "Sabhi dekho" bada tap; card naam aur tabs-line poori, kati nahi */
+html body .tb-home:not(#er-nope) .hh-more{height:34px!important;min-height:34px!important;top:-7px!important;padding:4px 12px!important;font-size:12px!important}
+html body .tb-home:not(#er-nope) .series-card h3{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
+html body .tb-home:not(#er-nope) .series-tabs-line{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:10.5px!important;line-height:1.35!important}
+html body .tb-home:not(#er-nope) .test-sections{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body .tb-home:not(#er-nope) .er-pyq-all{min-height:34px!important;height:auto!important;padding:6px 12px!important}
+html body .tb-home:not(#er-nope) .er-hero-pop button,html body .tb-home:not(#er-nope) .er-cd-chips>*{min-height:32px!important;height:auto!important}
+/* Series/Instructions: Start, offline, pasandida, fold-head bade tap */
+html body .view-in:not(#er-nope) .start-now{min-height:38px!important;height:auto!important;padding:8px 14px!important;font-size:13.5px!important}
+html body .view-in:not(#er-nope) .er-off-dl{min-height:36px!important;height:auto!important;padding:7px 12px!important}
+html body .view-in:not(#er-nope) .er-fav-btn{min-height:36px!important;min-width:36px!important;height:auto!important}
+html body .view-in:not(#er-nope) .er-series-fold-head,html body .view-in:not(#er-nope) .er-instr-fold-head{min-height:36px!important;height:auto!important;padding:8px 12px!important}
+/* Test/Solutions: chaaron section pill poore dikhen (English kata tha), bade tap */
+html body .player-page:not(#er-nope) .tb-sections{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;min-width:0!important}
+html body .player-page:not(#er-nope) .tb-sections>div:first-child{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+html body .player-page:not(#er-nope) .tb-sections .sections-label{display:none!important}
+html body .player-page:not(#er-nope) .tb-sections .section-pill{flex:0 1 auto!important;min-height:30px!important;height:auto!important;padding:5px 7px!important;font-size:11.5px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+html body .player-page:not(#er-nope) .tb-sections-right{display:flex!important;flex:0 0 auto!important;gap:4px!important}
+html body .player-page:not(#er-nope) .tb-sections .view-select{min-height:30px!important;height:30px!important;max-width:60px!important;padding:2px 4px!important;font-size:11.5px!important}
+html body .player-page:not(#er-nope) .q-tools .tool-btn{min-height:32px!important;height:auto!important;padding:6px 8px!important;font-size:12px!important}
+html body .player-page:not(#er-nope) .conf-row .conf-pill{min-height:30px!important;height:auto!important;padding:5px 8px!important;font-size:12px!important}
+/* Result: agle test ke card side-scroll se bahar, ek ke neeche ek poore */
+html body .view-in:not(#er-nope):has(.thanks-card) .er-next-grid{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;gap:8px!important;scroll-snap-type:none!important}
+html body .view-in:not(#er-nope) .er-next-card{width:auto!important;max-width:100%!important;flex:none!important}
+html body .view-in:not(#er-nope) .er-next-start{min-height:38px!important;height:auto!important;padding:8px 14px!important}
+}
+
+@media (max-width:640px){
+html body .topbar:not(#er-nope) .er-ui-lang button{min-height:34px!important;height:34px!important}
+html body .topbar:not(#er-nope) .topbar-brand{min-height:34px!important}
+html body .view-in:not(#er-nope) .series-filter button{min-height:34px!important;height:auto!important;padding:7px 12px!important}
+html body .view-in:not(#er-nope) .crumb button,html body .view-in:not(#er-nope) .crumb a{min-height:32px!important;height:auto!important;padding:6px 8px!important}
+html body .view-in:not(#er-nope) .btn-ghost{min-height:34px!important}
+html body .view-in:not(#er-nope) .instr-lang-select{min-height:34px!important;height:34px!important}
+html body .player-page:not(#er-nope) select.view-select{min-height:30px!important;height:30px!important}
+}
+@media (max-width:640px){
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right select.view-select{min-height:30px!important;height:30px!important}
+html body .player-page:not(#er-nope) .tb-back,html body .player-page:not(#er-nope) .fullscreen-btn{min-height:32px!important;min-width:36px!important}
+}
+@media (max-width:640px){
+/* Solutions: English pill dropdown ke neeche kat raha tha; pill/select sikodkar poori line fit */
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections{gap:3px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections>div:first-child{gap:3px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections .section-pill{font-size:10.5px!important;padding:5px 5px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right{gap:3px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right select.view-select{max-width:50px!important;padding:0 2px!important;font-size:10.5px!important}
+}
