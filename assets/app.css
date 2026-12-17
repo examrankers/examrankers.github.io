@@ -1926,3 +1926,56 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .view-in.view-in.view-in:has(.thanks-card) .er-next-meta{font-size:11.5px!important;line-height:1.42!important}
   html body .view-in.view-in.view-in:has(.thanks-card) .er-next-start{min-height:44px!important}
 }
+
+/* Mobile Series+Result+Solutions bada update (17 Dec 2026, 1558 run):
+   Series page par pehla Start Now y=672 par tha — head 136
+   (stats 94 teen pankti), tabs 46, filter 46, offline fold 74,
+   har test-row 135. Result section table 423, Solutions
+   q-head 87. Phone par stats ek pankti side-scroll, head/
+   tabs/filter/fold compact, test-row kasa, section stats
+   chhah ek pankti mein, q-head do kasi pankti. Desktop jaisa. */
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home.tb-home .crumb{font-size:12px!important;margin:2px 0 6px!important;line-height:1.35!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head{padding:9px 11px!important;gap:9px!important;margin-bottom:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head-ic{width:32px!important;height:32px!important;flex:0 0 32px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head h1{font-size:17px!important;line-height:1.22!important;margin:0 0 5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head .series-stats{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center!important;gap:5px!important;padding-bottom:2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head .series-stats::-webkit-scrollbar{display:none}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head .series-stats>*{flex:0 0 auto!important;white-space:nowrap!important;font-size:11.5px!important;line-height:1.3!important;padding:3px 8px!important;min-height:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-head .series-stats .sections-info-btn{min-height:30px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-tabs,html body .tb-home.tb-home.tb-home.tb-home .series-filter{margin:5px 0 0!important;gap:6px!important;padding-bottom:2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-tabs>button,html body .tb-home.tb-home.tb-home.tb-home .series-filter>button{min-height:40px!important;padding:6px 12px!important;font-size:13px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .er-offs-panel.er-series-fold{margin:6px 0!important;padding:0 12px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .er-series-fold-head{min-height:44px!important;font-size:13.5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-panel>p:first-child{margin:3px 0 6px!important;font-size:12px!important;line-height:1.4!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row{padding:9px 11px!important;margin-bottom:7px!important;gap:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row h3{font-size:14.5px!important;line-height:1.32!important;margin:0 0 3px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row .test-meta{font-size:11.5px!important;line-height:1.38!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row .test-lang{margin-top:3px!important;font-size:11px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row .test-sections{display:none!important}
+  html body .view-in.view-in.view-in.view-in .resp-table tbody tr{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  html body .view-in.view-in.view-in.view-in .resp-table tbody td{padding:5px 2px!important;font-size:14px!important;line-height:1.25!important;text-align:center!important;min-height:0!important}
+  html body .view-in.view-in.view-in.view-in .resp-table tbody td:first-child{grid-column:1/-1!important;text-align:left!important;font-size:14.5px!important;font-weight:800!important;padding:7px 10px 3px!important}
+  html body .view-in.view-in.view-in.view-in .resp-table tbody td::before{font-size:8.5px!important;letter-spacing:-.02em!important;line-height:1.15!important;margin-bottom:1px!important}
+  html body .player-page.player-page.player-page .q-head-row{padding:6px 0!important;gap:6px!important;align-items:center!important}
+  html body .player-page.player-page.player-page .q-no{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;font-size:13px!important;line-height:1.3!important}
+  html body .player-page.player-page.player-page .q-no .meta-pill{font-size:11px!important;padding:2px 7px!important;line-height:1.3!important;white-space:nowrap!important}
+  html body .player-page.player-page.player-page .q-tools{display:flex!important;gap:5px!important;flex:0 0 auto!important}
+  html body .player-page.player-page.player-page .q-tools .tool-btn{min-height:40px!important;padding:6px 8px!important;font-size:12px!important}
+}
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home.tb-home .test-row-main{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:7px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row h3{flex:1 1 100%!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row .test-lang{margin-top:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home .series-tab-note{font-size:12px!important;line-height:1.4!important;margin:3px 0 5px!important}
+}
+@media(max-width:640px){
+  html body .tb-home.tb-home.tb-home.tb-home .test-row{padding:8px 11px!important;gap:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row h3{font-size:14px!important;line-height:1.28!important;margin:0 0 2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row .test-meta{font-size:11px!important;line-height:1.35!important}
+  html body .tb-home.tb-home.tb-home.tb-home .test-row .test-lang{font-size:10.5px!important;padding:1px 7px!important}
+}
+@media(max-width:640px){
+  html body .view-in.view-in.view-in.view-in .resp-table tbody td::before{white-space:nowrap!important;font-size:8px!important;overflow:visible!important}
+  html body .view-in.view-in.view-in.view-in .resp-table tbody td{overflow:visible!important}
+}
