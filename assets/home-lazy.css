@@ -1064,3 +1064,16 @@ html body .tb-home .er-list-more{display:block!important;width:100%!important;mi
 @media(min-width:641px){.er-list-more{display:none!important}}
 
 html body .tb-home .er-list-more[hidden]{display:none!important}
+
+/* Mobile PYQ bada update (17 Dec 2026): PYQ page par pehle 12
+   paper + Chapter ke pehle 15 Part, baaki bade button se
+   (extras-lazy.js). Page 26,406px tak nahi badhta. */
+@media(max-width:640px){
+html body .tb-home #test-sections.er-papers-collapsed .cat-card.er-paper-hidden{display:none!important}
+html body .tb-home #test-sections.er-papers-collapsed .er-block-hidden{display:none!important}
+html body .tb-home #test-sections.er-papers-collapsed .er-divider-hidden{display:none!important}
+html body .tb-home .er-papers-more,html body .er-pyq-page.er-pyq-page .er-parts-more.er-parts-more{display:block!important;width:100%!important;min-height:48px!important;height:48px!important;margin:4px 0 16px!important;font-size:14.5px!important;font-weight:800!important;border-radius:12px!important}
+html body .er-pyq-page .er-pyq-ch-grid.er-parts-collapsed>[data-pyq-part].er-part-hidden{display:none!important}
+}
+@media(min-width:641px){.er-papers-more,.er-parts-more{display:none!important}}
+html body .er-papers-more.er-papers-more[hidden],html body .er-pyq-page.er-pyq-page .er-parts-more.er-parts-more[hidden]{display:none!important}

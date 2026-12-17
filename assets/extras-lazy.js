@@ -560,3 +560,179 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile PYQ bada update (17 Dec 2026): PYQ page par 384 paper
+   card phone par scroll karte-karte page 26,406px lamba ho jata
+   tha, Subject-wise hissa upar dab jata tha. Phone par pehle 12
+   paper, baaki ek bade button se; khaali exam heading nahi
+   dikhta, band haalat mein auto-load bhi rukta hai. Chapter ke
+   Part (53 tak) bhi pehle 15, baaki button se; Part khoj par
+   saare match dikhte hain. Desktop par sab jaisa tha. */
+(function () {
+  var PAPER_LIMIT = 12, PART_LIMIT = 15;
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function setLabel(btn, label) {
+    if (btn.textContent !== label) btn.textContent = label;
+  }
+  function refreshPapers() {
+    var head = document.getElementById("er-pyq-head");
+    var sec = document.getElementById("test-sections");
+    var btn = document.getElementById("er-papers-more");
+    if (!head || !sec || head.hidden ||
+        getComputedStyle(head).display === "none" ||
+        getComputedStyle(sec).display === "none") {
+      if (btn) btn.hidden = true;
+      return;
+    }
+    var shown = Array.prototype.filter.call(
+      sec.querySelectorAll(".cat-card"),
+      function (c) { return c.style.display !== "none"; });
+    if (shown.length <= PAPER_LIMIT) {
+      sec.classList.remove("er-papers-collapsed");
+      sec.querySelectorAll(".er-paper-hidden,.er-block-hidden," +
+        ".er-divider-hidden").forEach(function (e) {
+        e.classList.remove("er-paper-hidden", "er-block-hidden",
+          "er-divider-hidden");
+      });
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "er-papers-more";
+      btn.className = "btn btn-ghost er-papers-more";
+      btn.addEventListener("click", function () {
+        var s = document.getElementById("test-sections");
+        s.dataset.erPapersOpen =
+          s.dataset.erPapersOpen === "1" ? "" : "1";
+        refreshPapers();
+        if (s.dataset.erPapersOpen !== "1")
+          s.scrollIntoView({ block: "start" });
+      });
+      sec.parentNode.insertBefore(btn, sec.nextSibling);
+    }
+    var open = sec.dataset.erPapersOpen === "1";
+    shown.forEach(function (c, i) {
+      c.classList.toggle("er-paper-hidden", i >= PAPER_LIMIT);
+    });
+    sec.querySelectorAll(".exam-block,.cat-block")
+      .forEach(function (blk) {
+        var keep = Array.prototype.some.call(
+          blk.querySelectorAll(".cat-card"), function (c) {
+            return c.style.display !== "none" &&
+              !c.classList.contains("er-paper-hidden");
+          });
+        blk.classList.toggle("er-block-hidden", !keep);
+      });
+    sec.querySelectorAll(".cat-grid").forEach(function (g) {
+      var pending = [];
+      Array.prototype.forEach.call(g.children, function (ch) {
+        if (ch.classList.contains("year-divider")) pending.push(ch);
+        else if (ch.classList.contains("cat-card") &&
+                 ch.style.display !== "none" &&
+                 !ch.classList.contains("er-paper-hidden")) {
+          pending.forEach(function (d) {
+            d.classList.remove("er-divider-hidden");
+          });
+          pending = [];
+        }
+      });
+      pending.forEach(function (d) {
+        d.classList.add("er-divider-hidden");
+      });
+    });
+    sec.classList.toggle("er-papers-collapsed", !open);
+    var wrap = document.getElementById("er-more-wrap");
+    if (wrap) wrap.hidden = !open;
+    var total = shown.length;
+    var sc = document.getElementById("search-count");
+    if (sc) {
+      var m = sc.textContent.replace(/,/g, "")
+        .match(/(\d+)\s*(पेपर|papers|टेस्ट|tests)/);
+      if (m) total = Math.max(total, parseInt(m[1], 10));
+    }
+    var rest = total - PAPER_LIMIT;
+    btn.hidden = false;
+    setLabel(btn, open
+      ? (isEnglish() ? "Show fewer papers ▴"
+                     : "कम पेपर दिखाओ ▴")
+      : (isEnglish() ? "Show " + rest + " more papers ▾"
+                     : "और " + rest + " पेपर देखो ▾"));
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function refreshParts() {
+    var grid = document.querySelector(
+      ".er-pyq-page .er-pyq-ch-grid:has(> [data-pyq-part])");
+    var btn = document.getElementById("er-parts-more");
+    if (!grid) { if (btn) btn.hidden = true; return; }
+    var parts = Array.prototype.slice.call(
+      grid.querySelectorAll("[data-pyq-part]"));
+    var inp = document.getElementById("er-pyq-part-search");
+    var searching = inp && inp.value.trim();
+    if (parts.length <= PART_LIMIT || searching) {
+      grid.classList.remove("er-parts-collapsed");
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "er-parts-more";
+      btn.className = "btn btn-ghost er-parts-more";
+      btn.addEventListener("click", function () {
+        var g = document.querySelector(
+          ".er-pyq-page .er-pyq-ch-grid:has(> [data-pyq-part])");
+        if (!g) return;
+        g.dataset.erPartsOpen =
+          g.dataset.erPartsOpen === "1" ? "" : "1";
+        refreshParts();
+        if (g.dataset.erPartsOpen !== "1")
+          g.scrollIntoView({ block: "start" });
+      });
+      grid.parentNode.insertBefore(btn, grid.nextSibling);
+    } else if (btn.previousElementSibling !== grid) {
+      grid.parentNode.insertBefore(btn, grid.nextSibling);
+    }
+    var open = grid.dataset.erPartsOpen === "1";
+    parts.forEach(function (p, i) {
+      p.classList.toggle("er-part-hidden", i >= PART_LIMIT);
+    });
+    grid.classList.toggle("er-parts-collapsed", !open);
+    btn.hidden = false;
+    setLabel(btn, open
+      ? (isEnglish() ? "Show fewer Parts ▴"
+                     : "कम Part दिखाओ ▴")
+      : (isEnglish()
+          ? "Show " + (parts.length - PART_LIMIT) + " more Parts ▾"
+          : "और " + (parts.length - PART_LIMIT) + " Part देखो ▾"));
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function refresh() { refreshPapers(); refreshParts(); }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body) {
+      mo.observe(document.body, { childList: true, subtree: true,
+        attributes: true, attributeFilter: ["style", "hidden"] });
+      document.addEventListener("input", function (e) {
+        if (e.target.id === "er-pyq-part-search")
+          setTimeout(refreshParts, 60);
+      });
+    }
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
