@@ -2517,7 +2517,7 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd{margin-top:8px!important;padding:8px 11px!important;border-radius:14px!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-title{font-size:14.5px!important;line-height:1.25!important;margin:0!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-sub{font-size:11px!important;line-height:1.35!important;margin:3px 0 5px!important}
-  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-chips{gap:5px!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-chips.er-cd-chips{gap:5px!important;margin:0!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-chip{min-height:28px!important;height:28px!important;padding:3px 9px!important;font-size:11px!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-row{gap:7px!important;margin-top:6px!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-cd-field label{font-size:10.5px!important;line-height:1.3!important;margin-bottom:2px!important}
@@ -2916,7 +2916,7 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd.er-qotd{padding:6px 9px!important;margin:6px 0!important}
   html body .er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt.er-qotd-opt{min-height:28px!important;padding:4px 8px!important}
   html body .er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd{padding:7px 10px!important;margin:7px 0!important}
-  html body .er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips{gap:5px!important}
+  html body .er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips.er-cd-chips{gap:5px!important}
   html body .site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot.site-foot{padding:7px 10px!important;margin-top:10px!important}
   html body .instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col.instr-col{padding:5px 9px 78px!important}
   html body .instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title.instr-title{font-size:14.5px!important;line-height:1.25!important}
@@ -3327,4 +3327,62 @@ html body .player-page.er-sol-page:not(#er-nope) .tb-sections>div:first-child{ga
 html body .player-page.er-sol-page:not(#er-nope) .tb-sections .section-pill{font-size:10.5px!important;padding:5px 5px!important}
 html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right{gap:3px!important}
 html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right select.view-select{max-width:50px!important;padding:0 2px!important;font-size:10.5px!important}
+}
+
+/* Mobile bada sudhaar 18 Dec 0358: drawer mein Total Questions 1,40,717 kata tha,
+   Solutions/Test palette ke 4 section-card side-scroll mein chhupe the (821px),
+   test ka poora naam kata tha, Submit ke number-tile 26px aur option ✕ 28px chhote the,
+   homepage 2135px lamba tha. Ab sab dikhta hai, tap bade, page chhota. */
+@media (max-width:640px){
+/* Drawer: stats ek ke neeche ek, poori ginati dikhe */
+html body .sidebar:not(#er-nope) .side-stats{display:block!important;overflow:visible!important}
+html body .sidebar:not(#er-nope) .side-stats .row{display:flex!important;width:auto!important;justify-content:space-between!important;gap:10px!important;padding:3px 0!important}
+html body .sidebar:not(#er-nope) .side-stats .row b{white-space:nowrap!important}
+html body .sidebar:not(#er-nope) .side-free{white-space:normal!important;line-height:1.4!important}
+/* Palette (Test + Solutions): chaaron section-card 2x2 grid, side-scroll khatm */
+html body .player-page:not(#er-nope) .palette-rail .sec-prog{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;overflow:visible!important;flex-wrap:wrap!important}
+html body .player-page:not(#er-nope) .palette-rail .sec-prog-row{width:auto!important;min-width:0!important;min-height:44px!important;padding:7px 9px!important}
+html body .player-page:not(#er-nope) .palette-rail .sec-prog-row b{white-space:normal!important;line-height:1.25!important;font-size:12.5px!important}
+html body .player-page:not(#er-nope) .palette-rail .sec-prog-row span{white-space:normal!important;line-height:1.3!important;font-size:11.5px!important}
+/* Test/Solutions: poora test naam do line mein, kata nahi */
+html body .player-page:not(#er-nope) .tb-title-wrap span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;font-size:12.5px!important;line-height:1.3!important}
+/* Submit modal: number tile bade tap */
+html body .player-page:not(#er-nope) .submit-jump.num,html body .modal-body:not(#er-nope) .submit-jump.num{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:42px!important;min-height:38px!important;padding:6px 10px!important;margin:2px!important}
+/* Test: option ✕, Sure/Doubt/Guess, section pill, dropdown bade tap */
+html body .player-page:not(#er-nope) .elim-btn{min-width:34px!important;width:34px!important;min-height:34px!important;height:34px!important}
+html body .player-page:not(#er-nope) .conf-row .conf-pill{min-height:34px!important;padding:7px 9px!important}
+html body .player-page:not(#er-nope) .tb-sections .section-pill{min-height:33px!important}
+html body .player-page:not(#er-nope) .tb-sections .view-select{min-height:33px!important;height:33px!important}
+html body .player-page:not(#er-nope) .helpful-btn{min-height:36px!important;padding:7px 14px!important}
+/* Home: countdown/QOTD/PYQ/hero compact, kuch chhupa nahi */
+html body .tb-home:not(#er-nope) .er-cd{padding:8px!important}
+html body .tb-home:not(#er-nope) .er-cd-btn{min-height:38px!important;height:auto!important;padding:8px 12px!important}
+html body .tb-home:not(#er-nope) .er-qotd{padding:8px!important}
+html body .tb-home:not(#er-nope) .er-pyq-section{padding:8px!important;gap:4px!important}
+html body .tb-home:not(#er-nope) .er-hero{padding:8px 12px!important}
+html body .tb-home:not(#er-nope) .er-cat-pills{gap:6px!important}
+/* Series: sections-info bade tap; Result: agle-test card compact */
+html body .view-in:not(#er-nope) .sections-info-btn.sections-info-btn{min-height:36px!important;height:auto!important;padding:7px 12px!important}
+html body .view-in:not(#er-nope) .er-next-card{padding:10px 12px!important}
+html body .view-in:not(#er-nope) .er-result-toggle{min-height:38px!important}
+}
+
+@media (max-width:640px){
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right select.view-select{min-height:33px!important;height:33px!important}
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips{gap:5px!important}
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips>*{padding:4px 7px!important;font-size:11.5px!important}
+html body .tb-home:not(#er-nope) .er-qotd-foot.er-qotd-foot{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
+html body .tb-home:not(#er-nope) .er-qotd-foot.er-qotd-foot button{flex:1 1 auto!important;min-height:36px!important}
+html body .view-in:not(#er-nope) .er-next-grid{gap:6px!important}
+html body .view-in:not(#er-nope) .er-next-card{padding:8px 11px!important}
+}
+@media (max-width:640px){
+html body .tb-home:not(#er-nope) .er-study{margin-top:8px!important}
+html body .tb-home:not(#er-nope) .site-foot{margin-top:4px!important}
+html body .tb-home:not(#er-nope) .er-cat-pills{margin-top:4px!important}
+html body .tb-home:not(#er-nope) .er-pyq-section{margin-top:4px!important}
+html body .tb-home:not(#er-nope) .er-qotd,html body .tb-home:not(#er-nope) .er-cd{margin:4px 0!important}
+}
+@media (max-width:640px){
+html body .tb-home.tb-home.tb-home.tb-home.tb-home .series-head .series-stats .sections-info-btn{min-height:36px!important;height:auto!important;padding:7px 12px!important}
 }
