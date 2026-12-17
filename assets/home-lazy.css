@@ -402,3 +402,54 @@
 @media(max-width:640px){
   html body .er-offs-status:empty,html body .er-offs-panel [data-er-os-info]:empty{display:none!important}
 }
+
+/* Mobile big update 2026-12-17 07:43: PYQ page overhaul.
+   360px par PYQ page 13,937px tha: paper card 196px ek-ek karke,
+   filter 252px, subject card bade. Ab paper card do-do saath-saath
+   compact tile, filter head patla, subject card sikuda. Subject ->
+   Chapter -> Part flow waisa hi, koi feature nahi hata. */
+@media(max-width:640px){
+  html body .er-pyq-pagehead{padding:8px!important}
+  html body .er-pyq-pagehead .er-pyq-band{padding:11px 13px!important;gap:6px!important}
+  html body .er-pyq-pagehead .er-pyq-band h2{font-size:19px!important;line-height:1.25!important;margin:1px 0!important}
+  html body .er-pyq-pagehead .er-pyq-all{min-height:42px!important;padding:8px 14px!important}
+  html body .er-pyq-subj-grid{gap:7px!important;margin-top:8px!important}
+  html body .er-pyq-subj-grid>*{padding:9px 10px!important;min-height:0!important;border-radius:13px!important}
+  html body .er-sf{padding:4px 8px!important;margin-top:8px!important}
+  html body .er-sf-head{min-height:40px!important;padding:7px 4px!important}
+  html body .exam-block{margin-top:10px!important}
+  html body .exam-block .cat-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+  html body .exam-block .cat-card{padding:9px!important;border-radius:13px!important;min-width:0!important}
+  html body .exam-block .cat-card-main{padding:0!important;min-width:0!important}
+  html body .exam-block .cat-card h3{font-size:13px!important;line-height:1.32!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  html body .exam-block .cat-card .card-tags{margin-right:0!important;font-size:10px!important}
+  html body .exam-block .cat-card p,html body .exam-block .cat-card .cat-meta,html body .exam-block .cat-card small{font-size:11px!important;line-height:1.35!important;margin:3px 0!important}
+  html body .exam-block .cat-card button,html body .exam-block .cat-card .cat-go{min-height:38px!important;padding:6px 8px!important;font-size:12px!important;width:100%!important}
+  html body .exam-block .cat-card .er-fav-btn{top:5px!important;right:5px!important;width:30px!important;height:30px!important;min-height:30px!important}
+  /* My Study: kendra tile aur exam-day checklist aur sikude */
+  html body #er-my-study .er-kendra-closed{padding:6px!important}
+  html body #er-my-study .er-kendra-closed>h2{font-size:11.5px!important;line-height:1.25!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-toggle{min-height:30px!important;height:30px!important;margin-top:4px!important}
+  html body #er-my-study .er-kendra-closed .er-kendra-pin{min-height:30px!important;height:30px!important;width:30px!important;min-width:30px!important;flex-basis:30px!important;margin-top:4px!important}
+  html body #er-my-study #er-examkit-card>div:has(>label){grid-template-columns:1fr 1fr!important;gap:5px!important}
+  html body #er-my-study #er-examkit-card label{padding:5px!important}
+  html body #er-my-study #er-goal-card>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+  html body #er-my-study #er-goal-card label{min-width:0!important}
+}
+@media(max-width:640px){
+  html body .exam-block .cat-card .card-ic{display:none!important}
+  html body .exam-block .cat-card .card-top{display:flex!important;align-items:center!important;gap:4px!important;min-height:0!important}
+  html body .exam-block .cat-card .card-tags{display:flex!important;flex-wrap:nowrap!important;gap:4px!important}
+  html body .exam-block .cat-card .tag-type,html body .exam-block .cat-card .tag-free{font-size:9px!important;padding:2px 6px!important;white-space:nowrap!important}
+  html body .exam-block .cat-card .card-date{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11px!important}
+  html body .exam-block .cat-card .card-foot{display:flex!important;flex-direction:column!important;gap:5px!important;align-items:stretch!important}
+  html body .exam-block .cat-card .card-lang{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body .exam-block .cat-card p{font-size:11px!important}
+  html body .er-pyq-subj{padding:9px 10px!important;min-height:0!important;font-size:12.5px!important;line-height:1.35!important;text-align:left!important}
+  html body .er-pyq-subj b{font-size:15px!important}
+}
+@media(max-width:640px){
+  html body .exam-block .cat-card .card-pace{display:none!important}
+  html body .exam-block .cat-card-main>*{margin-top:4px!important;margin-bottom:0!important}
+  html body .exam-block .cat-card p:has(>.num){display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow:hidden!important;white-space:nowrap!important}
+}
