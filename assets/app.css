@@ -3158,3 +3158,35 @@ html body .player-page:not(#er-nope):not(.er-sol-page):not(.er-fit-1):not(.er-fi
 html body .player-page:not(#er-nope):not(.er-sol-page):not(.er-fit-1):not(.er-fit-2):not(.er-fit-3):not(.er-fit-4):not(.er-fit-5) .opt-row{font-size:15.5px!important;line-height:1.45!important;padding:11px 12px!important;min-height:48px!important}
 html body .player-page:not(#er-nope):not(.er-sol-page):not(.er-fit-1):not(.er-fit-2):not(.er-fit-3):not(.er-fit-4):not(.er-fit-5) .opt-rows{gap:7px!important}
 }
+
+/* mobile-0243 solutions+result+drawer bada sudhaar */
+@media(max-width:640px){
+/* Solutions: poora sawal bina andar-scroll ke, page ke saath behta hai */
+html body .player-page.er-sol-page:not(#er-nope) .q-text{max-height:none!important;overflow:visible!important}
+html body .player-page.er-sol-page:not(#er-nope) .q-passage-en{max-height:none!important;overflow:visible!important}
+/* Solutions: section pill + bhasha/filter select ek hi patti mein, select dabe nahi */
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;height:auto!important;min-height:34px!important;gap:6px!important;padding:3px 6px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections>div:first-child{display:flex!important;flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;scrollbar-width:none!important;gap:5px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections>div:first-child::-webkit-scrollbar{display:none!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right{display:flex!important;flex:0 0 auto!important;gap:5px!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections-right .view-select{height:28px!important;min-height:28px!important;font-size:11.5px!important;padding:0 4px!important}
+/* Solutions: Question No. wali patti ek line mein */
+html body .player-page.er-sol-page:not(#er-nope) .q-head-row{flex-wrap:nowrap!important;gap:5px!important;align-items:center!important}
+html body .player-page.er-sol-page:not(#er-nope) .q-head-row>*{flex:0 1 auto!important;min-width:0!important}
+/* Result: action button ek swipe patti mein (2 pankti 110px ki jagah) */
+html body .view-in:not(#er-nope):has(.thanks-card) .thanks-card>div:has(>.cyan-btn){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;padding:7px!important}
+html body .view-in:not(#er-nope):has(.thanks-card) .thanks-card>div:has(>.cyan-btn)>button{min-width:0!important;height:auto!important;min-height:34px!important;font-size:12px!important;line-height:1.15!important;padding:4px 3px!important;white-space:normal!important}
+html body .view-in:not(#er-nope):has(.thanks-card) .thanks-card>div:has(>.cyan-btn)>*:not(button){grid-column:1/-1!important;white-space:normal!important;overflow:visible!important;font-size:11.5px!important;line-height:1.35!important}
+html body .player-page.er-sol-page:not(#er-nope) .tb-sections .section-pill{flex:0 0 auto!important}
+html body .view-in:not(#er-nope):has(.thanks-card){padding-bottom:150px!important}
+/* Result: agla-test card side-swipe patti mein */
+html body .view-in:not(#er-nope):has(.thanks-card) .er-next-grid{display:flex!important;flex-direction:row!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:8px!important;padding:2px 2px 8px!important;scrollbar-width:none!important}
+html body .view-in:not(#er-nope):has(.thanks-card) .er-next-grid::-webkit-scrollbar{display:none!important}
+html body .view-in:not(#er-nope):has(.thanks-card) .er-next-card{flex:0 0 86%!important;scroll-snap-align:start!important;min-width:0!important}
+/* Result: report tile ke chhote label kate nahi */
+html body .view-in:not(#er-nope):has(.thanks-card) .report-tile .sub2,html body .view-in:not(#er-nope):has(.thanks-card) .report-tile small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:8.5px!important;line-height:1.15!important}
+/* Drawer: Total Tests/Questions ek-ek pankti mein */
+html body .sidebar:not(#er-nope) .side-stats .row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+html body .sidebar:not(#er-nope) .side-stats .row span{white-space:nowrap!important}
+html body .sidebar:not(#er-nope) .side-stats .row b{white-space:nowrap!important}
+}
