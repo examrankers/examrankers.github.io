@@ -700,3 +700,42 @@
   html body .tb-home .er-pyq-band{padding:11px!important}
   html body .tb-home .er-pyq-band-text{font-size:12.5px!important;line-height:1.4!important}
 }
+/* Mobile list overhaul (17 Dec 2026): series rows, offline panel, PYQ cards, hub tiles */
+@media(max-width:640px){
+  html body .test-row{padding:9px 11px!important;gap:5px!important;border-radius:14px!important}
+  html body .test-row h3{font-size:13.5px!important;line-height:1.28!important;margin:0 0 2px!important;gap:4px!important}
+  html body .test-row h3 .tag-free,html body .test-row h3 .tag-type{font-size:8.5px!important;padding:1px 6px!important;line-height:1.5!important;vertical-align:1px!important}
+  html body .test-row .test-meta{font-size:11.5px!important;line-height:1.35!important;margin:1px 0!important;white-space:nowrap!important;overflow:hidden!important}
+  html body .test-row .test-lang{display:inline-flex!important;align-items:center!important;gap:4px!important;font-size:11px!important;line-height:1.3!important;padding:2px 8px!important;min-height:0!important;margin-top:3px!important}
+  html body .test-row .test-lang svg{width:13px!important;height:13px!important}
+  html body .test-row .test-sections{display:none!important}
+  html body .test-row-actions,html body .test-row-actions-main{gap:6px!important;margin-top:2px!important}
+  html body .test-row .start-now{min-height:38px!important;height:38px!important;font-size:13.5px!important;padding:6px 10px!important;border-radius:11px!important}
+  html body .test-row .er-off-dl{min-height:38px!important;height:38px!important;font-size:12px!important;padding:6px 9px!important;border-radius:11px!important}
+  html body .test-row .er-fav-btn{flex:0 0 38px!important;width:38px!important;height:38px!important;min-height:38px!important}
+  html body .series-head{padding:11px 12px!important;border-radius:15px!important}
+  html body .er-offs-panel{display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:11px 12px!important}
+  html body .er-offs-panel>*{margin:0!important}
+  html body .er-offs-panel>div:first-child,html body .er-offs-panel>div:nth-child(2){flex:1 1 100%!important}
+  html body .er-offs-panel>div:nth-child(2){font-size:12px!important;line-height:1.4!important}
+  html body .er-offs-btn{flex:1 1 28%!important;min-height:38px!important;font-size:11.5px!important;line-height:1.3!important;padding:6px 4px!important;border-radius:11px!important}
+  html body .er-os-btn{flex:1 1 100%!important;min-height:32px!important;font-size:12px!important;padding:5px 8px!important}
+  html body .tb-home .exam-block .cat-card{padding:7px 8px!important}
+  html body .tb-home .exam-block .cat-card h3{font-size:12.5px!important;line-height:1.28!important}
+  html body .tb-home .exam-block .cat-card .card-meta2{font-size:10.5px!important;gap:1px 5px!important;line-height:1.32!important}
+  html body .tb-home .exam-block .cat-card .card-foot{padding-top:3px!important;gap:5px!important}
+  html body .tb-home .exam-block .cat-card .cat-go{min-height:30px!important;height:30px!important;font-size:11.5px!important}
+  html body .tb-home .exam-block .cat-card .card-lang{flex-basis:24px!important;width:24px!important;min-height:24px!important;height:24px!important}
+  html body .tb-home .er-pyq-subj>span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11px!important}
+  html body #er-my-study .er-hub-grid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+  html body #er-my-study .er-hub-tile{padding:7px 8px!important;border-radius:11px!important;min-height:0!important}
+  html body #er-my-study .er-hub-tile b{font-size:12px!important;line-height:1.28!important}
+  html body #er-my-study .er-hub-tile span{font-size:10.5px!important;line-height:1.3!important;-webkit-line-clamp:2!important}
+}
+@media(max-width:640px){
+  html body .er-offs-panel .er-offs-btn{flex:1 1 28%!important;width:auto!important;min-height:38px!important;height:auto!important;font-size:11.5px!important;padding:6px 4px!important}
+  html body .er-offs-panel .er-os-btn{flex:1 1 100%!important;width:auto!important;min-height:32px!important;font-size:12px!important;padding:5px 8px!important}
+  html body .tb-home .er-sf-head{min-height:40px!important;padding:7px 8px!important;gap:7px!important;font-size:13.5px!important}
+  html body .tb-home .series-head h1{font-size:19px!important;line-height:1.25!important;margin:0 0 4px!important}
+  html body .test-row .test-lang{padding:1px 7px!important;line-height:1.25!important}
+}
