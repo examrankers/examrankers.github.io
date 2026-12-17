@@ -3149,3 +3149,12 @@ html body:has([data-er-mnav="search"][aria-current]) .header-search:not(#er-nope
 html body:has([data-er-mnav="search"][aria-current]) .header-search:not(#er-nope) svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
 html body:has([data-er-mnav="search"][aria-current]) .header-search:not(#er-nope) .search-clear:not([hidden]){display:block!important;height:29px!important;min-height:29px!important;padding:0 9px!important;font-size:11px!important;white-space:nowrap!important;border-radius:9px!important;flex:0 0 auto!important}
 }
+
+/* mobile-0228 test-screen gap fix */
+@media(max-width:640px){
+html body .player-page:not(#er-nope) .er-stem{flex:0 1 auto!important;min-height:0!important}
+html body .player-page:not(#er-nope):not(.er-sol-page) .q-area{height:auto!important;max-height:100%!important}
+html body .player-page:not(#er-nope):not(.er-sol-page):not(.er-fit-1):not(.er-fit-2):not(.er-fit-3):not(.er-fit-4):not(.er-fit-5) .er-stem .q-text{font-size:16px!important;line-height:1.55!important}
+html body .player-page:not(#er-nope):not(.er-sol-page):not(.er-fit-1):not(.er-fit-2):not(.er-fit-3):not(.er-fit-4):not(.er-fit-5) .opt-row{font-size:15.5px!important;line-height:1.45!important;padding:11px 12px!important;min-height:48px!important}
+html body .player-page:not(#er-nope):not(.er-sol-page):not(.er-fit-1):not(.er-fit-2):not(.er-fit-3):not(.er-fit-4):not(.er-fit-5) .opt-rows{gap:7px!important}
+}
