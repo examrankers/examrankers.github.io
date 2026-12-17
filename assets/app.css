@@ -2598,3 +2598,13 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
 @media (max-width:640px){
   html body .player-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page.er-sol-page .q-no.q-no.q-no br{display:none!important}
 }
+
+/* Mobile TEST screen: sawal aur options ke beech gap khatm (Amarjeet ka
+   17 Dec shaam verdict). er-stem flex:1 se phailkar options ko neeche
+   dhakel raha tha; ab stem sawal ke barabar, lamba sawal andar scroll,
+   options turant neeche. */
+@media (max-width:640px){
+  html body .player-page.player-page.player-page.player-page.player-page:not(.er-sol-page) .q-area{justify-content:flex-start!important}
+  html body .player-page.player-page.player-page.player-page.player-page:not(.er-sol-page) .er-stem{flex:0 1 auto!important;min-height:0!important;max-height:36dvh!important;overflow-y:auto!important;padding:2px 2px 4px!important}
+  html body .player-page.player-page.player-page.player-page.player-page:not(.er-sol-page) .opt-rows{margin-top:6px!important}
+}
