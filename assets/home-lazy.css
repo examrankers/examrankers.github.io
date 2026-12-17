@@ -1254,3 +1254,16 @@ html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-ho
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-foot{margin-top:5px!important;padding:0!important;gap:5px!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-qotd-foot button{min-height:28px!important;height:28px!important;padding:2px 8px!important}
 }
+
+
+/* Mobile bada 1913: drawer poora ek screen mein fit */
+@media (max-width:640px){
+  html body #sidebar#sidebar{padding:8px 10px 10px!important}
+  html body #sidebar#sidebar .side-brand{padding:4px 10px!important;margin-bottom:6px!important}
+  html body #sidebar#sidebar .brand-mark{width:32px!important;height:32px!important}
+  html body #sidebar#sidebar .side-group{padding:1px 6px!important;margin-bottom:4px!important}
+  html body #sidebar#sidebar .side-label{margin:0 8px 1px!important;line-height:1.25!important;font-size:10px!important}
+  html body #sidebar#sidebar .side-item{min-height:36px!important;height:36px!important;padding:2px 9px!important;font-size:14px!important;gap:9px!important}
+  html body #sidebar#sidebar .side-item>*:first-child{width:28px!important;height:28px!important;min-width:28px!important;flex:0 0 28px!important}
+  html body #sidebar#sidebar .side-stats{padding:6px 11px!important;margin-top:4px!important}
+}

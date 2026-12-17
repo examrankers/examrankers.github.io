@@ -2689,3 +2689,47 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study .er-sec-head{margin:3px 0 2px!important}
   html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-study-toggle{min-height:38px!important;height:38px!important;margin-top:4px!important;padding:4px 10px!important}
 }
+
+/* Mobile bada 1913: poori test-soochi (series) screen compact + drawer poora fit */
+@media (max-width:640px){
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .crumb{margin:0 0 3px!important;padding:0!important;align-items:center!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .crumb button{min-height:22px!important;height:22px!important;padding:0 2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-head{padding:7px 10px!important;margin-bottom:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats{flex-wrap:wrap!important;overflow:visible!important;row-gap:3px!important;column-gap:4px!important;margin-top:4px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats>*{min-height:21px!important;height:21px!important;padding:1px 5px!important;font-size:10px!important;align-items:center!important;letter-spacing:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-tabs,html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-filter{margin-bottom:5px!important;gap:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-tabs button,html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-filter button{min-height:30px!important;height:30px!important;padding:3px 9px!important;font-size:11.5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-series-fold{min-height:32px!important;margin-bottom:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-series-fold-head{line-height:32px!important;font-size:12px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-list{margin-top:5px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-tab-note{padding:4px 8px!important;margin:0 0 4px!important;font-size:11px!important;line-height:1.35!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .year-divider{margin:4px 0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .year-divider .num{font-size:15px!important;line-height:1.25!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row{padding:6px 10px!important;gap:2px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row-main{gap:1px 6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row h3{font-size:13px!important;line-height:1.22!important;padding-right:0!important;align-items:center!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row .tag-free{padding:0 5px!important;font-size:9px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row .tag-type{padding:0 4px!important;font-size:7px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-meta{font-size:10.5px!important;line-height:1.3!important;padding:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-lang{min-height:17px!important;height:17px!important;padding:0 7px!important;font-size:10px!important;margin-right:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row-actions-main{margin-top:4px!important;gap:6px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row-actions-main button{min-height:34px!important;height:34px!important;margin-left:0!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .test-row-actions-main .start-now{flex:1 1 auto!important;font-size:13px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .er-list-more{min-height:40px!important;height:40px!important;padding:6px 14px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats .sp-track{width:34px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats svg{width:12px!important;height:12px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats>*:nth-child(3){order:4!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats>*:nth-child(4){order:3!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats>*:nth-child(5){order:5!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats>*:nth-child(6){order:6!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats .sp-track{width:24px!important}
+  html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home .series-stats .sections-info-btn svg{display:none!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar{padding:8px 10px 10px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-brand{padding:4px 10px!important;margin-bottom:6px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .brand-mark{width:32px!important;height:32px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-group{padding:1px 6px!important;margin-bottom:4px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-label{margin:0 8px 1px!important;line-height:1.25!important;font-size:10px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-item.side-item.side-item.side-item.side-item.side-item{min-height:36px!important;height:36px!important;padding:2px 9px!important;font-size:14px!important;gap:9px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-item svg{width:28px!important;height:28px!important;padding:5px!important;flex:0 0 28px!important}
+  html body aside.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar.sidebar .side-stats{padding:6px 11px!important;margin-top:4px!important}
+}
