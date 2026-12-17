@@ -1867,3 +1867,34 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .tb-home.tb-home.tb-home .test-row button{min-height:44px!important}
   html body .tb-home.tb-home.tb-home .series-panel>p:first-child{margin:4px 0 8px!important;font-size:12.5px!important;line-height:1.45!important}
 }
+
+/* Mobile PYQ bada update (17 Dec 2026): PYQ page par paper
+   y=766 se shuru hote the — band 334px, filter panel 148px,
+   pills aur group button milkar Subject ke baad bhi 251px.
+   Phone par filter band heading-button hai (dabane par khulta
+   hai), band/subject/pills compact, Chapter aur Part card
+   chhote — paper aur Part turant upar. Desktop jaisa tha. */
+.er-sf-fold-btn{display:none}
+@media(max-width:640px){
+  html body .er-sf-fold-btn{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:46px!important;padding:8px 14px!important;margin:0 0 8px!important;background:var(--surface,#fff)!important;border:1.5px solid var(--line,#d8def2)!important;border-radius:14px!important;font:inherit!important;font-size:14px!important;font-weight:800!important;color:var(--ink,#26335e)!important;cursor:pointer!important}
+  html body .er-sf.er-sf-folded{display:none!important}
+  html body .er-sf-fold-btn[hidden]{display:none!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band{padding:10px 12px!important;gap:6px!important;border-radius:14px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band h2{font-size:17px!important;line-height:1.28!important;margin:1px 0 2px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-band p{font-size:12px!important;line-height:1.4!important;margin:0!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-all{min-height:44px!important;height:44px!important;margin-top:6px!important;font-size:13.5px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj-note{font-size:12.5px!important;line-height:1.4!important;margin:7px 0 6px!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-subj{min-height:52px!important;padding:6px 7px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-pills{padding:2px 2px 6px!important;gap:6px!important}
+  html body .tb-home.tb-home.tb-home .er-cat-pill{min-height:44px!important;padding:7px 14px!important;font-size:13.5px!important}
+  html body .tb-home.tb-home.tb-home .er-home-cat-more{min-height:44px!important;margin:2px 0 8px!important}
+  html body .er-pyq-page.er-pyq-page .er-pyq-ch-grid:has(>[data-pyq-part]){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+  html body .er-pyq-page.er-pyq-page .er-pyq-ch{min-height:52px!important;padding:7px 8px!important}
+  html body .er-pyq-page.er-pyq-page .er-pyq-ch>span{font-size:9.5px!important;line-height:1.32!important;letter-spacing:-.02em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-kicker{display:none!important}
+  html body .tb-home.tb-home.tb-home .er-pyq-badges{display:inline-flex!important;gap:6px!important;margin-top:4px!important}
+  html body .er-pyq-page.er-pyq-page p:has(>[data-pyq-random]){display:flex!important;align-items:center!important;gap:8px!important}
+  html body .er-pyq-page.er-pyq-page [data-pyq-random]{flex:0 0 auto!important;min-height:44px!important;white-space:nowrap!important}
+  html body .er-pyq-page.er-pyq-page p:has(>[data-pyq-random])>span{font-size:11.5px!important;line-height:1.35!important}
+  html body .er-pyq-page.er-pyq-page .er-parts-more,html body .er-papers-more{min-height:46px!important;width:100%!important}
+}

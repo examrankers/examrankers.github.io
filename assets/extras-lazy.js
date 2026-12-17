@@ -1188,3 +1188,60 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile PYQ bada update (17 Dec 2026): filter panel phone par
+   148px poora khula paper list se pehle aata tha. Ab phone par
+   band heading-button hai — dabane par khulta hai, phir band.
+   Desktop par button chhupa hai aur panel jaisa tha waisa. */
+(function () {
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function label(open) {
+    return (isEnglish() ? "Filters" : "फ़िल्टर") +
+      (open ? " ▴" : " ▾");
+  }
+  function tag(panel) {
+    if (!panel || panel.dataset.erSfFold) return;
+    panel.dataset.erSfFold = "1";
+    panel.classList.add("er-sf-folded");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "er-sf-fold-btn";
+    btn.textContent = label(false);
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var open = panel.classList.toggle("er-sf-folded") === false;
+      btn.textContent = label(open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    panel.parentNode.insertBefore(btn, panel);
+    panel._erSfBtn = btn;
+  }
+  function refresh() {
+    document.querySelectorAll(".er-sf").forEach(function (panel) {
+      tag(panel);
+      if (panel._erSfBtn)
+        panel._erSfBtn.hidden = !!panel.hidden;
+    });
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true,
+        attributes: true, attributeFilter: ["hidden"] });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
