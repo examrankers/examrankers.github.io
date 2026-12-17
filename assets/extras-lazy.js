@@ -813,3 +813,86 @@
     document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* Mobile home bada update (17 Dec 2026): My Study lazy-load hokar
+   phone par 2,483px khul jaata tha, home 2,759 -> 5,307px ho
+   jaata tha aur "aaj ka sawal" + countdown bahut neeche dab
+   jaate the. Phone par dono bade hisse (Aaj aur Lakshya / Apna
+   Abhyaas Banao) band rahenge, bade 52px button dabane par ek
+   khulega, dusra band rahega. Desktop par sab jaisa tha. */
+(function () {
+  var GROUPS = [
+    { id: "er-study-today",
+      hi: "आज और लक्ष्य — लक्ष्य, टाइमर, Daily Quiz",
+      en: "Today & Goal — goal, timer, Daily Quiz" },
+    { id: "er-study-practice",
+      hi: "अपना अभ्यास बनाओ — अपना टेस्ट, Progress, केंद्र",
+      en: "Build Your Practice — custom test, progress, centres" }
+  ];
+  function isEnglish() {
+    try {
+      var l = localStorage.getItem("erUiLang") ||
+        document.documentElement.lang || "";
+      return /^en/i.test(l);
+    } catch (e) { return false; }
+  }
+  function refresh() {
+    var study = document.getElementById("er-my-study");
+    if (!study || !document.querySelector(".er-hero")) return;
+    GROUPS.forEach(function (g) {
+      var grp = document.getElementById(g.id);
+      if (!grp) return;
+      var btn = document.getElementById("er-study-toggle-" + g.id);
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "er-study-toggle-" + g.id;
+        btn.className = "btn btn-ghost er-study-toggle";
+        btn.addEventListener("click", function () {
+          var s = document.getElementById("er-my-study");
+          if (!s) return;
+          s.dataset.erStudyOpen =
+            s.dataset.erStudyOpen === g.id ? "" : g.id;
+          refresh();
+        });
+        grp.parentNode.insertBefore(btn, grp);
+      } else if (btn.nextElementSibling !== grp) {
+        grp.parentNode.insertBefore(btn, grp);
+      }
+      var open = study.dataset.erStudyOpen === g.id;
+      grp.classList.toggle("er-study-group-closed", !open);
+      var label = (isEnglish() ? g.en : g.hi) + (open ? " ▴" : " ▾");
+      if (btn.textContent !== label) btn.textContent = label;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    /* Purane chhote jump button ab inhi bade button ka kaam
+       karte hain, isliye phone par dohrao hatao (CSS). */
+    study.classList.add("er-study-accordion");
+  }
+  var queued = false;
+  var mo = new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; refresh(); }, 120);
+  });
+  function start() {
+    refresh();
+    if (document.body)
+      mo.observe(document.body, { childList: true, subtree: true });
+    /* Sidebar se My Study dabane par pehla hissa khula mile. */
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("a,button");
+      if (!t || !/My Study/.test(t.textContent || "")) return;
+      setTimeout(function () {
+        var s = document.getElementById("er-my-study");
+        if (s && !s.dataset.erStudyOpen) {
+          s.dataset.erStudyOpen = "er-study-today";
+          refresh();
+        }
+      }, 350);
+    }, true);
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

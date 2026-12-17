@@ -963,3 +963,13 @@ html body .tb-home .er-home-cat-more{display:block!important;width:100%!importan
 }
 @media(min-width:641px){.er-home-cat-more{display:none!important}}
 html body .er-home-cat-more.er-home-cat-more[hidden]{display:none!important}
+
+/* Mobile home: My Study ke dono bade hisse phone par band,
+   bade button se ek khulta hai (extras-lazy.js). Desktop par
+   sab dikhte hain, button nahi. */
+@media(max-width:640px){
+html body .tb-home #er-my-study.er-study-accordion .er-study-jumps{display:none!important}
+html body .tb-home #er-my-study .er-study-group.er-study-group-closed{display:none!important}
+html body .tb-home #er-my-study .er-study-toggle{display:block!important;width:100%!important;min-height:52px!important;height:auto!important;margin:8px 0 2px!important;padding:10px 12px!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;text-align:left!important;border-radius:12px!important;white-space:normal!important}
+}
+@media(min-width:641px){.er-study-toggle{display:none!important}}
