@@ -3190,3 +3190,23 @@ html body .sidebar:not(#er-nope) .side-stats .row{display:flex!important;align-i
 html body .sidebar:not(#er-nope) .side-stats .row span{white-space:nowrap!important}
 html body .sidebar:not(#er-nope) .side-stats .row b{white-space:nowrap!important}
 }
+
+/* er-mobile-0313: Series header/tabs ke chhupe button phone par dikhen + home PYQ/QOTD saaf */
+@media (max-width:640px){
+/* Series header: stats patti 671px side-scroll thi, Sections Info/+Chapter-wise/progress screen ke bahar the; ab wrap hokar sab dikhta hai */
+html body .tb-home:not(#er-nope) .series-head .series-stats{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:4px 6px!important;align-items:center!important}
+html body .tb-home:not(#er-nope) .series-head .series-stats>*{flex:0 1 auto!important;min-width:0!important;font-size:11px!important;line-height:1.3!important;padding:3px 7px!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .series-head .series-stats .sections-info-btn{min-height:30px!important}
+/* Series tabs: Full Test tab side-scroll mein chhupa tha; ab saare tab wrap hokar dikhte hain */
+html body .tb-home:not(#er-nope) .series-tabs{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:5px!important}
+html body .tb-home:not(#er-nope) .series-tabs>*{flex:0 1 auto!important;min-height:32px!important}
+/* Series page ke neeche home wali dohari category patti + "aur samuh" button nahi */
+html body .tb-home:not(#er-nope):has(.series-tabs) .er-cat-pills,html body .tb-home:not(#er-nope):has(.series-tabs) .er-home-cat-more{display:none!important}
+/* Home PYQ subject: 5 card 3+2 ki jagah poori chaudaai (3 upar, 2 neeche bade) */
+html body .er-pyq-subj-grid:not(#er-nope):has(>:nth-child(5):last-child){display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:6px!important}
+html body .er-pyq-subj-grid:not(#er-nope):has(>:nth-child(5):last-child)>.er-pyq-subj{grid-column:span 2!important;min-width:0!important}
+html body .er-pyq-subj-grid:not(#er-nope):has(>:nth-child(5):last-child)>.er-pyq-subj:nth-child(4),html body .er-pyq-subj-grid:not(#er-nope):has(>:nth-child(5):last-child)>.er-pyq-subj:nth-child(5){grid-column:span 3!important}
+/* Aaj ka sawal: neeche ke button side-scroll mein kate the, 24px chhote the; ab wrap, bade tap */
+html body .er-qotd-foot:not(#er-nope){display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:6px!important;height:auto!important}
+html body .er-qotd-foot:not(#er-nope)>button{flex:1 1 29%!important;min-width:0!important;min-height:36px!important;font-size:11.5px!important;line-height:1.2!important;padding:5px 4px!important;white-space:normal!important}
+}
