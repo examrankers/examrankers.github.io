@@ -2390,3 +2390,15 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 @media(max-width:640px){
   html body .analysis-head .star-btn svg{width:22px!important;height:22px!important}
 }
+
+
+/* Mobile bada update 17 Dec 0613: test screen label kate nahi.
+   Footer grid hai; keval akshar chhote, section pill barabar chaudi. */
+@media(max-width:640px){
+  html body .player-page .player-footer .foot-btn{font-size:11px!important;letter-spacing:-.3px!important;padding:11px 3px!important;white-space:nowrap!important;overflow:hidden!important}
+  html body .player-page .section-pill{font-size:11.5px!important;padding:8px 3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important}
+}
+@media(max-width:640px){
+  html body .player-page.er-fit .player-footer button.foot-btn{font-size:11px!important;padding:11px 5px!important}
+  html body .player-page.er-fit .section-pill{font-size:11.5px!important;padding:8px 3px!important}
+}
