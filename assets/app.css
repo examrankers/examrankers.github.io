@@ -2200,3 +2200,51 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .player-page.player-page.player-page .sec-prog-row b{font-size:12px!important;line-height:1.3!important}
   html body .player-page.player-page.player-page .sec-prog-row span{font-size:10.5px!important;line-height:1.35!important}
 }
+
+/* Mobile INSTRUCTIONS bada update (17 Dec 2026, 16:58 run):
+   Phone par Instructions 1568px lamba tha, "I am ready"
+   button y=1015 par (do screen neeche), language select
+   mein "English" kata hua, offline panel 70px, mode card
+   147px. Ab: poori chaurai, kasaa hua title/section/
+   language/note, chhote panel, mode card 2x2 compact,
+   marking/declare/ready ek saath saaf, offline/pacing/
+   guess fold patle. Desktop jaisa tha. */
+@media(max-width:640px){
+  html body .instr-page.instr-page.instr-page{width:100%!important;max-width:none!important;margin:0!important;padding:4px 0 6px!important}
+  html body .instr-page.instr-page.instr-page .instr-topbar{min-height:38px!important;height:38px!important;padding:0 8px!important;gap:4px!important}
+  html body .instr-page.instr-page.instr-page .instr-col{padding:6px 10px 10px!important}
+  html body .instr-page.instr-page.instr-page .instr-title{font-size:15.5px!important;line-height:1.28!important;gap:6px!important;align-items:flex-start!important}
+  html body .instr-page.instr-page.instr-page .instr-sub{font-size:11px!important;line-height:1.38!important;margin-top:3px!important}
+  html body .instr-page.instr-page.instr-page .instr-sec-line{font-size:11px!important;line-height:1.42!important;padding:5px 8px!important;margin-top:6px!important}
+  html body .instr-page.instr-page.instr-page .instr-lang-row{gap:7px!important;margin-top:7px!important;align-items:center!important}
+  html body .instr-page.instr-page.instr-page .instr-lang-row label,html body .instr-page.instr-page.instr-page .instr-lang-row>span{font-size:12.5px!important;white-space:nowrap!important}
+  html body .instr-page.instr-page.instr-page .instr-lang-row select{flex:1 1 auto!important;min-width:0!important;width:auto!important;height:38px!important;min-height:38px!important;padding:5px 24px 5px 8px!important;font-size:11.5px!important}
+  html body .instr-page.instr-page.instr-page .instr-notes{padding:0!important;margin-top:7px!important;gap:0!important}
+  html body .instr-page.instr-page.instr-page .lang-note{font-size:11px!important;line-height:1.45!important;padding:7px 9px!important;margin:0!important}
+  html body .instr-page.instr-page.instr-page .instr-panel{padding:8px 10px!important;margin:0 0 7px!important}
+  html body .instr-page.instr-page.instr-page .instr-panel h2{font-size:14.5px!important;line-height:1.3!important;margin:0 0 5px!important}
+  html body .instr-page.instr-page.instr-page .instr-list{padding-left:16px!important;margin:0!important}
+  html body .instr-page.instr-page.instr-page .instr-list li{font-size:11.5px!important;line-height:1.42!important;margin:0 0 2px!important}
+  html body .instr-page.instr-page.instr-page .mode-row{gap:6px!important;margin:0!important}
+  html body .instr-page.instr-page.instr-page .mode-card{padding:7px 8px!important;min-height:0!important}
+  html body .instr-page.instr-page.instr-page .mode-card b,html body .instr-page.instr-page.instr-page .mode-card strong{font-size:12.5px!important;line-height:1.3!important}
+  html body .instr-page.instr-page.instr-page .mode-card span,html body .instr-page.instr-page.instr-page .mode-card small,html body .instr-page.instr-page.instr-page .mode-card p{font-size:10.5px!important;line-height:1.35!important;margin:2px 0 0!important}
+  html body .instr-page.instr-page.instr-page .marking-grid{gap:5px!important}
+  html body .instr-page.instr-page.instr-page .marking-grid>*{padding:5px 3px!important;font-size:10.5px!important;line-height:1.35!important}
+  html body .instr-page.instr-page.instr-page .er-instr-declare .declare-box{min-height:38px!important;margin-top:2px!important;font-size:12.5px!important;align-items:center!important}
+  html body .instr-page.instr-page.instr-page .ready-row{margin-top:6px!important}
+  html body .instr-page.instr-page.instr-page .ready-row button{width:100%!important;height:46px!important;min-height:46px!important;padding:8px 14px!important;font-size:15px!important;justify-content:center!important}
+  html body .instr-page.instr-page.instr-page .er-off-panel{padding:7px 10px!important;margin:0 0 7px!important;min-height:0!important}
+  html body .instr-page.instr-page.instr-page .er-instr-fold-head{font-size:13.5px!important;line-height:1.35!important;margin:0!important;min-height:34px!important;align-items:center!important}
+  html body .instr-page.instr-page.instr-page .instr-footer{min-height:52px!important;padding:5px 8px!important;gap:6px!important}
+  html body .instr-page.instr-page.instr-page .instr-foot-btns{gap:6px!important}
+  html body .instr-page.instr-page.instr-page .instr-foot-btns .btn,html body .instr-page.instr-page.instr-page .instr-foot-btns button{min-height:40px!important;height:40px!important;padding:5px 12px!important}
+}
+@media(max-width:640px){
+  html body .instr-page.instr-page.instr-page .er-instr-declare{position:sticky!important;bottom:56px!important;z-index:30!important;display:flex!important;align-items:center!important;gap:8px!important;padding:7px 9px!important;margin:0 0 7px!important;box-shadow:0 8px 24px rgba(18,38,63,.20)!important;border:1px solid #c3d2f2!important;border-radius:14px!important}
+  html body .instr-page.instr-page.instr-page .er-instr-declare h2{display:none!important}
+  html body .instr-page.instr-page.instr-page .er-instr-declare .declare-box{flex:1 1 auto!important;min-width:0!important;min-height:44px!important;margin:0!important;font-size:11.5px!important;line-height:1.35!important;gap:7px!important}
+  html body .instr-page.instr-page.instr-page .er-instr-declare .ready-row{flex:0 0 auto!important;margin:0!important}
+  html body .instr-page.instr-page.instr-page .er-instr-declare .ready-row button{width:auto!important;height:44px!important;min-height:44px!important;padding:7px 12px!important;font-size:13px!important;line-height:1.25!important;white-space:normal!important;text-align:center!important}
+  html body .instr-page.instr-page.instr-page .instr-panel.er-instr-fold h2{font-size:12.5px!important;line-height:1.35!important}
+}
