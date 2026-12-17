@@ -2857,3 +2857,27 @@ html body .view-in.view-in .thanks-card.thanks-card>div button{min-height:40px!i
   html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-row{padding-top:4px!important;padding-bottom:4px!important;margin-top:2px!important;margin-bottom:2px!important}
   html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .q-head-row .q-tools button{min-height:23px!important;height:23px!important}
 }
+
+/* Mobile bada sudhaar (17 Dec 2026, 23:43 run): sawal aur option ke
+   beech gap zyada tha (stem se pehla option 11px, option-option 9px,
+   aakhri option se conf 11px = kul ~49px khaali) aur lambe
+   Hindi+English sawal ka English hissa scroll ke peeche tha. Saare
+   gap 4-5px karke wahi jagah sawal ko di gayi; option turant sawal
+   ke neeche. Keval mobile. */
+@media(max-width:640px){
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .er-stem{padding-bottom:2px!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-row{margin-top:2px!important;margin-bottom:2px!important;padding-top:3px!important;padding-bottom:3px!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-text{line-height:1.3!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .conf-row{margin-top:3px!important;padding-top:1px!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .q-card{gap:3px!important}
+}
+
+@media(max-width:640px){
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-rows{gap:3px!important;margin-top:2px!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .opt-row{margin-top:0!important;margin-bottom:0!important}
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page .q-area{padding-top:4px!important;padding-bottom:4px!important;margin-top:4px!important;margin-bottom:4px!important}
+}
+
+@media(max-width:640px){
+  html body .player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page.player-page:not([data-qfont="0"]):not([data-qfont="2"]) .er-stem .q-text{font-size:13.5px!important;line-height:1.38!important}
+}
