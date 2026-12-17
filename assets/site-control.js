@@ -242,8 +242,8 @@
   function isAdmin() {
     try {
       var p = JSON.parse(localStorage.getItem("erProfile") || "null");
-      return !!(p && String(p.email || "").trim().toLowerCase() ===
-        window.erLoginRecordAdminEmail);
+      return !!(p && window.erIsAdminEmail &&
+        window.erIsAdminEmail(p.email));
     } catch (e) { return false; }
   }
   window.erSiteControlData = function () { return data || localDraft(); };
@@ -471,8 +471,7 @@
         var unsub = fb.auth().onAuthStateChanged(function (user) {
           if (unsub) unsub();
           if (!user) { reject(new Error("not-logged-in")); return; }
-          if (String(user.email || "").trim().toLowerCase() !==
-              window.erLoginRecordAdminEmail) {
+          if (!window.erIsAdminEmail(user.email)) {
             reject(new Error("not-admin")); return;
           }
           var cleaned = clean(d);

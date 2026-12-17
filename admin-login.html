@@ -2,6 +2,9 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin Panel — ExamRankers</title>
@@ -365,10 +368,10 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   var profile = null;
   try { profile = JSON.parse(localStorage.getItem("erProfile") || "null"); } catch (e) {}
   var email = profile && profile.email ? String(profile.email).trim().toLowerCase() : "";
-  var admin = window.erLoginRecordAdminEmail;
+  var admin = null; /* asal jaanch erIsAdminEmail (hash) se */
   var gate = $("gate");
 
-  if (email !== admin) {
+  if (!window.erIsAdminEmail(email)) {
     /* Gate par hi Google login (14 Dec 2026): pehle yahan koi
        login button nahi tha — profile na ho to panel band hi
        rehta tha. Ab yahin admin account se login hota hai,
@@ -398,8 +401,8 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       window.erLoginRecordLoadSdk().then(function (fb) {
         var unsub = fb.auth().onAuthStateChanged(function (user) {
           if (unsub) unsub();
-          if (user && String(user.email || "").trim().toLowerCase() === admin) {
-            openPanel(user.displayName, admin);
+          if (user && window.erIsAdminEmail(user.email)) {
+            openPanel(user.displayName, String(user.email||"").trim().toLowerCase());
           }
         });
       }).catch(function () {});
@@ -419,7 +422,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
                 headers: { Authorization: "Bearer " + resp.access_token }
               }).then(function (r) { return r.json(); }).then(function (u) {
                 var em = String((u && u.email) || "").trim().toLowerCase();
-                if (em !== admin) {
+                if (!window.erIsAdminEmail(em)) {
                   gateMsg("ये admin email नहीं है (" + em +
                     ")। अपना admin account चुनो।"); return;
                 }
@@ -458,6 +461,25 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   }
   gate.classList.add("hidden");
   $("panel").classList.remove("hidden");
+  /* Suraksha (17 Dec 2026): panel sirf browser mein likhe profile se
+     nahi khulta — Firebase session bhi admin ka hona chahiye.
+     Session na ho / dusra account ho to gate par wapas.
+     SDK load na ho ya session jaanch atke to bhi gate par wapas
+     (fail-closed); gate se Google login karke phir khulega. */
+  if (window.erLoginRecordLoadSdk) {
+    var erGateKick = function () {
+      try { localStorage.removeItem("erProfile"); } catch (e) {}
+      location.reload();
+    };
+    var erGateTimer = setTimeout(erGateKick, 20000);
+    window.erLoginRecordLoadSdk().then(function (fb) {
+      var unsub2 = fb.auth().onAuthStateChanged(function (user) {
+        if (unsub2) unsub2();
+        clearTimeout(erGateTimer);
+        if (!user || !window.erIsAdminEmail(user.email)) erGateKick();
+      });
+    }).catch(function () { clearTimeout(erGateTimer); erGateKick(); });
+  }
 
   /* ---------- draft data ---------- */
   function control() {
@@ -704,7 +726,9 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       rows.map(function (r) {
         return [r.name, r.email, fmtDate(r.lastLogin), fmtDate(r.firstLogin),
           r.loginCount || 1].map(function (x) {
-            return '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+            var v = String(x == null ? "" : x);
+            if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+            return '"' + v.replace(/"/g, '""') + '"';
           }).join(",");
       }).join("\n");
     download("examrankers-login-list.csv", "\ufeff" + csv, "text/csv;charset=utf-8");
@@ -735,7 +759,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
               headers: { Authorization: "Bearer " + resp.access_token }
             }).then(function (r) { return r.json(); }).then(function (u) {
               var em = String((u && u.email) || "").trim().toLowerCase();
-              if (em !== admin) {
+              if (!window.erIsAdminEmail(em)) {
                 fail("ये admin email नहीं है (" + em + ")। अपना admin account चुनो।");
                 return;
               }
@@ -772,7 +796,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   /* Panel auth हालत: session hai ya nahi, saaf dikhao. */
   function paintAuth(user) {
     var el = $("auth-state"); if (!el) return;
-    if (user && String(user.email || "").trim().toLowerCase() === admin) {
+    if (user && window.erIsAdminEmail(user.email)) {
       el.innerHTML = '<span class="health-ok">Google/Firebase session बना है — ' +
         "login list और live दोनों चलेंगे।</span>";
     } else if (user) {
@@ -786,7 +810,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     var pb = $("panel-google");
     if (pb) {
       var okSession = !!(user &&
-        String(user.email || "").trim().toLowerCase() === admin);
+        window.erIsAdminEmail(user.email));
       pb.textContent = okSession ? "Google login फिर करो"
         : "👉 पहले यहाँ दबाकर admin login करो";
       pb.style.cssText = okSession ? "" :

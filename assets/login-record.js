@@ -16,7 +16,61 @@
     messagingSenderId: "58868598197",
     appId: "1:58868598197:web:29ae397be44015f92385fc"
   };
-  var ER_ADMIN_EMAIL = "amarjitkumar3210@gmail.com";
+
+  /* Admin email site par saaf nahi likha (17 Dec 2026): sirf uska
+     SHA-256 hash hai, jaanch hash mila kar hoti hai. Ye privacy hai,
+     asal suraksha Firebase login + Firestore rules hain. */
+  var ER_ADMIN_HASH = "453e1fcbdf4cc397a7a11e7f88c0d6a1b2ffdde7f34489824424899cabcf4393";
+  function erSha256(ascii) {
+    function rr(v,a){return (v>>>a)|(v<<(32-a));}
+    var maxWord=Math.pow(2,32), result="", words=[], bitLen=ascii.length*8;
+    var hash=erSha256.h=erSha256.h||[], k=erSha256.k=erSha256.k||[];
+    var primeCounter=k.length, isComposite={};
+    for (var candidate=2; primeCounter<64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i=0;i<313;i+=candidate) isComposite[i]=candidate;
+        hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+        k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+      }
+    }
+    ascii+="\x80";
+    while (ascii.length%64-56) ascii+="\x00";
+    for (var i=0;i<ascii.length;i++) {
+      var j=ascii.charCodeAt(i); if (j>>8) return "";
+      words[i>>2]|=j<<((3-i)%4)*8;
+    }
+    words[words.length]=(bitLen/maxWord)|0;
+    words[words.length]=bitLen;
+    for (var j=0;j<words.length;) {
+      var w=words.slice(j,j+=16), oldHash=hash;
+      hash=hash.slice(0,8);
+      for (var i=0;i<64;i++) {
+        var w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+        var temp1=hash[7]
+          +(rr(e,6)^rr(e,11)^rr(e,25))
+          +((e&hash[5])^((~e)&hash[6]))+k[i]
+          +(w[i]=(i<16)?w[i]:(w[i-16]
+            +(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]
+            +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+        var temp2=(rr(a,2)^rr(a,13)^rr(a,22))
+          +((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash=[(temp1+temp2)|0].concat(hash);
+        hash[4]=(hash[4]+temp1)|0;
+      }
+      for (var i=0;i<8;i++) hash[i]=(hash[i]+oldHash[i])|0;
+    }
+    for (var i=0;i<8;i++) {
+      for (var j=3;j+1;j--) {
+        var b=(hash[i]>>(j*8))&255;
+        result+=((b<16)?"0":"")+b.toString(16);
+      }
+    }
+    return result;
+  }
+  window.erIsAdminEmail = function (email) {
+    var em = String(email || "").trim().toLowerCase();
+    return !!em && erSha256(em) === ER_ADMIN_HASH;
+  };
   var SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 
   function configured() {
@@ -24,7 +78,6 @@
               ER_FIREBASE_CONFIG.authDomain && ER_FIREBASE_CONFIG.appId);
   }
   window.erLoginRecordConfigured = configured;
-  window.erLoginRecordAdminEmail = ER_ADMIN_EMAIL;
   /* Web config secret nahi hai; site-control halki REST jaanch
      ke liye istemal karta hai (SDK har page par nahi). */
   window.erFirebaseConfig = ER_FIREBASE_CONFIG;
@@ -134,7 +187,7 @@
       need: "Enter your email and password.",
       short: "Password must be at least 6 characters.",
       wrong: "Email or password is wrong. Try again.",
-      exists: "This email already has an account. Log in instead.",
+      exists: "Account could not be created. If you already have an account, log in instead.",
       bademail: "This email does not look right.",
       disabled: "Email login is being switched on. Please log in with Google for now.",
       reset: "Password reset email sent. Check your inbox.",
@@ -146,7 +199,7 @@
       need: "Email और password दोनों लिखो।",
       short: "Password कम से कम 6 अक्षर का रखो।",
       wrong: "Email या password गलत है। फिर कोशिश करो।",
-      exists: "इस email का account पहले से है। Login करो।",
+      exists: "Account नहीं बन पाया। पहले से account हो तो Login करो।",
       bademail: "Email सही नहीं लग रहा।",
       disabled: "Email login चालू हो रहा है। अभी Google से login करो।",
       reset: "Password बदलने का email भेज दिया। Inbox देखो।",
@@ -178,7 +231,7 @@
     box.innerHTML =
       '<div style="text-align:center;opacity:.65;font-size:13px;margin:2px 0 6px">— ' + t.or + ' —</div>' +
       '<input id="er-email-name" type="text" autocomplete="name" placeholder="' + t.name + '" style="' + inp + '">' +
-      '<input id="er-email-email" type="email" autocomplete="email" placeholder="' + t.email + '" style="' + inp + '">' +
+      '<input id="er-email-email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="' + t.email + '" style="' + inp + '">' +
       '<input id="er-email-pass" type="password" autocomplete="current-password" placeholder="' + t.pass + '" style="' + inp + '">' +
       '<button id="er-email-login" type="button" style="width:100%;padding:12px;margin-top:7px;border:0;border-radius:10px;background:#4b3fd6;color:#fff;font-size:15px;font-weight:600;cursor:pointer">' + t.login + '</button>' +
       '<button id="er-email-signup" type="button" style="width:100%;padding:11px;margin-top:7px;border:1px solid #4b3fd6;border-radius:10px;background:transparent;color:inherit;font-size:15px;cursor:pointer">' + t.signup + '</button>' +
@@ -250,7 +303,7 @@
         var unsub = fb.auth().onAuthStateChanged(function (user) {
           if (unsub) unsub();
           if (!user) { reject(new Error("not-logged-in")); return; }
-          if (String(user.email || "").trim().toLowerCase() !== ER_ADMIN_EMAIL) {
+          if (!window.erIsAdminEmail(user.email)) {
             reject(new Error("not-admin")); return;
           }
           firebase.firestore().collection("users").limit(1000).get()
