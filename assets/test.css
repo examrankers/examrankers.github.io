@@ -2405,3 +2405,58 @@ h2.section-title { font-size: 23px; margin: 8px 0 4px; font-weight: 700; line-he
 @media(max-width:640px){
   html body .player-page .player-footer .foot-btn,html body .player-page.er-fit .player-footer button.foot-btn{font-size:10.5px!important;letter-spacing:-.5px!important;padding:11px 1px!important}
 }
+
+/* Mobile bada update 17 Dec 0858: Result action bar + donut/table fix,
+   Solutions q-head pill kata hua theek (360px audit).
+   Result 2,306px: Analysis/Solutions button Report Card ke neeche
+   chhupe the, donut dusra card kata dikhta tha, section table har
+   section 63px. Solutions: q-no 377px chauda, Marks pill kata,
+   Save/Report alag 44px patti mein. */
+@media(max-width:640px){
+  /* --- Result: action hamesha neeche dikhe (bottom nav ke upar) --- */
+  html body .thanks-card>div{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;z-index:60!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:5px!important;margin:0!important;padding:7px!important;background:rgba(255,255,255,.96)!important;border:1px solid #dbe3f0!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(8,12,40,.22)!important;backdrop-filter:blur(8px)}
+  html body .thanks-card>div button,html body .thanks-card>div a{min-height:42px!important;height:42px!important;font-size:11px!important;line-height:1.15!important;padding:3px 2px!important;border-radius:11px!important;white-space:normal!important;overflow:hidden!important}
+  html body .view-in:has(.thanks-card){padding-bottom:118px!important}
+  html body .thanks-card{padding-bottom:10px!important}
+  /* --- Result: donut dono card saath, kata nahi --- */
+  html body .donut-grid{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:visible!important;gap:7px!important}
+  html body .donut-grid>*{min-width:0!important;width:auto!important;padding:7px 6px!important}
+  html body .donut-card h3{font-size:12.5px!important;margin:0 0 4px!important;text-align:center!important}
+  html body .donut-flex{flex-direction:column!important;align-items:center!important;gap:4px!important}
+  html body .donut-box{width:78px!important;height:78px!important;flex:0 0 78px!important}
+  html body .donut-box svg{width:78px!important;height:78px!important}
+  html body .donut-centre b{font-size:16px!important}
+  html body .donut-centre span{font-size:9px!important}
+  html body .donut-legend{width:100%!important;font-size:10.5px!important;gap:2px!important}
+  html body .donut-legend .row{gap:4px!important;padding:1px 0!important}
+  /* --- Result: section table sikudi, label padhne layak --- */
+  html body .resp-table tbody tr{display:grid!important;grid-template-columns:repeat(6,1fr)!important;margin-bottom:5px!important;padding:0 4px 4px!important}
+  html body .resp-table td:first-child{grid-column:1/-1!important;padding:4px 6px 2px!important;font-size:13px!important}
+  html body .resp-table td{padding:1px 1px 2px!important;font-size:13px!important;text-align:center!important}
+  html body .resp-table td::before{font-size:7.5px!important;letter-spacing:.2px!important;min-height:10px!important}
+  /* --- Result: report card aur next-test sikuda --- */
+  html body .report-tiles>*{padding:5px 3px!important}
+  html body .bar-rows{gap:3px!important}
+  html body .guess-line{font-size:12px!important;line-height:1.38!important;padding:6px 8px!important}
+  html body .er-next-grid>*{flex-basis:88%!important}
+  /* --- Solutions: q-head pill kate nahi, Save/Report usi patti mein --- */
+  html body .player-page:has(.sol-body) .q-area{position:relative!important}
+  html body .player-page:has(.sol-body) .q-head-row{padding:6px 8px!important}
+  html body .player-page:has(.sol-body) .q-no{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px!important;width:auto!important;max-width:100%!important;font-size:15px!important;padding-right:118px!important;box-sizing:border-box!important}
+  html body .player-page:has(.sol-body) .q-no .meta-pill{font-size:10px!important;padding:2px 7px!important;white-space:nowrap!important}
+  html body .player-page:has(.sol-body) .q-tools{position:absolute!important;top:6px!important;right:8px!important;display:flex!important;gap:5px!important;margin:0!important;padding:0!important;border:0!important}
+  html body .player-page:has(.sol-body) .q-tools .tool-btn{min-height:36px!important;height:36px!important;font-size:11.5px!important;padding:4px 11px!important;border-radius:999px!important}
+  html body .player-page:has(.sol-body) .sol-correct-line{font-size:14.5px!important;line-height:1.4!important;padding:8px 10px!important}
+  html body .player-page:has(.sol-body) .sol-subhead{font-size:15px!important;margin:10px 0 4px!important}
+  html body .player-page:has(.sol-body) .key-points>li{margin-bottom:4px!important;line-height:1.45!important}
+}
+@media(max-width:640px){
+  html body .view-in:has(.thanks-card){transform:none!important;animation:none!important}
+  html body .player-page:has(.sol-body) .q-tools{width:auto!important;flex:none!important;max-width:none!important;overflow:visible!important}
+  html body .donut-box{width:64px!important;height:64px!important;flex:0 0 64px!important}
+  html body .donut-box svg{width:64px!important;height:64px!important}
+  html body .donut-legend{font-size:10px!important}
+  html body .resp-table tbody tr{margin-bottom:3px!important;padding:0 4px 3px!important}
+  html body .resp-table td:first-child{padding:3px 6px 1px!important;font-size:12.5px!important}
+  html body .resp-table td{font-size:12.5px!important}
+}
