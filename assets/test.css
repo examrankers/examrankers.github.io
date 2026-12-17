@@ -2505,3 +2505,54 @@ html body .view-in.view-in .er-next p{font-size:12px!important;line-height:1.38!
 html body .view-in.view-in .er-next button,html body .view-in.view-in .thanks-card button{min-height:36px!important;font-size:12.5px!important;padding:5px 13px!important;border-radius:10px!important}
 html body .view-in.view-in .tb-card .btn{min-height:36px!important;font-size:12.5px!important;padding:5px 13px!important;border-radius:10px!important}
 }
+
+@media(max-width:640px){
+/* Mobile journey overhaul: Instructions full-width panels, palette sheet fits above footer, footer/result labels unclipped */
+html body .instr-page.instr-page{padding-bottom:8px!important}
+html body .instr-page.instr-page .instr-topbar{min-height:44px!important;height:44px!important}
+html body .instr-page.instr-page .instr-tab{min-height:44px!important;height:44px!important;font-size:14px!important;padding:6px 8px!important}
+html body .instr-page.instr-page .instr-col{gap:8px!important;padding-top:8px!important}
+html body .instr-page.instr-page .instr-title{font-size:19px!important;line-height:1.28!important;margin:0!important}
+html body .instr-page.instr-page .instr-sub{font-size:12.5px!important;line-height:1.4!important;margin:2px 0 0!important}
+html body .instr-page.instr-page .instr-sec-line{font-size:12.5px!important;line-height:1.45!important;padding:7px 9px!important;margin:0!important;border-radius:10px!important}
+html body .instr-page.instr-page .instr-lang-row{gap:8px!important;margin:0!important}
+html body .instr-page.instr-page .instr-lang-select{min-height:42px!important;height:42px!important;font-size:13.5px!important;flex:1 1 auto!important;min-width:0!important}
+html body .instr-page.instr-page .instr-notes{padding:8px 10px!important;margin:0!important;border-radius:10px!important}
+html body .instr-page.instr-page .instr-notes p{font-size:12px!important;line-height:1.45!important;margin:0!important}
+html body .instr-page.instr-page .er-off-panel{padding:9px 11px!important;margin:0 0 8px!important;border-radius:12px!important}
+html body .instr-page.instr-page .er-off-panel h3,html body .instr-page.instr-page .er-off-panel h4{font-size:15px!important;margin:0 0 3px!important}
+html body .instr-page.instr-page .er-off-panel p{font-size:12.5px!important;line-height:1.4!important;margin:0 0 7px!important}
+html body .instr-page.instr-page .er-off-panel button{min-height:42px!important;height:42px!important;font-size:13px!important;padding:6px 12px!important}
+html body .instr-page.instr-page .instr-panel{padding:9px 10px!important;margin:0 0 8px!important;border-radius:12px!important;box-sizing:border-box!important}
+html body .instr-page.instr-page .instr-panel h3{font-size:13.5px!important;margin:0 0 6px!important;line-height:1.3!important}
+html body .instr-page.instr-page .instr-panel p,html body .instr-page.instr-page .instr-panel li{font-size:11.5px!important;line-height:1.42!important}
+html body .instr-page.instr-page .instr-list{margin:0!important;padding-left:17px!important}
+html body .instr-page.instr-page .instr-list li{margin-bottom:4px!important}
+html body .instr-page.instr-page .mode-row{gap:6px!important}
+html body .instr-page.instr-page .mode-card{min-height:48px!important;padding:7px 8px!important;border-radius:11px!important;font-size:12.5px!important;line-height:1.35!important}
+html body .instr-page.instr-page .marking-grid{gap:6px!important}
+html body .instr-page.instr-page .marking-cell{padding:6px 4px!important;font-size:12px!important;line-height:1.35!important}
+html body .instr-page.instr-page .guess-line,html body .instr-page.instr-page .pace-plan-line{font-size:12.5px!important;line-height:1.45!important;margin:3px 0!important}
+html body .instr-page.instr-page .instr-footer{padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;gap:4px!important}
+html body .instr-page.instr-page .instr-foot-meta{font-size:12.5px!important;gap:10px!important}
+html body .instr-page.instr-page .instr-foot-time{font-size:12.5px!important}
+html body .instr-page.instr-page .instr-foot-btns{gap:8px!important}
+html body .instr-page.instr-page .instr-foot-btns button{min-height:44px!important;height:44px!important;font-size:14.5px!important;border-radius:11px!important}
+/* Palette sheet: all 25 numbers + 4 sections visible above the footer, no hidden row */
+html body .player-page.player-page .palette-rail.sheet-open{bottom:61px!important;max-height:calc(100dvh - 125px)!important;overflow-y:auto!important;border-radius:18px 18px 0 0!important}
+html body .player-page.player-page .palette-head{min-height:48px!important;height:48px!important;padding:4px 10px!important;font-size:13.5px!important}
+html body .player-page.player-page .palette-body{padding:7px 10px 10px!important}
+html body .player-page.player-page .legend-grid{gap:3px 10px!important;margin:0 0 5px!important}
+html body .player-page.player-page .legend-item{font-size:11.5px!important;line-height:1.3!important;min-height:16px!important}
+html body .player-page.player-page .sec-prog-head{font-size:11px!important;margin:2px 0 5px!important;letter-spacing:.04em!important}
+html body .player-page.player-page .sec-prog{gap:6px!important;margin:0 0 8px!important}
+html body .player-page.player-page .sec-prog-row{min-height:46px!important;padding:6px 8px!important;font-size:11.5px!important;line-height:1.32!important;border-radius:10px!important}
+html body .player-page.player-page .pal-grid2{gap:5px!important}
+html body .player-page.player-page .pal-grid2 .pal-tile{min-height:36px!important;height:36px!important;font-size:13px!important;border-radius:10px!important}
+/* Test footer + option eliminate tap targets, labels never clipped */
+html body .player-page.player-page .player-footer{gap:5px!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+html body .player-page.player-page .player-footer .foot-btn{font-size:11.5px!important;letter-spacing:-.2px!important;padding:4px 2px!important;white-space:normal!important;line-height:1.15!important;min-width:0!important}
+html body .player-page.player-page .er-elim,html body .player-page.player-page button[class*=elim]{min-width:40px!important;min-height:40px!important;width:40px!important;height:40px!important}
+/* Result action buttons fully readable */
+html body .view-in.view-in .thanks-card .outline-cyan-btn{font-size:11.5px!important;padding:5px 3px!important;white-space:normal!important;line-height:1.2!important;min-height:42px!important}
+}

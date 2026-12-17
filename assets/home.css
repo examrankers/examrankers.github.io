@@ -841,3 +841,11 @@ html body .tb-home.tb-home .series-card .test-sections,html body .tb-home.tb-hom
 html body .tb-home.tb-home .series-cta{min-height:24px!important;height:24px!important;font-size:11.5px!important;padding:2px 9px!important;border-radius:8px!important;margin-top:1px!important}
 html body .tb-home.tb-home .hh-more{min-height:34px!important;height:34px!important;font-size:12px!important;margin-top:5px!important}
 }
+
+@media(max-width:640px){
+/* Home mobile: counts and series type line fully visible, chips easier to tap */
+html body .tb-home.tb-home .er-cat-counts{font-size:9.5px!important;letter-spacing:-.3px!important;white-space:nowrap!important;line-height:1.35!important}
+html body .tb-home.tb-home .series-tabs-line{white-space:nowrap!important;font-size:9px!important;letter-spacing:-.3px!important;line-height:1.35!important}
+}
+
+@media(max-width:640px){html body .view-in.view-in .thanks-card .outline-cyan-btn{font-size:11.5px!important;padding:5px 3px!important;white-space:normal!important;line-height:1.2!important;min-height:42px!important}}
