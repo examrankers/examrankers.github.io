@@ -2764,3 +2764,14 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-start,html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .er-next-card .er-off-dl{width:100%!important;min-height:42px!important;height:42px!important;margin-top:2px!important;justify-content:center!important}
   html body .instr-page.instr-page.instr-page.instr-page.instr-page .instr-col{padding-bottom:120px!important}
 }
+
+/* Mobile bada sudhaar (17 Dec 2026, 22:58 run): Instructions par neeche
+   do chipki pattiyan (declare 56 + footer 52) Mode card dhak rahi thin;
+   dono patli ki gayin taaki chaaron Mode zyada dikhen. Keval mobile. */
+@media(max-width:640px){
+  html body .instr-page.instr-page.instr-page.instr-page.instr-page .er-instr-declare{bottom:50px!important;padding:5px 8px!important;margin-bottom:5px!important}
+  html body .instr-page.instr-page.instr-page.instr-page.instr-page .er-instr-declare .declare-box{min-height:36px!important;font-size:11px!important}
+  html body .instr-page.instr-page.instr-page.instr-page.instr-page .er-instr-declare .ready-row button{height:38px!important;min-height:38px!important;font-size:12px!important;padding:5px 10px!important}
+  html body .instr-page.instr-page.instr-page.instr-page.instr-page .instr-footer{min-height:46px!important;padding:4px 8px!important}
+  html body .instr-page.instr-page.instr-page.instr-page.instr-page .instr-footer button{min-height:38px!important;height:38px!important}
+}
