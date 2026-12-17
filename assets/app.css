@@ -2775,3 +2775,13 @@ h2.section-title{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em}
   html body .instr-page.instr-page.instr-page.instr-page.instr-page .instr-footer{min-height:46px!important;padding:4px 8px!important}
   html body .instr-page.instr-page.instr-page.instr-page.instr-page .instr-footer button{min-height:38px!important;height:38px!important}
 }
+
+/* Mobile bada sudhaar (17 Dec 2026, 23:28 run): Result ki chipki action
+   patti ~140px unchi thi aur Report Card dhak rahi thi; button 42->37px,
+   note chhota, neeche ki khaali jagah kam. Keval mobile. */
+@media(max-width:640px){
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div{gap:4px!important;padding:5px!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div>button{min-height:37px!important;font-size:11px!important;padding:3px 3px!important;line-height:1.2!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in .thanks-card>div>.card-sub{font-size:10.5px!important;line-height:1.3!important}
+  html body .view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in.view-in:has(.thanks-card){padding-bottom:158px!important}
+}
