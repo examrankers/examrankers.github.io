@@ -3386,3 +3386,74 @@ html body .tb-home:not(#er-nope) .er-qotd,html body .tb-home:not(#er-nope) .er-c
 @media (max-width:640px){
 html body .tb-home.tb-home.tb-home.tb-home.tb-home .series-head .series-stats .sections-info-btn{min-height:36px!important;height:auto!important;padding:7px 12px!important}
 }
+
+/* Mobile BADA 0413: homepage chhota (kuch chhupa/kata nahi), tap bade */
+@media (max-width:640px){
+html body .tb-home:not(#er-nope) .er-hero{padding:8px 12px!important}
+html body .tb-home:not(#er-nope) .er-hero h1{font-size:20px!important;line-height:1.18!important;margin:4px 0!important}
+html body .tb-home:not(#er-nope) .er-hero p{font-size:12.5px!important;line-height:1.35!important;margin:2px 0 6px!important}
+html body .tb-home:not(#er-nope) .er-hero-ctas{gap:6px!important}
+html body .tb-home:not(#er-nope) .er-hero-ctas>*{min-height:36px!important;padding:8px 10px!important;font-size:13.5px!important}
+html body .tb-home:not(#er-nope) .er-hero-pop{gap:5px!important;margin-top:6px!important}
+html body .tb-home:not(#er-nope) .er-hero-pop button{min-height:34px!important;padding:6px 10px!important;font-size:12px!important}
+html body .tb-home:not(#er-nope) .er-cat-grid{gap:6px!important}
+html body .tb-home:not(#er-nope) .er-cat-card{padding:8px 10px!important}
+html body .tb-home:not(#er-nope) .er-cat-exams{font-size:11.5px!important;line-height:1.3!important}
+html body .tb-home:not(#er-nope) .er-pyq-band{padding:9px 10px!important;gap:8px!important}
+html body .tb-home:not(#er-nope) .er-pyq-band-text p{font-size:12px!important;line-height:1.35!important;margin:2px 0!important}
+html body .tb-home:not(#er-nope) .er-pyq-all{min-height:38px!important;padding:7px 10px!important;font-size:13px!important}
+html body .tb-home:not(#er-nope) .er-pyq-subj-note{font-size:12px!important;line-height:1.35!important;margin:4px 0!important}
+html body .tb-home:not(#er-nope) .er-pyq-subj-grid{gap:6px!important}
+html body .tb-home:not(#er-nope) .er-pyq-subj{padding:8px 9px!important;min-height:48px!important}
+html body .tb-home:not(#er-nope) .er-cat-pills{gap:5px!important}
+html body .tb-home:not(#er-nope) .er-cat-pill{min-height:34px!important;padding:6px 10px!important;font-size:12.5px!important}
+html body .tb-home:not(#er-nope) .cat-block{margin-top:6px!important}
+html body .tb-home:not(#er-nope) .series-grid{gap:6px!important}
+html body .tb-home:not(#er-nope) .series-card{padding:8px 10px!important}
+html body .tb-home:not(#er-nope) .er-study-toggle{min-height:38px!important;padding:8px 10px!important}
+html body .tb-home:not(#er-nope) .er-qotd{padding:8px 10px!important}
+html body .tb-home:not(#er-nope) .er-qotd-opts{gap:6px!important}
+html body .tb-home:not(#er-nope) .er-qotd-opt{min-height:38px!important;padding:7px 9px!important;font-size:13px!important}
+html body .tb-home:not(#er-nope) .er-qotd-foot button{min-height:36px!important;padding:6px 8px!important;font-size:12px!important}
+html body .tb-home:not(#er-nope) .er-cd{padding:8px 10px!important}
+html body .tb-home:not(#er-nope) .er-cd-sub{font-size:12px!important;line-height:1.35!important;margin:2px 0 6px!important}
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips{gap:5px!important}
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips>*{min-height:33px!important;padding:5px 7px!important;font-size:11px!important;line-height:1.15!important}
+html body .tb-home:not(#er-nope) .er-cd-row{gap:6px!important;margin-top:6px!important}
+html body .tb-home:not(#er-nope) .er-cd-field label{font-size:12px!important}
+html body .tb-home:not(#er-nope) .er-cd-field input{min-height:38px!important;height:38px!important;padding:7px 9px!important;font-size:13px!important}
+html body .tb-home:not(#er-nope) .er-cd-btn{min-height:40px!important;padding:9px 12px!important}
+html body .tb-home:not(#er-nope) .site-foot{padding:6px 8px!important}
+
+
+html body .tb-home:not(#er-nope) .er-qotd-foot{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:5px!important}
+html body .tb-home:not(#er-nope) .er-qotd-foot button{min-height:36px!important;height:auto!important;font-size:11px!important;padding:5px 4px!important;line-height:1.2!important;white-space:normal!important}
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;max-width:100%!important;box-sizing:border-box!important;gap:5px!important}
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips>*{min-height:34px!important;height:auto!important;padding:4px 2px!important;font-size:10.5px!important;text-align:center!important;line-height:1.15!important}
+html body .tb-home:not(#er-nope) .er-pyq-subj{min-height:0!important;padding:5px 6px!important}
+html body .tb-home:not(#er-nope) .series-card{padding:6px 8px!important}
+html body .instr-page:not(#er-nope) .mode-card{min-height:0!important;padding:8px 9px!important}
+html body .instr-page:not(#er-nope) .instr-panel{padding:8px!important}
+
+html body .tb-home:not(#er-nope) .er-hero p{font-size:12px!important;line-height:1.32!important}
+html body .tb-home:not(#er-nope) .er-hero-pop button{min-height:33px!important;padding:5px 9px!important;font-size:11.5px!important}
+html body .tb-home:not(#er-nope) .er-cat-card{padding:6px 8px!important}
+html body .tb-home:not(#er-nope) .er-cat-card h3{font-size:13.5px!important;line-height:1.22!important;margin:0!important}
+html body .tb-home:not(#er-nope) .series-card h3{font-size:12.5px!important;line-height:1.26!important;margin:0!important}
+html body .tb-home:not(#er-nope) .series-tabs-line{font-size:10.5px!important;line-height:1.3!important}
+
+html body .tb-home:not(#er-nope) .er-cd-chips.er-cd-chips>*{min-width:0!important;width:100%!important;box-sizing:border-box!important;font-size:10px!important;padding:4px 1px!important;white-space:normal!important}
+html body .tb-home:not(#er-nope) .er-cat-card h3{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* Series page: chhote tap bade */
+html body .view-in:not(#er-nope) button.sections-info-btn.sections-info-btn,html body .tb-home:not(#er-nope) button.sections-info-btn.sections-info-btn{min-height:38px!important;height:auto!important;padding:8px 12px!important;font-size:12.5px!important}
+html body .view-in:not(#er-nope) .test-tabs button,html body .view-in:not(#er-nope) .filter-chip{min-height:36px!important;padding:7px 11px!important}
+/* Instructions: checkbox bada, page kasa hua */
+html body .instr-page:not(#er-nope) input[type=checkbox]{width:28px!important;height:28px!important;min-width:28px!important;accent-color:#5b3df5!important}
+html body .instr-page:not(#er-nope) .instr-list{font-size:13.5px!important;line-height:1.42!important}
+html body .instr-page:not(#er-nope) .instr-list li{margin:2px 0!important}
+html body .instr-page:not(#er-nope) .mode-card{padding:9px 10px!important;min-height:64px!important}
+html body .instr-page:not(#er-nope) .marking-cell{padding:7px 4px!important}
+html body .instr-page:not(#er-nope) .instr-panel{padding:10px!important;margin-top:8px!important}
+html body .instr-page:not(#er-nope) .instr-lang-select{min-height:40px!important;font-size:13.5px!important}
+html body .instr-page:not(#er-nope) .instr-declare,html body .instr-page:not(#er-nope) .declare-bar{padding:8px 10px!important;gap:8px!important}
+}
