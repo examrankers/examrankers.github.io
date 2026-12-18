@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,7 +101,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
 .login-user .lu-count{color:#3b2fb0}
 @media(max-width:520px){.login-grid{grid-template-columns:1fr}.login-tools .btn{flex:1 1 auto}}
 </style>
-</head>
+<script>/* er-frame-guard: dusri site ke frame mein ExamRankers na khule (clickjacking rok); apna admin preview (same-origin) chalta rahe. */(function(){try{if(window.top!==window.self){var ok=false;try{ok=window.top.location.origin===location.origin;}catch(e){}if(!ok){document.documentElement.style.display="none";try{window.top.location.href=location.href;}catch(e){}}}}catch(e){}})();</script></head>
 <body>
 <header>
   <img src="assets/logo-mark.webp" alt="ExamRankers">
@@ -401,7 +401,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       window.erLoginRecordLoadSdk().then(function (fb) {
         var unsub = fb.auth().onAuthStateChanged(function (user) {
           if (unsub) unsub();
-          if (user && window.erIsAdminEmail(user.email)) {
+          if (user && user.emailVerified && window.erIsAdminEmail(user.email)) {
             openPanel(user.displayName, String(user.email||"").trim().toLowerCase());
           }
         });
@@ -422,7 +422,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
                 headers: { Authorization: "Bearer " + resp.access_token }
               }).then(function (r) { return r.json(); }).then(function (u) {
                 var em = String((u && u.email) || "").trim().toLowerCase();
-                if (!window.erIsAdminEmail(em)) {
+                if (!window.erIsAdminEmail(em) || !(u && u.email_verified)) {
                   gateMsg("ये admin email नहीं है (" + em +
                     ")। अपना admin account चुनो।"); return;
                 }
@@ -459,8 +459,10 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     });
     return;
   }
-  gate.classList.add("hidden");
-  $("panel").classList.remove("hidden");
+  /* Panel tabhi dikhega jab Firebase session admin ka
+     aur email verified pakka ho jaye (18 Dec 2026). */
+  gate.innerHTML = "<h2>Admin Panel — जाँच हो रही है…</h2>" +
+    "<p>एक पल रुकिए, login की जाँच हो रही है।</p>";
   /* Suraksha (17 Dec 2026): panel sirf browser mein likhe profile se
      nahi khulta — Firebase session bhi admin ka hona chahiye.
      Session na ho / dusra account ho to gate par wapas.
@@ -476,9 +478,15 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       var unsub2 = fb.auth().onAuthStateChanged(function (user) {
         if (unsub2) unsub2();
         clearTimeout(erGateTimer);
-        if (!user || !window.erIsAdminEmail(user.email)) erGateKick();
+        if (!user || !user.emailVerified ||
+            !window.erIsAdminEmail(user.email)) erGateKick();
+        else { gate.classList.add("hidden");
+          $("panel").classList.remove("hidden"); }
       });
     }).catch(function () { clearTimeout(erGateTimer); erGateKick(); });
+  } else {
+    try { localStorage.removeItem("erProfile"); } catch (e) {}
+    location.reload();
   }
 
   /* ---------- draft data ---------- */
