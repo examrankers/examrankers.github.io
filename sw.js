@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v562";
+var CACHE = "examrankers-v563";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -62,9 +62,12 @@ self.addEventListener("install", function (e) {
      addAll ki tarah poora install nahi girta */
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(SHELL.map(function (u) {
-      return fetch(u, { cache: "reload" }).then(function (res) {
-        if (res && res.ok) return c.put(u, res);
-        return null;
+      return caches.match(u, { ignoreSearch: true }).then(function (hit) {
+        if (hit) return c.put(u, hit);
+        return fetch(u, { cache: "reload" }).then(function (res) {
+          if (res && res.ok) return c.put(u, res);
+          return null;
+        });
       }).catch(function () {});
     }));
   }).then(function () { return self.skipWaiting(); }));
@@ -88,9 +91,25 @@ self.addEventListener("fetch", function (e) {
   if (req.headers.get("range")) return;
   if (url.pathname.endsWith("/sw.js") ||
       url.pathname.endsWith("/admin-login.html")) return;
+  var isAsset = url.pathname.endsWith(".js") ||
+                url.pathname.endsWith(".css");
+  if (isAsset) {
+    /* Speed (18 Dec 2026): JS/CSS cache se turant, peeche server
+       se taaza copy (stale-while-revalidate). Pehle har file har
+       baar network se aati thi — exam khulne mein der hoti thi.
+       Naya version agle khulne par dikhta hai; page (HTML)
+       hamesha taaza network se aata hai. */
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      var net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
+        putSafe(req.url.split("?")[0], res);
+        return res;
+      }).catch(function () { return hit; });
+      return hit || net;
+    }));
+    return;
+  }
   var isPage = req.mode === "navigate" || url.pathname.endsWith(".html") ||
-               url.pathname.endsWith("/") || url.pathname.endsWith(".js") ||
-               url.pathname.endsWith(".css");
+               url.pathname.endsWith("/");
   if (isPage) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       /* 17 Dec 2026: page/JS/CSS hamesha server se revalidate —

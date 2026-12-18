@@ -574,6 +574,13 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     warm("assets/test-ui.js");
     warm("assets/player-shared.js");
     warm("assets/t/" + id + ".js");
+    if (!done["assets/test.css"]) {
+      done["assets/test.css"] = 1;
+      var lc = document.createElement("link");
+      lc.rel = "prefetch"; lc.as = "style";
+      lc.href = "assets/test.css";
+      document.head.appendChild(lc);
+    }
   }
   function targetOf(e) {
     var t = e.target;
