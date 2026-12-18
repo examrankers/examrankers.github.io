@@ -3628,3 +3628,21 @@ html body .view-in:not(#er-nope):has(.thanks-card) .thanks-card>div:has(>.cyan-b
 html body .view-in:not(#er-nope):has(.thanks-card) .thanks-card>div:has(>.cyan-btn)>button{min-height:38px!important;height:38px!important;font-size:11px!important;line-height:1.1!important;padding:2px!important;border-radius:10px!important}
 html body .view-in:not(#er-nope):has(.thanks-card) .thanks-card>div:has(>.cyan-btn)>p{display:none!important}
 }
+/* Mobile BADA: Solutions hal padhne layak (18 Dec 0613) - gehra text gehre bg par tha */
+@media (max-width:640px){
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-body{color:#eef1ff!important;font-size:13px!important;line-height:1.42!important;padding:6px 2px 2px!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-body p,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-body li,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-body .sol-text,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-body .sol-en-inline{color:#e6ebff!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-subhead{color:#ffb25e!important;font-size:14px!important;margin:10px 0 5px!important;gap:6px!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-subhead.mistake{color:#ff9d9d!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .key-points,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-steps{margin:2px 0 0!important;padding:0!important;list-style:none!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .key-points>li,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-steps>li{position:relative!important;padding:1px 0 1px 30px!important;margin:0 0 5px!important;line-height:1.42!important;min-height:24px!important;box-sizing:border-box!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .key-points>li::before,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-steps>li::before{left:0!important;top:1px!important;width:23px!important;height:23px!important;min-width:23px!important;font-size:12px!important;line-height:23px!important;text-align:center!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-extra{background:#fff7e8!important;color:#26344a!important;padding:8px 10px!important;margin-top:10px!important;border-radius:12px!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-extra p,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-extra li,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-extra .sol-en-inline{color:#26344a!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-extra .sol-subhead{color:#92600a!important;margin:2px 0 5px!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .opt-row.wrong .opt-en-inline,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .opt-row.wrong .opt-letter,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .opt-row.wrong .lang-slash{color:#ff9d9d!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .opt-row.right .opt-en-inline,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .opt-row.right .opt-letter,html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .opt-row.right .lang-slash{color:#5eeaa0!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .helpful-row{color:#e6ebff!important;margin-top:10px!important;padding-top:8px!important;gap:7px!important;font-size:12.5px!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .helpful-row button{min-height:38px!important;height:38px!important;padding:4px 14px!important}
+html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-correct-line{color:#ffffff!important;background:rgba(46,160,90,.18)!important;border-radius:10px!important;padding:7px 9px!important;margin:0 0 6px!important}
+}
