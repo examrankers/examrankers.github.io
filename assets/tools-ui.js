@@ -4775,7 +4775,7 @@
             solLangNote +
             '<h3 class="sol-subhead">' + TB_ICONS.key + (solBoth ? 'मुख्य बिंदु / Key Points' : 'Key Points') + '</h3>' +
             '<ul class="key-points">' + keyPoints + '</ul>' +
-            solExtraBlock + enSolBlock +
+            solExtraBlock + (enSolBlock ? '<details class="er-sol-other"><summary>' + (lang === "en" ? "हिंदी में हल देखें" : "English में हल देखें") + '</summary>' + enSolBlock + '</details>' : '') + /* er-m2205 ek samay ek bhasha */
             (mistakePoints
               ? '<h3 class="sol-subhead mistake">' + TB_ICONS.alert + 'Mistake Points</h3>' +
                 '<ul class="key-points">' + mistakePoints + '</ul>'
