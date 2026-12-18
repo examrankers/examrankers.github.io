@@ -423,6 +423,14 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
 function erSeriesFilterSync() {
   var bar = document.querySelector(".series-filter");
   if (!bar) return;
+
+  var erTabsEl = document.querySelector(".series-tabs");
+  var erSelTab = erTabsEl && erTabsEl.querySelector('[aria-selected="true"]');
+  if (erTabsEl && erSelTab &&
+      (erSelTab.offsetLeft - erTabsEl.offsetLeft < erTabsEl.scrollLeft ||
+       erSelTab.offsetLeft - erTabsEl.offsetLeft + erSelTab.offsetWidth > erTabsEl.scrollLeft + erTabsEl.clientWidth)) {
+    erTabsEl.scrollLeft = Math.max(0, erSelTab.offsetLeft - erTabsEl.offsetLeft - 6);
+  }
   var panel = document.querySelector("[data-series-panel]:not([hidden])");
   var rows = panel ? panel.querySelectorAll(".test-row") : [];
   bar.hidden = !rows.length;
@@ -452,10 +460,35 @@ function erSeriesFilterSync() {
       row.getAttribute("data-row-type") === sel;
     row.hidden = !show;
   });
+
+  /* er-m2145 mobile bada 18 Dec 2026: lambi test list mein pehle
+     12 test dikhein, baaki bade button se khulein — 36-40 card
+     ek saath phone par 5,600px lamba page bana rahe the.
+     Filter lagne par saare milte-julte test khul jate hain. */
+  document.querySelectorAll("[data-series-panel]").forEach(function (p) {
+    var prows = Array.prototype.slice.call(p.querySelectorAll(".test-row"));
+    var btn = p.querySelector(".er-more-tests");
+    var fold = sel === "all" && p.getAttribute("data-er-expanded") !== "1" && prows.length > 12;
+    prows.forEach(function (row, i) {
+      row.classList.toggle("er-row-fold", fold && i >= 12);
+    });
+    if (fold) {
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "er-more-tests";
+      }
+      btn.textContent = (window.erUiLangPref === "en"
+        ? "Show more tests \u00b7 " + (prows.length - 12) + " more \u25be"
+        : "\u0914\u0930 \u091f\u0947\u0938\u094d\u091f \u0926\u093f\u0916\u093e\u0913 \u00b7 \u092c\u093e\u0915\u0940 " + (prows.length - 12) + " \u091f\u0947\u0938\u094d\u091f \u25be");
+      btn.hidden = false;
+      if (prows[11].nextSibling !== btn) p.insertBefore(btn, prows[11].nextSibling);
+    } else if (btn) btn.hidden = true;
+  });
   document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
     var any = false, el = div.nextElementSibling;
     while (el && !el.classList.contains("year-divider")) {
-      if (el.classList.contains("test-row") && !el.hidden) { any = true; break; }
+      if (el.classList.contains("test-row") && !el.hidden && !el.classList.contains("er-row-fold")) { any = true; break; }
       el = el.nextElementSibling;
     }
     div.hidden = !any;
@@ -476,6 +509,13 @@ function erSeriesFilterSync() {
 document.addEventListener("click", function (e) {
   var t = e.target;
   if (!t || !t.closest) return;
+        var moreBtn = t.closest(".er-more-tests");
+        if (moreBtn) {
+          var mp = moreBtn.closest("[data-series-panel]");
+          if (mp) mp.setAttribute("data-er-expanded", "1");
+          erSeriesFilterSync();
+          return;
+        }
         var stBtn = t.closest("[data-series-tab]");
         if (stBtn) {
           var stv = stBtn.getAttribute("data-series-tab");
@@ -512,3 +552,16 @@ document.addEventListener("click", function (e) {
           return;
         }
 });
+
+/* er-m2145: series page pehli baar khulte hi list fold ho jaye
+   (filter sync sirf tab/filter click par chalta tha). */
+try {
+  var erMoreObs = new MutationObserver(function () {
+    if (!document.querySelector(".series-filter")) return;
+    var p = document.querySelector("[data-series-panel]:not([hidden])");
+    if (p && p.querySelectorAll(".test-row").length > 12 &&
+        !p.querySelector(".er-more-tests") &&
+        p.getAttribute("data-er-expanded") !== "1") erSeriesFilterSync();
+  });
+  erMoreObs.observe(document.body, { childList: true, subtree: true });
+} catch (e) {}
