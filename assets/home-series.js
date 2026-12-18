@@ -347,6 +347,50 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
                 '</div>';
             })() +
             '<div class="test-list">' + erPanelsHtml + '</div>' +
+            (function () {
+              /* arrange-more-series (18 Dec 2026): arrangement research
+                 sifarish 6 ka bacha hissa — series page ke neeche
+                 aur series, pattern aur aam sawaal. Ginati asal
+                 items se hai, koi nakli ank nahi. */
+              try {
+                var others = (cat.exams || []).filter(function (e) {
+                  return e.key !== def.key;
+                }).slice(0, 6);
+                var more = others.length ?
+                  '<section class="series-more" aria-label="और Test Series">' +
+                  '<h2>और Test Series</h2><div class="series-more-grid">' +
+                  others.map(function (e) {
+                    return '<a class="series-more-card" href="#/exam/' + e.key + '">' +
+                      '<b>' + esc(e.title) + '</b>' +
+                      '<span>FREE · Hindi + English</span></a>';
+                  }).join("") + '</div></section>' : "";
+                var qTxt = (qMin === qMax ? qMin : qMin + "–" + qMax);
+                var mTxt = (mMin === mMax ? mMin : mMin + "–" + mMax);
+                var negTxt = esc(Object.keys(negs).join(", "));
+                var pattern =
+                  '<section class="series-pattern" aria-label="Test Pattern">' +
+                  '<h2>Test Pattern</h2><table class="series-pattern-table">' +
+                  '<tr><th>कुल टेस्ट</th><td class="num">' + items.length +
+                    ' Tests · ' + totalQ + ' Questions</td></tr>' +
+                  '<tr><th>प्रति टेस्ट सवाल</th><td class="num">' + qTxt + ' Questions</td></tr>' +
+                  '<tr><th>समय</th><td class="num">' + mTxt + ' Mins</td></tr>' +
+                  '<tr><th>नेगेटिव मार्किंग</th><td>' + negTxt + '</td></tr>' +
+                  '<tr><th>भाषा</th><td>' + seriesLangLabel(items, def.key) + '</td></tr>' +
+                  '</table></section>';
+                var faq =
+                  '<section class="series-faq" aria-label="आम सवाल">' +
+                  '<h2>आम सवाल</h2>' +
+                  '<details><summary>क्या ये टेस्ट FREE हैं?</summary>' +
+                  '<p>हाँ, इस series के सभी ' + items.length +
+                    ' टेस्ट अभी 100% फ्री हैं। लॉगिन के बाद कोई पेमेंट नहीं।</p></details>' +
+                  '<details><summary>टेस्ट किस भाषा में है?</summary>' +
+                  '<p>हर टेस्ट में Hindi और English दोनों हैं — टेस्ट में एक समय एक ही भाषा दिखेगी, भाषा बदलने का बटन टेस्ट screen पर है।</p></details>' +
+                  '<details><summary>हल मिलेगा क्या?</summary>' +
+                  '<p>हाँ, टेस्ट जमा करने के बाद हर सवाल का सही जवाब और विस्तृत हल मिलेगा।</p></details>' +
+                  '</section>';
+                return more + pattern + faq;
+              } catch (e) { return ""; }
+            })() +
             '</div>';
         }
 

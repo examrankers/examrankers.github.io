@@ -173,3 +173,19 @@ html body:not(#er-nope):not(#er-m1243) .player-page.er-fit-5 .er-stem{max-height
 html body:not(#er-nope):not(#er-m1243) .player-page.er-fit-5 .opt-rows{gap:4px!important;margin-top:4px!important}
 html body:not(#er-nope):not(#er-m1243) .player-page.er-fit-5 .opt-row{padding:6px 9px!important;min-height:40px!important;line-height:1.38!important}
 }
+
+/* arrange-more-series (18 Dec 2026): series page neeche wala hissa */
+.series-more,.series-pattern,.series-faq{margin:18px 0 6px}
+.series-more h2,.series-pattern h2,.series-faq h2{font-size:17px;font-weight:800;margin:0 0 10px}
+.series-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.series-more-card{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:16px;text-decoration:none;color:inherit;background:linear-gradient(160deg,rgba(88,80,236,.14),rgba(18,24,64,.06));border:1px solid rgba(88,80,236,.28);box-shadow:0 6px 18px rgba(10,14,50,.12);transition:transform .15s ease}
+.series-more-card:hover{transform:translateY(-2px)}
+.series-more-card b{font-size:14px;line-height:1.3}
+.series-more-card span{font-size:12px;opacity:.75;font-weight:700}
+.series-pattern-table{width:100%;border-collapse:collapse;font-size:14px}
+.series-pattern-table th,.series-pattern-table td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(120,130,180,.25)}
+.series-pattern-table th{font-weight:700;white-space:nowrap}
+.series-faq details{padding:10px 12px;border:1px solid rgba(120,130,180,.3);border-radius:14px;margin-bottom:8px}
+.series-faq summary{cursor:pointer;font-weight:700;min-height:24px}
+.series-faq p{margin:8px 0 2px;font-size:14px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.series-more-card{transition:none}}
