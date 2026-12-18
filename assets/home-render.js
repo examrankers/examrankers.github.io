@@ -877,3 +877,34 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
   if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
   enhance();
 })();
+
+/* er-m0430 mobile fold: test list pattern/FAQ, result guess, home countdown (<=640px CSS) */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function fold(sec,bodies,hi,eng){
+    if(!sec||sec.dataset.erM0430)return;
+    var list=(typeof bodies==="string"?[...sec.querySelectorAll(bodies)]:bodies).filter(Boolean);
+    if(!list.length)return;
+    sec.dataset.erM0430="1";
+    list.forEach(function(x){x.classList.add("er-m0430-body")});
+    sec.classList.add("er-m0430-folded");
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0430-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide "+eng+" ▴":hi+" छिपाओ ▴"):(en()?"Open "+eng+" ▾":hi+" खोलो ▾")}
+    label(false); sec.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=sec.classList.toggle("er-m0430-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function enhance(){try{
+    var g=document.querySelector(".guess-line");
+    if(g&&g.parentElement)fold(g.parentElement,[g],"अनुमान रणनीति","Guess Strategy");
+    var cd=document.querySelector(".er-cd");
+    if(cd)fold(cd,[...cd.children].filter(function(c){return !c.classList.contains("er-cd-title")}),"उलटी गिनती","Countdown");
+  }catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
+  enhance();
+})();
