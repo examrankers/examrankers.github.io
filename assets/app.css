@@ -3491,3 +3491,45 @@ html body .instr-page:not(#er-nope) .instr-panel.er-instr-fold{padding:6px 9px!i
 html body .instr-page:not(#er-nope) .er-instr-fold-head{min-height:38px!important;font-size:13px!important;line-height:1.3!important;padding:0!important;margin:0!important;align-items:center!important}
 html body .instr-page:not(#er-nope) .instr-panel.er-instr-fold h2{font-size:13px!important;line-height:1.3!important;margin:0!important}
 }
+
+/* Mobile BADA sudhaar 18 Dec 0513: Result + Solutions poora flow kasa,
+   home category pill ek line - sab naap purane se chhoti */
+@media (max-width:640px){
+html body .view-in:not(#er-nope) .tb-card{padding:6px 9px!important;margin:0 0 5px!important}
+html body .view-in:not(#er-nope) .report-tiles{gap:4px!important}
+html body .view-in:not(#er-nope) .report-tile{padding:4px 2px 3px!important;min-height:0!important}
+html body .view-in:not(#er-nope) .bar-rows{gap:2px!important;margin-top:5px!important}
+html body .view-in:not(#er-nope) .guess-line{padding:4px 6px!important;margin:4px 0 0!important}
+html body .view-in:not(#er-nope) .resp-table td,html body .view-in:not(#er-nope) .resp-table th{padding:2px 6px!important;font-size:12px!important}
+html body .view-in:not(#er-nope) .er-result-toggle{min-height:38px!important;margin:0 0 5px!important}
+html body .view-in:not(#er-nope) .er-next-grid{gap:5px!important;margin-top:4px!important}
+html body .view-in:not(#er-nope) .er-next-card{padding:7px 9px!important;gap:1px 6px!important}
+html body .view-in:not(#er-nope) .er-next-meta{gap:2px 6px!important;margin:0!important}
+html body .view-in:not(#er-nope) .er-next-start{min-height:38px!important;padding:6px 10px!important;margin-top:1px!important}
+html body .view-in:not(#er-nope) .er-off-dl{min-height:38px!important;padding:6px 9px!important;margin-top:1px!important}
+html body .view-in:not(#er-nope) .thanks-card h1{margin:0!important}
+html body .view-in:not(#er-nope) .thanks-card .card-sub{margin-top:2px!important}
+html body .player-page.er-sol-page:not(#er-nope) .q-head-row{padding:0 2px!important;margin-bottom:1px!important;min-height:0!important}
+html body .player-page.er-sol-page:not(#er-nope) .q-text{font-size:13.5px!important;line-height:1.35!important;margin:2px 0!important}
+html body .player-page.er-sol-page:not(#er-nope) .opt-rows{gap:2px!important;margin-top:3px!important}
+html body .player-page.er-sol-page:not(#er-nope) .opt-row{padding:3px 8px 3px 6px!important;min-height:40px!important}
+html body .player-page.er-sol-page:not(#er-nope) .sol-tabs{margin-top:5px!important}
+html body .player-page.er-sol-page:not(#er-nope) .sol-tab{min-height:36px!important;padding:4px 10px!important}
+html body .player-page.er-sol-page:not(#er-nope) .sol-body{padding:5px 2px 2px!important;line-height:1.4!important}
+html body .player-page.er-sol-page:not(#er-nope) .sol-correct-line{padding:4px 6px!important;margin:0 0 3px!important}
+html body .player-page.er-sol-page:not(#er-nope) .key-points{padding-left:14px!important;line-height:1.4!important}
+html body .player-page.er-sol-page:not(#er-nope) .key-points li{margin:2px 0!important}
+html body .player-page.er-sol-page:not(#er-nope) .sol-extra{padding:5px 7px!important;margin:5px 0 0!important;line-height:1.4!important}
+html body .player-page.er-sol-page:not(#er-nope) .helpful-row{padding:4px 0 2px!important;margin-top:4px!important;align-items:center!important}
+html body .player-page.er-sol-page:not(#er-nope) .helpful-row button{min-height:36px!important}
+html body .player-page.er-sol-page:not(#er-nope) .count-boxes{margin-bottom:5px!important}
+html body .player-page.er-sol-page:not(#er-nope) .speed-legend{margin-bottom:5px!important;gap:4px 8px!important}
+html body .player-page.er-sol-page:not(#er-nope) .sec-prog-row{padding:5px 8px!important;min-height:0!important}
+html body .tb-home:not(#er-nope) .er-cat-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:5px!important;padding:1px 1px 5px!important;scrollbar-width:none!important}
+html body .tb-home:not(#er-nope) .er-cat-pills::-webkit-scrollbar{display:none!important}
+html body .tb-home:not(#er-nope) .er-cat-pill{flex:0 0 auto!important;min-height:38px!important;padding:6px 12px!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .er-qotd{padding:7px 9px!important}
+html body .tb-home:not(#er-nope) .er-qotd-opts{gap:4px!important}
+html body .tb-home:not(#er-nope) .er-qotd-opt{min-height:38px!important;padding:6px 8px!important}
+html body .tb-home:not(#er-nope) .er-qotd-foot{gap:5px!important;margin-top:5px!important}
+}
