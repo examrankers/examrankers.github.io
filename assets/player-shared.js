@@ -362,7 +362,8 @@
         return rows.slice(0, 3);
       }
       function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx) {
-        var langOpts = [["both", "हिं+En"], ["hi", "हिंदी"], ["en", "English"]].map(function (o) {
+        lang = (langLock === "en" || langLock === "hi") ? langLock : (lang === "en" ? "en" : "hi");
+        var langOpts = [["hi", "हिंदी"], ["en", "English"]].map(function (o) {
           return '<option value="' + o[0] + '"' + (lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join("");
         var fOpts = filterOpts.map(function (o) {
@@ -449,12 +450,12 @@
       function startWrongRetry(r, t) {
         var rt = wrongRetryTest(r, t);
         if (!rt) return;
-        startTest(rt, "practice", null, r.lang || "both");
+        startTest(rt, "practice", null, r.lang === "en" ? "en" : "hi");
       }
       function startSkippedRetry(r, t) {
         var rt = skippedRetryTest(r, t);
         if (!rt) return;
-        startTest(rt, "practice", null, r.lang || "both");
+        startTest(rt, "practice", null, r.lang === "en" ? "en" : "hi");
       }
       function skippedRetryBtnHtml(r, t) {
         var rt = skippedRetryTest(r, t);
@@ -854,7 +855,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
       function solExtraHtml(extraText, lang) {
         var steps = solStepsOf(extraText).filter(function (s) { return s.trim(); });
         if (!steps.length) return "";
-        var head = lang === "en" ? "Additional Information" : "अतिरिक्त जानकारी / Additional Information";
+        var head = lang === "en" ? "Additional Information" : "अतिरिक्त जानकारी";
         return '<div class="sol-extra"><h3 class="sol-subhead">' + head + '</h3>' +
           '<ul class="key-points">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul></div>';
       }
@@ -866,7 +867,8 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         });
         var enOpts = qEnOpts(q);
         var enMode = langMode === "en";
-        var both = !enMode && langMode !== "hi" && !!enExp && !sameLangText(q.e, enExp);
+        langMode = enMode ? "en" : "hi";
+        var both = false;
         var solParts = solPartsOf(q.e);
         var steps = solStepsOf(solParts.main);
         var enParts = enExp ? solPartsOf(enExp) : null;
@@ -1186,7 +1188,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           secTimer: false, secIdx: 0, secLeft: 0, secPer: 0, secMsg: "",
           palHidden: (function(){ try { return localStorage.getItem("erPalHidden") === "1"; } catch (e) { return false; } })(),
           current: resume ? resume.current : 0,
-          lang: resume ? resume.lang : (t.langLock || lang || "both"),
+          lang: ((resume ? resume.lang : (t.langLock || lang)) === "en" ? "en" : "hi"),
           answers: resume ? resume.answers.slice() : t.questions.map(function () { return -1; }),
           marked: resume ? resume.marked.slice() : t.questions.map(function () { return false; }),
           checked: resume ? resume.checked.slice() : t.questions.map(function () { return false; }),
@@ -1373,7 +1375,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         var attemptNo = 1;
         attempts.forEach(function (a) { if (a.testId === t.id) attemptNo++; });
         var result = {
-          testId: t.id, name: t.name, en: t.en || "", mode: s.mode, lang: s.lang || "both", score: score, max: maxScore,
+          testId: t.id, name: t.name, en: t.en || "", mode: s.mode, lang: s.lang === "en" ? "en" : "hi", score: score, max: maxScore,
           correct: correct, wrong: wrong, skipped: skipped, accuracy: accuracy,
           timeUsed: s.elapsed, answers: s.answers.slice(), auto: auto,
           qTimes: (s.qTimes || []).slice(), marked: (s.marked || []).slice(),
