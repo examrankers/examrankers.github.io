@@ -848,3 +848,32 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
     },180);
   },true);
 })();
+
+/* er-m0415 mobile: Test Pattern + FAQ fold (test list chhoti) */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function fold(sec,bodySel,hi,eng){
+    if(!sec||sec.dataset.erM0415)return;
+    var body=sec.querySelector(bodySel); if(!body)return;
+    sec.dataset.erM0415="1";
+    body.classList.add("er-m0415-body");
+    if(bodySel==="details"){sec.querySelectorAll("details").forEach(function(d){d.classList.add("er-m0415-body")})}
+    sec.classList.add("er-m0415-folded");
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0415-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide "+eng+" ▴":hi+" छिपाओ ▴"):(en()?"Open "+eng+" ▾":hi+" खोलो ▾")}
+    label(false); sec.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=sec.classList.toggle("er-m0415-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function enhance(){try{
+    fold(document.querySelector(".series-pattern"),".series-pattern-table","Test Pattern","Test Pattern");
+    fold(document.querySelector(".series-faq"),"details","आम सवाल","FAQ");
+  }catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
+  enhance();
+})();
