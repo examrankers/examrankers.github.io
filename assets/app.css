@@ -3646,3 +3646,25 @@ html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .helpful-row{color:
 html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .helpful-row button{min-height:38px!important;height:38px!important;padding:4px 14px!important}
 html body .player-page.er-sol-page.er-sol-page:not(#er-nope) .sol-correct-line{color:#ffffff!important;background:rgba(46,160,90,.18)!important;border-radius:10px!important;padding:7px 9px!important;margin:0 0 6px!important}
 }
+/* Mobile BADA sudhaar 18 Dec 0628: Instructions poora page ek saath kasaa (360px) - bhasha label+select ek line, mode/marking/list patle, fold+offline head chhote, neeche ki khaali 70px jagah hati */
+@media (max-width:640px){
+html body .instr-page:not(#er-nope) .instr-col{padding:4px 8px 14px!important}
+html body .instr-page:not(#er-nope) .instr-lang-row{flex-direction:row!important;align-items:center!important;gap:8px!important;margin-top:5px!important}
+html body .instr-page:not(#er-nope) .instr-lang-row label{white-space:nowrap!important;font-size:11.5px!important;flex:0 0 auto!important}
+html body .instr-page:not(#er-nope) .instr-lang-select{flex:1 1 auto!important;min-width:0!important;min-height:38px!important;height:38px!important;font-size:13px!important}
+html body .instr-page:not(#er-nope) .instr-notes{margin-top:5px!important}
+html body .instr-page:not(#er-nope) .lang-note{line-height:1.32!important;padding:4px 7px!important}
+html body .instr-page:not(#er-nope) .instr-sec-line{padding:2px 6px!important;line-height:1.28!important}
+html body .instr-page:not(#er-nope) .instr-panel{padding:8px!important;margin-top:5px!important}
+html body .instr-page:not(#er-nope) .instr-panel h2{margin-bottom:4px!important}
+html body .instr-page:not(#er-nope) .instr-list li{margin:1px 0!important;line-height:1.32!important}
+html body .instr-page:not(#er-nope) .mode-card{min-height:50px!important;padding:6px 8px!important}
+html body .instr-page:not(#er-nope) .mode-card b{margin-bottom:1px!important}
+html body .instr-page:not(#er-nope) .mode-card span,html body .instr-page:not(#er-nope) .mode-card p,html body .instr-page:not(#er-nope) .mode-card small{line-height:1.22!important;margin-top:1px!important}
+html body .instr-page:not(#er-nope) .marking-cell{padding:4px 2px!important}
+html body .instr-page:not(#er-nope) .marking-cell b.num{font-size:13px!important;line-height:1.15!important}
+html body .instr-page:not(#er-nope) .instr-panel.er-instr-fold{padding:5px 8px!important}
+html body .instr-page:not(#er-nope) .er-instr-fold-head{min-height:32px!important;font-size:12.5px!important;line-height:1.25!important}
+html body .instr-page:not(#er-nope) .er-off-panel{padding:3px 8px!important}
+html body .instr-page:not(#er-nope) .er-instr-declare{padding:7px 9px!important}
+}
