@@ -461,16 +461,22 @@ function erSeriesFilterSync() {
     row.hidden = !show;
   });
 
-  /* er-m2145 mobile bada 18 Dec 2026: lambi test list mein pehle
-     12 test dikhein, baaki bade button se khulein — 36-40 card
-     ek saath phone par 5,600px lamba page bana rahe the.
-     Filter lagne par saare milte-julte test khul jate hain. */
+  /* er-m2145 + er-m0330 mobile bada 19 Dec 2026: lambi test list
+     mein pehle 12 test dikhein, baaki bade button se 12-12 karke
+     khulein — 36-40 card ek saath phone par 4,900px lamba page
+     bana rahe the. Pehle fold sirf "All Tests" par tha; Original
+     Paper / PYQ / Full Test filter dabate hi saare 36 test ek
+     saath khul jate the. Ab har filter par pehle 12 milte-julte
+     test, button par bachi ginati, har tap par agle 12. */
   document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-    var prows = Array.prototype.slice.call(p.querySelectorAll(".test-row"));
+    var prows = Array.prototype.slice.call(p.querySelectorAll(".test-row"))
+      .filter(function (row) { return !row.hidden; });
     var btn = p.querySelector(".er-more-tests");
-    var fold = sel === "all" && p.getAttribute("data-er-expanded") !== "1" && prows.length > 12;
+    var shown = parseInt(p.getAttribute("data-er-shown") || "12", 10);
+    if (!(shown >= 12)) shown = 12;
+    var fold = prows.length > shown;
     prows.forEach(function (row, i) {
-      row.classList.toggle("er-row-fold", fold && i >= 12);
+      row.classList.toggle("er-row-fold", i >= shown);
     });
     if (fold) {
       if (!btn) {
@@ -479,10 +485,10 @@ function erSeriesFilterSync() {
         btn.className = "er-more-tests";
       }
       btn.textContent = (window.erUiLangPref === "en"
-        ? "Show more tests \u00b7 " + (prows.length - 12) + " more \u25be"
-        : "\u0914\u0930 \u091f\u0947\u0938\u094d\u091f \u0926\u093f\u0916\u093e\u0913 \u00b7 \u092c\u093e\u0915\u0940 " + (prows.length - 12) + " \u091f\u0947\u0938\u094d\u091f \u25be");
+        ? "Show more tests \u00b7 " + (prows.length - shown) + " more \u25be"
+        : "\u0914\u0930 \u091f\u0947\u0938\u094d\u091f \u0926\u093f\u0916\u093e\u0913 \u00b7 \u092c\u093e\u0915\u0940 " + (prows.length - shown) + " \u091f\u0947\u0938\u094d\u091f \u25be");
       btn.hidden = false;
-      if (prows[11].nextSibling !== btn) p.insertBefore(btn, prows[11].nextSibling);
+      if (prows[shown - 1].nextSibling !== btn) p.insertBefore(btn, prows[shown - 1].nextSibling);
     } else if (btn) btn.hidden = true;
   });
   document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
@@ -512,7 +518,11 @@ document.addEventListener("click", function (e) {
         var moreBtn = t.closest(".er-more-tests");
         if (moreBtn) {
           var mp = moreBtn.closest("[data-series-panel]");
-          if (mp) mp.setAttribute("data-er-expanded", "1");
+          if (mp) {
+            var cur = parseInt(mp.getAttribute("data-er-shown") || "12", 10);
+            mp.setAttribute("data-er-shown", String((cur >= 12 ? cur : 12) + 12));
+            mp.setAttribute("data-er-expanded", "1");
+          }
           erSeriesFilterSync();
           return;
         }
@@ -524,6 +534,10 @@ document.addEventListener("click", function (e) {
           });
           document.querySelectorAll("[data-series-panel]").forEach(function (p) {
             p.hidden = p.getAttribute("data-series-panel") !== stv;
+          });
+          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
+            p.setAttribute("data-er-shown", "12");
+            p.removeAttribute("data-er-expanded");
           });
           erSeriesFilterSync();
           return;
@@ -537,6 +551,10 @@ document.addEventListener("click", function (e) {
           document.querySelectorAll("[data-series-panel]").forEach(function (p) {
             p.hidden = p.getAttribute("data-series-panel") !== sjv;
           });
+          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
+            p.setAttribute("data-er-shown", "12");
+            p.removeAttribute("data-er-expanded");
+          });
           erSeriesFilterSync();
           var sjTarget = sjBtn.getAttribute("data-jump-target");
           var sjEl = sjTarget && document.getElementById(sjTarget);
@@ -547,6 +565,10 @@ document.addEventListener("click", function (e) {
         if (sfBtn) {
           document.querySelectorAll("[data-series-filter]").forEach(function (b) {
             b.setAttribute("aria-pressed", b === sfBtn ? "true" : "false");
+          });
+          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
+            p.setAttribute("data-er-shown", "12");
+            p.removeAttribute("data-er-expanded");
           });
           erSeriesFilterSync();
           return;
@@ -559,9 +581,8 @@ try {
   var erMoreObs = new MutationObserver(function () {
     if (!document.querySelector(".series-filter")) return;
     var p = document.querySelector("[data-series-panel]:not([hidden])");
-    if (p && p.querySelectorAll(".test-row").length > 12 &&
-        !p.querySelector(".er-more-tests") &&
-        p.getAttribute("data-er-expanded") !== "1") erSeriesFilterSync();
+    if (p && p.querySelectorAll(".test-row:not([hidden])").length > 12 &&
+        !p.querySelector(".er-more-tests")) erSeriesFilterSync();
   });
   erMoreObs.observe(document.body, { childList: true, subtree: true });
 } catch (e) {}
