@@ -258,10 +258,18 @@
       if (b) b.textContent = on ? t.wait : t.login;
     }
     function done(user, name) {
-      erWriteUserRecord(user, name, user.email);
-      if (window.erCompleteExternalLogin) {
-        window.erCompleteExternalLogin({ name: name || user.displayName || user.email, email: user.email, picture: user.photoURL || "" });
-      }
+      /* Record likhkar hi login poora karo (18 Dec 2026): pehle
+         record peeche chalta tha, tab band/navigation par kho
+         sakta tha. 5 second se zyada login nahi rukega. */
+      busy(true);
+      var write = erWriteRecord(user, name, user.email).catch(function () {});
+      var wait = new Promise(function (r) { setTimeout(r, 5000); });
+      Promise.race([write, wait]).then(function () {
+        busy(false);
+        if (window.erCompleteExternalLogin) {
+          window.erCompleteExternalLogin({ name: name || user.displayName || user.email, email: user.email, picture: user.photoURL || "" });
+        }
+      });
     }
     document.getElementById("er-email-login").addEventListener("click", function () {
       var v = vals();
@@ -296,14 +304,59 @@
     });
   };
 
+  /* Panel jaanch (18 Dec 2026): maujooda Firebase session se
+     apna record phir likho, taaki admin khud dekh sake ki
+     record banta hai aur list mein aata hai. */
+  window.erRecordOwnLogin = function () {
+    if (!configured()) return Promise.reject(new Error("setup-pending"));
+    return loadSdk().then(function (fb) {
+      return new Promise(function (resolve, reject) {
+        var settled = false, timer = null;
+        var unsub = fb.auth().onAuthStateChanged(function (user) {
+          if (settled) return;
+          if (!user) {
+            if (!timer) timer = setTimeout(function () {
+              if (settled) return; settled = true;
+              if (unsub) unsub();
+              reject(new Error("not-logged-in"));
+            }, 3000);
+            return;
+          }
+          settled = true;
+          if (timer) clearTimeout(timer);
+          if (unsub) unsub();
+          if (!user.emailVerified || !window.erIsAdminEmail(user.email)) {
+            reject(new Error("not-admin")); return;
+          }
+          erWriteRecord(user, user.displayName, user.email)
+            .then(function () { resolve(user.email); }, reject);
+        });
+      });
+    });
+  };
+
   window.erLoginRecordList = function () {
     if (!configured()) return Promise.reject(new Error("setup-pending"));
     return loadSdk().then(function (fb) {
       return new Promise(function (resolve, reject) {
+        /* Session restore mein pal bhar lag sakta hai (18 Dec
+           2026): pehle khaali jawab par list band mat karo,
+           3 second tak asal user ka intezaar karo. */
+        var settled = false, timer = null;
         var unsub = fb.auth().onAuthStateChanged(function (user) {
+          if (settled) return;
+          if (!user) {
+            if (!timer) timer = setTimeout(function () {
+              if (settled) return; settled = true;
+              if (unsub) unsub();
+              reject(new Error("not-logged-in"));
+            }, 3000);
+            return;
+          }
+          settled = true;
+          if (timer) clearTimeout(timer);
           if (unsub) unsub();
-          if (!user) { reject(new Error("not-logged-in")); return; }
-          if (!window.erIsAdminEmail(user.email)) {
+          if (!user.emailVerified || !window.erIsAdminEmail(user.email)) {
             reject(new Error("not-admin")); return;
           }
           firebase.firestore().collection("users").limit(1000).get()

@@ -190,6 +190,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
         <button class="btn" type="button" id="login-google">Google login फिर करो</button>
         <button class="btn ghost" type="button" id="login-refresh">Refresh करो</button>
         <button class="btn ghost" type="button" id="login-export">Login list file download करो</button>
+        <button class="btn ghost" type="button" id="login-selftest">अपना record लिखकर जाँचो</button>
       </div>
       <div id="login-box"><p>देख रहे हैं…</p></div>
     </section>
@@ -658,9 +659,22 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       "इसलिए पहले के लोग इस list में नहीं आ सकते। अब जो भी site पर " +
       "login करेगा — Google या Email से — उसका नाम, email, पहला और " +
       "आख़िरी login यहीं दिखेगा।</div>";
+    var studentRows = allRows.filter(function (r) {
+      return String(r.email || "").toLowerCase() !== email;
+    });
+    if (allRows.length && !studentRows.length) {
+      html += '<div class="note"><b>अभी सिर्फ़ आपका record है।</b> ' +
+        "कोई student अभी login नहीं हुआ है, इसलिए list में सिर्फ़ " +
+        "आप दिख रहे हैं। Record चालू है — नीचे “अपना record लिखकर " +
+        "जाँचो” दबाकर खुद देख सकते हैं।</div>";
+    }
     if (!allRows.length) {
       html += '<div class="note">अभी कोई login record नहीं है। ' +
-        "जब कोई site पर login करेगा, उसका नाम और email यहाँ दिखेगा।</div>";
+        "जब कोई site पर login करेगा, उसका नाम और email यहाँ दिखेगा। " +
+        "Email से login सबके लिए चालू है। Google से student login " +
+        "तभी होगा जब Google Cloud में app publish हो — अभी वह " +
+        "Testing mode में है, इसलिए Google से सिर्फ़ आपका account " +
+        "login हो सकता है।</div>";
     } else if (!rows.length) {
       html += '<div class="note">इस खोज में कोई नहीं मिला। ' +
         "नाम या email ठीक लिखकर फिर देखो, या खोज खाली कर दो।</div>";
@@ -720,6 +734,25 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     if (loginRowsCache) paintLogin(); else renderLogin();
   });
   $("login-refresh").addEventListener("click", function () { renderLogin(true); });
+  $("login-selftest").addEventListener("click", function () {
+    var btn = $("login-selftest"), box = $("login-box");
+    btn.disabled = true; btn.textContent = "Record लिख रहे हैं…";
+    var doneBtn = function () {
+      btn.disabled = false; btn.textContent = "अपना record लिखकर जाँचो";
+    };
+    if (!window.erRecordOwnLogin) { doneBtn(); return; }
+    window.erRecordOwnLogin().then(function () {
+      doneBtn(); loginRowsCache = null; renderLogin(true);
+    }).catch(function (e) {
+      doneBtn();
+      box.innerHTML = '<div class="note"><b>Record नहीं लिखा गया।</b> ' +
+        "ऊपर “Google login फिर करो” दबाकर admin account से login " +
+        "करो, फिर यह जाँच दोबारा करो।" +
+        (e && (e.code || e.message)
+          ? ' <span class="muted">(गलती: ' + esc(e.code || e.message) + ")</span>"
+          : "") + "</div>";
+    });
+  });
   $("login-export").addEventListener("click", function () {
     var rows = window.__erLoginRows || [];
     if (!rows.length) {
