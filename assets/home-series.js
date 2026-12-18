@@ -105,6 +105,12 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
               ? [["lekhpal", "लेखपाल मुख्य परीक्षा", "Lekhpal Mains Examination", "लेखपाल"]]
               : def.key === "mppsc"
               ? [["mppsc-gs", "मध्य प्रदेश सामान्य अध्ययन", "Madhya Pradesh General Studies", "सामान्य अध्ययन"]]
+              : def.key === "cgl26maths"
+              ? [["subj-maths", "गणित", "Mathematics", "गणित"]]
+              : def.key === "cgl26reasoning"
+              ? [["subj-reasoning", "तर्कशक्ति", "Reasoning", "तर्कशक्ति"]]
+              : def.key === "cgl26ga"
+              ? [["subj-gkgs", "सामान्य ज्ञान एवं सामान्य अध्ययन", "General Knowledge and General Studies", "सामान्य ज्ञान"]]
               : def.key === "bankga"
               ? [["bank-ga", "Banking Awareness", "Banking Awareness", "Banking"]]
               : def.key === "currentaffairs"
