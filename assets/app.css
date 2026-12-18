@@ -1501,3 +1501,5 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 }
 /* er-mj2104c: PYQ/exam page par home study band */
 html.er-mj-hide-study body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-my-study,html.er-mj-hide-study body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-study-slot{display:none!important}
+
+
