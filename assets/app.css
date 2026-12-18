@@ -3885,3 +3885,117 @@ html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-topbar{min-heig
 html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-back{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
 html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-tab{min-height:36px!important;height:36px!important;padding:3px 8px!important;font-size:13.5px!important;white-space:nowrap!important}
 }
+
+@media (max-width:640px){
+/* 18Dec0813 BADA mobile: homepage neeche ka aadha + series/test-list + Instructions poora */
+/* homepage: cat pills, collapsed series, study, qotd, countdown, footer */
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cat-pills.er-cat-pills.er-cat-pills{gap:5px!important;padding:2px 1px 4px!important;margin:2px 0!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cat-pills.er-cat-pills.er-cat-pills>*{min-height:32px!important;height:32px!important;padding:2px 11px!important;font-size:11.5px!important;white-space:nowrap!important;flex:none!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-home-cat-collapsed.er-home-cat-collapsed.er-home-cat-collapsed{gap:2px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .cat-block.cat-block.cat-block{margin:3px 0 1px!important;gap:4px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .cat-band.cat-band.cat-band{min-height:32px!important;padding:2px 92px 2px 2px!important;gap:5px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-grid.series-grid.series-grid{gap:6px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-card.series-card.series-card{padding:5px 7px!important;min-height:0!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-card.series-card.series-card h3{font-size:12px!important;line-height:1.2!important;margin:0 0 2px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-card.series-card.series-card p,html body .tb-home.tb-home.tb-home:not(#er-nope) .series-card.series-card.series-card span{font-size:10px!important;line-height:1.25!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-home-cat-more.er-home-cat-more.er-home-cat-more{min-height:34px!important;height:34px!important;margin-top:3px!important;font-size:12px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-study.er-study.er-study{margin-top:4px!important;padding:5px 7px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle{min-height:34px!important;height:34px!important;margin-top:3px!important;padding:2px 9px!important;font-size:12px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-qotd.er-qotd.er-qotd{padding:6px 8px!important;margin:4px 0!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-qotd-q.er-qotd-q.er-qotd-q{margin:2px 0 4px!important;font-size:13px!important;line-height:1.3!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-qotd-opts.er-qotd-opts.er-qotd-opts{gap:5px!important;margin-top:2px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-qotd-opt.er-qotd-opt.er-qotd-opt{min-height:34px!important;height:34px!important;padding:3px 8px!important;font-size:12.5px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-qotd-foot.er-qotd-foot.er-qotd-foot{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:5px!important;margin-top:5px!important;padding-bottom:2px!important;scrollbar-width:none!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-qotd-foot.er-qotd-foot.er-qotd-foot>button{min-height:34px!important;height:34px!important;padding:2px 9px!important;font-size:11px!important;white-space:nowrap!important;flex:none!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd.er-cd.er-cd{padding:7px 8px 8px!important;margin:4px 0!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-chips.er-cd-chips.er-cd-chips{display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip{flex:1 1 auto!important;min-width:max-content!important;min-height:31px!important;height:31px!important;padding:2px 8px!important;font-size:10.5px!important;white-space:nowrap!important;overflow:visible!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-row.er-cd-row.er-cd-row{margin-top:5px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .site-foot.site-foot.site-foot{padding:6px 8px!important;margin-top:4px!important;font-size:10.5px!important;line-height:1.35!important}
+/* PYQ band + subject grid */
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-pyq-section.er-pyq-section.er-pyq-section{padding:5px 7px!important;margin:4px 0!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-pyq-band.er-pyq-band.er-pyq-band{padding:6px 8px!important;margin-bottom:2px!important;gap:6px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-pyq-subj-note.er-pyq-subj-note.er-pyq-subj-note{margin:3px 0 4px!important;font-size:11px!important;line-height:1.3!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-pyq-subj-grid.er-pyq-subj-grid.er-pyq-subj-grid{gap:5px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-pyq-subj.er-pyq-subj.er-pyq-subj{padding:4px 6px!important;min-height:0!important}
+/* series / test-list page */
+html body .view-in.view-in.view-in:not(#er-nope) .series-head.series-head.series-head{padding:5px 8px!important;margin-bottom:3px!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-head-main.series-head-main.series-head-main h1{font-size:14.5px!important;line-height:1.2!important;margin:0 0 2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-stats.series-stats.series-stats{gap:3px 5px!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-stats.series-stats.series-stats>span{padding:2px 6px!important;font-size:10.5px!important;line-height:1.25!important;min-height:0!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-stats.series-stats.series-stats .sections-info-btn{min-height:30px!important;height:30px!important;padding:2px 8px!important;font-size:11px!important;white-space:nowrap!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-tabs.series-tabs.series-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:5px!important;margin-bottom:3px!important;padding-bottom:2px!important;scrollbar-width:none!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-tabs.series-tabs.series-tabs>button{flex:none!important;min-height:36px!important;height:36px!important;padding:3px 12px!important;font-size:12px!important;white-space:nowrap!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-filter.series-filter.series-filter{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:5px!important;margin-bottom:3px!important;padding-bottom:2px!important;scrollbar-width:none!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-filter.series-filter.series-filter>button{flex:none!important;min-height:34px!important;height:34px!important;padding:2px 11px!important;font-size:11px!important;white-space:nowrap!important}
+html body .view-in.view-in.view-in:not(#er-nope) .series-tab-note.series-tab-note.series-tab-note{margin:1px 0 3px!important;font-size:10.5px!important;line-height:1.3!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-row.test-row.test-row{padding:4px 7px!important;margin-bottom:5px!important;gap:0!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-row-main.test-row-main.test-row-main{gap:1px 5px!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-row.test-row.test-row h3{font-size:12px!important;line-height:1.2!important;margin:0!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-meta.test-meta.test-meta{font-size:9.5px!important;line-height:1.3!important;margin:0!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-lang.test-lang.test-lang{font-size:9px!important;padding:0 5px!important;line-height:1.5!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-row-actions-main.test-row-actions-main.test-row-actions-main{margin-top:3px!important;gap:5px!important}
+html body .view-in.view-in.view-in:not(#er-nope) .test-row-actions-main.test-row-actions-main.test-row-actions-main>button{min-height:34px!important;height:34px!important;padding:2px 8px!important}
+html body .view-in.view-in.view-in:not(#er-nope) .start-now.start-now.start-now{font-size:13px!important}
+html body .view-in.view-in.view-in:not(#er-nope) .er-list-more.er-list-more.er-list-more{min-height:36px!important;height:36px!important;margin-top:2px!important;font-size:12.5px!important}
+/* Instructions poora */
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-col.instr-col.instr-col{padding-top:2px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-title.instr-title.instr-title{font-size:14px!important;line-height:1.2!important;margin:0!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-sub.instr-sub.instr-sub{font-size:11px!important;line-height:1.3!important;margin:2px 0 0!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-sec-line.instr-sec-line.instr-sec-line{font-size:11px!important;line-height:1.3!important;margin:3px 0 0!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-lang-row.instr-lang-row.instr-lang-row{margin-top:5px!important;gap:6px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-lang-row.instr-lang-row.instr-lang-row select{min-height:34px!important;height:34px!important;font-size:12.5px!important;padding:2px 8px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-notes.instr-notes.instr-notes{font-size:11px!important;line-height:1.32!important;padding:5px 7px!important;margin-top:5px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-panel.instr-panel.instr-panel{padding:6px 8px!important;margin-top:5px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-panel.instr-panel.instr-panel h2{font-size:14px!important;line-height:1.2!important;margin:0 0 3px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-list.instr-list.instr-list{font-size:12px!important;line-height:1.35!important;margin:0!important;padding-left:18px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-list.instr-list.instr-list li{margin:1px 0!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-row.mode-row.mode-row{gap:5px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card{min-height:46px!important;padding:5px 7px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card b{font-size:12.5px!important;line-height:1.2!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card span,html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card p,html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card small{font-size:10.5px!important;line-height:1.25!important;margin-top:1px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .marking-grid.marking-grid.marking-grid{gap:5px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .marking-grid.marking-grid.marking-grid>*{padding:3px 2px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-panel.er-instr-fold.er-instr-fold{padding:4px 8px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .er-instr-fold-head.er-instr-fold-head.er-instr-fold-head{min-height:32px!important;height:32px!important;padding:2px 4px!important;font-size:12px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .er-instr-declare.er-instr-declare.er-instr-declare{padding:5px 8px!important;margin:5px 0 6px!important;gap:6px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-footer.instr-footer.instr-footer{min-height:42px!important;padding:2px 6px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-footer.instr-footer.instr-footer button{min-height:34px!important;height:34px!important;padding:2px 10px!important;font-size:12.5px!important}
+}
+
+@media (max-width:640px){
+/* 18Dec0813 fix: countdown chip width, study toggle, series-card, instructions text */
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip{width:auto!important;max-width:100%!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-study.er-study.er-study{padding:2px 4px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle{min-height:34px!important;height:34px!important;margin-top:3px!important;padding:2px 9px!important;font-size:12px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-sec-head.er-sec-head.er-sec-head{margin:1px 0 2px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-body.series-body.series-body{padding:0!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-counts.series-counts.series-counts{font-size:9.5px!important;line-height:1.3!important;white-space:nowrap!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-tabs-line.series-tabs-line.series-tabs-line{font-size:9.5px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .series-cta.series-cta.series-cta{padding:2px 8px!important;margin-top:3px!important;font-size:10.5px!important;line-height:1.4!important;min-height:24px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-notes.instr-notes.instr-notes{font-size:10.5px!important;line-height:1.3!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .instr-list.instr-list.instr-list{font-size:11.5px!important;line-height:1.32!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card{min-height:44px!important;padding:4px 7px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card b{font-size:12px!important}
+html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card span,html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card p,html body .instr-page.instr-page.instr-page:not(#er-nope) .mode-card.mode-card.mode-card small{font-size:10px!important;line-height:1.22!important}
+}
+
+@media (max-width:640px){
+/* 18Dec0813 fix2: countdown chips 3 pankt, study toggle */
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip{flex:1 1 17%!important}
+html body .er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle{min-height:34px!important;height:34px!important;margin-top:3px!important;padding:2px 9px!important;font-size:12px!important}
+}
+
+@media (max-width:640px){
+/* 18Dec0813 fix3: countdown grid 5 col chaudi-nam wale column bade, study toggle id-boost */
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-chips.er-cd-chips.er-cd-chips{display:grid!important;grid-template-columns:52fr 74fr 52fr 62fr 58fr!important;gap:5px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip.er-cd-chip{width:auto!important;min-width:0!important;padding:2px 3px!important}
+html body .tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home.tb-home #er-my-study .er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle.er-study-toggle{min-height:34px!important;height:34px!important;margin-top:3px!important;padding:2px 9px!important;font-size:12px!important}
+}
+
+@media (max-width:640px){
+/* 18Dec0813 fix4: series tab width auto, cat-band count overlap */
+html body .view-in.view-in.view-in:not(#er-nope) .series-tabs.series-tabs.series-tabs>button,html body .view-in.view-in.view-in:not(#er-nope) .series-filter.series-filter.series-filter>button{width:auto!important;max-width:none!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .cat-band.cat-band.cat-band{padding-right:106px!important}
+html body .tb-home.tb-home.tb-home:not(#er-nope) .cat-band-count.cat-band-count.cat-band-count{font-size:10.5px!important;line-height:1.25!important}
+}
