@@ -173,3 +173,100 @@ html body:not(#er-nope):not(#er-m1243) .player-page.er-fit-5 .er-stem{max-height
 html body:not(#er-nope):not(#er-m1243) .player-page.er-fit-5 .opt-rows{gap:4px!important;margin-top:4px!important}
 html body:not(#er-nope):not(#er-m1243) .player-page.er-fit-5 .opt-row{padding:6px 9px!important;min-height:40px!important;line-height:1.38!important}
 }
+
+/* mobile-1313 bada: drawer/home/series/PYQ/instructions/test/solutions ek saath; lamba sawal ko zyada jagah, bade tap target, safe-area footer */
+@media (max-width:640px){
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .topbar-in{padding:4px 8px!important;gap:5px!important;min-height:50px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) #menu-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .profile-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .topbar-brand{padding:0!important;min-height:42px!important;gap:6px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .topbar-brand .brand-mark img{width:34px!important;height:34px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .topbar-brand .brand-text b{font-size:16.5px!important;letter-spacing:-.2px!important;white-space:nowrap!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sidebar.open{width:min(86vw,320px)!important;max-width:320px!important;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-brand{min-height:48px!important;padding:2px 4px 8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-label{margin:9px 4px 4px!important;font-size:10px!important;letter-spacing:.12em!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-item{min-height:42px!important;padding:5px 8px!important;gap:9px!important;font-size:14.5px!important;border-radius:12px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-item svg{width:20px!important;height:20px!important;flex:0 0 20px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-count{min-width:30px!important;padding:2px 7px!important;font-size:11px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-stats{margin-top:9px!important;padding:8px 10px!important;border-radius:14px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .side-stats .row{padding:2px 0!important;font-size:12.5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) #side-install{margin-top:4px!important;font-weight:800!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-mnav{min-height:calc(58px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-mnav-btn{min-height:52px!important;font-size:11px!important;padding:4px 2px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero{padding:9px!important;border-radius:18px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero-main{gap:4px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero-main>*{margin-top:0!important;margin-bottom:0!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero h1{font-size:17px!important;line-height:1.2!important;margin:5px 0 4px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero-ctas{gap:5px!important;margin-top:6px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cta-primary,.er-cta-secondary{min-height:44px!important;padding:6px 9px!important;font-size:13px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero-pop{gap:6px!important;margin-top:8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-hero-pop button{min-height:36px!important;padding:5px 9px!important;font-size:11.5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-sec-head{min-height:38px!important;margin:7px 0 5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-grid{gap:7px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-card{padding:7px!important;border-radius:16px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-ic{width:24px!important;height:24px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-card h3{font-size:13px!important;line-height:1.25!important;margin:2px 0!important;white-space:normal!important;overflow:visible!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-exams{font-size:10.5px!important;line-height:1.3!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-counts{font-size:10.2px!important;margin-top:4px!important;padding-top:4px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-pyq-band{padding:9px!important;border-radius:16px!important;gap:7px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-pyq-all{min-height:42px!important;padding:6px 9px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-cat-pill{min-height:38px!important;padding:6px 11px!important;font-size:12px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-home-cat-more{min-height:40px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-study button{min-height:38px!important;padding:5px 8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .crumb button{min-height:38px!important;padding:5px 7px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .series-head{padding:10px 11px!important;border-radius:16px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .series-tabs button{min-height:46px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .series-filter button{min-height:40px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .test-row{padding:9px 10px!important;margin-bottom:7px!important;border-radius:15px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .start-now,.er-off-dl,.er-fav-btn{min-height:44px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-pyq-page input{min-height:44px!important;font-size:14px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-pyq-page button{min-height:42px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-pyq-subj{min-height:44px!important;padding:6px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .mode-card{min-height:50px!important;padding:7px 8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .instr-lang-select{min-height:44px!important;font-size:11.5px!important;padding:0 24px 0 8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .declare-box{padding:9px 10px!important;line-height:1.45!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .declare-box input[type=checkbox]{width:22px!important;height:22px!important;flex:0 0 22px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .cyan-btn{min-height:48px!important;font-size:14px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .tb-topbar{height:26px!important;min-height:26px!important;padding:2px 5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .tb-sections{height:30px!important;padding:1px 3px!important;gap:3px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .section-pill{min-height:34px!important;padding:3px 7px!important;font-size:11px!important;white-space:nowrap!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .view-select{min-height:34px!important;flex:0 1 58px!important;min-width:0!important;padding:0 2px!important;font-size:10.5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .q-area{padding:5px 7px!important;min-height:0!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .q-head-row{gap:3px!important;margin-bottom:2px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .q-tools{gap:4px!important;height:32px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .tool-btn{min-height:34px!important;padding:3px 5px!important;font-size:11.5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-stem{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:1px 5px 1px 1px!important;scrollbar-width:thin!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .q-text{font-size:13px!important;line-height:1.42!important;margin:0!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .opt-rows{gap:4px!important;margin-top:5px!important;flex:0 0 auto!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .opt-row{min-height:42px!important;padding:5px 8px!important;gap:7px!important;font-size:12.8px!important;line-height:1.38!important;border-radius:13px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .conf-row{gap:4px!important;margin-top:4px!important;height:32px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .conf-pill{min-height:34px!important;padding:3px 5px!important;font-size:11.5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-footer{height:50px!important;padding:3px 4px calc(4px + env(safe-area-inset-bottom))!important;gap:4px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .foot-btn{min-height:44px!important;padding:0 2px!important;font-size:10.8px!important;white-space:nowrap!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .pal-tile{min-height:42px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sec-prog-row{min-height:42px!important;padding:6px 8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .legend-grid{font-size:10.5px!important;gap:5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-sol-page .q-text{font-size:12.2px!important;line-height:1.34!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-sol-page .opt-row{min-height:36px!important;padding:3px 8px!important;font-size:12px!important;line-height:1.34!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sol-tabs{margin:6px 0 4px!important;gap:5px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sol-tabs button{min-height:36px!important;padding:4px 8px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sol-body{padding:6px 8px!important;font-size:12.2px!important;line-height:1.42!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sol-body button{min-height:40px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .sol-correct-line{padding:7px 9px!important;margin:6px 0!important;line-height:1.45!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .key-points li{margin-bottom:2px!important;line-height:1.48!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .helpful-btn{min-height:40px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .er-result-toggle button,.er-next-start{min-height:44px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-4 .q-text{font-size:12.2px!important;line-height:1.34!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-4 .tool-btn{min-height:33px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-4 .conf-pill{min-height:33px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-4 .opt-row{padding:4px 8px!important;min-height:40px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-4 .foot-btn{min-height:44px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-4 .er-stem{max-height:none!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-5 .q-text{font-size:12.2px!important;line-height:1.34!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-5 .tool-btn{min-height:33px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-5 .conf-pill{min-height:33px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-5 .opt-row{padding:4px 8px!important;min-height:40px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-5 .foot-btn{min-height:44px!important}
+html body:not(#er-nope):not(#er-m1313a):not(#er-m1313b) .player-page.er-fit-5 .er-stem{max-height:none!important}
+}
