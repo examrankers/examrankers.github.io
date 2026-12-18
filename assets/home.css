@@ -587,3 +587,13 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .bar-r
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card{padding:9px!important;gap:5px!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card.er-next-card button{min-height:44px!important}
 }
+
+/* er-m0455 mobile: My Study card compact + fold toggle (<=640px) */
+.er-m0455-toggle{display:none}
+@media (max-width:640px){
+html body .er-m0455-toggle{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:6px;padding:8px 12px;border:1.5px solid var(--line,#d8dcf5);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+html body .er-m0455-folded .er-m0455-body{display:none!important}
+html body .er-study .tb-card{padding:12px!important}
+html body .er-study .tb-card h2,html body .er-study .tb-card h3{margin:0 0 6px!important;font-size:17px!important}
+html body .er-hub-grid{gap:8px!important}
+}

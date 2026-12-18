@@ -908,3 +908,58 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
   if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
   enhance();
 })();
+
+/* er-m0455 mobile fold: My Study bade card + Solutions extra/mistake (<=640px CSS) */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function fold(sec,bodies,hi,eng){
+    if(!sec||sec.dataset.erM0455)return;
+    var list=(typeof bodies==="string"?[...sec.querySelectorAll(bodies)]:bodies).filter(Boolean);
+    if(!list.length)return;
+    sec.dataset.erM0455="1";
+    list.forEach(function(x){x.classList.add("er-m0455-body")});
+    sec.classList.add("er-m0455-folded");
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0455-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide "+eng+" ▴":hi+" छिपाओ ▴"):(en()?"Open "+eng+" ▾":hi+" खोलो ▾")}
+    label(false); sec.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=sec.classList.toggle("er-m0455-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function cardByHead(txt){
+    return [...document.querySelectorAll(".tb-card")].find(function(c){
+      var h=c.querySelector("h2,h3"); return h&&h.textContent.indexOf(txt)>-1;
+    });
+  }
+  function foldCard(txt,hi,eng){
+    var card=cardByHead(txt); if(!card||card.dataset.erM0455)return;
+    var head=card.querySelector("h2,h3");
+    var bodies=[...card.children].filter(function(c){return c!==head&&!c.contains(head)});
+    if(bodies.length)fold(card,bodies,hi,eng);
+  }
+  function enhance(){try{
+    foldCard("Practice Centre","Practice Centre","Practice Centre");
+    var sol=document.querySelector(".sol-body");
+    if(sol){
+      var extra=sol.querySelector(":scope > .sol-extra");
+      if(extra&&!extra.dataset.erM0455){
+        var kids=[...extra.children];
+        if(kids.length)fold(extra,kids,"अतिरिक्त जानकारी","Additional Information");
+      }
+      var mh=sol.querySelector(":scope > h3.mistake");
+      if(mh&&mh.nextElementSibling&&!mh.dataset.erM0455){
+        mh.dataset.erM0455="1";
+        var ul=mh.nextElementSibling;
+        var wrap=document.createElement("div"); wrap.className="er-m0455-wrap";
+        sol.insertBefore(wrap,mh); wrap.appendChild(mh); wrap.appendChild(ul);
+        fold(wrap,[mh,ul],"Mistake Points","Mistake Points");
+      }
+    }
+  }catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
+  enhance();
+})();
