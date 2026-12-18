@@ -86,9 +86,15 @@ function __erExtrasStyle(id, css) {
           } catch (e) {}
         }
         navigator.serviceWorker.addEventListener("controllerchange", function () {
+          /* 18 Dec 2026: pehle session mein sirf ek baar reload
+             hota tha — din bhar khuli site par baad ke update
+             phone par aate hi nahi the. Ab har naye version par
+             reload, bas 60 second ke andar do baar nahi. */
+          var erSwLastReload = 0;
+          try { erSwLastReload = +sessionStorage.getItem("erSwReloaded") || 0; } catch (e) {}
           if (erSwHadController && !document.querySelector(".player-page") &&
-              !sessionStorage.getItem("erSwReloaded")) {
-            try { sessionStorage.setItem("erSwReloaded", "1"); } catch (e) {}
+              Date.now() - erSwLastReload > 60000) {
+            try { sessionStorage.setItem("erSwReloaded", String(Date.now())); } catch (e) {}
             location.reload(); return;
           }
           if (erSwHadController && !erSwNoticeTimer)
@@ -96,7 +102,7 @@ function __erExtrasStyle(id, css) {
           erSwHadController = true;
         });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js").then(function (reg) {
+          navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
             erSwReg = reg || null;
             erSwLastCheck = Date.now();
             if (reg) reg.update();

@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v577";
+var CACHE = "examrankers-v578";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -62,12 +62,14 @@ self.addEventListener("install", function (e) {
      addAll ki tarah poora install nahi girta */
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(SHELL.map(function (u) {
-      return caches.match(u, { ignoreSearch: true }).then(function (hit) {
-        if (hit) return c.put(u, hit);
-        return fetch(u, { cache: "reload" }).then(function (res) {
-          if (res && res.ok) return c.put(u, res);
-          return null;
-        });
+      /* 18 Dec 2026: purane cache se copy karne par naya version
+         bhi purana sidebar/design le aata tha (Amarjeet ke phone
+         par Offline Test nahi dikha). Shell hamesha taaza
+         network se aayegi; fail ho to woh file fetch handler
+         baad mein cache kar lega. */
+      return fetch(u, { cache: "reload" }).then(function (res) {
+        if (res && res.ok) return c.put(u, res);
+        return null;
       }).catch(function () {});
     }));
   }).then(function () { return self.skipWaiting(); }));
@@ -99,12 +101,21 @@ self.addEventListener("fetch", function (e) {
        baar network se aati thi — exam khulne mein der hoti thi.
        Naya version agle khulne par dikhta hai; page (HTML)
        hamesha taaza network se aata hai. */
+    /* 18 Dec 2026: pehle cache se purani JS milti thi, nayi
+       peeche aati thi — phone par naya sidebar ek khulna late
+       dikhta tha. Ab network-first: taaza file usi khulne par;
+       network 3 second se dheema ho ya band ho to cache wali
+       copy, taaki speed/offline na toote. */
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         putSafe(req.url.split("?")[0], res);
         return res;
-      }).catch(function () { return hit; });
-      return hit || net;
+      });
+      if (!hit) return net;
+      var slow = new Promise(function (resolve) {
+        setTimeout(function () { resolve(hit); }, 3000);
+      });
+      return Promise.race([net.catch(function () { return hit; }), slow]);
     }));
     return;
   }
