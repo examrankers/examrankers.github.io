@@ -421,7 +421,7 @@
        ["chemistry","रसायन","rasayan"],
        ["biology","जीव","jaiv"],
        ["computer","कंप्यूटर","कम्प्यूटर"],
-       ["current","करंट","समसामयिकी","samasmayiki"],
+       ["current","करंट","समसामयिकी","samasmayiki","currant","curent"],
        ["affairs","अफेयर्स","अफेयर"],
        ["police","पुलिस","constable","कांस्टेबल"],
        ["army","सेना","agniveer","अग्निवीर"],
@@ -430,7 +430,9 @@
        ["bpsc","बिहार","bihar"],
        ["upsssc","उत्तर","प्रदेश"],
        ["mock","मॉक"],
-       ["previous","pyq","पुराने"],
+       ["previous","pyq","पुराने","previus","privious","previos"],
+       ["puzzle","puzzles","पहेली","paheli"],
+       ["awareness","awarness","gk","gs","ga","सामान्य","जागरूकता","ज्ञान","general"],
        ["chapter","अध्याय","adhyay"],
        ["percentage","प्रतिशत","pratishat"],
        ["algebra","बीजगणित"],
@@ -450,6 +452,17 @@
         n.forEach(function (w) { ER_SYN[w] = n; });
       });
       function erEdit(a, b, max) {
+        /* paas ke do akshar ulte (tset=test, mokc=mock) ek hi
+           galti maani jayegi — mobile par ye sabse aam typing
+           galti hai (19 Dec 2026). */
+        if (a.length === b.length) {
+          var diff = [];
+          for (var k = 0; k < a.length; k++)
+            if (a[k] !== b[k]) diff.push(k);
+          if (diff.length === 2 && diff[1] === diff[0] + 1 &&
+              a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]])
+            return 1;
+        }
         if (Math.abs(a.length - b.length) > max) return max + 1;
         var prev = [], i, j;
         for (j = 0; j <= b.length; j++) prev[j] = j;
@@ -484,14 +497,39 @@
          Score: poora vaakyaansh > shabd-shuruaat > beech-milan >
          paryay > galat-spelling kareebi. */
       var erMatchCache = {};
+      /* Aam shabd jo har test ke liye sach hain — "ssc cgl test",
+         "railway alp mock", "ntpc previous paper" likhne par ye
+         shabd card ke naam mein na hone se poora result 0 ho jata
+         tha (19 Dec 2026 jaanch: teeno par 0). Doosre shabd hon to
+         ye khoj ko rokte nahi, sirf score badhate hain. */
+      var ER_STOP = {};
+      ["test","tests","tset","mock","mok","paper","papers","papar",
+       "series","exam","exams","question","questions","sawal",
+       "online","free","practice","टेस्ट","मॉक","पेपर","परीक्षा",
+       "सवाल","प्रश्न","अभ्यास"].forEach(function (w) {
+        ER_STOP[erNorm(w)] = 1; });
       function erMatchCards(q) {
         var cards = erCards(), idx = erSearchIndex(cards);
-        var nq = erNorm(q), toks = nq ? nq.split(" ") : [];
+        var nq = erNorm(q), allToks = nq ? nq.split(" ") : [];
+        var toks = allToks.filter(function (t) { return !ER_STOP[t]; });
+        if (!toks.length) toks = allToks;
         if (erMatchCache.forCards !== cards) erMatchCache = { forCards: cards };
         if (erMatchCache[nq]) return erMatchCache[nq];
         var score = {}, okCount = {};
         toks.forEach(function (tok) {
-          var alts = ER_SYN[tok] || [tok];
+          var alts = ER_SYN[tok];
+          if (!alts && tok.length >= 4) {
+            /* galat spelling wala shabd paryay se jodein:
+               puzle -> puzzle/पहेली, ganitt -> गणित */
+            var keys = Object.keys(ER_SYN);
+            for (var ki = 0; ki < keys.length; ki++) {
+              if (keys[ki].length >= 4 &&
+                  erEdit(tok, keys[ki], 1) <= 1) {
+                alts = ER_SYN[keys[ki]]; break;
+              }
+            }
+          }
+          if (!alts) alts = [tok];
           var hit = {};
           Object.keys(idx).forEach(function (w) {
             var sc = 0;
@@ -506,6 +544,14 @@
             if (!sc && tok.length >= 4 && w.length >= 4) {
               var max = tok.length >= 7 ? 2 : 1;
               if (erEdit(tok, w, max) <= max) sc = 3;
+              /* lambe shabd ki shuruaat mein galti (puzle=puzzles,
+                 awarness=awareness) bhi pakdi jaye */
+              else if (w.length > tok.length &&
+                  w.slice(0, 2) === tok.slice(0, 2) &&
+                  erEdit(tok, w.slice(0, tok.length), 1) <= 1) sc = 3;
+              else if (w.length > tok.length + 1 &&
+                  w.slice(0, 2) === tok.slice(0, 2) &&
+                  erEdit(tok, w.slice(0, tok.length + 1), 1) <= 1) sc = 3;
             }
             if (sc) idx[w].forEach(function (i) {
               if (!hit[i] || hit[i] < sc) hit[i] = sc;
@@ -525,10 +571,21 @@
             out[i] = score[i] + bonus;
           }
         });
+        /* Ek shabd bilkul na mile to bhi khaali haath nahi: baaki
+           sab shabd milne wale test dikhao (score kam rakha, taaki
+           poora milan hamesha upar rahe). Pehle ek galat shabd par
+           0 result aata tha. */
+        if (!Object.keys(out).length && toks.length >= 2) {
+          Object.keys(okCount).forEach(function (i) {
+            if (okCount[i] === toks.length - 1)
+              out[i] = Math.max(1, score[i] - 30);
+          });
+        }
         erMatchCache[nq] = out;
         return out;
       }
       window.__erNorm = erNorm;
+      window.__erStop = ER_STOP;
       window.__erMatchCards = erMatchCards;
       window.__erCardsForSearch = erCards;
 
@@ -1147,7 +1204,8 @@
         (cat.exams || []).forEach(function (ex) {
           if (!counts[ex.key]) return;
           var hay = norm(ex.title + " " + ex.key + " " + (ex.alias || ""));
-          if (hay.indexOf(nq) >= 0 || nq.split(" ").every(function (t) {
+          if (hay.indexOf(nq) >= 0 || nq.split(" ").filter(function (t) {
+                return !(window.__erStop || {})[t]; }).every(function (t) {
                 return hay.indexOf(t) >= 0; }))
             out.push({ kind: en() ? "Exam" : "परीक्षा", name: ex.title,
               count: counts[ex.key], act: "exam", key: ex.key, score: 50 });
