@@ -549,3 +549,11 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page .instr-footer{min-height:44px!important;padding:4px 6px!important;gap:5px!important;font-size:11.5px!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page .instr-footer button{min-height:40px!important;height:40px!important;padding:4px 12px!important;font-size:13px!important}
 }
+
+/* er-m0400 My Study mobile fold: exam-day checklist + practice tiles */
+.er-m0400-toggle{display:none}
+@media (max-width:640px){
+html body .er-m0400-toggle{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border:1.5px solid var(--line,#d8dcf5);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-examkit-card.er-m0400-folded .er-m0400-body{display:none!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-hub-card:not(.er-m0400-open) .er-hub-tile.er-m0400-extra{display:none!important}
+}

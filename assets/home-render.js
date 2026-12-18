@@ -773,3 +773,78 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
   }
   enhance();
 })();
+
+/* er-m0400 My Study mobile fold + bottom-nav top se khule */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function foldExamKit(){
+    var card=document.getElementById("er-examkit-card");
+    if(!card)return;
+    if(card.dataset.erM0400){
+      var pr=document.getElementById("er-examkit-progress");
+      var bar=pr?pr.nextElementSibling:null;
+      [].slice.call(card.children).forEach(function(el){
+        if(el.tagName!=="H2"&&el!==pr&&el!==bar&&!el.classList.contains("er-m0400-toggle"))el.classList.add("er-m0400-body");
+      });
+      return;
+    }
+    card.dataset.erM0400="1";
+    var kids=[].slice.call(card.children);
+    var prog=document.getElementById("er-examkit-progress");
+    var anchor=prog?prog.nextElementSibling:null;
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0400-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide checklist and calculator ▴":"Checklist और calculator छिपाओ ▴"):(en()?"Open checklist and calculator ▾":"Checklist और calculator खोलो ▾")}
+    label(false);
+    kids.forEach(function(el){
+      if(el.tagName==="H2"||el===prog||el===anchor)return;
+      el.classList.add("er-m0400-body");
+    });
+    card.classList.add("er-m0400-folded");
+    if(anchor&&anchor.nextSibling)card.insertBefore(btn,anchor.nextSibling);
+    else card.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=card.classList.toggle("er-m0400-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function foldHub(){
+    var card=document.getElementById("er-hub-card");
+    if(!card||card.dataset.erM0400)return;
+    var tiles=card.querySelectorAll(".er-hub-tile");
+    if(tiles.length<=4)return;
+    card.dataset.erM0400="1";
+    var extra=0;
+    tiles.forEach(function(t,i){if(i>=4){t.classList.add("er-m0400-extra");extra++}});
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0400-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Show fewer practice options ▴":"कम अभ्यास दिखाओ ▴"):(en()?"Show more practice · "+extra+" more ▾":"और अभ्यास दिखाओ · बाकी "+extra+" ▾")}
+    label(false);
+    card.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=card.classList.toggle("er-m0400-open");
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function enhance(){try{foldExamKit();foldHub()}catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){
+    new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true});
+  }
+  enhance();
+  /* Bottom nav se naya page hamesha upar se khule, beech se nahi */
+  document.addEventListener("click",function(e){
+    var nav=e.target&&e.target.closest?e.target.closest("[data-er-mnav]"):null;
+    if(!nav)return;
+    var tries=0,stopped=false;
+    function stop(){stopped=true}
+    window.addEventListener("touchstart",stop,{once:true,passive:true});
+    window.addEventListener("wheel",stop,{once:true,passive:true});
+    var iv=setInterval(function(){
+      if(stopped||++tries>8){clearInterval(iv);return}
+      if(window.scrollY>0)window.scrollTo(0,0);
+    },180);
+  },true);
+})();
