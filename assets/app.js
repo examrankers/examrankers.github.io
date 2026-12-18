@@ -72,3 +72,73 @@ var tbSrcLoading={};function ensureTestData(e,t){var r=findCat(e);if(r)if(entryL
   else build();
   setTimeout(build,800); setTimeout(build,2500);
 })();;/* erMjRouteHide: PYQ/exam page par home study hissa band */(function(){function f(){var hide=/^#(previous-year-papers|test-series|exams-)/.test(location.hash||"");document.documentElement.classList.toggle("er-mj-hide-study",hide);["er-my-study","er-study-slot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;if(hide){e.dataset.erMjHidden="1";e.style.display="none"}else if(e.dataset.erMjHidden){delete e.dataset.erMjHidden;e.style.display=""}})}window.addEventListener("hashchange",function(){setTimeout(f,50);setTimeout(f,700)});setInterval(f,800);f();})();
+;/* er-m2310: mobile khoj fold + kendra section accordion */
+(function(){
+  var mq=window.matchMedia('(max-width:640px)');
+  var openSubject=null, expandedQuery=null, lastQuery=null, foldSig='';
+  function hindi(){var sc=document.querySelector('.search-count');return !sc||/टेस्ट|मिले/.test(sc.textContent||'');}
+  function kendra(){
+    document.querySelectorAll('.er-kbox-subject').forEach(function(sec){
+      var head=sec.children[0], grid=sec.children[1];
+      if(!head||!grid)return;
+      var name=(head.textContent||'').replace(/[▾▴]/g,'').trim();
+      if(!sec.dataset.erM2310){
+        sec.dataset.erM2310='1';
+        head.classList.add('er-kbox-head2310');
+        head.setAttribute('role','button'); head.setAttribute('tabindex','0');
+        var ch=document.createElement('span'); ch.className='er-kbox-chev'; ch.textContent='▾'; head.appendChild(ch);
+        head.addEventListener('click',function(){
+          var wrap=sec.closest('.er-kbox-wrap');
+          var was=sec.classList.contains('er-kbox-open2310');
+          if(wrap)wrap.querySelectorAll('.er-kbox-subject').forEach(function(s){s.classList.remove('er-kbox-open2310');});
+          if(!was){sec.classList.add('er-kbox-open2310');openSubject=name;}else openSubject=null;
+        });
+      }
+      if(openSubject&&name===openSubject)sec.classList.add('er-kbox-open2310');
+    });
+    document.querySelectorAll('.er-study input').forEach(function(inp){
+      if(inp.dataset.erM2310)return;
+      var card=inp.closest('.tb-card');
+      if(!card||!card.querySelector('.er-kbox-wrap'))return;
+      inp.dataset.erM2310='1';
+      inp.addEventListener('input',function(){
+        var wrap=card.querySelector('.er-kbox-wrap');
+        if(wrap)wrap.classList.toggle('er-kbox-searching2310',!!inp.value.trim());
+      });
+    });
+  }
+  function unfold(){
+    document.querySelectorAll('.cat-card[data-er-m2310-fold]').forEach(function(c){c.style.removeProperty('display');delete c.dataset.erM2310Fold;});
+    document.querySelectorAll('.er-m2310-more').forEach(function(b){b.remove();});
+  }
+  function searchFold(){
+    var sc=document.querySelector('.search-count');
+    var searching=sc&&sc.getBoundingClientRect().height>0&&(sc.textContent||'').trim();
+    var inp=document.getElementById('header-search');
+    var q=inp?inp.value.trim():'';
+    if(q!==lastQuery){lastQuery=q;expandedQuery=null;foldSig='';}
+    if(!searching||expandedQuery===q){if(foldSig){unfold();foldSig='';}return;}
+    var cards=[].filter.call(document.querySelectorAll('.cat-card'),function(c){return c.getBoundingClientRect().height>0;});
+    var sig=q+'|'+cards.length;
+    if(sig===foldSig&&cards.length<=12)return;
+    unfold();
+    cards=[].filter.call(document.querySelectorAll('.cat-card'),function(c){return c.getBoundingClientRect().height>0;});
+    foldSig=q+'|'+cards.length;
+    if(cards.length<=12)return;
+    cards.slice(12).forEach(function(c){c.dataset.erM2310Fold='1';c.style.setProperty('display','none','important');});
+    var grid=cards[11].closest('.cat-grid');
+    var btn=document.createElement('button');
+    btn.className='er-m2310-more'; btn.type='button';
+    btn.textContent=hindi()?('और टेस्ट दिखाओ · बाकी '+(cards.length-12)+' टेस्ट'):('Show more tests · '+(cards.length-12)+' more');
+    btn.addEventListener('click',function(){expandedQuery=q;foldSig='';unfold();});
+    if(grid&&grid.parentNode)grid.parentNode.insertBefore(btn,grid.nextSibling);
+  }
+  function run(){if(!mq.matches)return;kendra();searchFold();}
+  var t=null;
+  function queue(){if(t)return;t=setTimeout(function(){t=null;run();},150);}
+  new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('input',queue,true);
+  document.addEventListener('click',function(){setTimeout(run,300);},true);
+  if(mq.addEventListener)mq.addEventListener('change',run);
+  run(); setTimeout(run,600); setTimeout(run,1800);
+})();
