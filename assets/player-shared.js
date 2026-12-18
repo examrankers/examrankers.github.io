@@ -696,7 +696,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
           if (a === -1) { st.skipped++; return; }
           st.attempted++;
-          if (a === q.a) { st.correct++; st.score += t.marksEach; }
+          if (erQOk(q, a)) { st.correct++; st.score += t.marksEach; }
           else { st.wrong++; if (r.mode === "exam") st.score -= (q.neg != null ? q.neg : t.negEach); }
         });
         if (!any) return null;
@@ -879,10 +879,10 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         var html = '<div class="sol"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (enMode ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (enMode ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>';
         if (!hideAns && !q.del) {
           if (enMode) {
-            html += '<div class="sol-ans">The correct answer is (' + letters[q.a] + ') ' +
+            html += '<div class="sol-ans">The correct answer is (' + erAnsLetters(q) + ') ' +
               esc(enOpts && enOpts[q.a] ? enOpts[q.a] : opts[q.a]) + '</div>';
           } else {
-            html += '<div class="sol-ans">सही उत्तर — विकल्प (' + letters[q.a] + '): ' + esc(opts[q.a]) +
+            html += '<div class="sol-ans">सही उत्तर — विकल्प (' + erAnsLetters(q) + '): ' + esc(opts[q.a]) +
               (both && enOpts && enOpts[q.a] && !sameLangText(opts[q.a], enOpts[q.a])
                 ? ' <span class="lang-slash" aria-hidden="true">/</span> <span class="sol-en-inline" lang="en">' + esc(enOpts[q.a]) + '</span>' : '') + '</div>';
           }
@@ -1364,7 +1364,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         t.questions.forEach(function (q, i) {
           if (q.del) { grace++; return; } /* nirast/adhura sawal: sabko poore ank */
           if (s.answers[i] === -1) skipped++;
-          else if (s.answers[i] === q.a) correct++;
+          else if (erQOk(q, s.answers[i])) correct++;
           else { wrong++; penalty += (q.neg != null ? q.neg : t.negEach); }
         });
         var score = (correct + grace) * t.marksEach - (s.mode === "exam" || s.mode === "hall" ? penalty : 0);
