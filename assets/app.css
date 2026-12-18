@@ -3824,3 +3824,44 @@ html body .player-page.er-sol-page.er-sol-page.er-sol-page:not(#er-nope) .sol-ex
 html body .player-page.er-sol-page.er-sol-page.er-sol-page:not(#er-nope) .helpful-row{padding:6px 0 1px!important;margin-top:7px!important}
 html body .player-page.er-sol-page.er-sol-page.er-sol-page:not(#er-nope) .helpful-btn{min-height:36px!important;height:36px!important;padding:3px 12px!important}
 }
+@media (max-width:640px){
+/* 18Dec0743 BADA mobile: test screen header/sections/footer ek line + homepage hero/cat-card khaali jagah khatm */
+html body .player-page.player-page.player-page:not(#er-nope) .tb-topbar{min-height:30px!important;height:30px!important;padding:0 2px!important;gap:4px!important;align-items:center!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-back,html body .player-page.player-page.player-page:not(#er-nope) .fullscreen-btn{width:36px!important;min-width:36px!important;height:30px!important;min-height:30px!important;padding:0!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-title-wrap{flex:1 1 auto!important;min-width:0!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-title-wrap span{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12.5px!important;line-height:1.25!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-sections{gap:3px!important;padding:1px 2px!important;align-items:center!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-sections>div:first-child{display:flex!important;gap:3px!important;flex:1 1 auto!important;min-width:0!important}
+html body .player-page.player-page.player-page:not(#er-nope) .section-pill{flex:0 1 auto!important;padding:4px 7px!important;font-size:11.5px!important;line-height:1.2!important;white-space:nowrap!important;min-height:30px!important;height:30px!important;display:inline-flex!important;align-items:center!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-sections-right{display:flex!important;gap:3px!important;flex:0 0 auto!important}
+html body .player-page.player-page.player-page:not(#er-nope) .tb-sections .view-select{width:54px!important;min-width:54px!important;height:30px!important;min-height:30px!important;font-size:11.5px!important;padding:0 2px!important}
+html body .player-page.player-page.player-page:not(#er-nope) .q-head-row{margin-bottom:1px!important}
+html body .player-page.player-page.player-page:not(#er-nope) .er-stem{padding-bottom:1px!important;margin-bottom:0!important}
+html body .player-page.player-page.player-page:not(#er-nope) .opt-rows{margin-top:2px!important;gap:3px!important}
+html body .player-page.player-page.player-page:not(#er-nope) .conf-row{margin-top:4px!important;gap:4px!important}
+html body .player-page.player-page.player-page:not(#er-nope) .conf-row button,html body .player-page.player-page.player-page:not(#er-nope) .conf-row .conf-pill{min-height:34px!important;height:34px!important;padding:2px 6px!important;font-size:12px!important;white-space:nowrap!important}
+html body .player-page.player-page.player-page:not(#er-nope) .player-footer{gap:4px!important;padding:3px 2px!important}
+html body .player-page.player-page.player-page:not(#er-nope) .player-footer .foot-btn{white-space:nowrap!important;font-size:11.5px!important;line-height:1.15!important;padding:2px 4px!important;min-height:38px!important;height:38px!important;flex:1 1 0!important;min-width:0!important}
+html body .player-page.player-page.player-page:not(#er-nope) .player-footer .foot-next{flex:1.35 1 0!important}
+
+}
+
+@media (max-width:640px){
+/* 18Dec0743 BADA mobile homepage: hero + cat-card + countdown + qotd */
+html body .tb-home:not(#er-nope) .er-hero.er-hero.er-hero.er-hero.er-hero.er-hero.er-hero.er-hero{padding:7px 10px!important;margin-bottom:4px!important}
+html body .tb-home:not(#er-nope) .er-hero-main.er-hero-main.er-hero-main.er-hero-main.er-hero-main.er-hero-main.er-hero-main.er-hero-main{gap:2px!important}
+html body .tb-home:not(#er-nope) .er-hero.er-hero.er-hero.er-hero.er-hero.er-hero.er-hero.er-hero h1{font-size:17px!important;line-height:1.15!important;margin:0!important}
+html body .tb-home:not(#er-nope) .er-hero.er-hero.er-hero.er-hero.er-hero.er-hero.er-hero.er-hero p{font-size:11px!important;line-height:1.3!important;margin:0!important}
+html body .tb-home:not(#er-nope) .er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas{gap:6px!important;margin:1px 0!important}
+html body .tb-home:not(#er-nope) .er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas.er-hero-ctas>*{min-height:34px!important;height:34px!important;padding:2px 6px!important;font-size:12.5px!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .er-hero-pop.er-hero-pop.er-hero-pop.er-hero-pop.er-hero-pop.er-hero-pop.er-hero-pop.er-hero-pop{gap:5px!important;margin-top:1px!important;flex-wrap:nowrap!important}
+html body .tb-home:not(#er-nope) .er-hero-pop button{min-height:32px!important;height:32px!important;padding:2px 9px!important;font-size:11.5px!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .er-cat-card.er-cat-card.er-cat-card.er-cat-card.er-cat-card.er-cat-card.er-cat-card.er-cat-card{padding:5px 8px!important;gap:1px!important;min-height:0!important}
+html body .tb-home:not(#er-nope) .er-cat-card h3{font-size:15px!important;line-height:1.15!important;margin:0!important}
+html body .tb-home:not(#er-nope) .er-cat-exams{font-size:11px!important;line-height:1.25!important}
+html body .tb-home:not(#er-nope) .er-cat-counts{font-size:11px!important;line-height:1.25!important;white-space:nowrap!important;padding-top:4px!important;margin-top:1px!important}
+html body .tb-home:not(#er-nope) .er-cat-grid{gap:7px!important}
+html body .tb-home:not(#er-nope) .er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd.er-cd{padding:8px 9px 10px!important}
+html body .tb-home:not(#er-nope) .er-cd-sub{margin:2px 0 5px!important;font-size:11.5px!important;line-height:1.3!important}
+html body .tb-home:not(#er-nope) .er-qotd-foot{gap:5px!important;margin-top:5px!important}
+}
