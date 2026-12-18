@@ -335,6 +335,29 @@
     });
   };
 
+  /* Admin kisi login record ko hata sake (18 Dec 2026):
+     test record saaf karne ke liye. Asal rok Firestore
+     rules mein hai — sirf admin session se chalega. */
+  window.erDeleteLoginRecord = function (email) {
+    if (!configured()) return Promise.reject(new Error("setup-pending"));
+    var em = String(email || "").trim().toLowerCase();
+    if (!em) return Promise.reject(new Error("no-email"));
+    return loadSdk().then(function (fb) {
+      var user = fb.auth().currentUser;
+      if (!user || !user.emailVerified ||
+          !window.erIsAdminEmail(user.email)) {
+        throw new Error("not-admin");
+      }
+      return firebase.firestore().collection("users")
+        .where("email", "==", em).get()
+        .then(function (snap) {
+          var jobs = [];
+          snap.forEach(function (doc) { jobs.push(doc.ref.delete()); });
+          return Promise.all(jobs).then(function () { return jobs.length; });
+        });
+    });
+  };
+
   window.erLoginRecordList = function () {
     if (!configured()) return Promise.reject(new Error("setup-pending"));
     return loadSdk().then(function (fb) {

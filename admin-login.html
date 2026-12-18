@@ -691,7 +691,10 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
           "<div><span>पहला login</span><b>" + esc(fmtDate(r.firstLogin)) + "</b></div>" +
           '<div><span>कितनी बार</span><b class="lu-count">' +
           esc(r.loginCount || 1) + " बार</b></div>" +
-          "</div></div>";
+          "</div>" +
+          '<button class="btn ghost" type="button" data-login-del="' +
+          esc(r.email || "") + '" style="margin-top:8px;padding:6px 12px;' +
+          'font-size:13px">यह record हटाओ</button></div>';
       });
       html += "</div>";
     }
@@ -734,6 +737,21 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     if (loginRowsCache) paintLogin(); else renderLogin();
   });
   $("login-refresh").addEventListener("click", function () { renderLogin(true); });
+  $("login-box").addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest
+      ? ev.target.closest("[data-login-del]") : null;
+    if (!btn || !window.erDeleteLoginRecord) return;
+    var em = btn.getAttribute("data-login-del") || "";
+    if (!window.confirm(em + " का login record हटाएँ?")) return;
+    btn.disabled = true; btn.textContent = "हटा रहे हैं…";
+    window.erDeleteLoginRecord(em).then(function () {
+      loginRowsCache = null; renderLogin(true);
+    }).catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = "नहीं हटा (" +
+        ((e && (e.code || e.message)) || "unknown") + ") — फिर कोशिश करो";
+    });
+  });
   $("login-selftest").addEventListener("click", function () {
     var btn = $("login-selftest"), box = $("login-box");
     btn.disabled = true; btn.textContent = "Record लिख रहे हैं…";
