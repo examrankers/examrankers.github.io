@@ -3713,3 +3713,37 @@ html body .tb-home:not(#er-nope) .er-cd-foot{margin-top:7px!important}
 html body .tb-home:not(#er-nope) .er-cd-btn{min-height:38px!important;height:38px!important;padding:8px 12px!important;font-size:13px!important}
 html body .tb-home:not(#er-nope) .site-foot{padding:6px 8px 2px!important;margin-top:4px!important}
 }
+@media (max-width:640px){
+/* 18Dec0658 Series page poora mobile: head/tabs/filter/note/cards */
+html body .tb-home:not(#er-nope) .crumb{margin:0 0 2px!important;min-height:30px!important;align-items:center!important}
+html body .tb-home:not(#er-nope) .crumb button{min-height:30px!important;height:30px!important;padding:2px 6px!important}
+html body .tb-home:not(#er-nope) .series-head{padding:6px 8px!important;margin-bottom:4px!important;gap:4px!important}
+html body .tb-home:not(#er-nope) .series-head-main h1{font-size:15px!important;line-height:1.2!important;margin:0 0 3px!important}
+html body .tb-home:not(#er-nope) .series-stats{gap:3px 4px!important}
+html body .tb-home:not(#er-nope) .series-stats>span{min-height:22px!important;padding:2px 6px!important;font-size:10.5px!important;line-height:1.25!important;align-items:center!important}
+html body .tb-home:not(#er-nope) .series-stats .sections-info-btn{min-height:32px!important;height:32px!important;padding:3px 8px!important;font-size:11.5px!important}
+html body .tb-home:not(#er-nope) .series-tabs{gap:3px!important;margin-bottom:4px!important}
+html body .tb-home:not(#er-nope) .series-tabs button{min-height:34px!important;height:34px!important;padding:3px 4px!important;font-size:12px!important;line-height:1.15!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .series-filter{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3px!important;overflow:visible!important;margin-bottom:3px!important}
+html body .tb-home:not(#er-nope) .series-filter button{min-height:34px!important;height:34px!important;padding:2px 3px!important;font-size:10.5px!important;line-height:1.15!important;white-space:normal!important;text-align:center!important;min-width:0!important}
+html body .tb-home:not(#er-nope) .test-list{margin-top:3px!important}
+html body .tb-home:not(#er-nope) .series-panel .series-tab-note{height:auto!important;max-height:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;font-size:11px!important;line-height:1.35!important;margin:2px 0 4px!important;padding:0 2px!important}
+html body .tb-home:not(#er-nope) .year-divider{margin:2px 0 3px!important;font-size:12.5px!important;line-height:1.25!important}
+html body .tb-home:not(#er-nope) .test-row{padding:5px 7px!important;margin-bottom:4px!important;gap:1px!important}
+html body .tb-home:not(#er-nope) .test-row-main{gap:0 5px!important}
+html body .tb-home:not(#er-nope) .test-meta{font-size:10px!important;line-height:1.3!important}
+html body .tb-home:not(#er-nope) .test-lang{min-height:15px!important;padding:0 5px!important;font-size:9.5px!important;line-height:1.3!important}
+html body .tb-home:not(#er-nope) .test-row-actions-main{margin-top:2px!important;gap:5px!important}
+html body .tb-home:not(#er-nope) .test-row-actions-main .start-now,html body .tb-home:not(#er-nope) .test-row-actions-main .er-off-dl,html body .tb-home:not(#er-nope) .test-row-actions-main .er-fav-btn{min-height:36px!important;height:36px!important;padding:3px 8px!important}
+html body .tb-home:not(#er-nope) .er-list-more{min-height:38px!important;height:38px!important;padding:4px 12px!important;margin:2px 0 8px!important;font-size:13.5px!important}
+html body .tb-home:not(#er-nope) .sec-card{padding:6px 8px!important}
+html body .tb-home:not(#er-nope) .sec-card-grid{gap:5px!important}
+html body .tb-home:not(#er-nope) .er-offs-panel{margin:2px 0 5px!important}
+}
+@media (max-width:640px){
+html body .tb-home:not(#er-nope) .series-tabs,html body .tb-home:not(#er-nope) .series-filter{mask-image:none!important;-webkit-mask-image:none!important}
+html body .tb-home:not(#er-nope) .sec-card h3{font-size:15px!important;line-height:1.25!important;margin:0 0 1px!important}
+html body .tb-home:not(#er-nope) .sec-card p{font-size:12px!important;line-height:1.35!important;margin:0 0 3px!important}
+html body .tb-home:not(#er-nope) .sec-card .sec-card-lang{display:inline-flex!important;width:auto!important;min-height:21px!important;padding:1px 8px!important;font-size:11px!important;align-items:center!important;margin-bottom:5px!important}
+html body .tb-home:not(#er-nope) .sec-card button{min-height:38px!important;height:38px!important;padding:4px 14px!important;font-size:13px!important}
+}
