@@ -825,10 +825,26 @@
     { id: "er-study-today",
       hi: "आज और लक्ष्य — लक्ष्य, टाइमर, Daily Quiz",
       en: "Today & Goal — goal, timer, Daily Quiz" },
+    { id: "er-study-progress",
+      hi: "Progress और दोहराव — गलती नोटबुक, Bookmark",
+      en: "Progress & Revision — mistake notebook, bookmarks" },
     { id: "er-study-practice",
       hi: "अपना अभ्यास बनाओ — अपना टेस्ट, Progress, केंद्र",
       en: "Build Your Practice — custom test, progress, centres" }
   ];
+  /* 19 Dec 2026 mobile bada update: My Study page phone par
+     lagbhag khaali tha — accordion ke bade button CSS takraav se
+     chhipe the aur dono hisse band the, sirf kendra box dikhta
+     tha. Ab My Study (#my-study) mein saare hisse khule milenge,
+     Practice (#practice-centre) mein abhyaas wala hissa khula,
+     aur home par accordion button inline style se pakka dikhega
+     (keval phone par; desktop par sab jaisa tha). */
+  function viewMode() {
+    var h = window.location.hash || "";
+    if (h === "#my-study") return "study";
+    if (h === "#practice-centre") return "practice";
+    return "home";
+  }
   function isEnglish() {
     try {
       var l = localStorage.getItem("erUiLang") ||
@@ -859,15 +875,74 @@
       } else if (btn.nextElementSibling !== grp) {
         grp.parentNode.insertBefore(btn, grp);
       }
-      var open = study.dataset.erStudyOpen === g.id;
+      var mode = viewMode();
+      var open = mode === "study" ? true
+        : mode === "practice" ? g.id === "er-study-practice"
+        : study.dataset.erStudyOpen === g.id;
       grp.classList.toggle("er-study-group-closed", !open);
+      /* Button dikhna CSS takraav par na chhodo: My Study/Practice
+         mein hisse khule hain isliye button band, home phone par
+         button pakka dikhe, desktop par band. */
+      /* Home chhota rahe (Amarjeet ka faisla): wahan keval kendra
+         khojo box, accordion button nahi. Saari samagri My Study
+         page par khuli milti hai. */
+      var showBtn = false;
+      btn.style.setProperty("display", showBtn ? "block" : "none",
+        "important");
+      if (showBtn) {
+        btn.style.setProperty("width", "100%", "important");
+        btn.style.setProperty("min-height", "52px", "important");
+        btn.style.setProperty("margin", "8px 0 2px", "important");
+        btn.style.setProperty("padding", "10px 12px", "important");
+        btn.style.setProperty("font-size", "14px", "important");
+        btn.style.setProperty("font-weight", "800", "important");
+        btn.style.setProperty("text-align", "left", "important");
+        btn.style.setProperty("border-radius", "12px", "important");
+        btn.style.setProperty("white-space", "normal", "important");
+      }
       var label = (isEnglish() ? g.en : g.hi) + (open ? " ▴" : " ▾");
       if (btn.textContent !== label) btn.textContent = label;
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    /* My Study mein home chhota rakhne wale CSS niyam (group aur
+       pehle card chhipaane wale) bhi lag jaate the, isliye page
+       khaali dikhta tha. Wahan har group aur uske card inline
+       style se pakka dikhao; kendra card band-khula jaisa hai
+       waisa rahe (97 kendra ek saath nahi). Home/Practice par
+       ye inline style hata do taaki purana roop wapas aaye. */
+    var studyMode = viewMode() === "study";
+    study.querySelectorAll(".er-study-group").forEach(function (grp) {
+      if (studyMode) {
+        grp.style.setProperty("display", "block", "important");
+        grp.dataset.erStudyForced = "1";
+      } else if (grp.dataset.erStudyForced) {
+        grp.style.removeProperty("display");
+        delete grp.dataset.erStudyForced;
+      }
+      Array.prototype.forEach.call(grp.children, function (card) {
+        if (card.classList.contains("er-kendra-closed")) return;
+        if (studyMode) {
+          card.style.setProperty("display", "block", "important");
+          card.dataset.erStudyForced = "1";
+        } else if (card.dataset.erStudyForced) {
+          card.style.removeProperty("display");
+          delete card.dataset.erStudyForced;
+        }
+      });
+    });
     /* Purane chhote jump button ab inhi bade button ka kaam
        karte hain, isliye phone par dohrao hatao (CSS). */
     study.classList.add("er-study-accordion");
+    /* Seedhe #my-study / #practice-centre link se khulne par
+       neeche wala button bhi wahi chuna hua dikhe. */
+    var mode2 = viewMode();
+    if (mode2 !== "home") {
+      document.querySelectorAll("[data-er-mnav]").forEach(function (b) {
+        if (b.getAttribute("data-er-mnav") === mode2)
+          b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+    }
   }
   var queued = false;
   var mo = new MutationObserver(function () {
@@ -882,15 +957,17 @@
     /* Sidebar se My Study dabane par pehla hissa khula mile. */
     document.addEventListener("click", function (e) {
       var t = e.target.closest && e.target.closest("a,button");
-      if (!t || !/My Study/.test(t.textContent || "")) return;
-      setTimeout(function () {
-        var s = document.getElementById("er-my-study");
-        if (s && !s.dataset.erStudyOpen) {
-          s.dataset.erStudyOpen = "er-study-today";
-          refresh();
-        }
-      }, 350);
+      if (!t || !/My Study|Practice/.test(t.textContent || "")) return;
+      /* Page dobara render hota hai, isliye kai baar jaancho. */
+      [350, 1200, 2500].forEach(function (ms) {
+        setTimeout(refresh, ms);
+      });
     }, true);
+    window.addEventListener("hashchange", function () {
+      [100, 800, 2000].forEach(function (ms) {
+        setTimeout(refresh, ms);
+      });
+    });
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);
