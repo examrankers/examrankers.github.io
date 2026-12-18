@@ -268,6 +268,10 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         }
       }
       function paintAll() {
+        try {
+          var oc = document.getElementById("side-offline-count");
+          if (oc) oc.textContent = Object.keys(metaGet()).length;
+        } catch (e) {}
         try { paintPanel(); } catch (e) {}
         try { paintCardButtons(); } catch (e) {}
         try { paintHomeCard(); } catch (e) {}
