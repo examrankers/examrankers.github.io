@@ -471,7 +471,7 @@
         var unsub = fb.auth().onAuthStateChanged(function (user) {
           if (unsub) unsub();
           if (!user) { reject(new Error("not-logged-in")); return; }
-          if (!window.erIsAdminEmail(user.email)) {
+          if (!user.emailVerified || !window.erIsAdminEmail(user.email)) {
             reject(new Error("not-admin")); return;
           }
           var cleaned = clean(d);
