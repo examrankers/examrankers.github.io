@@ -105,6 +105,10 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
               ? [["lekhpal", "लेखपाल मुख्य परीक्षा", "Lekhpal Mains Examination", "लेखपाल"]]
               : def.key === "mppsc"
               ? [["mppsc-gs", "मध्य प्रदेश सामान्य अध्ययन", "Madhya Pradesh General Studies", "सामान्य अध्ययन"]]
+              : def.key === "bankga"
+              ? [["bank-ga", "Banking Awareness", "Banking Awareness", "Banking"]]
+              : def.key === "currentaffairs"
+              ? [["current-affairs", "Current Affairs", "Current Affairs", "Current Affairs"]]
               : def.key === "railsubj"
               ? [["ntpc-reasoning", "NTPC तर्कशक्ति", "NTPC Reasoning", "तर्कशक्ति"], ["je-mech", "JE Mechanical Stage-II", "JE Mechanical Stage-II", "JE Mechanical"], ["ecg", "ECG Technician", "ECG Technician", "ECG"], ["hmi", "Health & Malaria Inspector", "Health & Malaria Inspector", "Health Inspector"], ["alp-basic", "ALP Basic Science & Engineering", "ALP Basic Science & Engineering", "ALP Science"]]
               : [["phy", "भौतिक विज्ञान", "Physics", "भौतिकी"], ["che", "रसायन विज्ञान", "Chemistry", "रसायन"], ["bio", "जीव विज्ञान", "Biology", "जीव"], ["com", "कंप्यूटर", "Computer", "कंप्यूटर"], ["env", "पर्यावरण", "Environment", "पर्यावरण"], ["gk", "सामान्य ज्ञान", "General Knowledge", "सामान्य ज्ञान"]];
