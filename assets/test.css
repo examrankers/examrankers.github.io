@@ -78,3 +78,15 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 }
 
 
+
+/* test-dekar-2128: mobile test screen full-height dark, no white gap */
+@media(max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player,.player-main{background:linear-gradient(180deg,#0a1030,#101a4a)!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .q-area{display:flex!important;flex-direction:column!important;min-height:calc(100dvh - 196px)!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .q-text{font-size:18px!important;line-height:1.45!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-rows{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;gap:10px!important;margin-top:6px!important;justify-content:flex-start!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row{flex:0 0 auto!important;min-height:66px!important;font-size:16.5px!important;align-items:center!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .player-footer{background:#0a1030!important}
+}
+@media(max-width:640px){html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .er-stem{height:auto!important;min-height:0!important;max-height:38dvh!important;flex:0 1 auto!important}}
+@media(max-width:640px){html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player{height:100dvh!important;overflow:hidden!important}}
