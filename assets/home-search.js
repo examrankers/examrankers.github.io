@@ -386,6 +386,152 @@
         });
         return erCardCache;
       }
+
+      /* Khoj sudhaar (18 Dec 2026, Amarjeet: "Search mein result
+         achhe nahi aa raha"): pehle sirf seedha akshar-milan tha —
+         "ganit", "railway", "banking" ya galat spelling par result
+         khaali aa jata tha, aur cap ke kaaran pehle 60 card hi
+         dikhte the chahe behtar result neeche ho. Ab: Hindi+English
+         paryay shabd, nukta/chandrabindu saaf karke milan, galat
+         spelling par kareebi shabd (fuzzy), aur behtar result pehle. */
+      function erNorm(x) {
+        return String(x || "").toLowerCase()
+          .replace(/[\u0966-\u096f]/g, function (d) {
+            return String(d.charCodeAt(0) - 0x966); })
+          .replace(/\u093c/g, "").replace(/[\u200c\u200d]/g, "")
+          .replace(/\u0901/g, "\u0902")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
+      }
+      var ER_SYN = {};
+      [["maths","math","ganit","गणित","quant","quantitative","ankganit","अंकगणित"],
+       ["reasoning","रीजनिंग","तर्क","tark","mental"],
+       ["gk","gs","ga","सामान्य","जागरूकता","ज्ञान","general","awareness"],
+       ["science","विज्ञान","vigyan","वैज्ञानिक"],
+       ["railway","rrb","रेलवे","rail","रेल"],
+       ["ssc","एसएससी"],
+       ["banking","bank","बैंक","बैंकिंग","ibps"],
+       ["english","अंग्रेजी","angrezi"],
+       ["hindi","हिंदी","हिन्दी"],
+       ["history","इतिहास","itihas"],
+       ["geography","भूगोल","bhugol"],
+       ["polity","राजव्यवस्था","संविधान","constitution","rajvyavastha"],
+       ["economy","अर्थव्यवस्था","arthvyavastha","economics","अर्थशास्त्र"],
+       ["physics","भौतिकी","bhautiki"],
+       ["chemistry","रसायन","rasayan"],
+       ["biology","जीव","jaiv"],
+       ["computer","कंप्यूटर","कम्प्यूटर"],
+       ["current","करंट","समसामयिकी","samasmayiki"],
+       ["affairs","अफेयर्स","अफेयर"],
+       ["police","पुलिस","constable","कांस्टेबल"],
+       ["army","सेना","agniveer","अग्निवीर"],
+       ["teacher","शिक्षक","teaching","tet"],
+       ["upsc","civil","सिविल"],
+       ["bpsc","बिहार","bihar"],
+       ["upsssc","उत्तर","प्रदेश"],
+       ["mock","मॉक"],
+       ["previous","pyq","पुराने"],
+       ["chapter","अध्याय","adhyay"],
+       ["percentage","प्रतिशत","pratishat"],
+       ["algebra","बीजगणित"],
+       ["geometry","ज्यामिति"],
+       ["trigonometry","त्रिकोणमिति"],
+       ["vocabulary","शब्दावली","shabdawali"],
+       ["grammar","व्याकरण","vyakaran"],
+       ["environment","पर्यावरण","paryavaran"],
+       ["defence","defense","रक्षा"],
+       ["health","स्वास्थ्य","swasthya"],
+       ["agriculture","कृषि","krishi"],
+       ["commerce","वाणिज्य","vanijya"],
+       ["accountancy","लेखाशास्त्र"],
+       ["static","स्थैतिक"]]
+      .forEach(function (g) {
+        var n = g.map(erNorm);
+        n.forEach(function (w) { ER_SYN[w] = n; });
+      });
+      function erEdit(a, b, max) {
+        if (Math.abs(a.length - b.length) > max) return max + 1;
+        var prev = [], i, j;
+        for (j = 0; j <= b.length; j++) prev[j] = j;
+        for (i = 1; i <= a.length; i++) {
+          var cur = [i], best = i;
+          for (j = 1; j <= b.length; j++) {
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+              prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            if (cur[j] < best) best = cur[j];
+          }
+          if (best > max) return max + 1;
+          prev = cur;
+        }
+        return prev[b.length];
+      }
+      var erWordIdx = null, erWordIdxFor = null;
+      function erSearchIndex(cards) {
+        if (erWordIdx && erWordIdxFor === cards) return erWordIdx;
+        var idx = {};
+        cards.forEach(function (cd, i) {
+          cd.nhay = erNorm(cd.hay);
+          var seen = {};
+          cd.nhay.split(" ").forEach(function (w) {
+            if (!w || seen[w]) return; seen[w] = 1;
+            (idx[w] = idx[w] || []).push(i);
+          });
+        });
+        erWordIdx = idx; erWordIdxFor = cards;
+        return idx;
+      }
+      /* q ke har shabd ke liye milne wale card + score.
+         Score: poora vaakyaansh > shabd-shuruaat > beech-milan >
+         paryay > galat-spelling kareebi. */
+      var erMatchCache = {};
+      function erMatchCards(q) {
+        var cards = erCards(), idx = erSearchIndex(cards);
+        var nq = erNorm(q), toks = nq ? nq.split(" ") : [];
+        if (erMatchCache.forCards !== cards) erMatchCache = { forCards: cards };
+        if (erMatchCache[nq]) return erMatchCache[nq];
+        var score = {}, okCount = {};
+        toks.forEach(function (tok) {
+          var alts = ER_SYN[tok] || [tok];
+          var hit = {};
+          Object.keys(idx).forEach(function (w) {
+            var sc = 0;
+            for (var a = 0; a < alts.length; a++) {
+              var alt = alts[a];
+              if (w === alt) sc = Math.max(sc, alt === tok ? 10 : 7);
+              else if (alt.length >= 2 && w.indexOf(alt) === 0)
+                sc = Math.max(sc, alt === tok ? 8 : 6);
+              else if (alt.length >= 3 && w.indexOf(alt) > 0)
+                sc = Math.max(sc, alt === tok ? 5 : 4);
+            }
+            if (!sc && tok.length >= 4 && w.length >= 4) {
+              var max = tok.length >= 7 ? 2 : 1;
+              if (erEdit(tok, w, max) <= max) sc = 3;
+            }
+            if (sc) idx[w].forEach(function (i) {
+              if (!hit[i] || hit[i] < sc) hit[i] = sc;
+            });
+          });
+          Object.keys(hit).forEach(function (i) {
+            okCount[i] = (okCount[i] || 0) + 1;
+            score[i] = (score[i] || 0) + hit[i];
+          });
+        });
+        var out = {};
+        Object.keys(okCount).forEach(function (i) {
+          if (okCount[i] === toks.length) {
+            var at = nq ? cards[i].nhay.indexOf(nq) : -1;
+            var bonus = at === 0 ? 25 : (at > 0 && at < 60 ? 15
+              : (at >= 0 ? 6 : 0));
+            out[i] = score[i] + bonus;
+          }
+        });
+        erMatchCache[nq] = out;
+        return out;
+      }
+      window.__erNorm = erNorm;
+      window.__erMatchCards = erMatchCards;
+      window.__erCardsForSearch = erCards;
+
       function applyHomeSearch() {
         var input = document.getElementById("header-search");
         var clearBtn = document.getElementById("header-search-clear");
@@ -578,13 +724,12 @@
           /* ek hi pass: pehle har divider/block ke liye saare card
              dobara khoje jaate the, phone par home atak jata tha */
           var ygSeen = {}, blkSeen = [], secSeen = [];
-          erCards().forEach(function (cd) {
-            var card = cd.el;
+          var erMatch = q ? erMatchCards(q) : null;
+          var erDecide = [];
+          erCards().forEach(function (cd, cdi) {
             var show = true;
             if (mode === "papers" && cd.pyq !== "1") show = false;
-            for (var i = 0; show && i < tokens.length; i++) {
-              if (cd.hay.indexOf(tokens[i]) === -1) show = false;
-            }
+            if (show && q && !(cdi in erMatch)) show = false;
             if (show && erSf.year !== "all" && cd.year !== erSf.year) show = false;
             if (show && erSf.cat !== "all" && cd.cat !== erSf.cat) show = false;
             if (show && erSf.exam !== "all" && cd.exam !== erSf.exam) show = false;
@@ -593,19 +738,28 @@
             if (show && erSf.lang !== "all" && cd.lang !== erSf.lang) show = false;
             if (show && erSf.type !== "all" && cd.type !== erSf.type) show = false;
             if (show && erSf.pace !== "all" && erSfPaceBucket(cd.min, cd.q) !== erSf.pace) show = false;
-            if (show && erSf.status === "done" && card.getAttribute("data-sf-done") !== "1") show = false;
-            if (show && erSf.status === "todo" && card.getAttribute("data-sf-done") === "1") show = false;
-            if (show && erSf.status === "resume" && card.getAttribute("data-sf-resume") !== "1") show = false;
-            if (show && erSf.status === "fav" && card.getAttribute("data-sf-fav") !== "1") show = false;
-            if (show) visible++;
-            var disp = (show && visible <= erCardCap) ? "" : "none";
+            if (show && erSf.status === "done" && cd.el.getAttribute("data-sf-done") !== "1") show = false;
+            if (show && erSf.status === "todo" && cd.el.getAttribute("data-sf-done") === "1") show = false;
+            if (show && erSf.status === "resume" && cd.el.getAttribute("data-sf-resume") !== "1") show = false;
+            if (show && erSf.status === "fav" && cd.el.getAttribute("data-sf-fav") !== "1") show = false;
+            if (show) { visible++; erDecide.push(cdi); }
+          });
+          /* behtar result pehle: cap bhi rank se, DOM kram se nahi */
+          if (q) erDecide.sort(function (a, b) {
+            return (erMatch[b] - erMatch[a]) || (a - b); });
+          var erShowSet = {};
+          erDecide.slice(0, erCardCap).forEach(function (cdi, r) {
+            erShowSet[cdi] = r + 1; });
+          erCards().forEach(function (cd, cdi) {
+            var card = cd.el;
+            var disp = erShowSet[cdi] ? "" : "none";
             if (card._erDisp !== disp) {
               card.style.display = disp;
               card._erDisp = disp;
             }
+            if (q && erShowSet[cdi]) card.style.order = erShowSet[cdi];
+            else if (card.style.order) card.style.order = "";
             if (disp === "") {
-              /* dikhne wala card abhi bhardo (deferred card,
-                 home-render erFillCard) — na-dikhne wale khaali */
               if (window.erFillCard) window.erFillCard(card);
               ygSeen[cd.yg] = true;
               if (cd.blk && blkSeen.indexOf(cd.blk) === -1) blkSeen.push(cd.blk);
@@ -642,6 +796,30 @@
           app.querySelectorAll("#test-sections .cat-block").forEach(function (sec) {
             sec.style.display = secSeen.indexOf(sec) >= 0 ? "" : "none";
           });
+          /* khoj mein sabse achha block upar (banking par Banking
+             Awareness pehle, SSC block ke neeche nahi) */
+          var erBlkRank = new Map(), erSecRank = new Map();
+          Object.keys(erShowSet).forEach(function (cdi) {
+            var cd = erCards()[cdi], r = erShowSet[cdi];
+            if (cd.blk && (!erBlkRank.has(cd.blk) || erBlkRank.get(cd.blk) > r))
+              erBlkRank.set(cd.blk, r);
+            if (cd.sec && (!erSecRank.has(cd.sec) || erSecRank.get(cd.sec) > r))
+              erSecRank.set(cd.sec, r);
+          });
+          app.querySelectorAll("#test-sections .exam-block").forEach(function (blk) {
+            blk.style.order = q && erBlkRank.has(blk) ? erBlkRank.get(blk) : "";
+          });
+          app.querySelectorAll("#test-sections .cat-block").forEach(function (sec) {
+            sec.style.order = q && erSecRank.has(sec) ? erSecRank.get(sec) : "";
+            sec.style.display = sec.style.display === "none" ? "none"
+              : (q ? "flex" : "");
+            if (q) sec.style.flexDirection = "column";
+          });
+          if (testSec) {
+            testSec.style.display = testSec.style.display === "none" ? "none"
+              : (q ? "flex" : "");
+            if (q) testSec.style.flexDirection = "column";
+          }
         }
         var moreWrap = (mode === "search" || mode === "papers")
           ? erMoreWrap() : document.getElementById("er-more-wrap");
@@ -658,6 +836,8 @@
         }
         var noResults = document.getElementById("no-results");
         if (noResults) noResults.hidden = !((q || erSfActive()) && visible === 0);
+        if (window.__erSearchSuggestSync)
+          window.__erSearchSuggestSync(q, visible);
         var searchCount = document.getElementById("search-count");
         if (searchCount) {
           searchCount.textContent = q
@@ -896,3 +1076,239 @@
     });
   }
 })();
+
+/* Khoj sujhav (18 Dec 2026): 1-2 akshar likhte hi exam / vishay /
+   test / kendra ke sujhav; click par sahi jagah. Khaali result par
+   lokpriya khoj ke chip — rasta band nahi hota. */
+(function () {
+  if (window.__erSearchSuggest) return;
+  window.__erSearchSuggest = 1;
+  var SUBJECTS = [
+    ["Maths", "गणित"], ["Reasoning", "रीज़निंग"],
+    ["General Awareness", "सामान्य जागरूकता"], ["Science", "विज्ञान"],
+    ["English", "English"], ["Hindi", "हिंदी"],
+    ["History", "इतिहास"], ["Geography", "भूगोल"],
+    ["Polity", "राजव्यवस्था"], ["Economy", "अर्थव्यवस्था"],
+    ["Banking Awareness", "Banking Awareness"],
+    ["Current Affairs", "Current Affairs"],
+    ["Computer", "कंप्यूटर"], ["Physics", "भौतिकी"],
+    ["Chemistry", "रसायन"], ["Biology", "जीव विज्ञान"]];
+  var POPULAR = ["SSC CGL", "RRB NTPC", "Railway ALP", "Maths",
+    "Reasoning", "Banking Awareness", "Current Affairs", "SSC GD"];
+  function en() { return window.erUiLangPref === "en"; }
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function style() {
+    if (document.getElementById("er-suggest-style")) return;
+    var st = document.createElement("style");
+    st.id = "er-suggest-style";
+    st.textContent =
+      ".er-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:1200;background:var(--card,#fff);color:var(--text,#111);border:1.5px solid var(--line,#ddd);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);overflow:hidden;max-height:62vh;overflow-y:auto}" +
+      ".er-suggest button{display:flex;width:100%;align-items:center;gap:10px;min-height:48px;padding:10px 14px;background:transparent;border:0;border-bottom:1px solid var(--line,#eee);color:inherit;font:inherit;text-align:left;cursor:pointer}" +
+      ".er-suggest button:last-child{border-bottom:0}" +
+      ".er-suggest .er-sg-kind{flex:0 0 auto;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:rgba(249,115,22,.16);color:#ea580c}" +
+      ".er-suggest .er-sg-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}" +
+      ".er-suggest .er-sg-count{flex:0 0 auto;color:var(--muted,#666);font-size:.85rem}" +
+      ".er-suggest-wrap{position:relative}" +
+      "#no-results .er-nr-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}" +
+      "#no-results .er-nr-chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line,#ccc);background:transparent;color:inherit;font-weight:700;cursor:pointer}";
+    document.head.appendChild(st);
+  }
+  function setSearch(v) {
+    var head = document.getElementById("header-search");
+    var hero = document.getElementById("er-hero-search");
+    if (hero) hero.value = v;
+    if (head) {
+      head.value = v;
+      head.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    hideAll();
+    var sec = document.getElementById("test-sections");
+    if (sec) sec.scrollIntoView({ block: "start" });
+  }
+  function examCounts() {
+    var counts = {};
+    try {
+      window.__erCardsForSearch().forEach(function (cd) {
+        counts[cd.exam] = (counts[cd.exam] || 0) + 1; });
+    } catch (e) {}
+    return counts;
+  }
+  function suggestions(q) {
+    var norm = window.__erNorm, nq = norm(q), out = [];
+    if (!nq) return out;
+    var match = {};
+    try { match = window.__erMatchCards(q); } catch (e) {}
+    var total = Object.keys(match).length;
+    /* exam */
+    try {
+      var counts = examCounts();
+      (window.EXAM_CATALOG || EXAM_CATALOG || []).forEach(function (cat) {
+        (cat.exams || []).forEach(function (ex) {
+          if (!counts[ex.key]) return;
+          var hay = norm(ex.title + " " + ex.key + " " + (ex.alias || ""));
+          if (hay.indexOf(nq) >= 0 || nq.split(" ").every(function (t) {
+                return hay.indexOf(t) >= 0; }))
+            out.push({ kind: en() ? "Exam" : "परीक्षा", name: ex.title,
+              count: counts[ex.key], act: "exam", key: ex.key, score: 50 });
+        });
+      });
+    } catch (e) {}
+    /* vishay */
+    SUBJECTS.forEach(function (sj) {
+      var hay = norm(sj[0] + " " + sj[1]);
+      var toks = nq.split(" ");
+      var synHit = false;
+      try {
+        synHit = Object.keys(window.__erMatchCards(sj[0])).length > 0 &&
+          toks.some(function (t) {
+            return hay.indexOf(t) >= 0 ||
+              norm(sj[0]).indexOf(t) === 0; });
+      } catch (e) {}
+      if (hay.indexOf(nq) >= 0 || synHit) {
+        var c = 0;
+        try { c = Object.keys(window.__erMatchCards(sj[0])).length; }
+        catch (e) {}
+        if (c) out.push({ kind: en() ? "Subject" : "विषय",
+          name: en() ? sj[0] : sj[1], count: c, act: "search",
+          value: sj[0], score: 45 });
+      }
+    });
+    /* kendra (DOM mein ho to) */
+    document.querySelectorAll("#er-study-practice > section[id], #er-study-practice .tb-card[id]")
+      .forEach(function (card) {
+        var h = card.querySelector("h2");
+        if (!h) return;
+        var name = h.textContent.replace(/[▴▾★☆]/g, "")
+          .replace(/खोलो|बंद करो|Open|Close/g, "").trim();
+        if (name && norm(name).indexOf(nq) >= 0)
+          out.push({ kind: en() ? "Centre" : "केंद्र", name: name,
+            count: 0, act: "kendra", id: card.id, score: 40 });
+      });
+    /* behtar test */
+    try {
+      var cards = window.__erCardsForSearch();
+      var byId = {};
+      (window.CATEGORIES || CATEGORIES || []).forEach(function (c) {
+        byId[c.id] = c; });
+      Object.keys(match).sort(function (a, b) {
+        return match[b] - match[a]; }).slice(0, 4).forEach(function (i) {
+        var cd = cards[i];
+        var startBtn = cd.el.querySelector("[data-start],[data-resume]");
+        var id = startBtn ? (startBtn.getAttribute("data-start") ||
+          startBtn.getAttribute("data-resume")) : null;
+        var c = id && byId[id];
+        var name = c ? (en() && c.en ? c.en : c.name) : null;
+        if (name) out.push({ kind: "Test", name: name,
+          count: cd.q, act: "test", value: name, score: match[i] });
+      });
+    } catch (e) {}
+    var seen = {};
+    out = out.filter(function (o) {
+      var k = o.kind + "|" + o.name;
+      if (seen[k]) return false; seen[k] = 1; return true;
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return { list: out.slice(0, 8), total: total };
+  }
+  var boxes = {};
+  function hideAll() {
+    Object.keys(boxes).forEach(function (id) {
+      if (boxes[id]) boxes[id].hidden = true; });
+  }
+  function show(input) {
+    style();
+    var q = input.value.trim();
+    var wrap = input.parentElement;
+    if (!wrap) return;
+    wrap.classList.add("er-suggest-wrap");
+    var box = boxes[input.id];
+    if (!box || !box.isConnected) {
+      box = document.createElement("div");
+      box.className = "er-suggest";
+      box.setAttribute("role", "listbox");
+      wrap.appendChild(box);
+      boxes[input.id] = box;
+      box.addEventListener("mousedown", function (e) {
+        e.preventDefault(); });
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-sg-act]");
+        if (!b) return;
+        var act = b.getAttribute("data-sg-act");
+        if (act === "exam") {
+          var btn = document.querySelector(
+            '[data-open-exam="' + b.getAttribute("data-sg-key") + '"]');
+          hideAll();
+          if (btn) { btn.click(); return; }
+          setSearch(b.getAttribute("data-sg-value"));
+        } else if (act === "kendra") {
+          hideAll();
+          var card = document.getElementById(b.getAttribute("data-sg-id"));
+          var ks = document.querySelector("[data-er-kendra-search]");
+          if (ks) {
+            ks.value = b.getAttribute("data-sg-value");
+            ks.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          if (card) card.scrollIntoView({ block: "start" });
+        } else {
+          setSearch(b.getAttribute("data-sg-value"));
+        }
+      });
+    }
+    if (!q) { box.hidden = true; return; }
+    var res = suggestions(q);
+    if (!res.list.length) { box.hidden = true; return; }
+    box.innerHTML = res.list.map(function (o) {
+      return '<button type="button" role="option" data-sg-act="' + o.act +
+        '" data-sg-key="' + esc(o.key || "") + '" data-sg-id="' +
+        esc(o.id || "") + '" data-sg-value="' +
+        esc(o.value || o.name) + '"><span class="er-sg-kind">' +
+        esc(o.kind) + '</span><span class="er-sg-name">' + esc(o.name) +
+        '</span>' + (o.count ? '<span class="er-sg-count num">' +
+          o.count.toLocaleString("en-IN") + " " +
+          (o.kind === "Test" ? (en() ? "questions" : "सवाल")
+                             : (en() ? "tests" : "टेस्ट")) +
+          "</span>" : "") + "</button>";
+    }).join("");
+    box.hidden = false;
+  }
+  document.addEventListener("input", function (e) {
+    if (e.target && (e.target.id === "header-search" ||
+        e.target.id === "er-hero-search")) show(e.target);
+  });
+  document.addEventListener("focusin", function (e) {
+    if (e.target && (e.target.id === "header-search" ||
+        e.target.id === "er-hero-search") && e.target.value.trim())
+      show(e.target);
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".er-suggest") &&
+        !(e.target.id === "header-search" ||
+          e.target.id === "er-hero-search")) hideAll();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") hideAll();
+  });
+  /* khaali result par lokpriya khoj chip */
+  window.__erSearchSuggestSync = function (q, visible) {
+    var nr = document.getElementById("no-results");
+    if (!nr || nr.hidden || !q) return;
+    style();
+    var chips = nr.querySelector(".er-nr-chips");
+    if (!chips) {
+      chips = document.createElement("div");
+      chips.className = "er-nr-chips";
+      nr.appendChild(chips);
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-nr-q]");
+        if (b) setSearch(b.getAttribute("data-nr-q"));
+      });
+    }
+    chips.innerHTML = '<span style="width:100%">' +
+      (en() ? "Try these:" : "ये खोजकर देखो:") + "</span>" +
+      POPULAR.map(function (p) {
+        return '<button type="button" data-nr-q="' + esc(p) + '">' +
+          esc(p) + "</button>"; }).join("");
+  };
+})();
+
