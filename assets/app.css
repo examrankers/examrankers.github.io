@@ -3570,3 +3570,26 @@ html body .tb-home:not(#er-nope) .er-list-more{min-height:42px!important;margin:
 html body .topbar:not(#er-nope) .icon-btn,html body .topbar:not(#er-nope) .profile-btn{min-width:38px!important;width:38px!important;min-height:38px!important;height:38px!important}
 html body .topbar:not(#er-nope) .er-ui-lang button,html body .topbar:not(#er-nope) .lang-switch button,html body .topbar:not(#er-nope) .ui-lang button{min-height:38px!important;height:38px!important;padding:4px 8px!important}
 }
+
+/* Mobile bada sudhaar 18 Dec 0543: homepage category cards + filter pills + series band */
+@media (max-width:640px){
+html body .tb-home:not(#er-nope) .er-cat-pills{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:2px 1px 6px!important;margin-top:6px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+html body .tb-home:not(#er-nope) .er-cat-pills::-webkit-scrollbar{display:none!important}
+html body .tb-home:not(#er-nope) .er-cat-pills .er-cat-pill{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:38px!important;height:38px!important;padding:4px 14px!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;font-size:13px!important}
+html body .tb-home:not(#er-nope) .er-cat-grid{display:grid!important;grid-template-columns:1fr 1fr!important;flex-direction:row!important;gap:8px!important}
+html body .tb-home:not(#er-nope) .er-cat-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;width:100%!important;padding:10px 11px!important;gap:3px!important;border-radius:16px!important}
+html body .tb-home:not(#er-nope) .er-cat-card .er-cat-top{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;height:auto!important;min-height:24px!important;width:100%!important;pointer-events:auto!important}
+html body .tb-home:not(#er-nope) .er-cat-card .er-cat-ic{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:24px!important;height:24px!important;flex:0 0 24px!important}
+html body .tb-home:not(#er-nope) .er-cat-card h3{font-size:15px!important;line-height:1.25!important;margin:1px 0 0!important}
+html body .tb-home:not(#er-nope) .er-cat-card .er-cat-exams{display:block!important;font-size:11px!important;line-height:1.35!important}
+html body .tb-home:not(#er-nope) .er-cat-card .er-cat-counts{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:1px 5px!important;font-size:11px!important;line-height:1.35!important;white-space:normal!important;overflow:visible!important;margin-top:auto!important;padding-top:6px!important}
+html body .tb-home:not(#er-nope) .cat-block{position:relative!important}
+html body .tb-home:not(#er-nope) .cat-band{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;height:auto!important;min-height:36px!important;padding:4px 104px 4px 2px!important}
+html body .tb-home:not(#er-nope) .cat-band>*{position:static!important}
+html body .tb-home:not(#er-nope) .er-pyq-section button,html body .tb-home:not(#er-nope) .er-pyq-section a{white-space:normal!important}
+html body .tb-home:not(#er-nope) .er-hero button,html body .tb-home:not(#er-nope) .er-hero a{min-height:38px!important}
+html body .tb-home:not(#er-nope) .cat-band{padding-right:112px!important}
+html body .tb-home:not(#er-nope) .cat-band>*:last-child{margin-left:auto!important;text-align:right!important;font-size:11.5px!important;line-height:1.3!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .cat-band h2,html body .tb-home:not(#er-nope) .cat-band h3{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body .tb-home:not(#er-nope) .series-card .series-band{display:none!important}
+}
