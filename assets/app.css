@@ -1499,3 +1499,5 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cd-btn{min-height:46px!important;height:46px!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home input{min-height:44px!important;height:44px!important}
 }
+/* er-mj2104c: PYQ/exam page par home study band */
+html.er-mj-hide-study body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-my-study,html.er-mj-hide-study body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-study-slot{display:none!important}
