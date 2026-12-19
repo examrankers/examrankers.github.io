@@ -891,7 +891,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           html += '<p class="lang-note">English solution is not available for this question — the Hindi solution is shown below.</p>';
         if (!enMode && !hiSteps.length && enSteps.length)
           html += '<p class="lang-note">इस सवाल का हिंदी हल उपलब्ध नहीं है — English हल नीचे दिखाया गया है।</p>';
-        html += '<div class="sol-head">' + (both ? 'मुख्य बिंदु / Key Points' : (enMode && enSteps.length ? 'Key Points' : (enMode ? 'मुख्य बिंदु' : 'Key Points'))) +
+        html += '<div class="sol-head">' + (both ? 'मुख्य बिंदु / Key Points' : (enMode && enSteps.length ? 'Key Points' : (enMode ? 'मुख्य बिंदु' : 'मुख्य बिंदु'))) +
           (enMode && enSteps.length ? (isCalc ? ' (step-by-step solution):' : ' (understand step by step):')
             : (isCalc ? ' (चरण-दर-चरण हल):' : ' (चरण-दर-चरण समझें):')) + '</div>';
         if (!steps.length) steps = [String(q.e || "")];
