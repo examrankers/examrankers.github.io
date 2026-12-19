@@ -723,3 +723,26 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .player-footer .foot-next{flex:1.25 1 0!important}
  .player-page .q-text{scroll-padding-bottom:14px;padding-bottom:6px}
 }
+
+/* er-m2130: test vikalp padhne layak — safed card par gehra akshar (pehle safed par safed tha) */
+html body .player-page .opt-row,html body .opt-row{color:#17203a!important}
+html body .player-page .opt-row .opt-text,html body .opt-row .opt-text{color:#17203a!important;font-weight:600!important}
+html body .player-page .opt-row .opt-letter,html body .opt-row .opt-letter{color:#4338ca!important;background:#e8ecff!important;border-radius:999px!important;min-width:26px!important;height:26px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-weight:800!important;flex:0 0 auto!important}
+html body .player-page .opt-row .radio,html body .opt-row .radio{background:#fff!important;border:2px solid #94a3b8!important;flex:0 0 auto!important}
+html body .player-page .opt-row .radio .dot,html body .opt-row .radio .dot{background:transparent!important}
+html body .player-page .opt-row.sel,html body .player-page .opt-row.selected,html body .player-page .opt-row.active,html body .opt-row.sel,html body .opt-row.selected{color:#1e1b4b!important;background:linear-gradient(180deg,#ede9fe,#ddd6fe)!important;border-color:#7c3aed!important}
+html body .player-page .opt-row.sel .opt-text,html body .opt-row.sel .opt-text,html body .opt-row.selected .opt-text{color:#1e1b4b!important}
+html body .player-page .opt-row.sel .opt-letter,html body .opt-row.sel .opt-letter,html body .opt-row.selected .opt-letter{color:#fff!important;background:#7c3aed!important}
+html body .player-page .opt-row.sel .radio,html body .opt-row.sel .radio,html body .opt-row.selected .radio{background:#7c3aed!important;border-color:#7c3aed!important}
+html body .player-page .opt-row.sel .radio .dot,html body .opt-row.sel .radio .dot,html body .opt-row.selected .radio .dot{background:#fff!important}
+html body .player-page .opt-row.right,html body .opt-row.right{color:#14532d!important;background:linear-gradient(180deg,#dcfce7,#bbf7d0)!important;border-color:#16a34a!important}
+html body .player-page .opt-row.right .opt-text,html body .opt-row.right .opt-text{color:#14532d!important}
+html body .player-page .opt-row.right .opt-letter,html body .opt-row.right .opt-letter{color:#fff!important;background:#16a34a!important}
+html body .player-page .opt-row.wrong,html body .opt-row.wrong{color:#7f1d1d!important;background:linear-gradient(180deg,#fee2e2,#fecaca)!important;border-color:#dc2626!important}
+html body .player-page .opt-row.wrong .opt-text,html body .opt-row.wrong .opt-text{color:#7f1d1d!important}
+html body .player-page .opt-row.wrong .opt-letter,html body .opt-row.wrong .opt-letter{color:#fff!important;background:#dc2626!important}
+html body .player-page .opt-row.eliminated,html body .opt-row.eliminated,html body .opt-row.cut{opacity:.55!important}
+html body .player-page .opt-row.eliminated .opt-text,html body .opt-row.eliminated .opt-text,html body .opt-row.cut .opt-text{text-decoration:line-through!important;color:#475569!important}
+html body .elim-btn{color:#64748b!important;background:#f1f5f9!important;border:1px solid #cbd5e1!important;border-radius:999px!important;min-width:36px!important;min-height:36px!important;font-weight:800!important}
+html body .player-page .opt-row{min-width:0!important}html body .player-page .opt-row .opt-text{min-width:0!important;overflow-wrap:break-word!important}
+@media (max-width:480px){html body .player-page .opt-row .opt-text{font-size:16.5px!important;line-height:1.35!important}}
