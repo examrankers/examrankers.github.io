@@ -743,3 +743,30 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .q-tools.tools-open .tool-btn:nth-child(-n+4){font-size:11.5px!important;letter-spacing:0!important;padding:6px 0!important;overflow:visible!important;white-space:nowrap!important}
  html body .instr-tab{min-height:48px!important;font-size:15px!important}
 }
+
+/* er-m2215: Result par dohari neeche patti (6 button ki 116px chipki patti + 58px bottom nav = screen ka chautha hissa, section score dhakta tha) ab ek patti: Analysis/Solutions/Reattempt + chhota 'aur vikalp', baaki button khulne par; Mistake Practice aur chhoote sawal Report Card ke theek neeche page mein bhi bade button mein (koi button gayab nahi) + test mein Pause/Mark/Bookmark/Tools ke gol button upar-neeche kate the (patti 32px, button 44px) ab poore + sawal/vikalp ke bagal ki moti scrollbar patti gayab (scroll waisa hi) + header mein ExamRankers naam bhasha button se sata tha, jagah mili. */
+@media (max-width:640px){
+ html body .er-result-bar{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;z-index:9990!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;background:#ffffff!important;border:1.5px solid #d7def5!important;border-radius:18px!important;padding:8px!important;box-shadow:0 10px 28px rgba(23,32,58,.22)!important;box-sizing:border-box!important;margin:0!important}
+ html body .er-result-bar>button{min-height:52px!important;height:auto!important;font-size:14.5px!important;font-weight:700!important;padding:6px 4px!important;border-radius:13px!important;white-space:normal!important;line-height:1.2!important;box-sizing:border-box!important}
+ html body .er-result-bar>button:nth-child(1){order:1!important;flex:1 1 0!important}
+ html body .er-result-bar>button:nth-child(2){order:2!important;flex:1 1 0!important}
+ html body .er-result-bar>button:nth-child(3){order:3!important;flex:1 1 0!important}
+ html body .er-result-bar>button:nth-child(7){order:4!important;flex:0 0 58px!important;font-size:11.5px!important;line-height:1.15!important}
+ html body .er-result-bar>button:nth-child(4),html body .er-result-bar>button:nth-child(6),html body .er-result-bar>.card-sub{display:none!important}
+ html body .er-result-bar.er-actions-open>button:nth-child(4){order:5!important;flex:1 1 40%!important;display:block!important}
+ html body .er-result-bar.er-actions-open>button:nth-child(6){order:6!important;flex:1 1 40%!important;display:block!important}
+ html body .er-result-bar.er-actions-open>.card-sub{order:7!important;flex:1 1 100%!important;display:block!important;font-size:12.5px!important;margin:0!important}
+ html body .er-result-bar.er-actions-open>button:nth-child(n+8){order:8!important;flex:1 1 40%!important;display:block!important;min-height:48px!important;font-size:13.5px!important}
+ html body .er-result-extra{display:flex!important;gap:8px!important;margin:10px 0 2px!important}
+ html body .er-result-extra>button{flex:1 1 0!important;min-height:54px!important;font-size:14.5px!important;font-weight:700!important;line-height:1.25!important;padding:8px 6px!important;border-radius:14px!important;white-space:normal!important}
+ html body .player-page .q-tools{height:auto!important;min-height:44px!important;overflow:visible!important;align-items:center!important;padding:0!important;box-sizing:border-box!important}
+ html body .player-page .q-tools .tool-btn{height:44px!important;min-height:44px!important}
+ html body .player-page .er-stem,html body .player-page .opt-rows{scrollbar-width:none!important}
+ html body .player-page .er-stem::-webkit-scrollbar,html body .player-page .opt-rows::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+ html body .player-page .opt-row{min-height:57px!important}
+ html body .player-page *::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+ html body .topbar-in{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
+ html body .topbar-brand{gap:5px!important;min-width:0!important}
+ html body .topbar-brand .brand-text{font-size:14.5px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
+ html body .lang-wrap button{padding-left:8px!important;padding-right:8px!important}
+}

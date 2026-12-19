@@ -1244,3 +1244,69 @@ f();setInterval(f,500);})();
  }
  fix();setInterval(fix,400);
 })();
+
+/* er-m2215: Result chipki patti ko ek patti banana + Mistake/chhoote sawal Report Card ke neeche page mein bhi */
+(function(){if(window.__erM2215)return;window.__erM2215=1;
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   var bt0=document.querySelector('.topbar-brand .brand-text');
+   if(bt0){bt0.style.setProperty('font-size','14px','important');bt0.style.setProperty('letter-spacing','-.3px','important');bt0.style.setProperty('white-space','nowrap','important');}
+   document.querySelectorAll('.player-page .er-stem,.player-page .opt-rows').forEach(function(el){el.style.setProperty('scrollbar-width','none','important');});
+   document.querySelectorAll('.player-page .er-stem').forEach(function(el){el.style.setProperty('flex','1 1 auto','important');el.style.setProperty('min-height','0','important');el.style.setProperty('overflow-y','auto','important');});
+   document.querySelectorAll('.player-page .opt-rows').forEach(function(el){el.style.setProperty('flex','0 1 auto','important');el.style.setProperty('min-height','0','important');});
+   document.querySelectorAll('.player-page .opt-rows').forEach(function(el){el.style.setProperty('gap','6px','important');});
+   document.querySelectorAll('.player-page .opt-row').forEach(function(el){el.style.setProperty('min-height','54px','important');el.style.setProperty('padding-top','7px','important');el.style.setProperty('padding-bottom','7px','important');el.style.setProperty('margin-top','0','important');el.style.setProperty('margin-bottom','0','important');el.style.setProperty('padding-right','54px','important');});
+   var more=document.querySelector('.er-result-more');
+   if(!more||!more.parentElement)return;
+   var bar=more.parentElement;
+   if(!bar.classList.contains('er-result-bar'))bar.classList.add('er-result-bar');
+   function set(el,props){for(var k in props)el.style.setProperty(k,props[k],'important');}
+   set(bar,{'display':'flex','flex-wrap':'wrap','gap':'6px','padding':'8px','overflow-y':'auto','max-height':'60dvh'});
+   var open=bar.classList.contains('er-actions-open');
+   var kids=bar.children;
+   for(var i=0;i<kids.length;i++){
+    var el=kids[i];
+    if(el.tagName==='BUTTON')set(el,{'min-height':'52px','height':'auto','font-size':'14.5px','padding':'6px 4px','white-space':'normal','line-height':'1.2','width':'auto','align-items':'center','justify-content':'center'});
+    if(i<3)set(el,{'order':String(i+1),'flex':'1 1 0','display':'flex'});
+    else if(i===3||i===5)set(el,open?{'order':String(i+2),'flex':'1 1 40%','display':'flex'}:{'display':'none'});
+    else if(i===4)set(el,open?{'order':'7','flex':'1 1 100%','display':'block','font-size':'12.5px','margin':'0'}:{'display':'none'});
+    else if(i===6)set(el,{'order':'4','flex':'0 0 58px','display':'flex','font-size':'11.5px','line-height':'1.15'});
+    else set(el,open?{'order':'8','flex':'1 1 40%','display':'flex','min-height':'48px','font-size':'13.5px'}:{'display':'none'});
+   }
+   var bt=document.querySelector('.topbar-brand .brand-text');
+   if(bt)set(bt,{'font-size':'14px','letter-spacing':'-.3px','white-space':'nowrap'});
+   var thanks=document.querySelector('.thanks-card');
+   if(thanks&&thanks.parentElement)thanks.parentElement.style.setProperty('padding-bottom','150px','important');
+   if(bar.dataset.erExtra==='1')return;
+   var btns=bar.querySelectorAll(':scope > button');
+   if(btns.length<6)return;
+   var old=document.querySelector('.er-result-extra');
+   if(old)old.remove();
+   var extra=document.createElement('div');
+   extra.className='er-result-extra';
+   [btns[3],btns[4]].forEach(function(orig){
+    if(!orig)return;
+    var c=document.createElement('button');
+    c.type='button';
+    c.className=orig.className;
+    c.innerHTML=orig.innerHTML;
+    c.addEventListener('click',function(){orig.click();});
+    extra.appendChild(c);
+   });
+   var anchor=null;
+   document.querySelectorAll('h1,h2,h3').forEach(function(h){
+    if(h.textContent.trim()==='Report Card'){
+     var e=h;
+     while(e.parentElement&&!e.parentElement.classList.contains('view-in'))e=e.parentElement;
+     anchor=e;
+    }
+   });
+   if(anchor&&anchor.parentElement)anchor.parentElement.insertBefore(extra,anchor.nextSibling);
+   else if(thanks&&thanks.parentElement)thanks.parentElement.insertBefore(extra,thanks.nextSibling);
+   else return;
+   bar.dataset.erExtra='1';
+  }catch(e){}
+ }
+ fix();setInterval(fix,400);
+})();
