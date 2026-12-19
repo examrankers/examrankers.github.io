@@ -973,3 +973,46 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .er-off-btn{min-height:48px!important;height:48px!important;padding:0 16px!important}
  html body a[href*="privacy"]{display:inline-flex!important;align-items:center!important;min-height:48px!important;padding:0 10px!important}
 }
+
+/* er-m0145: ek screen mein zyada dikhe — hal (Solutions) ka upari hissa 139px bada tha (Question No. + 3 pill pankti + Save/Report alag badi pankti), sawal aadha kata dikhta tha aur 'hal suno' neeche patti ke peeche chhupta tha; ab pill ek pankti, Save/Report 'hal' ke saath ek hi pankti mein, sawal ka hissa bada, kata kinara halka (scroll ka sanket), scrollbar band; Result ki neeche patti 2 pankti (124px) thi, ab band haalat mein ek pankti (Analysis/Solutions/Reattempt/aur vikalp), Result Card 'aur vikalp' ke andar; palette mein legend+section card aadhi screen lete the, number 531px se shuru hote the, ab compact aur number bade 48px; home PYQ card mein FREE badge lambe naam (Samanya Jagrukta) par chadha tha; list tab mein naam-ginati ke beech jagah; list card ki jaankari (-0.5) dusri pankti mein akeli thi */
+@media (max-width:640px){
+ html body .q-head-row{gap:6px 8px!important;padding:6px 0 4px!important}
+ html body .q-area:has(.sol-body) .q-no{display:contents!important}
+ html body .q-area:has(.sol-body) .meta-pill{min-height:26px!important;padding:2px 9px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important}
+ html body .tb-sections-right .view-select{width:96px!important;height:44px!important;min-height:44px!important}
+ html body .q-tools{gap:6px!important}
+ html body .q-tools .tool-btn{min-height:44px!important;height:44px!important}
+ html body .q-area:has(.sol-body) .q-text{max-height:22dvh!important;scrollbar-width:none!important}
+ html body .q-text::-webkit-scrollbar{display:none!important}
+ html body .q-text.er-scrollable{-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 88%,transparent 100%)!important}
+ html body .opt-rows{gap:8px!important;margin-top:10px!important}
+ html body .opt-row{min-height:56px!important;padding:9px 12px!important}
+ html body .er-sol-toolsrow{display:flex!important;align-items:center!important;gap:10px!important;margin:12px 2px 2px!important}
+ html body .er-sol-toolsrow .er-sol-head{margin:0!important;flex:0 0 auto!important}
+ html body .er-sol-toolsrow .q-tools{flex:1 1 auto!important;display:flex!important;gap:6px!important;width:auto!important}
+ html body .er-sol-toolsrow .tool-btn{flex:1 1 0!important;min-width:0!important}
+ html body .sol-body{padding-top:4px!important}
+ html body .sol-body>p:first-child{margin:0 0 6px!important}
+ html body .er-result-bar{flex-wrap:nowrap!important;gap:6px!important;padding:8px!important}
+ html body .er-result-bar.er-actions-open{flex-wrap:wrap!important}
+ html body .er-result-bar>button{flex:1 1 0!important;min-width:0!important;min-height:52px!important;font-size:13.5px!important;white-space:nowrap!important;padding:6px 2px!important}
+ html body .er-result-bar:not(.er-actions-open)>button:nth-child(7){display:none!important}
+ html body .er-result-bar:not(.er-actions-open) .er-result-more{flex:0 0 76px!important;font-size:12px!important;white-space:normal!important;line-height:1.15!important}
+ html body .pal-legend{margin-top:8px!important;gap:4px!important}
+ html body .pal-legend-row{font-size:12px!important;min-height:24px!important;gap:6px!important}
+ html body .sec-prog{gap:8px!important;padding:2px 0!important}
+ html body .sec-prog-row{min-height:60px!important;padding:8px 11px!important}
+ html body .sec-prog-row b{font-size:13px!important;line-height:1.25!important}
+ html body .sec-prog-row span{font-size:11px!important;line-height:1.3!important}
+ html body .pal-grid2{gap:7px!important}
+ html body .pal-grid2 button,html body .pal-btn{min-height:48px!important;height:48px!important;font-size:15px!important}
+ html body .er-pyq-subj b{display:block!important;padding-right:54px!important}
+ html body .series-tabs .num,html body .series-filter .num{margin-left:5px!important}
+ html body .card-meta{flex-wrap:nowrap!important;gap:4px 9px!important;font-size:12px!important;white-space:nowrap!important;letter-spacing:-.2px!important}
+ html body .card-meta>span{flex:0 0 auto!important}
+ html body .test-meta{flex-wrap:nowrap!important;gap:5px!important;font-size:11.5px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
+ html body .test-meta>*{flex:0 0 auto!important}
+ html body .q-text{scrollbar-width:none!important}
+ html body .q-text::-webkit-scrollbar{width:0!important;height:0!important}
+ html body .er-pyq-subj b{white-space:normal!important}
+}
