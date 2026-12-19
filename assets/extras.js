@@ -1398,3 +1398,37 @@ f();setInterval(f,500);})();
  }
  fix();setInterval(fix,200);
 })();
+
+/* er-m2315: test header do panktio mein, English poora, vikalp screen bharen, instructions saaf */
+(function(){
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   var sels=document.querySelectorAll('.player-page .view-select');
+   sels.forEach(function(s,i){
+    var isLang=[].some.call(s.options,function(o){return /English/.test(o.textContent);});
+    set(s,{'width':'auto','min-width':isLang?'104px':'72px','max-width':isLang?'114px':'80px','height':'36px','min-height':'36px','border-radius':'999px','font-size':'13px','font-weight':'700','padding':'0 20px 0 11px','background':'rgba(255,255,255,.14)','color':'#ffffff','border':'1.5px solid rgba(255,255,255,.45)','box-sizing':'border-box'});
+   });
+   var qa=document.querySelector('.player-page .q-area');
+   if(qa&&!qa.querySelector('.sol-body')){
+    var rows=qa.querySelector('.opt-rows');
+    var stem=qa.querySelector('.er-stem');
+    set(qa,{'display':'flex','flex-direction':'column','justify-content':'flex-start'});
+    set(stem,{'flex':'0 1 auto','max-height':'32dvh','overflow-y':'auto','min-height':'0'});
+    set(rows,{'flex':'1 1 auto','display':'flex','flex-direction':'column','gap':'10px','height':'auto','min-height':'0','overflow':'visible','margin-top':'10px'});
+    qa.querySelectorAll('.opt-wrap').forEach(function(w){set(w,{'flex':'1 1 auto','min-height':'60px','display':'flex'});});
+    qa.querySelectorAll('.opt-row').forEach(function(r){set(r,{'flex':'1 1 auto','height':'auto','min-height':'60px','align-items':'center','font-size':'16.5px','line-height':'1.35','padding':'12px 14px','box-sizing':'border-box'});});
+   }
+   document.querySelectorAll('.player-page .q-head-meta > *').forEach(function(p){
+    var t=p.textContent.trim();
+    if(/^Marks\s*[+−-]/.test(t)){p.setAttribute('title',t);p.textContent=t.replace(/^Marks\s*/,'');}
+   });
+   var cb=document.querySelector('.declare-box input[type=checkbox]');
+   set(cb,{'width':'28px','height':'28px','flex':'0 0 auto'});
+   var ls=document.querySelector('.instr-lang-select');
+   set(ls,{'width':'auto','width':'156px','min-width':'156px','max-width':'156px','height':'44px','min-height':'44px','border-radius':'999px','font-size':'15px','font-weight':'700','padding':'0 34px 0 16px','box-sizing':'border-box'});
+  }catch(e){}
+ }
+ fix();setInterval(fix,200);
+})();
