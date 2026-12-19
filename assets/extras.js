@@ -934,3 +934,76 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,500);
 })();
+
+/* er-m1945: Result/Analysis ki section-wise table mobile par tooti thi (11 column ek saath, header ek dusre par, taareekh khadi) — ab har section ek saaf card, naam upar, aankde label ke saath; Section Timer mein chaaron vikalp ek screen par (banner patla, sawal hissa sikuda); Exam Hall mein khaali tools patti ki jagah band, sawal upar se shuru; kendra button ka bacha Hinglish (band karo) theek; Instructions declare checkbox bada tap; Solutions neeche ke button label kate nahi */
+(function(){if(window.__erM1945)return;window.__erM1945=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{
+  if(window.innerWidth>640)return;
+  var shortH=window.innerHeight<=760;
+  /* --- Result/Analysis badi table: har section card (inline important, purani specificity se upar) --- */
+  document.querySelectorAll('table.tb-table').forEach(function(t){
+   if(t.closest('.modal-card'))return;
+   var ths=[].slice.call(t.querySelectorAll('thead th, tr:first-child th'));
+   if(ths.length<6)return;
+   var allLabels=ths.map(function(th){return th.textContent.trim();});
+   var visLabels=ths.filter(function(th){return th.offsetWidth>0;}).map(function(th){return th.textContent.trim();});
+   set(t,{'display':'block','width':'100%','border':'none','background':'transparent'});
+   all('thead',{'display':'none'},t);
+   all('tbody',{'display':'block'},t);
+   t.querySelectorAll('tbody tr, tr').forEach(function(tr){
+    var tds=[].slice.call(tr.children).filter(function(c){return c.tagName==='TD';});
+    if(!tds.length)return;
+    var labels=(tds.length===allLabels.length)?allLabels:visLabels;
+    set(tr,{'display':'grid','grid-template-columns':'repeat(3,minmax(0,1fr))','gap':'8px 10px','border':'1px solid #dbe2f0','border-radius':'14px','padding':'10px 12px','margin':'0 0 10px','background':'#f8faff','box-sizing':'border-box','width':'100%'});
+    tds.forEach(function(td,i){
+     set(td,{'order':String(i),'display':'block','width':'auto','border':'none','padding':'0','font-size':'15px','font-weight':'700','line-height':'1.3','text-align':'left','white-space':'normal','overflow-wrap':'normal','background':'transparent'});
+     if(i===0){set(td,{'grid-column':'1 / -1','font-size':'17px','border-bottom':'1px solid #e2e8f0','padding-bottom':'6px'});return;}
+     if(labels[i]&&!td.querySelector('.er-m1945-lab')){
+      var lab=document.createElement('span');lab.className='er-m1945-lab';lab.textContent=labels[i];
+      td.insertBefore(lab,td.firstChild);
+     }
+     var l=td.querySelector('.er-m1945-lab');
+     if(l)set(l,{'display':'block','font-size':'11px','font-weight':'600','color':'#64748b','margin':'0 0 2px','letter-spacing':'.02em','text-transform':'none'});
+    });
+   });
+   t.classList.add('er-m1945-cards');
+  });
+  /* --- Analysis upar ke aankde chip: kata nahi --- */
+  all('.stat-rows',{'display':'grid','grid-template-columns':'minmax(0,1fr) minmax(0,1fr)','gap':'8px','width':'100%','box-sizing':'border-box'});
+  all('.stat-row2',{'min-width':'0','width':'auto','box-sizing':'border-box','font-size':'12.5px','padding':'8px 8px','gap':'4px','overflow':'hidden','white-space':'nowrap'});
+  all('.stat-row2 *',{'font-size':'12.5px','min-width':'0','white-space':'nowrap'});
+  /* --- Section Timer: banner patla, chaaron vikalp ek screen --- */
+  document.querySelectorAll('.player-page .q-area').forEach(function(qa){
+   var banner=qa.querySelector('.er-sec-banner');
+   if(banner&&banner.offsetHeight>0){
+    set(banner,{'min-height':'0','height':'auto','padding':'3px 10px','margin':'4px 0 2px','font-size':'12.5px','line-height':'1.3','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'});
+    set(qa.querySelector('.er-stem'),{'flex':'1 1 auto','min-height':'0','overflow-y':'auto','-webkit-overflow-scrolling':'touch','margin-top':'4px'});
+    set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','gap':'5px','margin':'6px 0 4px'});
+    qa.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':shortH?'44px':'52px','padding':'6px 10px'});});
+    qa.querySelectorAll('.opt-text').forEach(function(t){set(t,{'font-size':'15px','line-height':'1.3'});});
+   }
+   /* --- Exam Hall: khaali tools patti ki jagah band --- */
+   var tools=qa.querySelector('.q-tools');
+   if(tools){
+    var anyVisible=[].slice.call(tools.querySelectorAll('button,a')).some(function(b){return b.offsetParent!==null&&b.offsetHeight>0;});
+    if(!anyVisible)set(tools,{'display':'none','height':'0','margin':'0','padding':'0'});
+   }
+  });
+  /* --- Kendra button: bacha hua Hinglish bhi theek --- */
+  document.querySelectorAll('button').forEach(function(b){
+   if(b.textContent.indexOf('विषय-wise')>-1)b.textContent=b.textContent.replace(/विषय-wise/g,'विषय के अनुसार');
+  });
+  /* --- Instructions declare: bada tap --- */
+  all('.declare-box',{'min-height':'52px','display':'flex','align-items':'center','gap':'10px','padding':'8px 12px','box-sizing':'border-box'});
+  all('.declare-box input[type=checkbox]',{'width':'36px','height':'36px','min-width':'36px','flex':'0 0 auto','accent-color':'#4f46e5'});
+  /* --- Solutions/Test neeche ke button: label kata nahi --- */
+  document.querySelectorAll('.player-footer button').forEach(function(b){
+   var t=b.textContent.trim();
+   if(/Questions|Paper|Summary/.test(t))set(b,{'font-size':'13.5px','padding':'8px 2px','white-space':'nowrap','min-width':'0'});
+   if(t==='☰')set(b,{'flex':'0 0 54px','width':'54px','min-width':'54px'});
+  });
+ }catch(e){}}
+ f();setInterval(f,500);
+})();
