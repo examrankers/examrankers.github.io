@@ -1901,3 +1901,29 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,500);
 })();
+
+/* er-m0405 fixer */
+(function(){if(window.__erM0405)return;window.__erM0405=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props){document.querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{if(window.innerWidth>640)return;
+  all('.player-page .view-select',{'width':'98px','min-width':'98px','max-width':'98px','flex':'0 0 98px','height':'40px','min-height':'40px'});
+  all('.player-page .q-text',{'margin-top':'6px','margin-bottom':'0','padding-bottom':'2px'});
+  all('.player-page .opt-rows',{'margin-top':'10px','gap':'8px'});
+  all('.player-page .opt-row',{'min-height':'54px','padding-top':'7px','padding-bottom':'7px','align-items':'center'});
+  all('.er-result-bar',{'display':'flex','gap':'8px','height':'auto','max-height':'none','padding':'8px'});
+  document.querySelectorAll('.er-result-bar > *').forEach(function(el){
+    if(el.tagName==='BUTTON')set(el,{'flex':'1 1 0','min-width':'0','min-height':'54px','height':'54px','font-size':'14px','padding':'4px 2px','white-space':'normal','line-height':'1.15'});
+    else set(el,{'display':'none'});});
+  all('.mode-card',{'min-height':'84px','height':'auto','padding':'10px 12px'});
+  all('.instr-lang-select',{'width':'150px','max-width':'150px','height':'44px','min-height':'44px'});
+  all('.declare-box input[type=checkbox]',{'width':'24px','height':'24px','min-width':'24px','max-width':'24px','flex':'0 0 24px'});
+  all('.er-cat-card',{'height':'100%','min-height':'118px','padding':'12px'});
+  document.querySelectorAll('.player-page .q-area').forEach(function(qa){
+    if(qa.querySelector('.sol-body')){set(qa,{'display':'block','overflow-y':'auto','overflow-x':'hidden'});
+      qa.querySelectorAll(':scope > *').forEach(function(c){set(c,{'flex':'none','position':'relative','clear':'both'});});
+      var qt=qa.querySelector('.q-text');set(qt,{'max-height':'30vh','overflow-y':'auto'});
+      var sb=qa.querySelector('.sol-body');set(sb,{'margin-top':'12px','padding-bottom':'84px'});}});
+ }catch(e){}}
+ f();setInterval(f,500);
+})();
