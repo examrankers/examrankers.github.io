@@ -917,3 +917,14 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .player-page .q-area:has(.sol-body){display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
  html body .player-page .q-area:has(.sol-body) .sol-body{position:static!important;flex:0 0 auto!important;margin-top:12px!important}
 }
+
+/* er-m0035: lambe sawal mein chaaron vikalp poore + aakriti badi + list/result tap bade */
+@media (max-width:640px){
+ .player-page .er-stem{scrollbar-width:thin!important;scrollbar-color:rgba(255,255,255,.45) transparent}
+ .player-page .er-stem::-webkit-scrollbar{width:4px}
+ .player-page .er-stem::-webkit-scrollbar-thumb{background:rgba(255,255,255,.45);border-radius:4px}
+ .player-page .er-stem img{display:block;margin:8px auto;max-width:92%!important;width:auto;height:auto;max-height:30dvh!important;object-fit:contain;background:#fff;border-radius:12px;padding:6px;box-sizing:border-box}
+ .er-stem-more{position:absolute;right:14px;z-index:5;background:#f97316;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+ .series-tabs>*{min-height:48px!important}
+ .test-row .er-off-dl,.test-row .er-fav-btn{min-height:44px!important;height:44px!important}
+}
