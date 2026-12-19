@@ -1094,3 +1094,66 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,500);
 })();
+
+/* er-m2020: Test button -> Test Series page (PYQ nahi), pariksha page par saari series khuli, tab poori chaudaai, filter chip chuna hua dikhe */
+(function(){
+ if(window.__erM2020)return;window.__erM2020=1;
+ document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-er-mnav="tests"]');
+  if(!b)return;
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  if(location.hash!=='#test-series')location.hash='#test-series';
+  setTimeout(function(){window.scrollTo(0,0);},60);
+ },true);
+ var lastHash='';
+ function f(){try{
+  if(innerWidth>760)return;
+  var h=location.hash||'#home';
+  /* neeche ki patti: chuna hua button sahi page par dikhe */
+  var want=/^#(test-series|exams-)/.test(h)?'tests':h==='#home'||h===''?'home':/practice/.test(h)?'practice':/my-study/.test(h)?'study':'';
+  document.querySelectorAll('.er-mnav-btn').forEach(function(b){
+   var on=b.getAttribute('data-er-mnav')===want;
+   if(on){b.setAttribute('aria-current','page');b.classList.add('active');}
+   else{b.removeAttribute('aria-current');b.classList.remove('active');}
+  });
+  /* ek pariksha ka page: saari series ek saath, aadhi screen khaali nahi, ek tap bacha */
+  var single=/^#exams-/.test(h);
+  document.querySelectorAll('.series-grid.hh-cap').forEach(function(g){
+   var vis=g.offsetParent!==null;
+   if(single&&vis){g.classList.add('hh-open');g.setAttribute('data-er2020','1');}
+   else if(!single&&g.getAttribute('data-er2020')){g.classList.remove('hh-open');g.removeAttribute('data-er2020');}
+  });
+  document.querySelectorAll('.hh-more').forEach(function(b){
+   if(single&&b.offsetParent){b.style.setProperty('display','none','important');b.setAttribute('data-er2020hide','1');}
+   else if(!single&&b.getAttribute('data-er2020hide')){b.style.removeProperty('display');b.removeAttribute('data-er2020hide');}
+  });
+  /* pariksha chip: chuna hua chip patti mein dikhe */
+  if(h!==lastHash){
+   lastHash=h;
+   var pill=document.querySelector('.er-cat-pill.active');
+   if(pill&&pill.offsetParent)setTimeout(function(){try{pill.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}},80);
+   /* test list: chuna filter chip dikhe */
+   document.querySelectorAll('button').forEach(function(b){
+    if(b.offsetParent&&/^(All Tests|Original Paper|बाकी)/.test(b.textContent.trim())&&/active|on|sel/.test(b.className)){
+     setTimeout(function(){try{b.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}},80);
+    }
+   });
+  }
+  /* My Study / Practice tab: poori chaudaai, daayein khaali jagah nahi */
+  document.querySelectorAll('button').forEach(function(b){
+   var t=b.textContent.trim();
+   if((t==='आज और लक्ष्य'||t==='अपना अभ्यास बनाओ')&&b.offsetParent&&b.parentElement){
+    var p=b.parentElement;
+    p.style.display='flex';p.style.gap='8px';p.style.width='100%';p.style.boxSizing='border-box';
+    [].slice.call(p.children).forEach(function(c){c.style.flex='1 1 0';c.style.minWidth='0';c.style.textAlign='center';c.style.whiteSpace='normal';});
+   }
+  });
+  /* test list ke upar wali jaankari line kati nahi, poori dikhe */
+  document.querySelectorAll('p,div').forEach(function(e){
+   if(e.children.length===0&&/^PYQ —/.test(e.textContent.trim())&&e.offsetParent){
+    e.style.whiteSpace='normal';e.style.overflow='visible';e.style.textOverflow='clip';e.style.lineHeight='1.45';
+   }
+  });
+ }catch(e){}}
+ f();setInterval(f,500);
+})();

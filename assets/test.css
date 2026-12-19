@@ -708,3 +708,11 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
  html body .sidebar .side-item svg{width:20px!important;height:20px!important;flex:0 0 20px!important}
  html body .series-card,html body .exam-card,html body .cat-card{border-radius:16px!important;box-shadow:0 6px 18px rgba(8,21,47,.10)!important;border:1px solid #e3e7f0!important}
 }
+
+/* er-m2020: neeche ki patti ka Test button ab saari parikshaon ke Test Series page par le jaata hai (pehle PYQ page khulta tha, naam aur kaam ka mel nahi tha); ek pariksha ke page par uski saari series ek saath dikhti hain, aadhi screen khaali nahi; My Study/Practice ke tab poori chaudaai mein; test list ke filter chip kate nahi, chuna chip dikhe; search mein shabd icon ke neeche nahi */
+@media(max-width:760px){
+ .er-mnav-btn[aria-current="page"]{font-weight:800}
+ .series-grid.hh-open>.series-card{display:flex!important}
+ .er-cat-pill{flex:0 0 auto;min-height:44px}
+ input[type="search"]{padding-left:46px!important}
+}
