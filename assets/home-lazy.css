@@ -618,3 +618,13 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
  html body .er-sf-chip{flex:0 0 auto!important;min-height:44px!important;height:44px!important}
  html body .er-vocab-more{display:block!important;width:100%!important;min-height:52px!important;margin:12px 0 4px!important;border-radius:14px!important;font-size:15px!important;font-weight:800!important}
 }
+
+/* er-m1855: chhote phone par pehli screen fit (JS ke saath pehli paint ke liye bhi) */
+@media (max-width:640px){
+ html body .er-stem{min-height:108px!important}
+ html body .mode-card span,html body .mode-card p,html body .mode-card small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ html body .series-tabs,html body .series-filter{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+ html body .series-tabs button,html body .series-filter button{flex:0 0 auto!important;white-space:nowrap!important}
+ html body .thanks-card>div{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+ html body .thanks-card>div button{flex:0 0 auto!important;min-width:104px!important;white-space:nowrap!important}
+}

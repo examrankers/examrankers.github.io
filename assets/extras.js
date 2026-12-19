@@ -672,9 +672,10 @@ function f(){try{fixText();
   set(pp.querySelector('.tb-top-right .q-timer'),{'font-size':'14px','font-weight':'800','padding':'7px 10px','border-radius':'999px','background':'#f97316','color':'#fff','white-space':'nowrap','line-height':'1'});
   set(pp.querySelector('.q-prog'),{'flex':'0 0 auto'});
   var sec=pp.querySelector('.tb-sections');
-  set(sec,{'flex':'0 0 auto','height':'48px','display':'flex','align-items':'center'});
+  var shortH=window.innerHeight<=760;
+  set(sec,{'flex':'0 0 auto','height':shortH?'42px':'48px','display':'flex','align-items':'center'});
   if(sec)set(sec.firstElementChild,{'flex':'1 1 auto','width':'100%','display':'flex','gap':'5px','min-width':'0'});
-  pp.querySelectorAll('.tb-sections .section-pill').forEach(function(p){set(p,{'flex':'1 1 0','min-width':'0','height':'44px','min-height':'44px','display':'flex','align-items':'center','justify-content':'center','font-size':'13.5px','padding':'0 3px','white-space':'nowrap','overflow':'hidden'})});
+  pp.querySelectorAll('.tb-sections .section-pill').forEach(function(p){set(p,{'flex':'1 1 0','min-width':'0','height':shortH?'38px':'44px','min-height':shortH?'38px':'44px','display':'flex','align-items':'center','justify-content':'center','font-size':'13.5px','padding':'0 3px','white-space':'nowrap','overflow':'hidden'})});
   set(pp.querySelector('.player-main'),{'flex':'1 1 auto','min-height':'0','display':'flex','position':'relative'});
   set(pp.querySelector('.q-area'),{'flex':'1 1 auto','min-width':'0','min-height':'0','display':'flex','flex-direction':'column','overflow':'hidden','height':'100%','max-height':'100%','align-self':'stretch','justify-content':'flex-start'});
   set(head,{'flex':'0 0 auto','display':'flex','flex-wrap':'wrap','align-items':'center','gap':'4px','height':'auto'});
@@ -687,12 +688,14 @@ function f(){try{fixText();
     set(sels.children[1],{'width':'52px','min-width':'52px','flex':'0 0 52px','height':'40px','min-height':'40px','font-size':'13px','padding':'0 4px','display':window.innerWidth<390?'none':'block'});
   }
   set(tools,{'flex':'1 1 100%','display':'flex','gap':'6px','width':'100%'});
-  if(tools)tools.querySelectorAll('.tool-btn').forEach(function(b){set(b,{'flex':'1 1 0','min-width':'0','height':'44px','min-height':'44px','white-space':'nowrap'})});
-  set(pp.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':'56px','max-height':'none','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
-  set(pp.querySelector('.q-text'),{'font-size':'17px','line-height':'1.5'});
-  set(pp.querySelector('.opt-rows'),{'flex':'0 0 auto','display':'flex','flex-direction':'column','gap':'8px','height':'auto'});
+  if(tools)tools.querySelectorAll('.tool-btn').forEach(function(b){set(b,{'flex':'1 1 0','min-width':'0','height':shortH?'38px':'44px','min-height':shortH?'38px':'44px','white-space':'nowrap'})});
+  set(pp.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':shortH?'96px':'120px','max-height':shortH?'150px':'38dvh','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
+  set(pp.querySelector('.q-text'),{'font-size':shortH?'16px':'17px','line-height':'1.45'});
+  set(pp.querySelector('.opt-rows'),{'flex':'0 1 auto','min-height':'0','overflow-y':'auto','display':'flex','flex-direction':'column','gap':shortH?'6px':'8px','height':'auto'});
   pp.querySelectorAll('.opt-wrap').forEach(function(w2){set(w2,{'margin':'0','flex':'0 0 auto'})});
-  pp.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':'54px','padding':'9px 12px','font-size':'15.5px','line-height':'1.35','flex':'0 0 auto'})});
+  pp.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':shortH?'44px':'54px','padding':shortH?'6px 10px':'9px 12px','font-size':shortH?'14px':'15.5px','line-height':'1.3','flex':'0 0 auto'})});
+  pp.querySelectorAll('.opt-text').forEach(function(t){set(t,{'font-size':shortH?'14.5px':'16.5px','line-height':'1.3'})});
+  if(shortH)pp.querySelectorAll('.player-footer .foot-btn').forEach(function(b){set(b,{'height':'48px','min-height':'48px'})});
   set(pp.querySelector('.player-footer'),{'flex':'0 0 auto'});
   if(head&&/Question No\./.test(head.textContent)){set(pp.querySelector('.q-area'),{'overflow-y':'auto'});set(pp.querySelector('.er-stem'),{'flex':'0 0 auto','overflow-y':'visible','max-height':'none'})}
  }else{
@@ -798,6 +801,64 @@ f();setInterval(f,500);})();
     btn.textContent='और '+(cards.length-limit)+' शब्द देखो ▾';
     set(btn,{'display':'block','width':'100%','min-height':'52px','margin':'12px 0 4px','border-radius':'14px','font-size':'15px','font-weight':'800'});
    }else if(btn){set(btn,{'display':'none'});}
+  }
+ }catch(e){}}
+ f();setInterval(f,500);
+})();
+
+/* er-m1855: chhote phone (640 unchai) par pehli screen fit — Instructions mein Mode chunna upar, test list mein pehla test pehli screen par, Result action patti ek panktI scroll */
+(function(){if(window.__erM1855)return;window.__erM1855=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{
+  if(window.innerWidth>640)return;
+  /* Instructions: Mode panel Instructions panel se pehle */
+  var page=document.querySelector('.instr-page');
+  if(page){
+   var panels=page.querySelectorAll('.instr-panel'),modeP=null,instrP=null;
+   panels.forEach(function(p){var h=p.querySelector('h2');if(!h)return;if(/Mode/.test(h.textContent))modeP=p;if(/^Instructions/.test(h.textContent.trim()))instrP=p;});
+   if(modeP&&instrP&&modeP.parentElement===instrP.parentElement&&(instrP.compareDocumentPosition(modeP)&Node.DOCUMENT_POSITION_FOLLOWING)){
+    instrP.parentElement.insertBefore(modeP,instrP);
+   }
+   set(page.querySelector('.instr-title'),{'font-size':'17px','line-height':'1.25','margin':'0 0 2px'});
+   set(page.querySelector('.instr-sub'),{'font-size':'11.5px','line-height':'1.35','margin':'0 0 2px','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'});
+   set(page.querySelector('.instr-sec-line'),{'font-size':'11.5px','line-height':'1.4','margin':'0 0 6px'});
+   set(page.querySelector('.instr-lang-row'),{'min-height':'40px','margin':'0 0 6px'});
+   set(page.querySelector('.instr-lang-select'),{'height':'40px','min-height':'40px','font-size':'14.5px'});
+   all('.mode-card',{'padding':'8px 10px','min-height':'0'},page);
+   all('.mode-card b,.mode-card strong',{'font-size':'14px','line-height':'1.25'},page);
+   all('.mode-card span,.mode-card p,.mode-card small',{'font-size':'11px','line-height':'1.3','white-space':'normal','overflow':'visible','text-overflow':'clip','display':'block'},page);
+   set(page.querySelector('.mode-row'),{'gap':'6px'});
+  }
+  /* Test list: pehla test pehli screen par */
+  var head=document.querySelector('.series-head');
+  if(head){
+   set(head,{'padding':'10px 14px','margin':'0 0 8px'});
+   set(head.querySelector('h1'),{'font-size':'17px','line-height':'1.25','margin':'0 0 4px'});
+   set(head.querySelector('.series-stats'),{'font-size':'12px','line-height':'1.4','gap':'4px 10px','display':'flex','flex-wrap':'wrap','align-items':'center'});
+   all('.series-stats>*',{'padding':'2px 8px','font-size':'11.5px','min-height':'0','line-height':'1.3'},head);
+   all('.series-stats *',{'font-size':'11.5px'},head);
+   all('.series-tabs',{'display':'flex','flex-wrap':'nowrap','overflow-x':'auto','gap':'6px','padding':'2px 2px 6px','scrollbar-width':'none'});
+   all('.series-tabs button',{'flex':'0 0 auto','height':'40px','min-height':'40px','font-size':'13px','padding':'0 14px','white-space':'nowrap'});
+   all('.series-filter',{'display':'flex','flex-wrap':'nowrap','overflow-x':'auto','gap':'6px','padding':'2px 2px 6px','scrollbar-width':'none'});
+   all('.series-filter button',{'flex':'0 0 auto','height':'40px','min-height':'40px','font-size':'13px','padding':'0 14px','white-space':'nowrap'});
+   all('.er-offs-panel .er-series-fold-head',{'min-height':'40px','font-size':'14px'});
+   all('.series-tab-note',{'font-size':'11.5px','line-height':'1.35','margin':'2px 0','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'});
+   all('.test-row',{'padding':'8px 12px','margin':'0 0 8px'});
+   all('.crumb',{'margin':'2px 0 4px','min-height':'0'});
+   all('.er-offs-panel',{'margin':'2px 0 4px'});
+   all('.test-row .start-now,.test-row button',{'min-height':'44px'});
+  }
+  /* Result: action patti ek panktI, content ko zyada jagah */
+  var thanks=document.querySelector('.thanks-card');
+  if(thanks){
+   var bar=thanks.querySelector('div');
+   if(bar){set(bar,{'display':'flex','flex-wrap':'nowrap','overflow-x':'auto','gap':'6px','padding':'4px 2px','scrollbar-width':'none','-webkit-overflow-scrolling':'touch'});
+    bar.querySelectorAll('button').forEach(function(b){set(b,{'flex':'0 0 auto','width':'auto','max-width':'170px','min-width':'104px','height':'48px','min-height':'48px','font-size':'13.5px','padding':'4px 10px','white-space':'nowrap'});});
+   }
+   set(thanks,{'padding':'6px 10px'});
+   all('.report-tile',{'padding':'8px 4px','min-height':'0'});
+   all('.report-tiles',{'gap':'6px'});
   }
  }catch(e){}}
  f();setInterval(f,500);
