@@ -748,3 +748,57 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,500);
 })();
+
+/* er-m1830: Tools sheet + drawer band + kendra leak band + Vocabulary batch + search placeholder chhota */
+(function(){if(window.__erM1830)return;window.__erM1830=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ document.addEventListener('click',function(e){
+  try{
+   var item=e.target.closest&&e.target.closest('#sidebar .side-item');
+   if(item&&window.innerWidth<=640){setTimeout(function(){var s=document.querySelector('.sidebar-scrim');var sb=document.querySelector('#sidebar');if(sb&&sb.classList.contains('open')){if(s&&getComputedStyle(s).display!=='none')s.click();else{sb.classList.remove('open');sb.hidden=true;}}},90);}
+   var more=e.target.closest&&e.target.closest('.er-vocab-more');
+   if(more){var g=document.querySelector('.er-vocab-grid');if(g)g.dataset.erLimit=String((+g.dataset.erLimit||12)+12);}
+  }catch(err){}
+ },false);
+ function f(){try{
+  if(window.innerWidth>640)return;
+  /* search placeholder kata nahi */
+  var si=document.querySelector('.header-search input');
+  if(si&&/खोजें/.test(si.placeholder||'')&&si.placeholder.length>26)si.placeholder='टेस्ट खोजें — ALP, CGL, NTPC…';
+  /* kendra box sirf home / practice / my-study par */
+  var h=(location.hash||'').replace(/^#/,'');
+  var kendraOk=(h===''||h==='home'||h==='practice-centre'||h==='my-study');
+  var kc=document.querySelector('#er-kendra-search-card');
+  if(kc){if(kendraOk){kc.style.removeProperty('display');}else set(kc,{'display':'none'});}
+  /* Tools sheet */
+  var tools=document.querySelector('.q-tools');
+  if(tools){
+   var qa=tools.closest('.q-area')||tools.parentElement;
+   if(tools.classList.contains('tools-open')){
+    set(qa,{'position':'relative'});
+    var row=tools.closest('.q-head-row');
+    var top=row?row.offsetTop:120;
+    var bg='#101c4d';try{var c=getComputedStyle(qa).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')bg=c;}catch(e2){}
+    set(tools,{'display':'grid','grid-template-columns':'repeat(4,1fr)','gap':'8px','position':'absolute','left':'8px','right':'8px','top':top+'px','z-index':'70','background':bg,'border':'1.5px solid rgba(255,255,255,.28)','border-radius':'16px','padding':'10px','box-shadow':'0 18px 44px rgba(0,0,0,.5)','max-height':'62dvh','overflow-y':'auto','width':'auto','flex':'none'});
+    tools.querySelectorAll('.tool-btn,.tool-text-btn').forEach(function(b,i){
+     set(b,{'min-width':'0','width':'auto','justify-self':'stretch','flex':'none','white-space':'normal','min-height':'48px','height':'auto','font-size':i<4?'12.5px':'13.5px','line-height':'1.25','padding':i<4?'6px 2px':'6px 8px','text-align':'center','justify-content':'center','grid-column':i<4?'span 1':(b===tools.lastElementChild?'span 4':'span 2')});
+    });
+   }else if(tools.style.position==='absolute'){
+    ['display','grid-template-columns','gap','position','left','right','top','z-index','background','border','border-radius','padding','box-shadow','max-height','overflow-y','width'].forEach(function(p){tools.style.removeProperty(p);});
+   }
+  }
+  /* Vocabulary: pehle 12 shabd, baaki button se */
+  var g=document.querySelector('.er-vocab-grid');
+  if(g){
+   var limit=+g.dataset.erLimit||12;var cards=[].slice.call(g.children);
+   cards.forEach(function(c,i){if(i<limit)c.style.removeProperty('display');else set(c,{'display':'none'});});
+   var btn=g.parentElement.querySelector('.er-vocab-more');
+   if(cards.length>limit){
+    if(!btn){btn=document.createElement('button');btn.type='button';btn.className='er-vocab-more btn';g.parentElement.insertBefore(btn,g.nextSibling);}
+    btn.textContent='और '+(cards.length-limit)+' शब्द देखो ▾';
+    set(btn,{'display':'block','width':'100%','min-height':'52px','margin':'12px 0 4px','border-radius':'14px','font-size':'15px','font-weight':'800'});
+   }else if(btn){set(btn,{'display':'none'});}
+  }
+ }catch(e){}}
+ f();setInterval(f,500);
+})();

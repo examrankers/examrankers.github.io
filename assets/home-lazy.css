@@ -607,3 +607,14 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
  html body .ready-row button,html body .ready-row .btn{min-height:52px!important;font-size:15px!important;padding:8px 10px!important}
  html body .instr-footer{margin-bottom:8px!important}
 }
+
+/* er-m1830 mobile: Tools menu sheet, drawer band, kendra sirf home/practice/my-study, Vocabulary chhota */
+@media (max-width:640px){
+ html body .q-tools.tools-open{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+ html body .q-tools.tools-open .tool-btn,html body .q-tools.tools-open .tool-text-btn{grid-column:span 2!important;min-height:48px!important;height:auto!important;white-space:normal!important;font-size:13.5px!important;line-height:1.25!important;padding:6px 8px!important;text-align:center!important;justify-content:center!important;min-width:0!important;width:auto!important}
+ html body .q-tools.tools-open .tool-btn:nth-child(-n+4){grid-column:span 1!important;font-size:12.5px!important;padding:6px 2px!important}
+ html body .q-tools.tools-open .tool-text-btn:last-child{grid-column:span 4!important}
+ html body .er-sf-row{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+ html body .er-sf-chip{flex:0 0 auto!important;min-height:44px!important;height:44px!important}
+ html body .er-vocab-more{display:block!important;width:100%!important;min-height:52px!important;margin:12px 0 4px!important;border-radius:14px!important;font-size:15px!important;font-weight:800!important}
+}
