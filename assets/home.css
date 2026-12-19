@@ -899,3 +899,21 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .player-page .q-area:not(:has(.sol-body)) .opt-row{flex:1 1 auto!important;height:auto!important;min-height:60px!important;align-items:center!important;font-size:16.5px!important;line-height:1.35!important;padding:12px 14px!important;box-sizing:border-box!important}
  html body .player-page .q-area:not(:has(.sol-body)) .er-stem img{max-height:26dvh!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
 }
+
+/* er-m0015: Hal (Solutions) screen par upar ka hissa 147px kha jata tha — Question No. ke neeche Incorrect/You/Marks teen panktio mein, phir Save/Report ki badi panktio; chaatha vikalp kata dikhta aur hal screen ke neeche chala jata tha. Ab hal header compact hai (saari jaankari ek-do panktio mein, Save/Report 44px), lambe sawal ka hissa card ke andar scroll hota hai, chaaron vikalp aur hal ki shuruaat ek hi screen par dikhte hain. Saath mein test/hal mein bhasha button (Hindi/English + All) ka aakaar kabhi-kabhi badal jata tha (104x36 se 84x40) — ab har sawal par pakka ek hi aakaar, English poora dikhta hai. */
+@media (max-width:640px){
+ html body .player-page .tb-sections-right .view-select{flex:0 0 auto!important;height:40px!important;min-height:40px!important;max-height:40px!important;font-size:13.5px!important;font-weight:700!important;padding:0 4px!important;box-sizing:border-box!important}
+ html body .player-page .tb-sections-right .view-select:first-child{width:112px!important;min-width:112px!important;max-width:112px!important;flex-basis:112px!important}
+ html body .player-page .tb-sections-right .view-select:last-child{width:70px!important;min-width:70px!important;max-width:70px!important;flex-basis:70px!important}
+ html body .player-page .q-area:has(.sol-body) .q-head-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important;height:auto!important;min-height:0!important;padding:8px 0 6px!important}
+ html body .player-page .q-area:has(.sol-body) .q-no{display:inline-flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;height:auto!important;font-size:17px!important;line-height:1.2!important}
+ html body .player-page .q-area:has(.sol-body) .q-no .meta-pill{display:inline-flex!important;align-items:center!important;height:24px!important;min-height:24px!important;padding:0 9px!important;font-size:12.5px!important;line-height:1!important;white-space:nowrap!important}
+ html body .player-page .q-area:has(.sol-body) .tb-sections-right{margin-left:auto!important;display:flex!important;gap:6px!important;align-items:center!important}
+ html body .player-page .q-area:has(.sol-body) .q-tools{display:flex!important;flex:1 1 100%!important;gap:8px!important;height:auto!important;margin:0!important}
+ html body .player-page .q-area:has(.sol-body) .q-tools .tool-btn{flex:1 1 0!important;height:44px!important;min-height:44px!important;font-size:15px!important;font-weight:700!important}
+ html body .player-page .q-area:has(.sol-body) .q-text{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:18dvh!important;overflow-y:auto!important;margin:8px 0 0!important;font-size:16.5px!important;line-height:1.45!important}
+ html body .player-page .q-area:has(.sol-body) .opt-rows{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:10px!important;height:auto!important;max-height:none!important}
+ html body .player-page .q-area:has(.sol-body) .opt-row{min-height:54px!important;height:auto!important;padding:10px 12px!important;font-size:16px!important;line-height:1.35!important;align-items:center!important;box-sizing:border-box!important}
+ html body .player-page .q-area:has(.sol-body){display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ html body .player-page .q-area:has(.sol-body) .sol-body{position:static!important;flex:0 0 auto!important;margin-top:12px!important}
+}
