@@ -1447,13 +1447,7 @@ f();setInterval(f,500);})();
      else if(c.classList.contains('series-progress'))set(c,{'order':'4'});
     });
    }
-   ['.series-tabs','.series-filter'].forEach(function(sel){
-    var bar=document.querySelector(sel); if(!bar)return;
-    set(bar,{'display':'flex','flex-wrap':'nowrap','overflow':'visible','overflow-x':'visible','gap':'6px','padding':'0 0 7px','box-sizing':'border-box'});
-    [].forEach.call(bar.children,function(c){
-     set(c,{'flex':'1 1 0','min-width':'0','height':'44px','min-height':'44px','font-size':'12px','line-height':'1.18','padding':'3px 2px','white-space':'normal','text-align':'center','border-radius':'12px','box-sizing':'border-box'});
-    });
-   });
+   /* er-m0105: tab/filter ka size yahan se nahi (label pill se bahar nikalta tha) */
    /* offline box pehle test se pehle nahi, list ke neeche */
    var fold=document.querySelector('.er-series-fold');
    var list=document.querySelector('.test-list');
@@ -1592,9 +1586,7 @@ f();setInterval(f,500);})();
     }else if(chip){set(chip,{'display':'none'});}
    }
    /* test list: tab/filter/stats tap bade, label kate nahi */
-   document.querySelectorAll('.series-tabs > *,.series-filter > *').forEach(function(c){
-    set(c,{'flex':'1 1 0','min-width':'0','min-height':'48px','height':'auto','font-size':'12px','line-height':'1.18','padding':'4px 2px','white-space':'normal','text-align':'center','box-sizing':'border-box'});
-   });
+   /* er-m0105: tab/filter ka size yahan se nahi (label pill se bahar nikalta tha) */
    document.querySelectorAll('.test-row .er-off-dl,.test-row .er-fav-btn').forEach(function(b){
     set(b,{'min-height':'44px','height':'44px','box-sizing':'border-box'});
    });
@@ -1643,6 +1635,59 @@ f();setInterval(f,500);})();
     });
     qa.querySelectorAll('.tool-btn').forEach(function(t){if(t.offsetParent)set(t,{'min-height':'44px','height':'44px'});});
    }
+  }catch(e){}
+ }
+ fix();setInterval(fix,60);
+})();
+
+/* er-m0105: kate label theek — list tab swipe patti, palette section 2x2, hal patti label andar, declare checkbox bada */
+(function(){
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   document.querySelectorAll('.series-tabs,.series-filter').forEach(function(t){
+    set(t,{'display':'flex','flex-wrap':'nowrap','overflow-x':'auto','overflow-y':'hidden','gap':'8px','padding':'4px 2px 8px','scrollbar-width':'none'});
+    [].slice.call(t.children).forEach(function(el){
+     set(el,{'flex':'0 0 auto','width':'auto','min-width':'0','white-space':'nowrap','min-height':'48px','height':'48px','padding':'0 16px','font-size':'13.5px','line-height':'1.15','display':'inline-flex','align-items':'center','justify-content':'center','box-sizing':'border-box'});
+    });
+   });
+   var rows=document.querySelectorAll('.sec-prog-row');
+   if(rows.length>1){
+    var parent=rows[0].parentElement;
+    if(parent&&parent.querySelectorAll('.sec-prog-row').length===rows.length){
+     set(parent,{'display':'grid','grid-template-columns':'1fr 1fr','gap':'8px'});
+    }
+    rows.forEach(function(r){
+     set(r,{'min-height':'64px','height':'auto','padding':'8px 10px','box-sizing':'border-box'});
+     var b=r.querySelector('b'); if(b)set(b,{'font-size':'13px','line-height':'1.25','overflow-wrap':'anywhere'});
+     r.querySelectorAll('span').forEach(function(s){set(s,{'font-size':'11.5px','line-height':'1.35'});});
+    });
+   }
+   document.querySelectorAll('.player-footer').forEach(function(f){
+    set(f,{'padding-bottom':'calc(8px + env(safe-area-inset-bottom))','box-sizing':'border-box'});
+    var sol=f.classList.contains('er-m2000-solfoot');
+    f.querySelectorAll('.foot-btn').forEach(function(btn){
+     if(sol)set(btn,{'font-size':'11.5px','letter-spacing':'-.2px','padding':'4px 1px','white-space':'nowrap','min-width':'0','min-height':'52px'});
+     else set(btn,{'font-size':'12.5px','padding':'4px 2px','white-space':'normal','line-height':'1.15','min-width':'0'});
+    });
+   });
+   var dc=document.querySelector('#declare-check');
+   if(dc)set(dc,{'width':'34px','height':'34px','flex':'0 0 34px'});
+   var db=document.querySelector('.declare-box');
+   if(db)set(db,{'min-height':'64px','align-items':'center'});
+   var rb=document.querySelector('#ready-begin');
+   if(rb)set(rb,{'font-size':'15px','line-height':'1.2','min-height':'64px'});
+   var sb=document.querySelector('.side-brand');
+   if(sb)set(sb,{'min-height':'48px','height':'48px'});
+   document.querySelectorAll('.player-page .tool-btn').forEach(function(t){
+    if(t.offsetParent)set(t,{'font-size':'13.5px','padding':'0 2px'});
+   });
+   document.querySelectorAll('.player-page .view-select').forEach(function(v){
+    if(v.offsetParent)set(v,{'height':'44px','min-height':'44px'});
+   });
+   var sol=document.querySelector('.sol-body');
+   if(sol)set(sol,{'padding-bottom':'76px'});
   }catch(e){}
  }
  fix();setInterval(fix,60);
