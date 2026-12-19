@@ -1692,3 +1692,44 @@ f();setInterval(f,500);})();
  }
  fix();setInterval(fix,60);
 })();
+
+/* er-m0125: khoj screen — dohra 'aur test dikhao' (upar wala) band, keval neeche wala; Bookmark ko zyada jagah; tab naam mein ginati se pehle jagah */
+(function(){
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   var mores=[].slice.call(document.querySelectorAll('button')).filter(function(e){
+    return /और टेस्ट दिखाओ|Show more tests|More tests/i.test(e.textContent)&&(e.offsetParent||e.getAttribute('data-er-m0125-hidden'));
+   });
+   if(mores.length>1){
+    var keep=mores.filter(function(e){return e.classList.contains('er-m2310-more');})[0]||mores.slice().sort(function(a,b){return b.getBoundingClientRect().top-a.getBoundingClientRect().top;})[0];
+    mores.forEach(function(e){
+     if(e===keep){e.removeAttribute('data-er-m0125-hidden');set(e,{'display':'flex','align-items':'center','justify-content':'center','width':'100%','min-height':'56px','height':'56px'});}
+     else{set(e,{'display':'none'});e.setAttribute('data-er-m0125-hidden','1');
+      var p=e.parentElement;
+      if(p&&p.children.length===1&&!p.classList.contains('exam-block'))set(p,{'display':'none','margin':'0','padding':'0','height':'0','min-height':'0'});}
+    });
+   }
+   document.querySelectorAll('.q-tools .tool-btn').forEach(function(t){
+    if(!t.offsetParent)return;
+    if(/Bookmark/.test(t.textContent))set(t,{'font-size':'12.5px','letter-spacing':'-.3px','padding':'0 2px'});
+   });
+   document.querySelectorAll('.series-tabs>*,.series-filter>*').forEach(function(el){
+    if(el.offsetParent)set(el,{'min-height':'48px','height':'48px'});
+    if(el.getAttribute('data-er-m0125-sp'))return;
+    el.setAttribute('data-er-m0125-sp','1');
+    [].slice.call(el.childNodes).forEach(function(n){
+     if(n.nodeType===3&&/\(\d/.test(n.textContent))n.textContent=n.textContent.replace(/([^\s])\(/g,'$1 (');
+    });
+   });
+   document.querySelectorAll('.er-off-btn').forEach(function(c){
+    if(c.offsetParent)set(c,{'height':'48px','min-height':'48px','padding':'0 16px'});
+   });
+   document.querySelectorAll('.search-clear:not([hidden])').forEach(function(c){
+    set(c,{'height':'48px','min-height':'48px','padding':'0 14px','font-size':'13.5px'});
+   });
+  }catch(e){}
+ }
+ fix();setInterval(fix,40);
+})();

@@ -892,3 +892,25 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .sol-body{padding-bottom:76px!important}
  html body .player-page .view-select{height:44px!important;min-height:44px!important}
 }
+
+/* er-m0125: khoj (search) screen bada sudhaar — 'aur test dikhao' do jagah tha (ek nateejo se UPAR, ginati bhi alag), ab keval neeche wala; star wala gola card ki rekha par chadha tha, ab andar saaf; card ki jaankari (100 sawal 60 minute 200 ank -0.5) chipki thi, ab alag-alag saaf; safai (clear) button 36px chhota aur dohra X tha; test screen mein Bookmark shabd pill ke kinaro se chipka tha, ab use zyada jagah; PYQ subject card asamaan unchai ke the aur FREE badge lambe naam se chipka tha, ab sab barabar 2-2 ki pankti; list tab swipe ka kinara halka (swipe ka sanket); Privacy/Offline chhote tap bade */
+@media (max-width:640px){
+ html body .search-clear:not([hidden]){height:48px!important;min-height:48px!important;padding:0 14px!important;font-size:13.5px!important;border-radius:12px!important}
+ html body input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none!important;appearance:none!important;display:none!important}
+ html body .cat-card{position:relative!important}
+ html body .cat-card .er-fav-btn{position:absolute!important;top:8px!important;right:8px!important;width:44px!important;height:44px!important;min-height:44px!important;background:#fff!important;box-shadow:0 2px 8px rgba(15,23,64,.14)!important;z-index:3!important}
+ html body .cat-card h3{padding-right:50px!important}
+ html body .cat-card .card-top{padding-right:50px!important;box-sizing:border-box!important}
+ html body .search-count{margin:10px 2px 6px!important}
+ html body .card-meta2{flex-wrap:nowrap!important;gap:4px 11px!important;font-size:12.5px!important;white-space:nowrap!important}
+ html body .card-meta2>span{flex:0 0 auto!important}
+ html body .er-m2310-more{width:100%!important;min-height:56px!important;height:56px!important;font-size:15.5px!important;border-radius:16px!important;margin:10px 0 4px!important}
+ html body .player-page .tool-btn{flex:1 1 0!important;min-width:0!important;padding:0 4px!important}
+ html body .er-pyq-subj-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ html body .er-pyq-subj{position:relative!important;min-height:70px!important;padding:12px!important;box-sizing:border-box!important}
+ html body .er-pyq-subj b{padding-right:46px!important;min-height:28px!important;line-height:1.25!important}
+ html body .er-pyq-subj .tag-free{position:absolute!important;top:10px!important;right:10px!important;margin:0!important}
+ html body .series-tabs,html body .series-filter{-webkit-mask-image:linear-gradient(to right,#000 92%,transparent 100%)!important;mask-image:linear-gradient(to right,#000 92%,transparent 100%)!important}
+ html body .er-off-btn{min-height:48px!important;height:48px!important;padding:0 16px!important}
+ html body a[href*="privacy"]{display:inline-flex!important;align-items:center!important;min-height:48px!important;padding:0 10px!important}
+}
