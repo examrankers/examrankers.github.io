@@ -1882,3 +1882,22 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,500);
 })();
+
+/* er-m0355 fixer */
+(function(){if(window.__erM0355)return;window.__erM0355=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props){document.querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{if(window.innerWidth>640)return;
+  all('.q-tools',{'display':'grid','grid-template-columns':'repeat(4,1fr)','gap':'6px','width':'100%'});
+  all('.tool-btn',{'min-width':'0','width':'100%','height':'44px','padding':'0 2px','font-size':'13.5px','white-space':'nowrap','overflow':'hidden'});
+  all('.view-select',{'width':'96px','min-width':'96px','height':'40px','font-size':'15px','padding':'0 8px'});
+  all('.player-footer .foot-btn',{'font-size':'13.5px','padding':'0 3px','white-space':'nowrap','min-width':'0'});
+  all('.declare-box input[type=checkbox]',{'width':'26px','height':'26px','min-width':'26px','max-width':'26px','flex':'0 0 26px','margin':'0','padding':'0'});
+  all('.declare-box',{'display':'flex','align-items':'center','gap':'8px','font-size':'14px','line-height':'1.3'});
+  all('.er-instr-declare',{'display':'flex','align-items':'center','gap':'10px','padding':'10px 12px'});
+  all('.ready-row .cyan-btn',{'height':'52px','min-height':'52px','padding':'0 14px','font-size':'15px','white-space':'nowrap'});
+  all('.mode-card',{'min-height':'72px','padding':'10px 12px'});
+  all('.er-pyq-subj',{'min-height':'0','padding':'12px'});
+ }catch(e){}}
+ f();setInterval(f,500);
+})();
