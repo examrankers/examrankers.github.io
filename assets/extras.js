@@ -381,6 +381,21 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     paint();
     if (v === "en") loadLang(function () {
       if (window.__erLangApplyEn) window.__erLangApplyEn();
+      /* er-m1655: home par bhasha badalte hi home sahi bhasha mein
+         dobara banao — shabd-dar-shabd anuvaad se mile-jule vaakya
+         ("Last ... Actual Paper") bante the. Baaki screen par
+         dictionary hi chalega, test beech mein reload nahi. */
+      try {
+        if (document.querySelector(".er-cat-card") &&
+            typeof window.renderHome === "function") {
+          var y = window.scrollY || 0;
+          window.renderHome();
+          setTimeout(function () {
+            if (window.erI18nApply) window.erI18nApply();
+            window.scrollTo(0, y);
+          }, 350);
+        }
+      } catch (e) {}
     });
     else location.reload();
   }

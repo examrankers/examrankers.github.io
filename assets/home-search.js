@@ -969,7 +969,9 @@
     loadIdx(function () {
       var data = window.__ER_PYQ_CH; if (!data) return;
       var chs = data.subjects[subj] || {};
-      var names = Object.keys(chs).sort(function (a, b) { return chs[b].length - chs[a].length; });
+      /* er-m1655: 0 sawal wala chapter (khaali Mixed) card nahi dikhega */
+      var names = Object.keys(chs).filter(function (c) { return chs[c].length > 0; })
+        .sort(function (a, b) { return chs[b].length - chs[a].length; });
       var total = names.reduce(function (n, c) { return n + chs[c].length; }, 0);
       var h = '<div class="view-in er-pyq-page"><p><button class="btn btn-ghost" type="button" data-pyq-back>← ' +
         (en() ? "Back" : "वापस") + '</button></p>' +

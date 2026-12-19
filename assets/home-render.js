@@ -437,24 +437,25 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           return n;
         }
         function erFmt(n) { return n.toLocaleString("en-IN"); }
+        var erHeroEn = window.erUiLangPref === "en"; /* er-m1655 */
         var erHeroHtml =
           '<section class="er-hero" data-home-extra aria-label="ExamRankers">' +
             '<div class="er-hero-main">' +
-            '<span class="er-free-pill">SSC · रेलवे · डिफेंस — All Tests बिल्कुल फ्री</span>' +
-            '<h1>परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span></h1>' +
-            '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
+            '<span class="er-free-pill">' + (erHeroEn ? "SSC · Railway · Defence — All Tests Completely Free" : "SSC · रेलवे · डिफेंस — All Tests बिल्कुल फ्री") + '</span>' +
+            '<h1>' + (erHeroEn ? 'Exam preparation,<br><span class="er-hero-hl">start with a test.</span>' : 'परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span>') + '</h1>' +
+            '<p><b class="num">' + erFmt(erTotalTests) + (erHeroEn ? ' Tests</b> · <b class="num">' : ' टेस्ट</b> · <b class="num">') + erFmt(erTotalQ) + (erHeroEn ? ' Questions</b> · Real PYQ papers · Detailed solution for every question. No payment after login.</p>' : ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>') +
             '<div class="er-hero-ctas">' +
               '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
-              '<button class="er-cta-secondary" type="button" data-er-allpapers>PYQ Papers देखें</button>' +
+              '<button class="er-cta-secondary" type="button" data-er-allpapers>' + (erHeroEn ? "View PYQ Papers" : "PYQ Papers देखें") + '</button>' +
             '</div>' +
             '<div class="er-hero-search">' + searchIc +
-              '<input id="er-hero-search" type="search" autocomplete="off" placeholder="SSC CGL, RRB NTPC, ALP खोजें…" aria-label="टेस्ट खोजें">' +
+              '<input id="er-hero-search" type="search" autocomplete="off" placeholder="' + (erHeroEn ? "Search SSC CGL, RRB NTPC, ALP…" : "SSC CGL, RRB NTPC, ALP खोजें…") + '" aria-label="' + (erHeroEn ? "Search tests" : "टेस्ट खोजें") + '">' +
             '</div>' +
-            '<div class="er-hero-pop"><span>लोकप्रिय:</span>' +
+            '<div class="er-hero-pop"><span>' + (erHeroEn ? "Popular:" : "लोकप्रिय:") + '</span>' +
               '<button type="button" data-er-pop="SSC CGL">SSC CGL</button>' +
               '<button type="button" data-er-pop="RRB NTPC">RRB NTPC</button>' +
               '<button type="button" data-er-pop="AFCAT">AFCAT</button>' +
-              '<button type="button" data-er-pop="सामान्य विज्ञान">सामान्य विज्ञान</button>' +
+              '<button type="button" data-er-pop="सामान्य विज्ञान">' + (erHeroEn ? "General Science" : "सामान्य विज्ञान") + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="er-hero-art" aria-hidden="true"><div class="er-rank-card">' +
@@ -549,7 +550,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               (erPyqEn ? "View all PYQ papers" : "सभी PYQ पेपर देखें") + ' →</button>' +
           '</div>' +
           '<p class="er-pyq-subj-note">' + (erPyqEn ? "Subject-wise PYQ — choose a subject, then a chapter, then Part 1, Part 2…" : "Subject-wise PYQ — पहले Subject चुनो, फिर Chapter, फिर Part 1, Part 2…") + '</p>' +
-          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "गणित") + '</b><span class="num">11,049</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">20</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "रीज़निंग") + '</b><span class="num">9,140</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "सामान्य जागरूकता") + '</b><span class="num">9,783</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,928</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">13</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "विज्ञान") + '</b><span class="num">3,889</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
+          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "गणित") + '</b><span class="num">11,010</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">19</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "रीज़निंग") + '</b><span class="num">9,109</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "सामान्य जागरूकता") + '</b><span class="num">9,593</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,918</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">12</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "विज्ञान") + '</b><span class="num">4,159</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
         var erPyqSectionHtml =
           '<section class="er-pyq-section" data-home-extra aria-label="PYQ Previous Year Papers">' +
           erPyqHeadInner + '</section>';
