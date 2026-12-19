@@ -863,3 +863,74 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,500);
 })();
+
+/* er-m1920: Practice Mode mein jawab ke baad hal vikalpon ke upar nahi chadhega — sawal, chaaron vikalp (sahi/galat rang ke saath) aur hal ek hi screen par, hal apne hisse mein scroll; hal ek hi bhasha mein (Hindi chuna to sirf Hindi, English chuna to sirf English); Pause/Submit sheet ke button chhote phone par kate nahi, table ke shabd kate nahi; Doubt jaise page par khaali baingani patti nahi; kendra button Hinglish nahi; chhote tap button bade */
+(function(){if(window.__erM1920)return;window.__erM1920=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{
+  if(window.innerWidth>640)return;
+  var shortH=window.innerHeight<=760;
+  /* --- Practice feedback: vikalp poore dikhen, hal neeche apne scroll hisse mein --- */
+  document.querySelectorAll('.player-page .q-area').forEach(function(qa){
+   var fb=qa.querySelector('.feedback.show');
+   if(!fb)return;
+   set(qa,{'display':'flex','flex-direction':'column','min-height':'0','overflow':'hidden'});
+   set(qa.querySelector('.q-head-row'),{'flex':'0 0 auto'});
+   set(qa.querySelector('.er-stem'),{'flex':'0 0 auto','min-height':'0','height':shortH?'72px':'110px','max-height':shortH?'72px':'110px','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
+   set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','height':'auto','min-height':'0','overflow':'visible','display':'flex','flex-direction':'column','gap':'5px','margin':'6px 0'});
+   qa.querySelectorAll('.opt-row').forEach(function(o){set(o,{'flex':'0 0 auto','min-height':shortH?'40px':'46px','padding':'5px 10px'});});
+   qa.querySelectorAll('.opt-text').forEach(function(t){set(t,{'font-size':shortH?'13.5px':'15px','line-height':'1.3'});});
+   set(fb,{'position':'static','flex':'1 1 auto','min-height':'90px','height':'auto','max-height':'none','overflow-y':'auto','-webkit-overflow-scrolling':'touch','margin':'2px 0 0','padding':'10px 12px','box-sizing':'border-box','width':'auto'});
+   var head=fb.querySelector('b');
+   if(head)set(head,{'color':fb.classList.contains('bad')?'#b91c1c':'#15803d','font-size':'16px','line-height':'1.3','display':'block','margin':'0 0 6px'});
+   fb.querySelectorAll('button').forEach(function(b){set(b,{'min-height':'44px','height':'auto','width':'auto','min-width':'96px','padding':'6px 14px','white-space':'nowrap'});});
+  });
+  /* --- Hal ek hi bhasha mein: chuni bhasha ke hisaab se dusra hissa chhupao --- */
+  var sel=document.querySelector('.player-page .view-select, .er-sol-page .view-select');
+  var lang=sel?(sel.value||sel.options[sel.selectedIndex].textContent||''):'';
+  var wantEn=/^en|English/i.test(lang), wantHi=/^hi|हिंदी/i.test(lang);
+  if(wantEn||wantHi){
+   document.querySelectorAll('.sol').forEach(function(sol){
+    var kids=[].slice.call(sol.children), enStart=-1;
+    kids.forEach(function(k,i){if(enStart<0&&k.querySelector&&k.querySelector('.en-chip'))enStart=i;});
+    if(enStart<0)return;
+    kids.forEach(function(k,i){
+     var isEn=i>=enStart;
+     if((wantHi&&isEn)||(wantEn&&!isEn&&i>0))set(k,{'display':'none'});
+     else if(k.style.getPropertyValue('display')==='none')k.style.removeProperty('display');
+    });
+   });
+  }
+  /* --- Pause / Submit / saari modal sheet: button kate nahi, table saaf --- */
+  document.querySelectorAll('.modal-overlay').forEach(function(ov){
+   set(ov,{'padding':'10px 8px calc(10px + env(safe-area-inset-bottom))','box-sizing':'border-box'});
+  });
+  document.querySelectorAll('.modal-card').forEach(function(card){
+   set(card,{'max-height':'calc(100dvh - 20px)','overflow-y':'auto','-webkit-overflow-scrolling':'touch','padding':'14px 12px 12px','box-sizing':'border-box','margin':'auto'});
+   set(card.querySelector('.modal-title'),{'font-size':'19px','line-height':'1.25','margin':'0 0 6px'});
+   all('.modal-actions',{'display':'flex','gap':'8px','margin':'10px 0 0','padding':'6px 0 2px','position':'sticky','bottom':'0','background':'inherit'},card);
+   all('.modal-actions button',{'flex':'1 1 0','min-height':'48px','height':'auto','font-size':'15.5px','padding':'8px 6px','white-space':'normal','line-height':'1.25'},card);
+   all('.tb-table th,.tb-table td',{'padding':'6px 4px','font-size':'12.5px','line-height':'1.3','word-break':'normal','overflow-wrap':'normal'},card);
+   all('.tb-table',{'width':'100%','table-layout':'fixed'},card);
+   all('.tb-table th',{'font-size':'11px','line-height':'1.25'},card);
+   all('.tb-table th:first-child,.tb-table td:first-child',{'width':'30%'},card);
+  });
+  /* --- Khaali band section ki baingani patti (Doubt/Resume jaise page) --- */
+  document.querySelectorAll('.er-study').forEach(function(s){
+   if(s.offsetHeight>0&&s.offsetHeight<=14)set(s,{'border':'none','padding':'0','margin':'0','min-height':'0','box-shadow':'none','background':'transparent'});
+  });
+  /* --- Kendra button Hinglish nahi, har jagah --- */
+  document.querySelectorAll('button').forEach(function(b){
+   if(b.textContent.indexOf('विषय-wise केंद्र देखो')>-1)b.textContent=b.textContent.replace('विषय-wise केंद्र देखो','विषय के अनुसार केंद्र देखो');
+  });
+  /* --- Chhote tap button bade: list ke Sections Info, wapas jaayein, chip --- */
+  all('.sections-info-btn',{'min-height':'44px','height':'auto','padding':'8px 12px','font-size':'13px'});
+  document.querySelectorAll('button').forEach(function(b){
+   var t=b.textContent.trim();
+   if(t==='← वापस जाएँ'||t==='← वापस')set(b,{'min-height':'44px','height':'auto','padding':'8px 14px'});
+  });
+  all('input[type=checkbox]',{'width':'32px','height':'32px','min-width':'32px','flex':'0 0 auto'});
+ }catch(e){}}
+ f();setInterval(f,500);
+})();
