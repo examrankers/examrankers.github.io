@@ -642,3 +642,6 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (id) warmTest(id);
   }, { passive: true });
 })();
+
+/* er-m1730: My Study/Practice page par class, taaki mobile CSS heading/jump chips dikha sake */
+(function(){function f(){try{document.documentElement.classList.toggle('er-m1730-study',/^#(my-study|practice-centre)$/.test(location.hash||''))}catch(e){}}window.addEventListener('hashchange',f);f();setInterval(f,800);})();
