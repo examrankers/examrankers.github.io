@@ -676,3 +676,18 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
  html body .stat-row2{min-width:0!important;box-sizing:border-box!important}
  html body .player-page .q-area .er-sec-banner{padding:3px 10px!important;margin:4px 0 2px!important;font-size:12.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 }
+
+/* er-m2000: Tools sheet sthir grid, declare patti saaf, Result action grid, PYQ Part poora meta */
+@media (max-width:640px){
+ html body .q-tools.tools-open{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+ html body .q-tools.tools-open .tool-btn,html body .q-tools.tools-open .tool-text-btn{min-width:0!important;white-space:normal!important;min-height:48px!important;height:auto!important;overflow:hidden!important}
+ html body .er-instr-declare{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:stretch!important;gap:8px!important;box-sizing:border-box!important}
+ html body .er-instr-declare .declare-box{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;width:auto!important}
+ html body .er-instr-declare button{width:100%!important;min-width:0!important;min-height:56px!important;white-space:normal!important;line-height:1.25!important;box-sizing:border-box!important}
+ html body .player-footer.er-m2000-solfoot{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ html body .player-footer.er-m2000-solfoot button{min-width:0!important;width:auto!important;white-space:nowrap!important;overflow:hidden!important}
+ html body .er-parts-more{min-height:52px!important;height:auto!important}
+ html body .sec-prog-row{min-width:0!important;overflow:hidden!important}
+ html body .sec-prog-row *{overflow-wrap:break-word!important;white-space:normal!important;min-width:0!important}
+ html body .pal-close{min-height:44px!important}
+}

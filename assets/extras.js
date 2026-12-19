@@ -687,8 +687,8 @@ function f(){try{fixText();
     set(sels.children[0],{'width':'84px','min-width':'84px','flex':'0 0 84px','height':'40px','min-height':'40px','font-size':'13px','padding':'0 4px'});
     set(sels.children[1],{'width':'52px','min-width':'52px','flex':'0 0 52px','height':'40px','min-height':'40px','font-size':'13px','padding':'0 4px','display':window.innerWidth<390?'none':'block'});
   }
-  set(tools,{'flex':'1 1 100%','display':'flex','gap':'6px','width':'100%'});
-  if(tools)tools.querySelectorAll('.tool-btn').forEach(function(b){set(b,{'flex':'1 1 0','min-width':'0','height':shortH?'38px':'44px','min-height':shortH?'38px':'44px','white-space':'nowrap'})});
+  if(tools&&!tools.classList.contains('tools-open')){set(tools,{'flex':'1 1 100%','display':'flex','gap':'6px','width':'100%','position':'static'});
+   tools.querySelectorAll('.tool-btn').forEach(function(b){set(b,{'flex':'1 1 0','min-width':'0','height':shortH?'38px':'44px','min-height':shortH?'38px':'44px','white-space':'nowrap','grid-column':'auto'})});}
   set(pp.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':shortH?'96px':'120px','max-height':shortH?'150px':'38dvh','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
   set(pp.querySelector('.q-text'),{'font-size':shortH?'16px':'17px','line-height':'1.45'});
   set(pp.querySelector('.opt-rows'),{'flex':'0 1 auto','min-height':'0','overflow-y':'auto','display':'flex','flex-direction':'column','gap':shortH?'6px':'8px','height':'auto'});
@@ -744,7 +744,7 @@ f();setInterval(f,500);})();
   all('.er-instr-fold-head',{'min-height':'44px','display':'flex','align-items':'center','font-size':'14.5px','margin':'0'},page);
   set(page.querySelector('.er-instr-declare'),{'left':'8px','right':'8px','padding':'8px','border-radius':'16px','gap':'8px'});
   set(page.querySelector('.declare-box'),{'min-height':'52px','font-size':'14px','line-height':'1.3','gap':'8px','padding':'6px 8px'});
-  set(page.querySelector('.declare-box input[type=checkbox]'),{'width':'32px','height':'32px','flex':'0 0 32px','accent-color':'#4f46e5'});
+  set(page.querySelector('.declare-box input[type=checkbox]'),{'width':'36px','height':'36px','flex':'0 0 36px','accent-color':'#4f46e5'});
   all('.brand-mark img',{'width':'22px','height':'22px'});
   all('.brand-text b,.brand-text em',{'font-size':'13px'});
   all('.ready-row button,.ready-row .btn',{'min-height':'52px','font-size':'15px','padding':'8px 10px'},page);
@@ -1001,9 +1001,96 @@ f();setInterval(f,500);})();
   /* --- Solutions/Test neeche ke button: label kata nahi --- */
   document.querySelectorAll('.player-footer button').forEach(function(b){
    var t=b.textContent.trim();
-   if(/Questions|Paper|Summary/.test(t))set(b,{'font-size':'13.5px','padding':'8px 2px','white-space':'nowrap','min-width':'0'});
+   if(/Questions|Paper|Summary/.test(t)&&!b.closest('.er-m2000-solfoot'))set(b,{'font-size':'13.5px','padding':'8px 2px','white-space':'nowrap','min-width':'0'});
    if(t==='☰')set(b,{'flex':'0 0 54px','width':'54px','min-width':'54px'});
   });
+ }catch(e){}}
+ f();setInterval(f,500);
+})();
+
+/* er-m2000: Tools sheet ki ladai band (do interval ek dusre ka style kuchal rahe the, sheet har aadhe second tootti-banti thi) + Instructions declare patti saaf (label khada kata tha, button kinare se bahar) + Result ke saare 6 action button ek saath dikhen (3 screen ke bahar chhupe the) + Solutions footer icon overlap band + PYQ Part card par poora "25 sawal - 25 minute" + palette section naam kata nahi + search mein dohra saaf-karo band */
+(function(){if(window.__erM2000)return;window.__erM2000=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{
+  if(window.innerWidth>640)return;
+  /* --- Tools sheet: khuli ho to hamesha saaf grid, koi kuchalna nahi --- */
+  var tools=document.querySelector('.q-tools.tools-open');
+  if(tools){
+   var qa=tools.closest('.q-area')||tools.parentElement;
+   set(qa,{'position':'relative'});
+   var row=tools.closest('.q-head-row');
+   var top=row?row.offsetTop:120;
+   var bg='#101c4d';try{var c=getComputedStyle(qa).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')bg=c;}catch(e2){}
+   set(tools,{'display':'grid','grid-template-columns':'repeat(4,minmax(0,1fr))','gap':'8px','position':'absolute','left':'8px','right':'8px','top':top+'px','z-index':'70','background':bg,'border':'1.5px solid rgba(255,255,255,.28)','border-radius':'16px','padding':'10px','box-shadow':'0 18px 44px rgba(0,0,0,.5)','max-height':'62dvh','overflow-y':'auto','width':'auto','flex':'none','box-sizing':'border-box'});
+   tools.querySelectorAll('.tool-btn,.tool-text-btn').forEach(function(b,i){
+    set(b,{'min-width':'0','width':'auto','justify-self':'stretch','flex':'none','white-space':'normal','min-height':'48px','height':'auto','font-size':i<4?'12.5px':'13.5px','line-height':'1.25','padding':i<4?'6px 2px':'6px 8px','text-align':'center','justify-content':'center','overflow':'hidden','grid-column':i<4?'span 1':(b===tools.lastElementChild?'span 4':'span 2')});
+   });
+  }
+  /* --- Instructions declare patti: checkbox+label baayein, Begin button daayein, kuch kata nahi --- */
+  document.querySelectorAll('.er-instr-declare').forEach(function(p){
+   set(p,{'display':'grid','grid-template-columns':'minmax(0,1fr) minmax(0,1.15fr)','align-items':'stretch','gap':'8px','box-sizing':'border-box','width':'auto','height':'auto','min-height':'0','align-content':'center','grid-template-rows':'1fr'});
+   var lab=p.querySelector('.declare-box');
+   var btn0=p.querySelector('button');
+   if(lab&&lab.parentElement&&lab.parentElement!==p)set(lab.parentElement,{'order':'1','min-width':'0','display':'flex'});
+   if(btn0&&btn0.parentElement&&btn0.parentElement!==p)set(btn0.parentElement,{'order':'2','min-width':'0','display':'flex'});
+   set(lab,{'order':'1','grid-column':'1','grid-row':'1','display':'flex','align-items':'center','gap':'8px','width':'auto','min-width':'0','height':'auto','box-sizing':'border-box'});
+   if(lab)all('*',{'min-width':'0'},lab);
+   var lr=p.querySelector('.declare-lang-row');if(lr&&!lr.textContent.trim())set(lr,{'display':'none'});
+   var rr=p.querySelector('.ready-row');set(rr,{'grid-column':'2','grid-row':'1','min-width':'0','display':'flex','align-items':'stretch'});
+   var btn=p.querySelector('button');
+   set(btn,{'order':'2','grid-column':'2','grid-row':'1','width':'100%','min-width':'0','height':'auto','min-height':'56px','white-space':'normal','line-height':'1.25','font-size':'15px','padding':'8px 6px','box-sizing':'border-box'});
+  });
+  /* --- Result action patti: saare button 3+3 grid mein, screen ke bahar koi nahi --- */
+  document.querySelectorAll('button').forEach(function(b){
+   if(b.textContent.trim()==='Analysis'&&b.parentElement){
+    var bar=b.parentElement;
+    var btns=[].slice.call(bar.querySelectorAll(':scope > button'));
+    if(btns.length>=4){
+     set(bar,{'display':'grid','grid-template-columns':'repeat(3,minmax(0,1fr))','gap':'6px','overflow':'visible','width':'auto','box-sizing':'border-box','padding':'6px'});
+     btns.forEach(function(x){set(x,{'min-width':'0','width':'auto','min-height':'48px','height':'auto','font-size':'12.5px','line-height':'1.25','padding':'6px 4px','white-space':'normal','box-sizing':'border-box'});});
+    }
+   }
+  });
+  /* --- Solutions footer: chaaron button barabar, icon label par nahi chadhe --- */
+  document.querySelectorAll('.player-footer').forEach(function(ft){
+   var btns=[].slice.call(ft.querySelectorAll('button'));
+   var isSol=btns.some(function(b){return /Summary/.test(b.textContent);});
+   btns=btns.filter(function(b){return b.offsetWidth>0;});
+   if(isSol&&btns.length>=4){
+    ft.classList.add('er-m2000-solfoot');
+    set(ft,{'width':'100%','flex':'0 0 auto','align-self':'stretch','display':'grid','grid-template-columns':'repeat('+btns.length+',minmax(0,1fr))','gap':'5px','padding':'6px 8px','box-sizing':'border-box'});
+    btns.forEach(function(b){set(b,{'min-width':'0','width':'auto','flex':'none','display':'flex','align-items':'center','justify-content':'center','gap':'4px','font-size':btns.length>4?'11px':'13px','letter-spacing':'-.02em','padding':'8px 1px','white-space':'nowrap','overflow':'hidden','box-sizing':'border-box'});});
+    all('.er-sol-pal-btn *',{'position':'static','margin':'0','flex':'0 0 auto'},ft);
+    btns.forEach(function(b){all('*',{'font-size':'inherit','letter-spacing':'-.02em'},b);});
+    ft.querySelectorAll('.er-sol-pal-btn span').forEach(function(sp){if(sp.textContent.trim()==='☰')set(sp,{'display':'none'});});
+   }
+  });
+  /* --- PYQ Part card: poora meta dikhe, kata "..." nahi; aur-Part button bada --- */
+  document.querySelectorAll('button,a,div').forEach(function(e){
+   var t=(e.textContent||'').trim();
+   if(/^Part \d+\s/.test(t)&&t.length<60&&e.children.length<=3){
+    set(e,{'height':'auto','min-height':'64px','white-space':'normal','overflow':'visible','box-sizing':'border-box'});
+    all('*',{'white-space':'normal','overflow':'visible','text-overflow':'clip','min-width':'0','line-height':'1.35'},e);
+   }
+  });
+  all('.er-parts-more',{'min-height':'52px','height':'auto','font-size':'15px'});
+  /* --- Palette section card: lamba naam (Quantitative Aptitude) kata nahi --- */
+  document.querySelectorAll('.sec-prog-row').forEach(function(c){
+   set(c,{'min-width':'0','overflow':'hidden','box-sizing':'border-box','padding':'6px 5px'});
+   all('*',{'overflow-wrap':'break-word','word-break':'break-word','white-space':'normal','min-width':'0','line-height':'1.3'},c);
+  });
+  all('.pal-close',{'min-height':'44px','height':'44px'});
+  /* --- Search: dohra saaf-karo (akela x + saaf karo x) ek hi rakho --- */
+  var hs=document.querySelector('.header-search');
+  if(hs){
+   var clearBtns=[].slice.call(hs.querySelectorAll('button'));
+   var hasLabel=clearBtns.some(function(b){return /साफ़ करें|Clear/.test(b.textContent);});
+   if(hasLabel)clearBtns.forEach(function(b){if(b.textContent.trim()==='✕'||b.textContent.trim()==='×')set(b,{'display':'none'});});
+  }
+  all('.brand-text',{'font-size':'12.5px','letter-spacing':'-.04em'});
+  /* --- Header bhasha button: Hindi wala 34px bahut chhota tha --- */
+  all('.er-ui-lang button',{'min-width':'40px','min-height':'44px','padding':'0 7px','box-sizing':'border-box'});
  }catch(e){}}
  f();setInterval(f,500);
 })();
