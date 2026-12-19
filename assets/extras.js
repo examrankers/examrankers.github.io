@@ -1191,3 +1191,56 @@ f();setInterval(f,500);})();
  }catch(e){}}
  f();setInterval(f,400);
 })();
+
+/* er-m2200: Question Paper tab -> paper tak scroll (pehle screen upar hi rehti thi); Instructions tab -> upar wapas */
+(function(){if(window.__erM2200)return;window.__erM2200=1;
+ document.addEventListener('click',function(ev){
+  try{
+   if(window.innerWidth>640)return;
+   var t=ev.target&&ev.target.closest?ev.target.closest('.instr-tab,#btn-qpaper'):null;
+   if(!t)return;
+   var txt=(t.textContent||'').trim();
+   if(/Question Paper|^Paper$/.test(txt)){
+    var tries=0;
+    var iv=setInterval(function(){
+     tries++;
+     var head=null;
+     document.querySelectorAll('h2').forEach(function(h){if(h.textContent.trim()==='Question Paper')head=h;});
+     var item=document.querySelector('.qpaper-item');
+     var el=head||item;
+     if(el&&el.getBoundingClientRect().height>0){
+      clearInterval(iv);
+      var y=el.getBoundingClientRect().top+window.scrollY-64;
+      window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+     }else if(tries>25){clearInterval(iv);}
+    },120);
+   }else if(txt==='Instructions'){
+    setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'});},150);
+   }
+  }catch(e){}
+ },true);
+ /* Practice: jawab ke baad hal poora khula, q-area scroll ho (chhota kata box nahi) */
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   var fb=document.querySelector('.player-page .q-area .feedback.show');
+   if(fb){
+    var qa=fb.closest('.q-area');
+    if(qa){qa.style.setProperty('overflow-y','auto','important');
+     [].slice.call(qa.children).forEach(function(c){c.style.setProperty('flex-shrink','0','important');});}
+    fb.style.setProperty('overflow','visible','important');
+    fb.style.setProperty('max-height','none','important');
+    fb.style.setProperty('height','auto','important');
+    fb.style.setProperty('flex','0 0 auto','important');
+   }
+   var tools=document.querySelectorAll('.q-tools.tools-open .tool-btn');
+   for(var i=0;i<Math.min(4,tools.length);i++){
+    tools[i].style.setProperty('font-size','11px','important');
+    tools[i].style.setProperty('padding','6px 0','important');
+    tools[i].style.setProperty('letter-spacing','0','important');
+    tools[i].style.setProperty('overflow','visible','important');
+   }
+  }catch(e){}
+ }
+ fix();setInterval(fix,400);
+})();
