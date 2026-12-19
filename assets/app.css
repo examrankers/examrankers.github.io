@@ -711,3 +711,18 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .topbar-brand .brand-text{font-size:14.5px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
  html body .lang-wrap button{padding-left:8px!important;padding-right:8px!important}
 }
+
+/* er-m2240: Hal (Solutions) screen par hal ka text chaaron vikalpon ke upar chadha tha (vikalp hisse ki unchaai 0 naapi gayi, hal 537px se shuru hokar vikalp D ko dhakta tha) — ab kram pakka: sawal, chaaron vikalp poore, phir alag card mein hal, poora hissa ek saath scroll. Test aur Hal mein bhasha chunav bada safed dabba nahi, chhota Hindi/English pill switch. Hal mein Save/Report ki moti patti patli, sawal ko jagah mili. */
+@media (max-width:640px){
+ html body .player-page .q-area:has(.sol-body){overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;scroll-padding-bottom:16px!important}
+ html body .player-page .q-area:has(.sol-body) .opt-rows{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:8px!important;margin:10px 0 0!important;position:relative!important;z-index:2!important}
+ html body .player-page .q-area:has(.sol-body) .opt-row{flex:0 0 auto!important;position:relative!important;z-index:2!important}
+ html body .player-page .q-area .sol-body{flex:0 0 auto!important;clear:both!important;position:relative!important;z-index:1!important;margin:14px 0 10px!important;background:rgba(255,255,255,.07)!important;border:1.5px solid rgba(255,255,255,.22)!important;border-radius:16px!important;padding:14px 14px 10px!important;box-shadow:0 6px 18px rgba(23,32,58,.12)!important;box-sizing:border-box!important}
+ html body .er-sol-head{flex:0 0 auto!important;margin:16px 2px 0!important;font-size:17px!important;font-weight:800!important;color:#ffffff!important;letter-spacing:.2px!important}
+ html body .player-page .view-select{width:auto!important;min-width:98px!important;max-width:112px!important;height:44px!important;min-height:44px!important;border-radius:999px!important;font-size:14px!important;font-weight:700!important;padding:0 24px 0 12px!important;background:#ffffff!important;color:#17203a!important;border:1.5px solid #c7d2f2!important;box-sizing:border-box!important}
+ html body .player-page .q-area{justify-content:flex-start!important}
+ html body .player-page .q-area .er-stem{flex:0 0 auto!important}
+ html body .player-page .q-area .opt-rows{margin-top:8px!important}
+ html body .player-page .q-area:has(.sol-body) .q-tools{min-height:44px!important;height:auto!important;margin:2px 0 4px!important}
+ html body .player-page .q-area:has(.sol-body) .q-tools .tool-btn,html body .player-page .q-area:has(.sol-body) .q-tools button{height:44px!important;min-height:44px!important;font-size:14.5px!important}
+}

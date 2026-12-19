@@ -1310,3 +1310,42 @@ f();setInterval(f,500);})();
  }
  fix();setInterval(fix,400);
 })();
+
+/* er-m2240: Hal kram pakka (vikalp poore, phir hal card) + bhasha pill switch */
+(function(){
+ function fix(){
+  try{
+   document.querySelectorAll('.player-page .view-select').forEach(function(s){
+    s.style.setProperty('width','auto','important');s.style.setProperty('min-width','98px','important');
+    s.style.setProperty('max-width','112px','important');s.style.setProperty('height','44px','important');
+    s.style.setProperty('border-radius','999px','important');s.style.setProperty('font-size','14px','important');
+    s.style.setProperty('font-weight','700','important');s.style.setProperty('padding','0 24px 0 12px','important');
+   });
+   var sol=document.querySelector('.player-page .q-area .sol-body');
+   if(!sol)return;
+   var rows=sol.parentElement.querySelector('.opt-rows');
+   if(rows){
+    rows.style.setProperty('flex','0 0 auto','important');rows.style.setProperty('height','auto','important');
+    rows.style.setProperty('max-height','none','important');rows.style.setProperty('overflow','visible','important');
+    rows.style.setProperty('display','flex','important');rows.style.setProperty('flex-direction','column','important');
+    rows.style.setProperty('gap','8px','important');rows.style.setProperty('position','relative','important');
+    rows.style.setProperty('z-index','2','important');
+   }
+   sol.style.setProperty('flex','0 0 auto','important');sol.style.setProperty('clear','both','important');
+   sol.style.setProperty('margin-top','14px','important');sol.style.setProperty('position','relative','important');
+   document.querySelectorAll('.player-page button').forEach(function(btn){
+    var t=btn.textContent.trim();
+    if(t==='Save'||t==='Report'){btn.style.setProperty('height','44px','important');btn.style.setProperty('min-height','44px','important');btn.style.setProperty('font-size','14.5px','important');}
+   });
+   var sel=document.querySelector('.player-page .view-select');
+   var label=(sel&&sel.value==='en')?'Solution':'हल';
+   var head=sol.parentElement.querySelector('.er-sol-head');
+   if(!head){
+    head=document.createElement('div');head.className='er-sol-head';
+    sol.parentElement.insertBefore(head,sol);
+   }
+   if(head.textContent!==label)head.textContent=label;
+  }catch(e){}
+ }
+ fix();setInterval(fix,400);
+})();
