@@ -1432,3 +1432,70 @@ f();setInterval(f,500);})();
  }
  fix();setInterval(fix,200);
 })();
+
+/* er-m2340: test list pehla test upar, tab/filter poore dikhen, instructions jaankari poori */
+(function(){
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   set(document.querySelector('.crumb'),{'margin':'2px 0 6px','padding':'0 2px'});
+   set(document.querySelector('.series-head'),{'padding':'10px 12px','margin':'0 0 8px'});
+   set(document.querySelector('.series-head-main h1'),{'font-size':'18px','line-height':'1.25','margin':'0 0 7px','white-space':'normal','overflow':'visible','text-overflow':'clip'});
+   var stats=document.querySelector('.series-stats');
+   if(stats){
+    set(stats,{'display':'flex','flex-wrap':'wrap','gap':'6px','align-items':'center','overflow':'visible','white-space':'normal'});
+    [].forEach.call(stats.children,function(c){
+     var t=c.textContent.trim();
+     if(/^Last updated/i.test(t)){set(c,{'display':'none'});return;}
+     var isBtn=c.tagName==='BUTTON';
+     set(c,{'min-height':isBtn?'36px':'27px','height':'auto','padding':isBtn?'6px 7px':'3px 7px','font-size':'11.5px','line-height':'1.3','display':'inline-flex','align-items':'center','gap':'4px','box-sizing':'border-box','white-space':'nowrap'});
+     if(/Chapter-wise/.test(t)){set(c,{'order':'5'});if(!c.dataset.er2340){c.dataset.er2340='1';c.innerHTML=c.innerHTML.replace('Chapter-wise Tests','Chapter-wise');}}
+     else if(/Sections Info/.test(t))set(c,{'order':'6'});
+     else if(c.classList.contains('series-lang'))set(c,{'order':'1'});
+     else if(/Total Tests/.test(t))set(c,{'order':'2'});
+     else if(c.classList.contains('free-pill'))set(c,{'order':'3'});
+     else if(c.classList.contains('series-progress'))set(c,{'order':'4'});
+    });
+   }
+   ['.series-tabs','.series-filter'].forEach(function(sel){
+    var bar=document.querySelector(sel); if(!bar)return;
+    set(bar,{'display':'flex','flex-wrap':'nowrap','overflow':'visible','overflow-x':'visible','gap':'6px','padding':'0 0 7px','box-sizing':'border-box'});
+    [].forEach.call(bar.children,function(c){
+     set(c,{'flex':'1 1 0','min-width':'0','height':'44px','min-height':'44px','font-size':'12px','line-height':'1.18','padding':'3px 2px','white-space':'normal','text-align':'center','border-radius':'12px','box-sizing':'border-box'});
+    });
+   });
+   /* offline box pehle test se pehle nahi, list ke neeche */
+   var fold=document.querySelector('.er-series-fold');
+   var list=document.querySelector('.test-list');
+   if(fold&&list&&fold.parentElement===list.parentElement){
+    set(list.parentElement,{'display':'flex','flex-direction':'column'});
+    set(fold,{'order':'99','margin':'10px 0 0'});
+   }
+   set(document.querySelector('.series-tab-note'),{'font-size':'12.5px','line-height':'1.42','margin':'0 0 7px'});
+   set(document.querySelector('.year-divider'),{'margin':'2px 0 7px'});
+   document.querySelectorAll('.test-row').forEach(function(row){
+    set(row,{'padding':'8px 12px','margin':'0 0 8px','box-sizing':'border-box'});
+    set(row.querySelector('h3'),{'font-size':'15px','line-height':'1.3','margin':'0 0 5px'});
+    var meta=row.querySelector('.test-meta');
+    if(meta){
+     set(meta,{'font-size':'12.5px','line-height':'1.4','white-space':'nowrap','overflow':'hidden','margin':'0'});
+     [].forEach.call(meta.children,function(s){
+      if(/\d{4}.*(Shift|AM|PM)/.test(s.textContent))set(s,{'display':'none'});
+      if(/Questions/.test(s.textContent)&&!s.dataset.er2340){s.dataset.er2340='1';s.innerHTML=s.innerHTML.replace('Questions','Q');}
+      if(s.classList.contains('neg')&&!s.dataset.er2340){s.dataset.er2340='1';s.textContent=s.textContent.replace(/\s*नेगेटिव/,'');}
+     });
+    }
+    set(row.querySelector('.start-now'),{'min-height':'44px','height':'44px','font-size':'14.5px'});
+    set(row.querySelector('.er-off-dl'),{'min-height':'38px','height':'38px'});
+    set(row.querySelector('.er-fav-btn'),{'min-height':'38px','height':'38px'});
+   });
+   ['.instr-sub','.instr-sec-line'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(e){
+     set(e,{'white-space':'normal','overflow':'visible','text-overflow':'clip','height':'auto','max-height':'none','line-height':'1.45'});
+    });
+   });
+  }catch(e){}
+ }
+ fix();setInterval(fix,200);
+})();
