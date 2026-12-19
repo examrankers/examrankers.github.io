@@ -628,3 +628,9 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
  .er-cat-pill{flex:0 0 auto;min-height:44px}
  input[type="search"]{padding-left:46px!important}
 }
+/* 2117 attempt fix: Clear button bada tap target */
+@media(max-width:760px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .player-footer .foot-clear{flex:1.1 1 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .player-footer .foot-marknext{flex:1.25 1 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .player-footer .foot-next{flex:1.25 1 0!important}
+}
