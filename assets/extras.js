@@ -1159,3 +1159,35 @@ f();setInterval(f,500);})();
 })();
 
 /* er-m2130 */(function(){try{document.documentElement.classList.add('er-m2130')}catch(e){}})();
+
+/* er-m2140: hal mein vikalp dikhen + vikalp akshar x ke neeche nahi + neeche patti label kate nahi + result/instructions ki chipki patti ke neeche content na chhupe */
+(function(){if(window.__erM2140)return;window.__erM2140=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function f(){try{
+  if(window.innerWidth>640)return;
+  /* Solutions: vikalp wala hissa poora khula, hal uske baad */
+  document.querySelectorAll('.er-sol-page .opt-rows').forEach(function(r){
+   set(r,{'height':'auto','max-height':'none','overflow':'visible','display':'flex','flex-direction':'column','gap':'8px','margin':'10px 0 4px','flex':'0 0 auto'});
+  });
+  /* Har vikalp: daayein x/tick ke liye jagah, akshar uske neeche nahi */
+  document.querySelectorAll('.opt-row').forEach(function(o){
+   set(o,{'padding-right':'54px','box-sizing':'border-box'});
+  });
+  document.querySelectorAll('.er-sol-page .opt-row').forEach(function(o){set(o,{'padding-right':'14px'});});
+  /* Test/hal ke neeche ki patti: chaaron button barabar, label poora */
+  document.querySelectorAll('.player-page button').forEach(function(b){
+   var t=(b.textContent||'').trim();
+   if(/^(Next|☰ Questions|Paper|Summary|Previous|Mark & Next|Clear|Save & Next)$/.test(t)){
+    set(b,{'font-size':(t.indexOf('Questions')>=0?'11.5px':'12.5px'),'letter-spacing':'0','padding-left':'4px','padding-right':'4px','white-space':'nowrap','overflow':'visible','text-overflow':'clip','min-width':'0'});
+   }
+  });
+  /* Bhasha switch: ungli ke liye poori unchaai */
+  document.querySelectorAll('.player-page select').forEach(function(s){
+   set(s,{'min-height':'44px','height':'44px'});
+  });
+  /* Result / Instructions: chipki neeche patti ke peeche aakhri content na chhupe */
+  var thanks=document.querySelector('.thanks-card');
+  if(thanks&&thanks.parentElement)set(thanks.parentElement,{'padding-bottom':'210px'});
+ }catch(e){}}
+ f();setInterval(f,400);
+})();

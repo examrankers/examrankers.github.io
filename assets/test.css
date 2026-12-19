@@ -746,3 +746,17 @@ html body .player-page .opt-row.eliminated .opt-text,html body .opt-row.eliminat
 html body .elim-btn{color:#64748b!important;background:#f1f5f9!important;border:1px solid #cbd5e1!important;border-radius:999px!important;min-width:36px!important;min-height:36px!important;font-weight:800!important}
 html body .player-page .opt-row{min-width:0!important}html body .player-page .opt-row .opt-text{min-width:0!important;overflow-wrap:break-word!important}
 @media (max-width:480px){html body .player-page .opt-row .opt-text{font-size:16.5px!important;line-height:1.35!important}}
+
+/* er-m2140: Hal (Solutions) mein chaaron vikalp saaf dikhen — pehle vikalp wala hissa sikuda hua tha aur hal ki parat use dhak deti thi, isliye sahi/galat vikalp dikhta hi nahi tha. Ab sawal ke turant neeche chaaron vikalp safed card par, sahi hara tick ke saath, galat laal cross ke saath, phir hal. Vikalp ka akshar kata (x) button ke neeche nahi jaata. Neeche ki patti ke label kate nahi. */
+html body .opt-row{background:linear-gradient(180deg,#ffffff,#f4f6ff)!important;border:2px solid #d7def5!important;border-radius:16px!important}
+html body .opt-row.sel,html body .opt-row.selected,html body .opt-row.active{background:linear-gradient(180deg,#ede9fe,#ddd6fe)!important;border-color:#7c3aed!important}
+html body .opt-row.right{background:linear-gradient(180deg,#dcfce7,#bbf7d0)!important;border-color:#16a34a!important}
+html body .opt-row.wrong{background:linear-gradient(180deg,#fee2e2,#fecaca)!important;border-color:#dc2626!important}
+html body .er-sol-page .opt-rows{height:auto!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:8px!important;margin:10px 0 4px!important;flex:0 0 auto!important}
+html body .er-sol-page .opt-row{flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;text-align:left!important}
+html body .opt-row.right::after{content:"\2713";margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:999px;background:#16a34a;color:#fff;font-weight:900;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+html body .opt-row.wrong::after{content:"\2715";margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:999px;background:#dc2626;color:#fff;font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
+@media (max-width:640px){
+ html body .player-page .player-foot button,html body .er-sol-page button{overflow:visible!important}
+}
