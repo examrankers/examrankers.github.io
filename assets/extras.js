@@ -689,11 +689,11 @@ function f(){try{fixText();
   }
   if(tools&&!tools.classList.contains('tools-open')){set(tools,{'flex':'1 1 100%','display':'flex','gap':'6px','width':'100%','position':'static'});
    tools.querySelectorAll('.tool-btn').forEach(function(b){set(b,{'flex':'1 1 0','min-width':'0','height':shortH?'38px':'44px','min-height':shortH?'38px':'44px','white-space':'nowrap','grid-column':'auto'})});}
-  set(pp.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':shortH?'96px':'120px','max-height':shortH?'150px':'38dvh','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
+  set(pp.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':'0','height':'auto','max-height':'34dvh','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
   set(pp.querySelector('.q-text'),{'font-size':shortH?'16px':'17px','line-height':'1.45'});
-  set(pp.querySelector('.opt-rows'),{'flex':'0 0 auto','min-height':'0','overflow-y':'visible','display':'flex','flex-direction':'column','gap':shortH?'6px':'8px','height':'auto'});
-  pp.querySelectorAll('.opt-wrap').forEach(function(w2){set(w2,{'margin':'0','flex':'0 0 auto'})});
-  pp.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':shortH?'44px':'54px','padding':shortH?'6px 10px':'9px 12px','font-size':shortH?'14px':'15.5px','line-height':'1.3','flex':'0 0 auto'})});
+  set(pp.querySelector('.opt-rows'),{'flex':'1 1 auto','min-height':'0','overflow-y':'visible','display':'flex','flex-direction':'column','gap':shortH?'6px':'8px','height':'auto'});
+  pp.querySelectorAll('.opt-wrap').forEach(function(w2){set(w2,{'margin':'0','flex':'1 1 0','min-height':'60px','display':'flex','height':'auto'})});
+  pp.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':'60px','padding':'12px 14px','font-size':shortH?'14px':'15.5px','line-height':'1.3','flex':'0 0 auto'})});
   pp.querySelectorAll('.opt-text').forEach(function(t){set(t,{'font-size':shortH?'14.5px':'16.5px','line-height':'1.3'})});
   if(shortH)pp.querySelectorAll('.player-footer .foot-btn').forEach(function(b){set(b,{'height':'48px','min-height':'48px'})});
   set(pp.querySelector('.player-footer'),{'flex':'0 0 auto'});
@@ -877,8 +877,8 @@ f();setInterval(f,500);})();
    if(!fb)return;
    set(qa,{'display':'flex','flex-direction':'column','min-height':'0','overflow':'hidden'});
    set(qa.querySelector('.q-head-row'),{'flex':'0 0 auto'});
-   set(qa.querySelector('.er-stem'),{'flex':'0 0 auto','min-height':'0','height':shortH?'72px':'110px','max-height':shortH?'72px':'110px','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
-   set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','height':'auto','min-height':'0','overflow':'visible','display':'flex','flex-direction':'column','gap':'5px','margin':'6px 0'});
+   set(qa.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':'0','height':'auto','max-height':'34dvh','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
+   set(qa.querySelector('.opt-rows'),{'flex':'1 1 auto','height':'auto','min-height':'0','overflow':'visible','display':'flex','flex-direction':'column','gap':'10px','margin':'6px 0'});
    qa.querySelectorAll('.opt-row').forEach(function(o){set(o,{'flex':'0 0 auto','min-height':shortH?'40px':'46px','padding':'5px 10px'});});
    qa.querySelectorAll('.opt-text').forEach(function(t){set(t,{'font-size':shortH?'13.5px':'15px','line-height':'1.3'});});
    set(fb,{'position':'static','flex':'1 1 auto','min-height':'90px','height':'auto','max-height':'none','overflow-y':'auto','-webkit-overflow-scrolling':'touch','margin':'2px 0 0','padding':'10px 12px','box-sizing':'border-box','width':'auto'});
@@ -980,8 +980,8 @@ f();setInterval(f,500);})();
    if(banner&&banner.offsetHeight>0){
     set(banner,{'min-height':'0','height':'auto','padding':'3px 10px','margin':'4px 0 2px','font-size':'12.5px','line-height':'1.3','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'});
     set(qa.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':'0','overflow-y':'auto','-webkit-overflow-scrolling':'touch','margin-top':'4px'});
-    set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','gap':'5px','margin':'6px 0 4px'});
-    qa.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':shortH?'44px':'52px','padding':'6px 10px'});});
+    set(qa.querySelector('.opt-rows'),{'flex':'1 1 auto','gap':'10px','margin':'12px 0 0'});
+    qa.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':'60px','padding':'12px 14px'});});
     qa.querySelectorAll('.opt-text').forEach(function(t){set(t,{'font-size':'15px','line-height':'1.3'});});
    }
    /* --- Exam Hall: khaali tools patti ki jagah band --- */
@@ -1254,7 +1254,7 @@ f();setInterval(f,500);})();
    if(bt0){bt0.style.setProperty('font-size','14px','important');bt0.style.setProperty('letter-spacing','-.3px','important');bt0.style.setProperty('white-space','nowrap','important');}
    document.querySelectorAll('.player-page .er-stem,.player-page .opt-rows').forEach(function(el){el.style.setProperty('scrollbar-width','none','important');});
    document.querySelectorAll('.player-page .er-stem').forEach(function(el){el.style.setProperty('flex','0 1 auto','important');el.style.setProperty('min-height','0','important');el.style.setProperty('overflow-y','auto','important');});
-   document.querySelectorAll('.player-page .opt-rows').forEach(function(el){el.style.setProperty('flex','0 0 auto','important');el.style.setProperty('min-height','0','important');});
+   document.querySelectorAll('.player-page .opt-rows').forEach(function(el){el.style.setProperty('flex',document.querySelector('.player-page .sol-body')?'0 0 auto':'1 1 auto','important');el.style.setProperty('min-height','0','important');});
    document.querySelectorAll('.player-page .opt-rows').forEach(function(el){el.style.setProperty('gap','6px','important');});
    document.querySelectorAll('.player-page .opt-row').forEach(function(el){el.style.setProperty('min-height','54px','important');el.style.setProperty('padding-top','7px','important');el.style.setProperty('padding-bottom','7px','important');el.style.setProperty('margin-top','0','important');el.style.setProperty('margin-bottom','0','important');el.style.setProperty('padding-right','54px','important');});
    var more=document.querySelector('.er-result-more');
@@ -1498,4 +1498,41 @@ f();setInterval(f,500);})();
   }catch(e){}
  }
  fix();setInterval(fix,200);
+})();
+
+/* er-m2355: exam chip poore + series card bade + test gap pakka (purane fix ke takraav ka ilaaj) */
+(function(){
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   var pills=document.querySelector('.er-cat-pills');
+   if(pills&&pills.offsetParent){
+    set(pills,{'display':'grid','grid-template-columns':'repeat(4,1fr)','gap':'6px','overflow':'visible','padding':'2px 0 8px','box-sizing':'border-box'});
+    pills.querySelectorAll('.er-cat-pill').forEach(function(p){set(p,{'height':'44px','min-height':'44px','font-size':'13.5px','font-weight':'700','padding':'2px','white-space':'normal','text-align':'center','line-height':'1.15','border-radius':'999px','box-sizing':'border-box'});});
+   }
+   document.querySelectorAll('.cat-band').forEach(function(b){if(b.offsetParent)set(b,{'display':'flex','align-items':'center','justify-content':'space-between','gap':'8px','padding':'4px 2px 8px','box-sizing':'border-box'});});
+   document.querySelectorAll('.series-card').forEach(function(c){
+    if(!c.offsetParent)return;
+    set(c,{'padding':'12px','min-height':'150px','display':'flex','flex-direction':'column','box-sizing':'border-box','text-align':'left'});
+    set(c.querySelector('.series-body'),{'display':'flex','flex-direction':'column','flex':'1 1 auto','gap':'4px','width':'100%'});
+    set(c.querySelector('h3'),{'font-size':'16.5px','line-height':'1.25','margin':'0'});
+    set(c.querySelector('.series-counts'),{'font-size':'14px','line-height':'1.3'});
+    set(c.querySelector('.series-tabs-line'),{'font-size':'12.5px','line-height':'1.4'});
+    set(c.querySelector('.series-cta'),{'margin-top':'auto','height':'46px','min-height':'46px','display':'flex','align-items':'center','justify-content':'center','font-size':'15px','font-weight':'800','border-radius':'12px','width':'100%','box-sizing':'border-box'});
+   });
+   var off=document.querySelector('.er-offline-card');
+   if(off&&off.offsetParent){set(off,{'padding':'12px 14px','margin-top':'12px','box-sizing':'border-box'});}
+   var qa=document.querySelector('.player-page .q-area');
+   if(qa&&!qa.querySelector('.sol-body')){
+    set(qa,{'display':'flex','flex-direction':'column','justify-content':'flex-start'});
+    set(qa.querySelector('.er-stem'),{'flex':'0 1 auto','height':'auto','min-height':'0','max-height':'34dvh','overflow-y':'auto','margin':'0'});
+    set(qa.querySelector('.opt-rows'),{'flex':'1 1 auto','display':'flex','flex-direction':'column','gap':'10px','height':'auto','min-height':'0','max-height':'none','overflow':'visible','margin-top':'12px'});
+    qa.querySelectorAll('.opt-wrap').forEach(function(w){set(w,{'flex':'1 1 0','min-height':'60px','display':'flex','height':'auto'});});
+    qa.querySelectorAll('.opt-row').forEach(function(r){set(r,{'flex':'1 1 auto','height':'auto','min-height':'60px','align-items':'center','font-size':'16.5px','line-height':'1.35','padding':'12px 14px','box-sizing':'border-box'});});
+    qa.querySelectorAll('.er-stem img').forEach(function(im){set(im,{'max-height':'26dvh','width':'auto','max-width':'100%','object-fit':'contain'});});
+   }
+  }catch(e){}
+ }
+ fix();setInterval(fix,100);
 })();

@@ -888,3 +888,30 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  html body .test-row .er-off-dl,html body .test-row .er-fav-btn{min-height:40px!important}
  html body .instr-sub,html body .instr-sec-line{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;max-height:none!important}
 }
+
+/* er-m2355: Exam page par category chip (Defence/Banking/BPSC) kinare ke bahar kate the, series card chhote the aur neeche aadhi screen khaali thi; test screen par kabhi-kabhi sawal-vikalp gap badh jata aur vikalp ke neeche khaali jagah reh jati thi (purane fix aapas mein takrate the). Ab saato chip do panktio mein poore dikhte hain, series card bade saaf (bada naam, bada View button), offline box compact, home card ki khaali jagah khatm, aur test screen par sawal ke turant neeche vikalp hamesha poori screen bharte hain — gap pakka chhota. */
+@media (max-width:640px){
+ html body .er-cat-pills{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;overflow:visible!important;padding:2px 0 8px!important;box-sizing:border-box!important}
+ html body .er-cat-pill{height:44px!important;min-height:44px!important;font-size:13.5px!important;font-weight:700!important;padding:2px 2px!important;white-space:normal!important;text-align:center!important;line-height:1.15!important;border-radius:999px!important;box-sizing:border-box!important}
+ html body .cat-band{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:4px 2px 8px!important;box-sizing:border-box!important}
+ html body .cat-band>*{white-space:nowrap!important}
+ html body .series-grid{gap:10px!important}
+ html body .series-card{padding:12px!important;min-height:150px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;text-align:left!important}
+ html body .series-card .series-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;gap:4px!important;width:100%!important}
+ html body .series-card h3{font-size:16.5px!important;line-height:1.25!important;margin:0!important}
+ html body .series-card .series-counts{font-size:14px!important;line-height:1.3!important}
+ html body .series-card .series-counts .num{font-size:19px!important;font-weight:800!important}
+ html body .series-card .series-tabs-line{font-size:12.5px!important;line-height:1.4!important}
+ html body .series-card .series-cta{margin-top:auto!important;height:46px!important;min-height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important;font-weight:800!important;border-radius:12px!important;width:100%!important;box-sizing:border-box!important}
+ html body .er-offline-card{padding:12px 14px!important;margin-top:12px!important;box-sizing:border-box!important}
+ html body .er-offline-card button,html body .er-offline-card a{min-height:46px!important;font-size:15px!important;font-weight:800!important;padding:8px 18px!important}
+ html body .er-cat-card{min-height:0!important;height:auto!important;padding:12px!important;box-sizing:border-box!important}
+ html body .er-cat-card h3{font-size:16px!important;line-height:1.25!important;margin:6px 0 4px!important}
+ /* Test screen: gap pakka, vikalp hamesha screen bharen */
+ html body .player-page .q-area:not(:has(.sol-body)){display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+ html body .player-page .q-area:not(:has(.sol-body)) .er-stem{flex:0 1 auto!important;height:auto!important;min-height:0!important;max-height:34dvh!important;overflow-y:auto!important;margin:0!important}
+ html body .player-page .q-area:not(:has(.sol-body)) .opt-rows{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;gap:10px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin-top:12px!important}
+ html body .player-page .q-area:not(:has(.sol-body)) .opt-wrap{flex:1 1 0!important;min-height:60px!important;display:flex!important;height:auto!important}
+ html body .player-page .q-area:not(:has(.sol-body)) .opt-row{flex:1 1 auto!important;height:auto!important;min-height:60px!important;align-items:center!important;font-size:16.5px!important;line-height:1.35!important;padding:12px 14px!important;box-sizing:border-box!important}
+ html body .player-page .q-area:not(:has(.sol-body)) .er-stem img{max-height:26dvh!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
+}
