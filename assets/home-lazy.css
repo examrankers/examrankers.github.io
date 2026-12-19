@@ -914,3 +914,21 @@ html body .opt-row .opt-text{flex:1 1 auto!important;min-width:0!important}
  .series-tabs>*{min-height:48px!important}
  .test-row .er-off-dl,.test-row .er-fav-btn{min-height:44px!important;height:44px!important}
 }
+
+/* er-m0050: Result chipki patti 360px par Analysis/Solutions/Reattempt 31px mein kuchle the, akshar ek dusre par chadhe the (download button usi panktio mein ghus gaya tha) — ab pehli panktio mein teen bade button barabar, dusri panktio mein aur vikalp + Result Card download poora; saath mein chhote tap bade: vikalp ka X 44px, submit jump 44px, list stats 44px, instructions bhasha 48px, search 48px, three-dot menu 48px, palette section naam kata nahi */
+@media (max-width:640px){
+ html body .er-result-bar{flex-wrap:wrap!important;gap:6px!important;padding:8px!important;overflow-y:auto!important;max-height:62dvh!important}
+ html body .er-result-bar>button{min-height:52px!important;height:auto!important;font-size:14.5px!important;font-weight:700!important;padding:6px 4px!important;white-space:normal!important;line-height:1.2!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important}
+ html body .elim-btn{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important;flex:0 0 44px!important}
+ html body .submit-jump{min-height:44px!important;height:auto!important;padding:8px 12px!important}
+ html body .sections-info-btn{min-height:44px!important;height:auto!important;font-size:13px!important;padding:8px 12px!important;white-space:normal!important}
+ html body .instr-lang-select{height:48px!important;min-height:48px!important;font-size:16px!important}
+ html body #header-search{height:48px!important;min-height:48px!important;font-size:16px!important}
+ html body .menu-item{min-height:48px!important}
+ html body .sec-prog-name{font-size:13px!important;line-height:1.25!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+ html body .player-page .q-area:has(.sol-body) .view-select{height:44px!important;min-height:44px!important}
+ html body .player-page .q-area:has(.sol-body) .tool-btn{min-height:44px!important;height:44px!important}
+ html body .er-off-dl,html body .er-fav-btn{min-height:44px!important;height:44px!important;min-width:44px!important}
+ html body .player-page .view-select{min-height:44px!important}
+ html body .player-page .tool-btn{min-height:44px!important}
+}
