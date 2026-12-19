@@ -1271,7 +1271,7 @@ f();setInterval(f,500);})();
     if(i<3)set(el,{'order':String(i+1),'flex':'1 1 0','display':'flex','font-size':open?'14.5px':'13.5px','white-space':open?'normal':'nowrap','padding':'6px 2px'});
     else if(i===3||i===5)set(el,open?{'order':String(i+2),'flex':'1 1 40%','display':'flex'}:{'display':'none'});
     else if(i===4)set(el,{'order':'4','flex':open?'0 0 96px':'0 0 76px','min-width':open?'96px':'76px','display':'flex','min-height':'52px','font-size':open?'13px':'12px','white-space':'normal','line-height':'1.15','padding':'6px 2px'});
-    else if(i===6)set(el,open?{'order':'6','flex':'1 1 calc(50% - 3px)','display':'flex','min-height':'48px','font-size':'13.5px'}:{'display':'none'});
+    else if(i===6)set(el,open?{'order':'2','flex':'1 1 calc(50% - 3px)','display':'flex','min-height':'48px','font-size':'13.5px'}:{'display':'none'});
     else set(el,open?{'order':'8','flex':'1 1 40%','display':'flex','min-height':'48px','font-size':'13.5px'}:{'display':'none'});
    }
    var bt=document.querySelector('.topbar-brand .brand-text');
@@ -1611,9 +1611,9 @@ f();setInterval(f,500);})();
      var t=(el.textContent||'').trim();
      if(el.tagName!=='BUTTON'){set(el,open?{'order':'9','flex':'1 1 100%','display':'block','font-size':'12.5px','margin':'0'}:{'display':'none'});return;}
      if(i<3)set(el,{'order':String(i+1),'flex':open?'1 1 30%':'1 1 0','min-width':'0','display':'flex','min-height':'52px','font-size':open?'14.5px':'13.5px','padding':'6px 2px','white-space':open?'normal':'nowrap','line-height':'1.2','align-items':'center','justify-content':'center','box-sizing':'border-box'});
-     else if(el.classList.contains('er-result-more'))set(el,{'order':open?'9':'4','flex':open?'1 1 100%':'0 0 76px','min-width':open?'0':'76px','display':'flex','min-height':'52px','font-size':open?'13px':'12px','line-height':'1.15','padding':'6px 4px','white-space':'normal','align-items':'center','justify-content':'center','box-sizing':'border-box'});
-     else if(/Result Card|डाउनलोड|Download/i.test(t))set(el,open?{'order':'6','flex':'1 1 calc(50% - 3px)','min-width':'0','display':'flex'}:{'display':'none'});else if(false)set(el,{'order':'5','flex':'1 1 40%','min-width':'0','display':'flex','min-height':'48px','font-size':'13.5px','line-height':'1.2','padding':'6px 4px','white-space':'normal','align-items':'center','justify-content':'center','box-sizing':'border-box'});
-     else if(/छूटे सवाल/.test(t))set(el,{'display':'none'});else set(el,open?{'order':/प्रिंट/.test(t)?'7':/साझा/.test(t)?'8':'9','flex':'1 1 calc(50% - 3px)','min-width':'0','display':'flex','min-height':'48px','font-size':'13.5px','white-space':'normal','align-items':'center','justify-content':'center','box-sizing':'border-box'}:{'display':'none'});
+     else if(el.classList.contains('er-result-more'))set(el,{'order':open?'6':'4','flex':open?'1 1 100%':'0 0 76px','min-width':open?'0':'76px','display':'flex','min-height':'52px','font-size':open?'13px':'12px','line-height':'1.15','padding':'6px 4px','white-space':'normal','align-items':'center','justify-content':'center','box-sizing':'border-box'});
+     else if(/Result Card|डाउनलोड|Download/i.test(t))set(el,open?{'order':'2','flex':'1 1 calc(50% - 3px)','min-width':'0','display':'flex'}:{'display':'none'});else if(false)set(el,{'order':'5','flex':'1 1 40%','min-width':'0','display':'flex','min-height':'48px','font-size':'13.5px','line-height':'1.2','padding':'6px 4px','white-space':'normal','align-items':'center','justify-content':'center','box-sizing':'border-box'});
+     else if(/छूटे सवाल/.test(t))set(el,{'display':'none'});else set(el,open?{'order':/प्रिंट/.test(t)?'3':/साझा/.test(t)?'4':'5','flex':'1 1 calc(50% - 3px)','min-width':'0','display':'flex','min-height':'48px','font-size':'13.5px','white-space':'normal','align-items':'center','justify-content':'center','box-sizing':'border-box'}:{'display':'none'});
     });
    }
    document.querySelectorAll('.elim-btn').forEach(function(b){set(b,{'min-width':'44px','width':'44px','min-height':'44px','height':'44px','flex':'0 0 44px'});});
@@ -1673,7 +1673,7 @@ f();setInterval(f,500);})();
     });
    });
    var dc=document.querySelector('#declare-check');
-   if(dc)set(dc,{'width':'34px','height':'34px','flex':'0 0 34px'});
+   if(dc)set(dc,{'width':'44px','height':'44px','flex':'0 0 44px'});
    var db=document.querySelector('.declare-box');
    if(db)set(db,{'min-height':'64px','align-items':'center'});
    var rb=document.querySelector('#ready-begin');
@@ -1778,7 +1778,7 @@ f();setInterval(f,500);})();
      else set(e,{'order':'1','flex':'1 1 calc(33.333% - 4px)','min-height':'52px'});
     });
    }
-   var dc=document.querySelector('#declare-check');if(dc)set(dc,{'width':'38px','height':'38px','flex':'0 0 38px'});
+   var dc=document.querySelector('#declare-check');if(dc)set(dc,{'width':'44px','height':'44px','flex':'0 0 44px'});
    document.querySelectorAll('.player-page .q-head-row .q-tools .tool-btn').forEach(function(t){
     if(!t.offsetParent)return;var x=t.textContent.trim();
     if(x==='Bookmark')set(t,{'flex':'1.42 1 0','font-size':'13px','letter-spacing':'-.2px','padding':'0 4px','height':'48px','min-height':'48px'});
@@ -1788,4 +1788,52 @@ f();setInterval(f,500);})();
   }catch(e){}
  }
  fix();setInterval(fix,30);
+})();
+
+/* er-m0235: neeche Search = khoj kholo (home nahi), Result patti kram, Bookmark poora, checkbox 44 */
+(function(){
+ function set(el,p){if(!el)return;for(var k in p)el.style.setProperty(k,p[k],'important');}
+ if(!window.__erM0235){window.__erM0235=1;
+  document.addEventListener('click',function(ev){
+   try{
+    if(window.innerWidth>640)return;
+    var btn=ev.target.closest&&ev.target.closest('.er-mnav-btn');
+    if(!btn||btn.textContent.trim()!=='Search')return;
+    var inp=document.querySelector('#header-search');
+    if(!inp)return;
+    ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+    document.querySelectorAll('.er-mnav-btn').forEach(function(x){x.classList.toggle('active',x===btn);});
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(function(){try{inp.focus({preventScroll:true});inp.scrollIntoView({block:'start'});}catch(e){inp.focus();}},60);
+   }catch(e){}
+  },true);
+ }
+ function fix(){
+  try{
+   if(window.innerWidth>640)return;
+   var bar=document.querySelector('.er-result-bar');
+   if(bar&&bar.classList.contains('er-actions-open')){
+    set(bar,{'display':'flex','flex-wrap':'wrap','gap':'6px','padding':'8px','overflow':'visible','max-height':'none'});
+    [].slice.call(bar.children).forEach(function(e){
+     var t=e.textContent.trim();
+     if(/छूटे सवाल/.test(t))set(e,{'display':'none'});
+     else if(e.classList.contains('er-result-more'))set(e,{'order':'6','flex':'1 1 100%','max-width':'none','min-height':'48px','height':'48px','display':'flex'});
+     else if(/Result Card/.test(t))set(e,{'order':'2','flex':'1 1 calc(50% - 3px)','min-height':'52px','display':'flex'});
+     else if(/प्रिंट/.test(t))set(e,{'order':'3','flex':'1 1 calc(50% - 3px)','min-height':'52px','display':'flex'});
+     else if(/साझा/.test(t))set(e,{'order':'4','flex':'1 1 calc(50% - 3px)','min-height':'48px','height':'48px','display':'flex'});
+     else if(/टेस्ट सूची/.test(t))set(e,{'order':'5','flex':'1 1 calc(50% - 3px)','min-height':'48px','height':'48px','display':'flex'});
+     else set(e,{'order':'1','flex':'1 1 calc(33.333% - 4px)','min-height':'52px','display':'flex'});
+    });
+   }
+   var dc=document.querySelector('#declare-check');if(dc)set(dc,{'width':'44px','height':'44px','flex':'0 0 44px'});
+   document.querySelectorAll('.er-ui-lang button').forEach(function(b){set(b,{'min-width':'44px','min-height':'44px'});});
+   document.querySelectorAll('.player-page .q-head-row .q-tools .tool-btn').forEach(function(t){
+    if(!t.offsetParent)return;var x=t.textContent.trim();
+    if(x==='Bookmark')set(t,{'flex':'1.55 1 0','font-size':'12.5px','letter-spacing':'-.3px','padding':'0 2px','height':'48px','min-height':'48px','overflow':'visible'});
+    else if(x==='Mark')set(t,{'flex':'.72 1 0','height':'48px','min-height':'48px','padding':'0 2px'});
+    else if(/Pause|Tools/.test(x))set(t,{'flex':'.88 1 0','height':'48px','min-height':'48px','padding':'0 2px'});
+   });
+  }catch(e){}
+ }
+ fix();setInterval(fix,16);
 })();
