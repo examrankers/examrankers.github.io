@@ -573,3 +573,45 @@ html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):
 html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .opt-row{min-height:54px!important;padding:9px 12px!important;font-size:15.5px!important;line-height:1.35!important}
 html.er-m1745-test body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-footer{flex:0 0 auto!important}
 }
+
+/* er-m1810 mobile: header naam kata nahi + Instructions ek screen ke paas, Mode pehle dikhe */
+@media (max-width:640px){
+ html body .topbar-in{gap:2px!important;padding-left:4px!important;padding-right:4px!important}
+ html body .topbar-brand{gap:4px!important;min-width:0!important;padding:0 2px!important}
+ html body .brand-mark{width:22px!important;height:22px!important;flex:0 0 22px!important}
+ html body .brand-text{font-size:13px!important;letter-spacing:-.03em!important;white-space:nowrap!important}
+ html body .er-ui-lang{flex:0 0 auto!important}
+ html body .er-ui-lang button{padding:0 7px!important;font-size:13px!important;min-width:0!important}
+ html body .er-cat-card{overflow:hidden!important;min-width:0!important}
+ html body .er-cat-card h3{font-size:14.5px!important;line-height:1.2!important;overflow-wrap:break-word!important;min-width:0!important;white-space:normal!important;word-break:break-word!important}
+ html body .er-cat-counts{font-size:12px!important;line-height:1.35!important}
+ /* Instructions */
+ html body .instr-page{padding-bottom:104px!important}
+ html body .instr-col{padding:8px 12px 12px!important}
+ html body .instr-title{font-size:19px!important;line-height:1.25!important;margin:2px 0 4px!important}
+ html body .instr-sub{font-size:12.5px!important;line-height:1.4!important;margin:0 0 4px!important}
+ html body .instr-sec-line{font-size:12.5px!important;line-height:1.45!important;margin:0 0 8px!important}
+ html body .instr-lang-row{min-height:44px!important;margin:0 0 8px!important;gap:10px!important}
+ html body .instr-lang-select{height:44px!important;min-height:44px!important;font-size:15px!important}
+ html body .instr-notes{margin:0 0 8px!important}
+ html body .lang-note{font-size:12.5px!important;line-height:1.45!important;padding:8px 10px!important;margin:0!important;cursor:pointer!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
+ html body .lang-note.er-note-open{display:block!important;-webkit-line-clamp:unset;overflow:visible!important}
+ html body .lang-note::after{content:" — पूरा नोट देखें ▾";font-weight:700;text-decoration:underline}
+ html body .lang-note.er-note-open::after{content:" — कम देखें ▴"}
+ html body .instr-panel{padding:10px 12px!important;margin:0 0 8px!important;border-radius:14px!important}
+ html body .instr-panel h2{font-size:16px!important;margin:0 0 6px!important;line-height:1.3!important}
+ html body .instr-list{font-size:13.5px!important;line-height:1.4!important;margin:0!important;padding-left:20px!important}
+ html body .instr-list li{margin:0 0 3px!important}
+ html body .mode-row{gap:8px!important}
+ html body .mode-card{min-height:0!important;padding:10px 11px!important;border-radius:13px!important}
+ html body .mode-card b,html body .mode-card strong{font-size:15px!important;line-height:1.25!important}
+ html body .mode-card span,html body .mode-card p,html body .mode-card small{font-size:12px!important;line-height:1.35!important}
+ html body .marking-grid{gap:8px!important;font-size:12.5px!important;line-height:1.35!important}
+ html body .er-instr-fold{padding:0 12px!important}
+ html body .er-instr-fold-head{min-height:44px!important;display:flex!important;align-items:center!important;font-size:14.5px!important;margin:0!important}
+ html body .er-instr-declare{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:8px!important;border-radius:16px!important;gap:8px!important}
+ html body .declare-box{min-height:52px!important;font-size:14px!important;line-height:1.3!important;gap:8px!important;padding:6px 8px!important}
+ html body .declare-box input[type=checkbox]{width:32px!important;height:32px!important;flex:0 0 32px!important;accent-color:#4f46e5!important}
+ html body .ready-row button,html body .ready-row .btn{min-height:52px!important;font-size:15px!important;padding:8px 10px!important}
+ html body .instr-footer{margin-bottom:8px!important}
+}
