@@ -835,8 +835,8 @@ f();setInterval(f,500);})();
   if(head){
    set(head,{'padding':'10px 14px','margin':'0 0 8px'});
    set(head.querySelector('h1'),{'font-size':'17px','line-height':'1.25','margin':'0 0 4px'});
-   set(head.querySelector('.series-stats'),{'font-size':'12px','line-height':'1.4','gap':'4px 10px','display':'flex','flex-wrap':'wrap','align-items':'center'});
-   all('.series-stats>*',{'padding':'2px 8px','font-size':'11.5px','min-height':'0','line-height':'1.3'},head);
+   set(head.querySelector('.series-stats'),{'font-size':'12px','line-height':'1.4','gap':'4px','display':'flex','flex-wrap':'wrap','align-items':'center'});
+   all('.series-stats>*',{'padding':'2px 6px','font-size':'11.5px','min-height':'0','line-height':'1.3'},head);
    all('.series-stats *',{'font-size':'11.5px'},head);
    all('.series-tabs',{'display':'flex','flex-wrap':'nowrap','overflow-x':'auto','gap':'6px','padding':'2px 2px 6px','scrollbar-width':'none'});
    all('.series-tabs button',{'flex':'0 0 auto','height':'40px','min-height':'40px','font-size':'13px','padding':'0 14px','white-space':'nowrap'});
@@ -1836,4 +1836,24 @@ f();setInterval(f,500);})();
   }catch(e){}
  }
  fix();setInterval(fix,16);
+})();
+
+/* er-m0255: chuna hua filter/tab chip patti ke beech mein laao, kata na rahe */
+(function(){if(window.__erM0255)return;window.__erM0255=1;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.series-tabs>button,.series-filter>button');if(!b)return;setTimeout(function(){try{b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}catch(_){}},60)},true)})();
+
+/* er-m0255 fixer: purane inline fixer ke upar field-level */
+(function(){if(window.__erM0255f)return;window.__erM0255f=1;
+ function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{if(window.innerWidth>640)return;
+  all('.series-tabs,.series-filter',{'scroll-snap-type':'x proximity'});
+  all('.series-tabs>button,.series-filter>button',{'min-height':'48px','scroll-snap-align':'start'});
+  var page=document.querySelector('.instr-page');
+  if(page){set(page,{'padding-bottom':'124px'});set(page.querySelector('.mode-row'),{'grid-auto-rows':'1fr','align-items':'stretch'});all('.mode-card',{'height':'100%','min-height':'76px'},page);}
+  var bar=document.querySelector('.er-result-bar');
+  if(bar){all('.er-mnav',{'display':'none'});set(bar,{'bottom':'8px'});}
+  all('.player-page .q-text.er-scrollable',{'-webkit-mask-image':'none','mask-image':'none','overscroll-behavior':'contain'});
+  all('.er-cat-card',{'min-height':'104px','height':'100%'});
+ }catch(e){}}
+ f();setInterval(f,500);
 })();
