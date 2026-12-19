@@ -645,3 +645,61 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
 
 /* er-m1730: My Study/Practice page par class, taaki mobile CSS heading/jump chips dikha sake */
 (function(){function f(){try{document.documentElement.classList.toggle('er-m1730-study',/^#(my-study|practice-centre)$/.test(location.hash||''))}catch(e){}}window.addEventListener('hashchange',f);f();setInterval(f,800);})();
+
+/* er-m1745: mobile test screen par timer upar wali line mein, bhasha/filter Q wali line mein (section poori chaudaai lein), sawal card ke andar scroll aur chaaron option ek screen par; desktop par wapas asal jagah. Kendra button ka Hinglish aur hero ka kata vaakya bhi theek. */
+(function(){var textDone=false,styled=[];
+function fixText(){if(textDone)return;var found=0;try{
+ var btns=document.querySelectorAll('button');for(var i=0;i<btns.length;i++){if(btns[i].textContent.indexOf('विषय-wise केंद्र देखो')>-1){btns[i].textContent=btns[i].textContent.replace('विषय-wise केंद्र देखो','विषय के अनुसार केंद्र देखो');found++}}
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.nodeValue&&n.nodeValue.indexOf('तैयारी,टेस्ट')>-1){n.nodeValue=n.nodeValue.replace('तैयारी,टेस्ट','तैयारी, टेस्ट');found++}else if(n.nodeValue&&/तैयारी,$/.test(n.nodeValue.trim())){n.nodeValue=n.nodeValue.replace(/तैयारी,(\s*)$/,'तैयारी, ');found++}}
+ if(found>=2)textDone=true;}catch(e){}}
+function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');if(styled.indexOf(el)<0)styled.push(el)}
+function clearAll(){styled.forEach(function(el){try{el.removeAttribute('style')}catch(e){}});styled=[]}
+function f(){try{fixText();
+ var pp=document.querySelector('.player-page');
+ var on=!!(pp&&pp.querySelector('.tb-sections'));
+ document.documentElement.classList.toggle('er-m1745-test',on);
+ if(!on)return;
+ var head=pp.querySelector('.q-head-row'),tools=head?head.querySelector('.q-tools'):null;
+ if(window.innerWidth<=640){
+  var timer=head?head.querySelector('.q-timer'):null,right=pp.querySelector('.tb-top-right');
+  if(timer&&right)right.insertBefore(timer,right.firstChild);
+  var sel=pp.querySelector('.tb-sections .tb-sections-right');
+  if(sel&&head)head.insertBefore(sel,tools||null);
+  set(pp,{'display':'flex','flex-direction':'column','height':'100dvh','max-height':'100dvh','overflow':'hidden','box-sizing':'border-box'});
+  set(pp.querySelector('.tb-topbar'),{'flex':'0 0 auto','display':'flex','align-items':'center','gap':'6px'});
+  set(pp.querySelector('.tb-title-wrap'),{'flex':'1 1 auto','min-width':'0'});
+  set(right,{'flex':'0 0 auto','display':'flex','align-items':'center','gap':'6px','width':'auto','height':'auto'});
+  set(pp.querySelector('.tb-top-right .q-timer'),{'font-size':'14px','font-weight':'800','padding':'7px 10px','border-radius':'999px','background':'#f97316','color':'#fff','white-space':'nowrap','line-height':'1'});
+  set(pp.querySelector('.q-prog'),{'flex':'0 0 auto'});
+  var sec=pp.querySelector('.tb-sections');
+  set(sec,{'flex':'0 0 auto','height':'48px','display':'flex','align-items':'center'});
+  if(sec)set(sec.firstElementChild,{'flex':'1 1 auto','width':'100%','display':'flex','gap':'5px','min-width':'0'});
+  pp.querySelectorAll('.tb-sections .section-pill').forEach(function(p){set(p,{'flex':'1 1 0','min-width':'0','height':'44px','min-height':'44px','display':'flex','align-items':'center','justify-content':'center','font-size':'13.5px','padding':'0 3px','white-space':'nowrap','overflow':'hidden'})});
+  set(pp.querySelector('.player-main'),{'flex':'1 1 auto','min-height':'0','display':'flex','position':'relative'});
+  set(pp.querySelector('.q-area'),{'flex':'1 1 auto','min-width':'0','min-height':'0','display':'flex','flex-direction':'column','overflow':'hidden','height':'100%','max-height':'100%','align-self':'stretch','justify-content':'flex-start'});
+  set(head,{'flex':'0 0 auto','display':'flex','flex-wrap':'wrap','align-items':'center','gap':'4px','height':'auto'});
+  var meta=head?head.querySelector('.q-head-meta'):null;
+  if(meta){set(meta,{'flex':'0 1 auto','gap':'4px'});meta.querySelectorAll('*').forEach(function(c){set(c,{'font-size':'10.5px','padding':'2px 6px','white-space':'nowrap'})})}
+  var sels=head?head.querySelector('.tb-sections-right'):null;
+  set(sels,{'margin-left':'auto','display':'flex','gap':'5px','flex':'0 0 auto'});
+  if(sels&&sels.children.length>=2){
+    set(sels.children[0],{'width':'84px','min-width':'84px','flex':'0 0 84px','height':'40px','min-height':'40px','font-size':'13px','padding':'0 4px'});
+    set(sels.children[1],{'width':'52px','min-width':'52px','flex':'0 0 52px','height':'40px','min-height':'40px','font-size':'13px','padding':'0 4px','display':window.innerWidth<390?'none':'block'});
+  }
+  set(tools,{'flex':'1 1 100%','display':'flex','gap':'6px','width':'100%'});
+  if(tools)tools.querySelectorAll('.tool-btn').forEach(function(b){set(b,{'flex':'1 1 0','min-width':'0','height':'44px','min-height':'44px','white-space':'nowrap'})});
+  set(pp.querySelector('.er-stem'),{'flex':'0 1 auto','min-height':'56px','max-height':'none','overflow-y':'auto','-webkit-overflow-scrolling':'touch'});
+  set(pp.querySelector('.q-text'),{'font-size':'17px','line-height':'1.5'});
+  set(pp.querySelector('.opt-rows'),{'flex':'0 0 auto','display':'flex','flex-direction':'column','gap':'8px','height':'auto'});
+  pp.querySelectorAll('.opt-wrap').forEach(function(w2){set(w2,{'margin':'0','flex':'0 0 auto'})});
+  pp.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':'54px','padding':'9px 12px','font-size':'15.5px','line-height':'1.35','flex':'0 0 auto'})});
+  set(pp.querySelector('.player-footer'),{'flex':'0 0 auto'});
+  if(head&&/Question No\./.test(head.textContent)){set(pp.querySelector('.q-area'),{'overflow-y':'auto'});set(pp.querySelector('.er-stem'),{'flex':'0 0 auto','overflow-y':'visible','max-height':'none'})}
+ }else{
+  clearAll();
+  var t2=pp.querySelector('.tb-top-right .q-timer');
+  if(t2&&head)head.insertBefore(t2,tools||null);
+  var s2=head?head.querySelector('.tb-sections-right'):null,sec2=pp.querySelector('.tb-sections');
+  if(s2&&sec2)sec2.appendChild(s2);
+ }}catch(e){}}
+f();setInterval(f,500);})();
