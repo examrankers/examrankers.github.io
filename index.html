@@ -452,6 +452,16 @@ function idlePre(){if(window.__erAppPending||document.getElementById('er-home-sn
  setInterval(fix,1000);
 })();
 </script>
+
+<script>/* er-instr2205-js: note clamp inline bhi hatao */
+(function(){if(window.__erInstr2205)return;window.__erInstr2205=1;
+ function fix(){if(window.innerWidth>640)return;
+  document.querySelectorAll(".instr-page .lang-note").forEach(function(e){
+   [["display","block"],["-webkit-line-clamp","unset"],["line-clamp","unset"],["overflow","visible"],["height","auto"],["max-height","none"],["white-space","normal"],["text-overflow","clip"]].forEach(function(kv){
+    if(e.style.getPropertyValue(kv[0])!==kv[1])e.style.setProperty(kv[0],kv[1],"important");});
+   e.classList.add("er-note-open");});}
+ fix();setInterval(fix,1500);})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
