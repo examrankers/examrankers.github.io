@@ -2341,3 +2341,61 @@ setInterval(tidy,1000);
 try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
 document.addEventListener('click',function(){setTimeout(tidy,120);setTimeout(tidy,500);setTimeout(tidy,1000);setTimeout(tidy,1400);},true);
 }catch(e){}})();
+
+/* er-m2055: test-flow ek-screen pack — palette ke section card ki tooti
+   meta panktI ek chhoti line, legend/number ghane par bade tap, Submit
+   patti neeche chipki; Solutions mein hal/Save/Report panktI kati nahi;
+   Instructions mein Mode card chhote aur declare+begin patti neeche
+   chipki taaki Start hamesha dikhe; vikalp mein kata-nishan patla,
+   text ko zyada jagah. Content/sawal/hal nahi chhua. */
+(function(){try{
+if(window.__erM2055)return;window.__erM2055=1;
+var css="@media(max-width:560px){"
+/* palette ek screen */
++".pal-legend-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2px 10px!important;padding:6px 12px!important}"
++".pal-legend-row{min-height:24px!important;font-size:12.5px!important;display:flex!important;align-items:center!important;gap:6px!important}"
++".sec-prog{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;padding:4px 10px!important}"
++".sec-prog-row{padding:8px 10px!important;min-height:0!important;border-radius:12px!important;text-align:left!important;width:auto!important}"
++".sec-prog-row span:first-child{display:block!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}"
++".sec-prog-row span:last-child{display:block!important;font-size:11.5px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:2px!important}"
++".view-select{min-width:74px!important;width:74px!important;flex:0 0 74px!important}"
++".pal-grid{gap:6px!important;padding:8px 10px!important}"
++".pal-tile,.pal-btn{min-height:44px!important;height:44px!important;font-size:15px!important;border-radius:10px!important}"
++".pal-actions{position:sticky!important;bottom:0!important;background:#fff!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important;z-index:5!important}"
++".pal-actions button{min-height:48px!important;font-size:15px!important}"
+/* solutions: hal panktI kati nahi */
++".er-sol-page .sol-body{padding-bottom:84px!important}"
++".er-sol-toolsrow{display:flex!important;align-items:center!important;gap:8px!important;min-height:48px!important;padding:6px 2px!important;box-sizing:border-box!important}"
++".er-sol-toolsrow button{min-height:44px!important;flex:1 1 0!important;font-size:14px!important}"
++".er-sol-head{gap:6px!important;row-gap:6px!important}"
+/* instructions: chhota + chipki begin patti */
++".instr-page{padding-bottom:92px!important}"
++".instr-panel{padding:12px 14px!important;margin:8px 10px!important;border-radius:14px!important}"
++".instr-list{font-size:14px!important;line-height:1.45!important}"
++".mode-card{min-height:62px!important;padding:10px 12px!important;border-radius:12px!important}"
++".er-instr-declare,.declare-box{position:sticky!important;bottom:0!important;z-index:6!important;background:#fff!important;box-shadow:0 -4px 16px rgba(10,20,60,.14)!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;margin:0!important;border-radius:14px 14px 0 0!important}"
+/* vikalp: text ko zyada jagah */
++".opt-row{gap:8px!important;padding:10px 10px!important;min-height:52px!important}"
++".opt-row .opt-elim,.opt-row button[aria-label*=limin]{width:32px!important;min-width:32px!important;height:40px!important;flex:0 0 32px!important;opacity:.55!important}"
++"}";
+var st=document.createElement('style');st.id='er-m2055';st.textContent=css;
+(document.head||document.documentElement).appendChild(st);
+function imp(e,p,v){try{if(e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+function tidy(){
+ if(window.innerWidth>560)return;
+ document.querySelectorAll('.sec-prog-row span:last-child').forEach(function(e){
+  var t=e.textContent,m=t.match(/Answered\s*(\d+)\/(\d+)\D+(\d+)\s*$/);
+  if(m)e.textContent=m[1]+'/'+m[2]+' done · '+m[3]+' left';
+  imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');imp(e,'font-size','11.5px');
+ });
+ document.querySelectorAll('.sec-prog').forEach(function(e){imp(e,'display','grid');imp(e,'grid-template-columns','1fr 1fr');imp(e,'gap','8px');});
+ document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'76px':'64px'):'74px';imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
+ document.querySelectorAll('button').forEach(function(e){var t=e.textContent.trim();if(/^(Pause|Mark|Bookmark|Tools)/.test(t)&&window.innerWidth<=380){imp(e,'font-size','12.5px');imp(e,'padding','0 2px');}});
+ document.querySelectorAll('.pal-tile,.pal-btn').forEach(function(e){imp(e,'min-height','44px');imp(e,'height','44px');});
+ document.querySelectorAll('.er-sol-toolsrow').forEach(function(e){imp(e,'min-height','48px');imp(e,'align-items','center');});
+}
+tidy();
+setInterval(tidy,350);
+try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});}catch(x){}
+document.addEventListener('click',function(){setTimeout(tidy,80);setTimeout(tidy,300);setTimeout(tidy,700);},true);
+}catch(e){}})();
