@@ -2156,7 +2156,7 @@ f();setInterval(f,1500);})();
   all('.player-page .tool-btn',{'height':'42px','min-height':'42px','flex':'1 1 0','padding':'0 4px','font-size':'12.5px','white-space':'nowrap'});
   all('.player-page .tb-title-wrap',{'min-width':'0','flex':'1 1 auto'});
   all('.player-page .q-timer',{'flex':'0 0 auto','padding':'5px 9px','font-size':'13px'});
-  all('.sections-info-btn',{'min-height':'40px','height':'40px','padding':'0 10px','display':'inline-flex','align-items':'center'});
+  all('.sections-info-btn',{'min-height':'44px','height':'44px','padding':'0 10px','display':'inline-flex','align-items':'center'});
   all('.series-tabs,.series-filter',{'scroll-padding':'0 14px'});
   all('.mode-card',{'min-height':'0','padding':'10px'});
   all('.instr-next',{'min-height':'52px','height':'52px'});
@@ -2826,3 +2826,4 @@ f();setInterval(f,1500);})();
 })();
 /* er-m1225: halki CSS ke saath wahi vyavhaar. */
 /* er-m1255 */
+/* er-m1305 */
