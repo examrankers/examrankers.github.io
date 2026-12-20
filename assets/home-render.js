@@ -575,6 +575,27 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           erPyqPageHeadHtml +
           erSfBarHtml() +
           erCatHtml +
+          /* er-m1535: home par ek chhota kendra-khojo box; lambi
+             kendra pankti home par nahi, section-wise kendra
+             My Study ke andar hi khulte hain. */
+          (openExamKey ? '' :
+            '<section data-home-extra aria-label="' +
+            (erHeroEn ? 'Find a study centre' : 'केंद्र खोजो') +
+            '" style="margin:14px 0 4px">' +
+            '<button type="button" onclick="window.__erGoKendra&&window.__erGoKendra()" ' +
+            'style="width:100%;min-height:60px;display:flex;align-items:center;gap:12px;' +
+            'text-align:left;padding:12px 16px;border:1.5px solid var(--line,#d7dee8);' +
+            'border-radius:16px;background:var(--surface,#fff);color:inherit;' +
+            'font:inherit;cursor:pointer">' +
+            '<span aria-hidden="true" style="font-size:22px;line-height:1">🔎</span>' +
+            '<span style="flex:1;min-width:0"><b style="display:block;font-size:16.5px">' +
+            (erHeroEn ? 'Find a Study Centre' : 'केंद्र खोजो') + '</b>' +
+            '<span style="display:block;font-size:13px;opacity:.75">' +
+            (erHeroEn ? '97 centres, subject-wise — tap to search'
+                      : '97 केंद्र, विषय के अनुसार — खोजने के लिए दबाओ') +
+            '</span></span>' +
+            '<span aria-hidden="true" style="font-size:20px;opacity:.6">›</span>' +
+            '</button></section>') +
           erPyqSectionHtml +
           (openExamKey && openDef && typeof window.erSeriesPageHtml === "function" ?
             window.erSeriesPageHtml(openDef, openCat, openItems, {

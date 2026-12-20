@@ -14,7 +14,7 @@
     <meta name="description" content="ExamRankers पर 1,878 free mock test और 1,42,282 सवाल — SSC, Railway, Banking, Defence, UPSC, BPSC और UP Police SI के पिछले साल के पेपर व practice test, Hindi और English दोनों में, detailed solution के साथ। अभी 100% फ्री।" />
     <meta name="theme-color" content="#0c1a36" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="preload" as="script" href="assets/catalog-index.js" />
+    <link rel="preload" as="script" href="assets/catalog-index.js" fetchpriority="low" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -40,7 +40,7 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Archivo:wght@600;700;800&family=Poppins:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" data-er-fontcss /><noscript><noscript><link href="https://fonts.googleapis.com/css2?family=Hind:wght@600;700&family=Archivo:wght@600;700;800&family=Poppins:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" /></noscript></noscript>
     <link rel="preload" as="script" href="assets/page-data/index.js" />
     <link rel="preload" as="script" href="assets/app.js" fetchpriority="high" />
-    <link rel="preload" as="script" href="assets/home-render.js" />
+    <link rel="preload" as="script" href="assets/home-render.js" fetchpriority="high" />
         <link rel="preload" as="style" href="assets/home.css" />
     <style>/* Halka dhacha (20 Dec 2026): page khulte hi turant dikhe,
    asal content bharte hi hat jaye. Koi badi file ka intezaar nahi. */
@@ -189,7 +189,37 @@
     <script defer src="assets/page-data/index.js"></script>
     <script defer src="assets/app.js"></script>
     <script defer src="assets/catalog-index.js"></script>
-    <script defer src="assets/extras.js"></script>
+    <script>/* er-m1535: extras.js home dikhne ke baad idle mein; tap/kunji/hash par turant, test/a11y/low-data par turant. Kendra box tap: My Study ki kendra khoj seedha khule. */
+(function(){var done=false;
+window.__erGoKendra=function(){try{location.hash='my-study';}catch(e){}
+ var n=0,stop=false;
+ window.addEventListener('pointerdown',function(){stop=true;},{once:true,passive:true});
+ var t=setInterval(function(){n++;var c=document.querySelector('#er-kendra-search-card');
+  if(c&&!stop){if(Math.abs(c.getBoundingClientRect().top)>90)c.scrollIntoView({block:'start'});
+   if(n>26){clearInterval(t);
+    var i=c.querySelector('[data-er-kendra-search]');
+    if(i)try{i.focus({preventScroll:true});}catch(e){}}}
+  else if(n>40||stop)clearInterval(t);},180);};
+function load(){if(done)return;done=true;
+ var s=document.createElement('script');s.src='assets/extras.js';s.async=true;
+ s.onerror=function(){done=false;setTimeout(load,3000);};
+ document.head.appendChild(s);}
+window.__erLoadExtras=load;
+var h=(location.hash||'').replace(/^#/,'');
+var urgent=false;
+try{urgent=!!(localStorage.getItem('erA11y')||localStorage.getItem('erLowData'));}catch(e){}
+if(urgent||(h&&h!=='home')){load();return;}
+['pointerdown','keydown','touchstart'].forEach(function(ev){
+ window.addEventListener(ev,load,{once:true,passive:true,capture:true});});
+window.addEventListener('hashchange',load,{once:true});
+function idle(){var n=0,t=setInterval(function(){n++;
+  if(document.querySelector('.er-cat-card')||n>24){clearInterval(t);
+   if(window.requestIdleCallback)requestIdleCallback(load,{timeout:1200});
+   else setTimeout(load,400);}},250);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',idle);
+else idle();
+setTimeout(load,6000);
+})();</script>
   
 <div style="text-align:center;padding:14px 10px 22px;font-size:13px"><a href="privacy.html" style="color:inherit;opacity:.85">Privacy Policy · गोपनीयता नीति</a></div>
 </body>
