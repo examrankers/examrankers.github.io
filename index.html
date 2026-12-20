@@ -728,6 +728,29 @@ document.addEventListener("click",function(){[160,700,1600].forEach(function(t){
 setInterval(fix,600);
 })();
 </script>
+<script>/* er-x0430-js: list header ek pankti, palette section card compact, result button barabar, instructions/solutions compact, chip bayein */
+(function(){if(window.__erX0430)return;window.__erX0430=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".series-stats .sections-info-btn").forEach(function(b){set(b,"width","100%");set(b,"white-space","nowrap");set(b,"height","44px");set(b,"min-height","44px");set(b,"font-size",window.innerWidth<=380?"11px":"12.5px");set(b,"padding","4px 4px");});
+ var st=document.querySelector(".series-stats");if(st){set(st,"display","grid");set(st,"grid-template-columns","1fr 1fr");set(st,"gap","6px");set(st,"align-items","center");}
+ document.querySelectorAll(".series-tabs button").forEach(function(b){set(b,"height","44px");set(b,"min-height","44px");set(b,"font-size","13.5px");set(b,"padding","4px 6px");});
+ document.querySelectorAll(".series-filter button").forEach(function(b){set(b,"height","44px");set(b,"min-height","44px");set(b,"font-size","13px");});
+ document.querySelectorAll("button").forEach(function(b){var t=b.textContent;
+  if(/Answered \d+\/\d+/.test(t)&&b.offsetParent){set(b,"padding","6px 9px");set(b,"min-height","44px");set(b,"font-size","13px");set(b,"line-height","1.25");}
+  if(/^(Save|Report)$/.test(t.trim())&&b.offsetParent){set(b,"height","44px");set(b,"min-height","44px");set(b,"padding","4px 10px");set(b,"font-size","14px");}
+ });
+ var mp=[].filter.call(document.querySelectorAll("button"),function(b){return /Mistake Practice/.test(b.textContent)&&b.offsetParent;})[0];
+ if(mp&&mp.parentElement){mp.parentElement.querySelectorAll("button").forEach(function(b){set(b,"height","52px");set(b,"min-height","52px");set(b,"padding","4px 2px");set(b,"font-size","12.5px");set(b,"line-height","1.2");
+  b.querySelectorAll("span").forEach(function(sp){set(sp,"display","inline");set(sp,"margin-left","3px");});});}
+ document.querySelectorAll(".mode-card").forEach(function(b){set(b,"min-height","56px");set(b,"padding","8px 12px");});
+ if(st){var kids=st.children;for(var i=0;i<kids.length;i++){var k=kids[i];if(k.classList&&k.classList.contains("sections-info-btn"))set(k,"order","3");else if(k.classList&&k.classList.contains("free-pill"))set(k,"order","2");else set(k,"order","1");}}
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+setInterval(fix,800);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
