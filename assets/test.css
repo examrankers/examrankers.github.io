@@ -185,3 +185,24 @@ html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .sec-prog-m
 html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .er-pal-actions{position:sticky!important;bottom:0!important;background:inherit!important;padding:8px 0 calc(4px + env(safe-area-inset-bottom))!important}
 html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .er-pal-actions button{min-height:52px!important;font-size:16px!important}
 }
+
+/* er-m2345: section patti barabar GK bada, sawal dhundhli line band, result 3 khane ek line, declare poora tap */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections{display:flex!important;align-items:center!important;gap:4px!important;padding:5px 6px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections>div:not(.tb-sections-right){flex:1 1 auto!important;min-width:0!important;display:flex!important;gap:3px!important;align-items:center!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill.section-pill.section-pill{flex:1 1 0!important;min-width:44px!important;height:44px!important;min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:12.5px!important;font-weight:700!important;padding:0 3px!important;border-radius:12px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill.section-pill.section-pill:nth-child(2){flex:1.45 1 0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill.section-pill.section-pill:nth-child(3){flex:.8 1 0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill.section-pill.section-pill:nth-child(5){flex:1.1 1 0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections-right{flex:0 0 auto!important;display:flex!important;gap:3px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select{flex:0 0 56px!important;width:56px!important;height:44px!important;min-height:44px!important;font-size:12px!important;padding:0 2px!important;border-radius:12px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select:last-child{flex:0 0 46px!important;width:46px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .er-stem{-webkit-mask-image:none!important;mask-image:none!important;padding-bottom:8px!important;scrollbar-width:thin!important}
+html body:not(#a):not(#a):not(#a):not(#a) .instr-col{padding-bottom:158px!important}
+html body:not(#a):not(#a):not(#a):not(#a) label.declare-box.declare-box{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:56px!important;padding:10px 12px!important;box-sizing:border-box!important;border-radius:14px!important;cursor:pointer!important}
+html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]{width:30px!important;height:30px!important;flex:0 0 30px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>*{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:64px!important;padding:8px 4px!important;border-radius:14px!important;text-align:center!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>* *{text-align:center!important}
+html body:not(#a):not(#a):not(#a):not(#a) button:has(>span){padding-right:36px!important}
+}

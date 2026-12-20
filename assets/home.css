@@ -68,3 +68,11 @@ html body:not(#a):not(#a):not(#a):not(#a) #er-kendra-search-card input[type=sear
 html body:not(#a):not(#a):not(#a):not(#a) #er-kendra-search-card [data-er-kbox-toggle]{min-height:52px!important;font-size:16px!important;border-radius:13px!important;padding:0 18px!important}
 html body:not(#a):not(#a):not(#a):not(#a) .er-study-jumps{box-shadow:0 8px 18px rgba(8,16,44,.14)!important}
 }
+
+/* er-m2345: kendra/My Study scroll uchhal band, sticky patti ke neeche heading na dhake */
+@media (max-width:640px){
+html{scroll-behavior:auto!important}
+html body:not(#a):not(#a):not(#a):not(#a) [id]{scroll-margin-top:176px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>*{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:64px!important;padding:8px 4px!important;border-radius:14px!important;text-align:center!important;box-sizing:border-box!important}
+}
