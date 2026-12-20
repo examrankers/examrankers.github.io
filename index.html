@@ -363,6 +363,95 @@ function idlePre(){if(window.__erAppPending||document.getElementById('er-home-sn
 })();
 </script>
 <script>/* er-load2126: Test button sahi link par */document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-er-mnav="tests"]'):null;if(!b)return;e.preventDefault();e.stopPropagation();if(location.hash!=='#test-series')location.hash='test-series';},true);</script>
+
+<script>/* er-instr2150-js: mobile Instructions/test aakhiri sudhaar.
+   Purane fixer inline style lagate hain, isliye yahi inline
+   !important se declare/begin, section pill aur vikalp theek
+   rakhta hai. Sirf badlaav ho tabhi style chhuta hai. */
+(function(){
+ if(window.__erInstr2150)return;window.__erInstr2150=1;
+ function set(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)
+   e.style.setProperty(k,v,"important");}catch(x){}}
+ function all(q,fn){document.querySelectorAll(q).forEach(fn);}
+ function fix(){
+  if(window.innerWidth>640)return;
+  var m=document.getElementById("instr-main");
+  if(m){set(m,"display","block");set(m,"grid-template-columns","1fr");}
+  all(".instr-page .instr-panel",function(e){
+    set(e,"width","auto");set(e,"max-width","100%");
+    set(e,"min-width","0");});
+  all(".instr-page .instr-notes,.instr-page .lang-note",function(e){
+    set(e,"height","auto");set(e,"max-height","none");
+    set(e,"white-space","normal");set(e,"overflow","hidden");
+    set(e,"text-overflow","clip");});
+  all(".instr-page .mode-row",function(e){
+    set(e,"display","grid");set(e,"grid-template-columns","1fr");});
+  all(".instr-page .pal-legend-rows",function(e){
+    set(e,"display","grid");set(e,"grid-template-columns","1fr");});
+  all(".instr-page .pal-legend-row",function(e){
+    set(e,"display","flex");set(e,"align-items","center");
+    set(e,"gap","10px");set(e,"width","100%");
+    set(e,"max-width","100%");set(e,"white-space","normal");});
+  all(".instr-page .pal-sq",function(e){
+    set(e,"flex","0 0 22px");set(e,"width","22px");
+    set(e,"height","22px");});
+  var dc=document.getElementById("declare-check");
+  if(dc){
+    var panel=dc.closest(".instr-panel");
+    if(panel){set(panel,"position","sticky");set(panel,"bottom","0");
+      set(panel,"z-index","60");
+      set(panel,"box-shadow","0 -6px 18px rgba(10,25,47,.18)");}
+    ["width","height","min-width","min-height","max-width",
+     "max-height"].forEach(function(k){set(dc,k,"44px");});
+    set(dc,"flex","0 0 44px");
+    var db=dc.closest(".declare-box");
+    if(db){set(db,"display","flex");set(db,"align-items","center");
+      set(db,"gap","12px");set(db,"width","100%");
+      set(db,"max-width","100%");set(db,"min-height","56px");
+      set(db,"position","static");set(db,"transform","none");}
+  }
+  var rb=document.getElementById("ready-begin");
+  if(rb){
+    var rr=rb.closest(".ready-row");
+    if(rr){set(rr,"display","block");set(rr,"width","100%");
+      set(rr,"max-width","100%");set(rr,"position","static");
+      set(rr,"transform","none");set(rr,"margin","8px 0 2px");}
+    set(rb,"display","flex");set(rb,"width","100%");
+    set(rb,"max-width","100%");set(rb,"height","54px");
+    set(rb,"min-height","54px");set(rb,"position","static");
+    set(rb,"transform","none");set(rb,"align-items","center");
+    set(rb,"justify-content","center");
+  }
+  all(".player-page .tb-sections",function(e){
+    set(e,"display","flex");set(e,"overflow-x","auto");
+    set(e,"overflow-y","hidden");});
+  all(".player-page [data-sec]",function(e){
+    set(e,"flex","0 0 auto");set(e,"white-space","nowrap");
+    set(e,"height","38px");set(e,"min-height","38px");
+    set(e,"line-height","38px");set(e,"padding","0 14px");});
+  all(".player-page .tb-title-wrap b",function(e){
+    set(e,"display","none");});
+  all(".player-page .tb-title-wrap span",function(e){
+    set(e,"white-space","normal");set(e,"overflow","hidden");
+    set(e,"text-overflow","clip");set(e,"font-size","13.5px");
+    set(e,"line-height","1.3");});
+  all(".player-page .q-area",function(e){
+    set(e,"display","flex");set(e,"flex-direction","column");});
+  all(".player-page .opt-rows",function(e){
+    set(e,"display","flex");set(e,"flex-direction","column");
+    set(e,"flex","1 1 auto");set(e,"gap","10px");});
+  all(".player-page .opt-wrap",function(e){
+    set(e,"flex","1 1 auto");set(e,"display","flex");});
+  all(".player-page .opt-row",function(e){
+    set(e,"flex","1 1 auto");set(e,"height","100%");
+    set(e,"min-height","68px");set(e,"align-items","center");});
+ }
+ fix();
+ window.addEventListener("hashchange",function(){
+   setTimeout(fix,50);setTimeout(fix,600);});
+ setInterval(fix,1000);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->

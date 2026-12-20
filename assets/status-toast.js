@@ -46,7 +46,15 @@
   mount();
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", mount);
-  var hideTimer = null, flip = false;
+  var hideTimer = null, flip = false, shownAt = 0;
+  function hideToast() {
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    shownAt = 0;
+    if (toast) toast.classList.remove("show");
+  }
+  setInterval(function () {
+    if (shownAt && Date.now() - shownAt > 3000) hideToast();
+  }, 500);
   function announce(hi, enText, urgent, showToast) {
     mount();
     var msg = en() ? enText : hi;
@@ -59,10 +67,9 @@
     if (showToast === false) return;
     toast.textContent = msg;
     toast.classList.add("show");
+    shownAt = Date.now();
     if (hideTimer) clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () {
-      toast.classList.remove("show");
-    }, urgent ? 4200 : 2600);
+    hideTimer = setTimeout(hideToast, urgent ? 3000 : 2400);
   }
   window.erAnnounce = function (hi, enText, urgent) {
     announce(hi, enText || hi, !!urgent, true);
@@ -94,10 +101,15 @@
       }
     }, 60);
   }
-  window.addEventListener("hashchange", function () {
-    try { clearTimeout(hideTimer); } catch (e) {}
-    if (toast) toast.classList.remove("show");
-  });
+  window.addEventListener("hashchange", hideToast);
+  window.addEventListener("popstate", hideToast);
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest(
+        "#btn-submit-final,#btn-solutions,#btn-analysis," +
+        "#btn-retry,#btn-to-home,#ready-begin,#begin-test"))
+      hideToast();
+  }, true);
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
@@ -144,6 +156,7 @@
   /* loader ke yaad rakhe pehle sandesh/click turant dikhao */
   var pending = window.__erStatusQueue || [];
   window.__erStatusQueue = [];
+  if (pending.length > 1) pending = pending.slice(-1);
   pending.forEach(function (item) {
     if (item[0] === "announce")
       announce(item[1], item[2] || item[1], !!item[3], true);
