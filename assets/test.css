@@ -166,3 +166,22 @@ html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections{gap:4px!impo
 html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill{font-size:12.5px!important;padding:0 5px!important;letter-spacing:-.2px!important}
 html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select{flex:0 0 54px!important;width:54px!important;font-size:12px!important;padding:0 1px!important}
 }
+
+/* er-m2330: 360 par section naam poora, palette poore naam 2x2, dohra footer band */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections{gap:3px!important;padding-left:6px!important;padding-right:6px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill{flex:1.25 1 0!important;min-width:0!important;font-size:12px!important;padding:0 2px!important;letter-spacing:-.3px!important;text-overflow:clip!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill:nth-child(2){flex:.62 1 0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select{flex:0 0 50px!important;width:50px!important;font-size:11.5px!important;padding:0 1px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select:last-child{flex:0 0 44px!important;width:44px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail{max-height:92dvh!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page:has(.palette-rail.sheet-open) .player-footer{visibility:hidden!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .pal-legend-rows,html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .legend-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px 12px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .pal-legend-row,html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .legend-item{font-size:13px!important;white-space:normal!important;min-width:0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .sec-prog{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;width:100%!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .sec-prog>*{display:block!important;width:auto!important;max-width:100%!important;min-width:0!important;min-height:52px!important;padding:7px 10px!important;text-align:left!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .sec-prog-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14.5px!important;line-height:1.2!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .sec-prog-meta{white-space:normal!important;font-size:12.5px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .er-pal-actions{position:sticky!important;bottom:0!important;background:inherit!important;padding:8px 0 calc(4px + env(safe-area-inset-bottom))!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail .er-pal-actions button{min-height:52px!important;font-size:16px!important}
+}

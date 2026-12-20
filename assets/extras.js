@@ -3215,7 +3215,7 @@ window.__erGoKendra=function(){
    }
    opened=true;
   }
-  var y=card.getBoundingClientRect().top+window.scrollY-118;
+  var y=card.getBoundingClientRect().top+window.scrollY-172;
   if(Math.abs(window.scrollY-y)>24)window.scrollTo(0,Math.max(0,y));
  },180);
 };
