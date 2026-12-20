@@ -3134,3 +3134,88 @@ var css="@media(max-width:560px){"
 var st=document.createElement('style');st.id='er-m2110';st.textContent=css;
 (document.head||document.documentElement).appendChild(st);
 }catch(e){}})();
+
+/* er-m2145: 'kendra khojo' dabane par page upar-neeche uchhalta tha aur
+   kendra card kabhi dikhta kabhi nahi — ab seedha kendra card par rukta
+   hai, vishay-wise kendra khule milte hain, user chhue to ruk jaata hai.
+   Sidebar mein Install App sabse neeche fold ke paar tha — ab Home ke
+   theek neeche, ek screen mein dikhe. Test list mein pehla Start Now
+   bottom patti ke peeche aadha kata tha — series head/tab/filter chip
+   compact, Start poora ek screen mein. Palette/Solutions ke bhasha/All
+   box 34px chhote the — ab 44px tap. Instructions ka declare checkbox
+   bada. Result ki neeche wali patti ke chaaron button barabar, kata nahi.
+   Content/sawal/hal nahi chhua. */
+(function(){try{
+if(window.__erM2145)return;window.__erM2145=1;
+var css="@media(max-width:560px){"
++".side-group{margin:6px 10px!important;padding:6px!important}"
++".side-brand{min-height:42px!important}"
++".series-head{padding:10px 12px!important;margin-top:6px!important}"
++".series-head h1{font-size:17px!important;margin:0 0 4px!important}"
++".series-tabs{gap:6px!important;padding:4px 2px 6px!important}"
++".series-tabs button{min-height:40px!important;height:40px!important;font-size:13.5px!important;padding:0 6px!important}"
++".view-select{height:44px!important;min-height:44px!important}"
++"#declare-check{width:26px!important;height:26px!important;flex:0 0 26px!important}"
++"}"
++"@media(max-width:380px){"
++".series-head{padding:8px 10px!important}"
++".series-head h1{font-size:16px!important}"
++".series-tabs button{font-size:12.5px!important;min-height:38px!important;height:38px!important}"
++".breadcrumb,.crumbs{margin:4px 0!important;font-size:12.5px!important}"
++"}";
+var st=document.createElement('style');st.id='er-m2145';st.textContent=css;
+(document.head||document.documentElement).appendChild(st);
+function imp(e,p,v){try{if(e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+function tidy(){
+ if(window.innerWidth>560)return;
+ /* Install App Home ke theek neeche */
+ var items=[].slice.call(document.querySelectorAll('.side-item'));
+ var home=null,inst=null;
+ items.forEach(function(e){var t=e.textContent.trim();if(/^Home/.test(t))home=e;if(/Install App|ऐप इंस्टॉल/.test(t))inst=e;});
+ if(home&&inst&&home.parentNode&&inst.previousElementSibling!==home){
+  home.parentNode.insertBefore(inst,home.nextSibling);
+ }
+ document.querySelectorAll('.view-select').forEach(function(e){imp(e,'height','44px');imp(e,'min-height','44px');});
+ var dc2=document.querySelector('#declare-check');
+ if(dc2){imp(dc2,'width','26px');imp(dc2,'height','26px');var lb2=dc2.closest('label');if(lb2)imp(lb2,'min-height','48px');}
+ /* test list filter chip compact, kata nahi */
+ document.querySelectorAll('button').forEach(function(e){
+  var t=e.textContent.trim();
+  if(e.offsetParent&&/^(All Tests|Original Paper|Mock Test|Memory-Based|किए हुए|बाकी)\s*\(/.test(t)){
+   imp(e,'min-height','40px');imp(e,'height','40px');imp(e,'font-size','13px');imp(e,'padding','0 8px');
+   if(e.parentNode){imp(e.parentNode,'gap','6px');imp(e.parentNode,'padding-bottom','4px');}
+  }
+  if(e.offsetParent&&/^(Analysis|Solutions|Reattempt|और विकल्प)/.test(t)){
+   imp(e,'flex','1 1 0');imp(e,'min-width','0');imp(e,'font-size','13.5px');
+   imp(e,'padding','0 4px');imp(e,'white-space','nowrap');
+  }
+ });
+}
+tidy();setInterval(tidy,400);
+document.addEventListener('click',function(){setTimeout(tidy,90);setTimeout(tidy,350);},true);
+/* kendra: seedha card par, uchhal band */
+window.__erGoKendra=function(){
+ try{location.hash='my-study';}catch(e){}
+ var stop=false,t0=Date.now(),opened=false;
+ function userStop(){stop=true;}
+ window.addEventListener('touchstart',userStop,{passive:true,once:true});
+ window.addEventListener('wheel',userStop,{passive:true,once:true});
+ var iv=setInterval(function(){
+  if(stop||Date.now()-t0>6000){clearInterval(iv);return;}
+  var card=document.querySelector('#er-kendra-search-card');
+  if(!card)return;
+  if(!opened){
+   var wrap=card.querySelector('.er-kbox-wrap');
+   var vis=wrap&&wrap.offsetParent&&wrap.getBoundingClientRect().height>10;
+   if(!vis){
+    var btn=[].slice.call(card.querySelectorAll('button')).filter(function(b){
+     return /विषय के अनुसार|subject-wise/i.test(b.textContent);})[0];
+    if(btn)btn.click();
+   }
+   opened=true;
+  }
+  var y=card.getBoundingClientRect().top+window.scrollY-118;
+  if(Math.abs(window.scrollY-y)>24)window.scrollTo(0,Math.max(0,y));
+ },180);
+};
+}catch(e){}})();
