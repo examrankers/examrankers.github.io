@@ -1380,7 +1380,7 @@
     all('.er-result-bar',{'padding':'6px','gap':'7px'});
     document.querySelectorAll('.er-result-bar > button').forEach(function(el){set(el,{'min-height':'50px','height':'50px'});});}
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1423,7 +1423,7 @@
   all('.player-page .legend-item',{'font-size':'12px'});
   all('.player-page .sec-prog-row',{'padding':'6px 8px'});
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1470,7 +1470,7 @@
     var t=(el.textContent||'').trim();
     set(el,{'flex':(/Analysis|Solutions|Reattempt/.test(t)?'1 1 0':'0.85 1 0'),'font-size':'12.5px','padding':'0 4px','min-width':'0','white-space':'nowrap','overflow':'hidden'});});
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class','checked']});}catch(e){}
 })();
 
@@ -1498,7 +1498,7 @@
   all('.er-result-bar',{'bottom':'8px'});
   all('.topbar .lang-switch button,.topbar .ui-lang button',{'min-width':'44px'});
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1530,7 +1530,7 @@
   all('.instr-next',{'min-height':'52px','height':'52px'});
   all('.declare-box input[type=checkbox]',{'width':'26px','height':'26px','flex':'0 0 26px'});
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1565,7 +1565,7 @@
   all('.legend-item',{'min-height':'26px','font-size':'12px','align-items':'center'});
   all('.pal-sq,.pal-btn',{'height':'42px','min-height':'42px','font-size':'14px'});
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1599,7 +1599,7 @@
     if(avail>80){var content=stem.scrollHeight;var h;if(content<=avail){h=Math.max(44,content);}else{h=Math.floor((avail-10)/22.5)*22.5+6;}set(stem,{'flex':'0 0 auto','min-height':'0','height':Math.round(h)+'px','max-height':Math.round(avail)+'px','overflow-y':'auto','padding':'2px 4px 2px 0','margin-bottom':(content>avail?'36px':'0')});var chip=area.querySelector('.er-stem-more');if(chip){set(chip,{'top':Math.round(stem.offsetTop+stem.offsetHeight+3)+'px','right':'16px'});}}
   }
  }catch(e){}}
- f();setInterval(f,1500);
+ f();0/*er-old18 interval band*/;
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1857,7 +1857,7 @@
   try{
     new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
   }catch(e){}
-  setInterval(fit,900);
+  0/*er-old18 interval band*/;
   queue();
 })();
 
@@ -1907,7 +1907,7 @@
     requestAnimationFrame(function(){queued=false;fit();});}
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); queue();
+  0/*er-old18 interval band*/; queue();
 })();
 
 /* er-m0950: Vocabulary chip/button bade aur wrap, PYQ khoj
@@ -1951,7 +1951,7 @@
     requestAnimationFrame(function(){queued=false;fit();});}
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); queue();
+  0/*er-old18 interval band*/; queue();
 })();
 
 /* er-m1010 fixer: inline fixer se ladkar palette/tools/legend bade saaf */
@@ -1989,7 +1989,7 @@
     requestAnimationFrame(function(){queued=false;fit();});}
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); queue();
+  0/*er-old18 interval band*/; queue();
 })();
 
 /* er-m1030 fixer: purane inline fixer ki barabar-unchai wali bandish
@@ -2025,7 +2025,7 @@
     requestAnimationFrame(function(){queued=false;fit();});}
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); queue();
+  0/*er-old18 interval band*/; queue();
 })();
 
 /* er-m1045 fixer: purane inline fixer ke upar hal/sawal/header naap rakho */
@@ -2064,7 +2064,7 @@
     requestAnimationFrame(function(){queued=false;fit();});}
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); queue();
+  0/*er-old18 interval band*/; queue();
 })();
 
 /* er-m1105 fixer: hal/result-patti/palette naap purane inline fixer ke upar rakho */
@@ -2113,7 +2113,7 @@
     requestAnimationFrame(function(){queued=false;fit();});}
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); queue();
+  0/*er-old18 interval band*/; queue();
 })();
 
 /* er-m1120 fixer: palette saare number ek screen, instructions chhota, tools/lang/result tap */
@@ -2153,7 +2153,7 @@
     }catch(e){}
   }
   try{new MutationObserver(function(){fit()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
-  setInterval(fit,900); fit();
+  0/*er-old18 interval band*/; fit();
 })();
 
 /* er-m1145: page badalte hi turant halka dhacha (skeleton) —
@@ -2211,7 +2211,7 @@
     }catch(e){}
   }
   try{new MutationObserver(function(){fit()}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
-  setInterval(fit,600); fit();
+  0/*er-old18 interval band*/; fit();
 })();
 /* er-m1855 stabilizer: ek hi sthir test-screen layout — purane fixers ki ladai se vikalp uchaalna band.
    Test screen ke tay aakaar koi fixer badal hi nahi sakta; baaki sab pehle jaisa. */
@@ -2284,7 +2284,7 @@ fix();
 try{new MutationObserver(schedule).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true});}catch(e){}
 window.addEventListener('resize',schedule);
 document.addEventListener('click',function(){schedule();setTimeout(fix,60);setTimeout(fix,320);},true);
-setInterval(fix,2000);
+0/*er-old18 interval band*/;
 })();
 
 /* er-m2030: phone par kata/glitch khatm — header three-dot screen ke andar,
@@ -2338,7 +2338,7 @@ function tidy(){
  document.querySelectorAll('.declare-box').forEach(function(e){imp(e,'min-height','56px');});
 }
 tidy();
-setInterval(tidy,1000);
+0/*er-old18 interval band*/;
 try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
 document.addEventListener('click',function(){setTimeout(tidy,120);setTimeout(tidy,500);setTimeout(tidy,1000);setTimeout(tidy,1400);},true);
 }catch(e){}})();
@@ -2396,7 +2396,7 @@ function tidy(){
  document.querySelectorAll('.er-sol-toolsrow').forEach(function(e){imp(e,'min-height','48px');imp(e,'align-items','center');});
 }
 tidy();
-setInterval(tidy,350);
+0/*er-old18 interval band*/;
 try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});}catch(x){}
 document.addEventListener('click',function(){setTimeout(tidy,80);setTimeout(tidy,300);setTimeout(tidy,700);},true);
 }catch(e){}})();
@@ -2482,7 +2482,7 @@ function tidy(){
   }
  });
 }
-tidy();setInterval(tidy,400);
+tidy();0/*er-old18 interval band*/;
 document.addEventListener('click',function(){setTimeout(tidy,90);setTimeout(tidy,350);},true);
 /* kendra: seedha card par, uchhal band */
 window.__erGoKendra=function(){
@@ -2535,6 +2535,6 @@ function fix(){
   if(!e.offsetParent)return;
   imp(e,'height','44px');imp(e,'min-height','44px');});
 }
-fix();setInterval(fix,250);
+fix();0/*er-old18 interval band*/;
 document.addEventListener('click',function(){setTimeout(fix,60);setTimeout(fix,300);},true);
 }catch(e){}})();
