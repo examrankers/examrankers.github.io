@@ -25,6 +25,54 @@
    return new MO(wrapped);};
   window.MutationObserver.prototype=MO.prototype;}catch(e){}
 })();
+/* er-m1410: fixer scheduler — saare 700-1700ms wale fixer interval ek
+   kendriya batch mein: page badle/tap/naya hissa aaye to turant, khaali
+   baithe phone par keval har ~6s mein ek suraksha batch, woh bhi chhote
+   tukdon mein taaki tap na ruke. Dikhawat wahi, phone ka bojh kam. */
+(function(){try{
+if(window.__erFixSched)return;window.__erFixSched=1;
+var realSI=window.setInterval,realCI=window.clearInterval;
+var jobs=new Map(),nextId=900000,tick=0,dirty=true,lastHash=location.hash,lastAct=Date.now(),mo=null,running=false,lastBatch=0,pendingForce=false;
+function watch(){if(mo||!document.body||!window.MutationObserver)return;
+ mo=new (window.__erRealMO||MutationObserver)(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type!=="childList")continue;
+  for(var j=0;j<m.addedNodes.length;j++)if(m.addedNodes[j].nodeType===1){dirty=true;return;}
+  for(var j=0;j<m.removedNodes.length;j++)if(m.removedNodes[j].nodeType===1){dirty=true;return;}}});
+ mo.observe(document.body,{childList:true,subtree:true});}
+function runBatch(force){tick++;var h=location.hash;if(h!==lastHash){lastHash=h;dirty=true;}
+ if(document.hidden)return;if(running){if(force)pendingForce=true;return;}
+ var now=Date.now(),recent=now-lastAct<4000;
+ if(!force&&now-lastBatch<(recent?1200:3000))return;
+ if(!force&&!dirty&&!recent&&now-lastBatch<12000)return;
+ lastBatch=now;dirty=false;watch();running=true;window.__erFixStats=(window.__erFixStats||0)+1;
+ var list=Array.from(jobs.values()),i=0,chunk=(force||recent)?10:2;window.__erFixJobs=list.length;
+ if(mo)mo.disconnect();
+ (function step(){var end=Math.min(i+chunk,list.length);
+   for(;i<end;i++){try{list[i]();}catch(e){}}
+   if(i<list.length){setTimeout(step,0);return;}
+   running=false;
+   if(mo&&document.body)mo.observe(document.body,{childList:true,subtree:true});
+   if(pendingForce){pendingForce=false;setTimeout(function(){runBatch(true);},120);}
+   else if(dirty)setTimeout(runBatch,120);
+  })();}
+realSI(runBatch,1500);
+function poke(){lastAct=Date.now();dirty=true;setTimeout(function(){runBatch(true);},60);setTimeout(function(){runBatch(true);},450);setTimeout(function(){runBatch(true);},1300);}
+document.addEventListener("pointerdown",poke,true);
+document.addEventListener("click",poke,true);
+window.addEventListener("hashchange",poke);
+window.setInterval=function(fn,d){var args=[].slice.call(arguments,2);
+ if(typeof fn==="function"&&d>=700&&d<=1700){var id=++nextId;
+  jobs.set(id,function(){fn.apply(null,args);});dirty=true;watch();return id;}
+ return realSI.apply(window,arguments);};
+window.clearInterval=function(id){if(jobs.has(id)){jobs.delete(id);return;}return realCI(id);};
+var RealMO=window.MutationObserver;window.__erRealMO=RealMO;
+window.MutationObserver=function(cb){var src="";try{src=String(cb);}catch(e){}
+ var fixer=(cb&&(cb.name==="queue"||cb.name==="fit"||cb.name==="check"))||src.indexOf("pend=true")>-1||/^function\s*\(\)\s*\{\s*fit\(\)\s*\}$/.test(src.trim());
+ if(!fixer)return new RealMO(cb);
+ var id=++nextId;
+ this.observe=function(){jobs.set(id,function(){try{cb([],null);}catch(e){}});dirty=true;};
+ this.disconnect=function(){jobs.delete(id);};
+ this.takeRecords=function(){return[];};};
+}catch(e){}})();
 /* ExamRankers extras: homepage aur saare category page ka
    saajha code — offline banner, PWA/SW suchna, offline/settings/
    bhasha ke chhote lazy loader (zoom/keyboard/modal/status/
@@ -2837,3 +2885,16 @@ f();setInterval(f,1500);})();
 /* er-m1225: halki CSS ke saath wahi vyavhaar. */
 /* er-m1255 */
 /* er-m1305 */
+/* er-m1410 antim fixer: search saaf-karo 44px, test Tools button 44px,
+   sawal-vikalp gap kam — sabse aakhir mein taaki yahi naap rahe */
+(function(){function f(){try{if(window.innerWidth>640)return;
+ document.querySelectorAll(".search-clear").forEach(function(e){
+  e.style.setProperty("min-height","44px","important");
+  e.style.setProperty("min-width","44px","important");});
+ document.querySelectorAll(".player-page .q-tools button").forEach(function(e){
+  e.style.setProperty("height","44px","important");
+  e.style.setProperty("min-height","44px","important");});
+ document.querySelectorAll(".player-page .opt-rows").forEach(function(e){
+  e.style.setProperty("margin-top","6px","important");});
+ }catch(e){}}
+ f();setInterval(f,1500);})();
