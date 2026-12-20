@@ -181,3 +181,20 @@ html body:not(#a):not(#a):not(#a):not(#a) #er-dots-btn{width:38px!important;heig
  html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row{min-height:0!important;height:auto!important;padding:11px 6px 10px!important;gap:3px!important;justify-content:center!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row>*{margin:0!important;line-height:1.25!important}
 }
+
+/* er-m0150 mobile: home exam card beech mein exam naam line khaali jagah band, result Correct/Incorrect/Skipped label-count ek line neeche rang-patti, action button barabar unchai, lambe sawal chip sawal ke neeche khaali jagah mein */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-card h3{min-height:34px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-exams{display:block!important;font-size:10.5px!important;line-height:1.35!important;color:#5b6b8c!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin-top:1px!important;font-weight:600!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-counts{margin-top:7px!important;padding-top:7px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-rows{gap:8px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"lab cnt" "track track"!important;align-items:center!important;column-gap:8px!important;row-gap:7px!important;padding:10px 12px 11px!important;text-align:left!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row>span:first-child{grid-area:lab!important;text-align:left!important;font-size:13.5px!important;font-weight:700!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row .cnt{grid-area:cnt!important;text-align:right!important;font-size:19px!important;font-weight:800!important;line-height:1!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row .bar-track{grid-area:track!important;display:block!important;height:7px!important;border-radius:99px!important;background:rgba(100,116,139,.18)!important;overflow:hidden!important;width:100%!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .bar-row .bar-fill{display:block!important;height:100%!important;border-radius:99px!important;min-width:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions{align-items:stretch!important;gap:8px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button,html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions a{height:100%!important;min-height:60px!important;font-size:13.5px!important;line-height:1.25!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button span,html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions a span{display:inline-block!important}
+ #er-stem-hint{transform:translateY(5px)!important}
+}
