@@ -2485,14 +2485,20 @@ function tidy(){
 tidy();0/*er-old18 interval band*/;
 document.addEventListener('click',function(){setTimeout(tidy,90);setTimeout(tidy,350);},true);
 /* kendra: seedha card par, uchhal band */
-window.__erGoKendra=function(){
+window.__erGoKendra=function(){/* er-m0035: kendra tap par My Study ka upar hissa jhalak nahi; halka dhacha tab tak jab tak kendra card apni jagah par na aa jaye, phir seedha card dikhe */
+ var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
+ var ov=document.createElement('div');ov.id='er-kendra-wait';ov.setAttribute('role','status');
+ ov.style.cssText='position:fixed;inset:0;z-index:9991;background:var(--bg,#f4f6fb);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 19px system-ui,sans-serif';
+ ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>';
+ document.body.appendChild(ov);
  try{location.hash='my-study';}catch(e){}
- var stop=false,t0=Date.now(),opened=false;
- function userStop(){stop=true;}
+ var stop=false,t0=Date.now(),opened=false,settled=0;
+ function done(){if(ov.parentNode)ov.remove();}
+ function userStop(){stop=true;done();}
  window.addEventListener('touchstart',userStop,{passive:true,once:true});
  window.addEventListener('wheel',userStop,{passive:true,once:true});
  var iv=setInterval(function(){
-  if(stop||Date.now()-t0>6000){clearInterval(iv);return;}
+  if(stop||Date.now()-t0>6000){clearInterval(iv);done();return;}
   var card=document.querySelector('#er-kendra-search-card');
   if(!card)return;
   if(!opened){
@@ -2507,7 +2513,9 @@ window.__erGoKendra=function(){
   }
   var y=card.getBoundingClientRect().top+window.scrollY-172;
   if(Math.abs(window.scrollY-y)>24)window.scrollTo(0,Math.max(0,y));
- },180);
+  var top=card.getBoundingClientRect().top;
+  if(top>100&&top<260){settled++;if(settled>=2)done();}else settled=0;
+ },60);
 };
 }catch(e){}})();
 
@@ -2537,4 +2545,27 @@ function fix(){
 }
 fix();0/*er-old18 interval band*/;
 document.addEventListener('click',function(){setTimeout(fix,60);setTimeout(fix,300);},true);
+}catch(e){}})();
+
+/* er-m0035: lambe sawal mein card ke andar aur hissa hai to neeche ishara chip; aakhir par pahunche to chip gayab */
+(function(){try{
+if(window.__erM0035)return;window.__erM0035=1;
+var chip=null;
+function tick(){
+ var stem=document.querySelector('.player-page .er-stem');
+ var show=false;
+ if(stem&&window.innerWidth<=640&&stem.offsetParent){
+  show=stem.scrollHeight-stem.clientHeight>24&&stem.scrollTop<stem.scrollHeight-stem.clientHeight-10;
+ }
+ if(show){
+  if(!chip){chip=document.createElement('div');chip.id='er-stem-hint';chip.setAttribute('aria-hidden','true');
+   chip.style.cssText='position:fixed;z-index:65;pointer-events:none;background:rgba(249,115,22,.95);color:#fff;font:700 12.5px system-ui,sans-serif;padding:5px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap';
+   document.body.appendChild(chip);}
+  var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
+  chip.textContent=en?'More below ↓':'नीचे और है ↓';var r=stem.getBoundingClientRect();chip.style.top=(r.bottom-6)+'px';chip.style.right=Math.max(10,window.innerWidth-r.right+12)+'px';
+  chip.style.display='block';
+ }else if(chip){chip.style.display='none';}
+}
+setInterval(tick,450);
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('er-stem'))tick();},true);
 }catch(e){}})();

@@ -92,3 +92,14 @@ html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn img{width:100%!important
 html body:not(#a):not(#a):not(#a):not(#a) .er-dots-wrap{order:5!important;flex:0 0 38px!important;width:38px!important}
 html body:not(#a):not(#a):not(#a):not(#a) #er-dots-btn{width:38px!important;height:44px!important;border-radius:12px!important}
 }
+
+/* er-m0035 mobile: test tool pill kate nahi, instructions saaf, result badge text par na chadhe */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .q-tools:not(.tools-open){padding:5px 2px!important;overflow:visible!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page .instr-top-right{display:none!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page{padding-bottom:30px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page .instr-tab{min-height:44px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page .declare-box{min-height:54px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:8px 4px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page #declare-check{width:36px!important;height:36px!important;flex:0 0 36px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .outline-cyan-btn .num{position:static!important;display:inline-block!important;background:#e3e9ff!important;color:#27337a!important;border-radius:999px!important;padding:1px 8px!important;margin-left:5px!important;font-size:12.5px!important;line-height:1.5!important;vertical-align:middle!important}
+}

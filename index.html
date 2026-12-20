@@ -223,14 +223,20 @@ if(styled||Date.now()-t0>7000){clearInterval(iv);idle();}
 else if(n>80)clearInterval(iv);},150);})();</script>
     <script>/* er-m1535: extras.js home dikhne ke baad idle mein; tap/kunji/hash par turant, test/a11y/low-data par turant. Kendra box tap: My Study ki kendra khoj seedha khule. */
 (function(){var done=false;
-window.__erGoKendra=function(){/* er-m2155: pehla tap bhi seedha kendra card par, uchhal band, vishay-wise khula; keyboard apne aap na khule */
+window.__erGoKendra=function(){/* er-m0035: kendra tap par My Study ka upar hissa jhalak nahi; halka dhacha tab tak jab tak kendra card apni jagah par na aa jaye, phir seedha card dikhe */
+ var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
+ var ov=document.createElement('div');ov.id='er-kendra-wait';ov.setAttribute('role','status');
+ ov.style.cssText='position:fixed;inset:0;z-index:9991;background:var(--bg,#f4f6fb);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 19px system-ui,sans-serif';
+ ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>';
+ document.body.appendChild(ov);
  try{location.hash='my-study';}catch(e){}
- var stop=false,t0=Date.now(),opened=false;
- function userStop(){stop=true;}
+ var stop=false,t0=Date.now(),opened=false,settled=0;
+ function done(){if(ov.parentNode)ov.remove();}
+ function userStop(){stop=true;done();}
  window.addEventListener('touchstart',userStop,{passive:true,once:true});
  window.addEventListener('wheel',userStop,{passive:true,once:true});
  var iv=setInterval(function(){
-  if(stop||Date.now()-t0>6000){clearInterval(iv);return;}
+  if(stop||Date.now()-t0>6000){clearInterval(iv);done();return;}
   var card=document.querySelector('#er-kendra-search-card');
   if(!card)return;
   if(!opened){
@@ -245,7 +251,10 @@ window.__erGoKendra=function(){/* er-m2155: pehla tap bhi seedha kendra card par
   }
   var y=card.getBoundingClientRect().top+window.scrollY-172;
   if(Math.abs(window.scrollY-y)>24)window.scrollTo(0,Math.max(0,y));
- },180);};
+  var top=card.getBoundingClientRect().top;
+  if(top>100&&top<260){settled++;if(settled>=2)done();}else settled=0;
+ },60);
+};
 function load(){if(done)return;if(document.getElementById('er-home-snap')){setTimeout(load,500);return;}done=true;
  var s=document.createElement('script');s.src='assets/extras.js';s.async=true;try{s.fetchPriority=(urgent||(h&&h!=='home'))?'auto':'low';}catch(e){} /* er-m1817 */
  s.onerror=function(){done=false;setTimeout(load,3000);};

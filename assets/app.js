@@ -231,3 +231,26 @@ var tbSrcLoading={};function ensureTestData(e,t){var r=findCat(e);if(r)if(entryL
     }
   };
 })();
+
+/* er-m0035: lambe sawal mein card ke andar aur hissa hai to neeche ishara chip; aakhir par pahunche to chip gayab */
+(function(){try{
+if(window.__erM0035)return;window.__erM0035=1;
+var chip=null;
+function tick(){
+ var stem=document.querySelector('.player-page .er-stem');
+ var show=false;
+ if(stem&&window.innerWidth<=640&&stem.offsetParent){
+  show=stem.scrollHeight-stem.clientHeight>24&&stem.scrollTop<stem.scrollHeight-stem.clientHeight-10;
+ }
+ if(show){
+  if(!chip){chip=document.createElement('div');chip.id='er-stem-hint';chip.setAttribute('aria-hidden','true');
+   chip.style.cssText='position:fixed;z-index:65;pointer-events:none;background:rgba(249,115,22,.95);color:#fff;font:700 12.5px system-ui,sans-serif;padding:5px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap';
+   document.body.appendChild(chip);}
+  var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
+  chip.textContent=en?'More below ↓':'नीचे और है ↓';var r=stem.getBoundingClientRect();chip.style.top=(r.bottom-6)+'px';chip.style.right=Math.max(10,window.innerWidth-r.right+12)+'px';
+  chip.style.display='block';
+ }else if(chip){chip.style.display='none';}
+}
+setInterval(tick,450);
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('er-stem'))tick();},true);
+}catch(e){}})();
