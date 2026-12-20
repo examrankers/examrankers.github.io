@@ -528,6 +528,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     var s = document.createElement("script");
     s.src = "assets/extras-lazy.js";
     s.async = true;
+    try { s.fetchPriority = "low"; } catch (e) {} /* er-m1817 */
     s.onload = function () { window.__erExtrasLazy = 1; };
     s.onerror = function () { loading = false; };
     document.head.appendChild(s);
@@ -572,9 +573,15 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       load();
     } else load();
   }, true);
-  document.addEventListener("pointerdown", load, true);
-  window.addEventListener("scroll", load,
-    { passive: true, once: true });
+  /* er-m1817: har pehle sparsh/scroll par extras-lazy nahi -
+     wohi sparsh exam/test khol raha hota hai, use pehle raasta.
+     Figure/kunji/suchna/focus par upar ke sanket load karte hain,
+     baaki idle mein aa jaati hai. Aakhri sparsh yaad rakho taaki
+     idle load tap ke turant baad na ghuse. */
+  window.__erLastTap = 0;
+  document.addEventListener("pointerdown", function () {
+    window.__erLastTap = Date.now();
+  }, true);
   document.addEventListener("focusin", function (e) {
     var t = e.target;
     if (t && t.closest &&
@@ -594,9 +601,12 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       var idleTries = 0;
       var idleLoad = function () {
         idleTries++;
-        var ready = document.querySelector(".er-cat-card") ||
-          document.querySelector(".player-page,.instr-page") ||
-          idleTries > 40;
+        var busyPage = document.querySelector(
+          ".player-page,.instr-page");
+        var recentTap = Date.now() -
+          (window.__erLastTap || 0) < 3000;
+        var ready = (document.querySelector(".er-cat-card") &&
+            !busyPage && !recentTap) || idleTries > 60;
         if (!ready) { setTimeout(idleLoad, 500); return; }
         if (window.requestIdleCallback)
           requestIdleCallback(load, { timeout: 9000 });
