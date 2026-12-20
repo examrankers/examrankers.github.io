@@ -1380,7 +1380,7 @@
     all('.er-result-bar',{'padding':'6px','gap':'7px'});
     document.querySelectorAll('.er-result-bar > button').forEach(function(el){set(el,{'min-height':'50px','height':'50px'});});}
  }catch(e){}}
- f();setInterval(f,400);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1423,7 +1423,7 @@
   all('.player-page .legend-item',{'font-size':'12px'});
   all('.player-page .sec-prog-row',{'padding':'6px 8px'});
  }catch(e){}}
- f();setInterval(f,400);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1470,7 +1470,7 @@
     var t=(el.textContent||'').trim();
     set(el,{'flex':(/Analysis|Solutions|Reattempt/.test(t)?'1 1 0':'0.85 1 0'),'font-size':'12.5px','padding':'0 4px','min-width':'0','white-space':'nowrap','overflow':'hidden'});});
  }catch(e){}}
- f();setInterval(f,250);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class','checked']});}catch(e){}
 })();
 
@@ -1498,7 +1498,7 @@
   all('.er-result-bar',{'bottom':'8px'});
   all('.topbar .lang-switch button,.topbar .ui-lang button',{'min-width':'44px'});
  }catch(e){}}
- f();setInterval(f,250);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1530,7 +1530,7 @@
   all('.instr-next',{'min-height':'52px','height':'52px'});
   all('.declare-box input[type=checkbox]',{'width':'26px','height':'26px','flex':'0 0 26px'});
  }catch(e){}}
- f();setInterval(f,250);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1565,7 +1565,7 @@
   all('.legend-item',{'min-height':'26px','font-size':'12px','align-items':'center'});
   all('.pal-sq,.pal-btn',{'height':'42px','min-height':'42px','font-size':'14px'});
  }catch(e){}}
- f();setInterval(f,60);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1596,10 +1596,10 @@
   var area=document.querySelector('.player-page .q-area'),stem=document.querySelector('.player-page .er-stem'),opts=document.querySelector('.player-page .opt-rows'),head=document.querySelector('.player-page .q-head-row');
   if(area&&stem&&opts&&head){
     var avail=area.clientHeight-head.offsetHeight-opts.offsetHeight-16;
-    if(avail>80){var content=stem.scrollHeight;var h;if(content<=avail){h=Math.max(44,content);}else{h=Math.floor((avail-10)/24.65)*24.65+10;}set(stem,{'flex':'0 0 auto','min-height':'0','height':Math.round(h)+'px','max-height':Math.round(avail)+'px','overflow-y':'auto','padding':'2px 4px 2px 0'});var chip=area.querySelector('.er-stem-more');if(chip){set(chip,{'top':Math.round(stem.offsetTop+stem.offsetHeight-13)+'px','right':'16px'});}}
+    if(avail>80){var content=stem.scrollHeight;var h;if(content<=avail){h=Math.max(44,content);}else{h=Math.floor((avail-42)/24.65)*24.65+6;}set(stem,{'flex':'0 0 auto','min-height':'0','height':Math.round(h)+'px','max-height':Math.round(avail)+'px','overflow-y':'auto','padding':'2px 4px 2px 0','margin-bottom':(content>avail?'36px':'0')});var chip=area.querySelector('.er-stem-more');if(chip){set(chip,{'top':Math.round(stem.offsetTop+stem.offsetHeight+3)+'px','right':'16px'});}}
   }
  }catch(e){}}
- f();setInterval(f,30);
+ f();setInterval(f,450);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
 
@@ -1663,4 +1663,59 @@
     new MutationObserver(maybePrefetch).observe(document.documentElement,{childList:true,subtree:true});
   }catch(e){}
   maybePrefetch();
+})();
+
+/* er-m0815: lambe sawal ko poori screen par bade aksharon mein
+   padhen — sawal ya 'aur' chip dabane par neeche se padhai-patal
+   khulta hai, poora sawal (aakriti sahit) ek saath dikhta hai,
+   'Vikalp dekhen' dabate hi wapas wahi sawal, jawab waisa hi.
+   Chhote sawal par patal nahi khulta. */
+(function(){
+  if(window.__erM0815)return; window.__erM0815=1;
+  function isEn(){
+    var sel=document.querySelector('.player-page .q-head-row select');
+    if(sel&&sel.value)return sel.value==='en';
+    return (document.documentElement.lang||'hi').indexOf('en')===0;
+  }
+  function closeReader(){
+    var r=document.getElementById('er-q-reader');
+    if(r)r.remove();
+  }
+  function openReader(stem){
+    closeReader();
+    var en=isEn();
+    var wrap=document.createElement('div');
+    wrap.id='er-q-reader'; wrap.setAttribute('role','dialog');
+    wrap.setAttribute('aria-label',en?'Full question':'पूरा सवाल');
+    var clone=stem.cloneNode(true);
+    clone.querySelectorAll('.er-stem-more,button').forEach(function(e){e.remove();});
+    clone.removeAttribute('style'); clone.className='';
+    wrap.innerHTML='<div class="er-qr-sheet"><div class="er-qr-head">'+
+      '<span class="er-qr-title">'+(en?'Full question':'पूरा सवाल')+'</span>'+
+      '<button type="button" class="er-qr-close">'+(en?'See options':'विकल्प देखें')+'</button></div>'+
+      '<div class="er-qr-body"></div></div>';
+    wrap.querySelector('.er-qr-body').appendChild(clone);
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click',function(e){
+      if(e.target===wrap||e.target.closest('.er-qr-close'))closeReader();
+    });
+  }
+  document.addEventListener('click',function(e){
+    if(window.innerWidth>640)return;
+    var stem=e.target.closest?e.target.closest('.player-page .er-stem'):null;
+    var chip=e.target.closest?e.target.closest('.player-page .er-stem-more'):null;
+    if(chip){
+      var s=document.querySelector('.player-page .er-stem');
+      if(s){e.preventDefault();e.stopPropagation();openReader(s);}
+      return;
+    }
+    if(!stem)return;
+    if(e.target.closest('a,button,select,input'))return;
+    if(stem.scrollHeight<=stem.clientHeight+8)return;
+    if(window.getSelection&&String(window.getSelection()).length>0)return;
+    openReader(stem);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeReader();
+  });
 })();

@@ -1377,3 +1377,15 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 #er-test-opening .er-open-txt{font-size:19px;font-weight:700;line-height:1.4}
 #er-test-opening .er-open-sub{font-size:14px;opacity:.75;line-height:1.5;max-width:300px}
 @keyframes erOpenSpin{to{transform:rotate(360deg)}}
+
+/* er-m0815: lambe sawal ke liye poori screen padhai-patal */
+#er-q-reader{position:fixed;inset:0;z-index:100001;background:rgba(4,10,28,.72);display:flex;align-items:flex-end;justify-content:center}
+#er-q-reader .er-qr-sheet{background:#0d1b3e;color:#fff;width:100%;max-height:92dvh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;box-shadow:0 -12px 40px rgba(0,0,0,.45)}
+#er-q-reader .er-qr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#er-q-reader .er-qr-title{font-size:15px;font-weight:700;opacity:.85}
+#er-q-reader .er-qr-close{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#f97316;color:#fff;font-size:16px;font-weight:800}
+#er-q-reader .er-qr-body,#er-q-reader .er-qr-body *{color:#fff!important}
+#er-q-reader .er-qr-body{overflow-y:auto;font-size:18.5px;line-height:1.6;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+#er-q-reader .er-qr-body img{max-width:100%;height:auto;border-radius:10px;background:#fff}
+#er-q-reader .er-qr-body table{max-width:100%;overflow-x:auto;display:block}
+.player-page .er-stem-more{min-height:30px!important;padding:4px 14px!important;font-size:13px!important;font-weight:800!important;z-index:5!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
