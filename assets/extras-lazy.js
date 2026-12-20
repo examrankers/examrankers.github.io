@@ -1602,3 +1602,65 @@
  f();setInterval(f,30);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
+
+/* er-m0800: Start dabane par test jaldi khule —
+   1) test list dikhte hi test ki filein peeche (idle, low priority)
+      pehle load, taaki Start par intezaar na ho;
+   2) Start dabate hi turant 'test khul raha hai' skeleton,
+      Instructions aate hi hat jaye. Dheeme net par khaali
+      screen dekhkar student ko lagega nahi ki test atka hai. */
+(function(){
+  if(window.__erM0800)return; window.__erM0800=1;
+  var BUNDLE=["assets/test.css","assets/player-shared.js","assets/test-ui.js"];
+  var prefetched={};
+  function prefetch(url){
+    if(prefetched[url])return; prefetched[url]=1;
+    try{
+      var l=document.createElement("link");
+      l.rel="prefetch"; l.href=url;
+      l.as=url.slice(-4)===".css"?"style":"script";
+      document.head.appendChild(l);
+    }catch(e){}
+  }
+  function prefetchBundle(){ BUNDLE.forEach(prefetch); }
+  function idle(fn){
+    if(window.requestIdleCallback) requestIdleCallback(fn,{timeout:2500});
+    else setTimeout(fn,600);
+  }
+  var bundleQueued=false;
+  function maybePrefetch(){
+    if(bundleQueued)return;
+    if(document.querySelector(".start-now,.series-card")){
+      bundleQueued=true; idle(prefetchBundle);
+    }
+  }
+  function showOpening(){
+    if(document.querySelector(".instr-page"))return;
+    if(document.getElementById("er-test-opening"))return;
+    var hi=(document.documentElement.lang||"hi").indexOf("en")!==0;
+    var d=document.createElement("div");
+    d.id="er-test-opening"; d.setAttribute("role","status");
+    d.innerHTML='<div class="er-open-spin"></div>'+
+      '<div class="er-open-txt">'+(hi?"टेस्ट खुल रहा है…":"Opening your test…")+'</div>'+
+      '<div class="er-open-sub">'+(hi?"धीमे इंटरनेट पर थोड़ा समय लग सकता है, पेज बंद न करें।":"On a slow connection this can take a few seconds. Please keep this page open.")+'</div>';
+    document.body.appendChild(d);
+    var t0=Date.now();
+    var iv=setInterval(function(){
+      if(document.querySelector(".instr-page,.opt-row")||Date.now()-t0>20000){
+        clearInterval(iv); d.remove();
+      }
+    },200);
+  }
+  document.addEventListener("pointerdown",function(e){
+    var t=e.target;
+    if(t.closest&&t.closest(".series-card")) prefetchBundle();
+    if(t.closest&&t.closest(".start-now")){
+      prefetchBundle();
+      showOpening();
+    }
+  },true);
+  try{
+    new MutationObserver(maybePrefetch).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+  maybePrefetch();
+})();
