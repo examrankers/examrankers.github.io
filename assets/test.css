@@ -1419,3 +1419,23 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 #er-q-reader .er-qr-body img{max-width:100%;height:auto;border-radius:10px;background:#fff}
 #er-q-reader .er-qr-body table{max-width:100%;overflow-x:auto;display:block}
 .player-page .er-stem-more{min-height:30px!important;padding:4px 14px!important;font-size:13px!important;font-weight:800!important;z-index:5!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+
+/* er-m0835: aakriti wale sawal mobile par saaf — vikalp ki tasveer
+   card ke andar samaaye, ek dusre par na chadhe; tasveer dabane par
+   badi dikhe; tairta palette button vikalp na dhake */
+@media(max-width:640px){
+html body .player-page .pal-dots-open{display:none!important}
+html body .player-page .opt-row{overflow:hidden!important}
+html body .player-page .opt-row .opt-text{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+html body .player-page .opt-row .opt-text img{max-height:52px!important;width:auto!important;max-width:58%!important;object-fit:contain!important;background:#fff!important;border-radius:8px!important;padding:2px!important;box-sizing:border-box!important;flex:0 1 auto!important}
+html body .player-page .er-stem img{max-height:118px!important;width:auto!important;max-width:96%!important;object-fit:contain!important}
+html body .player-page .opt-row:has(img){min-height:64px!important}
+}
+#er-fig-viewer{position:fixed;inset:0;z-index:100002;background:rgba(4,10,28,.78);display:flex;align-items:flex-end;justify-content:center}
+#er-fig-viewer .er-fv-sheet{background:#0d1b3e;color:#fff;width:100%;max-height:94dvh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;box-shadow:0 -12px 40px rgba(0,0,0,.45)}
+#er-fig-viewer .er-fv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#er-fig-viewer .er-fv-title{font-size:15px;font-weight:700;opacity:.85}
+#er-fig-viewer .er-fv-close{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#f97316;color:#fff;font-size:16px;font-weight:800}
+#er-fig-viewer .er-fv-body{overflow-y:auto;text-align:center}
+#er-fig-viewer .er-fv-body img{width:min(88vw,520px);max-width:100%;height:auto;background:#fff;border-radius:12px;padding:8px;box-sizing:border-box}
+#er-fig-viewer .er-fv-note{margin-top:10px;font-size:13.5px;opacity:.8;text-align:center}

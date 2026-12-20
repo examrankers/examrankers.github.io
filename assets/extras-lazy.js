@@ -1719,3 +1719,48 @@
     if(e.key==='Escape')closeReader();
   });
 })();
+
+/* er-m0835: test mein kisi bhi aakriti (sawal ya vikalp) ko dabane
+   par woh poori chaudaai mein badi dikhti hai, taaki chhoti tasveer
+   mein akshar/aakriti saaf padh sakein. Band karke wapas wahi sawal,
+   jawab waisa hi. Vikalp chunna card ke baaki hisse se hota hai. */
+(function(){
+  if(window.__erM0835)return; window.__erM0835=1;
+  function isEn(){
+    var sel=document.querySelector('.player-page .q-head-row select');
+    if(sel&&sel.value)return sel.value==='en';
+    return (document.documentElement.lang||'hi').indexOf('en')===0;
+  }
+  function closeViewer(){
+    var r=document.getElementById('er-fig-viewer');
+    if(r)r.remove();
+  }
+  function openViewer(img){
+    closeViewer();
+    var en=isEn();
+    var wrap=document.createElement('div');
+    wrap.id='er-fig-viewer'; wrap.setAttribute('role','dialog');
+    wrap.setAttribute('aria-label',en?'Figure':'आकृति');
+    wrap.innerHTML='<div class="er-fv-sheet"><div class="er-fv-head">'+
+      '<span class="er-fv-title">'+(en?'Figure':'आकृति')+'</span>'+
+      '<button type="button" class="er-fv-close">'+(en?'Back':'वापस जाएँ')+'</button></div>'+
+      '<div class="er-fv-body"><img alt=""></div>'+
+      '<div class="er-fv-note">'+(en?'Tap the option card to choose the answer':'जवाब चुनने के लिए विकल्प कार्ड पर दबाएँ')+'</div></div>';
+    var big=wrap.querySelector('.er-fv-body img');
+    big.src=img.currentSrc||img.src; big.alt=img.alt||'';
+    document.body.appendChild(wrap);
+    wrap.addEventListener('click',function(e){
+      if(e.target===wrap||e.target.closest('.er-fv-close'))closeViewer();
+    });
+  }
+  document.addEventListener('click',function(e){
+    if(window.innerWidth>640)return;
+    var img=e.target.closest?e.target.closest('.player-page .er-stem img,.player-page .opt-row img'):null;
+    if(!img)return;
+    e.preventDefault(); e.stopPropagation();
+    openViewer(img);
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeViewer();
+  });
+})();
