@@ -2465,3 +2465,52 @@ f();setInterval(f,500);})();
   setInterval(fit,200);
   queue();
 })();
+
+/* er-m0935: Solutions ek-screen (sawal-hissa santulit unchai,
+   vikalp saghan, hal turant neeche dikhe); Result aur
+   Instructions mein neeche ki patti ke liye jagah. */
+(function(){
+  if(window.__erM0935)return; window.__erM0935=1;
+  function imp(el,prop,val){try{
+    if(el.style.getPropertyValue(prop)!==val||el.style.getPropertyPriority(prop)!=='important')
+      el.style.setProperty(prop,val,'important');}catch(e){}}
+  function fit(){
+    if(window.innerWidth>640)return;
+    try{
+      var page=document.querySelector('.player-page');
+      if(page&&page.querySelector('.sol-body')){
+        var stem=page.querySelector('.er-stem');
+        var q=page.querySelector('.q-text');
+        if(stem){imp(stem,'max-height','124px');imp(stem,'height','auto');
+          imp(stem,'overflow-y','auto');imp(stem,'margin-bottom','6px');}
+        if(q){imp(q,'font-size','15px');imp(q,'line-height','1.36');
+          imp(q,'max-height','124px');imp(q,'overflow-y','auto');}
+        page.querySelectorAll('.opt-row').forEach(function(o){
+          imp(o,'min-height','44px');imp(o,'padding-top','5px');
+          imp(o,'padding-bottom','5px');imp(o,'font-size','15px');});
+        var rows=page.querySelector('.opt-rows');
+        if(rows){imp(rows,'gap','5px');imp(rows,'margin-top','4px');}
+        var lang=page.querySelector('#player-lang');
+        if(lang){imp(lang,'width','88px');imp(lang,'min-width','88px');
+          imp(lang,'flex','0 0 88px');imp(lang,'height','34px');
+          imp(lang,'min-height','34px');}
+        page.querySelectorAll('.er-sol-toolsrow button').forEach(function(b){
+          imp(b,'min-height','42px');imp(b,'height','42px');});
+        var sol=page.querySelector('.sol-body');
+        if(sol)imp(sol,'margin-top','6px');
+      }
+      if(document.querySelector('.er-result-bar')){
+        var m=document.querySelector('main')||document.getElementById('app');
+        if(m)imp(m,'padding-bottom','104px');
+      }
+      var instr=document.querySelector('.instr-page');
+      if(instr)imp(instr,'padding-bottom','118px');
+    }catch(e){}
+  }
+  var queued=false;
+  function queue(){if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;fit();});}
+  try{new MutationObserver(queue).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+  setInterval(fit,250); queue();
+})();
