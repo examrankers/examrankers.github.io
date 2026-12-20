@@ -2389,7 +2389,7 @@ function tidy(){
   imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');imp(e,'font-size','11.5px');
  });
  document.querySelectorAll('.sec-prog').forEach(function(e){imp(e,'display','grid');imp(e,'grid-template-columns','1fr 1fr');imp(e,'gap','8px');});
- document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'76px':'64px'):'74px';imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
+ document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'74px':'74px'):'76px'; /* er-m2110 */imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
  document.querySelectorAll('button').forEach(function(e){var t=e.textContent.trim();if(/^(Pause|Mark|Bookmark|Tools)/.test(t)&&window.innerWidth<=380){imp(e,'font-size','12.5px');imp(e,'padding','0 2px');}});
  document.querySelectorAll('.pal-tile,.pal-btn').forEach(function(e){imp(e,'min-height','44px');imp(e,'height','44px');});
  document.querySelectorAll('.er-sol-toolsrow').forEach(function(e){imp(e,'min-height','48px');imp(e,'align-items','center');});
@@ -2398,4 +2398,29 @@ tidy();
 setInterval(tidy,350);
 try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});}catch(x){}
 document.addEventListener('click',function(){setTimeout(tidy,80);setTimeout(tidy,300);setTimeout(tidy,700);},true);
+}catch(e){}})();
+
+/* er-m2110: phone par kata kuch nahi — 360 par test screen ka 'All' box
+   'A.' kata tha (ab poora, bhasha box ke saath ek panktI mein); lambe
+   sawal par vikalp kuchle/kate the (ab vikalp hamesha poore, sawal
+   apne hisse mein scroll + 'aur' chip); test list ke Chapter/Sectional/
+   PYQ aur All/Original/Mock filter chip side-scroll mein kate the (ab
+   saare wrap hokar ek saath dikhen, kata chip nahi); Instructions ka
+   title/note chhota taaki Mode jaldi dikhe; series card/test card ki
+   khaali jagah kam. Content/sawal/hal nahi chhua. */
+(function(){try{
+if(window.__erM2110)return;window.__erM2110=1;
+var css="@media(max-width:560px){"
++".q-head-row select{padding:0 18px 0 8px!important;font-size:13.5px!important}"
++".q-head-meta>*{padding:2px 7px!important;font-size:12px!important}"
++".instr-title{font-size:19px!important;line-height:1.25!important}"
++".instr-sub,.instr-sec-line{font-size:13px!important;line-height:1.4!important}"
++".instr-notes{font-size:12.5px!important;line-height:1.4!important;padding:8px 10px!important}"
++".instr-lang-select{min-height:44px!important;height:44px!important}"
++".mode-card{min-height:56px!important;padding:8px 12px!important}"
++".series-panel{padding:12px 14px!important}"
++".test-row{padding:10px 12px!important;border-radius:14px!important}"
++"}";
+var st=document.createElement('style');st.id='er-m2110';st.textContent=css;
+(document.head||document.documentElement).appendChild(st);
 }catch(e){}})();

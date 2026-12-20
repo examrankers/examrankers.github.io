@@ -1603,7 +1603,7 @@ f();setInterval(f,1500);})();
     set(qa,{'display':'flex','flex-direction':'column','justify-content':'flex-start'});
     set(qa.querySelector('.er-stem'),{'flex':'0 1 auto','height':'auto','min-height':'0','max-height':'30dvh','overflow-y':'auto','margin':'0'});
     set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','display':'flex','flex-direction':'column','gap':'8px','height':'auto','min-height':'0','max-height':'none','overflow':'visible','margin-top':'10px'});
-    qa.querySelectorAll('.opt-wrap').forEach(function(w){set(w,{'flex':'1 1 0','min-height':'56px','display':'flex','height':'auto'});});
+    qa.querySelectorAll('.opt-wrap').forEach(function(w){set(w,{'flex':'0 0 auto','min-height':'0','display':'flex','height':'auto'});}); /* er-m2110 */
     qa.querySelectorAll('.opt-row').forEach(function(r){set(r,{'flex':'1 1 auto','height':'auto','min-height':'60px','align-items':'center','font-size':'17px','line-height':'1.35','padding':'12px 14px','box-sizing':'border-box'});});
     qa.querySelectorAll('.er-stem img').forEach(function(im){set(im,{'max-height':'30dvh','width':'auto','max-width':'100%','object-fit':'contain'});});
    }
@@ -1660,9 +1660,9 @@ f();setInterval(f,1500);})();
      qt.querySelectorAll('.tool-btn').forEach(function(t){if(t.offsetParent)set(t,{'flex':'1 1 0','height':'44px','min-height':'44px','font-size':'14.5px','font-weight':'700','padding':'0 1px','letter-spacing':'-.2px','white-space':'nowrap'});});
     }
     var stem=qa.querySelector('.er-stem');
-    set(stem,{'flex':'0 1 auto','min-height':'0','height':'auto','max-height':'30dvh','overflow-y':'auto','margin':'0','position':'relative'});
+    set(stem,{'flex':'0 1 auto','min-height':'0','height':'auto','max-height':'100dvh','overflow-y':'auto','margin':'0','position':'relative','padding-bottom':'18px'}); /* er-m2110 */
     set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','display':'flex','flex-direction':'column','gap':'8px','margin-top':'10px','min-height':'0','height':'auto','max-height':'none','overflow':'visible'});
-    qa.querySelectorAll('.opt-wrap').forEach(function(w){set(w,{'flex':'1 1 0','min-height':'56px','display':'flex','height':'auto'});});
+    qa.querySelectorAll('.opt-wrap').forEach(function(w){set(w,{'flex':'0 0 auto','min-height':'0','display':'flex','height':'auto'});}); /* er-m2110 */
     qa.querySelectorAll('.opt-row').forEach(function(r){set(r,{'flex':'1 1 auto','height':'auto','min-height':'56px','align-items':'center','font-size':'17px','line-height':'1.35','padding':'10px 14px','box-sizing':'border-box'});});
     qa.querySelectorAll('.er-stem img').forEach(function(im){set(im,{'max-height':'30dvh','max-width':'92%','width':'auto','height':'auto','object-fit':'contain','display':'block','margin':'8px auto','background':'#ffffff','border-radius':'12px','padding':'6px','box-sizing':'border-box'});});
     /* sawal neeche aur hai to chip dikhao, aakhir par pahunche to hatao */
@@ -1739,9 +1739,9 @@ f();setInterval(f,1500);})();
   try{
    if(window.innerWidth>640)return;
    document.querySelectorAll('.series-tabs,.series-filter').forEach(function(t){
-    set(t,{'display':'flex','flex-wrap':'nowrap','overflow-x':'auto','overflow-y':'hidden','gap':'8px','padding':'4px 2px 8px','scrollbar-width':'none'});
+    set(t,t.classList.contains('series-tabs')?{'display':'grid','grid-template-columns':'1fr 1fr','overflow-x':'visible','overflow-y':'visible','gap':'6px','padding':'4px 2px 8px'}:{'display':'flex','flex-wrap':'wrap','overflow-x':'visible','overflow-y':'visible','gap':'6px','padding':'4px 2px 8px','scrollbar-width':'none'}); /* er-m2110 */
     [].slice.call(t.children).forEach(function(el){
-     set(el,{'flex':'0 0 auto','width':'auto','min-width':'0','white-space':'nowrap','min-height':'48px','height':'48px','padding':'0 16px','font-size':'13.5px','line-height':'1.15','display':'inline-flex','align-items':'center','justify-content':'center','box-sizing':'border-box'});
+     set(el,{'flex':'1 1 auto','width':'auto','min-width':'0','white-space':'nowrap','min-height':'44px','height':'44px','padding':'0 10px','font-size':'13.5px','line-height':'1.15','display':'inline-flex','align-items':'center','justify-content':'center','box-sizing':'border-box'});
     });
    });
    var rows=document.querySelectorAll('.sec-prog-row');
@@ -3099,7 +3099,7 @@ function tidy(){
   imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');imp(e,'font-size','11.5px');
  });
  document.querySelectorAll('.sec-prog').forEach(function(e){imp(e,'display','grid');imp(e,'grid-template-columns','1fr 1fr');imp(e,'gap','8px');});
- document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'76px':'64px'):'74px';imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
+ document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'74px':'74px'):'76px'; /* er-m2110 */imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
  document.querySelectorAll('button').forEach(function(e){var t=e.textContent.trim();if(/^(Pause|Mark|Bookmark|Tools)/.test(t)&&window.innerWidth<=380){imp(e,'font-size','12.5px');imp(e,'padding','0 2px');}});
  document.querySelectorAll('.pal-tile,.pal-btn').forEach(function(e){imp(e,'min-height','44px');imp(e,'height','44px');});
  document.querySelectorAll('.er-sol-toolsrow').forEach(function(e){imp(e,'min-height','48px');imp(e,'align-items','center');});
@@ -3108,4 +3108,29 @@ tidy();
 setInterval(tidy,350);
 try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});}catch(x){}
 document.addEventListener('click',function(){setTimeout(tidy,80);setTimeout(tidy,300);setTimeout(tidy,700);},true);
+}catch(e){}})();
+
+/* er-m2110: phone par kata kuch nahi — 360 par test screen ka 'All' box
+   'A.' kata tha (ab poora, bhasha box ke saath ek panktI mein); lambe
+   sawal par vikalp kuchle/kate the (ab vikalp hamesha poore, sawal
+   apne hisse mein scroll + 'aur' chip); test list ke Chapter/Sectional/
+   PYQ aur All/Original/Mock filter chip side-scroll mein kate the (ab
+   saare wrap hokar ek saath dikhen, kata chip nahi); Instructions ka
+   title/note chhota taaki Mode jaldi dikhe; series card/test card ki
+   khaali jagah kam. Content/sawal/hal nahi chhua. */
+(function(){try{
+if(window.__erM2110)return;window.__erM2110=1;
+var css="@media(max-width:560px){"
++".q-head-row select{padding:0 18px 0 8px!important;font-size:13.5px!important}"
++".q-head-meta>*{padding:2px 7px!important;font-size:12px!important}"
++".instr-title{font-size:19px!important;line-height:1.25!important}"
++".instr-sub,.instr-sec-line{font-size:13px!important;line-height:1.4!important}"
++".instr-notes{font-size:12.5px!important;line-height:1.4!important;padding:8px 10px!important}"
++".instr-lang-select{min-height:44px!important;height:44px!important}"
++".mode-card{min-height:56px!important;padding:8px 12px!important}"
++".series-panel{padding:12px 14px!important}"
++".test-row{padding:10px 12px!important;border-radius:14px!important}"
++"}";
+var st=document.createElement('style');st.id='er-m2110';st.textContent=css;
+(document.head||document.documentElement).appendChild(st);
 }catch(e){}})();
