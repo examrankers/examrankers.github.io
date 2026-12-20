@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v767";
+var CACHE = "examrankers-v768";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -23,6 +23,10 @@ var SHELL = ["./", "index.html", "manifest.webmanifest",
              "assets/page-data/index.js"];
 var SHELL_PATHS = {};
 SHELL.forEach(function (u) {
+  SHELL_PATHS[new URL(u, self.location.href).pathname] = 1;
+});
+/* er-m1655: baad wali CSS cache se na hate (offline dusra page bhi sajaa rahe) */
+["assets/app-deferred.css", "assets/home-deferred.css"].forEach(function (u) {
   SHELL_PATHS[new URL(u, self.location.href).pathname] = 1;
 });
 var putCount = 0;
