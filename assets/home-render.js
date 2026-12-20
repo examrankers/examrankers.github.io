@@ -607,11 +607,12 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           erPillHtml +
           '<div id="series-sections">' + seriesHtml + '</div>' +
           '<div id="test-sections"></div>' +
-          '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
+          '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><p>कोई बात नहीं, दूसरा नाम लिखकर खोजिए।</p><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
           (openExamKey ? "" : '<div id="er-study-slot" data-home-extra aria-hidden="true" style="min-height:700px"></div>') +
           erHowHtml +
           '<footer class="site-foot" data-home-extra><div class="foot-line"><span class="foot-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4-2-7.5-2v14c3.5 0 5.7.5 7.5 2 1.8-1.5 4-2 7.5-2V4c-3.5 0-5.7.5-7.5 2z"/><path d="M12 6v14"/></svg></span></div>' +
           '<b>ExamRankers</b> · अभी 100% फ्री।<br>' +
+          'छात्रों के लिए मेहनत से बनाई गई है — हर छात्र बिना पैसे अभ्यास कर सके, यही कोशिश है।<br>' +
           'किसी सरकारी संस्था से जुड़ा नहीं है।</footer>' +
           '</div>';
 
