@@ -55,3 +55,8 @@ html body:not(#a):not(#a):not(#a):not(#a) .test-list h2,html body:not(#a):not(#a
 html body:not(#a):not(#a):not(#a):not(#a) .series-tab-note{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12px!important;margin:4px 12px!important;line-height:1.4!important}
 html body:not(#a):not(#a):not(#a):not(#a) .topbar-in:not(:has(.er-ui-lang)) .er-login-btn{margin-left:auto!important}
 }
+
+/* er-m2315: home exam card naam kata nahi, do line mein poora */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a) .er-cat-card h2,html body:not(#a):not(#a):not(#a):not(#a) .er-cat-card h3,html body:not(#a):not(#a):not(#a):not(#a) .er-cat-card .cat-title,html body:not(#a):not(#a):not(#a):not(#a) .er-cat-card .er-cat-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15px!important;line-height:1.25!important;min-height:38px!important}
+}
