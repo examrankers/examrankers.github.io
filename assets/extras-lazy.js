@@ -1340,7 +1340,7 @@
   all('.player-page .view-select',{'width':'88px','min-width':'88px','max-width':'88px','flex':'0 0 88px','height':'36px','min-height':'36px','font-size':'14.5px'});
   all('.player-page .q-tools',{'height':'38px','margin-top':'4px','gap':'6px'});
   all('.player-page .tool-btn',{'height':'38px','min-height':'38px','font-size':'13px','padding':'0 2px'});
-  all('.player-page .q-text',{'font-size':'16.5px','line-height':'1.4','margin-top':'8px','max-height':'25vh','overflow-y':'auto'});
+  all('.player-page .q-text',{'font-size':'17px','line-height':'1.4','margin-top':'8px','max-height':'25vh','overflow-y':'auto'});
   all('.player-page .opt-rows',{'margin-top':'10px','gap':'7px'});
   all('.player-page .opt-row',{'min-height':'50px','padding':'6px 10px','align-items':'center','flex':'0 0 auto'});
   all('.player-page .opt-rows',{'justify-content':'flex-start'});
@@ -1357,7 +1357,7 @@
   all('.player-page .sec-prog-meta',{'font-size':'11.5px','line-height':'1.3'});
   all('.player-page .pal-grid2',{'gap':'6px'});
   all('.player-page .pal-tile',{'height':'38px','min-height':'38px','font-size':'15px'});
-  all('.player-page .er-stem',{'max-height':'27vh'});
+  all('.player-page .er-stem',{'max-height':'calc(100dvh - 500px)'});
   all('.player-page .q-no',{'font-size':'16px'});
   all('.player-page .er-pal-actions',{'padding':'8px 12px','gap':'8px'});
   all('.er-cat-card',{'min-height':'0','padding':'9px'});
@@ -1566,5 +1566,39 @@
   all('.pal-sq,.pal-btn',{'height':'42px','min-height':'42px','font-size':'14px'});
  }catch(e){}}
  f();setInterval(f,60);
+ try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+})();
+
+/* er-m0735 fixer */
+(function(){if(window.__erM0735)return;window.__erM0735=1;
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
+ function all(sel,props){document.querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{if(window.innerWidth>640)return;
+  all('.player-page .tb-topbar',{'min-height':'44px','height':'44px','padding':'2px 4px'});
+  all('.player-page .tb-sections',{'min-height':'38px','height':'38px','padding':'1px 2px'});
+  all('.player-page .section-pill',{'height':'36px','min-height':'36px','font-size':'12.5px'});
+  all('.player-page .q-head-row',{'padding':'4px 8px 2px','gap':'4px 6px'});
+  all('.player-page .q-tools',{'height':'38px','gap':'5px'});
+  all('.player-page .tool-btn',{'height':'38px','min-height':'38px','font-size':'12px'});
+  all('.player-page .q-head-row select',{'height':'36px','min-height':'36px','max-width':'104px','font-size':'14px','padding':'0 26px 0 12px'});
+  all('.player-page .q-area',{'gap':'2px','padding':'2px 10px 4px'});
+  all('.player-page .q-text',{'font-size':'17px','line-height':'1.45','max-height':'none','margin':'4px 0 0'});
+  all('.player-page .opt-rows',{'flex':'0 0 auto','justify-content':'flex-start','margin-top':'8px','gap':'8px','padding':'0 2px'});
+  all('.player-page .opt-row',{'min-height':'54px','padding-top':'7px','padding-bottom':'7px'});
+  all('.player-page .opt-text',{'font-size':'15.5px','line-height':'1.35'});
+  all('.player-page .player-footer',{'gap':'6px','padding':'6px 6px calc(6px + env(safe-area-inset-bottom))'});
+  all('.player-page .player-footer .foot-marknext',{'flex':'1.3 1 0'});
+  all('.player-page .player-footer .foot-clear',{'flex':'.72 1 0'});
+  all('.player-page .player-footer .foot-next',{'flex':'1.3 1 0'});
+  all('.player-page .player-footer .pal-toggle',{'flex':'.62 1 0','font-size':'12px'});
+  all('.player-page .player-footer button',{'height':'54px','min-height':'54px','font-size':'13px','letter-spacing':'-.2px','padding':'0 2px','white-space':'nowrap','overflow':'visible'});
+  /* sawal ki unchai asal bachi jagah se: lambe sawal ko zyada, chhote par vikalp turant neeche */
+  var area=document.querySelector('.player-page .q-area'),stem=document.querySelector('.player-page .er-stem'),opts=document.querySelector('.player-page .opt-rows'),head=document.querySelector('.player-page .q-head-row');
+  if(area&&stem&&opts&&head){
+    var avail=area.clientHeight-head.offsetHeight-opts.offsetHeight-16;
+    if(avail>80){var content=stem.scrollHeight;var h;if(content<=avail){h=Math.max(44,content);}else{h=Math.floor((avail-10)/24.65)*24.65+10;}set(stem,{'flex':'0 0 auto','min-height':'0','height':Math.round(h)+'px','max-height':Math.round(avail)+'px','overflow-y':'auto','padding':'2px 4px 2px 0'});var chip=area.querySelector('.er-stem-more');if(chip){set(chip,{'top':Math.round(stem.offsetTop+stem.offsetHeight-13)+'px','right':'16px'});}}
+  }
+ }catch(e){}}
+ f();setInterval(f,30);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 })();
