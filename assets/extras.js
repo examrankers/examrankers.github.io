@@ -2743,7 +2743,9 @@ f();setInterval(f,1500);})();
       document.querySelectorAll('.player-page .q-text').forEach(function(t){
         imp(t,'-webkit-mask-image','none');imp(t,'mask-image','none');});
       document.querySelectorAll('.player-page:not(.er-sol-page) .er-stem').forEach(function(t){
-        imp(t,'height','auto');imp(t,'flex','0 0 auto');imp(t,'max-height','38vh');imp(t,'overflow-y','auto');});
+        /* er-m1825: chhoti unchai par sawal-hissa sikude, vikalp footer ke upar rahen */
+        if(window.innerHeight<=760){imp(t,'height','auto');imp(t,'flex','0 1 auto');imp(t,'max-height','none');imp(t,'min-height','0');imp(t,'overflow-y','auto');}
+        else{imp(t,'height','auto');imp(t,'flex','0 0 auto');imp(t,'max-height','38vh');imp(t,'overflow-y','auto');}});
       document.querySelectorAll('.er-sol-page .q-text').forEach(function(t){
         imp(t,'height','auto');imp(t,'flex','0 0 auto');imp(t,'max-height','92px');imp(t,'overflow-y','auto');
         imp(t,'font-size','14.5px');imp(t,'line-height','1.4');});
@@ -2908,3 +2910,19 @@ f();setInterval(f,1500);})();
   e.style.setProperty("margin-top","6px","important");});
  }catch(e){}}
  f();setInterval(f,1500);})();
+
+/* er-m1825 fixer: chhoti unchai wale phone par poora test ek screen (dono file mein ek jaisa, aakhir mein) */
+(function(){
+  function imp(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fit(){
+    try{
+      if(window.innerWidth>640||window.innerHeight>760)return;
+      document.querySelectorAll('.player-page:not(.er-sol-page) .er-stem').forEach(function(t){
+        imp(t,'flex','0 1 auto');imp(t,'max-height','none');imp(t,'min-height','0');imp(t,'overflow-y','auto');});
+      document.querySelectorAll('.player-page:not(.er-sol-page) .opt-img').forEach(function(t){
+        imp(t,'max-height','42px');imp(t,'width','auto');});
+    }catch(e){}
+  }
+  try{new MutationObserver(function(){fit()}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+  setInterval(fit,600); fit();
+})();

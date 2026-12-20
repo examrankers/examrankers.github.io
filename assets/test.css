@@ -14,3 +14,16 @@ html body:not(#a):not(#a):not(#a) .sidebar.sidebar{padding:6px 8px 8px!important
 }
 
 /* er-m1330: instructions checkbox bada tap target */@media(max-width:640px){html body .instr-page .declare-box input[type="checkbox"]{width:28px!important;height:28px!important;flex:0 0 auto!important}}
+
+/* er-m1825: chhoti unchai wale phone par poora test ek screen - lambe sawal mein keval sawal-hissa sikudkar andar scroll ho, chaaron vikalp footer ke upar rahen; upar-neeche ki pattiyaan halki */
+@media(max-width:760px) and (max-height:760px){
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit:not(.er-sol-page) .q-area>.er-stem{flex:0 1 auto!important;min-height:52px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .tb-topbar{min-height:40px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .tb-sections{min-height:34px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .section-pill{min-height:32px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .q-head-row .q-tools{min-height:38px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .q-head-row .q-tools .tool-btn{height:38px!important;min-height:38px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .player-footer{min-height:64px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .player-footer .foot-btn{height:48px!important;min-height:48px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .opt-wrap{min-height:50px!important}
+}
