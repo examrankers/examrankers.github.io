@@ -3237,7 +3237,7 @@ function fix(){
   imp(e,'font-size',window.innerWidth<=380?'11.5px':'12px');
   imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');});
  page.querySelectorAll('.tb-sections-right .view-select').forEach(function(e,i){
-  var w=window.innerWidth<=380?(i===0?'60px':'54px'):(i===0?'66px':'58px');
+  var w=window.innerWidth<=380?(i===0?'68px':'60px'):(i===0?'74px':'64px');
   imp(e,'width',w);imp(e,'min-width',w);imp(e,'max-width',w);imp(e,'flex','0 0 '+w);
   imp(e,'height','40px');imp(e,'min-height','40px');imp(e,'font-size','12.5px');
   imp(e,'padding','0 14px 0 8px');});

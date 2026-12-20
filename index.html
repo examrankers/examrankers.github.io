@@ -516,11 +516,48 @@ function fix(){if(window.innerWidth>640)return;
   set(e,"display","flex");set(e,"align-items","center");set(e,"justify-content","center");
   set(e,"font-size",/reason/i.test(e.textContent)?"11.5px":"12.5px");set(e,"padding","0 3px");set(e,"white-space","nowrap");});
  document.querySelectorAll(".player-page .tb-sections-right .view-select").forEach(function(e,i){
-  var w=i===0?"56px":"46px";set(e,"width",w);set(e,"flex","0 0 "+w);set(e,"height","44px");set(e,"min-height","44px");});
+  var w=i===0?"68px":"60px";set(e,"width",w);set(e,"flex","0 0 "+w);set(e,"height","44px");set(e,"min-height","44px");});
  var dc=document.getElementById("declare-check");
  if(dc){set(dc,"width","30px");set(dc,"height","30px");set(dc,"flex","0 0 30px");
   var db=dc.closest(".declare-box");
   if(db){set(db,"display","flex");set(db,"width","100%");set(db,"min-height","56px");set(db,"align-items","center");set(db,"gap","12px");}}
+}
+fix();window.addEventListener("hashchange",function(){setTimeout(fix,60);setTimeout(fix,500);setTimeout(fix,1200);});
+document.addEventListener("click",function(){setTimeout(fix,120);setTimeout(fix,600);},true);
+setTimeout(fix,800);setTimeout(fix,2000);setTimeout(fix,4000);})();
+</script>
+<script>/* er-m0005-js: result panel chipka band, header bhasha/profile saaf, test Full Screen saaf */
+(function(){if(window.__erM0005)return;window.__erM0005=1;
+function set(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,"important");}catch(x){}}
+function fix(){if(window.innerWidth>640)return;
+ var lw=document.querySelector(".lang-wrap");if(lw){set(lw,"display","flex");set(lw,"margin-left","auto");set(lw,"order","3");}var mb=document.getElementById("menu-btn");if(mb)set(mb,"order","1");var br=document.querySelector(".topbar-brand");if(br)set(br,"order","2");var dw=document.querySelector(".er-dots-wrap");if(dw)set(dw,"order","5");
+ var lb=document.getElementById("lang-btn");if(lb){set(lb,"display","flex");set(lb,"min-width","86px");set(lb,"height","40px");set(lb,"border-radius","999px");}
+ var li=document.getElementById("er-login-btn");
+ if(li){set(li,"order","4");set(li,"width","40px");set(li,"height","40px");set(li,"flex","0 0 40px");set(li,"border-radius","50%");
+  set(li,"background","#fff");set(li,"display","grid");set(li,"place-items","center");set(li,"padding","0");set(li,"overflow","hidden");
+  var svg=li.querySelector("svg");if(svg){set(svg,"width","20px");set(svg,"height","20px");set(svg,"margin","0");}}
+ document.querySelectorAll(".thanks-card>div").forEach(function(p){
+  set(p,"position","static");set(p,"display","grid");set(p,"grid-template-columns","1fr 1fr 1fr");
+  set(p,"gap","8px");set(p,"width","auto");set(p,"height","auto");set(p,"padding","10px");set(p,"margin","14px 0 2px");
+  set(p,"background","#f6f8ff");set(p,"border-radius","18px");set(p,"box-shadow","none");set(p,"z-index","auto");
+  var bs=p.querySelectorAll(":scope>button");
+  bs.forEach(function(btn,i){set(btn,"min-height","52px");set(btn,"font-size","13.5px");set(btn,"padding","7px 4px");
+   set(btn,"white-space","normal");set(btn,"line-height","1.18");set(btn,"border-radius","14px");
+   if(i===bs.length-1)set(btn,"grid-column","1 / -1");});});
+ var tc=document.querySelector(".thanks-card");if(tc)set(tc,"margin-bottom","92px");
+ document.querySelectorAll(".player-page .fullscreen-btn").forEach(function(e){
+  set(e,"background","rgba(255,255,255,.14)");set(e,"color","#fff");set(e,"border-radius","12px");
+  set(e,"display","grid");set(e,"place-items","center");set(e,"padding","0");
+  var s=e.querySelector("svg");if(s){set(s,"width","20px");set(s,"height","20px");}
+  var l=e.querySelector(".fs-label");if(l)set(l,"display","none");});
+ document.querySelectorAll(".player-page .tb-sections select.view-select").forEach(function(e,i){
+  var w=i===0?"68px":"60px";set(e,"width",w);set(e,"min-width",w);set(e,"max-width",w);set(e,"flex","0 0 "+w);set(e,"padding","0 10px 0 6px");set(e,"font-size","13px");});
+ document.querySelectorAll(".player-page .tb-sections .section-pill").forEach(function(e){
+  set(e,"flex",/reason/i.test(e.textContent)?"1.6 1 0":/english/i.test(e.textContent)?"1.15 1 0":/gk|general/i.test(e.textContent)?".7 1 0":"1 1 0");
+  set(e,"min-width","32px");
+  set(e,"font-size",/reason/i.test(e.textContent)?"11px":"11.5px");set(e,"padding","0 2px");});
+ var dc=document.getElementById("declare-check");
+ if(dc){set(dc,"width","34px");set(dc,"height","34px");set(dc,"flex","0 0 34px");}
 }
 fix();window.addEventListener("hashchange",function(){setTimeout(fix,60);setTimeout(fix,500);setTimeout(fix,1200);});
 document.addEventListener("click",function(){setTimeout(fix,120);setTimeout(fix,600);},true);

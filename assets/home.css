@@ -76,3 +76,19 @@ html body:not(#a):not(#a):not(#a):not(#a) [id]{scroll-margin-top:176px!important
 html body:not(#a):not(#a):not(#a):not(#a) .bar-rows{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
 html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>*{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:64px!important;padding:8px 4px!important;border-radius:14px!important;text-align:center!important;box-sizing:border-box!important}
 }
+
+/* er-m0005: header saaf — bhasha pill dikhe, profile G gol safed beech mein, teen-dot saaf */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a) .topbar-in{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
+html body:not(#a):not(#a):not(#a):not(#a) #menu-btn{order:1!important;flex:0 0 38px!important;width:38px!important;height:44px!important;border-radius:12px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .topbar-brand{order:2!important;flex:0 1 auto!important;min-width:0!important;padding:0 2px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .lang-wrap{order:3!important;display:flex!important;align-items:center!important;margin-left:auto!important}
+html body:not(#a):not(#a):not(#a):not(#a) #lang-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:86px!important;height:40px!important;min-height:40px!important;padding:0 8px!important;border-radius:999px!important;background:#eef2ff!important;color:#1d2a6b!important;border:1px solid #d7def5!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) #lang-btn svg{display:none!important}
+html body:not(#a):not(#a):not(#a):not(#a) #lang-btn::after{content:"हिंदी | English"!important;font-size:11.5px!important;font-weight:700!important;white-space:nowrap!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn{order:4!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border-radius:50%!important;background:#fff!important;border:1px solid #d7def5!important;display:grid!important;place-items:center!important;overflow:hidden!important;box-shadow:0 2px 8px rgba(29,42,107,.12)!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn svg{width:20px!important;height:20px!important;margin:0!important;display:block!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+html body:not(#a):not(#a):not(#a):not(#a) .er-dots-wrap{order:5!important;flex:0 0 38px!important;width:38px!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-dots-btn{width:38px!important;height:44px!important;border-radius:12px!important}
+}

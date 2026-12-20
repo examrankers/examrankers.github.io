@@ -206,3 +206,38 @@ html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>*{display:flex!important;fle
 html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>* *{text-align:center!important}
 html body:not(#a):not(#a):not(#a):not(#a) button:has(>span){padding-right:36px!important}
 }
+
+/* er-m0005: header saaf — bhasha pill dikhe, profile G gol safed beech mein, teen-dot saaf */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a) .topbar-in{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
+html body:not(#a):not(#a):not(#a):not(#a) #menu-btn{order:1!important;flex:0 0 38px!important;width:38px!important;height:44px!important;border-radius:12px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .topbar-brand{order:2!important;flex:0 1 auto!important;min-width:0!important;padding:0 2px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .lang-wrap{order:3!important;display:flex!important;align-items:center!important;margin-left:auto!important}
+html body:not(#a):not(#a):not(#a):not(#a) #lang-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:86px!important;height:40px!important;min-height:40px!important;padding:0 8px!important;border-radius:999px!important;background:#eef2ff!important;color:#1d2a6b!important;border:1px solid #d7def5!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) #lang-btn svg{display:none!important}
+html body:not(#a):not(#a):not(#a):not(#a) #lang-btn::after{content:"हिंदी | English"!important;font-size:11.5px!important;font-weight:700!important;white-space:nowrap!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn{order:4!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;margin:0!important;border-radius:50%!important;background:#fff!important;border:1px solid #d7def5!important;display:grid!important;place-items:center!important;overflow:hidden!important;box-shadow:0 2px 8px rgba(29,42,107,.12)!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn svg{width:20px!important;height:20px!important;margin:0!important;display:block!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-login-btn img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}
+html body:not(#a):not(#a):not(#a):not(#a) .er-dots-wrap{order:5!important;flex:0 0 38px!important;width:38px!important}
+html body:not(#a):not(#a):not(#a):not(#a) #er-dots-btn{width:38px!important;height:44px!important;border-radius:12px!important}
+}
+
+/* er-m0005: result chipka panel band — button apni jagah compact grid mein, score table poori dikhe; test upar Full Screen saaf; section naam poore; declare checkbox bada */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a):not(#a) .thanks-card{margin-bottom:92px!important;padding-bottom:16px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .thanks-card>div{position:static!important;inset:auto!important;width:auto!important;max-width:100%!important;height:auto!important;display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important;margin:14px 0 2px!important;padding:10px!important;background:#f6f8ff!important;border:1px solid #dfe6f7!important;border-radius:18px!important;box-shadow:none!important;box-sizing:border-box!important;z-index:auto!important}
+html body:not(#a):not(#a):not(#a):not(#a) .thanks-card>div>button{min-height:52px!important;height:auto!important;padding:7px 4px!important;font-size:13.5px!important;font-weight:700!important;line-height:1.18!important;white-space:normal!important;border-radius:14px!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) .thanks-card>div>button:last-child{grid-column:1/-1!important;min-height:50px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>.bar-row{border:1px solid #dfe6f7!important;border-radius:14px!important;background:#f6f8ff!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>.bar-row:nth-child(1){background:#e9f9ef!important;border-color:#bfe9cd!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>.bar-row:nth-child(2){background:#fdecec!important;border-color:#f5c6c6!important}
+html body:not(#a):not(#a):not(#a):not(#a) .bar-rows>.bar-row:nth-child(3){background:#f1f4fa!important;border-color:#dde4f0!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .fullscreen-btn{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;display:grid!important;place-items:center!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .fullscreen-btn svg{width:20px!important;height:20px!important;display:block!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .fullscreen-btn .fs-label{display:none!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select{flex:0 0 54px!important;width:54px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select.view-select:last-child{flex:0 0 44px!important;width:44px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill.section-pill.section-pill{font-size:12px!important;letter-spacing:-.2px!important;padding:0 2px!important}
+html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]{width:34px!important;height:34px!important;flex:0 0 34px!important;accent-color:#4f46e5!important}
+}
