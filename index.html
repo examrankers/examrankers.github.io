@@ -194,8 +194,10 @@
 window.__erGoKendra=function(){try{location.hash='my-study';}catch(e){}
  var n=0,stop=false;
  window.addEventListener('pointerdown',function(){stop=true;},{once:true,passive:true});
+ ['wheel','touchmove','keydown'].forEach(function(ev){
+  window.addEventListener(ev,function(){stop=true;},{once:true,passive:true});});
  var t=setInterval(function(){n++;var c=document.querySelector('#er-kendra-search-card');
-  if(c&&!stop){if(Math.abs(c.getBoundingClientRect().top)>90)c.scrollIntoView({block:'start'});
+  if(c&&!stop){if(c.getBoundingClientRect().top>260)c.scrollIntoView({block:'start'});
    if(n>26){clearInterval(t);
     var i=c.querySelector('[data-er-kendra-search]');
     if(i)try{i.focus({preventScroll:true});}catch(e){}}}
@@ -222,6 +224,104 @@ setTimeout(load,6000);
 })();</script>
   
 <div style="text-align:center;padding:14px 10px 22px;font-size:13px"><a href="privacy.html" style="color:inherit;opacity:.85">Privacy Policy · गोपनीयता नीति</a></div>
+
+<script>/* er-m1550: page badalte hi naam-wala halka dhacha turant
+   (khaali/safed screen nahi), aur My Study/Practice/Test/Search
+   ka code sparsh par + tez net par khaali samay mein pehle se
+   taiyaar — pehla tap turant khule. Dheeme net/Data Saver par
+   idle preload nahi, sirf asal tap par. */
+(function(){
+var TITLES={'my-study':['My Study','My Study'],'practice':['Practice','Practice'],
+ 'test-series':['Test Series','Test Series'],'search':['टेस्ट खोजो','Search Tests'],
+ 'previous-year-papers':['Previous Year Papers','Previous Year Papers'],
+ 'attempted':['Attempted Tests','Attempted Tests'],'resume':['Resume Tests','Resume Tests'],
+ 'offline':['Offline Test','Offline Test'],'vocabulary':['Vocabulary','Vocabulary'],
+ 'study-plan':['Study Plan','Study Plan'],'doubt':['Doubt List','Doubt List']};
+var CHAINS={study:['assets/progress-tools.js','assets/home-study.js','assets/click-tools.js'],
+ practice:['assets/progress-tools.js','assets/practice-data.js','assets/practice-ui.js'],
+ test:['assets/home-series.js','assets/section-tools.js'],
+ search:['assets/home-search.js'],
+ player:['assets/player-shared.js','assets/test-ui.js','assets/test.css']};
+var pre={};
+function preload(chain,low){(CHAINS[chain]||[]).forEach(function(u){
+ if(pre[u])return;pre[u]=1;var l=document.createElement('link');
+ l.rel='preload';l.as=u.slice(-4)==='.css'?'style':'script';l.href=u;
+ if(low)l.fetchPriority='low';document.head.appendChild(l);});}
+function en(){try{return localStorage.getItem('erUiLang')==='en'}catch(e){return false}}
+var skel=null,showTimer=null,hideIv=null,shownAt=0,pendingTitle='';
+function build(){if(skel)return skel;
+ var d=document.createElement('div');d.id='er-nav-dhacha';d.setAttribute('role','status');
+ d.style.cssText='position:fixed;left:0;right:0;top:118px;bottom:62px;z-index:8900;background:#eef1f8;pointer-events:none;padding:18px 16px 24px;overflow:hidden;font-family:system-ui,sans-serif';
+ d.innerHTML='<div style="max-width:560px;margin:0 auto">'
+ +'<div data-t style="font-size:21px;font-weight:800;color:#17233f;margin:2px 2px 4px"></div>'
+ +'<div data-s style="font-size:13.5px;color:#5b6b8c;margin:0 2px 16px"></div>'
+ +'<div style="height:104px;border-radius:18px;background:linear-gradient(120deg,#1e2a6b,#3b2a8f);margin-bottom:12px"></div>'
+ +'<div style="height:82px;border-radius:16px;background:#fff;margin-bottom:10px"></div>'
+ +'<div style="height:82px;border-radius:16px;background:#fff;margin-bottom:10px"></div>'
+ +'<div style="height:82px;border-radius:16px;background:#fff"></div></div>';
+ document.body.appendChild(d);skel=d;return d;}
+var startSig='';
+function sig(){var app=document.getElementById('app');if(!app)return '';
+ return (location.hash||'')+'|'+(app.innerText||'').length+'|'+
+  (app.querySelector('#er-kendra-search-card')?'k':'')+
+  (app.querySelector('.er-cat-card')?'c':'');}
+function ready(){var app=document.getElementById('app');if(!app)return false;
+ if(sig()===startSig)return false;
+ var k=app.querySelector('#er-kendra-search-card');
+ if(k&&(app.innerText||'').length>420)return true;
+ var h=(location.hash||'').replace(/^#/,'');
+ var cc=app.querySelector('.er-cat-card');
+ if(h&&h!=='home'&&cc&&cc.offsetParent!==null)return false;
+ if(app.querySelector('.opt-row,[data-er-kendra-search]'))return true;
+ var t=(app.innerText||'').replace(/\s+/g,' ').trim();return t.length>420;}
+function hide(){if(showTimer){clearTimeout(showTimer);showTimer=null}
+ if(hideIv){clearInterval(hideIv);hideIv=null}
+ if(skel){skel.remove();skel=null}}
+function show(title){pendingTitle=title;startSig=sig();
+ if(showTimer||skel)return;
+ showTimer=setTimeout(function(){showTimer=null;
+  if(ready())return;
+  var d=build();shownAt=Date.now();
+  d.querySelector('[data-t]').textContent=pendingTitle;
+  d.querySelector('[data-s]').textContent=en()?'Opening…':'खुल रहा है…';
+  d.setAttribute('aria-label',pendingTitle+(en()?' opening':' खुल रहा है'));
+  var n=0;hideIv=setInterval(function(){n++;
+   if((ready()&&Date.now()-shownAt>300)||n>100)hide();},120);
+ },180);}
+function titleFor(hash){var h=(hash||'').replace(/^#/,'').split(/[/?]/)[0];
+ if(!h||h==='home')return '';
+ if(TITLES[h])return TITLES[h][en()?1:0];
+ if(h.indexOf('exams-')===0)return en()?'Exam Tests':'परीक्षा के टेस्ट';
+ if(h.indexOf('pyq')===0)return 'Previous Year Papers';
+ return '';}
+window.addEventListener('hashchange',function(){
+ var t=titleFor(location.hash);
+ if(!t){hide();return}
+ if(ready()&&document.querySelector('#er-kendra-search-card'))return;
+ show(t);});
+function intent(e){var el=e.target&&e.target.closest?e.target.closest('button,a,[role=button]'):null;
+ if(!el)return;var txt=(el.innerText||el.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim();
+ if(/केंद्र खोजो|Find a Study Centre/.test(txt)){preload('study');show(en()?'Find a Study Centre':'केंद्र खोजो');}
+ else if(/^My Study/.test(txt)||/My Study$/.test(txt)){preload('study');show('My Study');}
+ else if(/^Practice/.test(txt)){preload('practice');show('Practice');}
+ else if(/^Search/.test(txt)){preload('search');show(en()?'Search Tests':'टेस्ट खोजो');}
+ else if(/^Test$/.test(txt)){preload('test');show('Test Series');}
+ else if(/Start Test|Start Free Test|टेस्ट शुरू/.test(txt)){preload('player');}
+ else if(el.classList&&el.classList.contains('er-cat-card')){preload('test');}}
+['pointerdown','touchstart','focusin'].forEach(function(ev){
+ document.addEventListener(ev,intent,{capture:true,passive:true});});
+/* Tez net par khaali samay mein taiyaari; dheeme par nahi. */
+function idlePre(){try{var c=navigator.connection||{};
+ if(c.saveData)return;
+ if(c.effectiveType&&c.effectiveType!=='4g')return;
+ if(c.downlink&&c.downlink<1.5)return;}catch(e){}
+ preload('study',true);preload('practice',true);preload('test',true);}
+var n=0,iv=setInterval(function(){n++;
+ if(document.querySelector('.er-cat-card')||n>40){clearInterval(iv);
+  if(n<=40){if(window.requestIdleCallback)requestIdleCallback(idlePre,{timeout:5000});
+   else setTimeout(idlePre,3000);}}},300);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
