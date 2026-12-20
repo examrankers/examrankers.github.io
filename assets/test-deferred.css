@@ -183,3 +183,27 @@ html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]
  html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-item{min-height:48px!important;font-size:14px!important;border-radius:12px!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a) #er-kendra-search-card .btn-primary{min-height:52px!important;font-size:15.5px!important;border-radius:14px!important}
 }
+
+/* er-m0110 mobile: bhasha pill chuna hua saaf, kendra card chhote ek-line naam, instr checkbox bada, lambe sawal chip sawal se bahar, home card chhote */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #lang-btn::before,html body:not(#a):not(#a):not(#a):not(#a):not(#a) #lang-btn::after{content:none!important;display:none!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #lang-btn{padding:3px!important;gap:0!important;overflow:hidden!important;display:flex!important;flex-direction:row!important;direction:ltr!important;width:auto!important;min-width:0!important;flex:0 0 auto!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #menu-btn{flex:0 0 36px!important;width:36px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .brand-mark img{width:30px!important;height:30px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .brand-text{font-size:13.5px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #er-login-btn{flex:0 0 34px!important;width:34px!important;height:34px!important;min-height:34px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-dots-wrap{flex:0 0 32px!important;width:32px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0110-lp{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:34px!important;padding:0 7px!important;border-radius:999px!important;font-size:12px!important;font-weight:700!important;color:#64748b!important;white-space:nowrap!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0110-lp.on{background:#4f46e5!important;color:#fff!important;box-shadow:0 2px 8px rgba(79,70,229,.35)!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-wrap{gap:8px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-subject{position:relative!important;min-height:0!important;height:auto!important;padding:11px 12px!important;border-radius:16px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-subject h3{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;margin:0!important;padding:0 20px 0 0!important;font-size:14px!important;line-height:1.25!important;min-height:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0110-kname{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-subject h3 .num{display:inline-block!important;background:#eef2ff!important;color:#4338ca!important;border-radius:999px!important;padding:2px 9px!important;font-size:12px!important;font-weight:800!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-chev{position:absolute!important;right:10px!important;top:12px!important;font-size:13px!important;color:#6366f1!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) label:has(#declare-check){display:flex!important;align-items:center!important;gap:13px!important;min-height:54px!important;padding:8px 6px!important;font-size:16px!important;font-weight:700!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #declare-check{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex:0 0 36px!important;accent-color:#4f46e5!important;margin:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page select{min-height:50px!important;height:50px!important;font-size:16px!important;border-radius:14px!important;padding:0 14px!important}
+ #er-stem-hint{transform:translateY(30px)!important;font-size:11.5px!important;padding:4px 10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):has(#er-stem-hint[style*="block"]) .player-page .er-stem{margin-bottom:32px!important}
+}

@@ -598,6 +598,32 @@ setInterval(fix,700);
 new MutationObserver(function(){fix();}).observe(document.body,{childList:true,subtree:false});
 })();
 </script>
+<script>/* er-m0110-js: bhasha pill chuna hua gehra, kendra naam ek line count pill */
+(function(){if(window.__erM0110)return;window.__erM0110=1;
+function fix(){if(window.innerWidth>640)return;
+ var en=false;try{en=localStorage.getItem("erUiLang")==="en"}catch(e){}
+ var lb=document.getElementById("lang-btn");
+ if(lb&&!/er-m0110-lp/.test(lb.innerHTML)){
+  lb.innerHTML='<span class="er-m0110-lp'+(en?"":" on")+'">\u0939\u093f\u0902\u0926\u0940</span><span class="er-m0110-lp'+(en?" on":"")+'">English</span>';
+ }else if(lb){
+  Array.prototype.slice.call(lb.childNodes).forEach(function(n){if(!(n.nodeType===1&&n.classList.contains("er-m0110-lp")))lb.removeChild(n);});
+  var ps=lb.querySelectorAll(".er-m0110-lp");
+  if(ps.length===2){ps[0].classList.toggle("on",!en);ps[1].classList.toggle("on",en);}
+ }
+ document.querySelectorAll(".er-kbox-subject h3").forEach(function(h){
+  if(h.querySelector(".er-m0110-kname"))return;
+  for(var i=0;i<h.childNodes.length;i++){var n=h.childNodes[i];
+   if(n.nodeType===3&&n.textContent.trim()){
+    var sp=document.createElement("span");sp.className="er-m0110-kname";sp.textContent=n.textContent.trim();
+    h.replaceChild(sp,n);break;}}
+ });
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+[900,2200,4500,8000].forEach(function(t){setTimeout(fix,t);});
+setInterval(fix,350);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
