@@ -2718,3 +2718,43 @@ f();setInterval(f,500);})();
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
   setInterval(fit,60); queue();
 })();
+
+/* er-m1120 fixer: palette saare number ek screen, instructions chhota, tools/lang/result tap */
+(function(){
+  function imp(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fit(){
+    try{
+      if(window.innerWidth>640)return;
+      document.querySelectorAll('.pal-tile').forEach(function(t){
+        imp(t,'height','44px');imp(t,'min-height','44px');imp(t,'font-size','15px');imp(t,'padding','0');});
+      document.querySelectorAll('.sec-prog-row').forEach(function(r){
+        imp(r,'padding','6px 8px');imp(r,'min-height','0');imp(r,'height','auto');});
+      document.querySelectorAll('.sec-prog-name').forEach(function(t){
+        imp(t,'font-size','12.5px');imp(t,'line-height','1.2');imp(t,'white-space','nowrap');
+        imp(t,'overflow','hidden');imp(t,'text-overflow','ellipsis');imp(t,'display','block');});
+      document.querySelectorAll('.sec-prog-meta').forEach(function(t){
+        imp(t,'font-size','11px');imp(t,'line-height','1.25');imp(t,'white-space','nowrap');
+        imp(t,'overflow','hidden');imp(t,'text-overflow','ellipsis');imp(t,'display','block');imp(t,'margin-top','2px');});
+      document.querySelectorAll('.legend-grid,.pal-legend-rows').forEach(function(g){
+        imp(g,'gap','2px 8px');imp(g,'margin','0 0 4px');imp(g,'padding','0');});
+      document.querySelectorAll('.legend-item,.pal-legend-row').forEach(function(t){
+        imp(t,'font-size','12.5px');imp(t,'line-height','1.3');imp(t,'padding','1px 0');imp(t,'min-height','0');});
+      document.querySelectorAll('.palette-head').forEach(function(t){imp(t,'padding','7px 12px');imp(t,'min-height','0');});
+      document.querySelectorAll('.mode-card').forEach(function(t){
+        imp(t,'padding','9px 11px');imp(t,'min-height','0');imp(t,'height','auto');});
+      document.querySelectorAll('.declare-box input,#declare-check').forEach(function(t){
+        imp(t,'width','24px');imp(t,'height','24px');imp(t,'flex','0 0 24px');});
+      document.querySelectorAll('.declare-box').forEach(function(t){imp(t,'min-height','48px');});
+      document.querySelectorAll('.instr-page').forEach(function(t){imp(t,'padding-bottom','132px');});
+      document.querySelectorAll('.q-tools button').forEach(function(t){imp(t,'height','44px');imp(t,'min-height','44px');});
+      document.querySelectorAll('.er-ui-lang button,.ui-lang button').forEach(function(t){
+        imp(t,'min-width','46px');imp(t,'padding','0 10px');imp(t,'white-space','nowrap');imp(t,'flex','0 0 auto');});
+      document.querySelectorAll('.er-result-bar>button').forEach(function(t){
+        imp(t,'font-size','13px');imp(t,'padding','6px 4px');imp(t,'white-space','nowrap');});
+      document.querySelectorAll('.er-sol-toolsrow button').forEach(function(t){
+        imp(t,'height','44px');imp(t,'min-height','44px');imp(t,'padding','4px 10px');});
+    }catch(e){}
+  }
+  try{new MutationObserver(function(){fit()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+  setInterval(fit,60); fit();
+})();
