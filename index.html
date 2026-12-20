@@ -751,6 +751,25 @@ document.addEventListener("click",function(){[160,700,1600].forEach(function(t){
 setInterval(fix,800);
 })();
 </script>
+<script>/* er-y0450-js: lambe sawal ka chip stem ke bayein-neeche, text par nahi; bhasha select poori jagah; kendra box bottom-menu se upar */
+(function(){if(window.__erY0450)return;window.__erY0450=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
+ if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:r.bottom;
+  set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");
+  set(hint,"top",Math.round(ot-30)+"px");set(hint,"bottom","auto");}
+ document.querySelectorAll(".instr-lang-select").forEach(function(s){set(s,"flex","1 1 auto");set(s,"width","auto");});
+ document.querySelectorAll(".er-hero").forEach(function(e){set(e,"padding","14px 16px");set(e,"margin-bottom","10px");});
+ document.querySelectorAll(".er-cat-card").forEach(function(e){set(e,"padding","10px");});
+ document.querySelectorAll(".instr-notes").forEach(function(e){set(e,"padding","10px 12px");set(e,"font-size","13.5px");set(e,"line-height","1.45");});
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+setInterval(fix,450);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->

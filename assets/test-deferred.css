@@ -420,3 +420,29 @@ html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .series-stats .sections-info-btn{font-size:11px!important;padding:4px 2px!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .series-tabs button{font-size:12.5px!important}
 }
+
+/* er-y0450 mobile bada bundle: test screen par lambe sawal ki aakhiri pankti chip/fade ke neeche dabti thi aur sawal-vikalp ke beech khaali jagah thi - ab stem ko zyada unchai, chip bayein chhota aur text par nahi, vikalp compact bade card ek screen par, Pause/Mark/Bookmark/Tools barabar 44px; home par kendra khojo box bottom-menu se kata tha - hero aur exam card compact karke kendra pehli screen par poora; Instructions mein bhasha select aadhi chaudaai chhodta tha aur note bada tha - select poori jagah, note/title compact, Begin sheet chhoti */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-tools{gap:6px!important;margin:6px 0 4px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-tools button{min-height:44px!important;height:44px!important;padding:4px 10px!important;border-radius:12px!important;font-size:14px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-stem{padding-bottom:30px!important;scroll-padding-bottom:30px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-text{line-height:1.45!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #er-stem-hint{font-size:11px!important;padding:3px 8px!important;opacity:.92!important;pointer-events:none!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .opt-row{min-height:56px!important;padding:8px 12px!important;margin:0 0 8px!important;border-radius:14px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-footer button{min-height:52px!important;height:52px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero{padding:14px 16px!important;margin:0 0 10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero h1,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero h2{font-size:22px!important;line-height:1.25!important;margin:6px 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-card{padding:10px!important;min-height:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-exams{line-height:1.25!important;font-size:12.5px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-counts{font-size:13px!important;line-height:1.35!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-lang-row{display:flex!important;align-items:center!important;gap:10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-lang-select{flex:1 1 auto!important;width:auto!important;min-height:44px!important;height:44px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-notes{padding:10px 12px!important;font-size:13.5px!important;line-height:1.45!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-title{font-size:20px!important;line-height:1.22!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .view-in{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:380px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-tools button{padding:4px 7px!important;font-size:13px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero h1,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero h2{font-size:20px!important}
+}
