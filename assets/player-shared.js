@@ -380,7 +380,7 @@
           var short = full;
           if (/general awareness|general knowledge/i.test(full)) short = "GK";
           else if (/quantitative|numerical|arithmetic/i.test(full)) short = "Maths";
-          else if (/reasoning/i.test(full)) short = "Reasoning";
+          else if (/reasoning/i.test(full)) short = "Reason"; /* er-m2155 */
           else if (/english/i.test(full) && /hindi/i.test(full)) short = "Eng/Hindi";
           else if (full.length > 13 && secs.length > 3) short = full.split(/[\s/&]+/)[0];
           return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0" title="' + esc(full) + '" aria-label="' + esc(full) + '">' + esc(short) + '</span>';
@@ -1186,7 +1186,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         session = {
           test: t, mode: mode === "sectional" ? "exam" : mode,
           secTimer: false, secIdx: 0, secLeft: 0, secPer: 0, secMsg: "",
-          palHidden: (function(){ try { return localStorage.getItem("erPalHidden") === "1"; } catch (e) { return false; } })(),
+          palHidden: (function(){ try { return window.innerWidth<=640 ? true : localStorage.getItem("erPalHidden") === "1"; } catch (e) { return window.innerWidth<=640; } })(), /* er-m2155: phone par palette band shuru, sawal poori chaudaai */
           current: resume ? resume.current : 0,
           lang: ((resume ? resume.lang : (t.langLock || lang)) === "en" ? "en" : "hi"),
           answers: resume ? resume.answers.slice() : t.questions.map(function () { return -1; }),

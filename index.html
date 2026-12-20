@@ -223,16 +223,29 @@ if(styled||Date.now()-t0>7000){clearInterval(iv);idle();}
 else if(n>80)clearInterval(iv);},150);})();</script>
     <script>/* er-m1535: extras.js home dikhne ke baad idle mein; tap/kunji/hash par turant, test/a11y/low-data par turant. Kendra box tap: My Study ki kendra khoj seedha khule. */
 (function(){var done=false;
-window.__erGoKendra=function(){try{location.hash='my-study';}catch(e){}
- var n=0,stop=false;
- window.addEventListener('pointerdown',function(){stop=true;},{once:true,passive:true});
- ['wheel','touchmove','keydown'].forEach(function(ev){
-  window.addEventListener(ev,function(){stop=true;},{once:true,passive:true});});
- var t=setInterval(function(){n++;var c=document.querySelector('#er-kendra-search-card');
-  if(c&&!stop){if(c.getBoundingClientRect().top>260)c.scrollIntoView({block:'start'});
-   if(n>26){clearInterval(t);
-    /* er-m2030: kendra khoj dikhe, keyboard apne aap na khule */}}
-  else if(n>40||stop)clearInterval(t);},180);};
+window.__erGoKendra=function(){/* er-m2155: pehla tap bhi seedha kendra card par, uchhal band, vishay-wise khula; keyboard apne aap na khule */
+ try{location.hash='my-study';}catch(e){}
+ var stop=false,t0=Date.now(),opened=false;
+ function userStop(){stop=true;}
+ window.addEventListener('touchstart',userStop,{passive:true,once:true});
+ window.addEventListener('wheel',userStop,{passive:true,once:true});
+ var iv=setInterval(function(){
+  if(stop||Date.now()-t0>6000){clearInterval(iv);return;}
+  var card=document.querySelector('#er-kendra-search-card');
+  if(!card)return;
+  if(!opened){
+   var wrap=card.querySelector('.er-kbox-wrap');
+   var vis=wrap&&wrap.offsetParent&&wrap.getBoundingClientRect().height>10;
+   if(!vis){
+    var btn=[].slice.call(card.querySelectorAll('button')).filter(function(b){
+     return /विषय के अनुसार|subject-wise/i.test(b.textContent);})[0];
+    if(btn)btn.click();
+   }
+   opened=true;
+  }
+  var y=card.getBoundingClientRect().top+window.scrollY-118;
+  if(Math.abs(window.scrollY-y)>24)window.scrollTo(0,Math.max(0,y));
+ },180);};
 function load(){if(done)return;if(document.getElementById('er-home-snap')){setTimeout(load,500);return;}done=true;
  var s=document.createElement('script');s.src='assets/extras.js';s.async=true;try{s.fetchPriority=(urgent||(h&&h!=='home'))?'auto':'low';}catch(e){} /* er-m1817 */
  s.onerror=function(){done=false;setTimeout(load,3000);};
@@ -425,10 +438,13 @@ function idlePre(){if(window.__erAppPending||document.getElementById('er-home-sn
   all(".player-page .tb-sections",function(e){
     set(e,"display","flex");set(e,"overflow-x","auto");
     set(e,"overflow-y","hidden");});
-  all(".player-page [data-sec]",function(e){
-    set(e,"flex","0 0 auto");set(e,"white-space","nowrap");
-    set(e,"height","38px");set(e,"min-height","38px");
-    set(e,"line-height","38px");set(e,"padding","0 14px");});
+  all(".player-page [data-sec]",function(e){ /* er-m2155: chaaron section barabar ek line mein */
+    set(e,"flex","1 1 0");set(e,"min-width","0");
+    set(e,"white-space","nowrap");set(e,"overflow","hidden");
+    set(e,"text-overflow","ellipsis");set(e,"text-align","center");
+    set(e,"height","40px");set(e,"min-height","40px");
+    set(e,"line-height","40px");set(e,"padding","0 2px");
+    set(e,"font-size",window.innerWidth<=380?"11.5px":"12px");});
   all(".player-page .tb-title-wrap b",function(e){
     set(e,"display","none");});
   all(".player-page .tb-title-wrap span",function(e){

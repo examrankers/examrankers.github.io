@@ -84,3 +84,36 @@ html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .opt-wrap{min-heig
  html body:not(#er2205a):not(#er2205b) .instr-page .lang-note{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;height:auto!important;max-height:none!important;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere!important;cursor:default!important}
  html body:not(#er2205a):not(#er2205b) .instr-page .lang-note::after{content:none!important}
 }
+
+/* er-m2155: phone test screen bada sudhaar — palette khula rehne se sawal
+   108px mein sikud jaata tha, vikalp lambe, Pause/Mark kate, English section
+   chhupa, Mark/Clear/Save screen ke neeche, upar header+search aur neeche
+   menu test ki jagah kha rahe the. Ab test mein keval test: header/menu
+   band, palette neeche se khulne wali poori chaudi sheet (sawal sikude
+   nahi), chaaron section ek line mein dikhen, bhasha/All chhote gol box,
+   tools 44px, footer hamesha neeche dikhe. Content nahi chhua. */
+@media (max-width:640px){
+html body.player:not(#a):not(#a):not(#a) .topbar,html body.player:not(#a):not(#a):not(#a) .er-mnav{display:none!important}
+html body.player:not(#a):not(#a):not(#a) #app{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:0!important;margin:0!important}
+html body.player:not(#a):not(#a):not(#a) .player-page{height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important}
+html body.player:not(#a):not(#a):not(#a) .player-main{flex:1 1 auto!important;min-height:0!important;display:flex!important}
+html body.player:not(#a):not(#a):not(#a) .q-area{flex:1 1 100%!important;width:100%!important;min-width:0!important}
+html body.player:not(#a):not(#a):not(#a) .player-page.pal-hidden .palette-rail{display:none!important}
+html body.player:not(#a):not(#a):not(#a) .player-page:not(.pal-hidden) .palette-rail{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:100%!important;max-height:84dvh!important;overflow-y:auto!important;z-index:130!important;border-radius:20px 20px 0 0!important;box-shadow:0 -14px 44px rgba(8,12,40,.42)!important;background:#ffffff!important;margin:0!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections{display:flex!important;align-items:center!important;gap:4px!important;padding:6px 8px!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections>div:first-child{flex:1 1 auto!important;min-width:0!important;display:flex!important;gap:4px!important}
+html body.player:not(#a):not(#a):not(#a) .sections-label{display:none!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections .section-pill{display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 0!important;min-width:0!important;padding:0 2px!important;font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;height:40px!important;min-height:40px!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections-right{flex:0 0 auto!important;display:flex!important;gap:4px!important;margin-left:0!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections-right .view-select{width:66px!important;min-width:66px!important;max-width:66px!important;flex:0 0 66px!important;height:40px!important;min-height:40px!important;font-size:12.5px!important;padding:0 14px 0 8px!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections-right .view-select:last-child{width:58px!important;min-width:58px!important;max-width:58px!important;flex-basis:58px!important}
+html body.player:not(#a):not(#a):not(#a) .q-tools{height:44px!important;min-height:44px!important;max-height:44px!important}
+html body.player:not(#a):not(#a):not(#a) .q-tools .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}
+html body.player:not(#a):not(#a):not(#a) .player-footer{flex:0 0 auto!important;position:sticky!important;bottom:0!important;z-index:60!important}
+html body.player:not(#a):not(#a):not(#a) .player-footer .foot-btn{min-height:52px!important}
+}
+@media (max-width:380px){
+html body.player:not(#a):not(#a):not(#a) .tb-sections .section-pill{font-size:12px!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections-right .view-select{width:58px!important;min-width:58px!important;max-width:58px!important;flex-basis:58px!important}
+html body.player:not(#a):not(#a):not(#a) .tb-sections-right .view-select:last-child{width:54px!important;min-width:54px!important;max-width:54px!important;flex-basis:54px!important}
+}

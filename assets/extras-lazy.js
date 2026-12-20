@@ -2510,3 +2510,31 @@ window.__erGoKendra=function(){
  },180);
 };
 }catch(e){}})();
+
+/* er-m2155 fixer: chaaron section ek line mein (English chhupa tha),
+   bhasha/All chhote box, Pause/Mark/Bookmark/Tools 44px ek line mein. */
+(function(){try{
+if(window.__erM2155)return;window.__erM2155=1;
+function imp(e,p,v){try{if(e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+function fix(){
+ if(window.innerWidth>640)return;
+ var page=document.querySelector('.player-page');if(!page)return;
+ page.querySelectorAll('.sections-label').forEach(function(e){imp(e,'display','none');});
+ page.querySelectorAll('.tb-sections .section-pill').forEach(function(e){
+  imp(e,'flex','1 1 0');imp(e,'min-width','0');imp(e,'display','flex');
+  imp(e,'align-items','center');imp(e,'justify-content','center');
+  imp(e,'height','40px');imp(e,'min-height','40px');imp(e,'padding','0 2px');
+  imp(e,'font-size',window.innerWidth<=380?'11.5px':'12px');
+  imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');});
+ page.querySelectorAll('.tb-sections-right .view-select').forEach(function(e,i){
+  var w=window.innerWidth<=380?(i===0?'60px':'54px'):(i===0?'66px':'58px');
+  imp(e,'width',w);imp(e,'min-width',w);imp(e,'max-width',w);imp(e,'flex','0 0 '+w);
+  imp(e,'height','40px');imp(e,'min-height','40px');imp(e,'font-size','12.5px');
+  imp(e,'padding','0 14px 0 8px');});
+ page.querySelectorAll('.q-tools:not(.tools-open) .tool-btn').forEach(function(e){
+  if(!e.offsetParent)return;
+  imp(e,'height','44px');imp(e,'min-height','44px');});
+}
+fix();setInterval(fix,250);
+document.addEventListener('click',function(){setTimeout(fix,60);setTimeout(fix,300);},true);
+}catch(e){}})();
