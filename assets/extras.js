@@ -2930,7 +2930,7 @@ function canon(el){
  if(!el||!el.classList||!document.body.classList.contains('player'))return null;
  var small=window.innerHeight<700,c=el.classList,fig=!!document.querySelector('.player-page.er-figmode'); /* er-m1955 */
  if(c.contains('q-text'))return{'font-size':small?'15.5px':'16.5px','line-height':'1.4','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'none','overflow-y':'visible','mask-image':'none'};
- if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'none','overflow-y':'auto','margin':'0px','padding':'2px 4px 2px 0px','scrollbar-width':'none','position':'relative'};
+ if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'none','overflow-y':'auto','margin':'0px','padding':'2px 4px 12px 0px' /* er-m2005 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':small?'6px':'8px','flex':'0 0 auto','margin':'0px'};
  if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'48px':'54px'),'height':'auto','padding':fig?'5px 12px':'7px 12px','transition':'none','font-size':'16.5px','line-height':'1.35','flex':'0 0 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'};
  if(c.contains('opt-text'))return{'font-size':'16.5px','line-height':'1.35'};
@@ -2938,15 +2938,15 @@ function canon(el){
  if(c.contains('player-main'))return{'flex':'1 1 auto','min-height':'0px'};
  if(c.contains('player-footer'))return{'height':small?'60px':'64px','flex':'0 0 auto','box-sizing':'border-box'};
  if(c.contains('foot-btn'))return{'height':small?'46px':'48px','min-height':small?'46px':'48px'};
- if(c.contains('tb-topbar'))return{'height':'44px','flex':'0 0 auto'};
- if(c.contains('tb-sections'))return{'height':'42px','flex':'0 0 auto'};
- if(c.contains('section-pill'))return{'height':'38px','min-height':'38px'};
+ if(c.contains('tb-topbar'))return{'height':'40px','min-height':'40px','flex':'0 0 auto','padding-top':'0px','padding-bottom':'0px'}; /* er-m2005 */
+ if(c.contains('tb-sections'))return{'height':'36px','min-height':'36px','flex':'0 0 auto','overflow':'hidden','align-items':'center'}; /* er-m2005 */
+ if(c.contains('section-pill'))return{'height':'32px','min-height':'32px','flex':'1 1 0px','min-width':'0px','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'}; /* er-m2005 */
  if(c.contains('q-prog'))return{'height':'3px','flex':'0 0 auto'};
- if(c.contains('q-head-row'))return{'flex':'0 0 auto','margin':'0px','padding':'4px 8px 2px','gap':'4px 6px','height':'auto','min-height':'0px','display':'flex','flex-wrap':'wrap','align-items':'center'};
- if(c.contains('q-tools'))return{'height':small?'40px':'44px','flex':'0 0 auto'};
- if(c.contains('tb-sections-right'))return{'height':'40px'};
- if(el.tagName==='BUTTON'&&el.closest&&el.closest('.q-tools'))return{'height':small?'40px':'44px','min-height':small?'40px':'44px'};
- if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'height':'40px','min-height':'40px'};
+ if(c.contains('q-head-row'))return{'flex':'0 0 auto','margin':'0px','padding':'2px 6px 0px','gap':'2px 6px','height':'auto','min-height':'0px','display':'flex','flex-wrap':'wrap','align-items':'center'}; /* er-m2005 */
+ if(c.contains('q-tools'))return{'height':small?'36px':'38px','flex':'1 1 100%','display':'flex','gap':'6px','width':'100%'}; /* er-m2005 */
+ if(c.contains('tb-sections-right'))return{'height':'34px','min-height':'34px','margin-left':'auto','display':'flex','gap':'4px','flex':'0 0 auto'}; /* er-m2005 */
+ if(el.tagName==='BUTTON'&&el.closest&&el.closest('.q-tools'))return{'height':small?'36px':'38px','min-height':small?'36px':'38px','flex':'1 1 0px','min-width':'0px','white-space':'nowrap'}; /* er-m2005 */
+ if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'height':'34px','min-height':'34px','width':'74px','max-width':'74px','padding':'0px 20px 0px 8px','font-size':'13.5px'}; /* er-m2005 */
  if(el.tagName==='IMG'&&el.closest&&el.closest('.opt-row'))return{'height':fig?'42px':(small?'44px':'52px'),'max-height':fig?'42px':(small?'44px':'52px'),'width':'auto','max-width':'100%','object-fit':'contain','flex':'0 0 auto'};
  if(c.contains('q-fig'))return{'height':fig?'112px':(small?'116px':'148px'),'min-height':fig?'112px':(small?'116px':'148px'),'max-height':fig?'112px':(small?'116px':'148px'),'margin':'2px 0px','display':'flex','align-items':'center','justify-content':'center','overflow':'hidden','flex':'0 0 auto','box-sizing':'border-box'}; /* er-m1955 */
  if(c.contains('q-no'))return{'height':'21px','line-height':'21px'};
@@ -2978,6 +2978,8 @@ try{
 function set(el,prop,val){if(el&&el.style.getPropertyValue(prop)!==val)el.style.setProperty(prop,val,'important');}
 function fix(){
  var pg=document.querySelector('.player-page');if(!pg)return;
+ /* er-m2005: pehli paint se hi settled layout — bhasha/filter aur timer apni jagah par, section kata nahi */
+ try{var hd=pg.querySelector('.q-head-row'),sr=pg.querySelector('.tb-sections-right'),tl=pg.querySelector('.q-tools');if(hd&&sr&&sr.parentElement!==hd)hd.insertBefore(sr,tl||null);var tm=pg.querySelector('.q-timer'),tr=pg.querySelector('.tb-top-right');if(tm&&tr&&tm.parentElement!==tr)tr.insertBefore(tm,tr.firstChild);var st=pg.querySelector('.er-stem');if(st){var more=st.scrollHeight>st.clientHeight+6&&st.scrollTop+st.clientHeight<st.scrollHeight-6;var mk=more?'linear-gradient(to bottom,#000 88%,transparent 100%)':'none';if(st.style.webkitMaskImage!==mk){st.style.webkitMaskImage=mk;st.style.maskImage=mk;}}}catch(e){}
  pg.classList.toggle('er-figmode',!!pg.querySelector('.q-fig')); pg.querySelectorAll('.q-fig img,.opt-row img').forEach(function(im){try{if(im.loading!=='eager')im.loading='eager';im.decoding='async';if(im.closest('.q-fig'))im.fetchPriority='high';}catch(e){}}); /* er-m1955 */
  for(var i=1;i<=6;i++)if(pg.classList.contains('er-fit-'+i))pg.classList.remove('er-fit-'+i);
  pg.querySelectorAll('.q-text,.er-stem,.opt-rows,.opt-row,.opt-text,.q-area,.player-main,.player-footer,.foot-btn,.tb-topbar,.tb-sections,.section-pill,.q-prog,.q-head-row,.q-tools,.tb-sections-right,.q-tools button,.tb-sections-right select,.tb-sections-right button,.opt-row img,.q-fig,.q-fig img,.q-no,.q-head-meta').forEach(function(el){
