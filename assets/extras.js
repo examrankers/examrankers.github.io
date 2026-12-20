@@ -161,17 +161,14 @@ function __erExtrasStyle(id, css) {
           } catch (e) {}
         }
         navigator.serviceWorker.addEventListener("controllerchange", function () {
-          /* 18 Dec 2026: pehle session mein sirf ek baar reload
-             hota tha — din bhar khuli site par baad ke update
-             phone par aate hi nahi the. Ab har naye version par
-             reload, bas 60 second ke andar do baar nahi. */
-          var erSwLastReload = 0;
-          try { erSwLastReload = +sessionStorage.getItem("erSwReloaded") || 0; } catch (e) {}
-          if (erSwHadController && !document.querySelector(".player-page") &&
-              Date.now() - erSwLastReload > 60000) {
-            try { sessionStorage.setItem("erSwReloaded", String(Date.now())); } catch (e) {}
-            location.reload(); return;
-          }
+          /* 20 Dec 2026: page apne aap refresh KABHI nahi hoga.
+             Pehle naya version aate hi location.reload() ho jata
+             tha — har kuchh minute mein update aane se khula page
+             baar-baar refresh lagta tha, kaam ke beech mein bhi.
+             Ab naya version peeche taiyaar rehta hai, sirf suchna
+             aati hai (surakshit samay par); refresh student khud
+             kare ya agali baar site khole tab milega. Test ke
+             beech mein to bilkul nahi. */
           if (erSwHadController && !erSwNoticeTimer)
             erSwNoticeTimer = setTimeout(erSwShowNotice, 800);
           erSwHadController = true;
