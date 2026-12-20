@@ -624,6 +624,86 @@ document.addEventListener("click",function(){[160,700,1600].forEach(function(t){
 setInterval(fix,350);
 })();
 </script>
+<script>/* er-m0130-js: home counts do saaf line, test section patti tag, result card compact label */
+(function(){if(window.__erM0130)return;window.__erM0130=1;
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".er-cat-counts").forEach(function(c){
+  if(c.querySelector(".er-m0130-cl"))return;
+  var nums=c.querySelectorAll("b.num, b");
+  if(nums.length>=2){
+   var t=nums[0].textContent.trim(),q=nums[1].textContent.trim();
+   var bm=c.querySelector(".er-bm-pill");var bmh=bm?bm.outerHTML:"";
+   c.innerHTML='<span class="er-m0130-cl"><b class="num">'+t+'</b> Tests</span><span class="er-m0130-cl"><b class="num">'+q+'</b> Questions</span>'+bmh;
+  }
+ });
+ var sels=document.querySelectorAll(".player-page select.view-select");
+ sels.forEach(function(sel,i){
+  sel.style.setProperty("flex","0 0 "+(i===0?"62px":"58px"),"important");
+  sel.style.setProperty("width",(i===0?"62px":"58px"),"important");
+  sel.style.setProperty("min-width",(i===0?"62px":"58px"),"important");
+  sel.style.setProperty("max-width",(i===0?"62px":"58px"),"important");
+  sel.style.setProperty("height","40px","important");
+  sel.style.setProperty("min-height","40px","important");
+  sel.style.setProperty("font-size","12px","important");
+  sel.style.setProperty("padding","0 12px 0 6px","important");
+  sel.style.setProperty("text-overflow","clip","important");
+  sel.style.setProperty("border-radius","9px","important");
+ });
+ var tb=document.querySelector(".player-page .tb-sections");
+ if(tb){tb.style.setProperty("gap","4px","important");tb.style.setProperty("padding","6px 8px","important");tb.style.setProperty("flex-wrap","nowrap","important");}
+ document.querySelectorAll(".player-page .sections-label").forEach(function(e){e.style.setProperty("display","none","important");});
+ document.querySelectorAll(".player-page .section-pill").forEach(function(p){
+  var tx=p.textContent.trim();
+  var w=tx==="Reasoning"?"1.55":tx==="GK"?"0.62":tx==="Maths"?"0.95":"1.05";
+  p.style.setProperty("flex",w+" 1 0","important");
+  p.style.setProperty("height","40px","important");
+  p.style.setProperty("min-height","40px","important");
+  p.style.setProperty("line-height","1","important");
+  p.style.setProperty("font-size","12px","important");
+  p.style.setProperty("min-width","0","important");
+  p.style.setProperty("font-weight","700","important");
+  p.style.setProperty("padding","0 2px","important");
+  p.style.setProperty("border-radius","9px","important");
+ });
+ /* result: stat sublabels ek line, Correct/Incorrect/Skipped compact, action grid */
+ document.querySelectorAll(".report-tile .sub2").forEach(function(el){
+  var t=el.textContent.trim();
+  if(t.indexOf("Out of 100")===0)el.textContent="Out of 100";
+  else if(t.indexOf("attempted")>=0)el.textContent="Correct / tried";
+ });
+ document.querySelectorAll(".bar-row>*").forEach(function(el){
+  el.style.setProperty("margin","0","important");el.style.setProperty("line-height","1.25","important");
+ });
+ document.querySelectorAll("div,span,button,a,small,p,b,strong").forEach(function(el){
+  if(el.children.length!==0)return;
+  var tx=el.textContent.trim();
+  if(tx.indexOf("Out of 100")===0){el.textContent="Out of 100";el.classList.add("er-m0130-sub");}
+  else if(tx.indexOf("attempted")>=0&&tx.length<24){el.textContent="Correct / tried";el.classList.add("er-m0130-sub");}
+  else if(tx==="Questions/min"||/^Out of \d+$/.test(tx))el.classList.add("er-m0130-sub");
+  if(/^(Correct|Incorrect|Skipped)$/.test(tx)){
+   var box=el.parentElement;
+   while(box&&box.parentElement&&box.parentElement.textContent.trim().length<18&&box.parentElement.getBoundingClientRect().width<170)box=box.parentElement;
+   if(box){box.classList.add("er-m0130-cis");
+    ["min-height:0","height:auto","padding:11px 6px 10px","gap:3px","justify-content:center"].forEach(function(d){var kv=d.split(":");box.style.setProperty(kv[0],kv[1],"important");});}
+  }
+  if(tx==="Score"||tx==="Attempts"||tx==="Speed"||tx==="Accuracy"){
+   var st=el.parentElement;
+   if(st&&st.textContent.trim().length<40){st.classList.add("er-m0130-stat");
+    ["min-height:0","height:auto","padding:10px 4px 9px","gap:1px","justify-content:center"].forEach(function(d){var kv=d.split(":");st.style.setProperty(kv[0],kv[1],"important");});}
+  }
+  if(tx==="Analysis"){
+   var g=el.closest("button,a");var grid=g?g.parentElement:null;
+   if(grid){grid.classList.add("er-m0130-actions");grid.style.setProperty("align-items","start","important");
+    grid.querySelectorAll("button,a").forEach(function(b){b.style.setProperty("min-height","56px","important");b.style.setProperty("height","auto","important");b.style.setProperty("padding","8px 4px","important");b.style.setProperty("font-size","14px","important");});}
+  }
+ });
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,350,700,1600,2600].forEach(function(t){setTimeout(fix,t);});},true);
+[900,2200,4500,8000].forEach(function(t){setTimeout(fix,t);});
+setInterval(fix,700);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
