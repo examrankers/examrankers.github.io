@@ -119,3 +119,32 @@ html body.player:not(#a):not(#a):not(#a):not(#a) .opt-rows{gap:7px!important;mar
 html body.player:not(#a):not(#a):not(#a):not(#a) .player-footer{padding:6px!important}
 html body.player:not(#a):not(#a):not(#a):not(#a) .player-footer .foot-btn{min-height:50px!important;height:50px!important}
 }
+
+/* er-m2300: test screen sthir — palette sheet band default, chrome band, hilna band */
+@media (max-width:640px){
+html body:has(.player-page) .topbar,html body:has(.player-page) .er-mnav{display:none!important}
+html body .player-page{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+html body .player-page .player-main{flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:100%!important}
+html body .player-page .q-area{flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:100%!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch}
+html body .player-page .palette-rail{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:100%!important;max-height:86dvh!important;overflow-y:auto!important;z-index:95!important;margin:0!important;transform:translateY(108%)!important;visibility:hidden!important;transition:transform .22s ease,visibility 0s .22s!important;border-radius:20px 20px 0 0!important;background:#fff!important;box-shadow:0 -18px 44px rgba(8,16,44,.35)!important;padding:10px 12px calc(12px + env(safe-area-inset-bottom))!important}
+html body .player-page[data-night="1"] .palette-rail{background:#1a2230!important}
+html body .player-page .palette-rail.sheet-open{transform:translateY(0)!important;visibility:visible!important;transition:transform .22s ease!important}
+html body .player-page.pal-hidden .palette-rail{display:none!important}
+html body .player-page .player-footer{position:sticky!important;bottom:0!important;flex:0 0 auto!important;width:100%!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+html body .player-page .q-tools{display:flex!important;gap:6px!important;width:100%!important}
+html body .player-page .q-tools .tool-btn{flex:1 1 0!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important;overflow:hidden!important}
+html body .player-page .tb-sections{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;width:100%!important;overflow:hidden!important}
+html body .player-page .tb-sections>*{min-width:0!important}
+html body .player-page *{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .player-page button,html body .player-page .opt-row{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+html body .player-page .opt-row{width:100%!important;max-width:100%!important}
+html body .player-page .tb-sections button{flex:1 1 0!important;min-width:0!important;padding:0 3px!important;font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections select.view-select.view-select.view-select{flex:0 0 48px!important;width:48px!important;min-width:0!important;padding:0 1px!important;font-size:12px!important}html body .player-page .tb-sections select{flex:0 1 66px!important;min-width:0!important;padding:0 2px!important;font-size:13px!important}
+html body .player-page .tb-sections>div:first-child{flex:1 1 auto!important;display:flex!important;gap:5px!important;min-width:0!important}
+html body .player-page .tb-sections-right{flex:0 0 auto!important;display:flex!important;gap:5px!important}
+html body .player-page .tb-sections select{flex:0 0 48px!important;width:48px!important}
+html body:not(#a):not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill.section-pill.section-pill.section-pill.section-pill.section-pill.section-pill.section-pill{flex:0 1 auto!important;min-width:0!important;padding:0 4px!important;font-size:11px;justify-content:center!important!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important}
+html body .player-page .tb-sections .sections-label{display:none!important}
+html body #declare-check{width:26px!important;height:26px!important;flex:0 0 auto!important}
+html body label:has(#declare-check){display:flex!important;align-items:center!important;gap:10px!important;min-height:48px!important;padding:8px 4px!important}
+}
