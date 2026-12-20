@@ -2027,3 +2027,40 @@
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
   setInterval(fit,120); queue();
 })();
+
+/* er-m1045 fixer: purane inline fixer ke upar hal/sawal/header naap rakho */
+(function(){
+  function imp(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fit(){
+    try{
+      if(window.innerWidth>640)return;
+      document.querySelectorAll('.topbar-brand,.topbar-brand span,.topbar-brand em').forEach(function(t){
+        imp(t,'font-size','12.5px');imp(t,'letter-spacing','-.2px');imp(t,'white-space','nowrap');});
+      document.querySelectorAll('.topbar-brand img').forEach(function(t){
+        imp(t,'width','22px');imp(t,'height','22px');});
+      document.querySelectorAll('.er-ui-lang button').forEach(function(b){
+        imp(b,'min-width','40px');imp(b,'min-height','42px');imp(b,'padding','0 6px');imp(b,'font-size','12.5px');});
+      document.querySelectorAll('.player-page .q-text').forEach(function(t){
+        imp(t,'-webkit-mask-image','none');imp(t,'mask-image','none');});
+      document.querySelectorAll('.player-page:not(.er-sol-page) .er-stem').forEach(function(t){
+        imp(t,'height','auto');imp(t,'flex','0 0 auto');imp(t,'max-height','38vh');imp(t,'overflow-y','auto');});
+      document.querySelectorAll('.er-sol-page .q-text').forEach(function(t){
+        imp(t,'height','auto');imp(t,'flex','0 0 auto');imp(t,'max-height','92px');imp(t,'overflow-y','auto');
+        imp(t,'font-size','14.5px');imp(t,'line-height','1.4');});
+      document.querySelectorAll('.er-sol-page .er-stem').forEach(function(t){
+        imp(t,'height','auto');imp(t,'flex','0 0 auto');imp(t,'max-height','104px');imp(t,'overflow-y','auto');});
+      document.querySelectorAll('.er-sol-page .opt-row').forEach(function(r){
+        imp(r,'height','auto');imp(r,'flex','0 0 auto');imp(r,'min-height','46px');imp(r,'padding','5px 10px');});
+      document.querySelectorAll('.er-sol-page .opt-text').forEach(function(t){
+        imp(t,'font-size','14.5px');imp(t,'line-height','1.28');});
+      document.querySelectorAll('.mode-card').forEach(function(c){
+        imp(c,'min-height','0');imp(c,'padding','10px 12px');});
+    }catch(e){}
+  }
+  var queued=false;
+  function queue(){if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;fit();});}
+  try{new MutationObserver(queue).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+  setInterval(fit,60); queue();
+})();
