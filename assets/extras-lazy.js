@@ -1909,3 +1909,47 @@
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
   setInterval(fit,250); queue();
 })();
+
+/* er-m0950: Vocabulary chip/button bade aur wrap, PYQ khoj
+   poori chaudai, test gap kam. */
+(function(){
+  if(window.__erM0950)return; window.__erM0950=1;
+  function imp(el,prop,val){try{
+    if(el.style.getPropertyValue(prop)!==val||el.style.getPropertyPriority(prop)!=='important')
+      el.style.setProperty(prop,val,'important');}catch(e){}}
+  function fit(){
+    if(window.innerWidth>640)return;
+    try{
+      var grid=document.querySelector('.er-vocab-grid');
+      if(grid){
+        imp(grid,'grid-template-columns','1fr');imp(grid,'gap','12px');
+        grid.querySelectorAll('button').forEach(function(b){
+          imp(b,'min-height','48px');imp(b,'white-space','nowrap');});
+        var wrap=grid.parentElement;
+        if(wrap)wrap.querySelectorAll('button').forEach(function(b){
+          if(grid.contains(b))return;
+          imp(b,'min-height','46px');
+          if(b.parentElement){imp(b.parentElement,'flex-wrap','wrap');
+            imp(b.parentElement,'overflow-x','visible');}});
+      }
+      document.querySelectorAll('.er-pyq-page input.instr-lang-select').forEach(function(i){
+        imp(i,'width','100%');imp(i,'max-width','100%');
+        imp(i,'display','block');imp(i,'min-height','52px');});
+      var page=document.querySelector('.player-page');
+      if(page&&!page.querySelector('.sol-body')){
+        var stem=page.querySelector('.er-stem');
+        if(stem)imp(stem,'margin-bottom','4px');
+        var rows=page.querySelector('.opt-rows');
+        if(rows)imp(rows,'margin-top','2px');
+      }
+      document.querySelectorAll('.lang-wrap button').forEach(function(b){
+        imp(b,'min-width','54px');imp(b,'min-height','44px');});
+    }catch(e){}
+  }
+  var queued=false;
+  function queue(){if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;fit();});}
+  try{new MutationObserver(queue).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+  setInterval(fit,60); queue();
+})();
