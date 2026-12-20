@@ -2230,7 +2230,7 @@ function canon(el){
  if(c.contains('foot-btn'))return{'height':small?'46px':'48px','min-height':small?'46px':'48px'};
  if(c.contains('tb-topbar'))return{'height':'40px','min-height':'40px','flex':'0 0 auto','padding-top':'0px','padding-bottom':'0px'}; /* er-m2005 */
  if(c.contains('tb-sections'))return{'height':'36px','min-height':'36px','flex':'0 0 auto','overflow':'hidden','align-items':'center'}; /* er-m2005 */
- if(c.contains('section-pill'))return{'height':'32px','min-height':'32px','flex':'1 1 0px','min-width':'0px','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'}; /* er-m2005 */
+ if(c.contains('section-pill'))return{'height':'44px','min-height':'44px','flex':'1 1 0px','min-width':'0px','white-space':'normal','overflow':'visible','text-overflow':'clip','font-size':'12.5px','line-height':'1.15','text-align':'center','padding':'2px 4px'}; /* er-m2005 */
  if(c.contains('q-prog'))return{'height':'3px','flex':'0 0 auto'};
  if(c.contains('q-head-row'))return{'flex':'0 0 auto','margin':'0px','padding':'2px 6px 0px','gap':'2px 6px','height':'auto','min-height':'0px','display':'flex','flex-wrap':'wrap','align-items':'center'}; /* er-m2005 */
  if(c.contains('q-tools'))return c.contains('tools-open')?{'height':'auto','max-height':'60dvh','flex':'1 1 100%','display':'grid','grid-template-columns':'repeat(3,1fr)','gap':'8px','width':'100%','overflow-y':'auto'}:{'height':small?'40px':'44px','flex':'1 1 100%','display':'flex','gap':'6px','width':'100%','min-width':'0px','max-width':'100%','overflow-x':'auto','flex-wrap':'nowrap'}; /* er-m2005 */
