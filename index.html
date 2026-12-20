@@ -478,6 +478,58 @@ function idlePre(){if(window.__erAppPending||document.getElementById('er-home-sn
    e.classList.add("er-note-open");});}
  fix();setInterval(fix,1500);})();
 </script>
+<script>/* er-m2215-js: purane fixer inline style lagate hain, isliye
+   vikalp card/tools/select yahi inline !important se theek rakhta hai.
+   Sirf badlaav ho tabhi style chhuta hai. */
+(function(){
+ if(window.__erM2215)return;window.__erM2215=1;
+ function set(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)
+   e.style.setProperty(k,v,"important");}catch(x){}}
+ function all(q,fn){document.querySelectorAll(q).forEach(fn);}
+ function fix(){
+  if(window.innerWidth>640)return;
+  var small=window.innerWidth<=380;
+  all(".player-page .tb-sections .section-pill",function(e){
+    set(e,"height","44px");set(e,"min-height","44px");
+    set(e,"line-height","44px");});
+  all(".player-page .tb-sections-right .view-select",function(e,i){
+    var w=i===0?(small?"68px":"74px"):(small?"60px":"64px");
+    set(e,"width",w);set(e,"min-width",w);set(e,"max-width",w);
+    set(e,"flex","0 0 "+w);set(e,"height","44px");
+    set(e,"min-height","44px");set(e,"font-size","13px");
+    set(e,"padding",small?"0 13px 0 7px":"0 14px 0 8px");});
+  all(".player-page .q-tools .tool-btn",function(e){
+    set(e,"height","44px");set(e,"min-height","44px");
+    set(e,"max-height","44px");});
+  all(".player-page .opt-rows",function(e){
+    set(e,"gap","8px");set(e,"flex","0 0 auto");});
+  all(".player-page .opt-wrap",function(e){set(e,"flex","0 0 auto");});
+  all(".player-page .opt-row",function(e){
+    set(e,"display","flex");set(e,"flex-direction","row");
+    set(e,"align-items","center");set(e,"gap","10px");
+    set(e,"height","auto");set(e,"min-height","56px");
+    set(e,"padding","8px 50px 8px 10px");
+    set(e,"box-sizing","border-box");set(e,"text-align","left");});
+  all(".player-page .opt-row .radio",function(e){
+    set(e,"display","none");});
+  all(".player-page .opt-row .opt-letter",function(e){
+    set(e,"flex","0 0 30px");set(e,"width","30px");
+    set(e,"height","30px");set(e,"min-width","30px");
+    set(e,"display","flex");set(e,"align-items","center");
+    set(e,"justify-content","center");});
+  all(".player-page .opt-row .opt-text",function(e){
+    set(e,"flex","1 1 auto");set(e,"min-width","0");
+    set(e,"font-size",small?"15.5px":"16.5px");
+    set(e,"line-height","1.38");});
+  all(".player-page .elim-btn",function(e){
+    set(e,"width","44px");set(e,"height","44px");
+    set(e,"min-width","44px");set(e,"min-height","44px");});
+ }
+ fix();setInterval(fix,800);
+ window.addEventListener("hashchange",function(){
+   setTimeout(fix,50);setTimeout(fix,600);});
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
