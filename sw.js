@@ -6,18 +6,21 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v742";
+var CACHE = "examrankers-v743";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
    Abhyaas/test/tools/English filein jab khulti hain tabhi download
    hoti hain aur fetch handler unhe cache mein rakh deta hai —
    pehli baar aane par ~1.3 MB kam download. */
+/* Speed (20 Dec 2026): shell aur chhota — icon-192 (36KB, sirf
+   install par kaam), app-lazy/extras-lazy/home-search precache
+   se bahar; ye jab khulte hain tab fetch handler cache kar
+   deta hai. Har version bump par phone ko kam download. */
 var SHELL = ["./", "index.html", "manifest.webmanifest",
              "assets/catalog-index.js",
-             "assets/icon-192.png",
              "assets/logo-mark.webp", "assets/favicon-64.png",
-             "assets/app.css", "assets/home.css", "assets/app.js", "assets/app-lazy.js", "assets/extras-lazy.js", "assets/home-render.js", "assets/home-search.js", "assets/extras.js",
+             "assets/app.css", "assets/home.css", "assets/app.js", "assets/home-render.js", "assets/extras.js",
              "assets/page-data/index.js"];
 var SHELL_PATHS = {};
 SHELL.forEach(function (u) {
@@ -67,7 +70,13 @@ self.addEventListener("install", function (e) {
          par Offline Test nahi dikha). Shell hamesha taaza
          network se aayegi; fail ho to woh file fetch handler
          baad mein cache kar lega. */
-      return fetch(u, { cache: "reload" }).then(function (res) {
+      /* Speed (20 Dec 2026): "reload" har bump par poora shell
+         dobara download karata tha (phone dheema). "no-cache"
+         server se ETag mila kar sirf badli file laata hai,
+         baaki 304 par HTTP cache wali sahi copy milti hai —
+         purana design cache se copy nahi hota, har file
+         server se jaanchi jaati hai. */
+      return fetch(u, { cache: "no-cache" }).then(function (res) {
         if (res && res.ok) return c.put(u, res);
         return null;
       }).catch(function () {});
@@ -106,16 +115,22 @@ self.addEventListener("fetch", function (e) {
        dikhta tha. Ab network-first: taaza file usi khulne par;
        network 3 second se dheema ho ya band ho to cache wali
        copy, taaki speed/offline na toote. */
+    /* Speed (20 Dec 2026): JS/CSS cache se turant, peeche
+       server se taaza copy (stale-while-revalidate). Pehle
+       network-first tha — dheeme phone par har file network
+       ka intezaar karti thi, test load nahi hota tha.
+       Naya version phir bhi usi khulne par aata hai: naya
+       worker install mein shell server se jaanch kar laata
+       hai, phir controllerchange par page ek baar reload
+       hota hai (extras.js) aur nayi filein naye cache se
+       milti hain. */
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       var net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         putSafe(req.url.split("?")[0], res);
         return res;
       });
-      if (!hit) return net;
-      var slow = new Promise(function (resolve) {
-        setTimeout(function () { resolve(hit); }, 3000);
-      });
-      return Promise.race([net.catch(function () { return hit; }), slow]);
+      if (hit) { net.catch(function () {}); return hit; }
+      return net;
     }));
     return;
   }
