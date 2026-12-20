@@ -572,6 +572,32 @@ fix();window.addEventListener("hashchange",function(){setTimeout(fix,60);setTime
 document.addEventListener("click",function(){setTimeout(fix,120);setTimeout(fix,600);},true);
 setTimeout(fix,800);setTimeout(fix,2000);setTimeout(fix,4000);})();
 </script>
+<script>/* er-m0055-js: header ek line, dohra bhasha pill band, instr/result search bar band, result speed label poora */
+(function(){if(window.__erM0055)return;window.__erM0055=1;
+function set(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,"important");}catch(x){}}
+function fix(){if(window.innerWidth>640)return;
+ var seg=document.getElementById("er-ui-lang"),lw=document.querySelector(".lang-wrap");
+ if(lw)set(lw,"display",seg?"none":"flex");
+ var ti=document.querySelector(".topbar-in");if(ti)set(ti,"flex-wrap","wrap");
+ var ic=document.querySelector(".top-icons");
+ if(ic){set(ic,"display","flex");set(ic,"align-items","center");set(ic,"gap","4px");set(ic,"margin-left","auto");set(ic,"flex","0 0 auto");}
+ if(seg){set(seg,"height","40px");set(seg,"margin","0");set(seg,"flex","0 0 auto");
+  seg.querySelectorAll("button").forEach(function(b){set(b,"height","40px");set(b,"min-height","40px");set(b,"min-width","38px");set(b,"padding","0 7px");set(b,"font-size","12.5px");set(b,"white-space","nowrap");});}
+ var hs=document.querySelector(".header-search");
+ if(hs){var busy=document.querySelector(".instr-page,.thanks-card,.player-page");
+  set(hs,"display",busy?"none":"");}
+ document.querySelectorAll("main *").forEach(function(e){
+  if(e.children.length===0&&/Questions\s*\/\s*min/.test(e.textContent)){
+   if(e.textContent.trim()!=="Questions/min")e.textContent="Questions/min";
+   set(e,"font-size","10px");set(e,"white-space","nowrap");set(e,"letter-spacing","-.2px");}});
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+[900,2200,4500,8000].forEach(function(t){setTimeout(fix,t);});
+setInterval(fix,700);
+new MutationObserver(function(){fix();}).observe(document.body,{childList:true,subtree:false});
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->

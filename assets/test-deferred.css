@@ -158,3 +158,28 @@ html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]
  html body:not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page #declare-check{width:36px!important;height:36px!important;flex:0 0 36px!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a) .outline-cyan-btn .num{position:static!important;display:inline-block!important;background:#e3e9ff!important;color:#27337a!important;border-radius:999px!important;padding:1px 8px!important;margin-left:5px!important;font-size:12.5px!important;line-height:1.5!important;vertical-align:middle!important}
 }
+
+/* er-m0055 mobile: header ek line (dohra bhasha pill band), instr/result par search bar band, kendra card saaf */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .topbar-in{flex-wrap:wrap!important;gap:4px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .header-search{order:6!important;flex:1 1 100%!important;width:100%!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .top-icons{order:5!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #menu-btn{order:1!important;flex:0 0 40px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .topbar-brand{order:2!important;flex:0 0 auto!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .top-icons{display:flex!important;align-items:center!important;gap:4px!important;margin-left:auto!important;flex:0 0 auto!important;min-width:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .topbar-in:has(.er-ui-lang) .lang-wrap{display:none!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-ui-lang{height:40px!important;flex:0 0 auto!important;margin:0!important;border-radius:999px!important;overflow:hidden!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-ui-lang button{height:40px!important;min-height:40px!important;min-width:38px!important;padding:0 7px!important;font-size:12.5px!important;white-space:nowrap!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .brand-text{font-size:15px!important;white-space:nowrap!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .topbar-brand{flex:0 1 auto!important;min-width:0!important;gap:5px!important;padding:0 2px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #er-login-btn{flex:0 0 38px!important;width:38px!important;height:38px!important;min-height:38px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-dots-wrap{flex:0 0 36px!important;width:36px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #er-dots-btn{width:36px!important;height:44px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):has(.instr-page) .header-search,
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):has(.thanks-card) .header-search,
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):has(.player-page) .header-search{display:none!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-subject{padding:12px!important;border-radius:16px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-subject h3{font-size:14.5px!important;line-height:1.3!important;letter-spacing:-.2px!important;margin:0 0 9px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-item{min-height:48px!important;font-size:14px!important;border-radius:12px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a) #er-kendra-search-card .btn-primary{min-height:52px!important;font-size:15.5px!important;border-radius:14px!important}
+}
