@@ -1991,3 +1991,39 @@
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
   setInterval(fit,120); queue();
 })();
+
+/* er-m1030 fixer: purane inline fixer ki barabar-unchai wali bandish
+   hatakar vikalp card ko path jitna badhne do, path kata na rahe */
+(function(){
+  function imp(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fit(){
+    try{
+      if(window.innerWidth>640)return;
+      document.querySelectorAll('.player-page .opt-rows').forEach(function(r){
+        imp(r,'height','auto');imp(r,'max-height','none');imp(r,'flex','0 0 auto');});
+      document.querySelectorAll('.player-page .opt-wrap').forEach(function(w){
+        imp(w,'flex','0 0 auto');imp(w,'height','auto');imp(w,'min-height','52px');});
+      document.querySelectorAll('.player-page .opt-row').forEach(function(r){
+        imp(r,'flex','0 0 auto');imp(r,'height','auto');imp(r,'min-height','52px');
+        imp(r,'overflow','visible');imp(r,'align-items','center');imp(r,'padding','7px 12px');});
+      document.querySelectorAll('.player-page .opt-text').forEach(function(t){
+        imp(t,'height','auto');imp(t,'max-height','none');imp(t,'overflow','visible');
+        imp(t,'line-height','1.32');imp(t,'font-size','15.5px');imp(t,'white-space','normal');});
+      document.querySelectorAll('.er-ui-lang button').forEach(function(b){
+        imp(b,'min-height','44px');imp(b,'padding','0 7px');});
+      document.querySelectorAll('.brand-text').forEach(function(t){
+        imp(t,'font-size','14px');imp(t,'white-space','nowrap');});
+      document.querySelectorAll('.player-page .er-stem').forEach(function(t){
+        imp(t,'max-height','34vh');imp(t,'overflow-y','auto');});
+      document.querySelectorAll('.declare-box label').forEach(function(l){
+        imp(l,'min-height','52px');imp(l,'display','flex');
+        imp(l,'align-items','center');imp(l,'gap','10px');});
+    }catch(e){}
+  }
+  var queued=false;
+  function queue(){if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;fit();});}
+  try{new MutationObserver(queue).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+  setInterval(fit,120); queue();
+})();
