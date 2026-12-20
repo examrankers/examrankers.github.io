@@ -1944,7 +1944,7 @@ f();setInterval(f,500);})();
   all('.player-page .q-head-row',{'padding':'5px 10px 2px','gap':'6px','min-height':'0'});
   all('.player-page .view-select',{'width':'88px','min-width':'88px','max-width':'88px','flex':'0 0 88px','height':'36px','min-height':'36px','font-size':'14.5px'});
   all('.player-page .q-tools',{'height':'38px','margin-top':'4px','gap':'6px'});
-  all('.player-page .tool-btn',{'height':'38px','min-height':'38px','font-size':'13px','padding':'0 2px'});
+  all('.player-page .tool-btn',{'height':'44px','min-height':'44px','font-size':'13px','padding':'0 2px'});
   all('.player-page .q-text',{'font-size':'17px','line-height':'1.4','margin-top':'8px','max-height':'25vh','overflow-y':'auto'});
   all('.player-page .opt-rows',{'margin-top':'10px','gap':'7px'});
   all('.player-page .opt-row',{'min-height':'50px','padding':'6px 10px','align-items':'center','flex':'0 0 auto'});
@@ -1961,7 +1961,7 @@ f();setInterval(f,500);})();
   all('.player-page .sec-prog-name',{'font-size':'13.5px','line-height':'1.2'});
   all('.player-page .sec-prog-meta',{'font-size':'11.5px','line-height':'1.3'});
   all('.player-page .pal-grid2',{'gap':'6px'});
-  all('.player-page .pal-tile',{'height':'38px','min-height':'38px','font-size':'15px'});
+  all('.player-page .pal-tile',{'height':'46px','min-height':'46px','font-size':'15px'});
   all('.player-page .er-stem',{'max-height':'calc(100dvh - 500px)'});
   all('.player-page .q-no',{'font-size':'16px'});
   all('.player-page .er-pal-actions',{'padding':'8px 12px','gap':'8px'});
@@ -2184,7 +2184,7 @@ f();setInterval(f,500);})();
   all('.player-page .section-pill',{'height':'36px','min-height':'36px','font-size':'12.5px'});
   all('.player-page .q-head-row',{'padding':'4px 8px 2px','gap':'4px 6px'});
   all('.player-page .q-tools',{'height':'38px','gap':'5px'});
-  all('.player-page .tool-btn',{'height':'38px','min-height':'38px','font-size':'12px'});
+  all('.player-page .tool-btn',{'height':'44px','min-height':'44px','font-size':'12px'});
   all('.player-page .q-head-row select',{'height':'36px','min-height':'36px','max-width':'104px','font-size':'14px','padding':'0 26px 0 12px'});
   all('.player-page .q-area',{'gap':'2px','padding':'2px 10px 4px'});
   all('.player-page .q-text',{'font-size':'16.2px','line-height':'1.34','max-height':'none','margin':'4px 0 0'});
@@ -2557,4 +2557,42 @@ f();setInterval(f,500);})();
   try{new MutationObserver(queue).observe(document.documentElement,
     {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
   setInterval(fit,60); queue();
+})();
+
+/* er-m1010 fixer: inline fixer se ladkar palette/tools/legend bade saaf */
+(function(){
+  function imp(el,k,v){try{el.style.setProperty(k,v,'important')}catch(e){}}
+  function fit(){
+    try{
+      if(window.innerWidth>640)return;
+      document.querySelectorAll('.pal-tile').forEach(function(t){
+        imp(t,'height','46px');imp(t,'min-height','46px');imp(t,'font-size','15.5px');});
+      document.querySelectorAll('.legend-grid,.pal-legend-rows').forEach(function(g){
+        imp(g,'display','grid');imp(g,'grid-template-columns','1.12fr 1fr');imp(g,'gap','6px 10px');});
+      document.querySelectorAll('.legend-item,.pal-legend-row').forEach(function(r){
+        imp(r,'white-space','nowrap');imp(r,'font-size','12.5px');imp(r,'min-height','26px');
+        if(/Marked and/.test(r.textContent))imp(r,'grid-column','1 / -1');});
+      document.querySelectorAll('.q-tools:not(.tools-open)').forEach(function(t){
+        imp(t,'height','auto');imp(t,'max-height','none');});
+      document.querySelectorAll('.q-tools:not(.tools-open) .tool-btn').forEach(function(b){
+        imp(b,'height','44px');imp(b,'min-height','44px');});
+      var page=document.querySelector('.player-page');
+      if(page&&!page.querySelector('.sol-body')){
+        var stem=page.querySelector('.er-stem');
+        if(stem)imp(stem,'margin-bottom','2px');
+        var rows=page.querySelector('.opt-rows');
+        if(rows)imp(rows,'margin-top','2px');
+      }
+      document.querySelectorAll('.declare-box input[type=checkbox]').forEach(function(c){
+        imp(c,'width','32px');imp(c,'height','32px');imp(c,'min-width','32px');
+        imp(c,'max-width','32px');imp(c,'min-height','32px');imp(c,'max-height','32px');
+        imp(c,'flex','0 0 32px');});
+    }catch(e){}
+  }
+  var queued=false;
+  function queue(){if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;fit();});}
+  try{new MutationObserver(queue).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+  setInterval(fit,120); queue();
 })();
