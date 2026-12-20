@@ -704,6 +704,30 @@ document.addEventListener("click",function(){[160,350,700,1600,2600].forEach(fun
 setInterval(fix,700);
 })();
 </script>
+<script>/* er-m0410-js: result button compact pill ek line, palette number/legend compact, khoj Filter+pill ek pankti, aur-samooh chhota button */
+(function(){if(window.__erM0410)return;window.__erM0410=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".er-m0130-actions").forEach(function(g){
+  set(g,"gap","6px");
+  g.querySelectorAll("button,a").forEach(function(b){set(b,"min-height","48px");set(b,"padding","5px 3px");set(b,"font-size","13px");set(b,"line-height","1.2");
+   b.querySelectorAll("span").forEach(function(sp){set(sp,"display","inline");set(sp,"margin-left","3px");});});
+  g.querySelectorAll(".card-sub").forEach(function(p){set(p,"display","none");});
+ });
+ document.querySelectorAll(".palette .pal-tile").forEach(function(t){set(t,"height","44px");set(t,"min-height","44px");set(t,"font-size","15px");});
+ document.querySelectorAll(".pal-legend-row,.palette .legend-item").forEach(function(r){set(r,"min-height","20px");set(r,"font-size","12px");set(r,"line-height","1.2");});
+ var fb=document.querySelector(".er-sf-fold-btn");
+ if(fb&&fb.offsetParent){set(fb,"float","left");set(fb,"width","auto");set(fb,"margin","0 8px 6px 0");}
+ var cm=document.getElementById("er-home-cat-more");
+ if(cm&&cm.offsetParent){set(cm,"display","block");set(cm,"margin-left","auto");set(cm,"width","auto");set(cm,"clear","both");set(cm,"min-height","44px");set(cm,"padding","0 16px");set(cm,"margin","0 0 8px");}
+ document.querySelectorAll(".palette button").forEach(function(t){if(/^\d+$/.test(t.textContent.trim())){set(t,"height","44px");set(t,"min-height","44px");}});
+ document.querySelectorAll(".hh-more").forEach(function(b){if(b.offsetParent){set(b,"display","block");set(b,"margin-left","auto");set(b,"width","auto");set(b,"clear","both");set(b,"padding","0 16px");}});
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+setInterval(fix,600);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
