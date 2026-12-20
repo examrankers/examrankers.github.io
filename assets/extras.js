@@ -2824,3 +2824,4 @@ f();setInterval(f,1500);})();
   },200);
   setTimeout(function(){var sk=document.getElementById("er-home-skel");if(sk)sk.remove();},15000);
 })();
+/* er-m1225: halki CSS ke saath wahi vyavhaar. */
