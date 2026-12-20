@@ -542,9 +542,19 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     var slow = conn.saveData ||
       /^(slow-)?2g$/.test(conn.effectiveType || "");
     if (!slow) {
-      if (window.requestIdleCallback)
-        requestIdleCallback(load, { timeout: 9000 });
-      else setTimeout(load, 1800);
+      /* er-m1330: idle load tabhi jab home taiyaar ho */
+      var idleTries = 0;
+      var idleLoad = function () {
+        idleTries++;
+        var ready = document.querySelector(".er-cat-card") ||
+          document.querySelector(".player-page,.instr-page") ||
+          idleTries > 40;
+        if (!ready) { setTimeout(idleLoad, 500); return; }
+        if (window.requestIdleCallback)
+          requestIdleCallback(load, { timeout: 9000 });
+        else load();
+      };
+      setTimeout(idleLoad, 1200);
     }
   } catch (e) { setTimeout(load, 1800); }
 })();
