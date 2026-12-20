@@ -1473,3 +1473,31 @@
  f();setInterval(f,250);
  try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class','checked']});}catch(e){}
 })();
+
+/* er-m0515 fixer */
+(function(){if(window.__erM0515)return;window.__erM0515=1;
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
+ function all(sel,props){document.querySelectorAll(sel).forEach(function(el){set(el,props);});}
+ function f(){try{if(window.innerWidth>640)return;
+  all('.sidebar',{'padding':'6px 8px 10px'});
+  all('.side-brand',{'padding':'2px 4px 6px','min-height':'0'});
+  all('.side-nav',{'gap':'2px'});
+  all('.side-group',{'padding':'3px 5px','margin':'0 0 5px','gap':'1px'});
+  all('.side-label',{'height':'14px','line-height':'14px','margin':'1px 0 2px','padding':'0 6px'});
+  all('.sidebar .side-item',{'min-height':'42px','height':'42px','padding':'3px 10px','font-size':'14px','margin':'0'});
+  all('.sidebar .side-stats',{'padding':'5px 8px','margin':'4px 2px 2px','font-size':'11px','line-height':'1.3'});
+  all('.series-tabs,.series-filter',{'gap':'6px','padding':'2px','margin':'4px 0'});
+  all('.series-tabs>button,.series-filter>button',{'min-height':'42px','height':'42px','font-size':'13.5px','padding':'0 12px'});
+  all('.player-page select',{'height':'36px','min-height':'36px','max-width':'112px','font-size':'13px','padding':'0 22px 0 10px'});
+  all('.player-page .q-text',{'line-height':'1.45'});
+  all('.player-page .opt-row',{'min-height':'52px','padding':'8px 10px'});
+  all('.er-cat-card',{'padding':'8px'});
+  all('.er-cat-counts',{'font-size':'11px'});
+  all('.report-tiles',{'gap':'6px'});
+  all('.report-tile',{'padding':'7px 4px','min-height':'0'});
+  all('.er-result-bar',{'bottom':'8px'});
+  all('.topbar .lang-switch button,.topbar .ui-lang button',{'min-width':'44px'});
+ }catch(e){}}
+ f();setInterval(f,250);
+ try{var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;f();});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
+})();
