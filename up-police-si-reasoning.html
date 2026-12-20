@@ -41,11 +41,70 @@
     <link rel="preload" as="script" href="assets/app.js" />
     <link rel="preload" as="script" href="assets/home-render.js" />
     <link rel="preload" as="script" href="assets/extras.js" />
-    <link rel="stylesheet" href="assets/app.css">
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>/* Halka dhacha (20 Dec 2026): page khulte hi turant dikhe,
+   asal content bharte hi hat jaye. Koi badi file ka intezaar nahi. */
+.er-skel{position:fixed;inset:0;z-index:2147483000;background:#0c1a36;overflow:hidden;font-family:system-ui,sans-serif}
+.er-skel-in{max-width:560px;margin:0 auto;padding:14px 16px}
+.er-skel-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.er-skel-dot{width:38px;height:38px;border-radius:10px;background:#22365e;flex:0 0 auto}
+.er-skel-line{height:14px;border-radius:7px;background:#22365e}
+.er-skel-search{height:44px;border-radius:22px;background:#16294d;margin-bottom:18px}
+.er-skel-hero{height:128px;border-radius:18px;background:#16294d;margin-bottom:16px;padding:18px}
+.er-skel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.er-skel-card{height:96px;border-radius:16px;background:#16294d}
+.er-skel-txt{color:#c7d5f2;font-size:14px;margin:14px 2px 0}
+.er-skel-sh{position:relative;overflow:hidden}
+.er-skel-sh:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);animation:erSkelSh 1.4s infinite}
+@keyframes erSkelSh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.er-skel-sh:after{animation:none}}
+</style>
+<script>/* Dhacha + CSS peeche load (20 Dec 2026): badi CSS filein
+   pehle paint ko nahi rokengi; dhacha turant, style aate hi
+   asal page. Google login code bhi khaali samay mein. */
+(function(){var cssLeft=0,gsiDone=false;
+ function swap(l){if(l.rel==="stylesheet")return;l.rel="stylesheet";window.__erCssSwapped=(window.__erCssSwapped||0)+1;cssLeft--;maybeHide();}
+ function maybeHide(){var sk=document.getElementById("er-skel");if(!sk)return;
+  var app=document.getElementById("app");
+  var filled=app&&app.textContent&&app.textContent.replace(/\s+/g," ").length>400;
+  if(cssLeft<=0&&filled){sk.remove();}}
+ window.__erCssSwap=function(l){swap(l);};
+ document.addEventListener("load",function(e){var t=e.target;
+  if(t&&t.tagName==="LINK"&&t.hasAttribute&&t.hasAttribute("data-er-css"))swap(t);},true);
+ document.addEventListener("DOMContentLoaded",function(){
+  var links=document.querySelectorAll("link[data-er-css]");
+  cssLeft=Math.max(cssLeft,links.length- (window.__erCssSwapped||0));
+  links.forEach(function(l){
+   if(l.sheet&&l.sheet.cssRules!==undefined&&l.rel==="preload"){/* ho sakta hai load ho chuki ho */}
+   l.addEventListener("load",function(){swap(l);});
+   l.addEventListener("error",function(){cssLeft--;maybeHide();});
+  });
+  setTimeout(function(){links.forEach(swap);},6000);
+  var iv=setInterval(function(){maybeHide();
+   if(!document.getElementById("er-skel"))clearInterval(iv);},150);
+  setTimeout(function(){clearInterval(iv);var sk=document.getElementById("er-skel");if(sk)sk.remove();},15000);
+ });
+ function loadGsi(){if(gsiDone)return;gsiDone=true;
+  var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
+  document.head.appendChild(s);}
+ window.__erLoadGsi=loadGsi;
+ document.addEventListener("pointerdown",loadGsi,{once:true,passive:true});
+ document.addEventListener("keydown",loadGsi,{once:true});
+ if(window.requestIdleCallback)requestIdleCallback(loadGsi,{timeout:6000});
+ else setTimeout(loadGsi,4000);
+})();</script>
+<link rel="preload" as="style" href="assets/app.css" data-er-css fetchpriority="high"><noscript><link rel="stylesheet" href="assets/app.css"></noscript>
+    
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://examrankers.github.io/up-police-si-reasoning.html#page","url":"https://examrankers.github.io/up-police-si-reasoning.html","name":"UP Police SI Reasoning Chapter-wise Free Mock Test Hindi + English — 51 Tests | ExamRankers","description":"UP Police SI Reasoning के 51 free mock test, 1,882 सवाल — UP Police SI Reasoning के practice test, Hindi और English दोनों में, detailed solution और analysis के साथ। अभी 100% फ्री। Free UP Police SI Reasoning mock tests with solutions.","inLanguage":["hi","en"],"isAccessibleForFree":true,"isPartOf":{"@id":"https://examrankers.github.io/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ExamRankers","item":"https://examrankers.github.io/"},{"@type":"ListItem","position":2,"name":"UP Police SI Reasoning Chapter-wise Free Mock Test","item":"https://examrankers.github.io/up-police-si-reasoning.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"क्या UP Police SI Reasoning के test सच में free हैं?","acceptedAnswer":{"@type":"Answer","text":"हाँ, ExamRankers पर UP Police SI Reasoning के 51 test अभी 100% फ्री हैं। Test शुरू करने के लिए login करना होगा।"}},{"@type":"Question","name":"UP Police SI Reasoning test किस भाषा में मिलेगा?","acceptedAnswer":{"@type":"Answer","text":"हर test में Hindi या English में से एक भाषा चुन सकते हैं, और टेस्ट के बीच में भी भाषा बदल सकते हैं। Solution भी चुनी हुई भाषा में मिलेगा।"}},{"@type":"Question","name":"Test के बाद क्या मिलेगा?","acceptedAnswer":{"@type":"Answer","text":"Result के साथ section-wise analysis और हर सवाल का detailed solution मिलेगा, ताकि कमज़ोर हिस्सा साफ़ दिखे।"}}]}]}</script>
   <script>/* er-frame-guard + er-attr-guard (18 Dec 2026): dusri site ke frame mein ExamRankers na khule; font CSS aur catalog error bina inline handler ke (CSP script-src-attr none). */(function(){try{if(window.top!==window.self){var ok=false;try{ok=window.top.location.origin===location.origin;}catch(e){}if(!ok){document.documentElement.style.display="none";try{window.top.location.href=location.href;}catch(e){}}}}catch(e){}try{var ls=document.querySelectorAll("link[data-er-fontcss]");ls.forEach(function(l){var sw=function(){l.rel="stylesheet";};l.addEventListener("load",sw);window.addEventListener("load",function(){if(l.rel==="preload")sw();});});}catch(e){}try{window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&t.tagName==="SCRIPT"&&/catalog-index\.js/.test(t.src||"")&&window.erCatalogFail)window.erCatalogFail();},true);}catch(e){}})();</script></head>
   <body>
+<div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
+<div class="er-skel-bar"><div class="er-skel-dot er-skel-sh"></div><div class="er-skel-line er-skel-sh" style="width:130px"></div><div class="er-skel-line er-skel-sh" style="width:64px;margin-left:auto"></div></div>
+<div class="er-skel-search er-skel-sh"></div>
+<div class="er-skel-hero er-skel-sh"><div class="er-skel-line" style="width:72%;height:20px;margin-bottom:12px"></div><div class="er-skel-line" style="width:52%"></div></div>
+<div class="er-skel-grid"><div class="er-skel-card er-skel-sh"></div><div class="er-skel-card er-skel-sh"></div><div class="er-skel-card er-skel-sh"></div><div class="er-skel-card er-skel-sh"></div></div>
+<p class="er-skel-txt">ExamRankers खुल रहा है…</p>
+</div></div>
+
     <a class="er-skip" href="#app" data-er-skip>मुख्य भाग पर जाएँ / Skip to main content</a>
     <div class="shell" id="shell">
       <aside class="sidebar" id="sidebar" aria-label="मुख्य मेनू">
@@ -134,8 +193,8 @@
         <p class="er-login-error" id="er-login-error" hidden></p>
       </div>
     </div>
-    <script src="assets/page-data/up-police-si-reasoning.js"></script>
-    <script src="assets/app.js"></script>
-  <script src="assets/extras.js"></script>
+    <script defer src="assets/page-data/up-police-si-reasoning.js"></script>
+    <script defer src="assets/app.js"></script>
+  <script defer src="assets/extras.js"></script>
 </body>
 </html>

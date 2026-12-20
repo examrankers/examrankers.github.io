@@ -6,7 +6,7 @@
    offline pack kabhi nahi). Admin page aur sw.js kabhi cache
    se nahi milte. Cross-origin (Google login/fonts) kabhi
    cache nahi. */
-var CACHE = "examrankers-v756";
+var CACHE = "examrankers-v757";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 /* Speed (12 Dec 2026): precache sirf pehle page ki zaroori filein.
@@ -18,9 +18,8 @@ var MAX_ENTRIES = 450;
    se bahar; ye jab khulte hain tab fetch handler cache kar
    deta hai. Har version bump par phone ko kam download. */
 var SHELL = ["./", "index.html", "manifest.webmanifest",
-             "assets/catalog-index.js",
-             "assets/logo-mark.webp", "assets/favicon-64.png",
-             "assets/app.css", "assets/home.css", "assets/app.js", "assets/home-render.js", "assets/extras.js",
+             "assets/logo-mark.webp",
+             "assets/app.css", "assets/home.css", "assets/app.js",
              "assets/page-data/index.js"];
 var SHELL_PATHS = {};
 SHELL.forEach(function (u) {
@@ -138,9 +137,13 @@ self.addEventListener("fetch", function (e) {
                url.pathname.endsWith("/");
   if (isPage) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      /* 17 Dec 2026: page/JS/CSS hamesha server se revalidate —
-         HTTP cache (GitHub Pages 10 minute) purana design phone
-         par atkaye nahi. Offline par neeche cache fallback hai. */
+      /* Speed (20 Dec 2026): page cache se turant, peeche taaza
+         copy (stale-while-revalidate) — dobara khulne par phone
+         network ka intezaar nahi karta. Naya version aane par
+         naya worker install mein shell jaanch kar laata hai aur
+         controllerchange par page ek baar reload hota hai, isliye
+         purana design atka nahi rehta. Pehli baar (cache khaali)
+         network se hi aayega. */
       var net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
         putSafe(req.url.split("?")[0], res);
         return res;
@@ -153,7 +156,8 @@ self.addEventListener("fetch", function (e) {
               { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
           });
       });
-      return net.catch(function () { return hit; });
+      if (hit) { net.catch(function () {}); return hit; }
+      return net;
     }));
     return;
   }

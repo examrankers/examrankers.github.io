@@ -1,3 +1,30 @@
+/* Speed (20 Dec 2026): fixer loop roko. Purane mobile fixer
+   har 60-250ms mein poora page naap kar wahi inline style
+   dobara lagate the; style badalne se MutationObserver phir
+   chal padta tha aur phone ka main thread atak jata tha
+   (home 40 second tak nahi bharta tha). Ab: wahi style dobara
+   nahi lagta, tez interval 1000ms se pehle nahi, aur observer
+   jawab 300ms mein ek baar. Design bilkul waisa hi. */
+(function(){if(window.__erSpeedGuard)return;window.__erSpeedGuard=1;
+ try{var sp=CSSStyleDeclaration.prototype.setProperty;
+  CSSStyleDeclaration.prototype.setProperty=function(k,v,p){
+   try{if(this.getPropertyValue(k)===String(v)&&this.getPropertyPriority(k)===(p||""))return;}catch(e){}
+   return sp.call(this,k,v,p);};}catch(e){}
+ try{var si=window.setInterval;
+  window.setInterval=function(fn,d){
+   if(typeof d==="number"&&d>0&&d<1000)d=1000;
+   return si.apply(window,[fn,d].concat([].slice.call(arguments,2)));};}catch(e){}
+ try{var MO=window.MutationObserver;
+  window.MutationObserver=function(cb){
+   var last=0,timer=null,pending=null;
+   var wrapped=function(records,obs){
+    var now=Date.now();pending=[records,obs];
+    if(now-last>=300){last=now;var p=pending;pending=null;cb(p[0],p[1]);}
+    else if(!timer){timer=setTimeout(function(){timer=null;last=Date.now();
+     if(pending){var p=pending;pending=null;cb(p[0],p[1]);}},300-(now-last));}};
+   return new MO(wrapped);};
+  window.MutationObserver.prototype=MO.prototype;}catch(e){}
+})();
 /* ExamRankers extras: homepage aur saare category page ka
    saajha code — offline banner, PWA/SW suchna, offline/settings/
    bhasha ke chhote lazy loader (zoom/keyboard/modal/status/
@@ -516,7 +543,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
       /^(slow-)?2g$/.test(conn.effectiveType || "");
     if (!slow) {
       if (window.requestIdleCallback)
-        requestIdleCallback(load, { timeout: 2500 });
+        requestIdleCallback(load, { timeout: 9000 });
       else setTimeout(load, 1800);
     }
   } catch (e) { setTimeout(load, 1800); }
@@ -2235,7 +2262,7 @@ f();setInterval(f,1500);})();
   var bundleQueued=false;
   function maybePrefetch(){
     if(bundleQueued)return;
-    if(document.querySelector(".start-now,.series-card")){
+    if(document.querySelector(".start-now")){
       bundleQueued=true; idle(prefetchBundle);
     }
   }
