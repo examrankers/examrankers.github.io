@@ -2285,3 +2285,59 @@ window.addEventListener('resize',schedule);
 document.addEventListener('click',function(){schedule();setTimeout(fix,60);setTimeout(fix,320);},true);
 setInterval(fix,2000);
 })();
+
+/* er-m2030: phone par kata/glitch khatm — header three-dot screen ke andar,
+   Solutions ki neeche wali patti mein label takraav band, palette ki
+   section panktI ek saaf line, page khulte hi dhundhla fade band,
+   Instructions checkbox ka tap bada. Content/sawal nahi chhua. */
+(function(){try{
+if(window.__erM2030)return;window.__erM2030=1;
+var css="@media(max-width:560px){"
++".topbar-in{padding-left:4px!important;padding-right:4px!important;gap:4px!important;max-width:100vw!important;box-sizing:border-box!important}"
++".er-dots-wrap{flex:0 0 36px!important;width:36px!important;max-width:36px!important}"
++".er-dots-btn{width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important;margin:0!important}"
++".er-login-btn{flex:0 0 36px!important;width:36px!important;min-width:36px!important;padding:0!important}"
++".er-ui-lang{flex:0 1 auto!important;min-width:0!important}"
++".er-ui-lang button{padding-left:9px!important;padding-right:9px!important}"
++".topbar-brand{flex:0 1 auto!important;min-width:0!important;overflow:hidden!important}"
++".view-in{animation:none!important;opacity:1!important;transform:none!important}"
++".er-sol-page .player-footer{display:flex!important;gap:5px!important;padding:6px!important;box-sizing:border-box!important}"
++".er-sol-page .player-footer .foot-btn{flex:1 1 0!important;min-width:0!important;font-size:12.5px!important;font-weight:700!important;padding:4px 1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;height:50px!important;min-height:50px!important}"
++".er-sol-page .player-footer .foot-btn:disabled{opacity:.55!important}"
++".sec-prog-meta{font-size:12px!important;line-height:1.35!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}"
++".sec-prog-name{font-size:14.5px!important;line-height:1.25!important}"
++".pal-legend-rows{font-size:13px!important}"
++"#declare-check{width:26px!important;height:26px!important;flex:0 0 auto!important}"
++"label:has(#declare-check){min-height:52px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:6px 10px!important;box-sizing:border-box!important}"
++"}";
+var st=document.createElement('style');st.id='er-m2030';st.textContent=css;
+(document.head||document.documentElement).appendChild(st);
+function imp(e,p,v){try{if(e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+function tidy(){
+ if(window.innerWidth>560)return;
+ document.querySelectorAll('.er-dots-btn').forEach(function(e){imp(e,'width','36px');imp(e,'min-width','36px');imp(e,'max-width','36px');});
+ document.querySelectorAll('.er-dots-wrap').forEach(function(e){imp(e,'flex','0 0 36px');imp(e,'width','36px');imp(e,'max-width','36px');});
+ document.querySelectorAll('.er-sol-page .player-footer .foot-btn').forEach(function(e){
+  imp(e,'flex','1 1 0px');imp(e,'min-width','0px');imp(e,'font-size',window.innerWidth<=380?'11.5px':'12.5px');
+  imp(e,'padding','4px 1px');imp(e,'white-space','nowrap');imp(e,'overflow','hidden');
+  imp(e,'text-overflow','ellipsis');imp(e,'height','50px');imp(e,'min-height','50px');});
+ document.querySelectorAll('.sec-prog-meta').forEach(function(e){
+  imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');imp(e,'font-size','11.5px');
+  var t=e.textContent;
+  if(/Not visited/.test(t))e.textContent=t.replace('Not visited','Left');
+ });
+ document.querySelectorAll('.pal-legend-row,.legend-item').forEach(function(e){
+  e.childNodes.forEach(function(n){if(n.nodeType===3&&/Marked and answered/.test(n.textContent))n.textContent=n.textContent.replace('Marked and answered','Marked + done');});
+ });
+ document.querySelectorAll('.er-sol-pal-btn').forEach(function(e){
+  e.childNodes.forEach(function(n){if(n.nodeType===3&&/Questions/.test(n.textContent))n.textContent=n.textContent.replace(/[^A-Za-z]*Questions/,'Questions');});
+ });
+ var dc=document.querySelector('#declare-check');
+ if(dc){imp(dc,'width','30px');imp(dc,'height','30px');imp(dc,'flex','0 0 30px');}
+ document.querySelectorAll('.declare-box').forEach(function(e){imp(e,'min-height','56px');});
+}
+tidy();
+setInterval(tidy,1000);
+try{new MutationObserver(function(){tidy();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
+document.addEventListener('click',function(){setTimeout(tidy,120);setTimeout(tidy,500);setTimeout(tidy,1000);setTimeout(tidy,1400);},true);
+}catch(e){}})();

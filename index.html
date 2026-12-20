@@ -231,8 +231,7 @@ window.__erGoKendra=function(){try{location.hash='my-study';}catch(e){}
  var t=setInterval(function(){n++;var c=document.querySelector('#er-kendra-search-card');
   if(c&&!stop){if(c.getBoundingClientRect().top>260)c.scrollIntoView({block:'start'});
    if(n>26){clearInterval(t);
-    var i=c.querySelector('[data-er-kendra-search]');
-    if(i)try{i.focus({preventScroll:true});}catch(e){}}}
+    /* er-m2030: kendra khoj dikhe, keyboard apne aap na khule */}}
   else if(n>40||stop)clearInterval(t);},180);};
 function load(){if(done)return;if(document.getElementById('er-home-snap')){setTimeout(load,500);return;}done=true;
  var s=document.createElement('script');s.src='assets/extras.js';s.async=true;try{s.fetchPriority=(urgent||(h&&h!=='home'))?'auto':'low';}catch(e){} /* er-m1817 */
