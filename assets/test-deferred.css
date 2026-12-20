@@ -446,3 +446,25 @@ html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-tools button{padding:4px 7px!important;font-size:13px!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero h1,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero h2{font-size:20px!important}
 }
+
+/* er-z0510 mobile bada bundle: home exam card par ginti (13,133 Questions) dahine kinare se kat rahi thi aur Subject-wise naam do pankti mein card uncha karta tha - ginti chhoti ek pankti, naam ek pankti; test screen par lambe sawal ki chauthi pankti chip/fade ke neeche aadhi dabi thi - sawal hisse ko zyada unchai, vikalp thode compact, chip sawal ke neeche khaali jagah mein; Instructions ki Begin sheet nirdesh 5 ko dhakti thi aur checkbox tap chhota tha - neeche zyada jagah, declare pankti 52px, bhasha select poori chaudaai; Result par Mistake Practice ginti pill button ke bahar latka tha - pill naam ke saath andar, button barabar unchai */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-card{padding:10px 8px!important;overflow:hidden!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-name{font-size:16px!important;line-height:1.18!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-counts{font-size:12px!important;line-height:1.4!important;white-space:nowrap!important;letter-spacing:-.2px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-exams{font-size:12px!important;line-height:1.3!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-stem{max-height:34vh!important;padding-bottom:34px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-text{line-height:1.42!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .opt-row{min-height:54px!important;padding:7px 12px!important;margin:0 0 7px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-lang-row{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;gap:10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-lang-select{width:100%!important;min-height:48px!important;height:48px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-declare{min-height:52px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:6px 4px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-declare input[type=checkbox]{width:26px!important;height:26px!important;flex:0 0 26px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .view-in{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-list{line-height:1.5!important}
+}
+@media (max-width:380px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-name{font-size:15px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-counts{font-size:11px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-stem{max-height:32vh!important}
+}

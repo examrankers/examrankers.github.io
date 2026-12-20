@@ -770,6 +770,27 @@ window.addEventListener("resize",fix);
 setInterval(fix,450);
 })();
 </script>
+<script>/* er-z0510-js: Result ginti pill button ke andar, Instructions declare bada tap, home ginti kate nahi */
+(function(){if(window.__erZ0510)return;window.__erZ0510=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll("button,a").forEach(function(b){var t=(b.textContent||"").trim();
+  if(/Mistake Practice|छूटे सवाल/.test(t)){set(b,"min-height","64px");set(b,"height","auto");set(b,"padding","8px 6px");set(b,"font-size","13.5px");set(b,"line-height","1.25");set(b,"overflow","visible");
+   b.querySelectorAll("span,small,b").forEach(function(s){if(/^\(?\d+\)?$/.test((s.textContent||"").trim())){set(s,"display","inline-block");set(s,"margin","2px 0 0 4px");set(s,"position","static");set(s,"transform","none");}});}});
+ document.querySelectorAll(".instr-declare").forEach(function(d){set(d,"min-height","52px");});
+ document.querySelectorAll(".er-cat-counts").forEach(function(c){set(c,"white-space","nowrap");set(c,"font-size",window.innerWidth<=380?"11px":"12px");});
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","38dvh");});
+ document.querySelectorAll(".er-cat-name").forEach(function(n){set(n,"white-space","nowrap");set(n,"overflow","hidden");set(n,"text-overflow","ellipsis");set(n,"font-size","15px");});
+ var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
+ if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:r.bottom;
+  set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");set(hint,"top",Math.round(ot-32)+"px");set(hint,"bottom","auto");}
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+setInterval(fix,450);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
