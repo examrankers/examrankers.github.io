@@ -3,7 +3,7 @@
    home view chahiye hone par ise load karta hai (index.html par
    preload). Category page par ye file tab tak nahi aati jab tak
    home view na khule. Badlaav yahin karo, app.js mein nahi. */
-window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
+window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try{window.exitFullScreenAuto&&window.exitFullScreenAuto()}catch(e){}
         /* Speed split (13 Dec 2026): series page ka code lazy hai —
            pehli baar exam khulne par home-series.js load hota hai,
            phir wahi page dobara render ho jata hai (saari binding
@@ -570,7 +570,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         app.innerHTML =
           '<div class="view-in tb-home">' +
           erHeroHtml +
-          adhureHtml +
+          (openExamKey ? '' : adhureHtml) +
           '<p class="search-count num" id="search-count" aria-live="polite"></p>' +
           erPyqPageHeadHtml +
           erSfBarHtml() +
@@ -617,7 +617,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           '</div>';
 
         app.querySelectorAll("[data-open-exam]").forEach(function (b) {
-          b.addEventListener("click", function () { renderHome(b.getAttribute("data-open-exam")); });
+          b.addEventListener("click", function () { var _h=document.getElementById("header-search"),_r=document.getElementById("er-hero-search"); if(_h)_h.value=""; if(_r)_r.value=""; renderHome(b.getAttribute("data-open-exam")); });
         });
         app.querySelectorAll("[data-pyq-subject]").forEach(function (b) {
           b.addEventListener("click", function () {

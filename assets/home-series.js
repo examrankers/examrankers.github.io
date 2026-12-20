@@ -223,7 +223,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             /* Chapter-wise: is pariksha ke vishayon ke chapter tests
                (maujooda subject tests, ginati asal catalog se) */
             var chSrc = {
-              cgl: 1, chsl: 1, gd: 1, mts: 1, alp: 2, ntpc: 2, groupd: 2,
+              cgl: 1, chsl: 1, gd: 1, mts: 1, alp: 2, alpcbt2: 2, ntpc: 2, groupd: 2,
               je: 2, technician: 2, rpfsi: 2, ibps: 3, ibpspo: 3,
               cds: 4, nda: 4, afcat: 4, agniveer: 4, bpsc: 5, rlypractice: 2
             }[def.key] || 1;
@@ -283,7 +283,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             if (nFull) erTabs.push(["full", "Full Test", nFull,
               '<p class="series-tab-note">Full Test — पूरे Mock / Practice पेपर। Hindi + English दोनों में। सभी FREE।</p>' + fullRows]);
           }
-          var erDefaultTab = isYct ? "chapter" : (nPyq ? "pyq" : (erTabs.length ? erTabs[0][0] : ""));
+          var erDefaultTab = isYct ? "chapter" : (nPyq ? "pyq" : (nFull ? "full" : (erTabs.length ? erTabs[0][0] : "")));
           var erTabsHtml = erTabs.length > 1 ?
             '<div class="series-tabs" role="tablist" aria-label="Test Series">' +
             erTabs.map(function (t) {

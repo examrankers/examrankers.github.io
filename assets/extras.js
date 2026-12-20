@@ -802,7 +802,7 @@ f();setInterval(f,1500);})();
 /* er-m1810: figure/table note ek tap par poora khule, dobara tap par chhota */
 (function(){if(window.__erM1810)return;window.__erM1810=1;
  document.addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('.lang-note');if(n)n.classList.toggle('er-note-open');},true);
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{
   if(window.innerWidth>640)return;
@@ -846,7 +846,7 @@ f();setInterval(f,1500);})();
 
 /* er-m1830: Tools sheet + drawer band + kendra leak band + Vocabulary batch + search placeholder chhota */
 (function(){if(window.__erM1830)return;window.__erM1830=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  document.addEventListener('click',function(e){
   try{
    var item=e.target.closest&&e.target.closest('#sidebar .side-item');
@@ -900,7 +900,7 @@ f();setInterval(f,1500);})();
 
 /* er-m1855: chhote phone (640 unchai) par pehli screen fit — Instructions mein Mode chunna upar, test list mein pehla test pehli screen par, Result action patti ek panktI scroll */
 (function(){if(window.__erM1855)return;window.__erM1855=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{
   if(window.innerWidth>640)return;
@@ -958,7 +958,7 @@ f();setInterval(f,1500);})();
 
 /* er-m1920: Practice Mode mein jawab ke baad hal vikalpon ke upar nahi chadhega — sawal, chaaron vikalp (sahi/galat rang ke saath) aur hal ek hi screen par, hal apne hisse mein scroll; hal ek hi bhasha mein (Hindi chuna to sirf Hindi, English chuna to sirf English); Pause/Submit sheet ke button chhote phone par kate nahi, table ke shabd kate nahi; Doubt jaise page par khaali baingani patti nahi; kendra button Hinglish nahi; chhote tap button bade */
 (function(){if(window.__erM1920)return;window.__erM1920=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{
   if(window.innerWidth>640)return;
@@ -1029,7 +1029,7 @@ f();setInterval(f,1500);})();
 
 /* er-m1945: Result/Analysis ki section-wise table mobile par tooti thi (11 column ek saath, header ek dusre par, taareekh khadi) — ab har section ek saaf card, naam upar, aankde label ke saath; Section Timer mein chaaron vikalp ek screen par (banner patla, sawal hissa sikuda); Exam Hall mein khaali tools patti ki jagah band, sawal upar se shuru; kendra button ka bacha Hinglish (band karo) theek; Instructions declare checkbox bada tap; Solutions neeche ke button label kate nahi */
 (function(){if(window.__erM1945)return;window.__erM1945=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{
   if(window.innerWidth>640)return;
@@ -1102,7 +1102,7 @@ f();setInterval(f,1500);})();
 
 /* er-m2000: Tools sheet ki ladai band (do interval ek dusre ka style kuchal rahe the, sheet har aadhe second tootti-banti thi) + Instructions declare patti saaf (label khada kata tha, button kinare se bahar) + Result ke saare 6 action button ek saath dikhen (3 screen ke bahar chhupe the) + Solutions footer icon overlap band + PYQ Part card par poora "25 sawal - 25 minute" + palette section naam kata nahi + search mein dohra saaf-karo band */
 (function(){if(window.__erM2000)return;window.__erM2000=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{
   if(window.innerWidth>640)return;
@@ -1254,7 +1254,7 @@ f();setInterval(f,1500);})();
 
 /* er-m2140: hal mein vikalp dikhen + vikalp akshar x ke neeche nahi + neeche patti label kate nahi + result/instructions ki chipki patti ke neeche content na chhupe */
 (function(){if(window.__erM2140)return;window.__erM2140=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function f(){try{
   if(window.innerWidth>640)return;
   /* Solutions: vikalp wala hissa poora khula, hal uske baad */
@@ -1353,7 +1353,7 @@ f();setInterval(f,1500);})();
    if(!more||!more.parentElement)return;
    var bar=more.parentElement;
    if(!bar.classList.contains('er-result-bar'))bar.classList.add('er-result-bar');
-   function set(el,props){for(var k in props)el.style.setProperty(k,props[k],'important');}
+   function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
    set(bar,{'display':'flex','flex-wrap':bar.classList.contains('er-actions-open')?'wrap':'nowrap','gap':'6px','padding':'8px','overflow-y':'auto','max-height':'60dvh'});
    var open=bar.classList.contains('er-actions-open');
    var kids=bar.children;
@@ -1439,7 +1439,7 @@ f();setInterval(f,1500);})();
 
 /* er-m2300: sawal-vikalp gap khatm + Hal vikalp gayab fix + Hal Previous + palette card */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1486,7 +1486,7 @@ f();setInterval(f,1500);})();
 
 /* er-m2315: test header do panktio mein, English poora, vikalp screen bharen, instructions saaf */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1516,7 +1516,7 @@ f();setInterval(f,1500);})();
 
 /* er-m2340: test list pehla test upar, tab/filter poore dikhen, instructions jaankari poori */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1577,7 +1577,7 @@ f();setInterval(f,1500);})();
 
 /* er-m2355: exam chip poore + series card bade + test gap pakka (purane fix ke takraav ka ilaaj) */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1614,7 +1614,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0015: Hal screen ek screen par + bhasha button sthir aakaar */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1645,7 +1645,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0035: lambe sawal mein chaaron vikalp poore dikhen (D kata tha), sawal aur hai to 'aur' chip, aakriti badi, test header sthir, list/result tap bade */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1690,7 +1690,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0050: Result patti do panktio mein badi saaf + chhote tap bade (360px par teen button kuchle the) */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1734,7 +1734,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0105: kate label theek — list tab swipe patti, palette section 2x2, hal patti label andar, declare checkbox bada */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1787,7 +1787,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0125: khoj screen — dohra 'aur test dikhao' (upar wala) band, keval neeche wala; Bookmark ko zyada jagah; tab naam mein ginati se pehle jagah */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1828,7 +1828,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0145: hal screen — Save/Report ko 'hal' ke saath ek pankti mein rakho (upar ki jagah bache, sawal+vikalp+hal suno ek screen par); lambe sawal ke kate kinare par halka sanket; Result patti band haalat mein ek pankti; PYQ card ke lambe naam par FREE badge na chadhe */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1852,7 +1852,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0215: Result par fs-mode hatao (ExamRankers naam/logo wapas), khuli result patti mein dohra 'chhute sawal' hatao aur kram saaf rakho, Bookmark pill ke andar */
 (function(){
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function fix(){
   try{
    if(window.innerWidth>640)return;
@@ -1935,7 +1935,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0255 fixer: purane inline fixer ke upar field-level */
 (function(){if(window.__erM0255f)return;window.__erM0255f=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{if(window.innerWidth>640)return;
   all('.series-tabs,.series-filter',{'scroll-snap-type':'x proximity'});
@@ -1952,7 +1952,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0320 fixer: purane inline fixer ke upar field-level */
 (function(){if(window.__erM0320)return;window.__erM0320=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props,root){(root||document).querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{if(window.innerWidth>640)return;
   all('.topbar-brand .brand-text b,.topbar-brand .brand-text em',{'font-size':'13px'});
@@ -1977,7 +1977,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0355 fixer */
 (function(){if(window.__erM0355)return;window.__erM0355=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props){document.querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{if(window.innerWidth>640)return;
   all('.q-tools',{'display':'grid','grid-template-columns':'repeat(4,1fr)','gap':'6px','width':'100%'});
@@ -1996,7 +1996,7 @@ f();setInterval(f,1500);})();
 
 /* er-m0405 fixer */
 (function(){if(window.__erM0405)return;window.__erM0405=1;
- function set(el,props){if(!el)return;for(var k in props)el.style.setProperty(k,props[k],'important');}
+ function set(el,props){if(!el)return;for(var k in props){if(el.style.getPropertyValue(k)!==props[k]||el.style.getPropertyPriority(k)!=='important')el.style.setProperty(k,props[k],'important');}}
  function all(sel,props){document.querySelectorAll(sel).forEach(function(el){set(el,props);});}
  function f(){try{if(window.innerWidth>640)return;
   all('.player-page .view-select',{'width':'98px','min-width':'98px','max-width':'98px','flex':'0 0 98px','height':'40px','min-height':'40px'});
@@ -2336,7 +2336,7 @@ f();setInterval(f,1500);})();
     if(document.getElementById("er-test-opening"))return;
     var hi=(document.documentElement.lang||"hi").indexOf("en")!==0;
     var d=document.createElement("div");
-    d.id="er-test-opening"; d.setAttribute("role","status");
+    d.id="er-test-opening"; d.setAttribute("role","status"); d.style.pointerEvents="none";
     d.innerHTML='<div class="er-open-spin"></div>'+
       '<div class="er-open-txt">'+(hi?"टेस्ट खुल रहा है…":"Opening your test…")+'</div>'+
       '<div class="er-open-sub">'+(hi?"धीमे इंटरनेट पर थोड़ा समय लग सकता है, पेज बंद न करें।":"On a slow connection this can take a few seconds. Please keep this page open.")+'</div>';
@@ -2943,7 +2943,7 @@ function canon(el){
  if(c.contains('section-pill'))return{'height':'32px','min-height':'32px','flex':'1 1 0px','min-width':'0px','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis'}; /* er-m2005 */
  if(c.contains('q-prog'))return{'height':'3px','flex':'0 0 auto'};
  if(c.contains('q-head-row'))return{'flex':'0 0 auto','margin':'0px','padding':'2px 6px 0px','gap':'2px 6px','height':'auto','min-height':'0px','display':'flex','flex-wrap':'wrap','align-items':'center'}; /* er-m2005 */
- if(c.contains('q-tools'))return{'height':small?'36px':'38px','flex':'1 1 100%','display':'flex','gap':'6px','width':'100%'}; /* er-m2005 */
+ if(c.contains('q-tools'))return c.contains('tools-open')?{'height':'auto','max-height':'60dvh','flex':'1 1 100%','display':'grid','grid-template-columns':'repeat(3,1fr)','gap':'8px','width':'100%','overflow-y':'auto'}:{'height':small?'40px':'44px','flex':'1 1 100%','display':'flex','gap':'6px','width':'100%','min-width':'0px','max-width':'100%','overflow-x':'auto','flex-wrap':'nowrap'}; /* er-m2005 */
  if(c.contains('tb-sections-right'))return{'height':'34px','min-height':'34px','margin-left':'auto','display':'flex','gap':'4px','flex':'0 0 auto'}; /* er-m2005 */
  if(el.tagName==='BUTTON'&&el.closest&&el.closest('.q-tools'))return{'height':small?'36px':'38px','min-height':small?'36px':'38px','flex':'1 1 0px','min-width':'0px','white-space':'nowrap'}; /* er-m2005 */
  if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'height':'34px','min-height':'34px','width':'74px','max-width':'74px','padding':'0px 20px 0px 8px','font-size':'13.5px'}; /* er-m2005 */

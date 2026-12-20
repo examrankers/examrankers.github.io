@@ -73,7 +73,10 @@
       if (!s) return;
       var now = document.getElementById(s.id);
       var on = now ? now.classList.contains("is-on") : !s.on;
-      if (s.id === "btn-mark" || s.id === "btn-mark-next") {
+      if (s.id === "btn-mark-next") {
+        announce("सवाल Review के लिए Mark हुआ",
+          "Question marked for review");
+      } else if (s.id === "btn-mark") {
         if (on) announce("सवाल Review के लिए Mark हुआ",
           "Question marked for review");
         else announce("Review Mark हट गया", "Review mark removed");
@@ -91,6 +94,10 @@
       }
     }, 60);
   }
+  window.addEventListener("hashchange", function () {
+    try { clearTimeout(hideTimer); } catch (e) {}
+    if (toast) toast.classList.remove("show");
+  });
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || !t.closest) return;

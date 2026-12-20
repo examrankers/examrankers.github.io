@@ -674,7 +674,12 @@
               (el.id === "er-study-slot" && erSideOnly !== "resume");
             el.style.display = show ? "" : "none";
           } else {
-            el.style.display = (mode === "series" || (mode === "seriesonly" && pills)) ? "" : "none";
+            var heroIn = el.querySelector && el.querySelector("#er-hero-search");
+            if (heroIn && (document.activeElement === heroIn || heroIn.value)) {
+              el.style.display = "";
+            } else {
+              el.style.display = (mode === "series" || (mode === "seriesonly" && pills)) ? "" : "none";
+            }
           }
         });
         /* My Study ke andar Practice/Doubt par sirf wahi card —

@@ -4925,7 +4925,7 @@
         app.innerHTML =
           '<div class="player-page">' +
           playerTopbarHtml(t, r.rating, "Solutions") +
-          sectionsStripHtml(lang, t.langLock, solState.filter, solFilterOpts, t, i) +
+          sectionsStripHtml(lang, t.langLock, solState.filter, solFilterOpts, t, i,false) +
           '<div class="player-main">' +
             '<section class="q-area">' + leftHtml + '</section>' +
             '<aside class="palette-rail" aria-label="Solutions palette">' +

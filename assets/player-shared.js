@@ -361,7 +361,7 @@
         rows.sort(function (a, b) { return a.acc - b.acc || b.attempted - a.attempted; });
         return rows.slice(0, 3);
       }
-      function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx) {
+      function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx,showSubmit) {
         lang = (langLock === "en" || langLock === "hi") ? langLock : (lang === "en" ? "en" : "hi");
         var langOpts = [["hi", "हिंदी"], ["en", "English"]].map(function (o) {
           return '<option value="' + o[0] + '"' + (lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
@@ -382,12 +382,12 @@
           else if (/quantitative|numerical|arithmetic/i.test(full)) short = "Maths";
           else if (/reasoning/i.test(full)) short = "Reasoning";
           else if (/english/i.test(full) && /hindi/i.test(full)) short = "Eng/Hindi";
-          else if (full.length > 13) short = full.split(/[\s/&]+/)[0];
+          else if (full.length > 13 && secs.length > 3) short = full.split(/[\s/&]+/)[0];
           return '<span class="section-pill' + (k === curSec ? ' is-current' : '') + '" data-sec="' + k + '" role="button" tabindex="0" title="' + esc(full) + '" aria-label="' + esc(full) + '">' + esc(short) + '</span>';
         }).join("");
         return '<div class="tb-sections">' +
           '<div><span class="sections-label">SECTIONS</span>' + pills +
-          (t && t.sections ? '<button class="yct-submit-sec" id="btn-submit-section" type="button">Submit Section</button>' : '') + '</div>' +
+          (t && t.sections && showSubmit !== false ? '<button class="yct-submit-sec" id="btn-submit-section" type="button">Submit Section</button>' : '') + '</div>' +
           '<div class="tb-sections-right">' +
             '<select class="view-select" id="player-lang" aria-label="भाषा चुनें / View in language"' + (langLock ? ' disabled' : '') + '>' + langOpts + '</select>' +
             ((window.session && window.session.mode === "hall") ? '' : '<select class="view-select" id="player-filter" aria-label="Filter questions">' + fOpts + '</select>') +

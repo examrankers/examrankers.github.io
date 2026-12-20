@@ -27,3 +27,18 @@ html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .player-footer{min
 html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .player-footer .foot-btn{height:48px!important;min-height:48px!important}
 html body:not(#a):not(#a):not(#a):not(#a) .player-page.er-fit .opt-wrap{min-height:50px!important}
 }
+
+/* er-m2020-test: test screen saaf, button kate nahi */
+.q-tools button[hidden]{display:none!important}
+.player-page .q-tools{scrollbar-width:none}
+.player-page .q-tools::-webkit-scrollbar{display:none}
+@media(max-width:640px){
+ .player-page .section-tabs,.player-page .sections-strip{overflow-x:auto!important;scrollbar-width:none;flex-wrap:nowrap!important}
+ .player-page .section-tab,.player-page .sec-tab{flex:0 0 auto!important;white-space:nowrap!important;min-height:40px!important}
+ .player-page .q-tools{flex-wrap:nowrap!important;overflow-x:auto!important}
+ .player-page .q-tools>button{min-height:44px!important;flex:0 0 auto!important}
+ .player-page .tools-panel,.player-page .er-tools-panel{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;width:100%!important}
+ .player-page .tools-panel button,.player-page .er-tools-panel button{min-height:48px!important;white-space:normal!important}
+ .er-result-bar{left:0!important;right:0!important;max-width:100vw!important;box-sizing:border-box}
+ .er-result-bar>button{min-height:52px!important}
+}
