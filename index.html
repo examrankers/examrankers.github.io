@@ -791,6 +791,30 @@ window.addEventListener("resize",fix);
 setInterval(fix,450);
 })();
 </script>
+<script>/* er-aa0520-js: sawal-hissa pakki unchai chip khaali jagah mein, kendra file pehle se taiyaar (dabane par der nahi), home naam ek pankti, search chip sikude nahi */
+(function(){if(window.__erAa0520)return;window.__erAa0520=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+var kendraWarm=false;
+function warmKendra(){if(kendraWarm)return;kendraWarm=true;try{var l=document.createElement("link");l.rel="prefetch";l.as="script";l.href="assets/home-kendra.js";document.head.appendChild(l);}catch(e){}}
+document.addEventListener("pointerdown",function(e){var t=e.target;if(t&&t.closest&&/केंद्र खोजो/.test(t.closest("button,a")?.textContent||""))warmKendra();},true);
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".er-stem").forEach(function(st){var cap=window.innerWidth<=380?124:140;set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
+ var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
+ if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();
+  set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");set(hint,"top",Math.round(r.bottom-27)+"px");set(hint,"bottom","auto");}
+ document.querySelectorAll(".er-cat-card h3").forEach(function(n){set(n,"white-space","nowrap");set(n,"overflow","hidden");set(n,"text-overflow","ellipsis");set(n,"font-size",(n.textContent.trim().length>10?(window.innerWidth<=380?"11px":"12px"):(window.innerWidth<=380?"14px":"16px")));});
+ document.querySelectorAll(".player-page .opt-row").forEach(function(o){set(o,"min-height","50px");set(o,"height","auto");set(o,"padding","5px 12px");set(o,"margin-bottom","6px");set(o,"font-size","15.5px");});
+ document.querySelectorAll(".hh-more").forEach(function(m){set(m,"display","block");set(m,"width","100%");set(m,"grid-column","1 / -1");set(m,"justify-self","stretch");if(m.parentElement){set(m.parentElement,"display","block");}});
+ document.querySelectorAll(".er-cat-pill").forEach(function(c){set(c,"flex","0 0 auto");set(c,"width","auto");set(c,"min-width","52px");set(c,"padding","0 16px");});
+ var kb=[...document.querySelectorAll("button")].find(function(b){return /केंद्र खोजो/.test(b.textContent)&&b.offsetParent;});
+ if(kb&&kb.getBoundingClientRect().top<window.innerHeight*1.6&&window.requestIdleCallback)requestIdleCallback(warmKendra,{timeout:4000});
+}
+fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+setInterval(fix,450);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
