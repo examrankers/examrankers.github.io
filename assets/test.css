@@ -597,3 +597,29 @@ html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-stem{max-height:min(124px,24dvh)!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-text{font-size:16px!important}
 }
+
+/* er-ab0535 mobile bada bundle: home hero aur exam card compact (Subject-wise naam kata tha), kendra box exam card ke turant baad upar, kendra section card khaali bade the - ek pankti compact, kendra khulne ki loading screen khaali thi - skeleton panktiyaan, Result Mistake Practice (1) pill button kinare latka tha - ginti button ke andar sab button barabar, test Tools button 38px chhote the - 44px, sawal ke neeche 'aur hai' chip sawal ki pankti par chadha tha - chip sawal ke neeche khaali jagah mein, vikalp compact chaaron ek screen, Instructions declare checkbox bada */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero{padding:12px 14px!important;margin-bottom:10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main h1,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main h2{font-size:21px!important;line-height:1.25!important;margin:6px 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main p{font-size:13px!important;line-height:1.45!important;margin:4px 0 10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-ctas button,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-ctas a{min-height:48px!important;font-size:14.5px!important;padding:8px 10px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-card{padding:9px 8px!important;min-height:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-exams{min-height:26px!important;font-size:11px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-counts{font-size:11px!important;line-height:1.4!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:8px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button{height:72px!important;min-height:72px!important;max-height:72px!important;font-size:13px!important;line-height:1.25!important;padding:6px 4px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button span,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button small,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button b{position:static!important;transform:none!important;margin:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-tools .tool-btn{min-height:44px!important;height:44px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-stem{margin-bottom:4px!important;padding-bottom:8px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row{min-height:48px!important;padding:5px 12px!important;margin:0 0 5px!important;font-size:15.5px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .declare-box{min-height:56px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .declare-box input[type=checkbox],html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) #declare-check{width:28px!important;height:28px!important;flex:0 0 28px!important}
+ .er-ab-skel{width:min(340px,88vw);margin:22px auto 0;display:grid;gap:10px}
+ .er-ab-skel i{display:block;height:52px;border-radius:14px;background:linear-gradient(100deg,#e5e7f5 40%,#f4f5ff 50%,#e5e7f5 60%);background-size:200% 100%;animation:erAbSh 1.2s infinite}
+ @keyframes erAbSh{to{background-position:-200% 0}}
+}
+@media (max-width:380px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main h1,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main h2{font-size:19px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button{font-size:12px!important}
+}
