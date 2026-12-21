@@ -146,9 +146,11 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .q-area{gap:0!important;margin:0!important;padding:0 10px 10px!important;box-sizing:border-box!important}
  .player-page .er-stem{margin:0!important}
  .player-page .section-pill{min-width:44px!important;padding-left:10px!important;padding-right:10px!important;box-sizing:border-box!important}
- .icon-btn,.er-dots-btn,.top-icon-btn{min-width:44px!important;width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}
+ .icon-btn,.er-dots-btn{min-width:44px!important;width:44px!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}
  .er-login-btn{min-width:44px!important;min-height:44px!important;height:44px!important;box-sizing:border-box!important}
  .declare-box input[type=checkbox]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;margin:0!important}
  .declare-box{min-height:52px!important;gap:10px!important}
  .mode-card{padding:10px 12px!important;min-height:64px!important;box-sizing:border-box!important}
 }
+
+/* er-ac0210b: bhasha pill (top-icon-btn) 44px pin se bahar, pill poora dikhe. */
