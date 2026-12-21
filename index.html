@@ -227,7 +227,7 @@ window.__erGoKendra=function(){/* er-m0035: kendra tap par My Study ka upar hiss
  var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
  var ov=document.createElement('div');ov.id='er-kendra-wait';ov.setAttribute('role','status');
  ov.style.cssText='position:fixed;inset:0;z-index:9991;background:var(--bg,#f4f6fb);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:76px 24px 24px;text-align:center;font:700 19px system-ui,sans-serif';
- ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>+'<div aria-hidden="true" style="width:min(340px,88vw);display:grid;gap:10px;margin-top:8px"><div style="height:46px;border-radius:14px;background:rgba(120,130,160,.20)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.16)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.13)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.10)"></div></div>';
+ ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>'+'<div aria-hidden="true" style="width:min(340px,88vw);display:grid;gap:10px;margin-top:8px"><div style="height:46px;border-radius:14px;background:rgba(120,130,160,.20)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.16)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.13)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.10)"></div></div>';
  document.body.appendChild(ov);
  try{location.hash='my-study';}catch(e){}
  var stop=false,t0=Date.now(),opened=false,settled=0;
@@ -964,6 +964,29 @@ fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(func
 document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener("resize",fix);
 setInterval(fix,300);
+})();
+</script>
+<script>/* er-ac0925-js: search mein khaali category block (jinmein koi result nahi) 112px khaali jagah gherte the — ab chhipe; test sawal 7 poori pankti; vikalp text ✕ se alag */
+(function(){if(window.__erAc0925)return;window.__erAc0925=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ var sf=document.querySelector(".er-sf");
+ var searching=sf&&sf.offsetParent;
+ document.querySelectorAll(".cat-block").forEach(function(cb){
+  var ebs=cb.querySelectorAll(".exam-block");if(!ebs.length)return;
+  var vis=[].slice.call(ebs).some(function(e){return e.offsetParent;});
+  if(searching&&!vis){cb.style.setProperty("display","none","important");cb.setAttribute("data-er0925","1");}
+  else if(cb.getAttribute("data-er0925")){cb.style.removeProperty("display");cb.removeAttribute("data-er0925");}
+ });
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","174px");});
+ document.querySelectorAll(".opt-row").forEach(function(o){set(o,"padding-right","64px");});
+ document.querySelectorAll(".search-clear").forEach(function(e){set(e,"min-height","44px");set(e,"height","44px");});
+}
+fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+document.addEventListener("input",function(){[150,700].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+setInterval(fix,400);
 })();
 </script>
 </body>
