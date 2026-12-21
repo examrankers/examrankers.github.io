@@ -1035,6 +1035,53 @@ window.addEventListener("resize",fix);
 setInterval(fix,400);
 })();
 </script>
+<script>/* er-ac1015-js: Solutions meta + Save/Report ek hi pankti mein, taaki hal pehli screen par dikhe */
+(function(){if(window.__erAc1015)return;window.__erAc1015=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll("button.tool-btn").forEach(function(b){
+  var t=b.textContent.trim();
+  if(t!=="Save"&&t!=="Report")return;
+  var row=b.closest(".q-head-row");if(!row)return;
+  var tools=b.parentElement;
+  set(row,"display","flex");set(row,"flex-wrap","wrap");set(row,"align-items","center");set(row,"column-gap","6px");set(row,"row-gap","4px");
+  var meta=row.querySelector(".q-meta,.q-head-meta");
+  if(meta){set(meta,"flex","1 1 180px");set(meta,"min-width","0");set(meta,"display","flex");set(meta,"flex-wrap","nowrap");set(meta,"align-items","center");set(meta,"gap","4px");set(meta,"overflow","hidden");}
+  if(tools&&tools!==row){set(tools,"flex","0 0 auto");set(tools,"display","flex");set(tools,"gap","5px");set(tools,"margin","0");}
+  set(b,"flex","0 0 auto");set(b,"width","auto");set(b,"min-width","64px");set(b,"height","38px");set(b,"min-height","38px");set(b,"padding","5px 12px");
+ });
+ var isSol=!!document.querySelector(".sol-body");
+ document.querySelectorAll(".q-no").forEach(function(m){
+  if(!isSol||!/Question No|Q\./.test(m.textContent))return;
+  set(m,"flex","1 1 175px");set(m,"min-width","0");set(m,"display","flex");set(m,"flex-wrap","nowrap");set(m,"align-items","center");set(m,"gap","4px");set(m,"padding","3px 2px");set(m,"font-size","13px");set(m,"overflow","hidden");set(m,"justify-content","flex-start");
+  m.querySelectorAll(".meta-pill").forEach(function(p){set(p,"padding","2px 6px");set(p,"font-size","11px");set(p,"white-space","nowrap");});
+ });
+ function sty(sel,props){document.querySelectorAll(sel).forEach(function(e){for(var k in props)set(e,k,props[k]);});}
+ sty(".instr-notes",{"padding":"8px 10px","font-size":"13px","line-height":"1.42","margin":"6px 0"});
+ sty(".declare-box",{"min-height":"48px","padding":"7px 10px"});
+ sty(".er-m0130-actions button",{"min-height":"48px","height":"48px","padding":"5px 6px"});
+ sty(".report-tile",{"min-height":"60px","padding":"6px 4px"});
+ sty(".bar-row",{"min-height":"48px","padding":"6px 8px"});
+ if(isSol)sty(".sol-body",{"margin":"7px 0 0","padding":"9px 11px"});
+ document.querySelectorAll(".q-no").forEach(function(m){
+  if(!isSol)return;
+  [].slice.call(m.childNodes).forEach(function(n){if(n.nodeType===3&&/Question No\./.test(n.nodeValue))n.nodeValue=n.nodeValue.replace("Question No.","Q.");});
+  set(m,"flex","1 1 auto");set(m,"width","auto");set(m,"font-size","12.5px");set(m,"overflow","visible");
+ });
+ if(isSol)sty(".q-text",{"font-size":"15.5px","line-height":"1.35","margin":"3px 0 5px"});
+ if(isSol)sty(".opt-row",{"padding":"6px 58px 6px 10px","min-height":"46px"});
+ if(isSol)sty(".opt-rows",{"gap":"5px","margin-top":"5px"});
+ if(isSol){var sb=document.querySelector(".sol-body");document.querySelectorAll("button.tool-btn").forEach(function(b){var t=b.textContent.trim();if(t!=="Save"&&t!=="Report")return;var tools=b.parentElement;if(tools&&tools.parentElement!==sb){sb.insertBefore(tools,sb.firstChild);}set(sb,"position","relative");if(tools){set(tools,"position","relative");set(tools,"display","flex");set(tools,"justify-content","flex-end");set(tools,"width","100%");set(tools,"margin","0 0 -40px 0");set(tools,"gap","5px");set(tools,"z-index","4");set(tools,"pointer-events","none");[].slice.call(tools.children).forEach(function(c){set(c,"pointer-events","auto");});}});}
+ if(isSol)sty(".sol-body,.sol-steps,.sol-text,.sol-note,.sol-extra",{"color":"#e9edff"});
+ if(isSol)sty(".sol-head,.sol-subhead,.sol-ans,.sol-correct-line",{"color":"#ffffff"});
+}
+fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+setInterval(fix,400);
+try{var obs=new MutationObserver(function(){clearTimeout(window.__er1015t);window.__er1015t=setTimeout(fix,30);});obs.observe(document.documentElement,{attributes:true,attributeFilter:["style","class"],subtree:true,childList:true});}catch(e){}
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
