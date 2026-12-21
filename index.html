@@ -1082,6 +1082,30 @@ setInterval(fix,400);
 try{var obs=new MutationObserver(function(){clearTimeout(window.__er1015t);window.__er1015t=setTimeout(fix,30);});obs.observe(document.documentElement,{attributes:true,attributeFilter:["style","class"],subtree:true,childList:true});}catch(e){}
 })();
 </script>
+<script>/* er-ac1040-js: test list ke tabs shuru se dikhen, pehla tab kata na rahe */
+(function(){if(window.__erAc1040)return;window.__erAc1040=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".series-tabs,.series-filter").forEach(function(e){
+  if(!e.dataset.er1040){e.dataset.er1040="1";e.scrollLeft=0;}
+ });
+ document.querySelectorAll(".sections-info-btn").forEach(function(e){set(e,"width","100%");set(e,"flex","1 1 100%");set(e,"min-height","46px");set(e,"height","46px");if(e.parentElement){set(e.parentElement,"flex-wrap","wrap");}});
+ document.querySelectorAll(".er-stem").forEach(function(e){set(e,"max-height","133px");});
+ document.querySelectorAll(".er-m0130-actions").forEach(function(box){
+  set(box,"display","grid");set(box,"grid-template-columns","repeat(6,1fr)");set(box,"gap","6px");
+  [].slice.call(box.querySelectorAll("button")).forEach(function(b,i){
+   set(b,"grid-column",i<3?"span 2":"span 3");set(b,"width","auto");set(b,"min-width","0");
+   set(b,"height","52px");set(b,"min-height","52px");set(b,"padding","6px 4px");
+   set(b,"font-size","13.5px");set(b,"line-height","1.25");set(b,"white-space","normal");
+   set(b,"overflow","visible");set(b,"text-overflow","clip");
+  });
+ });
+}
+fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+setInterval(fix,600);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
