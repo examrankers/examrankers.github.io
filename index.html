@@ -151,6 +151,28 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  html body .series-more-card{min-height:46px!important;padding:8px 12px!important}
 }
 </style>
+<style>/* er-ac1455-css: mobile pehli paint — search filter band haalat mein sach mein band (button 'band' kehta tha par 9 filter khule pade the, pehla result ~150px neeche tha), search/exam result card compact, test tool button 44px tap, topbar khoj patli, Instructions Mode card compact */
+@media (max-width:640px){
+ html body .er-sf.er-sf-folded{display:none!important}
+ html body .er-sf-fold-btn{float:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-height:44px!important;padding:8px 16px!important;margin:6px 0 6px 12px!important;border-radius:999px!important;position:relative!important;z-index:3!important;clear:both!important;font-weight:700!important;font-size:14px!important;cursor:pointer!important}
+ html body .er-sf-head{min-height:42px!important;padding:8px 10px!important;font-size:13px!important}
+ html body .er-cat-pill{min-height:42px!important;padding:8px 14px!important}
+ html body .search-count{margin:8px 0 6px!important;font-size:15px!important}
+ html body .exam-head{margin:10px 0 6px!important}
+ html body .cat-card{margin-bottom:8px!important;padding:0!important}
+ html body .cat-card-main{padding:8px 10px!important;gap:2px!important}
+ html body .cat-card .card-top{margin-bottom:4px!important}
+ html body .cat-card h3{font-size:15px!important;line-height:1.28!important;margin:0 0 3px!important;padding-right:0!important}
+ html body .cat-card .card-meta2{font-size:12px!important;line-height:1.35!important;gap:4px 8px!important}
+ html body .cat-card .cat-go{min-height:44px!important;padding:8px 12px!important;font-size:13.5px!important}
+ html body .tool-btn{min-height:44px!important;padding:8px 10px!important;font-size:13.5px!important}
+ html body .topbar-in{padding:4px 8px 6px!important;row-gap:4px!important}
+ html body .header-search{height:38px!important;margin-top:2px!important}
+ html body .header-search input{height:36px!important;font-size:14.5px!important}
+ html body .mode-row{gap:7px!important}
+ html body .mode-card{min-height:54px!important;padding:7px 10px!important}
+}
+</style>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
@@ -1983,6 +2005,50 @@ fix();
 if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
 window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+<script>/* er-ac1455: mobile bada sudhaar — search filter band haalat sach mein band (fold button aria-expanded=false kehta tha par panel khula tha, 9 filter ~150px lekar pehla result neeche dhakelte the), search/exam card compact, test Pause/Mark/Bookmark/Tools 38->44px tap, topbar khoj patli, Instructions Mode card compact. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* ---- SEARCH: fold button band kahe to panel sach mein band ---- */
+ document.querySelectorAll('.er-sf').forEach(function(panel){
+  var btn=panel._erSfBtn||document.querySelector('.er-sf-fold-btn');
+  if((!btn||btn.getAttribute('aria-expanded')==='false')&&!panel.hidden&&!panel.classList.contains('er-sf-folded'))
+   panel.classList.add('er-sf-folded');
+  if(panel.classList.contains('er-sf-folded'))S(panel,'display','none');
+  else if(panel.style.getPropertyValue('display')==='none')panel.style.removeProperty('display');
+ });
+ SA('.er-sf-fold-btn','float','none');SA('.er-sf-fold-btn','display','inline-flex');SA('.er-sf-fold-btn','align-items','center');SA('.er-sf-fold-btn','justify-content','center');SA('.er-sf-fold-btn','width','auto');SA('.er-sf-fold-btn','min-height','44px');SA('.er-sf-fold-btn','padding','8px 16px');SA('.er-sf-fold-btn','margin','6px 0 6px 12px');SA('.er-sf-fold-btn','border-radius','999px');SA('.er-sf-fold-btn','position','relative');SA('.er-sf-fold-btn','z-index','3');SA('.er-sf-fold-btn','clear','both');SA('.er-sf-fold-btn','font-weight','700');SA('.er-sf-fold-btn','font-size','14px');SA('.er-sf-fold-btn','cursor','pointer');
+ SA('.er-sf-head','min-height','42px');SA('.er-sf-head','padding','8px 10px');SA('.er-sf-head','font-size','13px');
+ SA('.er-cat-pill','min-height','42px');SA('.er-cat-pill','padding','8px 14px');
+ SA('.search-count','margin','8px 0 6px');SA('.search-count','font-size','15px');
+ SA('.exam-head','margin','10px 0 6px');
+ /* ---- SEARCH/EXAM result card compact ---- */
+ SA('.cat-card','margin-bottom','8px');SA('.cat-card','padding','0');
+ SA('.cat-card-main','padding','8px 10px');SA('.cat-card-main','gap','2px');SA('.cat-card-main','row-gap','2px');
+ SA('.cat-card .card-top','margin-bottom','4px');
+ SA('.cat-card h3','font-size','15px');SA('.cat-card h3','line-height','1.28');SA('.cat-card h3','margin','0 0 3px');SA('.cat-card h3','padding-right','0');
+ SA('.cat-card .card-meta2','font-size','12px');SA('.cat-card .card-meta2','line-height','1.35');SA('.cat-card .card-meta2','gap','4px 8px');
+ SA('.cat-card .cat-go','min-height','44px');SA('.cat-card .cat-go','padding','8px 12px');SA('.cat-card .cat-go','font-size','13.5px');
+ /* ---- TEST: Pause/Mark/Bookmark/Tools bada tap ---- */
+ SA('.tool-btn','height','44px');SA('.tool-btn','min-height','44px');SA('.tool-btn','max-height','44px');SA('.tool-btn','padding','8px 10px');SA('.tool-btn','font-size','13.5px');
+ /* ---- TOPBAR: khoj patli ---- */
+ SA('.topbar-in','padding','4px 8px 6px');SA('.topbar-in','row-gap','4px');
+ SA('.header-search','height','38px');SA('.header-search','max-height','38px');SA('.topbar','padding','0');SA('.header-search','margin-top','2px');
+ SA('.header-search input','height','36px');SA('.header-search input','font-size','14.5px');
+ /* ---- INSTRUCTIONS: Mode card compact ---- */
+ SA('.mode-row','gap','7px');
+ SA('.mode-card','min-height','54px');SA('.mode-card','padding','7px 10px');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+document.addEventListener('input',function(){[300,1000].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener('resize',fix);
 })();
 </script>
