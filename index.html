@@ -3048,6 +3048,50 @@ window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(
 document.addEventListener('click',function(){[200,700,1500].forEach(function(t){setTimeout(fix,t);});},true);
 })();
 </script>
+<style>/* er-ac2130-css: test chaaron option ek screen par, khoj saaf ke baad lambi soochi nahi */@media(max-width:640px){html body.player .opt-row{min-height:46px!important;padding:7px 10px!important;margin-bottom:6px!important}html body.player .er-stem{max-height:min(150px,24dvh)!important;overflow-y:auto!important}html body.player .q-tools .tool-btn{min-height:40px!important;height:40px!important}html body.player .opt-row{font-size:15px!important;line-height:1.32!important}html body.player .opt-text{font-size:15px!important;line-height:1.32!important}html body.player .tb-title-wrap span{font-size:13px!important;line-height:1.15!important}html body .tb-topbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;max-height:66px!important;overflow:hidden!important}html body .tb-topbar .rate-wrap{display:none!important}html body .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;width:auto!important}html body .tb-title-wrap span{display:block!important;white-space:normal!important;overflow:hidden!important}html body .tb-top-right{flex:0 0 auto!important;width:auto!important}}</style>
+<script>/* er-ac2130: mobile bada sudhaar — naap (390px): lambe sawal mein option D neeche wale bar ke peeche kat raha tha (sawal unchai ka hisaab scroll judne se bigadta tha), aur khoj saaf karne ke baad Test page 7,031-22,446px lamba reh jaata tha (khoj wali 43-card soochi khuli padi thi) aur galat-naam wala fold button phir dikhta tha. Ab: (1) TEST: sawal hissa screen ki bachi jagah ke hisaab se andar scroll, chaaron option + Mark/Clear/Save hamesha poore ek screen par; (2) KHOJ SAAF: khoj wali soochi band, page apni asal lambai par, pariksha/Test page par series soochi khuli aur fold button chhupa. Kuch hataya nahi, content/sawal/hal nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function test(){
+ var page=document.querySelector('.player-page');if(!page)return;
+ SA('.tb-topbar .rate-wrap','display','none');SA('.tb-title-wrap','flex','1 1 auto');SA('.tb-title-wrap','min-width','0');SA('.tb-topbar','max-height','66px');SA('.tb-topbar','overflow','hidden');SA('.opt-row','min-height','46px');SA('.opt-row','padding','7px 10px');SA('.opt-row','margin-bottom','6px');SA('.opt-row','font-size','15px');SA('.opt-row','line-height','1.32');SA('.opt-text','font-size','15px');SA('.opt-text','line-height','1.32');SA('.tb-title-wrap span','font-size','13px');SA('.tb-title-wrap span','line-height','1.15');
+ var stem=document.querySelector('.er-stem'),opts=document.querySelectorAll('.opt-row'),foot=document.querySelector('.player-footer');
+ if(!stem||!opts.length||!foot)return;
+ var footTop=foot.getBoundingClientRect().top;if(footTop<240)return;
+ var stemTop=stem.getBoundingClientRect().top;
+ var optsH=0;opts.forEach(function(o){optsH+=o.getBoundingClientRect().height+6;});
+ var hint=document.getElementById('er-stem-hint');var hintH=(hint&&hint.style.display!=='none'&&hint.offsetParent)?26:4;
+ var cap=Math.floor(footTop-stemTop-optsH-hintH-14);
+ if(cap<84)cap=84;if(cap>260)cap=260;window.__erStemCap=cap;
+ window.__er2130cap=cap;
+ S(stem,'max-height',cap+'px');S(stem,'overflow-y','auto');
+ if(stem.scrollHeight>cap+2)S(stem,'height',cap+'px');else S(stem,'height','auto');
+ if(!stem.__er2130obs){stem.__er2130obs=1;new MutationObserver(function(){
+   var c=window.__er2130cap;if(!c||stem.__er2130busy)return;
+   var hs=stem.style.getPropertyValue('height'),mhs=stem.style.getPropertyValue('max-height');
+   var h=parseFloat(hs),mh=parseFloat(mhs);
+   if((hs.indexOf('px')>=0&&h>c+2)||(mhs&&mhs.indexOf('px')<0)||(mh>c+2)){stem.__er2130busy=1;S(stem,'max-height',c+'px');if(stem.scrollHeight>c+2)S(stem,'height',c+'px');stem.__er2130busy=0;}
+ }).observe(stem,{attributes:true,attributeFilter:['style']});}
+}
+function khoj(){
+ var inp=document.getElementById('header-search');
+ var q=inp?(inp.value||'').trim():'';
+ var ts=document.getElementById('test-sections');
+ if(q)window.__er2130was=1;
+ if(ts&&!q&&window.__er2130was){ts.dataset.er2130hide='1';S(ts,'display','none');}
+ var exam=/^#exams-/.test(location.hash||'')||location.hash==='#test-series';
+ var btn=document.getElementById('er1645-pyq-btn'),ss=document.getElementById('series-sections');
+ if(exam&&!q){if(btn)S(btn,'display','none');if(ss)S(ss,'display','block');}
+}
+function fix(){if(window.innerWidth>640)return;test();khoj();}
+fix();setInterval(fix,250);if(window.__erRegFix)window.__erRegFix(fix);
+window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+document.addEventListener('input',function(){[80,400,1000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->

@@ -1357,7 +1357,7 @@
   all('.player-page .sec-prog-meta',{'font-size':'11.5px','line-height':'1.3'});
   all('.player-page .pal-grid2',{'gap':'6px'});
   all('.player-page .pal-tile',{'height':'46px','min-height':'46px','font-size':'15px'});
-  all('.player-page .er-stem',{'max-height':'29dvh'});
+  all('.player-page .er-stem',{'max-height':'18dvh'});
   all('.player-page .q-no',{'font-size':'16px'});
   all('.player-page .er-pal-actions',{'padding':'8px 12px','gap':'8px'});
   all('.er-cat-card',{'min-height':'0','padding':'9px'});
@@ -2220,7 +2220,7 @@ function canon(el){
  if(!el||!el.classList||!document.body.classList.contains('player'))return null;
  var small=window.innerHeight<700,c=el.classList,fig=!!document.querySelector('.player-page.er-figmode'); /* er-m1955 */
  if(c.contains('q-text'))return{'font-size':small?'15.5px':'16.5px','line-height':'1.4','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'none','overflow-y':'visible','mask-image':'none'};
- if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'29dvh','overflow-y':'auto','margin':'0px','padding':'2px 4px 30px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
+ if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'18dvh','overflow-y':'auto','margin':'0px','padding':'2px 4px 30px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':'8px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
  if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':'68px','height':'auto'}; /* er-instr2150 */
  if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'54px':'60px'),'height':'100%','padding':fig?'5px 12px':'7px 12px','transition':'none','font-size':'16.5px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
