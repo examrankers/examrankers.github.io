@@ -1660,6 +1660,70 @@ window.addEventListener('resize',fix);
 })();
 </script>
 
+<script>/* er-ac1345: mobile bada sudhaar — test ke dauraan rating taare hataye, test ka naam poori chaudaai mein saaf; Instructions/Result band panel ke neeche aadhi pankti jhaankna band (sirf heading + kholo); Result ke neeche badi khaali jagah khatm; galat Speed (12 Questions/min) ki jagah asal Time Taken; Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function foldClean(sel,openCls){
+ document.querySelectorAll(sel).forEach(function(p){
+  var open=p.classList.contains(openCls);
+  var head=p.querySelector(':scope > h2,:scope > h3,:scope > .er-next-head');
+  Array.prototype.forEach.call(p.children,function(ch){
+   if(ch===head)return;
+   if(open){if(ch.style.getPropertyValue('display')==='none')ch.style.removeProperty('display');}
+   else S(ch,'display','none');
+  });
+  S(p,'max-height','none');S(p,'height','auto');S(p,'overflow','hidden');
+  S(p,'padding',open?'12px 14px':'13px 14px');
+  if(head){S(head,'margin','0');S(head,'padding-right','72px');S(head,'font-size','16.5px');
+   S(head,'line-height','1.2');S(head,'white-space','nowrap');S(head,'overflow','hidden');S(head,'text-overflow','ellipsis');
+   if(head.classList.contains('er-next-head'))Array.prototype.forEach.call(head.children,function(ch){
+    if(ch.tagName!=='H2'){if(open){if(ch.style.getPropertyValue('display')==='none')ch.style.removeProperty('display');}else S(ch,'display','none');}
+    else{S(ch,'font-size','16.5px');S(ch,'margin','0');S(ch,'white-space','nowrap');S(ch,'overflow','hidden');S(ch,'text-overflow','ellipsis');}});}
+  if(!p.__er1345){p.__er1345=1;p.addEventListener('click',function(){setTimeout(fix,0);});}
+ });
+}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* ---- TEST SCREEN: rating taare test ke dauraan nahi, naam saaf ---- */
+ SA('.tb-topbar .rate-wrap','display','none');
+ SA('.tb-topbar','gap','8px');SA('.tb-topbar','padding','6px 10px');
+ SA('.tb-title-wrap','flex','1 1 auto');SA('.tb-title-wrap','min-width','0');
+ SA('.tb-title-wrap b','display','none');
+ SA('.tb-title-wrap span','display','block');SA('.tb-title-wrap span','font-size','14.5px');
+ SA('.tb-title-wrap span','font-weight','700');SA('.tb-title-wrap span','line-height','1.25');
+ SA('.tb-title-wrap span','white-space','nowrap');SA('.tb-title-wrap span','overflow','hidden');
+ SA('.tb-title-wrap span','text-overflow','ellipsis');
+ SA('.tb-top-right','flex','0 0 auto');SA('.tb-top-right','width','auto');SA('.tb-title-wrap','width','auto');SA('.tb-title-wrap','max-width','none');
+ /* ---- Band panel: aadhi pankti jhaankna band ---- */
+ foldClean('.instr-panel.er1140-fold','er1140-open');
+ foldClean('.er1215-fold','er1215-open');
+ /* ---- RESULT: neeche khaali jagah khatm, Speed sahi ---- */
+ var res=document.querySelector('.er1215-result');
+ if(res){S(res,'padding-bottom','8px');var m=res.closest('main');if(m)S(m,'padding-bottom','82px');}
+ var tiles=document.querySelectorAll('.report-tile'),att=null,spd=null;
+ tiles.forEach(function(t){var l=t.querySelector('.lbl');if(!l)return;
+  if(l.textContent.trim()==='Attempts')att=t;
+  if(l.textContent.trim()==='Speed')spd=t;});
+ if(att&&spd&&!spd.__er1345){
+  var a=parseFloat((att.querySelector('.big')||{}).textContent);
+  var v=parseFloat((spd.querySelector('.big')||{}).textContent);
+  if(a>0&&v>2.5){var mins=a/v;
+   if(mins<2){spd.__er1345=1;
+    var big=spd.querySelector('.big'),lbl=spd.querySelector('.lbl'),sub=spd.querySelector('.sub2');
+    if(big){big.textContent=mins<1?Math.max(1,Math.round(mins*60))+' sec':mins.toFixed(1)+' min';S(big,'font-size','19px');}
+    if(lbl)lbl.textContent='Time Taken';
+    if(sub)sub.textContent='इस टेस्ट में';
+   }}}
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
