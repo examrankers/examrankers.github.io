@@ -262,6 +262,30 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  html body:not(.er1605-cat-open) .tb-home .cat-block{display:none!important}
 }
 </style>
+<style>/* er-ac1630-css: mobile — Instructions FREE badge kata theek, note ek pankti, Result card gap kam, thanks card compact */
+@media (max-width:640px){
+ html body .instr-title{position:relative!important;padding-right:58px!important;font-size:17px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body .instr-title .tag-free{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+ html body .instr-sub{font-size:13.5px!important;line-height:1.35!important;margin:2px 0 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body .instr-sec-line{font-size:13.5px!important;line-height:1.4!important;margin:3px 0 0!important}
+ html body .instr-lang-row{margin:6px 0 0!important;min-height:44px!important}
+ html body .instr-notes{margin:7px 0 0!important;padding:6px 9px!important;border-radius:13px!important}
+ html body .instr-notes .lang-note{font-size:13px!important;line-height:1.4!important;margin:0!important;padding-right:56px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
+ html body .instr-panel{padding:8px 11px!important;margin:0 0 7px!important;border-radius:16px!important}
+ html body .instr-panel h2{font-size:16.5px!important;margin:0 0 5px!important}
+ html body .mode-row{gap:8px!important}
+ html body .mode-card{padding:7px 10px!important;border-radius:14px!important;min-height:0!important}
+ html body .instr-list{font-size:14.5px!important;line-height:1.45!important;margin:0!important;padding-left:20px!important}
+ html body .instr-list li{margin:0 0 2px!important}
+ html body .marking-grid{gap:8px!important}
+ html body .er-m0430-toggle{min-height:48px!important;height:48px!important}
+ html body .tb-card.er1215-fold{margin:0 0 8px!important;padding:12px 14px!important;min-height:52px!important;border-radius:16px!important}
+ html body .thanks-card{padding:12px 14px!important;margin:0 0 8px!important;border-radius:18px!important}
+ html body .thanks-card .card-sub{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13.5px!important;margin:0 0 6px!important}
+ html body .thanks-card .er-m0130-actions{padding:8px!important;gap:6px!important;margin:6px 0 0!important;border-radius:15px!important}
+ html body .thanks-card .er-m0130-actions button{min-height:48px!important;height:48px!important}
+}
+</style>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
@@ -2394,6 +2418,56 @@ fix();
 if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
 document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+})();
+</script>
+<script>/* er-ac1630: mobile bada sudhaar — (1) INSTRUCTIONS: title ke saath FREE badge kinare par kat raha tha ('FR' dikhta tha), ab poora badge saaf; subtitle ek pankti, section pankti chhoti, bhasha pankti kas kar, lamba note 2 pankti mein simat kar 'खोलो' saaf (pehle beech mein kata dikhta tha); Mode/Instructions/Marking panel compact — Begin tak kam scroll. (2) RESULT: 6 fold-card ke beech ~24px khaali jagah thi, ab 8px, har card 52px tap; Thank You card 253px se patla (title ek pankti, button 48px pakke); Report Card ka 'अनुमान रणनीति खोलो' button 40px -> 48px. Kuch hata nahi, content/sawal/hal nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* instructions header */
+ SA('.instr-title','position','relative');SA('.instr-title','padding-right','58px');SA('.instr-title','font-size','17px');SA('.instr-title','line-height','1.25');SA('.instr-title','white-space','nowrap');SA('.instr-title','overflow','hidden');SA('.instr-title','text-overflow','ellipsis');
+ SA('.instr-title .tag-free','position','absolute');SA('.instr-title .tag-free','right','0');SA('.instr-title .tag-free','top','50%');SA('.instr-title .tag-free','transform','translateY(-50%)');SA('.instr-title .tag-free','margin','0');
+ SA('.instr-sub','font-size','13.5px');SA('.instr-sub','line-height','1.35');SA('.instr-sub','margin','2px 0 0');SA('.instr-sub','white-space','nowrap');SA('.instr-sub','overflow','hidden');SA('.instr-sub','text-overflow','ellipsis');
+ SA('.instr-sec-line','font-size','13.5px');SA('.instr-sec-line','line-height','1.4');SA('.instr-sec-line','margin','3px 0 0');
+ SA('.instr-lang-row','margin','6px 0 0');SA('.instr-lang-row','min-height','44px');
+ SA('.instr-notes','margin','7px 0 0');SA('.instr-notes','padding','6px 9px');SA('.instr-notes','border-radius','13px');
+ document.querySelectorAll('.instr-notes .lang-note').forEach(function(e){
+  if(e.scrollHeight>e.clientHeight+30||e.textContent.length>110){
+   S(e,'font-size','13px');S(e,'line-height','1.4');S(e,'margin','0');S(e,'padding-right','56px');
+   S(e,'display','-webkit-box');S(e,'-webkit-line-clamp','2');S(e,'-webkit-box-orient','vertical');S(e,'overflow','hidden');
+  }
+ });
+ /* instructions panels compact */
+ SA('.instr-panel','padding','8px 11px');SA('.instr-panel','margin','0 0 7px');SA('.instr-panel','border-radius','16px');
+ SA('.instr-panel h2','font-size','16.5px');SA('.instr-panel h2','margin','0 0 5px');
+ SA('.mode-row','gap','8px');
+ SA('.mode-card','padding','7px 10px');SA('.mode-card','border-radius','14px');SA('.mode-card','min-height','0');
+ SA('.instr-list','font-size','14.5px');SA('.instr-list','line-height','1.45');SA('.instr-list','margin','0');SA('.instr-list','padding-left','20px');
+ SA('.instr-list li','margin','0 0 2px');
+ SA('.marking-grid','gap','8px');
+ /* declaration / begin patla par tap bada */
+ SA('.declare-box','min-height','40px');SA('.declare-box','padding','2px 8px');
+ SA('.ready-row .cyan-btn','min-height','48px');SA('.ready-row .cyan-btn','height','48px');
+ /* result */
+ SA('.er-m0430-toggle','min-height','48px');SA('.er-m0430-toggle','height','48px');
+ SA('.tb-card.er1215-fold','margin','0 0 8px');SA('.tb-card.er1215-fold','padding','12px 14px');SA('.tb-card.er1215-fold','min-height','52px');SA('.tb-card.er1215-fold','border-radius','16px');
+ SA('.thanks-card','padding','12px 14px');SA('.thanks-card','margin','0 0 8px');SA('.thanks-card','border-radius','18px');
+ SA('.thanks-card .card-sub','white-space','nowrap');SA('.thanks-card .card-sub','overflow','hidden');SA('.thanks-card .card-sub','text-overflow','ellipsis');SA('.thanks-card .card-sub','font-size','13.5px');SA('.thanks-card .card-sub','margin','0 0 6px');
+ SA('.thanks-card .er-m0130-actions','padding','8px');SA('.thanks-card .er-m0130-actions','gap','6px');SA('.thanks-card .er-m0130-actions','margin','6px 0 0');SA('.thanks-card .er-m0130-actions','border-radius','15px');
+ SA('.thanks-card .er-m0130-actions button','min-height','48px');SA('.thanks-card .er-m0130-actions button','height','48px');
+ /* test screen upar wali pankti 430px par 38px thi, 44 pakka */
+ document.querySelectorAll('button').forEach(function(e){
+  var t=(e.textContent||'').trim();
+  if(/^(Pause|Mark|Bookmark|Tools)/.test(t)&&t.length<16){S(e,'min-height','46px');S(e,'height','46px');}
+ });
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
 })();
 </script>
 </body>
