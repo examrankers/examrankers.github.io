@@ -602,8 +602,8 @@ function idlePre(){if(window.__erAppPending||document.getElementById('er-home-sn
   
   
   
-  all(".instr-page .pal-legend-rows",function(e){
-    set(e,"display","grid");set(e,"grid-template-columns","1fr");});
+  all(".instr-page .pal-legend-rows",function(e){/* er-ac0100: band fold ke andar zabardasti mat dikhao (hilna band) */
+    if(!e.closest(".er1140-fold:not(.er1140-open)"))set(e,"display","grid");set(e,"grid-template-columns","1fr");});
   all(".instr-page .pal-legend-row",function(e){
     set(e,"display","flex");set(e,"align-items","center");
     set(e,"gap","10px");set(e,"width","100%");
@@ -1507,7 +1507,7 @@ function fix(){
  if(repCard){S(repCard,'padding','10px 12px');}
  SA('.report-tiles','gap','6px');SA('.report-tile','padding','6px 4px');SA('.report-tile','min-height','56px');
  SA('.bar-rows','gap','6px');SA('.bar-row','min-height','42px');SA('.bar-row','padding','5px 10px');
- SA('.er-m0430-toggle','height','40px');SA('.er-m0430-toggle','min-height','40px');
+ SA('.er-m0430-toggle','height','44px');SA('.er-m0430-toggle','min-height','44px') /* er-ac0100 */;
  /* Neeche ke detail hisse band patti, tap par khulen */
  document.querySelectorAll('.er1215-result section.tb-card').forEach(function(card){
   if(card===thanks||card===repCard)return;
@@ -3276,6 +3276,55 @@ function hint(){
 }
 hint();setInterval(hint,1200);
 window.addEventListener('hashchange',function(){setTimeout(hint,400);});
+})();
+</script>
+<style>/* er-ac0100-css: Instructions hilna jad se band (ek pakka aakar, purane takraate fixer ke upar) + test/sidebar/kendra/series sab tap 44px */
+@media(max-width:640px){
+ html body:not(#a):not(#a):not(#a) .player-page .q-tools .tool-btn,html body:not(#a):not(#a):not(#a) .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important;padding:0 6px!important;font-size:13.5px!important}
+ html body:not(#a):not(#a):not(#a) .view-select{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:13px!important}
+ html body:not(#a):not(#a):not(#a) .side-item{min-height:44px!important;height:44px!important}
+ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):not(#a) .series-filter button{height:44px!important;min-height:44px!important}
+ html body:not(#a):not(#a):not(#a) .hh-more,html body:not(#a):not(#a):not(#a) .er-cat-pill,html body:not(#a):not(#a):not(#a) .er-cat-pills button{height:44px!important;min-height:44px!important;max-height:44px!important}
+ html body:not(#a):not(#a):not(#a) .mode-card{height:66px!important;min-height:66px!important;max-height:66px!important;padding:7px 9px!important;overflow:hidden!important}
+ html body:not(#a):not(#a):not(#a) .mode-card b,html body:not(#a):not(#a):not(#a) .mode-card strong{font-size:13.5px!important;line-height:1.22!important}
+ html body:not(#a):not(#a):not(#a) .mode-card span,html body:not(#a):not(#a):not(#a) .mode-card small,html body:not(#a):not(#a):not(#a) .mode-card p{font-size:11.5px!important;line-height:1.3!important}
+ html body:not(#a):not(#a):not(#a) .instr-panel{padding:7px 11px!important;margin:0 0 6px!important}
+ html body:not(#a):not(#a):not(#a) .instr-panel h2,html body:not(#a):not(#a):not(#a) .instr-panel h3{font-size:16.5px!important;line-height:1.3!important;margin:0 0 4px!important}
+ html body:not(#a):not(#a):not(#a) .instr-list{font-size:14px!important;line-height:1.38!important;margin:0!important}
+ html body:not(#a):not(#a):not(#a) .instr-list li{margin:0 0 2px!important;font-size:14px!important;line-height:1.38!important}
+ html body:not(#a):not(#a):not(#a) .instr-list .num{font-size:14px!important;line-height:1.38!important}
+ html body:not(#a):not(#a):not(#a) .marking-cell{height:54px!important;min-height:54px!important;max-height:54px!important;padding:4px 2px!important;overflow:hidden!important}
+ html body:not(#a):not(#a):not(#a) .instr-title{font-size:19px!important;line-height:1.28!important;margin:2px 0 4px!important}
+ html body:not(#a):not(#a):not(#a) .instr-sub,html body:not(#a):not(#a):not(#a) .instr-sec-line{font-size:13px!important;line-height:1.35!important}
+ html body:not(#a):not(#a):not(#a) .instr-notes{font-size:13px!important;line-height:1.35!important;padding:7px 10px!important}
+ html body:not(#a):not(#a):not(#a) .declare-box span{font-size:14px!important;line-height:1.35!important}
+ html body:not(#a):not(#a):not(#a) .top-icon-btn,html body:not(#a):not(#a):not(#a) .er-dots-btn{height:44px!important;min-height:44px!important;min-width:44px!important;width:44px!important}
+ html body:not(#a):not(#a):not(#a) .er-m0430-toggle{min-height:44px!important;height:44px!important}
+ html body:not(#a):not(#a):not(#a) .pal-close{min-height:44px!important;height:44px!important;min-width:44px!important;width:44px!important}
+}
+</style>
+<script>/* er-ac0100-guard: band fold ke andar ke hisse band hi rahen (purane fixer baari-baari dikha/chhipa rahe the, page hilta tha) */
+(function(){if(window.__erAc0100)return;window.__erAc0100=1;
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll('.series-tabs button,.series-filter button,.er-m0430-toggle,.section-pill,.view-select,.fullscreen-btn,.tool-btn').forEach(function(bn){
+  if(bn.getBoundingClientRect().height>0&&bn.getBoundingClientRect().height<44){
+   bn.style.setProperty('height','44px','important');bn.style.setProperty('min-height','44px','important');}
+ });
+ document.querySelectorAll('.instr-panel.er1140-fold:not(.er1140-open)').forEach(function(p){
+  var head=p.querySelector(':scope > h2,:scope > h3,:scope > .er-next-head');
+  Array.prototype.forEach.call(p.children,function(ch){
+   if(ch!==head&&ch.style.getPropertyValue('display')!=='none')ch.style.setProperty('display','none','important');
+  });
+ });
+}
+fix();
+var pend=false;
+try{new MutationObserver(function(ms){
+ for(var i=0;i<ms.length;i++){var t=ms[i].target;
+  if(t&&t.closest&&t.closest('.instr-page')){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;fix();});}break;}}
+}).observe(document.documentElement,{attributes:true,attributeFilter:['style','class'],subtree:true});}catch(e){}
+setInterval(fix,900);
+window.addEventListener('hashchange',function(){setTimeout(fix,300);});
 })();
 </script>
 </body>
