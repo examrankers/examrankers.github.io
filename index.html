@@ -2372,6 +2372,30 @@ document.addEventListener('input',function(){[300,1000].forEach(function(t){setT
 window.addEventListener('resize',fix);
 })();
 </script>
+<style>/* er-ac1605b-css: test list tag pankti */
+@media (max-width:640px){
+ html body .er1605-tags{display:flex!important;gap:6px!important;margin:3px 0 1px!important;align-items:center!important}
+ html body .er1605-tags .tag-free,html body .er1605-tags .tag-type{position:static!important}
+}
+</style>
+<script>/* er-ac1605b: test list card mein FREE/ORIGINAL PAPER tag title ki ek-pankti ke kaaran kat rahe the; ab tag title ke neeche apni chhoti pankti mein saaf dikhte hain. */
+(function(){
+function fix(){
+ if(window.innerWidth>640)return;
+ document.querySelectorAll('.test-row h3').forEach(function(h){
+  var tags=h.querySelectorAll('.tag-free,.tag-type');
+  if(!tags.length)return;
+  var row=document.createElement('div');row.className='er1605-tags';
+  tags.forEach(function(t){row.appendChild(t);});
+  h.parentNode.insertBefore(row,h.nextSibling);
+ });
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
