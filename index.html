@@ -2582,6 +2582,65 @@ document.addEventListener('click',function(){[260,900,2000].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
+
+<style>/* er-ac1715-css: mobile — upar ki bekaar jagah hatao, asli cheez ko jagah do */
+@media (max-width:640px){
+ html body .er-cat-exams{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+</style>
+<script>/* er-ac1715: mobile bada sudhaar — UPAR KI BEKAAR JAGAH HATAKAR ASLI CHEEZ KO JAGAH.
+ (1) TEST SCREEN: sawal ka hissa (stem) sirf ~153-205px dikhta tha, lamba sawal andar scroll karna padta tha,
+     jabki upar Q/Marks/Timer + Pause/Mark/Bookmark/Tools ki do panktio mein 93px aur vikalpon ke beech
+     zyada gap tha. Ab head compact (tools 40px, marks pill chhote), vikalp thode compact (15.5px, gap kam,
+     tap target 44px+ bana raha) — bachi jagah poori sawal ko, taaki poora sawal + chaaron vikalp bina
+     scroll ek screen par aaye. Kuch hata nahi: Pause/Mark/Bookmark/Tools ek pankti, timer saaf.
+ (2) MY STUDY / PRACTICE: page ke upar home wali category pattiyan (सभी/SSC/Railway...) aur
+     'सभी PYQ पेपर खोलो' button chipke dikh rahe the (~110px bekaar) — ab ye sirf Home par dikhte hain,
+     My Study/Practice seedha apne content se shuru hota hai. Home par sab pehle jaisa.
+ (3) HOME CARD: 'RRB ALP · NTPC · Group D · JE · RP...' kata dikhta tha — ab poora naam wrap hokar dikhta hai.
+ Content/sawal/hal/search nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* 1) Test screen: head + vikalp compact, sawal ko zyada jagah */
+ SA('.q-head-row','padding','4px 10px 2px');SA('.q-head-row','gap','4px');
+ SA('.q-head-row button','min-height','40px');SA('.q-head-row button','height','40px');
+ SA('.q-head-row button','padding','2px 10px');SA('.q-head-row button','font-size','13.5px');
+ SA('.opt-row','margin-bottom','6px');SA('.opt-row','padding','4px 10px');
+ SA('.opt-row','min-height','44px');
+ SA('.opt-text','font-size','15.5px');SA('.opt-text','line-height','1.32');
+ SA('.opt-rows','gap','0');SA('.opt-wrap','margin-bottom','0');
+ SA('.er-stem','flex','1 1 auto');SA('.er-stem','min-height','0');
+ SA('.er-stem','height','auto');SA('.er-stem','max-height','none');
+ SA('.tb-topbar','height','auto');SA('.tb-topbar','min-height','44px');
+ SA('.tb-title-wrap span','white-space','normal');SA('.tb-title-wrap span','overflow','visible');
+ SA('.tb-title-wrap span','text-overflow','clip');SA('.tb-title-wrap span','line-height','1.2');
+ /* 2) My Study / Practice par home ki pattiyan nahi */
+ var h=location.hash||'';
+ var study=(h.indexOf('my-study')>=0||h.indexOf('practice-centre')>=0);
+ document.querySelectorAll('.tb-home .er-cat-pills').forEach(function(e){
+   S(e,'display',study?'none':'');
+   if(!study)e.style.removeProperty('display');
+ });
+ document.querySelectorAll('.tb-home > button').forEach(function(e){
+   if(/PYQ/.test(e.textContent)&&e.textContent.trim().length<40){
+     if(study)S(e,'display','none');else e.style.removeProperty('display');
+   }
+ });
+ /* 3) Home card: poora naam wrap */
+ SA('.er-cat-exams','white-space','normal');SA('.er-cat-exams','overflow','visible');
+ SA('.er-cat-exams','text-overflow','clip');SA('.er-cat-exams','line-height','1.3');
+ SA('.er-cat-exams','height','auto');SA('.er-cat-exams','max-height','none');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
