@@ -80,7 +80,7 @@ var tbSrcLoading={};function ensureTestData(e,t){var r=findCat(e);if(r)if(entryL
 ;/* er-m2310: mobile khoj fold + kendra section accordion */
 (function(){
   var mq=window.matchMedia('(max-width:640px)');
-  var openSubject=null, expandedQuery=null, lastQuery=null, foldSig='';
+  var openSubject=null, expandedQuery=null, lastQuery=null, foldSig='', shownCount=12;/* er-ac2045 */
   function hindi(){var sc=document.querySelector('.search-count');return !sc||/टेस्ट|मिले/.test(sc.textContent||'');}
   function kendra(){
     document.querySelectorAll('.er-kbox-subject').forEach(function(sec){
@@ -121,21 +121,21 @@ var tbSrcLoading={};function ensureTestData(e,t){var r=findCat(e);if(r)if(entryL
     var searching=sc&&sc.getBoundingClientRect().height>0&&(sc.textContent||'').trim();
     var inp=document.getElementById('header-search');
     var q=inp?inp.value.trim():'';
-    if(q!==lastQuery){lastQuery=q;expandedQuery=null;foldSig='';}
-    if(!searching||expandedQuery===q){if(foldSig){unfold();foldSig='';}return;}
+    if(q!==lastQuery){lastQuery=q;expandedQuery=null;foldSig='';shownCount=12;}
+    if(!searching){if(foldSig){unfold();foldSig='';shownCount=12;}return;}
     var cards=[].filter.call(document.querySelectorAll('.cat-card'),function(c){return c.getBoundingClientRect().height>0;});
-    var sig=q+'|'+cards.length;
-    if(sig===foldSig&&cards.length<=12)return;
+    var sig=q+'|'+cards.length+'|'+shownCount;
+    if(sig===foldSig&&cards.length<=shownCount)return;
     unfold();
     cards=[].filter.call(document.querySelectorAll('.cat-card'),function(c){return c.getBoundingClientRect().height>0;});
-    foldSig=q+'|'+cards.length;
-    if(cards.length<=12)return;
-    cards.slice(12).forEach(function(c){c.dataset.erM2310Fold='1';c.style.setProperty('display','none','important');});
-    var grid=cards[11].closest('.cat-grid');
+    foldSig=q+'|'+cards.length+'|'+shownCount;
+    if(cards.length<=shownCount)return;
+    cards.slice(shownCount).forEach(function(c){c.dataset.erM2310Fold='1';c.style.setProperty('display','none','important');});
+    var grid=cards[Math.min(shownCount,cards.length)-1].closest('.cat-grid');
     var btn=document.createElement('button');
     btn.className='er-m2310-more'; btn.type='button';
-    btn.textContent=hindi()?('और टेस्ट दिखाओ · बाकी '+(cards.length-12)+' टेस्ट'):('Show more tests · '+(cards.length-12)+' more');
-    btn.addEventListener('click',function(){expandedQuery=q;foldSig='';unfold();});
+    btn.textContent=hindi()?('और टेस्ट दिखाओ · बाकी '+(cards.length-shownCount)+' टेस्ट'):('Show more tests · '+(cards.length-shownCount)+' more');
+    btn.addEventListener('click',function(){shownCount+=24;foldSig='';searchFold();});/* er-ac2045: ek tap par keval agle 24 card */
     if(grid&&grid.parentNode)grid.parentNode.insertBefore(btn,grid.nextSibling);
   }
   function run(){if(!mq.matches)return;kendra();searchFold();}
