@@ -1572,6 +1572,94 @@ window.addEventListener('resize',fix);
 })();
 </script>
 
+<script>/* er-ac1315: mobile bada sudhaar — Instructions ka kata note poora dikhega, panel compact; Analysis page chhota-saaf: star sahi size, gauge chhota, section table card saaf (naam poori pankti, ank bade), dohraav/next-step card compact, neeche button 2-2 pankti mein bade. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+var st=document.createElement('style');st.id='er-ac1315-style';
+var rep='.sectional-table'.repeat(24);
+var ln='html body'+':not(#a)'.repeat(20)+' .lang-note'.repeat(10);
+st.textContent='@media(max-width:640px){'+ln+'{position:relative!important}'+ln+':not(.er1315-open)::after{content:"खोलो \25BE";position:absolute;right:8px;bottom:5px;font-weight:800;font-size:12px;background:#fff7e0;padding:1px 6px;border-radius:8px}'+ln+'.er1315-open::after{content:"बंद करो \25B4";position:absolute;right:8px;bottom:5px;font-weight:800;font-size:12px;background:#fff7e0;padding:1px 6px;border-radius:8px}html body '+rep+' td::before{font-size:8.5px!important;letter-spacing:.02em!important;line-height:1.25!important;display:block!important;margin:0 0 1px!important;white-space:normal!important}html body '+rep+' td:first-child::before{display:none!important}.lang-note{position:relative!important}.lang-note:not(.er1315-open)::after{content:"खोलो \25BE";position:absolute;right:8px;bottom:5px;font-weight:800;font-size:12px;background:#fff7e0;padding:1px 6px;border-radius:8px}.lang-note.er1315-open::after{content:"बंद करो \25B4";position:absolute;right:8px;bottom:5px;font-weight:800;font-size:12px;background:#fff7e0;padding:1px 6px;border-radius:8px}}';
+(document.head||document.documentElement).appendChild(st);
+document.addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('.lang-note');if(n){n.classList.toggle('er1315-open');setTimeout(fix,60);}},true);
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* ---- Instructions: kata note poora, panel compact ---- */
+ document.querySelectorAll('.lang-note').forEach(function(n){var open=n.classList.contains('er1315-open');S(n,'max-height',open?'none':'52px');S(n,'position','relative');
+  var bd=n.querySelector('.er1315-badge');if(!bd){bd=document.createElement('span');bd.className='er1315-badge';n.appendChild(bd);}
+  var t=open?'बंद करो \u25B4':'खोलो \u25BE';if(bd.textContent!==t)bd.textContent=t;
+  S(bd,'position','absolute');S(bd,'right','8px');S(bd,'bottom','4px');S(bd,'font-weight','800');
+  S(bd,'font-size','12px');S(bd,'background','#fff7e0');S(bd,'padding','1px 7px');S(bd,'border-radius','8px');S(bd,'color','#92400e');});SA('.lang-note','height','auto');
+ SA('.lang-note','overflow','hidden');SA('.lang-note','white-space','normal');
+ SA('.lang-note','font-size','13px');SA('.lang-note','line-height','1.5');
+ SA('.lang-note','padding','8px 70px 8px 11px');SA('.lang-note','margin','8px 0');
+ SA('.instr-notes','padding','0');SA('.instr-notes','margin','0');SA('.instr-notes','height','auto');SA('.instr-notes','max-height','none');SA('.instr-notes','overflow','visible');
+ SA('.instr-panel','padding','8px 11px');SA('.instr-panel','margin','8px 0');
+ SA('.instr-panel h2,.instr-panel h3','font-size','17px');SA('.instr-panel h2,.instr-panel h3','margin','0 0 7px');
+ /* ---- Analysis: head, star, Solutions ek pankti ---- */
+ SA('.analysis-head','padding','12px');SA('.analysis-head h1','font-size','17px');
+ SA('.analysis-head h1','line-height','1.3');SA('.analysis-head h1','margin','0 0 3px');
+ SA('.attempt-meta','font-size','11.5px');SA('.attempt-meta','white-space','nowrap');SA('.attempt-meta','overflow','hidden');SA('.attempt-meta','text-overflow','ellipsis');SA('.attempt-meta','margin','0');
+ SA('.ah-right','display','flex');SA('.ah-right','align-items','center');
+ SA('.ah-right','justify-content','space-between');SA('.ah-right','gap','10px');
+ SA('.ah-right','width','100%');SA('.ah-right','margin-top','6px');SA('.ah-right','height','auto');
+ SA('.rate-wrap','display','flex');SA('.rate-wrap','align-items','center');SA('.rate-wrap','gap','2px');
+ SA('.rate-label','display','none');
+ SA('.rate-stars','display','flex');SA('.rate-stars','gap','0');
+ SA('.star-btn','width','40px');SA('.star-btn','height','44px');SA('.star-btn','min-width','40px');
+ SA('.star-btn','padding','4px');SA('.star-btn','display','flex');
+ SA('.star-btn','align-items','center');SA('.star-btn','justify-content','center');
+ document.querySelectorAll('.star-btn svg').forEach(function(sv){
+  S(sv,'width','24px');S(sv,'height','24px');S(sv,'flex','0 0 auto');});
+ SA('.analysis-head .cyan-btn','height','44px');SA('.analysis-head .cyan-btn','min-height','44px');
+ SA('.analysis-head .cyan-btn','padding','0 18px');SA('.analysis-head .cyan-btn','font-size','15px');
+ SA('.analysis-head .cyan-btn','flex','0 0 auto');
+ /* ---- Analysis: Overall Summary compact ---- */
+ SA('.overall-flex','display','flex');SA('.overall-flex','flex-direction','column');
+ SA('.overall-flex','align-items','center');SA('.overall-flex','gap','8px');
+ SA('.gauge-box','width','152px');SA('.gauge-box','height','auto');SA('.gauge-box','margin','0 auto');
+ document.querySelectorAll('.gauge-box > svg').forEach(function(sv){
+  S(sv,'width','152px');S(sv,'height','80px');});
+ SA('.gauge-centre > b.num','font-size','32px');SA('.gauge-centre > b.num','line-height','1.1');SA('.gauge-centre span','font-size','13px');SA('.gauge-centre span .num','font-size','13px');SA('.gauge-centre','margin-top','-34px');
+ SA('.grade-label','white-space','nowrap');SA('.grade-label','width','auto');SA('.grade-label','font-size','13px');SA('.grade-label','padding','3px 12px');
+ SA('.stat-rows','display','grid');SA('.stat-rows','grid-template-columns','1fr 1fr');
+ SA('.stat-rows','gap','6px');SA('.stat-rows','width','100%');
+ SA('.stat-row2','min-height','40px');SA('.stat-row2','padding','5px 10px');
+ SA('.stat-row2','font-size','13.5px');SA('.stat-row2','display','flex');
+ SA('.stat-row2','align-items','center');SA('.stat-row2','justify-content','space-between');
+ document.querySelectorAll('.stat-rows .stat-row2:last-child').forEach(function(e){
+  S(e,'grid-column','1 / -1');});
+ /* ---- Analysis: Sectional table card saaf ---- */
+ SA('.sectional-table','display','block');SA('.sectional-table','width','100%');
+ SA('.sectional-table thead','display','none');
+ SA('.sectional-table tbody','display','grid');SA('.sectional-table tbody','gap','7px');
+ document.querySelectorAll('.sectional-table tbody tr').forEach(function(tr){
+  S(tr,'display','grid');S(tr,'grid-template-columns','repeat(6,1fr)');
+  S(tr,'gap','2px 4px');S(tr,'padding','8px 9px');S(tr,'border-radius','12px');
+  var tds=tr.querySelectorAll('td');
+  tds.forEach(function(td,i){S(td,'order',String(i));
+   S(td,'padding','3px 1px');S(td,'font-size','12.5px');S(td,'line-height','1.3');
+   S(td,'text-align','center');S(td,'min-height','0');S(td,'height','auto');
+   if(i===0){S(td,'grid-column','1 / -1');S(td,'text-align','left');
+    S(td,'font-size','15px');S(td,'font-weight','800');S(td,'padding','0 0 3px');}
+   if(i===1||i===2||i===6||i===tds.length-1){S(td,'display','none');}else{S(td,'display','block');}
+  });
+ });
+ /* ---- Analysis: baki card compact, button bade ---- */
+ document.querySelectorAll('section.tb-card').forEach(function(c){
+  if(document.querySelector('.analysis-head')&&!c.classList.contains('analysis-head')){
+   S(c,'padding','10px 12px');S(c,'margin','8px 0');}
+ });
+ SA('section.tb-card h2','font-size','17px');SA('section.tb-card h2','margin','0 0 6px');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
