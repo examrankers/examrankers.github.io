@@ -2995,6 +2995,43 @@ document.addEventListener('click',function(){[220,750,1600].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
+<script>/* er-ac2025: mobile bada sudhaar — SEARCH ke parinaam asal mein dikhen. Naap (390px): 'ssc' khojne par '383 test mile' likha aata tha par soochi ek pal dikhkar gayab (132 card -> 0, page 12,377px -> 888px, neeche khaali screen). Karan: PYQ fold wala purana niyam (er-ac1645) #test-sections ko band kar deta tha, khoj ke samay bhi; isiliye pehle se bana searchFold (pehle 12 card + 'aur test dikhao' button) bhi kabhi chal nahi paya. Ab: khoj chalte hi parinaam khule rahenge, PYQ fold button khoj mein chhupa rahega, khaali category patti nahi dikhegi. Khoj saaf karte hi sab pehle jaisa. Kuch hataya nahi, content/sawal/hal nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+var wasSearching=false;
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function searchQ(){var i=document.getElementById('header-search');var q=i?(i.value||'').trim():'';
+ if(!q){var h=document.getElementById('er-hero-search');q=h?(h.value||'').trim():'';}
+ return q;}
+function clearOurs(ts){
+ ts.querySelectorAll('[data-er2025block="1"]').forEach(function(c){c.style.removeProperty('display');delete c.dataset.er2025block;});
+ var pyq=document.getElementById('er1645-pyq-btn');if(pyq&&pyq.dataset.er2025hide==='1'){pyq.style.removeProperty('display');delete pyq.dataset.er2025hide;}
+}
+function fix(){
+ if(window.innerWidth>640)return;
+ var ts=document.getElementById('test-sections');if(!ts)return;
+ var q=searchQ();
+ if(!q){if(wasSearching){clearOurs(ts);wasSearching=false;}return;}
+ wasSearching=true;
+ S(ts,'display','flex');S(ts,'flex-direction','column');
+ var pyq=document.getElementById('er1645-pyq-btn');
+ if(pyq){pyq.dataset.er2025hide='1';S(pyq,'display','none');}
+ ts.querySelectorAll('.cat-block').forEach(function(bl){
+  var any=false;
+  bl.querySelectorAll('.exam-block').forEach(function(eb){
+   if(getComputedStyle(eb).display!=='none'&&eb.querySelector('.cat-card'))any=true;
+  });
+  if(!any){bl.dataset.er2025block='1';S(bl,'display','none');}
+  else if(bl.dataset.er2025block==='1'){bl.style.removeProperty('display');delete bl.dataset.er2025block;}
+ });
+}
+fix();if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,900);
+setInterval(function(){if(searchQ())fix();},800);
+document.addEventListener('input',function(){[120,500,1200].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[220,750,1600].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
