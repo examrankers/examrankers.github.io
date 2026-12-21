@@ -247,7 +247,7 @@ function tick(){
    chip.style.cssText='position:fixed;z-index:65;pointer-events:none;background:rgba(249,115,22,.95);color:#fff;font:700 11px system-ui,sans-serif;padding:3px 8px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap';
    document.body.appendChild(chip);}
   var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
-  chip.textContent=en?'More below ↓':'नीचे और है ↓';var r=stem.getBoundingClientRect();var o=document.querySelector('.player-page .opt-row');var ot=o?o.getBoundingClientRect().top:r.bottom;chip.style.top=(ot-30)+'px';chip.style.left=(r.left+10)+'px';chip.style.right='auto'; /* er-y0450 */
+  chip.textContent=en?'More below ↓':'नीचे और है ↓';var r=stem.getBoundingClientRect();var o=document.querySelector('.player-page .opt-row');var ot=o?o.getBoundingClientRect().top:r.bottom;chip.style.top=(ot-30)+'px';chip.style.left='auto';chip.style.right='18px' /* er-ac0905 */; /* er-y0450 */
   chip.style.display='block';
  }else if(chip){chip.style.display='none';}
 }

@@ -226,8 +226,8 @@ else if(n>80)clearInterval(iv);},150);})();</script>
 window.__erGoKendra=function(){/* er-m0035: kendra tap par My Study ka upar hissa jhalak nahi; halka dhacha tab tak jab tak kendra card apni jagah par na aa jaye, phir seedha card dikhe */
  var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
  var ov=document.createElement('div');ov.id='er-kendra-wait';ov.setAttribute('role','status');
- ov.style.cssText='position:fixed;inset:0;z-index:9991;background:var(--bg,#f4f6fb);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 19px system-ui,sans-serif';
- ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>';
+ ov.style.cssText='position:fixed;inset:0;z-index:9991;background:var(--bg,#f4f6fb);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:76px 24px 24px;text-align:center;font:700 19px system-ui,sans-serif';
+ ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>+'<div aria-hidden="true" style="width:min(340px,88vw);display:grid;gap:10px;margin-top:8px"><div style="height:46px;border-radius:14px;background:rgba(120,130,160,.20)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.16)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.13)"></div><div style="height:64px;border-radius:14px;background:rgba(120,130,160,.10)"></div></div>';
  document.body.appendChild(ov);
  try{location.hash='my-study';}catch(e){}
  var stop=false,t0=Date.now(),opened=false,settled=0;
@@ -757,7 +757,7 @@ function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setPropert
 function fix(){if(window.innerWidth>640)return;
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:r.bottom;
-  set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");
+  set(hint,"left","auto");set(hint,"right","18px");
   set(hint,"top",Math.round(ot-30)+"px");set(hint,"bottom","auto");}
  document.querySelectorAll(".instr-lang-select").forEach(function(s){set(s,"flex","1 1 auto");set(s,"width","auto");});
  document.querySelectorAll(".er-hero").forEach(function(e){set(e,"padding","10px 12px");set(e,"margin-bottom","6px");});
@@ -779,11 +779,11 @@ function fix(){if(window.innerWidth>640)return;
    b.querySelectorAll("span,small,b").forEach(function(s){if(/^\(?\d+\)?$/.test((s.textContent||"").trim())){set(s,"display","inline-block");set(s,"margin","2px 0 0 4px");set(s,"position","static");set(s,"transform","none");}});}});
  document.querySelectorAll(".instr-declare").forEach(function(d){set(d,"min-height","52px");});
  document.querySelectorAll(".er-cat-counts").forEach(function(c){set(c,"white-space","nowrap");set(c,"font-size",window.innerWidth<=380?"11px":"12px");});
- document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","38dvh");});
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","149px");});
  document.querySelectorAll(".er-cat-name").forEach(function(n){set(n,"white-space","nowrap");set(n,"overflow","hidden");set(n,"text-overflow","ellipsis");set(n,"font-size","15px");});
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:r.bottom;
-  set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");set(hint,"top",Math.round(ot-32)+"px");set(hint,"bottom","auto");}
+  set(hint,"left","auto");set(hint,"right","18px");set(hint,"top",Math.round(ot-32)+"px");set(hint,"bottom","auto");}
 }
 fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
@@ -801,7 +801,7 @@ function fix(){if(window.innerWidth>640)return;
  document.querySelectorAll(".er-stem").forEach(function(st){var cap=window.innerWidth<=380?124:140;set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();
-  set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");set(hint,"top",Math.round(r.bottom+3)+"px");set(hint,"bottom","auto");}
+  set(hint,"left","auto");set(hint,"right","18px");set(hint,"top",Math.round(r.bottom+3)+"px");set(hint,"bottom","auto");}
  document.querySelectorAll(".er-cat-card h3").forEach(function(n){set(n,"white-space","nowrap");set(n,"overflow","hidden");set(n,"text-overflow","ellipsis");set(n,"font-size",(n.textContent.trim().length>14?"9.5px":n.textContent.trim().length>10?(window.innerWidth<=380?"11px":"12px"):(window.innerWidth<=380?"14px":"16px")));});
  document.querySelectorAll(".player-page .opt-row").forEach(function(o){set(o,"min-height","50px");set(o,"height","auto");set(o,"padding","5px 12px");set(o,"margin-bottom","6px");set(o,"font-size","15.5px");});
  document.querySelectorAll(".hh-more").forEach(function(m){set(m,"display","block");set(m,"width","100%");set(m,"grid-column","1 / -1");set(m,"justify-self","stretch");});
@@ -947,6 +947,23 @@ document.addEventListener("click",function(){[120,600,1400].forEach(function(t){
 document.addEventListener("input",function(){setTimeout(fix,120);},true);
 window.addEventListener("resize",fix);
 setInterval(fix,120);
+})();
+</script>
+<script>/* er-ac0905-js: purani inline script sawal ki unchai 38dvh aur hint bayein rakhti thi (aadhi kati pankti); ab 6 poori pankti, hint dahine kone mein, Instructions note/mode compact taaki chaaron Mode pehli screen par dikhein */
+(function(){if(window.__erAc0905)return;window.__erAc0905=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","149px");set(st,"padding-bottom","0px");set(st,"margin-bottom","2px");});
+ var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
+ if(hint&&stem&&hint.style.display!=="none"){var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:stem.getBoundingClientRect().bottom;
+  set(hint,"left","auto");set(hint,"right","18px");set(hint,"top",Math.round(ot-27)+"px");set(hint,"bottom","auto");set(hint,"align-self","flex-end");set(hint,"margin","2px 10px 4px 0");}
+ document.querySelectorAll(".instr-notes").forEach(function(e){set(e,"padding","7px 10px");set(e,"font-size","12.5px");set(e,"line-height","1.42");set(e,"margin","6px 0");});
+ document.querySelectorAll(".mode-card").forEach(function(b){set(b,"min-height","52px");set(b,"padding","8px 10px");});
+}
+fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+setInterval(fix,300);
 })();
 </script>
 </body>
