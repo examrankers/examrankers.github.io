@@ -2470,6 +2470,74 @@ document.addEventListener('click',function(){[260,900,2000].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
+
+<style>/* er-ac1645-css: mobile — PYQ lambi paper-soochi fold, Declaration ek pankti, Result fold sheershak poora */
+@media (max-width:640px){
+ html body .er-pyq-band{padding:12px 14px!important}
+ html body .er-pyq-subj-grid{gap:8px!important}
+ html body .er-pyq-subj-grid>*{min-height:64px!important;padding:10px 12px!important}
+ #er1645-pyq-btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:54px!important;margin:10px 0!important;border:0!important;border-radius:16px!important;background:#eef2ff!important;color:#3730a3!important;font-size:16px!important;font-weight:800!important}
+ html body .tb-card.er1215-fold>h2,html body .tb-card.er1215-fold .er-next-head{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15.5px!important;line-height:1.3!important;padding-right:80px!important;margin:0!important}
+}
+</style>
+<script>/* er-ac1645: mobile bada sudhaar — (1) PYQ: Subject card ke neeche 1,951px lambi paper-soochi dohraati thi, ab ek bade 'सभी PYQ पेपर खोलो' button ke peeche band (ek tap khule/band, kuch hata nahi; Subject -> Chapter -> Part pehle dikhta hai), PYQ band/subject card compact. (2) INSTRUCTIONS: Declaration sticky panel 138px tha (checkbox upar, Begin neeche), ab ek hi pankti mein checkbox + Begin saath-saath, Begin hamesha screen par saaf bada; Begin tak kam scroll. (3) RESULT: fold-card sheershak kat rahe the ('Your next mile tone', 'आपका अगला Te t'), ab poora sheershak saaf, 'खोलो' ke liye jagah pakki. Kuch hata nahi, content/sawal/hal nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* PYQ fold */
+ var head=document.querySelector('.er-pyq-pagehead');
+ if(head&&head.parentElement){
+  var kids=[].slice.call(head.parentElement.children);
+  var list=null;
+  kids.forEach(function(k){if(k!==head&&k.querySelector&&k.querySelector('.cat-block'))list=k;});
+  if(list){
+   var btn=document.getElementById('er1645-pyq-btn');
+   if(!btn){
+    btn=document.createElement('button');btn.id='er1645-pyq-btn';btn.type='button';
+    btn.textContent='सभी PYQ पेपर खोलो ▾';btn.dataset.open='0';
+    list.parentElement.insertBefore(btn,list);
+    btn.addEventListener('click',function(){
+     var open=btn.dataset.open==='1';btn.dataset.open=open?'0':'1';
+     btn.textContent=open?'सभी PYQ पेपर खोलो ▾':'सभी PYQ पेपर बंद करो ▴';
+     S(list,'display',open?'none':'block');
+    });
+   }
+   if(btn.dataset.open!=='1')S(list,'display','none');
+  }
+ }
+ /* Instructions declaration ek pankti */
+ document.querySelectorAll('.declare-box').forEach(function(label){
+  var panel=label.closest('.instr-panel');if(!panel)return;
+  S(panel,'display','flex');S(panel,'flex-wrap','wrap');S(panel,'align-items','center');S(panel,'gap','6px 10px');
+  [].slice.call(panel.children).forEach(function(c){if(c!==label&&!c.classList.contains('ready-row')){S(c,'flex','0 0 100%');S(c,'margin','0');S(c,'font-size','13px');}});
+  S(panel,'padding','10px 12px');S(panel,'min-height','72px');
+  S(label,'flex','1 1 130px');S(label,'min-height','48px');S(label,'display','flex');
+  S(label,'align-items','center');S(label,'gap','8px');S(label,'font-size','14.5px');S(label,'line-height','1.3');
+  var row=panel.querySelector('.ready-row');
+  if(row){S(row,'flex','0 0 auto');S(row,'margin','0');S(row,'width','auto');}
+  var b=panel.querySelector('.cyan-btn');
+  if(b){S(b,'min-height','52px');S(b,'height','52px');S(b,'padding','6px 14px');
+   S(b,'font-size','15px');S(b,'line-height','1.2');S(b,'white-space','normal');S(b,'max-width','168px');}
+ });
+ /* Result fold sheershak poora */
+ SA('.tb-card.er1215-fold>h2','white-space','normal');
+ SA('.tb-card.er1215-fold>h2','overflow','visible');
+ SA('.tb-card.er1215-fold .er-next-head','white-space','normal');
+ SA('.tb-card.er1215-fold .er-next-head','overflow','visible');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.textContent||'';
+ if(/सभी PYQ पेपर देखें/.test(t)){var b=document.getElementById('er1645-pyq-btn');if(b&&b.dataset.open!=='1')b.click();}
+ [260,900,2000].forEach(function(x){setTimeout(fix,x);});
+},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
