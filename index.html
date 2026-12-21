@@ -3094,6 +3094,47 @@ document.addEventListener('input',function(){[80,400,1000].forEach(function(t){s
 window.addEventListener('resize',fix);
 })();
 </script>
+<style>/* er-ac2230-early: instructions neeche khaali jagah nahi, note saaf 2 pankti */
+@media(max-width:640px){
+html body .instr-page{padding-bottom:10px!important}
+html body .instr-col{padding-bottom:6px!important}
+html body .instr-notes .lang-note{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;max-height:47px!important;box-sizing:border-box!important}
+html body .instr-notes .lang-note.er1315-open{display:block!important;-webkit-line-clamp:none;overflow:visible!important;max-height:none!important}
+}</style>
+<script>/* er-ac2230: mobile bada sudhaar — INSTRUCTIONS page asal mein chhota aur saaf. Naap (390px): page 1,373px, Question Paper fold ke baad ~258px khaali jagah (instr-page neeche padding 84px + col 26px + Privacy footer 84px), upar wala note teesri pankti aadhi kati dikh raha tha (clamp kaam nahi kar raha tha). Ab: neeche ki khaali jagah khatm (Begin sticky bar waisa hi, Privacy link 44px tap ke saath), note saaf 2 pankti mein band aur kholo dabane par poora, panel/mode/list kas kar compact, fold button 44px tap. Kuch hataya nahi, chaaron mode waisi hi. Content/sawal/hal nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ if(!document.querySelector('.instr-page'))return;
+ SA('.instr-page','padding-bottom','10px');
+ SA('.instr-col','padding-bottom','6px');
+ SA('.instr-panel','padding','8px 11px');SA('.instr-panel','margin','0 0 6px');
+ SA('.instr-list','line-height','1.38');SA('.instr-list li','margin','0 0 2px');SA('.instr-list li','line-height','1.38');
+ SA('.mode-row','gap','6px');SA('.mode-card','padding','6px 8px');SA('.mode-card','min-height','48px');
+ SA('.er1140-fold','min-height','44px');SA('.er1140-fold','margin','0 0 5px');
+ document.querySelectorAll('.instr-notes .lang-note').forEach(function(n){
+  var open=n.classList.contains('er1315-open')||n.dataset.erOpen==='1';
+  S(n,'box-sizing','border-box');S(n,'font-size','12.5px');S(n,'line-height','1.4');S(n,'margin','2px 0');
+  if(open){S(n,'display','block');S(n,'-webkit-line-clamp','none');S(n,'line-clamp','none');S(n,'max-height','none');S(n,'overflow','visible');S(n,'padding','6px 10px 26px');S(n,'height','auto');S(n,'-webkit-mask-image','none');S(n,'mask-image','none');}
+  else{S(n,'display','-webkit-box');S(n,'-webkit-line-clamp','2');S(n,'line-clamp','2');S(n,'-webkit-box-orient','vertical');S(n,'overflow','hidden');S(n,'max-height','45px');S(n,'padding','5px 66px 5px 10px');S(n,'height','45px');S(n,'-webkit-mask-image','linear-gradient(to bottom,#000 76%,transparent 98%)');S(n,'mask-image','linear-gradient(to bottom,#000 76%,transparent 98%)');}
+ });
+ /* purane fixer padding-bottom 84 baar-baar lagate the — page hilta tha;
+    style badalte hi turant apna maan wapas, hilna band */
+ document.querySelectorAll('.instr-page,.instr-col,.instr-notes .lang-note').forEach(function(el){
+  if(el.__er2230obs)return;el.__er2230obs=1;
+  new MutationObserver(function(){if(el.__er2230busy)return;el.__er2230busy=1;fix();el.__er2230busy=0;}).observe(el,{attributes:true,attributeFilter:['style']});
+ });
+ var priv=document.querySelector('body > div > a[href="privacy.html"]');
+ if(priv&&priv.parentElement){S(priv.parentElement,'padding','4px 10px 8px');S(priv,'display','inline-flex');S(priv,'align-items','center');S(priv,'min-height','44px');}
+}
+fix();setInterval(fix,60);if(window.__erRegFix)window.__erRegFix(fix);
+window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
