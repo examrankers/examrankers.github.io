@@ -612,3 +612,13 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  html body .er-off-panel{padding:7px 10px!important;margin:0 0 5px!important}
  html body .er-off-btn,.er-os-btn{min-height:44px!important;height:44px!important}
 }
+
+/* er-ac0450 test card sthir poori unchai, sawal hissa bachi jagah, vikalp neeche sthir */
+@media (max-width:640px){
+ .player-page{padding-bottom:72px!important}
+ .player-page .q-area{display:flex!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;padding:0 10px 10px!important;box-sizing:border-box!important}
+ .player-page .q-head-row{flex:0 0 auto!important}
+ .player-page .er-stem{flex:1 1 auto!important;min-height:44px!important;max-height:none!important;height:auto!important;overflow-y:auto!important;padding-bottom:28px!important}
+ .player-page .opt-rows{flex:0 0 auto!important;margin-top:8px!important}
+ .player-page .player-footer .foot-btn,.player-page .player-footer button{min-width:0!important;flex:1 1 0!important;font-size:14px!important;padding:6px 4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
