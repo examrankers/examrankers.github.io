@@ -2899,6 +2899,63 @@ document.addEventListener('click',function(){[220,750,1600].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
+<style>/* er-ac1945-early */@media(max-width:640px){html body .er-pyq-subj-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}html body .test-row .test-lang{display:inline-block!important;width:44%!important}html body .test-row .test-sections{display:inline-block!important;width:54%!important}}</style>
+<script>/* er-ac1945: mobile bada sudhaar — naap (390px): home PYQ section 444px (5 subject poori chaudi panktio mein), test list card 162px (40 test, panel 2069px, ek screen par ~2 test), Instructions 1350-1501px. Ab: PYQ subject 2 column compact card (Subject->Chapter->Part waisa hi), test card compact (bhasha+section ek hi pankt mein, Start Now poori chaudi bada tap, ek screen par zyada test, saari jaankari waisi), Instructions title/sub/mode/list compact. Kuch hataya nahi. Content/sawal/hal nahi chhua. */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function pyq(){
+ SA('.er-pyq-section','margin','6px 0');SA('.er-pyq-section','padding','10px 12px');
+ SA('.er-pyq-band','padding','0');SA('.er-pyq-band','margin','0 0 6px');SA('.er-pyq-band','gap','4px');
+ SA('.er-pyq-kicker','font-size','10px');SA('.er-pyq-band h2','font-size','17px');SA('.er-pyq-band h2','line-height','1.25');SA('.er-pyq-band h2','margin','1px 0');
+ SA('.er-pyq-band p','font-size','12px');SA('.er-pyq-band p','line-height','1.35');SA('.er-pyq-band p','margin','0');
+ SA('.er-pyq-badges','margin','3px 0 0');SA('.er-pyq-all','height','44px');SA('.er-pyq-all','min-height','44px');SA('.er-pyq-all','margin','6px 0 0');SA('.er-pyq-all','font-size','13.5px');
+ SA('.er-pyq-subj-note','font-size','11.5px');SA('.er-pyq-subj-note','line-height','1.35');SA('.er-pyq-subj-note','margin','6px 0');
+ SA('.er-pyq-subj-grid','display','grid');SA('.er-pyq-subj-grid','grid-template-columns','1fr 1fr');SA('.er-pyq-subj-grid','gap','7px');
+ SA('.er-pyq-subj','padding','8px 10px');SA('.er-pyq-subj','min-height','54px');SA('.er-pyq-subj','text-align','left');SA('.er-pyq-subj','margin','0');
+ SA('.er-pyq-subj b','font-size','14.5px');SA('.er-pyq-subj b','line-height','1.25');
+ SA('.er-pyq-subj span','font-size','11px');SA('.er-pyq-subj span','line-height','1.3');
+}
+function list(){
+ SA('.test-row','display','block');
+ SA('.test-row','padding','8px 10px');SA('.test-row','margin','0 0 7px');
+ SA('.test-row-main','min-width','0');
+ SA('.test-row h3','font-size','14.5px');SA('.test-row h3','line-height','1.22');SA('.test-row h3','margin','0 0 2px');
+ SA('.er1605-tags','margin','0 0 2px');SA('.test-meta','font-size','12px');SA('.test-meta','line-height','1.3');SA('.test-meta','margin','0');SA('.test-meta','gap','6px');
+ SA('.test-lang','font-size','11px');SA('.test-lang','line-height','1.3');SA('.test-lang','margin','1px 0 0');SA('.test-lang','display','inline-block');SA('.test-lang','width','44%');SA('.test-lang','vertical-align','top');SA('.test-lang','white-space','nowrap');SA('.test-lang','overflow','hidden');SA('.test-lang','text-overflow','ellipsis');
+ SA('.test-sections','font-size','11px');SA('.test-sections','line-height','1.3');SA('.test-sections','margin','0');SA('.test-sections','display','inline-block');SA('.test-sections','width','54%');SA('.test-sections','vertical-align','top');
+ SA('.test-sections','white-space','nowrap');SA('.test-sections','overflow','hidden');SA('.test-sections','text-overflow','ellipsis');
+ SA('.test-row-actions-main','display','flex');SA('.test-row-actions-main','flex-direction','row');SA('.test-row-actions-main','gap','8px');SA('.test-row-actions-main','margin','5px 0 0');
+ SA('.test-row .start-now','flex','1');SA('.test-row .start-now','width','auto');SA('.test-row .start-now','height','44px');SA('.test-row .start-now','min-height','44px');SA('.test-row .start-now','font-size','14.5px');SA('.test-row .start-now','padding','4px 6px');
+ SA('.test-row .er-fav-btn','position','static');SA('.test-row .er-fav-btn','width','44px');SA('.test-row .er-fav-btn','margin','0');SA('.test-row .er-fav-btn','min-width','44px');SA('.test-row .er-fav-btn','flex','0 0 auto');SA('.test-row .er-fav-btn','height','44px');SA('.test-row .er-fav-btn','min-height','44px');
+ SA('.series-head','padding','8px 12px');SA('.series-head','margin','0 0 5px');
+ SA('.series-tabs','margin','0 0 5px');SA('.series-filter','margin','0 0 5px');
+ SA('.series-tabs button,.series-filter button','height','42px');SA('.series-tabs button,.series-filter button','min-height','42px');
+ SA('.year-divider','margin','4px 0 6px');
+}
+function instr(){
+ SA('.instr-title','font-size','17px');SA('.instr-title','line-height','1.28');SA('.instr-title','margin','0 0 2px');
+ SA('.instr-sub','font-size','12px');SA('.instr-sub','line-height','1.35');SA('.instr-sub','margin','0 0 2px');
+ SA('.instr-sec-line','font-size','12px');SA('.instr-sec-line','line-height','1.35');SA('.instr-sec-line','margin','0 0 4px');
+ SA('.instr-lang-row','min-height','42px');SA('.instr-lang-row','margin','0 0 4px');
+ SA('.instr-panel','padding','9px 12px');SA('.instr-panel','margin','0 0 7px');
+ SA('.instr-list','font-size','13px');SA('.instr-list','line-height','1.45');SA('.instr-list','margin','0');SA('.instr-list','padding-left','18px');
+ SA('.instr-list li','margin','0 0 3px');
+ SA('.mode-row','gap','7px');SA('.mode-row','margin','0');
+ SA('.mode-card','padding','7px 9px');SA('.mode-card','min-height','52px');
+ SA('.mode-card b','font-size','13.5px');SA('.mode-card b','line-height','1.25');
+ SA('.mode-card span','font-size','11px');SA('.mode-card span','line-height','1.3');
+ SA('.marking-grid','gap','6px');
+ SA('.declare-box','min-height','44px');SA('.ready-row','margin','5px 0 0');
+ SA('.ready-row button','min-height','48px');
+}
+function fix(){if(window.innerWidth>640)return;pyq();list();instr();}
+fix();if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,900);
+window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[220,750,1600].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
