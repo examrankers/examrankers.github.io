@@ -161,3 +161,18 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
 }
 
 /* er-ac0210b: bhasha pill (top-icon-btn) 44px pin se bahar, pill poora dikhe. */
+
+/* er-ac0230: chhota sawal = chhoti stem patti, vikalp turant neeche; q-head patla;
+   Instructions compact. Naap (390px): stem har sawal par pakka 168px tha, chhote
+   Maths sawal (q-text 99-123px) par 45-69px khaali jagah, vikalp 384px se shuru;
+   q-head 98px, sawal 216px se shuru. Instructions 1506px. */
+@media (max-width:640px){
+ .player-page .q-head-row{height:90px!important;min-height:90px!important;max-height:90px!important;box-sizing:border-box!important;padding:1px 0 3px!important;gap:3px!important}
+ .player-page .er-stem{height:auto!important;min-height:48px!important;max-height:min(168px,23dvh)!important;overflow-y:auto!important;flex:0 0 auto!important}
+ .player-page .sec-prog-row{min-height:45px!important;box-sizing:border-box!important}
+ .instr-title{font-size:18px!important;line-height:1.22!important;margin:0 0 2px!important}
+ .instr-panel{padding:7px 10px!important;margin:0 0 5px!important}
+ .instr-list{font-size:13.5px!important;line-height:1.36!important}
+ .instr-notes{padding:6px 9px!important}
+ .instr-lang-select{min-height:44px!important;height:44px!important}
+}
