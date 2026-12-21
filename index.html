@@ -2641,6 +2641,86 @@ document.addEventListener('click',function(){[260,900,2000].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
+
+<style>/* er-ac1735-css */
+@media (max-width:640px){
+ #er-kendra-back1735{display:flex;align-items:center;gap:8px;min-height:48px;margin:2px 0 10px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line,#d7dee8);background:var(--surface,#fff);color:inherit;font:700 15.5px inherit;cursor:pointer}
+ #er-kendra-search-card input{min-height:52px!important;font-size:16px!important}
+ html.er1735-kendra #er-my-study>.er-sec-head,html.er1735-kendra #er-my-study>.er-study-jumps,html.er1735-kendra #er-my-study>.er-study-group:not(#er-study-practice),html.er1735-kendra .er1735-pre{display:none!important}
+ html.er1735-nopills .tb-home>.er-cat-pills{display:none!important}
+}
+</style>
+<script>/* er-ac1735: mobile bada sudhaar — KENDRA KHOJO AB APNI ALAG SCREEN.
+ Pehle: home par 'केंद्र खोजो' dabane se My Study khulta tha, ~3 second skeleton, phir page
+ 1,398px neeche kudta tha; upar आज और लक्ष्य/अपना अभ्यास बनाओ ki pattiyan aur 3 card chipke
+ dikhte the, kendra beech mein fasa tha. Ab kendra dabate hi keval kendra screen khulti hai:
+ upar '← My Study' button, seedha kendra search box aur vishay ke samooh — koi kudna nahi,
+ koi bekaar patti nahi. My Study aam taur par kholne par sab pehle jaisa.
+ Saath mein: PYQ page ke neeche home ki category pattiyan (सभी/SSC/Railway) aur
+ 'सभी PYQ पेपर खोलो' chipke dikh rahe the — ab ve keval Home/Search par.
+ Test screen: Pause/Mark/Bookmark/Tools 40px the (tap chhota) — ab 44px, sawal ki jagah bani rahi.
+ Content/sawal/hal/search nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function hide(e){if(e){if(e.dataset.er1735===undefined)e.dataset.er1735=' ';S(e,'display','none');}}
+function show(e){if(e&&e.dataset.er1735!==undefined){e.style.removeProperty('display');delete e.dataset.er1735;}}
+var focusUntil=0;
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('button,a'):null;if(!b)return;
+ if(/केंद्र खोजो|Find a Study Centre|Find a study centre/.test(b.textContent)&&b.textContent.trim().length<90){
+   focusUntil=Date.now()+120000;try{sessionStorage.setItem('erKendraFocus1735',String(focusUntil));}catch(x){}
+ }
+ if(b.id==='er-kendra-back1735'){focusUntil=0;try{sessionStorage.removeItem('erKendraFocus1735');}catch(x){}setTimeout(fix,60);}
+ if(b.closest&&b.closest('.er-mnav')&&!/My Study/.test(b.textContent)){focusUntil=0;try{sessionStorage.removeItem('erKendraFocus1735');}catch(x){}}
+},true);
+try{focusUntil=+sessionStorage.getItem('erKendraFocus1735')||0;}catch(x){}
+function fix(){
+ if(window.innerWidth>640)return;
+ var h=location.hash||'';
+ var card=document.querySelector('#er-kendra-search-card');
+ var study=document.querySelector('#er-my-study');
+ var focused=card&&study&&Date.now()<focusUntil&&h.indexOf('my-study')>=0;
+ document.documentElement.classList.toggle('er1735-kendra',!!focused);
+ if(focused){
+   var practice=document.querySelector('#er-study-practice');
+   if(practice){
+     var pre=[];for(var i=0;i<practice.children.length;i++){if(practice.children[i]===card)break;pre.push(practice.children[i]);}
+     pre.forEach(function(e){e.classList.add('er1735-pre');hide(e);});
+   }
+   study.querySelectorAll(':scope > .er-sec-head, :scope > .er-study-jumps').forEach(hide);
+   study.querySelectorAll(':scope > .er-study-group').forEach(function(g){if(g.id!=='er-study-practice')hide(g);});
+   if(!document.querySelector('#er-kendra-back1735')){
+     var en=false;try{en=localStorage.getItem('erUiLang')==='en';}catch(x){}
+     var back=document.createElement('button');back.id='er-kendra-back1735';back.type='button';
+     back.textContent=en?'← My Study':'← My Study पर वापस';
+     card.parentElement.insertBefore(back,card);
+   }
+   if(!window.__er1735pin)window.__er1735pin=Date.now()+8000;var ct=card.getBoundingClientRect().top;if(Date.now()<window.__er1735pin&&(ct>280||ct<40)){window.scrollTo(0,Math.max(0,scrollY+ct-185));}
+ }else{
+   document.querySelectorAll('[data-er1735]').forEach(show);
+   var back2=document.querySelector('#er-kendra-back1735');if(back2)back2.remove();
+   window.__er1735pin=0;
+ }
+ /* PYQ / My Study / Practice par home ki pattiyan nahi */
+ var pyqPage=document.querySelector('.er-pyq-page');var noPills=/pyq|my-study|practice|previous-year/.test(h)||(pyqPage&&pyqPage.offsetParent!==null&&pyqPage.getBoundingClientRect().height>40);
+ document.documentElement.classList.toggle('er1735-nopills',!!noPills);
+ document.querySelectorAll('.tb-home > .er-cat-pills').forEach(function(e){
+   if(noPills)S(e,'display','none');else if(e.dataset.er1735===undefined)e.style.removeProperty('display');
+ });
+ document.querySelectorAll('.tb-home > button').forEach(function(e){
+   if(/PYQ/.test(e.textContent)&&e.textContent.trim().length<40){
+     if(noPills)S(e,'display','none');else e.style.removeProperty('display');
+   }
+ });
+ /* Test tools tap 44px */
+ document.querySelectorAll('.q-head-row button').forEach(function(e){S(e,'min-height','44px');S(e,'height','44px');});
+}
+fix();setInterval(fix,400);if(window.__erRegFix)window.__erRegFix(fix);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
