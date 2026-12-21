@@ -995,7 +995,7 @@ window.addEventListener("resize",fix);
 (function(){if(window.__erAa0520)return;window.__erAa0520=1;
 function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
 var kendraWarm=false;
-function warmKendra(){if(kendraWarm)return;kendraWarm=true;try{var l=document.createElement("link");l.rel="prefetch";l.as="script";l.href="assets/home-kendra.js";document.head.appendChild(l);}catch(e){}}
+function warmKendra(){/* er-ac2250: poori kendra file prefetch band — kendra chhote hisse mein aata hai, 1.24MB bekaar bojh hata */}
 document.addEventListener("pointerdown",function(e){var t=e.target;if(t&&t.closest&&/केंद्र खोजो/.test(t.closest("button,a")?.textContent||""))warmKendra();},true);
 function fix(){if(window.innerWidth>640)return;
  document.querySelectorAll(".er-stem").forEach(function(st){var cap=(window.__erStemCap||(window.innerWidth<=380?190:214));set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
@@ -1007,7 +1007,7 @@ function fix(){if(window.innerWidth>640)return;
  document.querySelectorAll(".hh-more").forEach(function(m){set(m,"display","block");set(m,"width","100%");set(m,"grid-column","1 / -1");set(m,"justify-self","stretch");});
  document.querySelectorAll(".er-cat-pill").forEach(function(c){set(c,"flex","0 0 auto");set(c,"width","auto");set(c,"min-width","52px");set(c,"padding","0 16px");});
  var kb=[...document.querySelectorAll("button")].find(function(b){return /केंद्र खोजो/.test(b.textContent)&&b.offsetParent;});
- if(kb&&kb.getBoundingClientRect().top<window.innerHeight*1.6&&window.requestIdleCallback)requestIdleCallback(warmKendra,{timeout:4000});
+ 
 }
 fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
@@ -3130,6 +3130,59 @@ function fix(){
  if(priv&&priv.parentElement){S(priv.parentElement,'padding','4px 10px 8px');S(priv,'display','inline-flex');S(priv,'align-items','center');S(priv,'min-height','44px');}
 }
 fix();setInterval(fix,60);if(window.__erRegFix)window.__erRegFix(fix);
+window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+<style>/* er-ac2250-early: kendra/instr/test-footer compact, pehle paint se */
+@media(max-width:640px){
+html body .player-footer button{min-height:48px!important;white-space:nowrap!important}
+html body .instr-title{font-size:20px!important;line-height:1.28!important}
+html body .mode-card{min-height:56px!important;padding:7px 9px!important}
+html body #er-kendra-search-card input{min-height:50px!important}
+}
+</style>
+<script>/* er-ac2250: mobile bada sudhaar — (1) SPEED: home khulte hi poori kendra file (1.24MB, ~322KB gz) idle mein pehle se utar rahi thi, jabki kendra ab chhote hisso (home-kendra-1..12, ~18-35KB gz) mein keval kholne par aata hai — poori file kabhi istemal hi nahi hoti thi. Prefetch band, home/test ke liye raasta saaf. (2) KENDRA screen compact: search box, vishay button aur samooh chip kas kar, zyada samooh ek screen par. (3) INSTRUCTIONS: title/sub/section-line, Mode card aur panel compact — page aur chhota, Begin sticky waisa hi. (4) TEST footer: Mark & Next / Clear / Save & Next teeno poore 48px tap, label kata nahi. Kuch hataya nahi. Content/sawal/hal/search-SEO nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* TEST footer bade tap */
+ SA('.player-footer button','min-height','48px');
+ SA('.player-footer button','font-size','14.5px');
+ SA('.player-footer button','padding','0 6px');
+ SA('.player-footer button','white-space','nowrap');
+ /* INSTRUCTIONS compact */
+ if(document.querySelector('.instr-page')){
+  SA('.instr-title','font-size','20px');SA('.instr-title','line-height','1.28');SA('.instr-title','margin','2px 0 4px');
+  SA('.instr-sub','font-size','13.5px');SA('.instr-sub','line-height','1.4');SA('.instr-sub','margin','0 0 4px');
+  SA('.instr-sec-line','font-size','13.5px');SA('.instr-sec-line','line-height','1.42');SA('.instr-sec-line','margin','0 0 6px');
+  SA('.instr-lang-row','margin','0 0 6px');
+  SA('.instr-panel','padding','8px 11px');SA('.instr-panel','margin','0 0 6px');
+  SA('.instr-panel h2,.instr-panel h3','font-size','16.5px');SA('.instr-panel h2,.instr-panel h3','margin','0 0 6px');
+  SA('.mode-row','gap','6px');
+  SA('.mode-card','min-height','56px');SA('.mode-card','padding','7px 9px');
+  SA('.mode-card b,.mode-card strong','font-size','14.5px');SA('.mode-card b,.mode-card strong','line-height','1.22');
+  SA('.mode-card span,.mode-card small,.mode-card p','font-size','12px');SA('.mode-card span,.mode-card small,.mode-card p','line-height','1.3');
+  SA('.instr-list','font-size','14.5px');SA('.instr-list','line-height','1.42');
+  SA('.instr-list li','margin','0 0 3px');
+ }
+ /* KENDRA screen compact */
+ var kc=document.querySelector('#er-kendra-search-card');
+ if(kc){
+  S(kc,'padding','12px');S(kc,'margin','0 0 10px');
+  SA('#er-kendra-search-card input','min-height','50px');
+  SA('#er-kendra-search-card input','font-size','16px');
+  kc.querySelectorAll('button').forEach(function(b){
+   var t=(b.textContent||'').trim();
+   if(/विषय के अनुसार/.test(t)){S(b,'min-height','48px');S(b,'padding','8px 14px');S(b,'font-size','15px');}
+   else if(/▾|▸/.test(t)&&t.length<40){S(b,'min-height','50px');S(b,'padding','7px 10px');S(b,'font-size','15px');}
+  });
+ }
+}
+fix();if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,600);
 window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener('resize',fix);
