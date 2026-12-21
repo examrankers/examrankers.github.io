@@ -169,3 +169,29 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .instr-notes{padding:6px 9px!important}
  .instr-lang-select{min-height:44px!important;height:44px!important}
 }
+
+/* er-ac0430: Instructions ek-haath compact. Naap (390px): declare sticky patti
+   167px unchi, Begin sirf 168px chauda (aadha), hint alag pankti; Mode panel
+   178px, Marking 154px, fold 40px (tap 44 se chhota), docH 1469-1635px. */
+@media (max-width:640px){
+ html body .instr-panel:has(.declare-box){align-items:stretch!important;gap:4px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
+ html body .declare-box{min-height:48px!important;padding:2px 8px!important;gap:10px!important;font-size:15px!important}
+ html body .er-ac0020-hint{font-size:12.5px!important;line-height:1.3!important;margin:0!important}
+ html body .instr-panel:has(.declare-box input:checked) .er-ac0020-hint{display:none!important}
+ html body .ready-row{width:100%!important;margin:2px 0 0!important;padding:0!important}
+ html body .ready-row .cyan-btn{width:100%!important;height:52px!important;min-height:52px!important;font-size:17px!important;white-space:nowrap!important;border-radius:14px!important;justify-content:center!important}
+ html body .mode-row{gap:6px!important}
+ html body .mode-card{min-height:56px!important;padding:6px 9px!important;border-radius:13px!important}
+ html body .mode-card b,.mode-card strong{font-size:14px!important;line-height:1.2!important}
+ html body .mode-card span,.mode-card small,.mode-card p{font-size:11px!important;line-height:1.22!important}
+ html body .marking-grid{gap:6px!important}
+ html body .marking-cell{min-height:44px!important;padding:3px 2px!important;font-size:12.5px!important;line-height:1.25!important}
+ html body .instr-list{font-size:13.5px!important;line-height:1.34!important}
+ html body .instr-list li{margin:0 0 1px!important}
+ html body .er1140-fold{min-height:44px!important}
+ html body .instr-sub,.instr-sec-line{font-size:12.5px!important;line-height:1.32!important}
+ html body .instr-lang-row{min-height:44px!important;margin:4px 0!important}
+ html body .instr-lang-select{height:44px!important;min-height:44px!important}
+ html body .er-off-panel{padding:7px 10px!important;margin:0 0 5px!important}
+ html body .er-off-btn,.er-os-btn{min-height:44px!important;height:44px!important}
+}
