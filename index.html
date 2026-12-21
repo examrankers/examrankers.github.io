@@ -2926,7 +2926,9 @@ function pyq(){
  SA('.er-pyq-subj span','font-size','11px');SA('.er-pyq-subj span','line-height','1.3');
 }
 function list(){
- SA('.test-row','display','block');
+ /* er-ac2210: fold wale test card band rahein, keval khule card block */
+ SA('.test-row:not(.er-row-fold)','display','block');
+ SA('.test-row.er-row-fold','display','none');
  SA('.test-row','padding','8px 10px');SA('.test-row','margin','0 0 7px');
  SA('.test-row-main','min-width','0');
  SA('.test-row h3','font-size','14.5px');SA('.test-row h3','line-height','1.22');SA('.test-row h3','margin','0 0 2px');
