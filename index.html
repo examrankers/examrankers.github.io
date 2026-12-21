@@ -989,7 +989,7 @@ var kendraWarm=false;
 function warmKendra(){if(kendraWarm)return;kendraWarm=true;try{var l=document.createElement("link");l.rel="prefetch";l.as="script";l.href="assets/home-kendra.js";document.head.appendChild(l);}catch(e){}}
 document.addEventListener("pointerdown",function(e){var t=e.target;if(t&&t.closest&&/केंद्र खोजो/.test(t.closest("button,a")?.textContent||""))warmKendra();},true);
 function fix(){if(window.innerWidth>640)return;
- document.querySelectorAll(".er-stem").forEach(function(st){var cap=window.innerWidth<=380?190:214;set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
+ document.querySelectorAll(".er-stem").forEach(function(st){var cap=(window.__erStemCap||(window.innerWidth<=380?190:214));set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();
   set(hint,"left","auto");set(hint,"right","18px");set(hint,"top",Math.round(r.bottom+3)+"px");set(hint,"bottom","auto");}
@@ -1092,7 +1092,7 @@ function fix(){if(window.innerWidth>640)return;
  var hs=document.querySelector(".header-search");
  if(hs){set(hs,"flex","1 1 100%");set(hs,"order","10");set(hs,"width","100%");}
  /* test + solutions: sawal-hissa cap, chip chhota bayein, vikalp compact */
- var cap=window.innerWidth<=380?190:214;
+ var cap=(window.__erStemCap||(window.innerWidth<=380?190:214));
  document.querySelectorAll(".er-stem").forEach(function(st){
   set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");
   set(st,"height",st.scrollHeight>cap?cap+"px":"auto");
@@ -1363,7 +1363,7 @@ function all(sel,fn){document.querySelectorAll(sel).forEach(fn);}
 function fix(){if(window.innerWidth>640)return;
  /* ---- TEST SCREEN: upar ka hissa compact, sawal bada aur uncha ---- */
  all(".player-page .er-stem",function(st){
-  var cap=window.innerWidth<=380?190:214; /* poori 5/6 pankti, aadhi kati nahi */
+  var cap=(window.__erStemCap||(window.innerWidth<=380?190:214)); /* poori 5/6 pankti, aadhi kati nahi */
   set(st,"font-size","17px");set(st,"line-height","1.5");
   set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");
   set(st,"height",st.scrollHeight>cap?cap+"px":"auto");
@@ -2733,7 +2733,7 @@ function fix(){
  SA('.q-tools .tool-btn','height','44px');SA('.q-tools .tool-btn','min-height','44px');SA('.q-tools .tool-btn','max-height','44px');
  SA('.tb-title-wrap span','white-space','normal');SA('.tb-title-wrap span','overflow','visible');SA('.tb-title-wrap span','text-overflow','clip');
  SA('.tb-topbar','height','auto');SA('.tb-topbar','min-height','44px');
- var cap=window.innerWidth<=380?'190px':'214px';
+ var cap=(window.__erStemCap?window.__erStemCap+'px':(window.innerWidth<=380?'190px':'214px'));
  document.querySelectorAll('.er-stem').forEach(function(st){S(st,'max-height',cap);});
  var hint=document.getElementById('er-stem-hint'),stem=document.querySelector('.er-stem');
  if(hint&&stem&&hint.style.display!=='none'){
@@ -2742,6 +2742,59 @@ function fix(){
  }
 }
 fix();setInterval(fix,200);if(window.__erRegFix)window.__erRegFix(fix);
+window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+<style>/* er-ac1835-early: instructions + test pehli paint se compact/sthir */
+@media(max-width:640px){
+html body .instr-page{padding-bottom:84px!important}
+html body .instr-panel{margin:6px 0!important}
+html body .mode-card{min-height:0!important;padding:8px 10px!important}
+html body .player-page{padding-bottom:84px!important}
+html body .opt-row{min-height:48px!important}
+}</style>
+<script>/* er-ac1835: mobile bada sudhaar — (1) TEST: chaaron option hamesha poore, neeche wale bar ke upar. Naap: kabhi option D ka neeche hissa bar ke peeche chhup raha tha (D bottom 695, bar top 679) kyunki sawal hissa bada tha aur lazy CSS aane par layout badal raha tha. Ab sawal hisse ki unchai screen ke hisaab se khud ghategi (andar scroll rahega) taaki chaaron option + Mark/Clear/Save ek saath poore dikhen. (2) INSTRUCTIONS: 1548px lamba tha (2 screen se zyada) — title/mode card/marking/fold compact, declaration+Begin sticky neeche hamesha dikhe. Kuch hata nahi, content/sawal/hal nahi chhua. */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function instr(){
+ if(!document.querySelector('.instr-page'))return;
+ SA('.instr-page','padding-bottom','84px');
+ SA('.instr-panel','margin','6px 0');SA('.instr-panel','padding','8px 11px');
+ SA('.instr-title','font-size','19px');SA('.instr-title','line-height','1.2');SA('.instr-title','margin','2px 0');
+ SA('.instr-sub,.instr-sec-line','margin','2px 0');SA('.instr-sub,.instr-sec-line','line-height','1.35');SA('.instr-sub,.instr-sec-line','font-size','13px');
+ SA('.instr-lang-row','margin','6px 0');SA('.instr-notes','margin','6px 0');SA('.instr-notes','padding','4px 8px');
+ SA('.mode-row','gap','8px');SA('.mode-card','min-height','0');SA('.mode-card','padding','8px 10px');
+ SA('.instr-panel h2,.instr-panel h3','font-size','16px');SA('.instr-panel h2,.instr-panel h3','margin','0 0 6px');
+ SA('.instr-list','margin','0');
+ SA('.marking-grid','gap','6px');SA('.marking-grid > *','padding','6px 4px');SA('.marking-grid > *','font-size','12.5px');
+ SA('.er1140-fold','min-height','40px');SA('.er1140-fold','margin','3px 0');
+}
+function test(){
+ var page=document.querySelector('.player-page');if(!page)return;
+ S(page,'padding-bottom','84px');
+ SA('.opt-row','min-height','48px');SA('.opt-row','padding','8px 10px');
+ var foot0=document.querySelector('.player-footer');
+ if(foot0){S(foot0,'position','fixed');S(foot0,'left','0');S(foot0,'right','0');S(foot0,'bottom','0');S(foot0,'z-index','60');}
+ var stem=document.querySelector('.er-stem'),opts=document.querySelectorAll('.opt-row'),
+     foot=document.querySelector('.player-footer');
+ if(!stem||!opts.length||!foot)return;
+ var sy=window.scrollY||0,footTop=foot.getBoundingClientRect().top;
+ if(footTop<200)return; /* footer abhi jagah par nahi */
+ var stemTop=stem.getBoundingClientRect().top+sy;
+ var optsH=0;opts.forEach(function(o){optsH+=o.getBoundingClientRect().height+6;});
+ var hint=document.getElementById('er-stem-hint');
+ var hintH=(hint&&hint.style.display!=='none')?30:6;
+ var cap=Math.floor(footTop-stemTop-optsH-hintH-26);
+ if(cap<120)cap=120; if(cap>214)cap=214; window.__erStemCap=cap;
+ var natural=stem.scrollHeight;
+ if(natural>cap){S(stem,'height',cap+'px');S(stem,'max-height',cap+'px');S(stem,'overflow-y','auto');}
+ else{S(stem,'height','auto');}
+}
+function fix(){if(window.innerWidth>640)return;instr();test();}
+fix();setInterval(fix,80);if(window.__erRegFix)window.__erRegFix(fix);
 window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener('resize',fix);
