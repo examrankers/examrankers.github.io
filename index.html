@@ -1724,6 +1724,79 @@ window.addEventListener('resize',fix);
 })();
 </script>
 
+<script>/* er-ac1400: mobile bada sudhaar — Home category card ke neeche khaali jagah khatm (card apni asal unchaai), hero/PYQ/kendra compact; Test list ke card chhote (ek screen par zyada test), chip kata hua scroll-ishara ke saath; Instructions note ki aadhi pankti jhaankna band, Mode card ek-pankti naam ke saath chhote. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* ---- HOME ---- */
+ SA('.er-hero','margin','4px 0 7px');
+ SA('.er-hero h1','font-size','20px');SA('.er-hero h1','line-height','1.26');SA('.er-hero h1','margin','4px 0 3px');
+ SA('.er-hero p','font-size','13px');SA('.er-hero p','line-height','1.42');SA('.er-hero p','margin','0 0 7px');
+ SA('.er-cat-grid','gap','8px');SA('.er-cat-grid','align-items','start');
+ SA('.er-cat-card','padding','9px 10px');SA('.er-cat-card','min-height','0');SA('.er-cat-card','height','auto');SA('.er-cat-card','align-self','start');
+ SA('.er-cat-card h3','font-size','14.5px');SA('.er-cat-card h3','line-height','1.18');
+ SA('.er-pyq-subj','padding','9px 11px');SA('.er-pyq-subj','min-height','56px');
+ SA('.er-pyq-subj-grid','gap','8px');
+ SA('.cat-block','padding','10px 12px');SA('.cat-block','margin-bottom','9px');
+ SA('.series-grid','gap','7px');
+ SA('.hh-more','height','40px');SA('.hh-more','min-height','40px');SA('.hh-more','margin-top','7px');
+ document.querySelectorAll('button').forEach(function(b){
+  if(/केंद्र खोजो/.test(b.textContent)&&b.textContent.length<90){
+   S(b,'padding','9px 14px');S(b,'min-height','56px');}});
+ /* ---- TEST LIST ---- */
+ SA('.crumb','padding','2px');SA('.crumb a','padding','5px 3px');
+ SA('.series-head','padding','9px 12px 10px');SA('.series-head','margin-bottom','7px');
+ SA('.series-head h1','margin','0 0 5px');
+ SA('.series-stats','grid-template-columns','1fr auto');SA('.series-stats','gap','6px');
+ SA('.series-stats .free-pill','width','auto');SA('.series-stats .free-pill','padding','3px 11px');SA('.series-stats .free-pill','justify-self','end');
+ SA('.sections-info-btn','grid-column','1 / -1');SA('.sections-info-btn','height','36px');
+ SA('.sections-info-btn','min-height','36px');SA('.sections-info-btn','font-size','13.5px');
+ ['.series-tabs','.series-filter'].forEach(function(sel){
+  SA(sel,'gap','7px');SA(sel,'padding','2px 26px 5px 2px');SA(sel,'overflow-x','auto');
+  SA(sel,'scrollbar-width','none');
+  SA(sel,'-webkit-mask-image','linear-gradient(90deg,#000 88%,transparent 100%)');
+  SA(sel,'mask-image','linear-gradient(90deg,#000 88%,transparent 100%)');
+  document.querySelectorAll(sel+' > *').forEach(function(c){
+   S(c,'flex','0 0 auto');S(c,'white-space','nowrap');S(c,'height','38px');
+   S(c,'min-height','38px');S(c,'padding','0 13px');S(c,'font-size','13.5px');});
+ });
+ SA('.test-row','padding','9px 12px');SA('.test-row','margin-bottom','7px');
+ SA('.test-row h3','margin','0 0 2px');
+ SA('.test-row .tag-type','font-size','9px');SA('.test-row .tag-type','padding','1px 5px');
+ SA('.test-meta','font-size','12px');SA('.test-meta','letter-spacing','-0.2px');
+ SA('.test-row-actions-main','margin-top','4px');
+ SA('.test-row .er-fav-btn','height','44px');SA('.test-row .er-fav-btn','width','44px');SA('.test-row .er-fav-btn','min-height','44px');
+ SA('.test-row .start-now','height','44px');SA('.test-row .start-now','min-height','44px');SA('.test-row .start-now','font-size','15px');
+ /* ---- INSTRUCTIONS ---- */
+ SA('.instr-title','margin','2px 0 3px');
+ SA('.instr-sec-line','margin','1px 0 5px');
+ SA('.instr-lang-row','margin','3px 0 6px');
+ document.querySelectorAll('.lang-note').forEach(function(n){
+  var open=n.classList.contains('er1315-open')||n.dataset.erOpen==='1';
+  S(n,'font-size','13px');S(n,'line-height','19px');S(n,'overflow','hidden');
+  S(n,'margin','6px 0');S(n,'box-sizing','border-box');
+  if(open){S(n,'max-height','none');S(n,'height','auto');S(n,'padding','8px 11px 28px');}
+  else{S(n,'max-height','46px');S(n,'height','46px');S(n,'padding','7px 70px 0 11px');}
+ });
+ SA('.mode-row','gap','7px');
+ SA('.mode-card','padding','7px 9px');SA('.mode-card','min-height','0');
+ SA('.mode-card b','font-size','12.5px');SA('.mode-card b','white-space','nowrap');
+ SA('.mode-card span','font-size','11px');SA('.mode-card span','line-height','1.35');
+ SA('.marking-grid','gap','7px');
+ SA('.ready-row .cyan-btn','height','46px');SA('.ready-row .cyan-btn','min-height','46px');
+ /* ---- TEST SCREEN ---- */
+ SA('.opt-row','margin-bottom','8px');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
