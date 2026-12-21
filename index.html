@@ -173,6 +173,29 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  html body .mode-card{min-height:54px!important;padding:7px 10px!important}
 }
 </style>
+<style>/* er-ac1515-css: mobile — lambe sawal ko khaali jagah milti hai (stem ke neeche ~58px khaali tha, sawal 153px mein kata tha), 'neeche aur hai' goli vikalp par nahi, Instructions chhota-saaf */
+@media (max-width:640px){
+ html body .instr-title{font-size:18px!important;line-height:1.25!important;margin:2px 0 4px!important}
+ html body .instr-sub{font-size:12.5px!important;line-height:1.35!important;margin:0 0 3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body .instr-sec-line{font-size:12.5px!important;line-height:1.4!important;margin:0 0 6px!important}
+ html body .instr-lang-row{margin:4px 0 8px!important;gap:8px!important}
+ html body .instr-lang-select{min-height:44px!important;font-size:15px!important}
+ html body .instr-notes{padding:8px 10px!important;margin:0 0 8px!important;border-radius:12px!important}
+ html body .instr-notes .lang-note,html body .instr-notes p{font-size:12.5px!important;line-height:1.45!important;margin:0!important}
+ html body .instr-panel{padding:10px 12px!important;margin:0 0 8px!important;border-radius:16px!important}
+ html body .instr-panel h2,html body .instr-panel h3{font-size:16px!important;margin:0 0 7px!important;line-height:1.3!important}
+ html body .mode-row{gap:7px!important}
+ html body .mode-card{min-height:58px!important;padding:7px 9px!important;border-radius:13px!important}
+ html body .instr-list{font-size:13.5px!important;line-height:1.45!important;margin:0!important;padding-left:20px!important}
+ html body .instr-list li{margin:0 0 4px!important}
+ html body .marking-grid{gap:6px!important}
+ html body .declare-box{min-height:50px!important;padding:8px 10px!important;gap:10px!important;font-size:15px!important}
+ html body .declare-box input[type=checkbox]{width:26px!important;height:26px!important;flex:0 0 26px!important;accent-color:#4f46e5!important}
+ html body .ready-row{padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
+ html body .ready-row .cyan-btn,html body .ready-row button{min-height:52px!important;font-size:16.5px!important;border-radius:14px!important;width:100%!important}
+ html body .er-stem{scrollbar-width:thin!important}
+}
+</style>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
@@ -2049,6 +2072,70 @@ if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
 window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
 document.addEventListener('input',function(){[300,1000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+<script>/* er-ac1515: mobile bada sudhaar — (1) TEST lambe sawal: stem 153px par kata tha jabki vikalpon ke neeche ~58px khaali jagah thi; ab stem uplabdh jagah ke hisaab se badhta hai, chaaron vikalp ek screen par rehte hain, 'neeche aur hai' goli vikalp A ke shabdon par nahi chipakti, stem ke neeche kinare par rehti hai. (2) INSTRUCTIONS: title/sub/section/language/note/Mode/list/marking compact, checkbox bada, Begin button bada-saaf. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* ---- TEST: lambe sawal ko khaali jagah do, goli vikalp par nahi ---- */
+ var stem=document.querySelector('.er-stem'),opts=document.querySelector('.opt-rows'),foot=document.querySelector('.player-footer');
+ if(stem&&opts&&foot){
+  var sr=stem.getBoundingClientRect(),fr=foot.getBoundingClientRect();
+  var optH=opts.getBoundingClientRect().height;
+  var avail=Math.floor(fr.top-sr.top-optH-14);
+  var cap=Math.max(140,Math.min(avail,Math.floor(window.innerHeight*0.42)));
+  S(stem,'max-height',cap+'px');
+  S(stem,'height',(stem.scrollHeight>cap?cap:Math.min(stem.scrollHeight,cap))+'px');
+  S(stem,'overflow-y','auto');S(stem,'padding-bottom','26px');S(stem,'scroll-padding-bottom','26px');
+  S(stem,'flex','0 0 auto');
+  var scrollable=stem.scrollHeight>stem.clientHeight+4;
+  var atEnd=stem.scrollTop+stem.clientHeight>=stem.scrollHeight-6;
+  document.querySelectorAll('.q-area > div').forEach(function(e){
+   if(e.children.length===0&&/नीचे और है|More below/.test(e.textContent)){
+    if(scrollable&&!atEnd){
+     var r2=stem.getBoundingClientRect();
+     S(e,'position','fixed');S(e,'left','auto');S(e,'right','14px');
+     S(e,'top',(Math.round(r2.bottom)-26)+'px');S(e,'bottom','auto');
+     S(e,'z-index','60');S(e,'pointer-events','none');S(e,'opacity','0.96');
+     S(e,'font-size','11.5px');S(e,'padding','3px 9px');S(e,'border-radius','999px');
+     S(e,'box-shadow','0 3px 10px rgba(0,0,0,.35)');
+    }else{S(e,'opacity','0');S(e,'pointer-events','none');}
+   }
+  });
+ }
+ SA('.tool-btn','height','44px');SA('.tool-btn','min-height','44px');SA('.tool-btn','max-height','44px');
+ /* ---- INSTRUCTIONS compact + saaf ---- */
+ SA('.instr-title','font-size','18px');SA('.instr-title','line-height','1.25');SA('.instr-title','margin','2px 0 4px');
+ SA('.instr-sub','font-size','12.5px');SA('.instr-sub','line-height','1.35');SA('.instr-sub','margin','0 0 3px');
+ SA('.instr-sub','white-space','nowrap');SA('.instr-sub','overflow','hidden');SA('.instr-sub','text-overflow','ellipsis');
+ SA('.instr-sec-line','font-size','12.5px');SA('.instr-sec-line','line-height','1.4');SA('.instr-sec-line','margin','0 0 6px');
+ SA('.instr-lang-select','min-height','44px');SA('.instr-lang-select','font-size','15px');
+ SA('.instr-notes','padding','8px 10px');SA('.instr-notes','margin','0 0 8px');
+ SA('.instr-notes .lang-note','font-size','12.5px');SA('.instr-notes .lang-note','line-height','1.45');SA('.instr-notes .lang-note','margin','0');
+ SA('.instr-panel','padding','10px 12px');SA('.instr-panel','margin','0 0 8px');SA('.instr-panel','border-radius','16px');
+ SA('.instr-panel h2','font-size','16px');SA('.instr-panel h2','margin','0 0 7px');
+ SA('.instr-panel h3','font-size','16px');SA('.instr-panel h3','margin','0 0 7px');
+ SA('.mode-row','gap','7px');SA('.mode-card','min-height','58px');SA('.mode-card','padding','7px 9px');
+ SA('.instr-list','font-size','13.5px');SA('.instr-list','line-height','1.45');SA('.instr-list','margin','0');
+ SA('.instr-list li','margin','0 0 4px');
+ SA('.marking-grid','gap','6px');
+ SA('.declare-box','min-height','50px');SA('.declare-box','padding','8px 10px');SA('.declare-box','font-size','15px');
+ document.querySelectorAll('.declare-box input[type=checkbox]').forEach(function(c){
+  S(c,'width','26px');S(c,'height','26px');S(c,'flex','0 0 26px');S(c,'accent-color','#4f46e5');});
+ document.querySelectorAll('.ready-row button').forEach(function(btn){
+  S(btn,'min-height','52px');S(btn,'font-size','16.5px');S(btn,'border-radius','14px');S(btn,'width','100%');
+  if(btn.disabled){S(btn,'opacity','0.62');}else{S(btn,'opacity','1');}
+ });
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+document.addEventListener('scroll',function(){fix();},true);
 window.addEventListener('resize',fix);
 })();
 </script>
