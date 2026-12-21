@@ -2513,7 +2513,7 @@ function fix(){
      S(list,'display',open?'none':'block');
     });
    }
-   var __q2045=((document.getElementById('header-search')||{}).value||'').trim();if(!__q2045&&btn.dataset.open!=='1')S(list,'display','none');/* er-ac2045: khoj mein PYQ fold soochi band nahi karega */
+   var __q2045=((document.getElementById('header-search')||{}).value||'').trim();var __exam2110=/^#exams-/.test(location.hash||'')||location.hash==='#test-series';if(__exam2110&&!__q2045){btn.dataset.er2110hide='1';S(btn,'display','none');S(list,'display','block');}else if(!__q2045){if(btn.dataset.er2110hide==='1'){btn.style.removeProperty('display');delete btn.dataset.er2110hide;}if(btn.dataset.open!=='1')S(list,'display','none');if(head.hidden){if(/सभी PYQ पेपर खोलो/.test(btn.textContent))btn.textContent='सभी टेस्ट सीरीज़ खोलो ▾';if(/सभी PYQ पेपर बंद करो/.test(btn.textContent))btn.textContent='सभी टेस्ट सीरीज़ बंद करो ▴';}}/* er-ac2110: pariksha/Test page par series soochi seedha khuli, khaali page nahi; ghar par button ka sahi naam; er-ac2045 khoj niyam barkarar */
   }
  }
  /* Instructions declaration ek pankti */
@@ -3030,6 +3030,22 @@ document.addEventListener('input',function(){[120,500,1200].forEach(function(t){
 window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener('click',function(){[220,750,1600].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener('resize',fix);
+})();
+</script>
+<script>/* er-ac2110: pariksha/Test page par series soochi hamesha khuli aur galat-naam wala fold button chhupa — page dobara banne par bhi; ghar par button ka sahi naam. Kuch hataya nahi. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function fix(){
+ if(window.innerWidth>640)return;
+ var btn=document.getElementById('er1645-pyq-btn'),ss=document.getElementById('series-sections');
+ if(!btn||!ss)return;
+ var q=((document.getElementById('header-search')||{}).value||'').trim();
+ var exam=/^#exams-/.test(location.hash||'')||location.hash==='#test-series';
+ if(exam&&!q){btn.dataset.er2110hide='1';S(btn,'display','none');S(ss,'display','block');}
+}
+fix();setInterval(fix,600);
+window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[200,700,1500].forEach(function(t){setTimeout(fix,t);});},true);
 })();
 </script>
 </body>

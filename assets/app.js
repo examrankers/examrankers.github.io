@@ -128,6 +128,7 @@ var tbSrcLoading={};function ensureTestData(e,t){var r=findCat(e);if(r)if(entryL
     if(sig===foldSig&&cards.length<=shownCount)return;
     unfold();
     cards=[].filter.call(document.querySelectorAll('.cat-card'),function(c){return c.getBoundingClientRect().height>0;});
+    if(sc&&cards.length&&(cards.length!==shownCount||!document.querySelector('.er-m2310-more'))){var __n2110=sc.textContent.replace(/[\d,]+(?=\s*(?:टेस्ट|tests))/i,String(cards.length));if(__n2110!==sc.textContent)sc.textContent=__n2110;}/* er-ac2110: ginati utni hi jitne card asal mein khulenge */
     foldSig=q+'|'+cards.length+'|'+shownCount;
     if(cards.length<=shownCount)return;
     cards.slice(shownCount).forEach(function(c){c.dataset.erM2310Fold='1';c.style.setProperty('display','none','important');});
