@@ -2852,6 +2852,53 @@ document.addEventListener('click',function(){[150,600,1400].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
+<style>/* er-ac1920-early */@media(max-width:640px){html body .test-row{padding:9px 12px!important;margin:0 0 8px!important}html body .er-cat-card{padding:10px!important}html body .lang-note{box-sizing:border-box!important}}</style>
+<script>/* er-ac1920: mobile bada sudhaar — naap (390px): home cat-card 144-161px aur desc ka teesra line divider ke neeche kat raha tha (Railway/Subject-wise), test list card 160px (ek screen par sirf ~1.3 test, 36 test = 2112px), Instructions note max-height se beech line mein kata (scroll 88, dikh 46) aur kholo goli akshar par chadhi. Ab: cat-card desc saaf 2 line ellipsis, title/count compact; test-row compact (title/meta/badge/start saaf bade tap 44px) taaki 2 test ek screen par; note saaf 2 line, kholo goli ke liye jagah, khulne par poora. Kuch hataya nahi. Content/sawal/hal nahi chhua. */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function home(){
+ SA('.er-hero','margin','2px 0 6px');SA('.er-hero-main','padding','9px 12px');SA('.er-hero-main','gap','2px');
+ SA('.er-hero h1','font-size','19px');SA('.er-hero h1','margin','3px 0 2px');SA('.er-hero h1','line-height','1.22');
+ SA('.er-hero-main p','font-size','12.5px');SA('.er-hero-main p','line-height','1.38');SA('.er-hero-main p','margin','0 0 5px');
+ SA('.er-cat-card','padding','8px 10px');SA('.er-cat-card','min-height','0');
+ SA('.er-cat-top','margin','0 0 1px');SA('.er-cat-ic','width','22px');SA('.er-cat-ic','height','22px');
+ SA('.er-cat-card h3','font-size','14.5px');SA('.er-cat-card h3','line-height','1.2');SA('.er-cat-card h3','margin','1px 0 2px');
+ SA('.er-cat-exams','font-size','11px');SA('.er-cat-exams','line-height','1.3');SA('.er-cat-exams','display','-webkit-box');
+ SA('.er-cat-exams','-webkit-line-clamp','2');SA('.er-cat-exams','-webkit-box-orient','vertical');
+ SA('.er-cat-exams','overflow','hidden');SA('.er-cat-exams','max-height','29px');SA('.er-cat-exams','margin','0');
+ SA('.er-cat-counts','margin','4px 0 0');SA('.er-cat-counts','padding','4px 0 0');SA('.er-cat-counts','gap','1px');
+}
+function list(){
+ SA('.test-row','padding','8px 12px');SA('.test-row','margin','0 0 7px');
+ SA('.test-row h3','font-size','15.5px');SA('.test-row h3','line-height','1.22');SA('.test-row h3','margin','0 0 2px');
+ SA('.er1605-tags','margin','1px 0 0');SA('.er1605-tags','gap','5px');
+ SA('.test-row .tag-free,.test-row .tag-type','font-size','9px');SA('.test-row .tag-free,.test-row .tag-type','padding','2px 6px');SA('.test-row .tag-free,.test-row .tag-type','line-height','1.25');
+ SA('.test-meta','font-size','12.5px');SA('.test-meta','line-height','1.3');SA('.test-meta','margin','2px 0 0');SA('.test-meta','gap','8px');
+ SA('.test-lang','font-size','11px');SA('.test-lang','line-height','1.3');SA('.test-lang','margin','0');SA('.test-lang','padding','0');
+ SA('.test-row-actions-main','margin','5px 0 0');SA('.test-row-actions-main','gap','8px');
+ SA('.test-row .start-now','height','44px');SA('.test-row .start-now','min-height','44px');SA('.test-row .start-now','font-size','15px');
+ SA('.test-row .er-fav-btn','width','44px');SA('.test-row .er-fav-btn','height','44px');SA('.test-row .er-fav-btn','min-height','44px');
+ SA('.series-head','padding','9px 14px');SA('.series-head','margin','0 0 6px');
+ SA('.series-tabs button,.series-filter button','height','40px');SA('.series-tabs button,.series-filter button','min-height','40px');
+}
+function instr(){
+ document.querySelectorAll('.lang-note').forEach(function(n){
+  var open=n.classList.contains('er1315-open')||n.dataset.erOpen==='1';
+  S(n,'box-sizing','border-box');S(n,'font-size','12.5px');S(n,'line-height','1.4');S(n,'margin','2px 0');
+  if(open){S(n,'max-height','none');S(n,'overflow','visible');S(n,'padding','6px 10px 26px');S(n,'display','block');}
+  else{S(n,'display','-webkit-box');S(n,'-webkit-line-clamp','2');S(n,'-webkit-box-orient','vertical');S(n,'overflow','hidden');S(n,'max-height','47px');S(n,'padding','6px 66px 6px 10px');}
+ });
+ SA('.instr-notes','padding','3px 8px');SA('.instr-notes','margin','4px 0');
+ SA('.instr-page','padding-bottom','16px');
+}
+function fix(){if(window.innerWidth>640)return;home();list();instr();}
+fix();if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,900);
+window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[220,750,1600].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
