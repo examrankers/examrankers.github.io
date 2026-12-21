@@ -1497,6 +1497,81 @@ window.addEventListener('resize',fix);
 })();
 </script>
 
+<script>/* er-ac1250: mobile bada sudhaar — Test list asal mein chhoti: band (fold) test card khaali 82px jagah nahi lenge, card ke button ek pankti mein (Start bada + Offline + pasand), naam poora 2 pankti, Chapter/Sectional/PYQ tab upar chipke rahenge. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+var st=document.createElement('style');st.id='er-ac1250-style';
+st.textContent='@media(max-width:640px){.er1250-hide{display:none!important}.series-tabs{scrollbar-width:none}.series-tabs::-webkit-scrollbar{display:none}}';
+(document.head||document.documentElement).appendChild(st);
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* Band test card bilkul chhupe — khaali jagah nahi */
+ document.querySelectorAll('.test-row').forEach(function(row){
+  if(row.classList.contains('er-row-fold')){
+   if(row.style.getPropertyValue('display')!=='none'){S(row,'display','none');row.dataset.er1250='1';}
+  }else if(row.dataset.er1250){
+   row.style.removeProperty('display');delete row.dataset.er1250;
+  }
+ });
+ /* Saal wali patti tabhi dikhe jab uske neeche koi khula card ho */
+ document.querySelectorAll('.year-divider').forEach(function(div){
+  var n=div.nextElementSibling,any=false;
+  while(n&&!n.classList.contains('year-divider')){
+   if(n.classList.contains('test-row')&&!n.classList.contains('er-row-fold')){any=true;break;}
+   n=n.nextElementSibling;
+  }
+  div.classList.toggle('er1250-hide',!any);
+ });
+ /* Card compact: naam poora, button ek pankti mein */
+ SA('.test-row','flex-direction','column');SA('.test-row','align-items','stretch');
+ SA('.test-row','gap','8px');SA('.test-row','padding','10px 12px');
+ SA('.test-row','content-visibility','visible');
+ SA('.test-row-main','width','100%');SA('.test-row-main','min-width','0');
+ document.querySelectorAll('.test-row-main h3').forEach(function(h){
+  S(h,'font-size','15.5px');S(h,'line-height','1.3');S(h,'margin','0 0 3px');
+  S(h,'white-space','normal');S(h,'overflow','visible');S(h,'text-overflow','clip');
+  S(h,'display','block');S(h,'max-height','none');S(h,'-webkit-line-clamp','unset');
+ });
+ SA('.test-meta','margin','0');SA('.test-meta','font-size','12.5px');SA('.test-meta','line-height','1.35');
+ SA('.test-lang','font-size','12.5px');
+ SA('.test-row .test-sections','display','none');
+ SA('.test-row-actions-main','display','flex');SA('.test-row-actions-main','flex-direction','row');
+ SA('.test-row-actions-main','align-items','center');SA('.test-row-actions-main','gap','8px');
+ SA('.test-row-actions-main','width','100%');SA('.test-row-actions-main','height','auto');
+ SA('.test-row-actions-main','min-height','0');SA('.test-row-actions-main','padding','0');
+ SA('.test-row-actions-main','margin','0');
+ SA('.test-row .start-now','flex','1 1 auto');SA('.test-row .start-now','height','48px');
+ SA('.test-row .start-now','min-height','48px');SA('.test-row .start-now','font-size','16px');
+ SA('.test-row .start-now','width','auto');
+ SA('.test-row .er-off-dl','height','48px');SA('.test-row .er-off-dl','min-height','48px');
+ SA('.test-row .er-off-dl','padding','0 12px');SA('.test-row .er-off-dl','font-size','13.5px');
+ SA('.test-row .er-off-dl','flex','0 0 auto');SA('.test-row .er-off-dl','width','auto');
+ SA('.test-row .er-fav-btn','width','48px');SA('.test-row .er-fav-btn','height','48px');
+ SA('.test-row .er-fav-btn','min-width','48px');SA('.test-row .er-fav-btn','flex','0 0 auto');
+ /* Aur dikhao button bada saaf */
+ SA('.er-more-tests','width','100%');SA('.er-more-tests','height','52px');
+ SA('.er-more-tests','min-height','52px');SA('.er-more-tests','font-size','16px');
+ SA('.er-more-tests','margin','10px 0');
+ /* Tab patti upar chipki rahe — lambi list mein upar jaana na pade */
+ var tabs=document.querySelector('.series-tabs');
+ if(tabs){
+  var tb=document.querySelector('.topbar');
+  var top=tb?Math.round(tb.getBoundingClientRect().height):99;
+  S(tabs,'position','sticky');S(tabs,'top',top+'px');S(tabs,'z-index','40');
+  S(tabs,'background','#e9edfb');S(tabs,'padding','6px 2px');
+  S(tabs,'box-shadow','0 6px 14px rgba(30,27,75,.10)');S(tabs,'border-radius','0 0 14px 14px');
+  S(tabs,'margin','0 0 4px');
+ }
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
