@@ -111,6 +111,16 @@ function start(){try{new MutationObserver(function(ms){
 if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 })();
 </script>
+<style>/* er-ac1415-css: test screen pehli paint se sthir — rating taare JS sudhaar se pehle jhalakte the aur naam 'SSC...' kata dikhta tha; ab CSS se hi band, koi hilna/glitch nahi */
+@media (max-width:640px){
+ body.player .tb-topbar{gap:8px!important;padding:6px 10px!important}
+ body.player .tb-topbar .rate-wrap{display:none!important}
+ body.player .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
+ body.player .tb-title-wrap b{display:none!important}
+ body.player .tb-title-wrap span{display:block!important;font-size:14.5px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.player .tb-top-right{flex:0 0 auto!important;width:auto!important}
+}
+</style>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
@@ -1797,6 +1807,62 @@ window.addEventListener('resize',fix);
 })();
 </script>
 
+<script>/* er-ac1415: mobile bada sudhaar — Instructions Question Paper panel band-khulne wala (164px -> 47px, tap par khulta hai), Instructions/Marking panel compact, Home category block compact; test topbar ki jhalak head CSS (er-ac1415-css) se band. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* ---- INSTRUCTIONS: Question Paper panel fold ---- */
+ document.querySelectorAll('.instr-panel').forEach(function(p){
+  var head=p.querySelector(':scope > h2,:scope > h3');
+  if(!head)return;
+  var ht=head.textContent.trim();
+  if(/^Question Paper/.test(ht)){
+   var open=p.dataset.er1415open==='1';
+   S(p,'position','relative');S(p,'padding',open?'12px 14px':'13px 14px');
+   S(p,'max-height','none');S(p,'height','auto');S(p,'overflow','hidden');
+   S(head,'margin','0');S(head,'padding-right','76px');S(head,'font-size','16.5px');
+   S(head,'line-height','1.2');S(head,'white-space','nowrap');S(head,'overflow','hidden');S(head,'text-overflow','ellipsis');
+   Array.prototype.forEach.call(p.children,function(ch){
+    if(ch===head||ch.classList.contains('er1415-tgl'))return;
+    if(open){if(ch.style.getPropertyValue('display')==='none')ch.style.removeProperty('display');}
+    else S(ch,'display','none');
+   });
+   var tgl=p.querySelector('.er1415-tgl');
+   if(!tgl){tgl=document.createElement('span');tgl.className='er1415-tgl';p.appendChild(tgl);}
+   tgl.textContent=open?'बंद करो ▴':'खोलो ▾';
+   S(tgl,'position','absolute');S(tgl,'right','14px');S(tgl,'top','13px');
+   S(tgl,'font-size','14px');S(tgl,'font-weight','700');S(tgl,'color','#5b3df0');
+   if(!p.__er1415){p.__er1415=1;head.style.cursor='pointer';
+    head.addEventListener('click',function(){p.dataset.er1415open=p.dataset.er1415open==='1'?'0':'1';fix();});
+    tgl.addEventListener('click',function(){p.dataset.er1415open=p.dataset.er1415open==='1'?'0':'1';fix();});}
+  }
+  if(/^Instructions$/.test(ht)){
+   S(p,'padding','10px 12px');
+   p.querySelectorAll('li,p').forEach(function(e){S(e,'font-size','13.5px');S(e,'line-height','1.45');S(e,'margin','3px 0');});
+   p.querySelectorAll('ul,ol').forEach(function(e){S(e,'margin','4px 0');S(e,'padding-left','18px');});
+  }
+  if(/^Marking Scheme/.test(ht)){
+   S(p,'padding','10px 12px');
+   p.querySelectorAll('.mark-tile,.report-tile').forEach(function(e){S(e,'padding','7px 8px');});
+  }
+ });
+ SA('.marking-grid','gap','6px');
+ /* ---- HOME: category block compact ---- */
+ SA('.cat-block','padding','8px 11px');SA('.cat-block','margin-bottom','7px');
+ SA('.cat-band','margin','0 0 4px');
+ SA('.cat-block .series-card','padding','7px 9px');SA('.cat-block .series-card','min-height','0');
+ SA('.cat-block .series-card h3','font-size','13.5px');SA('.cat-block .series-card h3','line-height','1.18');
+ SA('.cat-block .series-grid','gap','6px');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
