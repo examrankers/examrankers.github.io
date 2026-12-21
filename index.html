@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi">
-  <head><!-- er-m1225: home halka, dohraayi CSS hati --><style id="er-m1145-skel">body{background:#eef1f8;margin:0}.er-skel{position:fixed;inset:0;z-index:9980;background:#eef1f8;padding:14px;pointer-events:none;overflow:hidden}.er-skel .sk-bar{height:52px;border-radius:14px;background:#fff;margin-bottom:12px}.er-skel .sk-hero{height:132px;border-radius:18px;background:linear-gradient(120deg,#1e2a6b,#3b2a8f);margin-bottom:12px}.er-skel .sk-card{height:86px;border-radius:16px;background:#fff;margin-bottom:10px}.er-skel .sk-shim{position:relative;overflow:hidden}.er-skel .sk-shim:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:erSkelShim 1.15s infinite}@keyframes erSkelShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.er-skel .sk-shim:after{animation:none}}</style>
+  <head><!-- er-m1225: home halka, dohraayi CSS hati --><style id="er-m1145-skel">body{background:#eef1f8;margin:0}.er-skel{position:fixed;inset:0;z-index:9980;background:#eef1f8;padding:14px;pointer-events:none;overflow:hidden}.er-skel .sk-bar{height:52px;border-radius:14px;background:#fff;margin-bottom:12px}.er-skel .sk-hero{height:132px;border-radius:18px;background:linear-gradient(120deg,#1e2a6b,#3b2a8f);margin-bottom:12px}.er-skel .sk-card{height:86px;border-radius:16px;background:#fff;margin-bottom:10px}.er-skel .sk-shim{position:relative;overflow:hidden}.er-skel .sk-shim:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:erSkelShim 1.15s infinite}@keyframes erSkelShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.er-skel .sk-shim:after{animation:none}}</style><style>/* er-ac1805-early: test screen pehli paint se sthir */@media(max-width:640px){html body .player-page .q-tools .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}html body .player-page .tb-title-wrap span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}html body .player-page .er-stem{max-height:214px!important}}@media(max-width:380px){html body .player-page .er-stem{max-height:190px!important}}</style>
     <meta charset="utf-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
@@ -117,7 +117,7 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  body.player .tb-topbar .rate-wrap{display:none!important}
  body.player .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
  body.player .tb-title-wrap b{display:none!important}
- body.player .tb-title-wrap span{display:block!important;font-size:14.5px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.player .tb-title-wrap span{display:block!important;font-size:14.5px!important;font-weight:700!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
  body.player .tb-top-right{flex:0 0 auto!important;width:auto!important}
 }
 </style>
@@ -970,7 +970,7 @@ function fix(){if(window.innerWidth>640)return;
    b.querySelectorAll("span,small,b").forEach(function(s){if(/^\(?\d+\)?$/.test((s.textContent||"").trim())){set(s,"display","inline-block");set(s,"margin","2px 0 0 4px");set(s,"position","static");set(s,"transform","none");}});}});
  document.querySelectorAll(".instr-declare").forEach(function(d){set(d,"min-height","52px");});
  document.querySelectorAll(".er-cat-counts").forEach(function(c){set(c,"white-space","nowrap");set(c,"font-size",window.innerWidth<=380?"11px":"12px");});
- document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","179px");});
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","214px");});
  document.querySelectorAll(".er-cat-name").forEach(function(n){set(n,"white-space","nowrap");set(n,"overflow","hidden");set(n,"text-overflow","ellipsis");set(n,"font-size","15px");});
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:r.bottom;
@@ -989,7 +989,7 @@ var kendraWarm=false;
 function warmKendra(){if(kendraWarm)return;kendraWarm=true;try{var l=document.createElement("link");l.rel="prefetch";l.as="script";l.href="assets/home-kendra.js";document.head.appendChild(l);}catch(e){}}
 document.addEventListener("pointerdown",function(e){var t=e.target;if(t&&t.closest&&/केंद्र खोजो/.test(t.closest("button,a")?.textContent||""))warmKendra();},true);
 function fix(){if(window.innerWidth>640)return;
- document.querySelectorAll(".er-stem").forEach(function(st){var cap=window.innerWidth<=380?153:179;set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
+ document.querySelectorAll(".er-stem").forEach(function(st){var cap=window.innerWidth<=380?190:214;set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");set(st,"height",st.scrollHeight>cap?cap+"px":"auto");set(st,"padding-bottom","28px");});
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var r=stem.getBoundingClientRect();
   set(hint,"left","auto");set(hint,"right","18px");set(hint,"top",Math.round(r.bottom+3)+"px");set(hint,"bottom","auto");}
@@ -1041,7 +1041,7 @@ function fix(){if(window.innerWidth>640)return;
   b.querySelectorAll("span,small,b").forEach(function(s){
    if(/^\(?\d+\)?$/.test(s.textContent.trim())){set(s,"position","static");set(s,"transform","none");set(s,"margin","0");set(s,"display","inline-block");}});});
  /* test: Tools 44px, chip sawal ke neeche khaali jagah mein, vikalp compact */
- document.querySelectorAll(".q-tools .tool-btn").forEach(function(b){set(b,"height","38px");set(b,"min-height","38px");});
+ document.querySelectorAll(".q-tools .tool-btn").forEach(function(b){set(b,"height","44px");set(b,"min-height","44px");});
  var stem=document.querySelector(".er-stem"),hint=document.getElementById("er-stem-hint");
  if(stem){set(stem,"margin-bottom","4px");set(stem,"padding-bottom","8px");}
  if(hint&&stem&&hint.style.display!=="none"){
@@ -1092,7 +1092,7 @@ function fix(){if(window.innerWidth>640)return;
  var hs=document.querySelector(".header-search");
  if(hs){set(hs,"flex","1 1 100%");set(hs,"order","10");set(hs,"width","100%");}
  /* test + solutions: sawal-hissa cap, chip chhota bayein, vikalp compact */
- var cap=window.innerWidth<=380?153:179;
+ var cap=window.innerWidth<=380?190:214;
  document.querySelectorAll(".er-stem").forEach(function(st){
   set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");
   set(st,"height",st.scrollHeight>cap?cap+"px":"auto");
@@ -1110,7 +1110,7 @@ function fix(){if(window.innerWidth>640)return;
   set(o,"display","flex");set(o,"flex-direction","row");set(o,"align-items","center");
   set(o,"gap","10px");set(o,"flex-wrap","nowrap");});
  document.querySelectorAll(".q-tools .tool-btn").forEach(function(b){
-  set(b,"height","42px");set(b,"min-height","42px");});
+  set(b,"height","44px");set(b,"min-height","44px");});
  /* Solutions Save/Report compact */
  document.querySelectorAll(".player-page button").forEach(function(b){
   var t=b.textContent.trim();
@@ -1144,7 +1144,7 @@ window.addEventListener("resize",fix);
 (function(){if(window.__erAc0905)return;window.__erAc0905=1;
 function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
 function fix(){if(window.innerWidth>640)return;
- document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","179px");set(st,"padding-bottom","0px");set(st,"margin-bottom","2px");});
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","214px");set(st,"padding-bottom","0px");set(st,"margin-bottom","2px");});
  var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
  if(hint&&stem&&hint.style.display!=="none"){var o=document.querySelector(".player-page .opt-row");var ot=o?o.getBoundingClientRect().top:stem.getBoundingClientRect().bottom;
   set(hint,"left","auto");set(hint,"right","18px");set(hint,"top",Math.round(ot-27)+"px");set(hint,"bottom","auto");set(hint,"align-self","flex-end");set(hint,"margin","2px 10px 4px 0");}
@@ -1169,7 +1169,7 @@ function fix(){if(window.innerWidth>640)return;
   if(searching&&!vis){cb.style.setProperty("display","none","important");cb.setAttribute("data-er0925","1");}
   else if(cb.getAttribute("data-er0925")){cb.style.removeProperty("display");cb.removeAttribute("data-er0925");}
  });
- document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","179px");});
+ document.querySelectorAll(".er-stem").forEach(function(st){set(st,"max-height","214px");});
  document.querySelectorAll(".opt-row").forEach(function(o){set(o,"padding-right","64px");});
  document.querySelectorAll(".search-clear").forEach(function(e){set(e,"min-height","44px");set(e,"height","44px");});
 }
@@ -1281,7 +1281,7 @@ function fix(){if(window.innerWidth>640)return;
   if(!e.dataset.er1040){e.dataset.er1040="1";e.scrollLeft=0;}
  });
  document.querySelectorAll(".sections-info-btn").forEach(function(e){set(e,"width","100%");set(e,"flex","1 1 100%");set(e,"min-height","46px");set(e,"height","46px");if(e.parentElement){set(e.parentElement,"flex-wrap","wrap");}});
- document.querySelectorAll(".er-stem").forEach(function(e){set(e,"max-height","179px");});
+ document.querySelectorAll(".er-stem").forEach(function(e){set(e,"max-height","214px");});
  document.querySelectorAll(".er-m0130-actions").forEach(function(box){
   set(box,"display","grid");set(box,"grid-template-columns","repeat(6,1fr)");set(box,"gap","6px");
   [].slice.call(box.querySelectorAll("button")).forEach(function(b,i){
@@ -1363,7 +1363,7 @@ function all(sel,fn){document.querySelectorAll(sel).forEach(fn);}
 function fix(){if(window.innerWidth>640)return;
  /* ---- TEST SCREEN: upar ka hissa compact, sawal bada aur uncha ---- */
  all(".player-page .er-stem",function(st){
-  var cap=window.innerWidth<=380?153:179; /* poori 5/6 pankti, aadhi kati nahi */
+  var cap=window.innerWidth<=380?190:214; /* poori 5/6 pankti, aadhi kati nahi */
   set(st,"font-size","17px");set(st,"line-height","1.5");
   set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");
   set(st,"height",st.scrollHeight>cap?cap+"px":"auto");
@@ -1437,7 +1437,7 @@ function fix(){
  SA('.tb-sections','padding','4px 8px');SA('.tb-sections','height','46px');SA('.tb-sections','min-height','46px');SA('.tb-sections','box-sizing','border-box');SA('.section-pill','height','38px');SA('.section-pill','min-height','38px');
  SA('.tb-sections-right select','height','38px');SA('.tb-sections-right select','min-height','38px');
  SA('.q-head-row','padding','4px 10px 0px');SA('.q-head-row','gap','4px 6px');SA('.q-pace','display','none');SA('.q-per-timer','display','none');
- SA('.q-tools','gap','5px');SA('.q-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button','height','38px');SA('.q-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button','min-height','38px');
+ SA('.q-tools','gap','5px');SA('.q-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button','height','44px');SA('.q-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button','min-height','44px');
  SA('.q-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button','padding','0 8px');SA('.q-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button,.q-tools .tool-btn,.er-tools button,.player-tools button','font-size','13px');
  SA('.q-timer','padding','4px 10px');SA('.meta-pill','padding','3px 8px');
  SA('.opt-row','min-height','46px');SA('.opt-row','padding','5px 10px');SA('.opt-row','margin-bottom','5px');
@@ -1867,8 +1867,8 @@ function fix(){
  SA('.tb-title-wrap b','display','none');
  SA('.tb-title-wrap span','display','block');SA('.tb-title-wrap span','font-size','14.5px');
  SA('.tb-title-wrap span','font-weight','700');SA('.tb-title-wrap span','line-height','1.25');
- SA('.tb-title-wrap span','white-space','nowrap');SA('.tb-title-wrap span','overflow','hidden');
- SA('.tb-title-wrap span','text-overflow','ellipsis');
+ SA('.tb-title-wrap span','white-space','normal');SA('.tb-title-wrap span','overflow','visible');
+ SA('.tb-title-wrap span','text-overflow','clip');
  SA('.tb-top-right','flex','0 0 auto');SA('.tb-top-right','width','auto');SA('.tb-title-wrap','width','auto');SA('.tb-title-wrap','max-width','none');
  /* ---- Band panel: aadhi pankti jhaankna band ---- */
  foldClean('.instr-panel.er1140-fold','er1140-open');
@@ -2613,7 +2613,7 @@ function fix(){
  SA('.opt-text','font-size','15.5px');SA('.opt-text','line-height','1.32');
  SA('.opt-rows','gap','0');SA('.opt-wrap','margin-bottom','0');
  SA('.er-stem','flex','1 1 auto');SA('.er-stem','min-height','0');
- SA('.er-stem','height','auto');SA('.er-stem','max-height','none');
+ SA('.er-stem','height','auto');SA('.er-stem','max-height','214px');
  SA('.tb-topbar','height','auto');SA('.tb-topbar','min-height','44px');
  SA('.tb-title-wrap span','white-space','normal');SA('.tb-title-wrap span','overflow','visible');
  SA('.tb-title-wrap span','text-overflow','clip');SA('.tb-title-wrap span','line-height','1.2');
@@ -2718,6 +2718,32 @@ function fix(){
 fix();setInterval(fix,400);if(window.__erRegFix)window.__erRegFix(fix);
 window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+
+<style>/* er-ac1805-css: test screen sthir — naam poora wrap, tools 44px */@media(max-width:640px){body.player .tb-title-wrap span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25!important}body.player .tb-topbar{height:auto!important;min-height:44px!important}html body .q-tools .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}}</style>
+<script>/* er-ac1805: mobile bada sudhaar — TEST SCREEN HILNA BAND (jad se). Naap mein dikha: test khulte hi pehle ~1.5s mein sawal hissa 222->179->214px, vikalp upar-neeche 425<->452, Pause/Mark button 46->38->44px, test naam ek pankti kata <-> do pankti — purane sudhaar-niyam aapas mein lad rahe the, isliye screen hilti/glitch lagti thi. Ab sab niyam ek hi maan par: tools 44px, poora test naam wrap, sawal hissa cap 214px (chhoti screen 190px), 'neeche aur hai' goli sawal ke neeche apni jagah (upar chipki nahi). Kuch hata nahi, content/sawal/hal nahi chhua. */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ if(!document.querySelector('.player-page'))return;
+ SA('.q-tools .tool-btn','height','44px');SA('.q-tools .tool-btn','min-height','44px');SA('.q-tools .tool-btn','max-height','44px');
+ SA('.tb-title-wrap span','white-space','normal');SA('.tb-title-wrap span','overflow','visible');SA('.tb-title-wrap span','text-overflow','clip');
+ SA('.tb-topbar','height','auto');SA('.tb-topbar','min-height','44px');
+ var cap=window.innerWidth<=380?'190px':'214px';
+ document.querySelectorAll('.er-stem').forEach(function(st){S(st,'max-height',cap);});
+ var hint=document.getElementById('er-stem-hint'),stem=document.querySelector('.er-stem');
+ if(hint&&stem&&hint.style.display!=='none'){
+  if(hint.previousElementSibling!==stem)stem.after(hint);
+  S(hint,'position','static');S(hint,'display','inline-block');S(hint,'align-self','flex-end');S(hint,'margin','2px 0 4px');
+ }
+}
+fix();setInterval(fix,200);if(window.__erRegFix)window.__erRegFix(fix);
+window.addEventListener('hashchange',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[150,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener('resize',fix);
 })();
 </script>
