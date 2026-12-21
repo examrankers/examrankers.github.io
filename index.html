@@ -2538,6 +2538,50 @@ document.addEventListener('click',function(e){
 window.addEventListener('resize',fix);
 })();
 </script>
+
+<style>/* er-ac1700-css: mobile test-shuru flow — list card compact, instr title poora, test topbar saaf */
+@media (max-width:640px){
+ html body .tb-topbar .rate-wrap{display:none!important}
+ html body .instr-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ html body .test-row h3{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+</style>
+<script>/* er-ac1700: mobile bada sudhaar — TEST SHURU KARNE KA POORA RASTA (list -> instructions -> test) ek saath saaf/chhota.
+ (1) TEST SCREEN: upar 5 bade rating-sitare (jo Result/Analysis ke hain) test ke beech dikh rahe the aur test ka naam 'SSC...' kat raha tha — ab test mein sitare nahi, poora test naam saaf dikhta hai; rating Result par pehle jaisi.
+ (2) INSTRUCTIONS: sheershak 'SSC CGL Tier 1 2024 — 26 Sep Shift' kat raha tha (Shift 1 gayab, FREE badge upar chadha) — ab poora naam wrap hokar dikhta hai; 
+ (3) TEST LIST: card par test ka poora naam wrap hokar dikhta hai, kata hua naam nahi.
+ Kuch hata nahi, content/sawal/hal/search nahi chhua. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* 1) Test topbar: rating sitare test mein nahi, naam poora */
+ SA('.tb-topbar .rate-wrap','display','none');
+ SA('.tb-title-wrap','flex','1 1 auto');SA('.tb-title-wrap','min-width','0');
+ SA('.tb-title-wrap span','white-space','normal');SA('.tb-title-wrap span','overflow','visible');
+ SA('.tb-title-wrap span','text-overflow','clip');SA('.tb-title-wrap span','font-size','14px');
+ SA('.tb-title-wrap span','line-height','1.2');SA('.tb-title-wrap span','display','block');
+ /* 2) Instructions: title/sub poora, mode+panel compact */
+ SA('.instr-title','white-space','normal');SA('.instr-title','overflow','visible');
+ SA('.instr-title','text-overflow','clip');SA('.instr-title','font-size','19px');
+ SA('.instr-title','line-height','1.28');SA('.instr-title','height','auto');
+ SA('.instr-title','max-height','none');
+ SA('.instr-sub','white-space','normal');SA('.instr-sub','overflow','visible');
+ SA('.instr-sub','text-overflow','clip');SA('.instr-sub','font-size','13px');
+ SA('.instr-sub','line-height','1.4');SA('.instr-sub','height','auto');SA('.instr-sub','max-height','none');
+ /* 3) Test list card compact, title poora, Start bada */
+ SA('.test-row h3','white-space','normal');SA('.test-row h3','overflow','visible');
+ SA('.test-row h3','text-overflow','clip');SA('.test-row h3','font-size','15.5px');
+ SA('.test-row h3','line-height','1.28');SA('.test-row h3','margin','0 0 4px');SA('.test-row h3','height','auto');SA('.test-row h3','max-height','none');
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
