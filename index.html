@@ -804,7 +804,7 @@ function fix(){if(window.innerWidth>640)return;
   set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");set(hint,"top",Math.round(r.bottom+3)+"px");set(hint,"bottom","auto");}
  document.querySelectorAll(".er-cat-card h3").forEach(function(n){set(n,"white-space","nowrap");set(n,"overflow","hidden");set(n,"text-overflow","ellipsis");set(n,"font-size",(n.textContent.trim().length>14?"9.5px":n.textContent.trim().length>10?(window.innerWidth<=380?"11px":"12px"):(window.innerWidth<=380?"14px":"16px")));});
  document.querySelectorAll(".player-page .opt-row").forEach(function(o){set(o,"min-height","50px");set(o,"height","auto");set(o,"padding","5px 12px");set(o,"margin-bottom","6px");set(o,"font-size","15.5px");});
- document.querySelectorAll(".hh-more").forEach(function(m){set(m,"display","block");set(m,"width","100%");set(m,"grid-column","1 / -1");set(m,"justify-self","stretch");if(m.parentElement){set(m.parentElement,"display","block");}});
+ document.querySelectorAll(".hh-more").forEach(function(m){set(m,"display","block");set(m,"width","100%");set(m,"grid-column","1 / -1");set(m,"justify-self","stretch");});
  document.querySelectorAll(".er-cat-pill").forEach(function(c){set(c,"flex","0 0 auto");set(c,"width","auto");set(c,"min-width","52px");set(c,"padding","0 16px");});
  var kb=[...document.querySelectorAll("button")].find(function(b){return /केंद्र खोजो/.test(b.textContent)&&b.offsetParent;});
  if(kb&&kb.getBoundingClientRect().top<window.innerHeight*1.6&&window.requestIdleCallback)requestIdleCallback(warmKendra,{timeout:4000});
@@ -870,6 +870,83 @@ fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(func
 document.addEventListener("click",function(){[160,700,1600].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener("resize",fix);
 setInterval(fix,200);
+})();
+</script>
+<script>/* er-ac0555-js: page ke hisaab se home card chhupao, test chaaron vikalp ek screen, solutions/kendra/header/instr compact */
+(function(){if(window.__erAc0555)return;window.__erAc0555=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ var hash=location.hash||"";
+ var inp=document.querySelector("input[type=search],input[placeholder*=खोज]");
+ var searching=!!(inp&&inp.value&&inp.value.trim());
+ var sc=document.querySelector(".search-count");
+ if(sc&&sc.textContent.trim())searching=true;
+ var isHome=(hash===""||hash==="#"||hash==="#/"||hash==="#home")&&!searching;
+ var grid=document.querySelector(".er-cat-grid");
+ if(grid){var gsec=grid.closest("section")||grid.parentElement;
+  if(gsec)set(gsec,"display",isHome?"block":"none");}
+ var cm=document.querySelector(".er-home-cat-more");
+ if(cm)set(cm,"display",isHome?"block":"none");
+ /* header ek line, dohra bhasha pill band */
+ var seg=document.getElementById("er-ui-lang"),lw=document.querySelector(".lang-wrap");
+ if(seg&&lw)set(lw,"display","none");
+ var langs=[...document.querySelectorAll(".topbar .er-ui-lang,.topbar .lang-wrap")];
+ if(langs.length>1)langs.slice(1).forEach(function(e){set(e,"display","none");});
+ var eng=[...document.querySelectorAll(".topbar button")].filter(function(b){return b.textContent.trim()==="English"&&b.offsetParent;});
+ if(eng.length>1)eng.slice(1).forEach(function(b){set(b.parentElement,"display","none");});
+ var tic=document.querySelector(".top-icons");
+ if(tic){set(tic,"flex-wrap","nowrap");set(tic,"align-items","center");}
+ var ti=document.querySelector(".topbar-in");
+ if(ti){set(ti,"flex-wrap","wrap");set(ti,"align-items","center");}
+ var hs=document.querySelector(".header-search");
+ if(hs){set(hs,"flex","1 1 100%");set(hs,"order","10");set(hs,"width","100%");}
+ /* test + solutions: sawal-hissa cap, chip chhota bayein, vikalp compact */
+ var cap=window.innerWidth<=380?104:window.innerWidth>=420?128:118;
+ document.querySelectorAll(".er-stem").forEach(function(st){
+  set(st,"flex","0 0 auto");set(st,"max-height",cap+"px");
+  set(st,"height",st.scrollHeight>cap?cap+"px":"auto");
+  set(st,"padding-bottom","6px");set(st,"margin-bottom","2px");});
+ var hint=document.getElementById("er-stem-hint"),stem=document.querySelector(".er-stem");
+ if(hint&&stem&&hint.style.display!=="none"){
+  if(hint.previousElementSibling!==stem)stem.after(hint);
+  set(hint,"position","static");set(hint,"display","inline-block");
+  set(hint,"align-self","flex-start");set(hint,"width","fit-content");set(hint,"max-width","62%");
+  set(hint,"margin","2px 0 4px 10px");set(hint,"transform","none");
+  set(hint,"padding","2px 10px");set(hint,"font-size","12px");set(hint,"line-height","1.3");}
+ document.querySelectorAll(".player-page .opt-row").forEach(function(o){
+  set(o,"min-height","46px");set(o,"height","auto");set(o,"padding","4px 10px");
+  set(o,"margin-bottom","4px");set(o,"font-size","15px");set(o,"line-height","1.32");
+  set(o,"display","flex");set(o,"flex-direction","row");set(o,"align-items","center");
+  set(o,"gap","10px");set(o,"flex-wrap","nowrap");});
+ document.querySelectorAll(".q-tools .tool-btn").forEach(function(b){
+  set(b,"height","42px");set(b,"min-height","42px");});
+ /* Solutions Save/Report compact */
+ document.querySelectorAll(".player-page button").forEach(function(b){
+  var t=b.textContent.trim();
+  if(t==="Save"||t==="Report"){set(b,"height","40px");set(b,"min-height","40px");
+   set(b,"font-size","14px");set(b,"padding","4px 10px");}});
+ /* kendra section card compact */
+ document.querySelectorAll(".er-kbox-subject").forEach(function(e){
+  set(e,"min-height","0");set(e,"height","auto");set(e,"align-self","start");
+  if(e.parentElement)set(e.parentElement,"align-items","start");});
+ document.querySelectorAll(".er-kbox-head2310").forEach(function(e){
+  set(e,"min-height","48px");set(e,"height","auto");set(e,"padding","8px 12px");
+  set(e,"display","flex");set(e,"align-items","center");set(e,"gap","6px");
+  set(e,"flex-wrap","nowrap");set(e,"justify-content","flex-start");set(e,"text-align","left");});
+ /* Instructions compact */
+ document.querySelectorAll(".instr-page h1").forEach(function(e){
+  set(e,"font-size","20px");set(e,"line-height","1.3");set(e,"margin","4px 0");});
+ /* Result pill andar */
+ document.querySelectorAll(".er-m0130-actions button span,.er-m0130-actions button small").forEach(function(s){
+  if(/^\(?\d+\)?$/.test(s.textContent.trim())){
+   set(s,"position","static");set(s,"transform","none");set(s,"margin","0");
+   set(s,"max-width","92%");set(s,"font-size","12px");}});
+}
+fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+document.addEventListener("input",function(){setTimeout(fix,120);},true);
+window.addEventListener("resize",fix);
+setInterval(fix,120);
 })();
 </script>
 </body>

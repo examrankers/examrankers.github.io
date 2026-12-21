@@ -623,3 +623,13 @@ html body:not(#a):not(#a):not(#a):not(#a) label.declare-box input[type=checkbox]
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main h1,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero-main h2{font-size:19px!important}
  html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button{font-size:12px!important}
 }
+
+/* er-ac0555 mobile bada bundle: khoj/exam/list/my-study page par home ke exam-card aur 'sabhi dekho' pill chadhe hue the (page ke hisaab se chhupao), test mein chauntha vikalp neeche bar ke peeche kata tha - sawal-hissa/chip/vikalp compact chaaron ek screen, Solutions mein Save/Report bade aur hal neeche dabaa tha - compact, kendra section card khaali bade - chhote, header dohra bhasha pill ek line, Instructions compact, Result ginti pill button ke andar */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row{min-height:46px!important;padding:4px 10px!important;margin:0 0 4px!important;font-size:15px!important;line-height:1.32!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .q-tools .tool-btn{min-height:42px!important;height:42px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-subject{min-height:0!important;height:auto!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-kbox-head2310{min-height:44px!important;height:auto!important;padding:8px 12px!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .instr-page h1{font-size:20px!important;line-height:1.3!important}
+ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button span,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-m0130-actions button small{max-width:92%!important;font-size:12px!important}
+}
