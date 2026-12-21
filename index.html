@@ -1336,6 +1336,82 @@ window.addEventListener('resize',fix);
 })();
 </script>
 
+<script>/* er-ac1215: mobile bada sudhaar — Result page ek screen mein: Report Card + bade action button upar, neeche ke 5 detail hisse (section score, section time, milestone, agla test, performance) band patti mein, tap karne par khulen. Scheduler mein sabse aakhir mein chalta hai. */
+(function(){
+var st=document.createElement('style');st.id='er-ac1215-style';
+st.textContent='@media(max-width:640px){.er1215-fold{position:relative}.er1215-fold>h2,.er1215-fold .er-next-head{cursor:pointer;padding-right:86px!important}.er1215-fold::after{content:"खोलो ▾";position:absolute;right:14px;top:14px;font-weight:700;font-size:13.5px;color:#4f46e5;pointer-events:none}.er1215-fold.er1215-open::after{content:"बंद करो ▴"}}';
+(document.head||document.documentElement).appendChild(st);
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ var thanks=document.querySelector('.thanks-card');
+ if(!thanks||!document.querySelector('.report-tiles'))return;
+ var root=thanks.closest('.view-in')||thanks.parentElement;
+ if(root)root.classList.add('er1215-result');
+ /* Report Card + action upar compact, pehli screen mein */
+ SA('.er1215-result .tb-card','margin-bottom','10px');
+ SA('.thanks-card','padding','10px 12px');
+ SA('.thanks-card .card-sub','font-size','14px');SA('.thanks-card .card-sub','line-height','1.3');
+ SA('.thanks-card .card-sub','margin','0 0 7px');
+ SA('.er-m0130-actions','gap','6px');
+ SA('.er-m0130-actions button','height','46px');SA('.er-m0130-actions button','min-height','46px');
+ SA('.er-m0130-actions button','font-size','14.5px');SA('.er-m0130-actions button','padding','0 6px');
+ var rep=document.querySelector('.report-tiles');
+ var repCard=rep?rep.closest('.tb-card'):null;
+ if(repCard){S(repCard,'padding','10px 12px');}
+ SA('.report-tiles','gap','6px');SA('.report-tile','padding','6px 4px');SA('.report-tile','min-height','56px');
+ SA('.bar-rows','gap','6px');SA('.bar-row','min-height','42px');SA('.bar-row','padding','5px 10px');
+ SA('.er-m0430-toggle','height','40px');SA('.er-m0430-toggle','min-height','40px');
+ /* Neeche ke detail hisse band patti, tap par khulen */
+ document.querySelectorAll('.er1215-result section.tb-card').forEach(function(card){
+  if(card===thanks||card===repCard)return;
+  if(!card.querySelector('h2'))return;
+  card.classList.add('er1215-fold');
+  S(card,'padding','13px 14px');
+  var h2=card.querySelector('h2');
+  S(h2,'font-size','16px');S(h2,'line-height','1.25');S(h2,'margin','0');
+  var open=card.classList.contains('er1215-open');
+  if(open){
+   S(card,'max-height','none');S(card,'overflow','visible');
+  }else{
+   S(card,'max-height','52px');S(card,'overflow','hidden');S(card,'box-sizing','border-box');
+  }
+  /* band haalat mein neeche ka hissa bilkul na dikhe, aadhi pankti kati nahi */
+  Array.prototype.forEach.call(card.children,function(ch){
+   var keep=(ch===h2)||(ch.classList&&ch.classList.contains('er-next-head'));
+   if(keep){S(ch,'margin','0');if(ch.style.getPropertyValue('display')==='none')ch.style.removeProperty('display');}
+   else if(open){if(ch.style.getPropertyValue('display')==='none')ch.style.removeProperty('display');}
+   else S(ch,'display','none');
+  });
+  if(!card.__er1215){card.__er1215=1;
+   card.addEventListener('click',function(ev){
+    var r=card.getBoundingClientRect();
+    if(card.classList.contains('er1215-open')&&ev.clientY-r.top>54)return;
+    if(ev.target.closest('button,a'))return;
+    card.classList.toggle('er1215-open');fix();
+   });
+  }
+ });
+ /* Analysis dabane par saare detail hisse khul jaayein */
+ thanks.querySelectorAll('button').forEach(function(btn){
+  if(!/^\s*Analysis\s*$/.test(btn.textContent))return;
+  if(!btn.__er1215){btn.__er1215=1;
+   btn.addEventListener('click',function(){
+    document.querySelectorAll('.er1215-fold').forEach(function(c){c.classList.add('er1215-open');});
+    fix();setTimeout(fix,350);
+   });
+  }
+ });
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
+})();
+</script>
+
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
