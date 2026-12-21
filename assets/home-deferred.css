@@ -536,3 +536,20 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-exams{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.3!important;min-height:30px!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .yct-note,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .lang-note{font-size:13px!important;line-height:1.4!important}
 }
+/* er-ac0145: mobile test geometry ek pakka aakar, hilna band */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a) .player-page .tb-topbar{height:52px!important;min-height:52px!important;max-height:52px!important;padding:4px 8px!important;box-sizing:border-box!important;flex-wrap:nowrap!important;align-items:center!important}
+html body:not(#a):not(#a):not(#a) .player-page .tb-sections{height:50px!important;min-height:50px!important;max-height:50px!important;padding:3px 6px!important;box-sizing:border-box!important;align-items:center!important}
+html body:not(#a):not(#a):not(#a) .player-page .section-pill{height:44px!important;min-height:44px!important;max-height:44px!important}
+html body:not(#a):not(#a):not(#a) .player-page .view-select{height:44px!important;min-height:44px!important;max-height:44px!important}
+html body:not(#a):not(#a):not(#a) .player-page .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}
+html body:not(#a):not(#a):not(#a) .player-page .opt-row{min-height:48px!important}
+html body:not(#a):not(#a):not(#a) .player-page .opt-rows{gap:8px!important}
+html body:not(#a):not(#a):not(#a) .player-page .foot-btn{height:48px!important;min-height:48px!important;max-height:48px!important}
+html body:not(#a):not(#a):not(#a) .player-page .q-head-row{height:98px!important;min-height:98px!important;max-height:98px!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a) .player-page .q-tools{height:44px!important;min-height:44px!important;max-height:44px!important}
+html body:not(#a):not(#a):not(#a) .player-page .er-stem{height:min(168px,23dvh)!important;min-height:min(168px,23dvh)!important;max-height:min(168px,23dvh)!important;flex:0 0 auto!important}
+html body:not(#a):not(#a):not(#a) .player-page .opt-wrap{margin:0!important;padding:0!important}
+html body:not(#a):not(#a):not(#a) .player-page .opt-text{font-size:15px!important;line-height:1.32!important}
+html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):not(#a) .series-filter button{height:44px!important;min-height:44px!important;max-height:44px!important}
+}

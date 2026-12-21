@@ -3327,6 +3327,51 @@ setInterval(fix,900);
 window.addEventListener('hashchange',function(){setTimeout(fix,300);});
 })();
 </script>
+<script>/* er-ac0145-js: test screen hilna jad se band.
+   Purane fixer topbar 40/52/58px, section patti aur vikalp
+   barii-barii badalte the, isliye test khulte hi pehle ~2 second
+   vikalp 349-473px tak uchhal rahe the. Ye aakhiri guard
+   MutationObserver se har badlaav ko paint se pehle ek pakke
+   aakar par wapas rakhta hai; sirf badlaav ho tabhi chhuta hai. */
+(function(){if(window.__erAc0145)return;window.__erAc0145=1;
+var fixing=false;
+function norm(v){return (v||"").replace(/\s+/g,"").replace(/0px/g,"0");}
+function set(e,k,v){try{if(e&&norm(e.style.getPropertyValue(k))!==norm(v))e.style.setProperty(k,v,"important");}catch(x){}}
+function all(q,fn){document.querySelectorAll(q).forEach(fn);}
+function pin(e,h){set(e,"height",h);set(e,"min-height",h);set(e,"max-height",h);set(e,"box-sizing","border-box");}
+function fix(){
+ if(fixing||window.innerWidth>640)return;
+ if(!document.querySelector(".player-page,.series-tabs,.series-filter,.instr-back"))return;
+ fixing=true;
+ try{
+  all(".player-page .tb-topbar",function(e){pin(e,"52px");set(e,"padding","4px 8px");set(e,"flex-wrap","nowrap");set(e,"align-items","center");});
+  all(".player-page .tb-sections",function(e){pin(e,"50px");set(e,"padding","3px 6px");set(e,"align-items","center");});
+  all(".player-page .section-pill",function(e){pin(e,"44px");});
+  all(".player-page .view-select",function(e){pin(e,"44px");});
+  all(".player-page .tool-btn",function(e){pin(e,"44px");});
+  all(".player-page .tb-back,.player-page .fullscreen-btn",function(e){pin(e,"44px");set(e,"min-width","44px");});
+  all(".player-page .opt-row",function(e){set(e,"min-height","48px");});
+  all(".player-page .opt-rows",function(e){set(e,"gap","8px");});
+  all(".player-page .foot-btn",function(e){pin(e,"48px");});
+  all(".player-page .q-head-row",function(e){pin(e,"98px");});
+  all(".player-page .q-tools",function(e){pin(e,"44px");});
+  all(".player-page .er-stem",function(e){set(e,"height","min(168px,23dvh)");set(e,"min-height","min(168px,23dvh)");set(e,"max-height","min(168px,23dvh)");set(e,"flex","0 0 auto");});
+  all(".player-page .opt-wrap",function(e){set(e,"margin","0");set(e,"padding","0");});
+  all(".player-page .opt-text",function(e){set(e,"font-size","15px");set(e,"line-height","1.32");});
+  all(".player-page .q-area",function(e){set(e,"position","relative");
+   [].forEach.call(e.children,function(c){if(!c.className&&/नीचे और है|more below/i.test(c.textContent||"")){
+    set(c,"position","absolute");set(c,"right","10px");set(c,"top","calc(98px + min(168px,23dvh) - 14px)");set(c,"z-index","5");set(c,"margin","0");}});});
+  all(".series-tabs button,.series-filter button,.instr-back",function(e){pin(e,"44px");set(e,"min-width","44px");});
+ }catch(x){}
+ fixing=false;
+}
+fix();
+try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["style"]});}catch(x){}
+setInterval(fix,500);
+window.addEventListener("hashchange",function(){setTimeout(fix,30);setTimeout(fix,300);});
+document.addEventListener("click",function(){setTimeout(fix,30);setTimeout(fix,300);},true);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
