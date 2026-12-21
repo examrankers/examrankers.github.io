@@ -246,6 +246,22 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  html body .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important;padding:0 9px!important;font-size:14px!important}
 }
 </style>
+<style>/* er-ac1605-css: mobile — home dohre kendra-block fold, test list card compact, test select 44px, Begin box patla */
+@media (max-width:640px){
+ html body .test-row{padding:10px 12px!important;margin:0 0 8px!important;border-radius:16px!important}
+ html body .test-row h3{font-size:15.5px!important;line-height:1.25!important;margin:0 0 3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body .test-row .test-meta{font-size:13px!important;line-height:1.35!important;margin:2px 0 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body .test-row-actions-main{margin-top:7px!important;gap:8px!important}
+ html body .test-row .start-now{min-height:44px!important;height:44px!important;font-size:16px!important;border-radius:13px!important}
+ html body .view-select{min-height:44px!important;height:44px!important}
+ html body .pal-dots{min-width:48px!important;width:48px!important;min-height:48px!important}
+ html body .tool-btn{min-height:44px!important;height:44px!important}
+ html body .elim-btn{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important}
+ html body .pal-close{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important}
+ html body #er1605-cat-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:52px!important;margin:2px 0 10px!important;border-radius:15px!important;font-size:16px!important;font-weight:700!important}
+ html body:not(.er1605-cat-open) .tb-home .cat-block{display:none!important}
+}
+</style>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
@@ -2297,6 +2313,63 @@ window.addEventListener('hashchange',function(){
  if(!isRoute(location.hash))return;
  [60,320,750].forEach(function(t){setTimeout(toTop,t);});
 });
+})();
+</script>
+<script>/* er-ac1605: mobile bada sudhaar — (1) HOME CHHOTA: upar 6 category card ke baad wahi 6 kendra-block (SSC/Railway/Subject/Defence/Banking/State, kul ~925px) dohraaye jaate the, home 2,564px lamba tha. Ab ve ek bade 'सभी परीक्षा केंद्र खोलो' button ke peeche band rehte hain, ek tap par khulte hain, kuch hata nahi. (2) TEST LIST card compact: title/meta/Start Now (44px) kas kar, ek screen par zyada test. (3) TEST screen bhasha/All select 40px -> 44px, palette button 48px, band button 44px. (4) INSTRUCTIONS Begin box patla. Scheduler mein sabse aakhir. */
+(function(){
+function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
+function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
+function fix(){
+ if(window.innerWidth>640)return;
+ /* home fold */
+ var blocks=document.querySelectorAll('.tb-home .cat-block');
+ var hash=location.hash||''; if(/टेस्ट मिले|tests found/i.test(document.body.innerText.slice(0,2500)))hash='#search-active';
+ if(blocks.length&& !(hash===''||hash==='#home')){
+  var b0=document.getElementById('er1605-cat-toggle'); if(b0)S(b0,'display','none');
+  blocks.forEach(function(b){b.style.removeProperty('display');});
+ }
+ if(blocks.length&& (hash===''||hash==='#home')){
+  var btn=document.getElementById('er1605-cat-toggle');
+  if(!btn){
+   btn=document.createElement('button');btn.id='er1605-cat-toggle';btn.type='button';
+   btn.addEventListener('click',function(){
+    document.body.classList.toggle('er1605-cat-open');
+    fix();
+   });
+   blocks[0].parentNode.insertBefore(btn,blocks[0]);
+  }
+  var hindi=/अपनी परीक्षा|केंद्र खोजो/.test(document.body.innerText.slice(0,3000));
+  var open=document.body.classList.contains('er1605-cat-open');
+  var label=open?(hindi?'परीक्षा केंद्र बंद करो ▴':'Hide exam centres ▴'):(hindi?'सभी परीक्षा केंद्र खोलो ▾':'Show all exam centres ▾');
+  if(btn.textContent!==label)btn.textContent=label;
+  S(btn,'display','flex');S(btn,'min-height','52px');
+  blocks.forEach(function(b){S(b,'display',open?'block':'none');});
+ }
+ /* test list compact */
+ SA('.test-row','padding','10px 12px');SA('.test-row','margin','0 0 8px');SA('.test-row','border-radius','16px');
+ SA('.test-row h3','font-size','15.5px');SA('.test-row h3','line-height','1.25');SA('.test-row h3','margin','0 0 3px');SA('.test-row h3','white-space','nowrap');SA('.test-row h3','overflow','hidden');SA('.test-row h3','text-overflow','ellipsis');
+ SA('.test-row .test-meta','font-size','13px');SA('.test-row .test-meta','line-height','1.35');SA('.test-row .test-meta','margin','2px 0 0');SA('.test-row .test-meta','white-space','nowrap');SA('.test-row .test-meta','overflow','hidden');SA('.test-row .test-meta','text-overflow','ellipsis');
+ SA('.test-row-actions-main','margin-top','7px');SA('.test-row-actions-main','gap','8px');
+ SA('.test-row .start-now','min-height','44px');SA('.test-row .start-now','height','44px');SA('.test-row .start-now','font-size','16px');SA('.test-row .start-now','border-radius','13px');
+ /* test screen tap target */
+ SA('.view-select','min-height','44px');SA('.view-select','height','44px');
+ SA('.pal-dots','min-width','48px');SA('.pal-dots','width','48px');SA('.pal-dots','min-height','48px');
+ SA('.tool-btn','min-height','44px');SA('.tool-btn','height','44px');
+ SA('.elim-btn','min-width','44px');SA('.elim-btn','width','44px');SA('.elim-btn','min-height','44px');SA('.elim-btn','height','44px');
+ SA('.pal-close','min-width','44px');SA('.pal-close','width','44px');SA('.pal-close','min-height','44px');SA('.pal-close','height','44px');
+ /* instructions begin box patla */
+ SA('.declare-box','min-height','40px');SA('.declare-box','padding','3px 8px');
+ SA('.ready-row .cyan-btn','min-height','48px');SA('.ready-row .cyan-btn','height','48px');
+ document.querySelectorAll('.instr-panel').forEach(function(p){
+  if(p.querySelector('.declare-box')){S(p,'padding','6px 10px');S(p,'margin','0 0 4px');}
+ });
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,3000);
+window.addEventListener('hashchange',function(){[220,850,1900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener('click',function(){[260,900,2000].forEach(function(t){setTimeout(fix,t);});},true);
+document.addEventListener('input',function(){[300,1000].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener('resize',fix);
 })();
 </script>
 </body>
