@@ -694,7 +694,7 @@ function fix(){if(window.innerWidth>640)return;
   if(tx==="Analysis"){
    var g=el.closest("button,a");var grid=g?g.parentElement:null;
    if(grid){grid.classList.add("er-m0130-actions");grid.style.setProperty("align-items","start","important");
-    grid.querySelectorAll("button,a").forEach(function(b){b.style.setProperty("min-height","56px","important");b.style.setProperty("height","auto","important");b.style.setProperty("padding","8px 4px","important");b.style.setProperty("font-size","14px","important");});}
+    grid.querySelectorAll("button,a").forEach(function(b){b.style.setProperty("min-height","50px","important");b.style.setProperty("height","auto","important");b.style.setProperty("padding","8px 4px","important");b.style.setProperty("font-size","14px","important");});}
   }
  });
 }
@@ -741,7 +741,7 @@ function fix(){if(window.innerWidth>640)return;
   if(/^(Save|Report)$/.test(t.trim())&&b.offsetParent){set(b,"height","44px");set(b,"min-height","44px");set(b,"padding","4px 10px");set(b,"font-size","14px");}
  });
  var mp=[].filter.call(document.querySelectorAll("button"),function(b){return /Mistake Practice/.test(b.textContent)&&b.offsetParent;})[0];
- if(mp&&mp.parentElement){mp.parentElement.querySelectorAll("button").forEach(function(b){set(b,"height","72px");set(b,"min-height","72px");set(b,"padding","4px 2px");set(b,"font-size","12.5px");set(b,"line-height","1.2");
+ if(mp&&mp.parentElement){mp.parentElement.querySelectorAll("button").forEach(function(b){set(b,"height","50px");set(b,"min-height","50px");set(b,"padding","4px 2px");set(b,"font-size","12.5px");set(b,"line-height","1.2");
   b.querySelectorAll("span").forEach(function(sp){set(sp,"display","inline");set(sp,"margin-left","3px");});});}
  document.querySelectorAll(".mode-card").forEach(function(b){set(b,"min-height","56px");set(b,"padding","8px 12px");});
  if(st){var kids=st.children;for(var i=0;i<kids.length;i++){var k=kids[i];if(k.classList&&k.classList.contains("sections-info-btn"))set(k,"order","3");else if(k.classList&&k.classList.contains("free-pill"))set(k,"order","2");else set(k,"order","1");}}
@@ -760,8 +760,8 @@ function fix(){if(window.innerWidth>640)return;
   set(hint,"left",Math.round(r.left+10)+"px");set(hint,"right","auto");
   set(hint,"top",Math.round(ot-30)+"px");set(hint,"bottom","auto");}
  document.querySelectorAll(".instr-lang-select").forEach(function(s){set(s,"flex","1 1 auto");set(s,"width","auto");});
- document.querySelectorAll(".er-hero").forEach(function(e){set(e,"padding","14px 16px");set(e,"margin-bottom","10px");});
- document.querySelectorAll(".er-cat-card").forEach(function(e){set(e,"padding","10px");});
+ document.querySelectorAll(".er-hero").forEach(function(e){set(e,"padding","10px 12px");set(e,"margin-bottom","6px");});
+ document.querySelectorAll(".er-cat-card").forEach(function(e){set(e,"padding","8px");});
  document.querySelectorAll(".instr-notes").forEach(function(e){set(e,"padding","10px 12px");set(e,"font-size","13.5px");set(e,"line-height","1.45");});
 }
 fix();window.addEventListener("hashchange",function(){[80,600,1400].forEach(function(t){setTimeout(fix,t);});});
@@ -845,7 +845,7 @@ function fix(){if(window.innerWidth>640)return;
    set(b,"font-size","15px");set(b,"text-align","left");}});
  /* Result button: ginti pill andar, sab barabar */
  document.querySelectorAll(".er-m0130-actions button").forEach(function(b){
-  set(b,"height","72px");set(b,"min-height","72px");set(b,"overflow","hidden");
+  set(b,"height","50px");set(b,"min-height","50px");set(b,"overflow","hidden");
   set(b,"display","flex");set(b,"flex-direction","column");set(b,"align-items","center");set(b,"justify-content","center");
   b.querySelectorAll("span,small,b").forEach(function(s){
    if(/^\(?\d+\)?$/.test(s.textContent.trim())){set(s,"position","static");set(s,"transform","none");set(s,"margin","0");set(s,"display","inline-block");}});});
