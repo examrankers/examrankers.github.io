@@ -4147,6 +4147,85 @@ document.querySelectorAll(".er-cat-card").forEach(function(c){set(c,"min-height"
 fix();if(window.__erRegFix)window.__erRegFix(fix);setInterval(fix,100);
 try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(e){}
 })();
+</script><script>/* er-ac1610-js: instructions saar chips, dohra mode panel band, declare dhaka band, lamba sawal fit */
+(function(){if(window.__erAc1610)return;window.__erAc1610=1;
+function set(el,k,v){try{if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}catch(e){}}
+function vis(el){return el&&el.getBoundingClientRect().height>0;}
+function fix(){try{if(window.innerWidth>640)return;
+var lw=document.querySelector(".topbar .lang-wrap");set(lw,"flex","0 0 80px");set(lw,"width","80px");
+var lb=lw?lw.querySelector("button"):null;set(lb,"width","80px");set(lb,"padding","0 1px");
+var bt=document.querySelector(".topbar .brand-text");set(bt,"font-size","11px");set(bt,"letter-spacing","-.3px");set(bt,"white-space","nowrap");
+var br=document.querySelector(".topbar .brand");set(br,"flex","1 1 auto");set(br,"min-width","0");set(br,"overflow","hidden");set(br,"gap","3px");set(br,"max-width","none");set(br,"width","auto");
+var lg=document.querySelector(".topbar .er-login-btn");set(lg,"flex","0 0 38px");set(lg,"width","38px");
+var ti=document.querySelector(".topbar .top-icons");set(ti,"gap","2px");set(ti,"flex","0 0 auto");
+var bm=document.querySelector(".topbar .brand-mark");set(bm,"width","24px");set(bm,"height","24px");set(bm,"flex","0 0 24px");
+/* Instructions */
+var ip=document.querySelector(".instr-page");
+if(ip){
+ document.querySelectorAll(".instr-page .instr-panel").forEach(function(p){
+   var t=(p.innerText||"").trim();
+   if(/^(Mode चुनें|Mode चुनो|Choose Mode|Select Mode)$/.test(t)&&!p.querySelector(".mode-card"))set(p,"display","none");
+ });
+ var txt=ip.innerText||"";
+ var q=(txt.match(/कुल\s*(\d+)\s*सवाल/)||txt.match(/(\d+)\s*Questions/i)||[])[1];
+ var mins=(txt.match(/अवधि\s*(\d+)\s*मिनट/)||txt.match(/(\d+)\s*(?:Mins|Minutes)/i)||[])[1];
+ var marks=(txt.match(/कुल अंक\s*(\d+)/)||txt.match(/(\d+)\s*Marks/i)||[])[1];
+ var plus=(txt.match(/सही:\s*\+([\d.]+)/)||[])[1];
+ var minus=(txt.match(/गलत:\s*[−-]([\d.]+)/)||[])[1];
+ var sec=ip.querySelector(".instr-sec-line");
+ if(sec&&q&&!ip.querySelector(".er1610-chips")){
+   var d=document.createElement("div");d.className="er1610-chips";
+   var hi=/[\u0900-\u097F]/.test(sec.textContent);
+   var parts=[q+(hi?" सवाल":" Questions")];
+   if(marks)parts.push(marks+(hi?" अंक":" Marks"));
+   if(mins)parts.push(mins+(hi?" मिनट":" Mins"));
+   if(plus&&minus)parts.push("+"+plus+" / −"+minus);
+   d.innerHTML=parts.map(function(x){return '<span class="er1610-chip">'+x+"</span>";}).join("");
+   sec.parentNode.insertBefore(d,sec.nextSibling);
+ }
+ var mh=ip.querySelector(".er1300-mode-head"),mr=ip.querySelector(".mode-row");
+ if(mh&&mr){var mp=mh.parentNode;set(mp,"display","flex");set(mp,"flex-direction","column");
+   set(mh,"order","10");set(mr,"order","11");
+   mp.querySelectorAll(":scope > .instr-panel").forEach(function(p){set(p,"order","20");});
+   mp.querySelectorAll(":scope > .er-off-panel").forEach(function(p){set(p,"order","30");set(p,"min-height","48px");set(p,"padding","6px 10px");});
+ }
+ var dc=ip.querySelector(".er0540-declare");
+ if(vis(dc)){
+   var h=Math.round(dc.getBoundingClientRect().height);
+   var col=ip.querySelector(".instr-col");
+   set(col,"padding-bottom",(h+18)+"px");set(ip,"padding-bottom","0px");
+   document.querySelectorAll(".er0540-declare .ready-row").forEach(function(r){set(r,"display","block");set(r,"margin","4px 0 0");});var rb=document.querySelector("#ready-begin");set(rb,"height","48px");set(rb,"min-height","48px");set(rb,"width","100%");
+ }
+}
+/* Lamba sawal fit: test + solutions */
+document.querySelectorAll(".player-page").forEach(function(pg){
+ var stem=pg.querySelector(".er-stem")||pg.querySelector(".q-text");
+ if(!stem)return;
+ var len=(stem.innerText||"").trim().length;
+ var opts=pg.querySelectorAll(".opt-row").length;
+ if(!opts)return;
+ pg.classList.toggle("er1610-long",len>170);
+ pg.classList.toggle("er1610-xlong",len>300);
+ var short=window.innerHeight<700;
+ if(short&&len>170){set(stem,"font-size","13.5px");set(stem,"line-height","1.25");set(stem,"height","auto");set(stem,"min-height","0");set(stem,"flex","0 1 auto");set(stem,"overflow-y","auto");set(stem,"max-height",Math.max(120,window.innerHeight-490)+"px");}
+ else if(len>300){set(stem,"font-size","14.2px");set(stem,"line-height","1.29");}
+ else if(len>170){set(stem,"font-size","15px");set(stem,"line-height","1.33");}
+ if(short&&len>170){
+   pg.querySelectorAll(".opt-wrap").forEach(function(w){set(w,"min-height","48px");set(w,"height","auto");set(w,"flex","0 0 auto");});
+   pg.querySelectorAll(".opt-rows").forEach(function(w){set(w,"gap","4px");set(w,"flex","0 0 auto");set(w,"height","auto");set(w,"transform","none");});
+   pg.querySelectorAll(".q-tools button,.q-tools .tool-btn").forEach(function(w){set(w,"height","40px");set(w,"min-height","40px");});
+ }
+ pg.querySelectorAll(".opt-row").forEach(function(o){
+   if(short&&len>170){set(o,"min-height","48px");set(o,"height","auto");set(o,"flex","0 0 auto");set(o,"padding","3px 40px 3px 8px");set(o,"font-size","14px");set(o,"line-height","1.24");set(o,"margin-bottom","4px");}
+   else if(len>300){set(o,"min-height","46px");set(o,"padding","4px 42px 4px 8px");set(o,"font-size","14.5px");set(o,"line-height","1.27");set(o,"margin-bottom","4px");}
+   else if(len>170){set(o,"min-height","48px");set(o,"padding","5px 44px 5px 9px");set(o,"font-size","15px");set(o,"line-height","1.3");set(o,"margin-bottom","5px");}
+ });
+});
+}catch(e){}}
+fix();if(window.__erRegFix)window.__erRegFix(fix);setInterval(fix,150);
+(function loop(){try{if(window.innerWidth<=640&&window.innerHeight<700&&document.querySelector(".player-page"))fix();}catch(e){}requestAnimationFrame(loop);})();
+try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});}catch(e){}
+})();
 </script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
