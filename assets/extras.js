@@ -1633,7 +1633,7 @@ f();0/*er-old18 interval band*/;})();
     var qt=qa.querySelector('.q-tools');
     set(qt,{'display':'flex','flex':'1 1 100%','gap':'8px','height':'auto','margin':'0'});
     if(qt)qt.querySelectorAll('.tool-btn').forEach(function(t){if(t.offsetParent)set(t,{'flex':'1 1 0','height':'44px','min-height':'44px','font-size':'15px','font-weight':'700'});});
-    set(qa.querySelector('.q-text'),{'flex':'0 0 auto','height':'auto','min-height':'0','max-height':'18dvh','overflow-y':'auto','margin':'8px 0 0','font-size':'17px','line-height':'1.45'});
+    set(qa.querySelector('.q-text'),{'flex':'0 0 auto','height':'auto','min-height':'0','max-height':'min(calc(8.7em + 2px),23dvh)','overflow-y':'auto','margin':'8px 0 0','font-size':'17px','line-height':'1.45'});
     set(qa.querySelector('.opt-rows'),{'flex':'0 0 auto','display':'flex','flex-direction':'column','gap':'8px','margin-top':'10px','height':'auto','max-height':'none'});
     qa.querySelectorAll('.opt-row').forEach(function(o){set(o,{'min-height':'54px','height':'auto','padding':'10px 12px','font-size':'16px','line-height':'1.35','align-items':'center','box-sizing':'border-box'});});
     set(qa,{'display':'flex','flex-direction':'column','overflow-y':'auto'})/*er-ac0450*/;set(qa.querySelector('.sol-body'),{'position':'static','flex':'0 0 auto','margin-top':'12px'});
@@ -2102,7 +2102,7 @@ f();0/*er-old18 interval band*/;})();
   // lamba sawal: neeche halka fade taaki pata chale aur hai (scroll par hat jaye)
   document.querySelectorAll('.player-page .q-text').forEach(function(el){
     var over=el.scrollHeight>el.clientHeight+4, atEnd=el.scrollTop+el.clientHeight>=el.scrollHeight-4;
-    var m=(over&&!atEnd)?'linear-gradient(to bottom,#000 88%,transparent 100%)':'none';
+    var m='none'; /* er-ac0645 fade hata, strip hai */
     if(el.style.getPropertyValue('-webkit-mask-image')!==m){el.style.setProperty('-webkit-mask-image',m,'important');el.style.setProperty('mask-image',m,'important');}
     if(!el.__erM0440s){el.__erM0440s=1;el.addEventListener('scroll',function(){f();},{passive:true});}});
   // home/list/instr/result kasaa
@@ -2293,7 +2293,7 @@ f();0/*er-old18 interval band*/;})();
   var area=document.querySelector('.player-page .q-area'),stem=document.querySelector('.player-page .er-stem'),opts=document.querySelector('.player-page .opt-rows'),head=document.querySelector('.player-page .q-head-row');
   if(area&&stem&&opts&&head){
     var avail=area.clientHeight-head.offsetHeight-opts.offsetHeight-16;
-    if(avail>80){var content=stem.scrollHeight;var h;if(content<=avail){h=Math.max(44,content);}else{h=Math.floor((avail-10)/22.5)*22.5+6;}set(stem,{'flex':'1 1 auto','min-height':'44px','height':'auto','max-height':'none','overflow-y':'auto','padding':'2px 4px 28px 0','margin-bottom':'0'})/*er-ac0450*/;var chip=area.querySelector('.er-stem-more');if(chip){set(chip,{'top':Math.round(stem.offsetTop+stem.offsetHeight+3)+'px','right':'16px'});}}
+    if(avail>80){var content=stem.scrollHeight;var h;if(content<=avail){h=Math.max(44,content);}else{h=Math.floor((avail-10)/22.5)*22.5+6;}set(stem,{'flex':'1 1 auto','min-height':'44px','height':'auto','max-height':'none','overflow-y':'auto','padding':'2px 4px 6px 0','margin-bottom':'0'})/*er-ac0450*/;var chip=area.querySelector('.er-stem-more');if(chip){set(chip,{'top':Math.round(stem.offsetTop+stem.offsetHeight+3)+'px','right':'16px'});}}
   }
  }catch(e){}}
  f();0/*er-old18 interval band*/;
@@ -2930,9 +2930,9 @@ function canon(el){
  if(!el||!el.classList||!document.body.classList.contains('player'))return null;
  var small=window.innerHeight<700,c=el.classList,fig=!!document.querySelector('.player-page.er-figmode'); /* er-m1955 */
  if(c.contains('q-text'))return{'font-size':small?'15.5px':'16.5px','line-height':'1.4','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'none','overflow-y':'visible','mask-image':'none'};
- if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'18dvh','overflow-y':'auto','margin':'0px','padding':'2px 4px 30px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
- if(c.contains('opt-rows'))return{'gap':'8px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
- if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':'68px','height':'auto'}; /* er-instr2150 */
+ if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'min(calc(8.7em + 2px),23dvh)','overflow-y':'auto','margin':'0px','padding':'2px 4px 6px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
+ if(c.contains('opt-rows'))return{'gap':'6px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
+ if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':'62px','height':'auto'}; /* er-instr2150 */
  if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'54px':'60px'),'height':'100%','padding':fig?'5px 12px':'7px 12px','transition':'none','font-size':'16.5px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
  if(c.contains('opt-text'))return{'font-size':'16.5px','line-height':'1.35'};
  if(c.contains('q-area'))return{'display':'flex','flex-direction':'column','height':'100%','min-height':'0px','justify-content':'flex-start','gap':'0px','padding-top':'0px','padding-bottom':'0px'};
@@ -2980,7 +2980,7 @@ function set(el,prop,val){if(el&&el.style.getPropertyValue(prop)!==val)el.style.
 function fix(){
  var pg=document.querySelector('.player-page');if(!pg)return;
  /* er-m2005: pehli paint se hi settled layout — bhasha/filter aur timer apni jagah par, section kata nahi */
- try{var hd=pg.querySelector('.q-head-row'),sr=pg.querySelector('.tb-sections-right'),tl=pg.querySelector('.q-tools');if(hd&&sr&&sr.parentElement!==hd)hd.insertBefore(sr,tl||null);var tm=pg.querySelector('.q-timer'),tr=pg.querySelector('.tb-top-right');if(tm&&tr&&tm.parentElement!==tr)tr.insertBefore(tm,tr.firstChild);pg.querySelectorAll('.q-head-meta > *').forEach(function(ch){if(/^Marks /.test(ch.textContent))ch.textContent=ch.textContent.replace(/^Marks /,'');}); /* er-m2005b */var st=pg.querySelector('.er-stem');if(st){var more=st.scrollHeight>st.clientHeight+6&&st.scrollTop+st.clientHeight<st.scrollHeight-6;var mk=more?'linear-gradient(to bottom,#000 88%,transparent 100%)':'none';if(st.style.webkitMaskImage!==mk){st.style.webkitMaskImage=mk;st.style.maskImage=mk;}}}catch(e){}
+ try{var hd=pg.querySelector('.q-head-row'),sr=pg.querySelector('.tb-sections-right'),tl=pg.querySelector('.q-tools');if(hd&&sr&&sr.parentElement!==hd)hd.insertBefore(sr,tl||null);var tm=pg.querySelector('.q-timer'),tr=pg.querySelector('.tb-top-right');if(tm&&tr&&tm.parentElement!==tr)tr.insertBefore(tm,tr.firstChild);pg.querySelectorAll('.q-head-meta > *').forEach(function(ch){if(/^Marks /.test(ch.textContent))ch.textContent=ch.textContent.replace(/^Marks /,'');}); /* er-m2005b */var st=pg.querySelector('.er-stem');if(st){var more=st.scrollHeight>st.clientHeight+6&&st.scrollTop+st.clientHeight<st.scrollHeight-6;var mk=more?'none':'none';if(st.style.webkitMaskImage!==mk){st.style.webkitMaskImage=mk;st.style.maskImage=mk;}}}catch(e){}
  pg.classList.toggle('er-figmode',!!pg.querySelector('.q-fig')); pg.querySelectorAll('.q-fig img,.opt-row img').forEach(function(im){try{if(im.loading!=='eager')im.loading='eager';im.decoding='async';if(im.closest('.q-fig'))im.fetchPriority='high';}catch(e){}}); /* er-m1955 */
  for(var i=1;i<=6;i++)if(pg.classList.contains('er-fit-'+i))pg.classList.remove('er-fit-'+i);
  pg.querySelectorAll('.q-text,.er-stem,.opt-rows,.opt-wrap,.opt-row,.opt-text,.q-area,.player-main,.player-footer,.foot-btn,.tb-topbar,.tb-sections,.section-pill,.q-prog,.q-head-row,.q-tools,.tb-sections-right,.q-tools button,.tb-sections-right select,.tb-sections-right button,.opt-row img,.q-fig,.q-fig img,.q-no,.q-head-meta').forEach(function(el){
@@ -3245,7 +3245,7 @@ function fix(){
   imp(e,'font-size',window.innerWidth<=380?'11.5px':'12px');
   imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');});
  page.querySelectorAll('.tb-sections-right .view-select').forEach(function(e,i){
-  var w=window.innerWidth<=380?(i===0?'68px':'60px'):(i===0?'74px':'64px');
+  var w=window.innerWidth<=380?(i===0?'80px':'72px'):(i===0?'80px':'72px');
   imp(e,'width',w);imp(e,'min-width',w);imp(e,'max-width',w);imp(e,'flex','0 0 '+w);
   imp(e,'height','40px');imp(e,'min-height','40px');imp(e,'font-size','12.5px');
   imp(e,'padding','0 14px 0 8px');});

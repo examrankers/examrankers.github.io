@@ -666,3 +666,24 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .er0540-declare .ready-row button,.er0540-declare button{min-height:48px!important;height:48px!important;font-size:15.5px!important;width:100%!important}
  .player-page .q-text{padding-bottom:32px!important;scroll-padding-bottom:32px!important}
 }
+
+/* er-ac0645 test: All/language select poora, sawal poori pankti, footer chauda; Instructions offline fold + compact */
+@media (max-width:640px){
+ .player-page .q-head-row .view-select{height:38px!important;min-height:38px!important;font-size:13.5px!important;padding:0 20px 0 9px!important;border-radius:10px!important}
+ .player-page .q-head-row .view-select:first-child{width:80px!important;min-width:80px!important}
+ .player-page .q-head-row .view-select:nth-child(2){width:70px!important;min-width:70px!important}
+ .player-page .tb-sections button,.player-page .section-tabs button{min-height:40px!important;height:40px!important}
+ .player-page .opt-rows{gap:6px!important}
+ .player-page .opt-row{min-height:62px!important;padding-top:8px!important;padding-bottom:8px!important}
+ .player-page .player-footer button{font-size:14.5px!important;padding:0 4px!important;white-space:nowrap!important}
+ .player-page .player-footer .er0645-qbtn{flex:0 0 58px!important;min-width:58px!important;font-size:21px!important}
+ .instr-page .instr-title{font-size:19px!important;line-height:1.25!important;margin:2px 0 4px!important}
+ .instr-page .instr-sub,.instr-page .instr-sec-line{font-size:13px!important;line-height:1.35!important;margin:2px 0!important}
+ .instr-page .instr-notes{margin:6px 0!important}
+ .instr-page .instr-panel{padding:11px 13px!important;margin:8px 0!important}
+ .instr-page .instr-list li{font-size:14.5px!important;line-height:1.45!important;margin:2px 0!important}
+ .instr-page .er0645-off{padding:0!important;overflow:hidden!important}
+ .instr-page .er0645-off>*:first-child{display:flex!important;align-items:center!important;min-height:48px!important;margin:0!important;padding:6px 13px!important;cursor:pointer!important;font-size:15.5px!important}
+ .instr-page .er0645-off:not(.er0645-open)>*:not(:first-child){display:none!important}
+ .instr-page .er0645-off.er0645-open{padding-bottom:11px!important}
+}
