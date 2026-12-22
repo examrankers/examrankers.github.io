@@ -3958,6 +3958,44 @@ document.addEventListener("keydown",function(ev){var m=menu();
 document.addEventListener("click",function(){[60,300,900].forEach(function(t){setTimeout(sync,t);});},true);
 sync();setInterval(sync,700);
 })();
+</script><script>/* er-ac1145-js: Result par Solutions/Analysis pehle se taiyaar, dabate hi loading, atke to dobara koshish */
+(function(){if(window.__erAc1145)return;window.__erAc1145=1;
+var preloaded=false;
+function preload(){try{if(typeof erLoadTools==="function")erLoadTools(function(){});}catch(e){}}
+function watch(){
+ var btn=document.getElementById("btn-solutions")||document.getElementById("btn-analysis");
+ if(btn&&btn.offsetParent){if(!preloaded){preloaded=true;preload();}}
+ else if(!btn){preloaded=false;}
+ var qa=document.querySelector(".player-page .q-area");
+ if(qa&&window.innerWidth<=640){
+  qa.querySelectorAll(".er-stem,.q-text").forEach(function(e){
+   e.style.setProperty("overflow-y","auto","important");
+   e.style.setProperty("overflow-x","hidden","important");
+   e.style.setProperty("max-height","min(calc(10.6em),30dvh)","important");
+   e.style.setProperty("min-height","0","important");
+  });
+ }
+}
+document.addEventListener("click",function(ev){
+ var t=ev.target&&ev.target.closest?ev.target.closest("#btn-solutions,#btn-solutions2,#btn-analysis,button"):null;
+ if(!t)return;
+ var txt=(t.textContent||"").trim();
+ if(/^Submit/.test(txt)){preload();return;}
+ if(t.id!=="btn-solutions"&&t.id!=="btn-solutions2"&&t.id!=="btn-analysis")return;
+ var kind=t.id==="btn-analysis"?"analysis":"solutions";
+ var before=location.hash;
+ t.classList.add("er1145-loading");t.setAttribute("aria-busy","true");
+ preload();
+ setTimeout(function(){
+  if(location.hash!==before||!document.body.contains(t))return;
+  var m=(before||"").match(/^#\/(?:result|analysis|solutions)\/([^/]+)\/(\d+)/);
+  if(m){location.hash="#/"+kind+"/"+m[1]+"/"+m[2]+(kind==="solutions"?"/0":"");
+   try{if(typeof erRestoreFromHash==="function")erRestoreFromHash();}catch(e){}}
+ },7000);
+ setTimeout(function(){t.classList.remove("er1145-loading");t.removeAttribute("aria-busy");},12000);
+},true);
+watch();setInterval(watch,600);
+})();
 </script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
