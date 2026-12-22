@@ -3341,3 +3341,26 @@ if(st){var more=st.scrollHeight>st.clientHeight+4&&st.scrollTop<st.scrollHeight-
 try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 setInterval(fix,400);fix();})();
 
+
+;/*er-ac2230b: header ek pankti sthir, naam kata nahi, result tile/solutions saaf*/
+(function(){if(window.__er2230b)return;window.__er2230b=1;
+var imp=function(e,k,v){try{if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}};
+var fix=function(){try{if(window.innerWidth>640)return;
+var ti=document.querySelector('.topbar-in');if(ti){imp(ti,'align-items','center');imp(ti,'column-gap','4px')}
+var br=document.querySelector('.topbar-in .brand');if(br){imp(br,'flex','0 0 auto');imp(br,'width','auto');imp(br,'overflow','visible');imp(br,'gap','5px');imp(br,'padding','0')}
+var bt=document.querySelector('.topbar-in .brand-text');if(bt){imp(bt,'font-size','11.5px');imp(bt,'letter-spacing','-.3px');imp(bt,'white-space','nowrap');imp(bt,'overflow','visible')}
+var ic=document.querySelector('.topbar-in .top-icons');if(ic){imp(ic,'display','flex');imp(ic,'align-items','center');imp(ic,'gap','4px');imp(ic,'flex','0 0 auto');imp(ic,'margin-left','auto')}
+document.querySelectorAll('.topbar-in .lang-wrap,.topbar-in .er-ui-lang').forEach(function(e){imp(e,'flex','0 0 84px');imp(e,'width','84px');imp(e,'margin','0')});
+var lb=document.querySelector('.topbar-in .er-login-btn');if(lb){imp(lb,'flex','0 0 36px');imp(lb,'width','36px');imp(lb,'height','44px');imp(lb,'margin','0')}
+var dw=document.querySelector('.topbar-in .er-dots-wrap');if(dw){imp(dw,'flex','0 0 36px');imp(dw,'width','36px')}
+document.querySelectorAll('.topbar-in .er-ui-lang button,.topbar-in .lang-wrap button').forEach(function(e){imp(e,'font-size','11px');imp(e,'padding','0 3px');imp(e,'white-space','nowrap')});
+document.querySelectorAll('.player-page .tb-sections .section-pill').forEach(function(e){imp(e,'flex','1 1 0');imp(e,'min-width','0');imp(e,'font-size','12.5px');imp(e,'padding','0 2px');imp(e,'white-space','nowrap');imp(e,'overflow','hidden')});
+document.querySelectorAll('.player-page .tb-sections').forEach(function(e){imp(e,'flex-wrap','wrap');imp(e,'max-height','none');imp(e,'height','auto');imp(e,'overflow','visible')});
+document.querySelectorAll('.player-page .tb-sections .tb-sections-right').forEach(function(e){imp(e,'flex','1 1 100%');imp(e,'order','9');imp(e,'display','flex');imp(e,'justify-content','flex-end');imp(e,'gap','6px');imp(e,'margin-top','4px')});
+document.querySelectorAll('.report-tile .sub2').forEach(function(e){imp(e,'font-size','8.5px');imp(e,'letter-spacing','-.2px');imp(e,'white-space','nowrap');imp(e,'overflow','visible')});
+document.querySelectorAll('.player-page .sol-body .q-tools').forEach(function(e){imp(e,'display','flex');imp(e,'gap','8px');imp(e,'width','100%');imp(e,'background','transparent');imp(e,'overflow','visible')});
+document.querySelectorAll('.player-page .sol-body>p>.tool-btn').forEach(function(e){imp(e,'background','rgba(255,255,255,.12)');imp(e,'color','#fff');imp(e,'width','100%')});
+}catch(x){}};
+try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
+setInterval(fix,400);fix();})();
+
