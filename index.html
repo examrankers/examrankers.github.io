@@ -3344,17 +3344,17 @@ function fix(){
  if(!document.querySelector(".player-page,.series-tabs,.series-filter,.instr-back"))return;
  fixing=true;
  try{
-  all(".player-page .tb-topbar",function(e){pin(e,"52px");set(e,"padding","4px 8px");set(e,"flex-wrap","nowrap");set(e,"align-items","center");});
-  all(".player-page .tb-sections",function(e){pin(e,"50px");set(e,"padding","3px 6px");set(e,"align-items","center");});
+  all(".player-page .tb-topbar",function(e){pin(e,"48px");set(e,"padding","4px 8px");set(e,"flex-wrap","nowrap");set(e,"align-items","center");});
+  all(".player-page .tb-sections",function(e){pin(e,"42px");set(e,"padding","3px 6px");set(e,"align-items","center");});
   all(".player-page .section-pill",function(e){pin(e,"44px");});
-  all(".player-page .view-select",function(e){pin(e,"44px");});
-  all(".player-page .tool-btn",function(e){pin(e,"44px");});
+  all(".player-page .view-select",function(e){pin(e,"41px");});
+  all(".player-page .tool-btn",function(e){pin(e,"41px");});
   all(".player-page .tb-back,.player-page .fullscreen-btn",function(e){pin(e,"44px");set(e,"min-width","44px");});
   all(".player-page .opt-row",function(e){set(e,"min-height","48px");});
   all(".player-page .opt-rows",function(e){set(e,"gap","8px");});
   all(".player-page .foot-btn",function(e){pin(e,"48px");});
-  all(".player-page .q-head-row",function(e){pin(e,"90px");});/*er-ac0230*/
-  all(".player-page .q-tools",function(e){pin(e,"44px");});
+  all(".player-page .q-head-row",function(e){pin(e,"82px");});/*er-ac0230*/
+  all(".player-page .q-tools",function(e){pin(e,"41px");});
   all(".player-page .er-stem",function(e){set(e,"height","auto");set(e,"min-height","48px");set(e,"max-height","none");set(e,"overflow-y","auto");set(e,"flex","1 1 auto");});/*er-ac0230: chhota sawal chhoti patti, lamba sawal cap par scroll*/
   all(".player-page .opt-wrap",function(e){set(e,"margin","0");set(e,"padding","0");});
   all(".player-page .opt-text",function(e){set(e,"font-size","15px");set(e,"line-height","1.32");});
@@ -3942,6 +3942,21 @@ function fix(){if(window.innerWidth>640)return;
 document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener("resize",fix);
 (window.__erRegFix?window.__erRegFix(fix):null);setInterval(fix,700);
+})();
+</script><script>/* er-ac1120-js: dots menu band/khula sahi, bahar dabane par band */
+(function(){if(window.__erAc1120)return;window.__erAc1120=1;
+function menu(){return document.querySelector(".er-dots-menu");}
+function sync(){var m=menu();if(!m)return;
+ m.style.setProperty("display",m.hidden?"none":"flex","important");
+ var b=document.querySelector(".er-dots-btn");
+ if(b)b.setAttribute("aria-expanded",m.hidden?"false":"true");}
+document.addEventListener("click",function(ev){var m=menu();if(!m||m.hidden)return;
+ var w=document.querySelector(".er-dots-wrap");
+ if(w&&!w.contains(ev.target)){m.hidden=true;sync();}},true);
+document.addEventListener("keydown",function(ev){var m=menu();
+ if(ev.key==="Escape"&&m&&!m.hidden){m.hidden=true;sync();}});
+document.addEventListener("click",function(){[60,300,900].forEach(function(t){setTimeout(sync,t);});},true);
+sync();setInterval(sync,700);
 })();
 </script></body>
 </html>
