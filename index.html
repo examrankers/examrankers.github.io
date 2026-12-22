@@ -3622,7 +3622,7 @@ function fix(){
    if(stem&&opts){
     S(opts,"transform","none");S(opts,"margin-top","0px");
     S(stem,"mask-image","none");S(stem,"-webkit-mask-image","none");
-    S(stem,"padding-bottom","6px");S(stem,"max-height",Math.round((parseFloat(getComputedStyle(stem).lineHeight)||25)*(window.innerHeight>=720?7:6)+10)+"px");
+    S(stem,"padding-bottom","6px");S(stem,"max-height",(page.querySelector(".tb-sections .view-select")||page.querySelector(".er1430-solrow"))?"none":Math.round((parseFloat(getComputedStyle(stem).lineHeight)||25)*(window.innerHeight>=720?8:7)+6)+"px");
     var strip=page.querySelector(".er0625-strip");
     if(!strip||strip.nextElementSibling!==opts){
      if(strip)strip.remove();
@@ -3636,7 +3636,7 @@ function fix(){
     if(strip.textContent!==label)strip.textContent=label;
     var more=stem.scrollHeight>stem.clientHeight+8&&(stem.scrollTop+stem.clientHeight<stem.scrollHeight-8);
     S(strip,"visibility",more?"visible":"hidden");
-    S(strip,"height","22px");S(strip,"min-height","22px");
+    S(strip,"height",more?"22px":"0px");S(strip,"min-height",more?"22px":"0px");S(strip,"margin",more?"2px 0 4px":"0px");S(strip,"padding",more?"":"0px");
    }
    page.querySelectorAll("button").forEach(function(b){
     if(/^(Pause|Mark|Bookmark|Tools)/.test((b.textContent||"").trim())){S(b,"min-height","40px");S(b,"height","40px");}
@@ -3971,7 +3971,7 @@ function watch(){
   qa.querySelectorAll(".er-stem,.q-text").forEach(function(e){
    e.style.setProperty("overflow-y","auto","important");
    e.style.setProperty("overflow-x","hidden","important");
-   e.style.setProperty("max-height","min(calc(10.6em),30dvh)","important");
+   e.style.setProperty("max-height","min(calc(13em),34dvh)","important");
    e.style.setProperty("min-height","0","important");
   });
  }
@@ -4088,6 +4088,11 @@ function watch(){try{
 }catch(e){}}
 watch();setInterval(watch,600);
 })();
+</script><script>/* er-ac1430-js: ek-screen fit marker */
+(function(){if(window.__erAc1430)return;window.__erAc1430=1;
+function mark(){try{var p=document.querySelector(".player-page");if(!p)return;p.classList.add("er1430-fit");var rw=p.querySelector(".rate-wrap");if(rw&&getComputedStyle(rw).display!=="none")rw.style.setProperty("display","none","important");
+}catch(e){}}
+mark();setInterval(mark,700);})();
 </script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
