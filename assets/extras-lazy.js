@@ -2612,3 +2612,22 @@ sb.querySelectorAll(':scope>p').forEach(function(e){imp(e,'margin','0 0 8px');va
 try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 setInterval(fix,150);fix();})();
 
+
+;/*er-ac2200: header pill takraav band, test mein taare nahi, lambe sawal par fade sanket*/
+(function(){if(window.__er2200)return;window.__er2200=1;
+var imp=function(e,k,v){try{if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}};
+var fix=function(){try{if(window.innerWidth>640)return;
+document.querySelectorAll('.tb-topbar .rate-wrap').forEach(function(e){imp(e,'display','none')});
+var ti=document.querySelector('.topbar-in .top-icons');if(ti){imp(ti,'display','flex');imp(ti,'align-items','center');imp(ti,'gap','6px');imp(ti,'flex','0 0 auto')}
+document.querySelectorAll('.topbar-in .er-m0110-lp').forEach(function(e){imp(e,'padding','0 5px');imp(e,'font-size','12px');imp(e,'height','34px');imp(e,'line-height','34px');imp(e,'white-space','nowrap')});
+var lb=document.querySelector('.topbar-in .er-login-btn');if(lb){imp(lb,'flex','0 0 42px');imp(lb,'width','42px');imp(lb,'margin','0')}
+document.querySelectorAll('.report-tile .sub2').forEach(function(e){imp(e,'font-size','9.5px');imp(e,'line-height','1.25');imp(e,'white-space','normal');imp(e,'overflow-wrap','anywhere')});
+document.querySelectorAll('.report-tile .lbl').forEach(function(e){imp(e,'font-size','12.5px');imp(e,'white-space','nowrap')});
+var st=document.querySelector('.player-page .er-stem');
+if(st){var more=st.scrollHeight>st.clientHeight+4&&st.scrollTop<st.scrollHeight-st.clientHeight-4;
+ if(more!==st.classList.contains('er2200-more'))st.classList.toggle('er2200-more',more);
+ if(!st.__er2200){st.__er2200=1;st.addEventListener('scroll',fix,{passive:true});}}
+}catch(x){}};
+try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
+setInterval(fix,400);fix();})();
+
