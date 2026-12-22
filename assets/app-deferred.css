@@ -302,3 +302,15 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .opt-row{min-height:60px!important}
  .player-page .er-stem,.player-page .q-text,.player-page .opt-text{letter-spacing:0!important;word-spacing:normal!important;text-align:left!important}
 }
+
+/* er-ac0815 test: upar patti ek pankti, sawal 7 poori pankti, vikalp 56px */
+@media (max-width:640px){
+ .player-page .tb-topbar{height:50px!important;min-height:50px!important;max-height:50px!important;padding:4px 8px!important;gap:6px!important;box-sizing:border-box!important}
+ .player-page .tb-title-wrap{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+ .player-page .tb-title-wrap b{display:none!important}
+ .player-page .tb-title-wrap span{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13px!important;line-height:1.25!important}
+ .player-page .tb-back,.player-page .fullscreen-btn{width:40px!important;height:40px!important;min-height:40px!important;flex:0 0 40px!important}
+ .player-page .section-pill{height:40px!important;min-height:40px!important}
+ .player-page .opt-row{min-height:56px!important}
+ .player-page .er-stem,.player-page .q-text{overflow-y:auto!important;padding-bottom:4px!important;box-sizing:border-box!important}
+}
