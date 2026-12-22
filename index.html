@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>/* er-ac1035 mobile: Instructions patti chhoti, Mode poora, dots menu saaf */</script><script>/* er-ac1005 mobile: Submit taalika saaf, header ek pankti, card ginati andar */</script><script>/* er-ac0940 mobile: Instructions chhota, vikalp X apni jagah, sawal 6 poori pankti */</script><script>/* er-ac0915: tez fixer ghadiyaan 400ms se tez nahi - test screen hilna aur phone garam hona band, timer asal samay se chalta hai isliye sahi rehta hai */(function(){if(window.__erIv0915)return;window.__erIv0915=1;var o=window.setInterval;window.setInterval=function(f,d){if(typeof d==='number'&&d>0&&d<400)d=400;return o.apply(window,[f,d].concat([].slice.call(arguments,2)));};})();</script><!-- er-m1225: home halka, dohraayi CSS hati --><style id="er-m1145-skel">body{background:#eef1f8;margin:0}.er-skel{position:fixed;inset:0;z-index:9980;background:#eef1f8;padding:14px;pointer-events:none;overflow:hidden}.er-skel .sk-bar{height:52px;border-radius:14px;background:#fff;margin-bottom:12px}.er-skel .sk-hero{height:132px;border-radius:18px;background:linear-gradient(120deg,#1e2a6b,#3b2a8f);margin-bottom:12px}.er-skel .sk-card{height:86px;border-radius:16px;background:#fff;margin-bottom:10px}.er-skel .sk-shim{position:relative;overflow:hidden}.er-skel .sk-shim:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:erSkelShim 1.15s infinite}@keyframes erSkelShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.er-skel .sk-shim:after{animation:none}}</style><style>/* er-ac1805-early: test screen pehli paint se sthir */@media(max-width:640px){html body .player-page .q-tools .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}html body .player-page .tb-title-wrap span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}html body .player-page .er-stem{max-height:214px!important}}@media(max-width:380px){html body .player-page .er-stem{max-height:190px!important}}</style>
+  <head><script>/* er-ac1655-gov: layout-fixer bheed shaant - naap: home 5s mein 344 interval + 357 mutation callback, test mein 3784 mutation callback (757/s). Fixer band nahi, bas ek saath jama karke chalenge; timer asal samay se chalta hai. */
+(function(){if(window.__erAc1655Gov)return;window.__erAc1655Gov=1;
+var oSI=window.setInterval;
+window.setInterval=function(f,d){if(typeof d==='number'&&d>0&&d<1200)d=1200;return oSI.apply(window,[f,d].concat([].slice.call(arguments,2)));};
+var oMO=window.MutationObserver;
+if(oMO){window.MutationObserver=function(cb){var pend=null,timer=0,self=null;
+ function fire(){timer=0;var a=pend;pend=null;if(a)cb(a[0],a[1]);}
+ self=new oMO(function(rec,obs){pend=[rec,obs];if(!timer)timer=setTimeout(fire,250);});
+ return self;};}
+var oRAF=window.requestAnimationFrame;
+if(oRAF){window.requestAnimationFrame=function(f){if(f&&f.name==='loop'){return setTimeout(function(){oRAF.call(window,f);},120);}return oRAF.call(window,f);};}
+})();
+</script><script>/* er-ac1035 mobile: Instructions patti chhoti, Mode poora, dots menu saaf */</script><script>/* er-ac1005 mobile: Submit taalika saaf, header ek pankti, card ginati andar */</script><script>/* er-ac0940 mobile: Instructions chhota, vikalp X apni jagah, sawal 6 poori pankti */</script><script>/* er-ac0915: tez fixer ghadiyaan 400ms se tez nahi - test screen hilna aur phone garam hona band, timer asal samay se chalta hai isliye sahi rehta hai */(function(){if(window.__erIv0915)return;window.__erIv0915=1;var o=window.setInterval;window.setInterval=function(f,d){if(typeof d==='number'&&d>0&&d<400)d=400;return o.apply(window,[f,d].concat([].slice.call(arguments,2)));};})();</script><!-- er-m1225: home halka, dohraayi CSS hati --><style id="er-m1145-skel">body{background:#eef1f8;margin:0}.er-skel{position:fixed;inset:0;z-index:9980;background:#eef1f8;padding:14px;pointer-events:none;overflow:hidden}.er-skel .sk-bar{height:52px;border-radius:14px;background:#fff;margin-bottom:12px}.er-skel .sk-hero{height:132px;border-radius:18px;background:linear-gradient(120deg,#1e2a6b,#3b2a8f);margin-bottom:12px}.er-skel .sk-card{height:86px;border-radius:16px;background:#fff;margin-bottom:10px}.er-skel .sk-shim{position:relative;overflow:hidden}.er-skel .sk-shim:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:erSkelShim 1.15s infinite}@keyframes erSkelShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.er-skel .sk-shim:after{animation:none}}</style><style>/* er-ac1805-early: test screen pehli paint se sthir */@media(max-width:640px){html body .player-page .q-tools .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}html body .player-page .tb-title-wrap span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}html body .player-page .er-stem{max-height:214px!important}}@media(max-width:380px){html body .player-page .er-stem{max-height:190px!important}}</style>
     <meta charset="utf-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
@@ -4225,6 +4237,43 @@ document.querySelectorAll(".player-page").forEach(function(pg){
 fix();if(window.__erRegFix)window.__erRegFix(fix);setInterval(fix,150);
 (function loop(){try{if(window.innerWidth<=640&&window.innerHeight<700&&document.querySelector(".player-page"))fix();}catch(e){}requestAnimationFrame(loop);})();
 try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});}catch(e){}
+})();
+</script><script>/* er-ac1655-js: PYQ header ek pankti, home card chhote, tools kata nahi */
+(function(){if(window.__erAc1655)return;window.__erAc1655=1;
+function set(el,k,v){try{if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}catch(e){}}
+function fix(){try{if(window.innerWidth>640)return;
+var br=document.querySelector(".topbar .brand");
+set(br,"flex","0 1 104px");set(br,"max-width","104px");set(br,"min-width","0");set(br,"overflow","hidden");
+var ti=document.querySelector(".topbar .top-icons");
+set(ti,"flex","0 0 auto");set(ti,"width","auto");set(ti,"max-width","196px");set(ti,"gap","2px");set(ti,"margin-left","auto");
+var ul=document.querySelector(".topbar .er-ui-lang");
+set(ul,"flex","0 0 94px");set(ul,"width","94px");set(ul,"max-width","94px");
+if(ul)ul.querySelectorAll("button").forEach(function(x){set(x,"padding","0 2px");set(x,"font-size","12px");set(x,"min-width","0");});
+var hs=document.querySelector(".topbar .header-search");
+set(hs,"height","44px");set(hs,"min-height","44px");
+if(hs){var inp=hs.querySelector("input");set(inp,"height","44px");set(inp,"min-height","44px");set(inp,"box-sizing","border-box");}
+document.querySelectorAll(".er-cat-card").forEach(function(c){
+ set(c,"height","auto");set(c,"min-height","0");set(c,"padding","9px");set(c,"gap","3px");set(c,"justify-content","flex-start");
+ var h=c.querySelector("h3");set(h,"min-height","0");set(h,"margin","1px 0");
+ var ex=c.querySelector(".er-cat-exams");set(ex,"min-height","0");
+});
+var g=document.querySelector(".er-cat-grid");set(g,"align-items","start");
+document.querySelectorAll(".player-page .q-tools").forEach(function(t){
+ if(t.closest(".sol-body")){set(t,"position","static");set(t,"overflow","visible");set(t,"max-height","none");}
+ else{set(t,"height","auto");set(t,"min-height","44px");set(t,"max-height","none");set(t,"overflow","visible");set(t,"align-items","center");set(t,"padding","0");}
+ t.querySelectorAll("button,.tool-btn").forEach(function(x){set(x,"height","44px");set(x,"min-height","44px");set(x,"max-height","44px");set(x,"overflow","visible");});
+});
+document.querySelectorAll(".player-page .q-head-row").forEach(function(r){set(r,"height","auto");set(r,"max-height","none");set(r,"overflow","visible");});
+document.querySelectorAll(".player-page").forEach(function(pg){
+ var stem=pg.querySelector(".er-stem")||pg.querySelector(".q-text");
+ if(!stem||!pg.querySelector(".opt-row"))return;
+ var len=(stem.innerText||"").trim().length;
+ if(len>170){set(stem,"font-size","14.5px");set(stem,"line-height","1.3");
+  pg.querySelectorAll(".opt-row").forEach(function(o){set(o,"min-height","56px");set(o,"padding","5px 44px 5px 9px");set(o,"font-size","15px");set(o,"line-height","1.3");set(o,"margin-bottom","5px");});}
+});
+}catch(e){}}
+fix();if(window.__erRegFix)window.__erRegFix(fix);setInterval(fix,900);
+try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(e){}
 })();
 </script></body>
 </html>
