@@ -4121,7 +4121,7 @@ if(tb){set(tb,"display","flex");set(tb,"flex-wrap","wrap");set(tb,"max-height","
 var first=tb.querySelector(":scope > div:first-child");set(first,"display","flex");set(first,"flex","1 1 100%");set(first,"width","100%");set(first,"gap","4px");
 var right=tb.querySelector(".tb-sections-right");set(right,"display","flex");set(right,"flex","1 1 100%");set(right,"width","100%");set(right,"gap","6px");set(right,"justify-content","stretch");}
 page.querySelectorAll(".section-pill").forEach(function(p){set(p,"flex","1 1 0");set(p,"min-width","0");set(p,"height","40px");set(p,"min-height","40px");});
-page.querySelectorAll(".view-select").forEach(function(p){set(p,"flex","1 1 0");set(p,"width","0");set(p,"min-width","0");set(p,"height","40px");set(p,"min-height","40px");});
+page.querySelectorAll(".view-select").forEach(function(p,i){var w=i===0?"66px":"56px";set(p,"flex","0 0 "+w);set(p,"width",w);set(p,"min-width",w);set(p,"max-width",w);set(p,"height","36px");set(p,"min-height","36px");}); /*er-ac2020*/
 page.querySelectorAll(".rate-wrap").forEach(function(r){set(r,"display","none");});
 var hd=page.querySelector(".q-head-row");set(hd,"height","auto");set(hd,"max-height","none");set(hd,"overflow","visible");set(hd,"flex-wrap","wrap");
 var qt=page.querySelector(".q-text");set(qt,"max-height","none");set(qt,"height","auto");set(qt,"min-height","0");set(qt,"overflow","visible");set(qt,"overflow-y","visible");set(qt,"flex","0 0 auto");
@@ -4132,7 +4132,7 @@ set(sol,"margin-bottom","96px");
 sol.querySelectorAll("li").forEach(function(li){set(li,"padding-left","38px");set(li,"list-style","none");set(li,"margin","0 0 7px");});
 sol.querySelectorAll("button").forEach(function(b){if(b.classList.contains("tool-btn"))return;set(b,"color","#14235c");set(b,"background","#eef2ff");set(b,"min-height","46px");});
 sol.querySelectorAll("*").forEach(function(e){if(e.children.length===0&&/Was the solution/.test(e.textContent||""))set(e,"color","#dbe4ff");});
-sol.querySelectorAll(".q-tools").forEach(function(t){set(t,"order","9");set(t,"display","flex");set(t,"width","100%");set(t,"background","transparent");set(t,"box-shadow","none");set(t,"overflow","visible");set(t,"max-height","none");});
+sol.querySelectorAll(".q-tools").forEach(function(t){set(t,"order","99"); /*er-ac2020*/set(t,"display","flex");set(t,"width","100%");set(t,"background","transparent");set(t,"box-shadow","none");set(t,"overflow","visible");set(t,"max-height","none");});
 }catch(e){}}
 fix();if(window.__erRegFix)window.__erRegFix(fix);setInterval(fix,250);
 try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(e){}

@@ -2246,7 +2246,7 @@ function canonMap(el,c,small,fig){
  if(c.contains('q-tools'))return c.contains('tools-open')?{'height':'auto','max-height':'60dvh','flex':'1 1 100%','display':'grid','grid-template-columns':'repeat(3,1fr)','gap':'8px','width':'100%','overflow-y':'auto'}:{'height':small?'40px':'44px','flex':'1 1 100%','display':'flex','gap':'6px','width':'100%','min-width':'0px','max-width':'100%','overflow-x':'auto','flex-wrap':'nowrap'}; /* er-m2005 */
  if(c.contains('tb-sections-right'))return{'height':'34px','min-height':'34px','margin-left':'auto','display':'flex','gap':'4px','flex':'0 0 auto'}; /* er-m2005 */
  if(el.tagName==='BUTTON'&&el.closest&&el.closest('.q-tools'))return{'height':'44px','min-height':'44px','flex':'1 1 0px','min-width':'0px','white-space':'nowrap'}; /* er-m2005 */
- if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'height':'42px','min-height':'42px','width':'84px','max-width':'84px','padding':'0px 20px 0px 8px','font-size':'13.5px'}; /* er-m2005 */
+ if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'height':'42px','min-height':'42px','width':document.querySelector('.sol-body')?'61px':'84px','max-width':document.querySelector('.sol-body')?'66px':'84px','padding':'0px 18px 0px 8px','font-size':'13px'} /*er-ac2020*/; /* er-m2005 */
  if(el.tagName==='IMG'&&el.closest&&el.closest('.opt-row'))return{'height':fig?'42px':(small?'44px':'52px'),'max-height':fig?'42px':(small?'44px':'52px'),'width':'auto','max-width':'100%','object-fit':'contain','flex':'0 0 auto'};
  if(c.contains('q-fig'))return{'height':fig?'112px':(small?'116px':'148px'),'min-height':fig?'112px':(small?'116px':'148px'),'max-height':fig?'112px':(small?'116px':'148px'),'margin':'2px 0px','display':'flex','align-items':'center','justify-content':'center','overflow':'hidden','flex':'0 0 auto','box-sizing':'border-box'}; /* er-m1955 */
  if(c.contains('q-no'))return{'height':'21px','line-height':'21px'};
@@ -2583,3 +2583,32 @@ document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&
 }catch(e){}})();
 
 ;/*er-ac1950: solutions mein bhasha/filter hamesha sawal-patti mein*/(function(){if(window.__er1950)return;window.__er1950=1;var mv=function(){try{if(window.innerWidth>640)return;var pg=document.querySelector('.player-page');if(!pg||!pg.querySelector('.sol-body'))return;var hd=pg.querySelector('.q-head-row'),sr=pg.querySelector('.tb-sections-right');if(hd&&sr&&sr.parentElement!==hd)hd.appendChild(sr);}catch(e){}};try{new MutationObserver(mv).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}setInterval(mv,1000);mv();})();
+
+;/*er-ac2020: solutions sthir rakho — hal rang/aakar, bhasha box sawal-pankti mein, takraav band*/
+(function(){if(window.__er2020)return;window.__er2020=1;
+var imp=function(e,k,v){try{e.style.setProperty(k,v,'important')}catch(x){}};
+var fix=function(){try{if(window.innerWidth>640)return;var pg=document.querySelector('.player-page');if(!pg||!pg.querySelector('.sol-body'))return;
+var hd=pg.querySelector('.q-head-row'),sr=pg.querySelector('.tb-sections-right');
+if(hd&&sr&&sr.parentElement!==hd)hd.appendChild(sr);
+var sb=pg.querySelector('.sol-body');
+imp(sb,'color','#eef1ff');imp(sb,'font-size','15px');imp(sb,'line-height','1.55');
+sb.querySelectorAll('li,p,b,summary').forEach(function(e){imp(e,'color','#eef1ff');imp(e,'font-size','15px');imp(e,'line-height','1.55')});
+sb.querySelectorAll('.sol-correct-line').forEach(function(e){imp(e,'color','#ffffff');imp(e,'font-weight','700');imp(e,'margin','6px 0')});
+sb.querySelectorAll('.sol-subhead').forEach(function(e){imp(e,'color','#ffffff');imp(e,'font-size','16.5px');imp(e,'line-height','1.35');imp(e,'margin','10px 0 6px')});
+sb.querySelectorAll('.key-points>li').forEach(function(e){imp(e,'padding','2px 0 2px 34px');imp(e,'margin','0 0 8px')});
+Array.prototype.forEach.call(sb.children,function(e){imp(e,'position','static');imp(e,'transform','none');imp(e,'top','auto');imp(e,'left','auto');imp(e,'flex','0 0 auto');imp(e,'width','100%');imp(e,'box-sizing','border-box')});
+imp(sb,'display','flex');imp(sb,'flex-direction','column');imp(sb,'flex-wrap','nowrap');imp(sb,'gap','0px');
+Array.prototype.forEach.call(sb.children,function(e,i){imp(e,'order',String(i+1))});
+var tb=pg.querySelector('.tb-sections');if(tb){imp(tb,'display','flex');imp(tb,'flex-wrap','nowrap');imp(tb,'height','44px');imp(tb,'max-height','44px');imp(tb,'overflow','hidden');
+tb.querySelectorAll('.section-pill').forEach(function(e){imp(e,'flex','1 1 0');imp(e,'min-width','0');imp(e,'height','44px');imp(e,'font-size','12px');imp(e,'padding','0 2px')});}
+if(hd){imp(hd,'display','flex');imp(hd,'flex-wrap','nowrap');imp(hd,'height','46px');imp(hd,'max-height','46px');imp(hd,'overflow','hidden');imp(hd,'align-items','center');imp(hd,'gap','4px');imp(hd,'padding','5px 6px')}
+if(sr){imp(sr,'display','flex');imp(sr,'gap','4px');imp(sr,'margin-left','auto');imp(sr,'flex','0 0 auto');imp(sr,'width','auto');
+sr.querySelectorAll('.view-select').forEach(function(e,i){var w=i===0?'66px':'56px';imp(e,'width',w);imp(e,'min-width',w);imp(e,'max-width',w);imp(e,'flex','0 0 '+w);imp(e,'height','36px');imp(e,'min-height','36px');imp(e,'font-size','13px');imp(e,'padding','0 18px 0 8px')});}
+var qt=sb.querySelector('.q-tools');if(qt&&sb.lastElementChild!==qt)sb.appendChild(qt);if(qt){imp(qt,'order','99');imp(qt,'display','flex');imp(qt,'gap','8px');imp(qt,'height','44px');imp(qt,'margin','0 0 8px');imp(qt,'width','100%');
+qt.querySelectorAll('.tool-btn').forEach(function(e){imp(e,'flex','1 1 0');imp(e,'height','44px');imp(e,'position','static')});}
+sb.querySelectorAll('button.er-m0455-toggle,button.helpful-btn').forEach(function(e){imp(e,'color','#14235c');e.querySelectorAll('*').forEach(function(c){imp(c,'color','#14235c')})});
+sb.querySelectorAll(':scope>p').forEach(function(e){imp(e,'margin','0 0 8px');var btn=e.querySelector('.tool-btn');if(btn){imp(btn,'width','100%');imp(btn,'height','44px');imp(btn,'position','static')}});
+}catch(x){}};
+try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
+setInterval(fix,150);fix();})();
+
