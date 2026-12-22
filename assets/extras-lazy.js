@@ -2223,23 +2223,23 @@ function canon(el){
  if(!el||!el.classList||!document.body.classList.contains('player'))return null;
  var small=window.innerHeight<700,fig=canonFig();
  var cn=(typeof el.className==='string')?el.className:'';
- var key=cn+'|'+(small?1:0)+(fig?1:0);
+ var key=cn+'|'+(small?1:0)+(fig?1:0)+(document.querySelector('.sol-body')?'S':'T'); /*er-ac1935*/
  var hit=canonCache.get(el);if(hit&&hit.k===key)return hit.m;
  var m=canonMap(el,el.classList,small,fig);canonCache.set(el,{k:key,m:m});return m;
 } /* er-ac0915: har tatva ka tay aakaar yaad, wahi hisaab hazaaron baar nahi */
 function canonMap(el,c,small,fig){
- if(c.contains('q-text'))return el.closest('.er-sol-compact')?{'font-size':'15px','line-height':'1.34','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'105px','overflow-y':'auto','mask-image':'none'}:{'font-size':'17px','line-height':'1.5','margin':'2px 0px 0px','padding-bottom':'2px','height':'155px','max-height':'155px','overflow-y':'auto','mask-image':'none'}; /*er-ac1900*/
+ if(c.contains('q-text'))return document.querySelector('.sol-body')?{'font-size':'15px','line-height':'1.34','margin':'2px 0px 0px','padding-bottom':'2px','height':'101px','max-height':'101px','overflow-y':'auto','mask-image':'none'} /*er-ac1935*/:{'font-size':'17px','line-height':'1.5','margin':'2px 0px 0px','padding-bottom':'2px','height':'155px','max-height':'155px','overflow-y':'auto','mask-image':'none'}; /*er-ac1900*/
  if(c.contains('er-stem'))return{'flex':'0 1 auto' /*er-ac1900*/,'transition':'none','min-height':'0px','height':'159px','max-height':'159px' /*er-ac1900*/ /* er-ac1005: andar ki pankti 23.1px, theek 6 poori pankti, 7vi ki aadhi jhalak band */ /* er-ac0940: theek 6 poori pankti, agli pankti ki aadhi jhalak band */,'overflow-y':'auto','margin':'0px','padding':'2px 4px 0px 0px','padding-bottom':'0px' /* er-ac0940: neeche khaali jagah se agli pankti na jhalke */ /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':'6px','flex':'0 0 auto' /*er-ac1900*/,'margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
  if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':small?'48px':'52px','height':'auto'}; /* er-instr2150 */
- if(c.contains('opt-row'))return{'min-height':'64px' /*er-ac1900*/,'height':'auto','padding':fig?'5px 38px 5px 10px' /* er-ac1850 */:'5px 38px 5px 10px' /* er-ac1830 */ /* er-ac0940: X button ki apni jagah, vikalp path uske neeche nahi */,'transition':'none','font-size':'15.5px','line-height':'1.3','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
+ if(c.contains('opt-row'))return{'min-height':document.querySelector('.sol-body')?'54px':'64px' /*er-ac1935*/,'height':'auto','padding':document.querySelector('.sol-body')?'4px 38px 4px 10px':'8px 38px 8px 10px' /*er-ac1935*/ /* er-ac1830 */ /* er-ac0940: X button ki apni jagah, vikalp path uske neeche nahi */,'transition':'none','font-size':'15.5px','line-height':'1.3','flex':'0 0 auto' /*er-ac1935*/,'align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
  if(c.contains('opt-text'))return{'font-size':'15.5px','line-height':'1.3'};
  if(c.contains('q-area'))return{'display':'flex','flex-direction':'column','height':'100%','min-height':'0px','justify-content':'flex-start','gap':'0px','padding-top':'0px','padding-bottom':'0px'};
  if(c.contains('player-main'))return{'flex':'1 1 auto','min-height':'0px'};
  if(c.contains('player-footer'))return{'height':small?'60px':'64px','flex':'0 0 auto','box-sizing':'border-box'};
  if(c.contains('foot-btn'))return{'height':small?'46px':'48px','min-height':small?'46px':'48px'};
  if(c.contains('tb-topbar'))return{'height':'auto','min-height':'44px','flex':'0 0 auto','padding-top':'0px','padding-bottom':'0px'}; /* er-instr2150 */
- if(c.contains('tb-sections'))return document.querySelector('.sol-body')?{'height':'auto','min-height':'44px','max-height':'none','flex':'0 0 auto','overflow-x':'visible','overflow-y':'visible','display':'flex','flex-wrap':'wrap','align-items':'center'}:{'height':'44px','min-height':'44px','flex':'0 0 auto','overflow-x':'auto','overflow-y':'hidden','display':'flex','align-items':'center'}; /* er-instr2150 */
+ if(c.contains('tb-sections'))return document.querySelector('.sol-body')?{'height':'44px','min-height':'44px','max-height':'44px','flex':'0 0 auto','overflow-x':'hidden','overflow-y':'hidden','display':'flex','flex-wrap':'nowrap','align-items':'center'} /*er-ac1935*/:{'height':'44px','min-height':'44px','flex':'0 0 auto','overflow-x':'auto','overflow-y':'hidden','display':'flex','align-items':'center'}; /* er-instr2150 */
  if(c.contains('section-pill'))return{'height':'44px','min-height':'44px','flex':'1 1 0','min-width':'44px','white-space':'nowrap','overflow':'visible','text-overflow':'clip','font-size':'13.5px','line-height':'38px','text-align':'center','padding':'0px 14px'}; /* er-instr2150 */
  if(c.contains('q-prog'))return{'height':'3px','flex':'0 0 auto'};
  if(c.contains('q-head-row'))return{'flex':'0 0 auto','margin':'0px','padding':'2px 6px 0px','gap':'2px 6px','height':'auto','min-height':'0px','display':'flex','flex-wrap':'wrap','align-items':'center'}; /* er-m2005 */
