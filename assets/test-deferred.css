@@ -1085,3 +1085,18 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .instr-page .er0645-off:not(.er0645-open)>*:not(:first-child){display:none!important}
  .instr-page .er0645-off.er0645-open{padding-bottom:11px!important}
 }
+
+/* er-ac0720 test topbar: poora naam 2 pankti, sitare hata, bhasha select poora, Hindi akshar na toote */
+@media (max-width:640px){
+ html body.player .tb-topbar{max-height:none!important;height:auto!important;gap:8px!important;padding:6px 10px!important;min-height:52px!important;align-items:center!important}
+ .player-page .tb-back{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
+ .player-page .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+ html body.player .tb-title-wrap>span{display:block!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;font-size:13px!important;line-height:1.28!important;font-weight:700!important;letter-spacing:0!important}
+ .player-page .tb-top-right{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important}
+ .player-page .q-timer{font-size:14.5px!important;padding:7px 10px!important;white-space:nowrap!important}
+ .player-page .fullscreen-btn{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
+ html body.player .tb-topbar .rate-wrap,html body.player .er0720-star{display:none!important}
+ .player-page .q-head-row .view-select{height:40px!important;min-height:40px!important;font-size:14px!important;padding:0 22px 0 10px!important;letter-spacing:0!important}
+ .player-page .er-stem,.player-page .q-text,.player-page .opt-text{text-align:left!important;letter-spacing:0!important;word-spacing:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
+ .instr-page .instr-title{font-size:18.5px!important;line-height:1.3!important}
+}
