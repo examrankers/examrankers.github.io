@@ -3996,6 +3996,46 @@ document.addEventListener("click",function(ev){
 },true);
 watch();setInterval(watch,600);
 })();
+</script><script>/* er-ac1225-js: sawal ki aadhi kati pankti band, result button poore, dohari header patti band */
+(function(){if(window.__erAc1225)return;window.__erAc1225=1;
+function snapStem(){
+ document.querySelectorAll(".player-page .er-stem,.player-page .q-text").forEach(function(e){
+  if(e.getBoundingClientRect().height<40)return;
+  if(e.scrollHeight<=e.clientHeight+2){e.style.removeProperty("height");e.style.removeProperty("min-height");return;}
+  var cs=getComputedStyle(e);var lh=parseFloat(cs.lineHeight);
+  if(!lh||isNaN(lh))lh=parseFloat(cs.fontSize)*1.45;
+  var pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+  var avail=e.clientHeight-pt-pb;if(avail<lh*2)return;
+  var lines=Math.floor(avail/lh);var want=Math.round(lines*lh+pt+pb);
+  e.style.setProperty("height",want+"px","important");e.style.setProperty("max-height",want+"px","important");e.style.setProperty("min-height",want+"px","important");e.style.setProperty("overflow-y","auto","important");e.style.setProperty("overflow-x","hidden","important");
+ });
+}
+function fixResult(){
+ var btn=document.getElementById("btn-analysis")||document.getElementById("btn-solutions");
+ if(btn&&btn.offsetParent){
+  var p=btn.parentElement;
+  if(p){p.style.setProperty("width","100%","important");p.style.setProperty("max-width","100%","important");
+   p.style.setProperty("display","flex","important");p.style.setProperty("flex-direction","column","important");
+   p.style.setProperty("gap","10px","important");p.style.setProperty("box-sizing","border-box","important");}
+  ["btn-analysis","btn-solutions","btn-solutions2","btn-retry"].forEach(function(id){
+   var x=document.getElementById(id);if(x){x.style.setProperty("width","100%","important");x.style.setProperty("max-width","100%","important");}});
+  var heads=[].filter.call(document.querySelectorAll("header,.topbar,.er-topbar,.app-header"),function(h){return h.offsetParent&&h.getBoundingClientRect().top<160;});
+  if(heads.length>1){for(var i=1;i<heads.length;i++)heads[i].style.setProperty("display","none","important");}
+ }
+}
+function fixSaveReport(){
+ [].forEach.call(document.querySelectorAll(".player-page button"),function(x){
+  var t=(x.textContent||"").trim();
+  if((t==="Save"||t==="Report")&&x.getBoundingClientRect().height>0){
+   var p=x.parentElement;
+   if(p){p.style.setProperty("background","transparent","important");p.style.setProperty("box-shadow","none","important");
+    p.style.setProperty("display","flex","important");p.style.setProperty("gap","8px","important");p.style.setProperty("width","100%","important");}
+   x.style.setProperty("flex","1 1 0","important");x.style.setProperty("min-width","0","important");
+  }});
+}
+function watch(){try{snapStem();fixResult();fixSaveReport();}catch(e){}}
+watch();setInterval(watch,400);
+})();
 </script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
