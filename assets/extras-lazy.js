@@ -2689,3 +2689,53 @@ if(document.querySelector('.sol-body')){
 try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
 setInterval(fix,250);fix();})();
 
+
+;/*er-ac2325: header sthir, neeche active sahi page, kendra poora, placeholder chhota*/
+(function(){if(window.__er2325)return;window.__er2325=1;
+var imp=function(e,k,v){try{if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}};
+var fix=function(){try{if(window.innerWidth>640)return;
+var h=(location.hash||'').toLowerCase();
+var want='Home';
+if(/test-series|#\/exam|#\/test\//.test(h))want='Test';
+else if(/search/.test(h))want='Search';
+else if(/practice/.test(h))want='Practice';
+else if(/my-study|my-progress|attempted|resume|offline|study-plan|doubt|previous-year/.test(h))want='My Study';
+document.querySelectorAll('.er-mnav-btn').forEach(function(x){
+ var on=x.textContent.indexOf(want)>=0;
+ if(on&&!x.classList.contains('active'))x.classList.add('active');
+ if(!on&&x.classList.contains('active'))x.classList.remove('active');
+});
+document.querySelectorAll('.header-search input').forEach(function(i){
+ var hi=/[\u0900-\u097F]/.test(i.placeholder||'');
+ var p=hi?'टेस्ट खोजें — ALP, CGL, NTPC…':'Search tests — ALP, CGL, NTPC…';
+ if(i.placeholder!==p)i.placeholder=p;
+});
+
+document.querySelectorAll('.topbar-brand').forEach(function(e){imp(e,'flex','0 0 auto');imp(e,'min-width','0');imp(e,'overflow','visible')});
+document.querySelectorAll('.topbar-brand .brand-text').forEach(function(e){imp(e,'font-size','11px');imp(e,'white-space','nowrap');imp(e,'overflow','visible')});
+document.querySelectorAll('.lang-wrap .er-m0110-lp').forEach(function(e){imp(e,'padding','0 4px');imp(e,'font-size','11.5px');imp(e,'height','36px')});
+document.querySelectorAll('.er-login-btn,.er-dots-btn,.topbar-in .icon-btn').forEach(function(e){imp(e,'width','44px');imp(e,'height','44px');imp(e,'min-height','44px');imp(e,'flex','0 0 44px')});
+document.querySelectorAll('.er-mnav-btn').forEach(function(x){
+ var on=x.classList.contains('active');
+ imp(x,'background',on?'rgb(255,237,213)':'transparent');
+ imp(x,'color',on?'rgb(154,52,18)':'');
+});
+var g=document.getElementById('er-study-practice');
+if(g){imp(g,'display','block');
+ [].forEach.call(g.children,function(c){imp(c,'width','100%');imp(c,'max-width','100%');imp(c,'box-sizing','border-box');imp(c,'margin-bottom','10px')});}
+
+var kc=document.getElementById('er-kendra-search-card');
+if(kc&&kc.parentElement){var kp=kc.parentElement;imp(kp,'display','block');
+ [].forEach.call(kp.children,function(c){imp(c,'width','100%');imp(c,'max-width','100%');imp(c,'box-sizing','border-box');imp(c,'margin-bottom','10px')});}
+
+document.querySelectorAll('h2,h3').forEach(function(h){if(h.textContent.indexOf('केंद्र खोजो')>=0||h.textContent.indexOf('Search a Centre')>=0){
+ var e=h;for(var i=0;i<3&&e.parentElement;i++){e=e.parentElement;imp(e,'grid-column','1 / -1');imp(e,'width','100%');imp(e,'max-width','100%');imp(e,'box-sizing','border-box')}
+}});
+document.querySelectorAll('.top-icons,.lang-wrap').forEach(function(e){imp(e,'flex','0 0 auto');imp(e,'margin-left','auto')});
+document.querySelectorAll('.lang-wrap').forEach(function(e){imp(e,'margin-left','0')});
+document.querySelectorAll('.player-page .sol-body').forEach(function(e){imp(e,'padding-bottom','92px')});
+document.querySelectorAll('.player-page .sol-body .q-tools').forEach(function(e){imp(e,'border','0');imp(e,'box-shadow','none');imp(e,'background','transparent');imp(e,'overflow','visible')});
+}catch(x){}};
+try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});}catch(x){}
+window.addEventListener('hashchange',fix);setInterval(fix,120);fix();})();
+
