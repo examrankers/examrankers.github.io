@@ -4036,6 +4036,58 @@ function fixSaveReport(){
 function watch(){try{snapStem();fixResult();fixSaveReport();}catch(e){}}
 watch();setInterval(watch,400);
 })();
+</script><script>/* er-ac1300-js: My Study dashboard tiles, Instructions Mode pehle, home button sub-page par band */
+(function(){if(window.__erAc1300)return;window.__erAc1300=1;
+var TILES=[
+ ["side-resume","Resume Test","अधूरा टेस्ट जारी रखो","Continue an unfinished test","▶"],
+ ["side-results","Attempted Tests","दिए गए टेस्ट और Result","Tests you have attempted","◷"],
+ ["side-papers","PYQ Papers","Subject → Chapter → Part","Subject → Chapter → Part","▤"],
+ ["side-practice","Practice Centre","Chapter-wise अभ्यास","Chapter-wise practice","◎"],
+ ["side-progress","My Progress","अपनी प्रगति देखो","See your progress","↗"],
+ ["side-doubt","Doubt List","चिह्नित सवाल फिर देखो","Revisit marked questions","?"],
+ ["side-offline","Offline Test","बिना Internet के टेस्ट","Tests without internet","⬇"],
+ ["side-plan","Study Plan","रोज़ की पढ़ाई की योजना","Your daily study plan","☰"]];
+function en(){try{return localStorage.getItem("erUiLangPref")==="en"}catch(e){return false}}
+function dash(){
+ var sec=document.getElementById("er-my-study");
+ if(!sec||sec.querySelector(".er1300-dash"))return;
+ var head=sec.querySelector(".er-sec-head")||sec.firstElementChild;
+ var grid=document.createElement("div");grid.className="er1300-dash";
+ TILES.forEach(function(t){
+  if(!document.getElementById(t[0]))return;
+  var b=document.createElement("button");b.type="button";b.className="er1300-tile";
+  b.innerHTML="<i>"+t[4]+"</i><b>"+t[1]+"</b><span>"+(en()?t[3]:t[2])+"</span>";
+  b.addEventListener("click",function(){var s=document.getElementById(t[0]);if(s)s.click();});
+  grid.appendChild(b);
+ });
+ if(head&&head.parentNode===sec)sec.insertBefore(grid,head.nextSibling);else sec.insertBefore(grid,sec.firstChild);
+}
+function modeFirst(){
+ var page=document.querySelector(".instr-page");if(!page||page.dataset.er1300)return;
+ var row=page.querySelector(".mode-row"),list=page.querySelector(".instr-list");
+ if(!row||!list)return;
+ var anchor=list.closest(".instr-panel")||list;
+ if(anchor===row||anchor.contains(row))return;
+ var h=document.createElement("div");h.className="er1300-mode-head";
+ h.textContent=en()?"Choose Mode":"Mode चुनो";
+ anchor.parentNode.insertBefore(h,anchor);
+ anchor.parentNode.insertBefore(row,anchor);
+ page.dataset.er1300="1";
+ [].forEach.call(page.querySelectorAll("button"),function(x){if(/ऑफ़लाइन|Offline/.test(x.textContent))x.classList.add("er1300-offline")});
+}
+function watch(){try{
+ var h=location.hash||"";
+ var sub=/#my-study|#previous-year-papers/.test(h);
+ document.body.classList.toggle("er1300-sub",sub);document.documentElement.classList.toggle("er1300-sub",sub);
+ var sb=document.getElementById("er1645-pyq-btn");
+ if(sb)sb.style.setProperty("display",sub?"none":"","important");
+ if(sub)[].forEach.call(document.querySelectorAll("button"),function(x){
+  var t=(x.textContent||"").trim();
+  if(t==="फ़िल्टर ▾"||t==="Filter ▾")x.style.setProperty("display","none","important");});
+ dash();modeFirst();
+}catch(e){}}
+watch();setInterval(watch,600);
+})();
 </script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
