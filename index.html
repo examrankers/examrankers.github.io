@@ -3455,6 +3455,43 @@ window.addEventListener("hashchange",function(){[60,350,900].forEach(function(t)
 document.addEventListener("click",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});},true);
 })();
 </script>
+
+<script>/* er-ac0520 */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,"important");}
+var busy=false,last=0;
+function fix(){
+ var now=Date.now(); if(busy||window.innerWidth>640||now-last<120)return; last=now; busy=true;
+ try{
+  var page=document.querySelector(".player-page");
+  if(!page){busy=false;return;}
+  var sol=/^#\/solutions\//.test(location.hash||"");
+  if(sol&&!page.classList.contains("er0520-sol"))page.classList.add("er0520-sol");
+  if(!sol&&page.classList.contains("er0520-sol"))page.classList.remove("er0520-sol");
+  var q=page.querySelector(".q-area");
+  if(sol&&q){
+   var body=page.querySelector(".sol-body");
+   if(body&&body.parentElement!==q)q.appendChild(body);
+   var hd=q.querySelector(".q-head-row");
+   if(hd){S(hd,"height","48px");S(hd,"max-height","48px");S(hd,"min-height","0");S(hd,"padding","4px 0 2px");S(hd,"margin","0");S(hd,"overflow","hidden");S(hd,"flex","0 0 auto");}
+   var qt=q.querySelector(":scope > .q-text");
+   if(qt){S(qt,"flex","1 1 auto");S(qt,"min-height","96px");S(qt,"overflow-y","auto");}
+   if(body){S(body,"flex","0 1 auto");S(body,"max-height","34dvh");S(body,"overflow-y","auto");S(body,"margin-top","8px");}
+   var opts=q.querySelector(".opt-rows");
+   if(opts){S(opts,"flex","0 0 auto");S(opts,"gap","5px");}
+   q.querySelectorAll(".opt-row").forEach(function(r){S(r,"min-height","44px");});
+  }
+ }catch(x){}
+ busy=false;
+}
+fix();
+try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
+setInterval(fix,350);
+window.addEventListener("resize",function(){setTimeout(fix,60);});
+window.addEventListener("hashchange",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});},true);
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
