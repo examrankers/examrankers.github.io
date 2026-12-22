@@ -1187,3 +1187,11 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .er-stem,.player-page .q-text,.player-page .opt-text{text-align:left!important;letter-spacing:0!important;word-spacing:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
  .instr-page .instr-title{font-size:18.5px!important;line-height:1.3!important}
 }
+
+/* er-ac0745 test: bhasha select poora shabd (hindi/All), Hindi shabd na toote, Pause patti 44px, sawal poori pankti */
+@media (max-width:640px){
+ .player-page .q-head-row .view-select{-webkit-appearance:none!important;appearance:none!important;height:42px!important;min-height:42px!important;font-size:15px!important;font-weight:700!important;padding:0 24px 0 12px!important;letter-spacing:0!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important}
+ .player-page .q-tools-row button,.player-page .pause-row button{min-height:44px!important;height:44px!important}
+ .player-page .opt-row{min-height:60px!important}
+ .player-page .er-stem,.player-page .q-text,.player-page .opt-text{letter-spacing:0!important;word-spacing:normal!important;text-align:left!important}
+}

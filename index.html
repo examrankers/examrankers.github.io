@@ -1220,7 +1220,7 @@ function fix(){if(window.innerWidth>640)return;
   var meta=row.querySelector(".q-meta,.q-head-meta");
   if(meta){set(meta,"flex","1 1 180px");set(meta,"min-width","0");set(meta,"display","flex");set(meta,"flex-wrap","nowrap");set(meta,"align-items","center");set(meta,"gap","4px");set(meta,"overflow","hidden");}
   if(tools&&tools!==row){set(tools,"flex","0 0 auto");set(tools,"display","flex");set(tools,"gap","5px");set(tools,"margin","0");}
-  set(b,"flex","0 0 auto");set(b,"width","auto");set(b,"min-width","64px");set(b,"height","38px");set(b,"min-height","38px");set(b,"padding","5px 12px");
+  set(b,"flex","0 0 auto");set(b,"width","auto");set(b,"min-width","64px");set(b,"height","44px");set(b,"min-height","44px");set(b,"padding","5px 12px");
  });
  var isSol=!!document.querySelector(".sol-body");
  document.querySelectorAll(".q-no").forEach(function(m){
@@ -2769,7 +2769,7 @@ document.addEventListener('click',function(){[150,600,1400].forEach(function(t){
 window.addEventListener('resize',fix);
 })();
 </script>
-<style>/* er-ac1855-early: instructions + test upar ki jagah kam, sawal zyada */@media(max-width:640px){html body .instr-panel{margin:5px 0!important;padding:7px 10px!important}html body .mode-card{padding:6px 8px!important;min-height:0!important}html body .player-page .q-head-row{gap:4px 6px!important;padding:0 2px 4px!important}html body .player-page .q-tools .tool-btn{height:38px!important;min-height:38px!important}}</style>
+<style>/* er-ac1855-early: instructions + test upar ki jagah kam, sawal zyada */@media(max-width:640px){html body .instr-panel{margin:5px 0!important;padding:7px 10px!important}html body .mode-card{padding:6px 8px!important;min-height:0!important}html body .player-page .q-head-row{gap:4px 6px!important;padding:0 2px 4px!important}html body .player-page .q-tools .tool-btn{height:44px!important;min-height:44px!important}}</style>
 <script>/* er-ac1855: mobile bada sudhaar — naap: Instructions 1565px (2 screen se zyada), test mein sawal se pehle upar ~200px (title 2 line + section + Q/marks/timer + Pause row) isliye lamba sawal andar scroll hota tha. Ab Instructions ke panel/mode/marking compact (kuch hata nahi, chaaron mode saaf bade tap), test ke upar wale hisse compact aur bachi jagah sawal ko — sawal hissa 214px cap se badhkar screen hisaab se zyada, chaaron option phir bhi poore bar ke upar. Content/sawal/hal nahi chhua. */
 (function(){
 function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
@@ -3744,6 +3744,52 @@ function fix(){
 fix();
 try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
 setInterval(fix,150);
+window.addEventListener("resize",function(){setTimeout(fix,60);});
+window.addEventListener("hashchange",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});},true);
+})();
+</script>
+
+<script>/* er-ac0745 */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,"important");}
+var busy=false,last=0;
+function stripZW(root){
+ try{var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){if(/[\u200b\u200c\ufeff]/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/[\u200b\u200c\ufeff]/g,"");}}catch(x){}
+}
+function fix(){
+ var now=Date.now(); if(busy||window.innerWidth>640||now-last<30)return; last=now; busy=true;
+ try{
+  var page=document.querySelector(".player-page");
+  if(page){
+   stripZW(page);
+   var sels=page.querySelectorAll(".q-head-row .view-select");
+   var w0=window.innerWidth<=380?"90px":"98px", w1=window.innerWidth<=380?"78px":"84px";
+   [w0,w1].forEach(function(w,i){var s=sels[i];if(!s)return;
+    S(s,"width",w);S(s,"min-width",w);S(s,"max-width",w);S(s,"flex","0 0 "+w);
+    S(s,"height","42px");S(s,"min-height","42px");S(s,"padding","0 24px 0 12px");
+    S(s,"font-size","15px");S(s,"letter-spacing","0");S(s,"appearance","none");S(s,"-webkit-appearance","none");
+    S(s,"background-image","url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E\")");
+    S(s,"background-repeat","no-repeat");S(s,"background-position","right 9px center");});
+   page.querySelectorAll("button").forEach(function(b){
+    var t=(b.textContent||"").trim();
+    if(/^(Pause|Mark|Bookmark|Tools)/.test(t)&&b.offsetParent){S(b,"height","44px");S(b,"min-height","44px");}
+   });
+   var stem=page.querySelector(".er-stem")||page.querySelector(".q-text");
+   if(stem){var lh=parseFloat(getComputedStyle(stem).lineHeight)||25;var lines=window.innerHeight>=700?6:5;
+    S(stem,"max-height",Math.round(lh*lines+14)+"px");S(stem,"letter-spacing","0");S(stem,"text-align","left");}
+   page.querySelectorAll(".opt-row").forEach(function(o){S(o,"min-height","60px");});
+   page.querySelectorAll(".opt-text").forEach(function(o){S(o,"letter-spacing","0");S(o,"text-align","left");});
+  }
+  var sol=document.querySelector(".solutions-page,.solution-page,.result-page");
+  if(sol)stripZW(sol);
+ }catch(x){}
+ busy=false;
+}
+fix();
+try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
+setInterval(fix,50);
 window.addEventListener("resize",function(){setTimeout(fix,60);});
 window.addEventListener("hashchange",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});});
 document.addEventListener("click",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});},true);
