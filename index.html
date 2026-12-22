@@ -3915,6 +3915,34 @@ window.addEventListener("hashchange",function(){[60,350,900].forEach(function(t)
 document.addEventListener("click",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});},true);
 })();
 </script>
-</body>
+<script>/* er-ac1055d-js: header 360 par ek pankti, test sawal 7 pankti jagah */
+(function(){if(window.__erAc1055d)return;window.__erAc1055d=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function all(sel,fn){document.querySelectorAll(sel).forEach(fn);}
+function fix(){if(window.innerWidth>640)return;
+ var tb=document.querySelector(".topbar-in");
+ if(tb){set(tb,"gap","3px");set(tb,"padding","4px 6px 6px");}
+ all(".topbar-in>.icon-btn",function(e){set(e,"width","40px");set(e,"min-width","40px");set(e,"height","40px");});
+ all(".topbar-brand",function(e){set(e,"min-width","0");set(e,"height","40px");set(e,"gap","4px");});
+ all(".topbar-brand img",function(e){set(e,"width","26px");set(e,"height","26px");});
+ all(".topbar-brand span,.topbar-brand b",function(e){set(e,"font-size","13.5px");set(e,"white-space","nowrap");});
+ all(".er-ui-lang",function(e){set(e,"height","38px");});
+ all(".er-ui-lang button",function(e){set(e,"padding","0 8px");set(e,"font-size","13px");set(e,"height","38px");set(e,"min-height","38px");});
+ all(".er-login-btn",function(e){set(e,"width","38px");set(e,"height","38px");set(e,"min-height","38px");});
+ all(".er-dots-wrap",function(e){set(e,"width","34px");set(e,"flex","0 0 34px");});
+ all(".er-dots-btn",function(e){set(e,"width","34px");set(e,"height","38px");set(e,"min-height","38px");});
+ all(".header-search",function(e){set(e,"height","38px");set(e,"min-height","38px");});
+ all(".tb-topbar",function(e){set(e,"height","48px");set(e,"min-height","48px");set(e,"padding","2px 8px");});
+ all(".tb-sections",function(e){set(e,"height","40px");set(e,"min-height","40px");set(e,"padding","2px 6px");});
+ all(".tb-sections button",function(e){set(e,"height","36px");set(e,"min-height","36px");});
+ all(".q-tools .tool-btn,.q-tools button",function(e){set(e,"height","40px");set(e,"min-height","40px");});
+ all(".er-stem",function(e){set(e,"max-height","170px");});
+ all(".opt-row",function(e){set(e,"min-height","60px");});
+}
+document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
+window.addEventListener("resize",fix);
+(window.__erRegFix?window.__erRegFix(fix):null);setInterval(fix,700);
+})();
+</script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
