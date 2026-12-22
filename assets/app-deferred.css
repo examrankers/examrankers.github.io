@@ -334,3 +334,27 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  html body:not(#a):not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text b{font-size:11.5px!important}
  html body:not(#a):not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text em{font-size:11px!important}
 }
+
+/* er-ac0940: Instructions ek nazar mein (Mode+Begin jaldi), vikalp X apni jagah, sawal 6 poori pankti */
+@media (max-width:640px){
+ html body:not(#a):not(#a):not(#a):not(#a) .player-page .opt-row{padding-right:48px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .player-page .elim-btn{right:2px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-title{font-size:19px!important;line-height:1.25!important;margin:2px 0 4px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-sub{font-size:12.5px!important;line-height:1.35!important;margin:0 0 2px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-sec-line{font-size:12.5px!important;line-height:1.4!important;margin:0 0 6px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-lang-row{margin:0 0 6px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-notes{margin:0 0 6px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .lang-note{font-size:12.5px!important;line-height:1.35!important;padding:7px 10px!important;margin:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel{padding:9px 12px!important;margin:6px 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel h2{font-size:16px!important;margin:0 0 5px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel li{font-size:13.5px!important;line-height:1.42!important;margin:2px 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel ol,html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel ul{margin:0!important;padding-left:20px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .mode-card{padding:8px 10px!important;min-height:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .er-off-panel{min-height:48px!important;padding:8px 12px!important;margin:6px 0!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-col{padding-bottom:176px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel{order:4!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel:has(ol){order:1!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .instr-panel:has(.mode-card){order:2!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .er-off-panel{order:5!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .instr-page .er1140-fold{order:6!important}
+}

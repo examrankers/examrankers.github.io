@@ -2229,10 +2229,10 @@ function canon(el){
 } /* er-ac0915: har tatva ka tay aakaar yaad, wahi hisaab hazaaron baar nahi */
 function canonMap(el,c,small,fig){
  if(c.contains('q-text'))return{'font-size':small?'15.5px':'16.5px','line-height':'1.4','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'none','overflow-y':'visible','mask-image':'none'};
- if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':'min(calc(8.7em - 4px),26dvh)','overflow-y':'auto','margin':'0px','padding':'2px 4px 0px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
+ if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':'min(calc(8.7em + 2px),26dvh)' /* er-ac0940: theek 6 poori pankti, agli pankti ki aadhi jhalak band */,'overflow-y':'auto','margin':'0px','padding':'2px 4px 0px 0px','padding-bottom':'0px' /* er-ac0940: neeche khaali jagah se agli pankti na jhalke */ /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':'6px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
  if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':'62px','height':'auto'}; /* er-instr2150 */
- if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'54px':'60px'),'height':'auto','padding':fig?'5px 12px':'7px 12px','transition':'none','font-size':'16.5px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
+ if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'54px':'60px'),'height':'auto','padding':fig?'5px 48px 5px 12px':'7px 48px 7px 12px' /* er-ac0940: X button ki apni jagah, vikalp path uske neeche nahi */,'transition':'none','font-size':'16.5px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
  if(c.contains('opt-text'))return{'font-size':'16.5px','line-height':'1.35'};
  if(c.contains('q-area'))return{'display':'flex','flex-direction':'column','height':'100%','min-height':'0px','justify-content':'flex-start','gap':'0px','padding-top':'0px','padding-bottom':'0px'};
  if(c.contains('player-main'))return{'flex':'1 1 auto','min-height':'0px'};
