@@ -4230,7 +4230,7 @@ document.querySelectorAll(".player-page").forEach(function(pg){
  pg.querySelectorAll(".opt-row").forEach(function(o){
    if(short&&len>170){set(o,"min-height","48px");set(o,"height","auto");set(o,"flex","0 0 auto");set(o,"padding","3px 40px 3px 8px");set(o,"font-size","14px");set(o,"line-height","1.24");set(o,"margin-bottom","4px");}
    else if(len>300){set(o,"min-height","46px");set(o,"padding","4px 42px 4px 8px");set(o,"font-size","14.5px");set(o,"line-height","1.27");set(o,"margin-bottom","4px");}
-   else if(len>170){set(o,"min-height","48px");set(o,"padding","5px 44px 5px 9px");set(o,"font-size","15px");set(o,"line-height","1.3");set(o,"margin-bottom","5px");}
+   else if(len>170){set(o,"min-height","48px");set(o,"padding","5px 38px 5px 9px" /* er-ac1830 */);set(o,"font-size","15px");set(o,"line-height","1.3");set(o,"margin-bottom","5px");}
  });
 });
 }catch(e){}}
@@ -4269,7 +4269,7 @@ document.querySelectorAll(".player-page").forEach(function(pg){
  if(!stem||!pg.querySelector(".opt-row"))return;
  var len=(stem.innerText||"").trim().length;
  if(len>170){set(stem,"font-size","14.5px");set(stem,"line-height","1.3");
-  pg.querySelectorAll(".opt-row").forEach(function(o){set(o,"min-height","56px");set(o,"padding","5px 44px 5px 9px");set(o,"font-size","15px");set(o,"line-height","1.3");set(o,"margin-bottom","5px");});}
+  pg.querySelectorAll(".opt-row").forEach(function(o){set(o,"min-height","56px");set(o,"padding","5px 38px 5px 9px" /* er-ac1830 */);set(o,"font-size","15px");set(o,"line-height","1.3");set(o,"margin-bottom","5px");});}
 });
 }catch(e){}}
 fix();if(window.__erRegFix)window.__erRegFix(fix);setInterval(fix,900);

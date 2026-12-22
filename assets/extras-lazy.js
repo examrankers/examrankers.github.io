@@ -1552,7 +1552,7 @@
   all('.section-pill',{'height':'38px','min-height':'38px','font-size':'13px','padding':'0 4px','display':'inline-flex','align-items':'center','justify-content':'center'});
   all('.player-page .q-tools',{'gap':'5px','height':'44px'});
   all('.player-page .tool-btn',{'height':'44px','min-height':'44px','font-size':'12px','letter-spacing':'-.3px','padding':'0 2px'});
-  all('.opt-row',{'padding-right':'52px','min-height':'54px'});
+  all('.opt-row',{'padding-right':'38px','min-height':'54px'} /* er-ac1830 */);
   all('.opt-text',{'min-width':'0','flex':'1 1 auto','overflow-wrap':'break-word','max-width':'calc(100vw - 170px)'});
   all('.opt-wrap>button:not(.opt-row)',{'width':'40px','height':'44px','right':'4px'});
   all('.player-footer button',{'height':'48px','min-height':'48px','font-size':'13px','letter-spacing':'-.4px','white-space':'nowrap','padding':'0 2px'} /* er-ac1740 */);
@@ -2232,7 +2232,7 @@ function canonMap(el,c,small,fig){
  if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':(small?'140px':(document.querySelector('.tb-sections .view-select,.er1430-solrow')?'none':'min(calc(13em),34dvh)')) /* er-ac1005: andar ki pankti 23.1px, theek 6 poori pankti, 7vi ki aadhi jhalak band */ /* er-ac0940: theek 6 poori pankti, agli pankti ki aadhi jhalak band */,'overflow-y':'auto','margin':'0px','padding':'2px 4px 0px 0px','padding-bottom':'0px' /* er-ac0940: neeche khaali jagah se agli pankti na jhalke */ /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':small?'4px':'6px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
  if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':small?'48px':'52px','height':'auto'}; /* er-instr2150 */
- if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'48px':'52px'),'height':'auto','padding':fig?'5px 48px 5px 12px':'5px 44px 5px 10px' /* er-ac0940: X button ki apni jagah, vikalp path uske neeche nahi */,'transition':'none','font-size':'15.5px','line-height':'1.3','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
+ if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'48px':'52px'),'height':'auto','padding':fig?'5px 42px 5px 10px':'5px 38px 5px 10px' /* er-ac1830 */ /* er-ac0940: X button ki apni jagah, vikalp path uske neeche nahi */,'transition':'none','font-size':'15.5px','line-height':'1.3','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
  if(c.contains('opt-text'))return{'font-size':'15.5px','line-height':'1.3'};
  if(c.contains('q-area'))return{'display':'flex','flex-direction':'column','height':'100%','min-height':'0px','justify-content':'flex-start','gap':'0px','padding-top':'0px','padding-bottom':'0px'};
  if(c.contains('player-main'))return{'flex':'1 1 auto','min-height':'0px'};
@@ -2402,7 +2402,7 @@ function tidy(){
   imp(e,'white-space','nowrap');imp(e,'overflow','hidden');imp(e,'text-overflow','ellipsis');imp(e,'font-size','11.5px');
  });
  document.querySelectorAll('.sec-prog').forEach(function(e){imp(e,'display','grid');imp(e,'grid-template-columns','1fr 1fr');imp(e,'gap','8px');});
- document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'94px':'80px'):(i%2===0?'94px':'80px'); /* er-m2110 */imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
+ document.querySelectorAll('.view-select').forEach(function(e,i){var w=window.innerWidth<=380?(i%2===0?'84px':'84px') /* er-ac1830 */:(i%2===0?'84px':'84px') /* er-ac1830 */; /* er-m2110 */imp(e,'width',w);imp(e,'min-width',w);imp(e,'flex','0 0 '+w);});
  document.querySelectorAll('button').forEach(function(e){var t=e.textContent.trim();if(/^(Pause|Mark|Bookmark|Tools)/.test(t)&&window.innerWidth<=380){imp(e,'font-size','12.5px');imp(e,'padding','0 2px');}});
  document.querySelectorAll('.pal-tile,.pal-btn').forEach(function(e){imp(e,'min-height','44px');imp(e,'height','44px');});
  document.querySelectorAll('.er-sol-toolsrow').forEach(function(e){imp(e,'min-height','48px');imp(e,'align-items','center');});
