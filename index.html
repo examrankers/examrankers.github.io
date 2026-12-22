@@ -3009,7 +3009,7 @@ window.addEventListener('hashchange',function(){[120,500,1200].forEach(function(
 document.addEventListener('click',function(){[200,700,1500].forEach(function(t){setTimeout(fix,t);});},true);
 })();
 </script>
-<style>/* er-ac2130-css: test chaaron option ek screen par, khoj saaf ke baad lambi soochi nahi */@media(max-width:640px){html body.player .opt-row{min-height:46px!important;padding:7px 10px!important;margin-bottom:6px!important}html body.player .er-stem{max-height:min(150px,24dvh)!important;overflow-y:auto!important}html body.player .q-tools .tool-btn{min-height:40px!important;height:40px!important}html body.player .opt-row{font-size:15px!important;line-height:1.32!important}html body.player .opt-text{font-size:15px!important;line-height:1.32!important}html body.player .tb-title-wrap span{font-size:13px!important;line-height:1.15!important}html body .tb-topbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;max-height:66px!important;overflow:hidden!important}html body .tb-topbar .rate-wrap{display:none!important}html body .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;width:auto!important}html body .tb-title-wrap span{display:block!important;white-space:normal!important;overflow:hidden!important}html body .tb-top-right{flex:0 0 auto!important;width:auto!important}}</style>
+<style>/* er-ac2130-css: test chaaron option ek screen par, khoj saaf ke baad lambi soochi nahi */@media(max-width:640px){html body.player .opt-row{min-height:46px!important;padding:7px 10px!important;margin-bottom:6px!important}html body.player .er-stem{max-height:min(196px,32dvh)!important;overflow-y:auto!important}html body.player .q-tools .tool-btn{min-height:40px!important;height:40px!important}html body.player .opt-row{font-size:15px!important;line-height:1.32!important}html body.player .opt-text{font-size:15px!important;line-height:1.32!important}html body.player .tb-title-wrap span{font-size:13px!important;line-height:1.15!important}html body .tb-topbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;max-height:66px!important;overflow:hidden!important}html body .tb-topbar .rate-wrap{display:none!important}html body .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;width:auto!important}html body .tb-title-wrap span{display:block!important;white-space:normal!important;overflow:hidden!important}html body .tb-top-right{flex:0 0 auto!important;width:auto!important}}</style>
 <script>/* er-ac2130: mobile bada sudhaar — naap (390px): lambe sawal mein option D neeche wale bar ke peeche kat raha tha (sawal unchai ka hisaab scroll judne se bigadta tha), aur khoj saaf karne ke baad Test page 7,031-22,446px lamba reh jaata tha (khoj wali 43-card soochi khuli padi thi) aur galat-naam wala fold button phir dikhta tha. Ab: (1) TEST: sawal hissa screen ki bachi jagah ke hisaab se andar scroll, chaaron option + Mark/Clear/Save hamesha poore ek screen par; (2) KHOJ SAAF: khoj wali soochi band, page apni asal lambai par, pariksha/Test page par series soochi khuli aur fold button chhupa. Kuch hataya nahi, content/sawal/hal nahi chhua. Scheduler mein sabse aakhir. */
 (function(){
 function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}
@@ -3215,7 +3215,7 @@ function fix(){
  SA('.view-select','min-height','44px');
  SA('.opt-row','min-height','48px');SA('.opt-row','margin-bottom','6px');SA('.opt-row','padding','6px 10px');
  SA('.pal-tile,.er-num-btn,.submit-jump','min-height','44px');SA('.pal-tile,.er-num-btn,.submit-jump','min-width','44px');
- SA('.q-text,.er-stem','font-size','17px');SA('.q-text,.er-stem','line-height','1.45');SA('.er-stem','height','auto');SA('.er-stem','min-height','44px');SA('.er-stem','max-height','none');SA('.er-stem','overflow-y','auto');/*er-ac0230*/
+ SA('.q-text,.er-stem','font-size','17px');SA('.q-text,.er-stem','line-height','1.45');SA('.er-stem','overflow-y','auto');SA('.er-stem','min-height','44px');SA('.er-stem','overflow-y','auto');SA('.er-stem','overflow-y','auto');/*er-ac0230*/
  SA('.section-pill','min-height','44px');SA('.section-pill','height','44px');
  SA('.opt-letter','min-width','30px');SA('.opt-letter','min-height','30px');
  SA('.tb-title-wrap span','font-size','13px');SA('.tb-title-wrap span','line-height','1.25');
@@ -3574,7 +3574,7 @@ function fix(){
   if(tp){
    var stem=tp.querySelector(".er-stem")||tp.querySelector(".q-text");
    var opt=tp.querySelector(".opt-row");
-   if(stem){S(stem,"flex","1 1 0");S(stem,"min-height","0");S(stem,"overflow-y","auto");
+   if(stem){S(stem,"flex","0 0 auto");S(stem,"min-height","0");S(stem,"overflow-y","auto");
     S(stem,"padding-bottom","34px");S(stem,"margin-bottom","0");}
    var orows=tp.querySelector(".opt-rows");
    if(orows&&/attempt/.test(location.hash||"")){S(orows,"margin-top","26px");S(orows,"transform","translateY(24px)");}
@@ -3833,6 +3833,74 @@ function fix(){
     S(stem,"overflow-y","auto");S(stem,"padding-bottom","4px");S(stem,"box-sizing","border-box");}
    page.querySelectorAll(".opt-row").forEach(function(o){S(o,"min-height","56px");});
    page.querySelectorAll(".rate-wrap").forEach(function(e){S(e,"display","none");});
+  }
+  var sol=document.querySelector(".solutions-page,.solution-page,.result-page");
+  if(sol)joinBroken(sol);
+ }catch(x){}
+ busy=false;
+}
+fix();
+try{new MutationObserver(function(){fix();}).observe(document.documentElement,{subtree:true,childList:true});}catch(x){}
+setInterval(fix,60);
+window.addEventListener("resize",function(){setTimeout(fix,60);});
+window.addEventListener("hashchange",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});});
+document.addEventListener("click",function(){[60,350,900].forEach(function(t){setTimeout(fix,t);});},true);
+})();
+</script>
+
+<script>/* er-ac0840 */
+(function(){
+function S(e,p,v){if(e&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,"important");}
+var busy=false,last=0;
+var STOP={"वह":1,"यह":1,"न":1,"तो":1,"के":1,"से":1,"में":1,"है":1,"और":1,"का":1,"की":1,"को":1,"पर":1,"भी":1,"एक":1,"इस":1,"उस":1,"जो":1,"क्या":1,"हैं":1,"था":1,"थी":1,"कर":1,"हो":1};
+function joinBroken(root){
+ try{var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){var v=n.nodeValue;
+  if(v.indexOf(" ")>0&&/[\u0900-\u097F]/.test(v)){
+   var nv=v.replace(/([\u0900-\u097F]{2})\s+(?=[\u0900-\u097F]\u094D)/g,function(m,a){return STOP[a]?m:a;});
+   nv=nv.replace(/([ऀ-ॿ]{2}) ([ऀ-ॿ]{2})(?=[\s।,.!?)]|$)/g,function(m,a,b2){return ({"केवल":1,"कुछ":1,"बहुत":1,"सभी":1,"अपना":1,"अपनी":1,"अपने":1,"किसी":1,"किसे":1,"जिसे":1,"उसे":1,"इसे":1,"मुझे":1,"तुझे":1,"हमें":1,"उन्हें":1,"इन्हें":1,"क्यों":1,"कहाँ":1,"यहाँ":1,"वहाँ":1,"जहाँ":1,"अभी":1,"कभी":1,"सदा":1,"तथा":1,"अथवा":1,"किन्तु":1,"परन्तु":1,"इसलिए":1,"क्योंकि":1}[a+b2])?a+b2:m;});
+   nv=nv.replace(/ {2,}/g," ");
+   if(nv!==v)n.nodeValue=nv;}}}catch(x){}
+}
+function fix(){
+ var now=Date.now(); if(busy||window.innerWidth>640||now-last<50)return; last=now; busy=true;
+ try{
+  document.querySelectorAll(".er-cat-card .er-cat-counts").forEach(function(e){
+   S(e,"font-size","10.5px");S(e,"line-height","1.4");S(e,"letter-spacing","-.2px");
+   S(e,"white-space","normal");S(e,"overflow","visible");});
+  var page=document.querySelector(".player-page");
+  if(page){
+   joinBroken(page);
+   var stem=page.querySelector(".er-stem")||page.querySelector(".q-text");
+   if(stem){
+    var lh=parseFloat(getComputedStyle(stem).lineHeight)||25;
+    var vh=window.innerHeight;
+    var lines=vh>=790?7:vh>=700?6:vh>=620?5:4;
+    S(stem,"flex","0 0 auto");S(stem,"overflow-y","auto");S(stem,"box-sizing","border-box");S(stem,"padding-top","2px");S(stem,"padding-bottom","0px");stem.querySelectorAll(".q-text").forEach(function(q){S(q,"margin-top","0px");});
+    var h=Math.round(lh*lines-4);
+    S(stem,"height",h+"px");S(stem,"max-height",h+"px");S(stem,"min-height",h+"px");
+    var hint=null;
+    page.querySelectorAll("*").forEach(function(e){
+     if(!hint&&e.children.length===0&&/बाकी हिस्सा|पूरा सवाल/.test(e.textContent))hint=e;});
+    if(hint){
+     var more=stem.scrollHeight>stem.clientHeight+6;
+     var open=stem.dataset.er0840open==="1";
+     S(hint,"display",more?"block":"none");
+     if(!hint.dataset.er0840){
+      hint.dataset.er0840="1";
+      hint.addEventListener("click",function(){
+       var max=stem.scrollHeight-stem.clientHeight;
+       if(stem.scrollTop>=max-4)stem.scrollTop=0;
+       else stem.scrollTop=Math.min(max,stem.scrollTop+stem.clientHeight-24);
+      });
+     }
+    }
+   }
+   page.querySelectorAll(".opt-row").forEach(function(o){
+    S(o,"height","auto");S(o,"min-height","56px");S(o,"align-items","center");S(o,"flex","0 0 auto");});
+   page.querySelectorAll(".opt-text").forEach(function(t){
+    S(t,"display","block");S(t,"height","auto");S(t,"max-height","none");
+    S(t,"overflow","visible");S(t,"line-height","1.38");S(t,"padding","2px 0");});
   }
   var sol=document.querySelector(".solutions-page,.solution-page,.result-page");
   if(sol)joinBroken(sol);

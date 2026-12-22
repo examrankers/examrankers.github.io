@@ -2220,10 +2220,10 @@ function canon(el){
  if(!el||!el.classList||!document.body.classList.contains('player'))return null;
  var small=window.innerHeight<700,c=el.classList,fig=!!document.querySelector('.player-page.er-figmode'); /* er-m1955 */
  if(c.contains('q-text'))return{'font-size':small?'15.5px':'16.5px','line-height':'1.4','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'none','overflow-y':'visible','mask-image':'none'};
- if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 1 auto','transition':'none','min-height':'0px','height':'auto','max-height':'min(calc(8.7em + 2px),23dvh)','overflow-y':'auto','margin':'0px','padding':'2px 4px 6px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
+ if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':'min(calc(8.7em - 4px),26dvh)','overflow-y':'auto','margin':'0px','padding':'2px 4px 0px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':'6px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
  if(c.contains('opt-wrap'))return{'flex':'1 1 auto','display':'flex','min-height':'62px','height':'auto'}; /* er-instr2150 */
- if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'54px':'60px'),'height':'100%','padding':fig?'5px 12px':'7px 12px','transition':'none','font-size':'16.5px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
+ if(c.contains('opt-row'))return{'min-height':fig?'50px':(small?'54px':'60px'),'height':'auto','padding':fig?'5px 12px':'7px 12px','transition':'none','font-size':'16.5px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin-top':'0px','margin-bottom':'0px','box-sizing':'border-box','overflow':'visible'}; /* er-instr2150 */
  if(c.contains('opt-text'))return{'font-size':'16.5px','line-height':'1.35'};
  if(c.contains('q-area'))return{'display':'flex','flex-direction':'column','height':'100%','min-height':'0px','justify-content':'flex-start','gap':'0px','padding-top':'0px','padding-bottom':'0px'};
  if(c.contains('player-main'))return{'flex':'1 1 auto','min-height':'0px'};
