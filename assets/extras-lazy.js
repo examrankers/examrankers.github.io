@@ -2216,9 +2216,18 @@
 /* er-m1855 stabilizer: ek hi sthir test-screen layout — purane fixers ki ladai se vikalp uchaalna band.
    Test screen ke tay aakaar koi fixer badal hi nahi sakta; baaki sab pehle jaisa. */
 (function(){if(window.__erStable1855)return;window.__erStable1855=1;
+var canonFigV=false,canonFigT=0;
+function canonFig(){var n=Date.now();if(n-canonFigT>250){canonFigT=n;try{canonFigV=!!document.querySelector('.player-page.er-figmode');}catch(e){}}return canonFigV;}
+var canonCache=new WeakMap();
 function canon(el){
  if(!el||!el.classList||!document.body.classList.contains('player'))return null;
- var small=window.innerHeight<700,c=el.classList,fig=!!document.querySelector('.player-page.er-figmode'); /* er-m1955 */
+ var small=window.innerHeight<700,fig=canonFig();
+ var cn=(typeof el.className==='string')?el.className:'';
+ var key=cn+'|'+(small?1:0)+(fig?1:0);
+ var hit=canonCache.get(el);if(hit&&hit.k===key)return hit.m;
+ var m=canonMap(el,el.classList,small,fig);canonCache.set(el,{k:key,m:m});return m;
+} /* er-ac0915: har tatva ka tay aakaar yaad, wahi hisaab hazaaron baar nahi */
+function canonMap(el,c,small,fig){
  if(c.contains('q-text'))return{'font-size':small?'15.5px':'16.5px','line-height':'1.4','margin':'4px 0px 0px','padding-bottom':'2px','max-height':'none','overflow-y':'visible','mask-image':'none'};
  if(c.contains('er-stem'))return{'flex':fig?'1 1 auto':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':'min(calc(8.7em - 4px),26dvh)','overflow-y':'auto','margin':'0px','padding':'2px 4px 0px 0px' /* er-y0450 */,'scrollbar-width':'none','position':'relative'};
  if(c.contains('opt-rows'))return{'gap':'6px','flex':'1 1 auto','margin':'0px','display':'flex','flex-direction':'column'}; /* er-instr2150 */
@@ -2255,6 +2264,8 @@ try{
  CSSStyleDeclaration.prototype.setProperty=function(prop,val,prio){
   try{var el=owner.get(this),map=el&&canon(el);
    if(map&&Object.prototype.hasOwnProperty.call(map,prop)){val=map[prop];prio='important';}
+   /* er-ac0915: wahi maan phir likhne par kuch mat karo - likhawat se saare fixer phir chalte the, yahi chakr test screen ko hilata aur phone ko garam karta tha */
+   if(prio==='important'&&this.getPropertyPriority(prop)==='important'&&String(this.getPropertyValue(prop)).replace(/\s+/g,'')===String(val).replace(/\s+/g,''))return;
   }catch(e){}
   return origSet.call(this,prop,val,prio);
  };
@@ -2278,10 +2289,11 @@ function fix(){
   for(var prop in map)set(el,prop,map[prop]);
  });
 }
-var fixing=false;
-function schedule(){if(fixing||!document.body.classList.contains('player'))return;fixing=true;try{fix();}finally{fixing=false;}}
+var fixing=false,pending=false,mo=null;
+function runFix(){pending=false;if(fixing||!document.body.classList.contains('player'))return;fixing=true;try{if(mo)mo.disconnect();canonFigT=0;fix();}catch(e){}finally{fixing=false;try{if(mo)mo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true});}catch(e){}}}
+function schedule(){if(pending||fixing)return;pending=true;setTimeout(runFix,160);}
 fix();
-try{new MutationObserver(schedule).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true});}catch(e){}
+try{mo=new MutationObserver(schedule);mo.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true});}catch(e){} /* er-ac0915: apne badlaav par khud phir chalna band, ek saath jama karke 160ms par ek baar */
 window.addEventListener('resize',schedule);
 document.addEventListener('click',function(){schedule();setTimeout(fix,60);setTimeout(fix,320);},true);
 0/*er-old18 interval band*/;

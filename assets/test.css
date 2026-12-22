@@ -1212,3 +1212,13 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .er-stem,.player-page .q-text{scroll-behavior:smooth!important}
  .player-page .er0625-strip{cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 }
+
+/* er-ac0915: test screen CPU loop band ke saath kata label poora, header naam poora */
+@media (max-width:640px){
+ .player-page .player-footer .foot-btn{font-size:13px!important;padding:0 2px!important;letter-spacing:-.2px!important;white-space:nowrap!important}
+ .player-page .q-tools button{font-size:12px!important;padding:0 1px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .topbar .topbar-brand{overflow:visible!important;min-width:0!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text{font-size:11.5px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text b{font-size:11.5px!important}
+ html body:not(#a):not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text em{font-size:11px!important}
+}
