@@ -5759,6 +5759,137 @@ setInterval(fix,900);
   }).observe(document.body,{attributes:true,attributeFilter:['style'],subtree:true});}catch(x){}
 })();
 </script>
+
+<!-- er-f1840: mobile Instructions ek nazar mein + exam pehla samooh khula (23 Dec 2026) -->
+<style id="er-f1840-css">
+@media (max-width:640px){
+  html body:not(#a):not(#a):not(#a) .instr-page .instr-title{font-size:19px!important;line-height:1.28!important;margin:2px 0 4px!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .instr-sub,
+  html body:not(#a):not(#a):not(#a) .instr-page .instr-sec-line{font-size:12.5px!important;line-height:1.45!important;margin:2px 0!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .mode-row .mode-card{min-height:48px!important;padding:6px 9px!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .instr-col{padding-bottom:96px!important}
+  /* poore nirdesh fold button */
+  html body:not(#a):not(#a):not(#a) .er1840-foldbtn{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:50px!important;padding:10px 14px!important;margin:8px 0!important;border-radius:14px!important;border:1px solid rgba(120,120,160,.4)!important;background:var(--card,#fff)!important;color:inherit!important;font-size:15px!important;font-weight:700!important;text-align:left!important;box-sizing:border-box!important}
+  html body:not(#a):not(#a):not(#a) .er1840-foldbody[hidden]{display:none!important}
+  /* offline panel patla: lamba varnan mobile par nahi */
+  html body:not(#a):not(#a):not(#a) .instr-page .er-off-panel p{display:none!important}
+  /* neeche ki patti: tick + Begin ek pankti, patli */
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 10px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;min-height:0!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare>h2,
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare .declare-lang-row{display:none!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare .er-ac0020-hint{flex:0 0 100%!important;order:-1!important;font-size:12px!important;text-align:center!important;margin:0!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare label.declare-box{flex:1 1 40%!important;min-height:50px!important;display:flex!important;align-items:center!important;gap:8px!important;font-size:14px!important;line-height:1.3!important;margin:0!important;padding:6px 8px!important;box-sizing:border-box!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare .ready-row{flex:1 1 46%!important;position:static!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+  html body:not(#a):not(#a):not(#a) .instr-page .er0540-declare #ready-begin{min-height:50px!important;width:100%!important;font-size:15px!important;font-weight:700!important;border-radius:14px!important}
+}
+</style>
+<script id="er-f1840-js">
+(function(){
+  function hindi(){try{return (localStorage.getItem('erUiLang')||'hi')!=='en';}catch(e){return true;}}
+  function S(e,p,v){try{if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+  function fix(){
+    if(window.innerWidth>640)return;
+    /* Instructions: lambe panel ek fold mein, pehli screen par
+       title, chip, bhasha, Mode aur Begin sab dikhen */
+    var page=document.querySelector('.instr-page');
+    if(page){
+      /* purane fixer inline style lagate hain, isliye yahan bhi inline:
+         title chhota, Mode card compact, tick + Begin ek pankti */
+      var ttl=page.querySelector('.instr-title');
+      S(ttl,'font-size','19px');S(ttl,'line-height','1.28');
+      page.querySelectorAll('.mode-row .mode-card').forEach(function(c){S(c,'min-height','48px');});
+      var dec=page.querySelector('.er0540-declare');
+      if(dec){
+        S(dec,'display','flex');S(dec,'flex-direction','row');
+        S(dec,'flex-wrap','wrap');S(dec,'align-items','center');
+        S(dec,'gap','4px 10px');S(dec,'min-height','0');
+        S(dec,'padding','8px 10px calc(8px + env(safe-area-inset-bottom))');
+        var dh=dec.querySelector('h2');S(dh,'display','none');
+        S(dec.querySelector('.declare-lang-row'),'display','none');
+        var hint=dec.querySelector('.er-ac0020-hint');
+        S(hint,'flex','0 0 100%');S(hint,'order','-1');
+        S(hint,'font-size','12px');S(hint,'text-align','center');S(hint,'margin','0');
+        var lab2=dec.querySelector('label.declare-box');
+        S(lab2,'flex','1 1 40%');S(lab2,'min-height','50px');
+        S(lab2,'display','flex');S(lab2,'align-items','center');
+        S(lab2,'gap','8px');S(lab2,'font-size','14px');
+        S(lab2,'margin','0');S(lab2,'padding','6px 8px');
+        S(lab2,'box-sizing','border-box');
+        S(lab2,'width','auto');S(lab2,'max-width','none');
+        var rr=dec.querySelector('.ready-row');
+        S(rr,'flex','1 1 46%');S(rr,'position','static');
+        S(rr,'margin','0');S(rr,'padding','0');
+        S(rr,'background','transparent');S(rr,'border','0');
+        S(rr,'box-shadow','none');S(rr,'border-radius','0');
+        S(rr,'width','auto');S(rr,'max-width','none');
+        var bb=dec.querySelector('#ready-begin');
+        S(bb,'min-height','50px');S(bb,'font-size','15px');
+      }
+      var fb0=page.querySelector('.er1840-foldbtn');
+      if(fb0){S(fb0,'order','12');S(page.querySelector('.er1840-foldbody'),'order','13');}
+    }
+    if(page&&!page.querySelector('.er1840-foldbtn')){
+      var panels=[].slice.call(page.querySelectorAll('.instr-panel')).filter(function(p){
+        var h=p.querySelector('h2');if(!h)return false;
+        var t=(h.innerText||'').trim();
+        return t.indexOf('Instructions')===0||t.indexOf('Marking Scheme')===0;
+      });
+      if(panels.length>=2){
+        var hi=hindi();
+        var btn=document.createElement('button');
+        btn.type='button';btn.className='er1840-foldbtn';
+        btn.setAttribute('aria-expanded','false');
+        var lab=document.createElement('span');
+        lab.textContent=hi?'पूरे निर्देश और Marking खोलो':'Open full Instructions and Marking';
+        var chev=document.createElement('span');chev.textContent='▾';
+        btn.appendChild(lab);btn.appendChild(chev);
+        var body=document.createElement('div');
+        body.className='er1840-foldbody';body.hidden=true;
+        panels[0].parentNode.insertBefore(btn,panels[0]);
+        panels[0].parentNode.insertBefore(body,panels[0]);
+        panels.forEach(function(p){body.appendChild(p);});
+        btn.addEventListener('click',function(){
+          var open=body.hidden;
+          body.hidden=!open;
+          btn.setAttribute('aria-expanded',open?'true':'false');
+          lab.textContent=open?(hi?'पूरे निर्देश बंद करो':'Close full Instructions')
+                              :(hi?'पूरे निर्देश और Marking खोलो':'Open full Instructions and Marking');
+          chev.textContent=open?'▴':'▾';
+        });
+      }
+    }
+    /* Exam page: pehla samooh khula mile taaki card turant dikhen;
+       student band kare to dobara nahi khulta (session mein ek baar) */
+    if(/^#exams-/.test(location.hash||'')){
+      var key='er1840exp:'+location.hash, done=false;
+      try{done=!!sessionStorage.getItem(key);}catch(e){}
+      if(!done){
+        var block=document.querySelector('.cat-block');
+        if(block){
+          var more=block.querySelector('.hh-more');
+          var cardDikha=[].slice.call(block.querySelectorAll('button,a,div')).some(function(e){
+            return (e.innerText||'').indexOf('Total Tests')>-1&&e.getBoundingClientRect().height>0;
+          });
+          if(more&&!cardDikha&&/सभी देखो|Show all/.test(more.innerText||'')){
+            try{sessionStorage.setItem(key,'1');}catch(e){}
+            more.click();
+          }else if(cardDikha){
+            try{sessionStorage.setItem(key,'1');}catch(e){}
+          }
+        }
+      }
+    }
+  }
+  fix();
+  if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,900);
+  setInterval(fix,900);
+  var busy=false;
+  try{new MutationObserver(function er1840Watch(){
+    if(busy)return;busy=true;
+    setTimeout(function(){busy=false;fix();},60);
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});}catch(x){}
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->

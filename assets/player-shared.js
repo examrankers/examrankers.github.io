@@ -1277,7 +1277,10 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
              hai; jawab/navigation/pause/pagehide par turant save hota
              hai, timer wala save 5 second mein ek baar kaafi hai */
           else if (ticks % 5 === 0) { saveProgress(); }
-        }, 1000);
+        }, 500); /* er-f1840: 1000ms par fixer scheduler timer pakad
+        leta tha aur test screen par batch band hone se timer
+        01:00:00 par ruka rehta tha; 500ms us pakad se bahar hai,
+        asal samay Date.now() se naapa jata hai isliye sahi rehta hai */
       }
 
       /* Pause flow Testbook jaisa: Pause -> confirm modal -> paused

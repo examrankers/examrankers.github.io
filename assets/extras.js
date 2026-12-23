@@ -60,7 +60,9 @@ document.addEventListener("pointerdown",poke,true);
 document.addEventListener("click",poke,true);
 window.addEventListener("hashchange",poke);
 window.setInterval=function(fn,d){var args=[].slice.call(arguments,2);
- if(typeof fn==="function"&&d>=700&&d<=1700){var id=++nextId;
+ /* er-f1840: test timer (timer-val wala) scheduler mein kabhi nahi —
+    test screen par batch band rehta hai, timer ruk jata tha */
+ if(typeof fn==="function"&&d>=700&&d<=1700&&String(fn).indexOf("timer-val")<0){var id=++nextId;
   jobs.set(id,function(){fn.apply(null,args);});dirty=true;watch();return id;}
  return realSI.apply(window,arguments);};
 window.clearInterval=function(id){if(jobs.has(id)){jobs.delete(id);return;}return realCI(id);};
