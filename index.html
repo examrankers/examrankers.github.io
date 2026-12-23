@@ -5202,6 +5202,55 @@ html body:not(#a):not(#a):not(#a) .er-pyq-page #er-pyq-lang{display:block!import
 html body:not(#a):not(#a):not(#a) .er-pyq-page [data-pyq-start]{display:block!important;width:100%!important;min-height:56px!important;font-size:18px!important;border-radius:14px!important}
 }
 </style>
+<style>/*er-f1515 mobile: Result action button barabar grid + Solutions lambe sawal strip jagah*/
+@media (max-width:640px){
+html body .er1515-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body .er1515-actions > button{width:100%!important;min-height:54px!important;margin:0!important;font-size:15.5px!important;border-radius:14px!important;justify-content:center!important;text-align:center!important}
+html body .er1515-actions > button.er1515-sol-btn{grid-column:1/-1!important;order:-1!important;background:#f97316!important;color:#fff!important;border-color:#f97316!important;font-size:17px!important;font-weight:800!important;min-height:58px!important;box-shadow:0 6px 18px rgba(249,115,22,.4)!important}
+html body .player-page.er1515-long .q-text{max-height:96px!important}
+html body .player-page.er1515-long .opt-row{min-height:54px!important}
+html body .player-page.er1515-long .opt-wrap{min-height:54px!important}
+}
+</style>
+<script>/*er-f1515: (1) teen-dot menu page badalte hi band, (2) Solutions mein bhi lambe sawal ki baaki-sawal strip*/
+(function(){if(window.__er1515)return;window.__er1515=1;
+function closeMenu(){try{var m=document.getElementById('er-dots-menu');if(m&&!m.hidden){m.hidden=true;var b=document.getElementById('er-dots-btn');if(b)b.setAttribute('aria-expanded','false');}}catch(x){}}
+window.addEventListener('hashchange',closeMenu);
+document.addEventListener('click',function(e){try{if(e.target.closest&&e.target.closest('.bottom-nav,nav a[href^="#"]'))setTimeout(closeMenu,60);}catch(x){}},true);
+function imp(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}}
+function tagResult(){try{var bs=[...document.querySelectorAll('button')].filter(function(x){return x.offsetParent&&/^(Analysis|Solutions|Reattempt)$/.test(x.innerText.trim())});if(bs.length<2)return;var p=bs[0].parentElement;if(p&&bs.every(function(x){return x.parentElement===p})){p.classList.add('er1515-actions');imp(p,'display','grid');imp(p,'grid-template-columns','1fr 1fr');imp(p,'gap','10px');
+[...p.querySelectorAll(':scope > button')].forEach(function(x){imp(x,'width','100%');imp(x,'min-height','54px');imp(x,'margin','0')});
+bs.forEach(function(x){if(x.innerText.trim()==='Solutions'){x.classList.add('er1515-sol-btn');imp(x,'grid-column','1 / -1');imp(x,'order','-1');imp(x,'min-height','58px')}});}}catch(x){}}
+function fix(){try{if(window.innerWidth>640)return;tagResult();
+document.querySelectorAll('.player-page').forEach(function(pg){
+ if(!pg.querySelector('.sol-body'))return;
+ var q=pg.querySelector('.q-text');if(!q)return;
+ var opts=pg.querySelector('.opt-rows');if(!opts)return;
+ pg.querySelectorAll('div,button').forEach(function(e){if(!e.classList.contains('er1445-more')&&(e.textContent||'').trim().length<40&&/सवाल का बाकी हिस्सा/.test(e.textContent||''))e.remove()});
+ var strip=pg.querySelector('.er1445-more');
+ if(!strip){strip=document.createElement('div');strip.className='er1445-more';strip.setAttribute('role','button');
+  strip.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+   var qq=pg.querySelector('.q-text');if(!qq)return;
+   if(qq.scrollTop+qq.clientHeight>=qq.scrollHeight-8)qq.scrollTo({top:0,behavior:'smooth'});
+   else qq.scrollBy({top:Math.max(60,Math.round(qq.clientHeight*0.85)),behavior:'smooth'});
+   setTimeout(fix,450);});
+  opts.parentNode.insertBefore(strip,opts);}
+ if(!q.__er1515){q.__er1515=1;q.addEventListener('scroll',function(){requestAnimationFrame(fix)},{passive:true});}
+ var over=q.scrollHeight>q.clientHeight+8;
+ var atBottom=over&&q.scrollTop+q.clientHeight>=q.scrollHeight-8;
+ pg.classList.toggle('er1445-long',over);
+ pg.classList.toggle('er1515-long',over);
+ var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(x){}
+ var label=atBottom?(en?'↑ First part of the question':'↑ पहला हिस्सा देखो'):(en?'↓ Rest of the question · Tap here':'↓ बाकी सवाल देखो · यहाँ दबाओ');
+ if(strip.textContent!==label)strip.textContent=label;
+ strip.setAttribute('aria-label',label);
+ imp(strip,'display',over?'flex':'none');imp(strip,'visibility','visible');imp(strip,'height','32px');imp(strip,'min-height','32px');imp(strip,'max-height','32px');imp(strip,'opacity','1');imp(strip,'background','#f97316');imp(strip,'color','#fff');
+});}catch(x){}}
+fix();setInterval(fix,300);
+document.addEventListener('click',function(){setTimeout(fix,350);setTimeout(fix,900);},true);
+window.addEventListener('hashchange',function(){setTimeout(fix,400);setTimeout(fix,1100);});
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
