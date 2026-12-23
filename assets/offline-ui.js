@@ -205,7 +205,7 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
       /* Test cards ke paas chhota button */
       function paintCardButtons() {
         var m = metaGet();
-        document.querySelectorAll("[data-start],[data-resume]").forEach(function (btn) {
+        document.querySelectorAll("[data-start]").forEach(function (btn) {
           var id = btn.getAttribute("data-start");
           if (!id || btn.id === "begin-test" ||
               btn.classList.contains("cat-card-main")) return;
@@ -268,10 +268,6 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         }
       }
       function paintAll() {
-        try {
-          var oc = document.getElementById("side-offline-count");
-          if (oc) oc.textContent = Object.keys(metaGet()).length;
-        } catch (e) {}
         try { paintPanel(); } catch (e) {}
         try { paintCardButtons(); } catch (e) {}
         try { paintHomeCard(); } catch (e) {}

@@ -105,12 +105,6 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
               ? [["lekhpal", "लेखपाल मुख्य परीक्षा", "Lekhpal Mains Examination", "लेखपाल"]]
               : def.key === "mppsc"
               ? [["mppsc-gs", "मध्य प्रदेश सामान्य अध्ययन", "Madhya Pradesh General Studies", "सामान्य अध्ययन"]]
-              : def.key === "cgl26maths"
-              ? [["subj-maths", "गणित", "Mathematics", "गणित"]]
-              : def.key === "cgl26reasoning"
-              ? [["subj-reasoning", "तर्कशक्ति", "Reasoning", "तर्कशक्ति"]]
-              : def.key === "cgl26ga"
-              ? [["subj-gkgs", "सामान्य ज्ञान एवं सामान्य अध्ययन", "General Knowledge and General Studies", "सामान्य ज्ञान"]]
               : def.key === "bankga"
               ? [["bank-ga", "Banking Awareness", "Banking Awareness", "Banking"]]
               : def.key === "currentaffairs"
@@ -223,7 +217,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             /* Chapter-wise: is pariksha ke vishayon ke chapter tests
                (maujooda subject tests, ginati asal catalog se) */
             var chSrc = {
-              cgl: 1, chsl: 1, gd: 1, mts: 1, alp: 2, alpcbt2: 2, ntpc: 2, groupd: 2,
+              cgl: 1, chsl: 1, gd: 1, mts: 1, alp: 2, ntpc: 2, groupd: 2,
               je: 2, technician: 2, rpfsi: 2, ibps: 3, ibpspo: 3,
               cds: 4, nda: 4, afcat: 4, agniveer: 4, bpsc: 5, rlypractice: 2
             }[def.key] || 1;
@@ -283,7 +277,7 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
             if (nFull) erTabs.push(["full", "Full Test", nFull,
               '<p class="series-tab-note">Full Test — पूरे Mock / Practice पेपर। Hindi + English दोनों में। सभी FREE।</p>' + fullRows]);
           }
-          var erDefaultTab = isYct ? "chapter" : (nPyq ? "pyq" : (nFull ? "full" : (erTabs.length ? erTabs[0][0] : "")));
+          var erDefaultTab = isYct ? "chapter" : (nPyq ? "pyq" : (erTabs.length ? erTabs[0][0] : ""));
           var erTabsHtml = erTabs.length > 1 ?
             '<div class="series-tabs" role="tablist" aria-label="Test Series">' +
             erTabs.map(function (t) {
@@ -423,14 +417,6 @@ window.erSeriesPageHtml = function (def, cat, items, ctx) {
 function erSeriesFilterSync() {
   var bar = document.querySelector(".series-filter");
   if (!bar) return;
-
-  var erTabsEl = document.querySelector(".series-tabs");
-  var erSelTab = erTabsEl && erTabsEl.querySelector('[aria-selected="true"]');
-  if (erTabsEl && erSelTab &&
-      (erSelTab.offsetLeft - erTabsEl.offsetLeft < erTabsEl.scrollLeft ||
-       erSelTab.offsetLeft - erTabsEl.offsetLeft + erSelTab.offsetWidth > erTabsEl.scrollLeft + erTabsEl.clientWidth)) {
-    erTabsEl.scrollLeft = Math.max(0, erSelTab.offsetLeft - erTabsEl.offsetLeft - 6);
-  }
   var panel = document.querySelector("[data-series-panel]:not([hidden])");
   var rows = panel ? panel.querySelectorAll(".test-row") : [];
   bar.hidden = !rows.length;
@@ -460,41 +446,10 @@ function erSeriesFilterSync() {
       row.getAttribute("data-row-type") === sel;
     row.hidden = !show;
   });
-
-  /* er-m2145 + er-m0330 mobile bada 19 Dec 2026: lambi test list
-     mein pehle 12 test dikhein, baaki bade button se 12-12 karke
-     khulein — 36-40 card ek saath phone par 4,900px lamba page
-     bana rahe the. Pehle fold sirf "All Tests" par tha; Original
-     Paper / PYQ / Full Test filter dabate hi saare 36 test ek
-     saath khul jate the. Ab har filter par pehle 12 milte-julte
-     test, button par bachi ginati, har tap par agle 12. */
-  document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-    var prows = Array.prototype.slice.call(p.querySelectorAll(".test-row"))
-      .filter(function (row) { return !row.hidden; });
-    var btn = p.querySelector(".er-more-tests");
-    var shown = parseInt(p.getAttribute("data-er-shown") || "12", 10);
-    if (!(shown >= 12)) shown = 12;
-    var fold = prows.length > shown;
-    prows.forEach(function (row, i) {
-      row.classList.toggle("er-row-fold", i >= shown);
-    });
-    if (fold) {
-      if (!btn) {
-        btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "er-more-tests";
-      }
-      btn.textContent = (window.erUiLangPref === "en"
-        ? "Show more tests \u00b7 " + (prows.length - shown) + " more \u25be"
-        : "\u0914\u0930 \u091f\u0947\u0938\u094d\u091f \u0926\u093f\u0916\u093e\u0913 \u00b7 \u092c\u093e\u0915\u0940 " + (prows.length - shown) + " \u091f\u0947\u0938\u094d\u091f \u25be");
-      btn.hidden = false;
-      if (prows[shown - 1].nextSibling !== btn) p.insertBefore(btn, prows[shown - 1].nextSibling);
-    } else if (btn) btn.hidden = true;
-  });
   document.querySelectorAll(".test-list .year-divider").forEach(function (div) {
     var any = false, el = div.nextElementSibling;
     while (el && !el.classList.contains("year-divider")) {
-      if (el.classList.contains("test-row") && !el.hidden && !el.classList.contains("er-row-fold")) { any = true; break; }
+      if (el.classList.contains("test-row") && !el.hidden) { any = true; break; }
       el = el.nextElementSibling;
     }
     div.hidden = !any;
@@ -515,17 +470,6 @@ function erSeriesFilterSync() {
 document.addEventListener("click", function (e) {
   var t = e.target;
   if (!t || !t.closest) return;
-        var moreBtn = t.closest(".er-more-tests");
-        if (moreBtn) {
-          var mp = moreBtn.closest("[data-series-panel]");
-          if (mp) {
-            var cur = parseInt(mp.getAttribute("data-er-shown") || "12", 10);
-            mp.setAttribute("data-er-shown", String((cur >= 12 ? cur : 12) + 12));
-            mp.setAttribute("data-er-expanded", "1");
-          }
-          erSeriesFilterSync();
-          return;
-        }
         var stBtn = t.closest("[data-series-tab]");
         if (stBtn) {
           var stv = stBtn.getAttribute("data-series-tab");
@@ -534,10 +478,6 @@ document.addEventListener("click", function (e) {
           });
           document.querySelectorAll("[data-series-panel]").forEach(function (p) {
             p.hidden = p.getAttribute("data-series-panel") !== stv;
-          });
-          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-            p.setAttribute("data-er-shown", "12");
-            p.removeAttribute("data-er-expanded");
           });
           erSeriesFilterSync();
           return;
@@ -551,10 +491,6 @@ document.addEventListener("click", function (e) {
           document.querySelectorAll("[data-series-panel]").forEach(function (p) {
             p.hidden = p.getAttribute("data-series-panel") !== sjv;
           });
-          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-            p.setAttribute("data-er-shown", "12");
-            p.removeAttribute("data-er-expanded");
-          });
           erSeriesFilterSync();
           var sjTarget = sjBtn.getAttribute("data-jump-target");
           var sjEl = sjTarget && document.getElementById(sjTarget);
@@ -566,23 +502,7 @@ document.addEventListener("click", function (e) {
           document.querySelectorAll("[data-series-filter]").forEach(function (b) {
             b.setAttribute("aria-pressed", b === sfBtn ? "true" : "false");
           });
-          document.querySelectorAll("[data-series-panel]").forEach(function (p) {
-            p.setAttribute("data-er-shown", "12");
-            p.removeAttribute("data-er-expanded");
-          });
           erSeriesFilterSync();
           return;
         }
 });
-
-/* er-m2145: series page pehli baar khulte hi list fold ho jaye
-   (filter sync sirf tab/filter click par chalta tha). */
-try {
-  var erMoreObs = new MutationObserver(function () {
-    if (!document.querySelector(".series-filter")) return;
-    var p = document.querySelector("[data-series-panel]:not([hidden])");
-    if (p && p.querySelectorAll(".test-row:not([hidden])").length > 12 &&
-        !p.querySelector(".er-more-tests")) erSeriesFilterSync();
-  });
-  erMoreObs.observe(document.body, { childList: true, subtree: true });
-} catch (e) {}

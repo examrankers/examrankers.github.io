@@ -1814,7 +1814,7 @@
           body += '<div class="key-grid">' + t.questions.map(function (q, qi) {
             var ans = (q.del || q.unv)
               ? "सभी को अंक" 
-              : "(" + erAnsLetters(q) + ") " + erPaperText(
+              : "(" + letters[q.a] + ") " + erPaperText(
                   (q.o || [])[q.a] || "",
                   qEnOpts(q) ? qEnOpts(q)[q.a] : "", lang,
                   t.enOnly || q.enOnlyQ || q.hiMissing);
@@ -1834,7 +1834,7 @@
             var single = t.enOnly || q.enOnlyQ || q.hiMissing;
             var enOpts = qEnOpts(q);
             var opts = (q.o || []).map(function (o, oi) {
-              var mark = kind === "sol" && erQOk(q, oi) && !q.del && !q.unv;
+              var mark = kind === "sol" && oi === q.a && !q.del && !q.unv;
               return '<li' + (mark ? ' class="right"' : "") + ">(" +
                 letters[oi] + ") " +
                 erPaperText(o, enOpts ? enOpts[oi] : "", lang, single) +
@@ -3764,7 +3764,7 @@
           var letters = ["A", "B", "C", "D", "E"];
           var enOpts = qEnOpts(q);
           var opts = (q.o || []).map(function (o, oi) {
-            var right = erFlash.shown && erQOk(q, oi);
+            var right = erFlash.shown && oi === q.a;
             return '<div data-flash-opt="' + oi + '" style="padding:10px 12px;margin:8px 0;border:1.5px solid ' +
               (right ? "#16a34a" : "var(--line)") + ';border-radius:10px;' +
               (right ? "background:#dcfce7;font-weight:700;" : "") + '">' +
@@ -4555,7 +4555,7 @@
         var letters = ["A", "B", "C", "D", "E"];
         var lang = t.langLock || r.lang || "both";
         var mine = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-        var state = q.del ? "deleted" : (mine === -1 ? "skip" : (erQOk(q, mine) ? "ok" : "bad"));
+        var state = q.del ? "deleted" : (mine === -1 ? "skip" : (mine === q.a ? "ok" : "bad"));
         /* Re-attempt fresh (13 Dec 2026): toggle ON par purana
            sahi/galat rang, badge, marks, solution sab chhupe;
            naya jawab chunne ke baad hi dikhe. */
@@ -4571,7 +4571,7 @@
         var negTxt = q.neg != null ? String(q.neg) : (t.negLabel || "0.25");
         var marksPill = reFresh ? ""
           : reDone
-            ? (erQOk(q, reChoice) && !q.del
+            ? (reChoice === q.a && !q.del
               ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
               : '<span class="meta-pill pill-bad">Marks 0</span>')
             : state === "ok"
@@ -4581,7 +4581,7 @@
                 : '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>';
         var statePill = reFresh ? ""
           : reDone
-            ? (erQOk(q, reChoice) && !q.del
+            ? (reChoice === q.a && !q.del
               ? '<span class="meta-pill pill-ok">Correct</span>'
               : '<span class="meta-pill pill-bad">Incorrect</span>')
             : state === "ok" ? '<span class="meta-pill pill-ok">Correct</span>'
@@ -4592,12 +4592,12 @@
         function solOpts(list, enBilingual, figLang) {
           return '<div class="opt-rows">' + list.map(function (opt, oi) {
             var cls = "opt-row", inner = '<span class="dot"></span>';
-            if (!reFresh && !q.del && erQOk(q, oi)) { cls += " right"; inner = TB_ICONS.tick; }
+            if (!reFresh && !q.del && oi === q.a) { cls += " right"; inner = TB_ICONS.tick; }
             else if (!reFresh && !q.del && (reDone ? reChoice : mine) === oi && (reDone ? reChoice : mine) !== q.a) { cls += " wrong"; inner = TB_ICONS.cross; }
             if (reDone && reChoice === oi) cls += " re-chosen";
             var optLabel = 'Option ' + letters[oi] + ': ' + optTextLabel(q, oi, figLang || lang) +
               (reFresh ? '' :
-               !q.del && erQOk(q, oi) ? ' — Correct answer' :
+               !q.del && oi === q.a ? ' — Correct answer' :
                (!q.del && (reDone ? reChoice : mine) === oi && (reDone ? reChoice : mine) !== q.a) ? ' — Your incorrect answer' : '');
             return '<button class="' + cls + '" data-reopt="' + oi + '" type="button" aria-label="' + esc(optLabel).replace(/"/g, "&quot;") + '"' + (solState.reattemptOn ? "" : " disabled") + '>' +
               '<span class="radio" aria-hidden="true">' + inner + '</span>' +
@@ -4775,7 +4775,7 @@
             solLangNote +
             '<h3 class="sol-subhead">' + TB_ICONS.key + (solBoth ? 'मुख्य बिंदु / Key Points' : 'Key Points') + '</h3>' +
             '<ul class="key-points">' + keyPoints + '</ul>' +
-            solExtraBlock + (enSolBlock ? '<details class="er-sol-other"><summary>' + (lang === "en" ? "हिंदी में हल देखें" : "English में हल देखें") + '</summary>' + enSolBlock + '</details>' : '') + /* er-m2205 ek samay ek bhasha */
+            solExtraBlock + enSolBlock +
             (mistakePoints
               ? '<h3 class="sol-subhead mistake">' + TB_ICONS.alert + 'Mistake Points</h3>' +
                 '<ul class="key-points">' + mistakePoints + '</ul>'
@@ -4792,7 +4792,7 @@
         function qState(pi) {
           var qq = t.questions[pi], a = r.answers[pi];
           if (qq.del) return "deleted";
-          return a === -1 ? "skip" : (erQOk(qq, a) ? "ok" : "bad");
+          return a === -1 ? "skip" : (a === qq.a ? "ok" : "bad");
         }
         function speedCls(pi) {
           var qt = (r.qTimes && r.qTimes[pi]) || 0, st = qState(pi);
@@ -4897,7 +4897,7 @@
             (reFresh
               ? '<p class="lang-note" style="margin-top:14px;">Practice mode — option चुनो, फिर सही जवाब और Solution दिखेगा।</p>'
               : reDone
-                ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + (erQOk(q, reChoice) && !q.del ? 'Correct ✓' : 'Incorrect — सही option green में दिखाया है।') + '</p>'
+                ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + (reChoice === q.a && !q.del ? 'Correct ✓' : 'Incorrect — सही option green में दिखाया है।') + '</p>'
                 : '') +
             (reFresh ? '' : solHtml +
             roughSolHtml(r, i, lang === "en" || window.erUiLangPref === "en"));
@@ -4925,7 +4925,7 @@
         app.innerHTML =
           '<div class="player-page">' +
           playerTopbarHtml(t, r.rating, "Solutions") +
-          sectionsStripHtml(lang, t.langLock, solState.filter, solFilterOpts, t, i,false) +
+          sectionsStripHtml(lang, t.langLock, solState.filter, solFilterOpts, t, i) +
           '<div class="player-main">' +
             '<section class="q-area">' + leftHtml + '</section>' +
             '<aside class="palette-rail" aria-label="Solutions palette">' +
@@ -5117,7 +5117,7 @@
           var c = r.conf[i];
           if (c !== 1 && c !== 2 && c !== 3) return;
           tagged++; stat[c].n++;
-          if (erQOk(q, a)) stat[c].ok++;
+          if (a === q.a) stat[c].ok++;
         });
         if (!tagged) return "";
         function row(v, note) {
@@ -5239,7 +5239,7 @@
         t.questions.forEach(function (q, i) {
           if (q.del) return;
           var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-          var k = a === -1 ? "skip" : (erQOk(q, a) ? "ok" : "bad");
+          var k = a === -1 ? "skip" : (a === q.a ? "ok" : "bad");
           var qt = (typeof r.qTimes[i] === "number" && r.qTimes[i] > 0) ? r.qTimes[i] : 0;
           g[k].n++; g[k].time += qt;
           if (qt > 0) timed++;
@@ -5294,7 +5294,7 @@
             var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
             if (a === -1) return;
             att++;
-            if (erQOk(q, a)) { ok++; net += marks; }
+            if (a === q.a) { ok++; net += marks; }
             else { bad++; if (penalise) net -= (q.neg != null ? q.neg : (t.negEach || 0)); }
           });
           cum += net;
@@ -5351,7 +5351,7 @@
           var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
           var qt = (typeof r.qTimes[i] === "number" && r.qTimes[i] > 0) ? r.qTimes[i] : 0;
           if (a === -1 || qt <= 0) return;
-          rows.push({ qt: qt, ok: erQOk(q, a) });
+          rows.push({ qt: qt, ok: a === q.a });
         });
         if (rows.length < 10) return "";
         var times = rows.map(function (x) { return x.qt; }).sort(function (a, b) { return a - b; });
@@ -5485,7 +5485,7 @@
           var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
           if (a === -1) { closeRun(i - 1); curKind = 0; curLen = 0; pendingWrongRun = 0; return; }
           att++;
-          var kind = (erQOk(q, a)) ? 1 : -1;
+          var kind = (a === q.a) ? 1 : -1;
           if (kind === 1) correct++; else wrong++;
           if (kind === curKind) { curLen++; }
           else {
@@ -5546,7 +5546,7 @@
           if (a === -1) return;
           att++;
           if (qt > 0) timedAtt++;
-          if (erQOk(q, a)) { correct++; gross += marks; }
+          if (a === q.a) { correct++; gross += marks; }
           else {
             wrong++; timeWrong += qt;
             if (penalise) negLost += (q.neg != null ? q.neg : (t.negEach || 0));
@@ -5587,7 +5587,7 @@
               var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
               if (a === -1) continue;
               sAtt++;
-              if (erQOk(q, a)) sNet += marks;
+              if (a === q.a) sNet += marks;
               else if (penalise) sNet -= (q.neg != null ? q.neg : (t.negEach || 0));
             }
             if (sTime < 60 || sAtt < 3) return;
@@ -5647,7 +5647,7 @@
           total++;
           var a = (typeof r.answers[i] === "number") ? r.answers[i] : -1;
           if (a === -1) skipped++;
-          else if (erQOk(q, a)) correct++;
+          else if (a === q.a) correct++;
           else wrong++;
         });
         var need = wrong + skipped;
@@ -5775,7 +5775,7 @@
           if (a !== -1 && a !== q.a && qt > 0 && qt <= 20) hasty.push(i + 1);
           else if (a !== -1 && a !== q.a && conf === 3 && penalise && neg > 0) guess.push(i + 1);
           else if (a === -1 && qt >= 60) longSkip.push(i + 1);
-          else if (erQOk(q, a) && qt >= 180) slowRight.push(i + 1);
+          else if (a === q.a && qt >= 180) slowRight.push(i + 1);
         });
         var flagged = hasty.length + guess.length + longSkip.length;
         if (flagged < 2) return "";
@@ -5941,7 +5941,7 @@
           attempted++;
           picked[a]++;
           if (typeof q.a === "number" && q.a >= 0 && q.a < 5) keyCount[q.a]++;
-          if (erQOk(q, a)) { right[a]++; correct++; }
+          if (a === q.a) { right[a]++; correct++; }
         });
         if (attempted < 10 || maxOpt < 3) return "";
         var overall = Math.round(correct / attempted * 100);
@@ -5988,14 +5988,14 @@
           var a = r.answers[i];
           if (typeof a !== "number" || a < 0 || a >= q.o.length) return;
           attempted++;
-          if (erQOk(q, a)) correct++;
+          if (a === q.a) correct++;
           var lens = q.o.map(plainLen);
           var sorted = lens.slice().sort(function (x, y) { return y - x; });
           if (sorted[0] < 12 || sorted[0] < sorted[1] * 1.3) return;
           var longest = lens.indexOf(sorted[0]);
           elig++;
           if (q.a === longest) keyLong++;
-          if (a === longest) { picked++; if (erQOk(q, a)) pickedRight++; }
+          if (a === longest) { picked++; if (a === q.a) pickedRight++; }
         });
         if (elig < 8 || attempted < 10) return "";
         var overall = Math.round(correct / attempted * 100);
@@ -6039,9 +6039,9 @@
           if (att) attempted++;
           if (NEG.test(stem)) {
             negTotal++;
-            if (att) { negAtt++; if (erQOk(q, a)) negRight++; }
+            if (att) { negAtt++; if (a === q.a) negRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (negTotal < 5 || attempted < 10 || !negAtt) return "";
@@ -6083,9 +6083,9 @@
           if (att) attempted++;
           if (STMT.test(stem)) {
             sTotal++;
-            if (att) { sAtt++; if (erQOk(q, a)) sRight++; }
+            if (att) { sAtt++; if (a === q.a) sRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (sTotal < 5 || attempted < 10 || !sAtt) return "";
@@ -6135,9 +6135,9 @@
           if (att) attempted++;
           if (isCalc) {
             cTotal++;
-            if (att) { cAtt++; if (erQOk(q, a)) cRight++; }
+            if (att) { cAtt++; if (a === q.a) cRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (cTotal < 5 || attempted < 10 || !cAtt) return "";
@@ -6188,10 +6188,10 @@
             if (att) {
               aAtt++;
               if (a === anIdx) choseAN++;
-              if (erQOk(q, a)) aRight++;
+              if (a === q.a) aRight++;
             }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (aTotal < 4 || attempted < 10 || !aAtt) return "";
@@ -6252,9 +6252,9 @@
           if (att) attempted++;
           if (isDate(q)) {
             dTotal++;
-            if (att) { dAtt++; if (erQOk(q, a)) dRight++; }
+            if (att) { dAtt++; if (a === q.a) dRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (dTotal < 4 || attempted < 10 || !dAtt) return "";
@@ -6302,9 +6302,9 @@
           if (att) attempted++;
           if (isPlace(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 4 || attempted < 10 || !pAtt) return "";
@@ -6352,9 +6352,9 @@
           if (att) attempted++;
           if (isAbbr(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 4 || attempted < 10 || !pAtt) return "";
@@ -6402,9 +6402,9 @@
           if (att) attempted++;
           if (isMatch(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 4 || attempted < 10 || !pAtt) return "";
@@ -6452,9 +6452,9 @@
           if (att) attempted++;
           if (isOrder(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 4 || attempted < 10 || !pAtt) return "";
@@ -6506,9 +6506,9 @@
           if (att) attempted++;
           if (isFig(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 4 || attempted < 10 || !pAtt) return "";
@@ -6556,9 +6556,9 @@
           if (att) attempted++;
           if (isTab(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 3 || attempted < 10 || !pAtt) return "";
@@ -6606,9 +6606,9 @@
           if (att) attempted++;
           if (isPas(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 3 || attempted < 10 || !pAtt) return "";
@@ -6656,9 +6656,9 @@
           if (att) attempted++;
           if (isPas(q)) {
             pTotal++;
-            if (att) { pAtt++; if (erQOk(q, a)) pRight++; }
+            if (att) { pAtt++; if (a === q.a) pRight++; }
           } else if (att) {
-            restAtt++; if (erQOk(q, a)) restRight++;
+            restAtt++; if (a === q.a) restRight++;
           }
         });
         if (pTotal < 3 || attempted < 10 || !pAtt) return "";
@@ -6690,7 +6690,7 @@
         t.questions.forEach(function (q, i) {
           if (q.del || !(r.changes[i] > 0)) return;
           changed++; totalChanges += r.changes[i];
-          var firstRight = erQOk(q, r.firstAns[i]), finalRight = erQOk(q, r.answers[i]);
+          var firstRight = r.firstAns[i] === q.a, finalRight = r.answers[i] === q.a;
           if (!firstRight && finalRight) gain++;
           else if (firstRight && !finalRight) loss++;
         });
