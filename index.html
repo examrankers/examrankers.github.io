@@ -5890,6 +5890,87 @@ setInterval(fix,900);
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});}catch(x){}
 })();
 </script>
+
+<!-- er-f1900: mobile Practice page asal abhyaas pehle (23 Dec 2026) -->
+<style id="er-f1900-css">
+@media (max-width:640px){
+  html.er1900-pc body:not(#a):not(#a):not(#a) .er-sf-fold-btn{display:none!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-my-study .er1300-dash,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-my-study .er-study-jumps,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-study-toggle-er-study-today,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-study-today,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-study-toggle-er-study-practice,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-kendra-search-card,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-offline-card,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-hub-card .er-m0455-toggle,
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-study-practice>h3{display:none!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-my-study .er-sec-head{font-size:21px!important;font-weight:800!important;padding:4px 2px 8px!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-study-practice{display:flex!important;flex-direction:column!important;gap:10px!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-hub-card{order:1!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-custom-card{order:2!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-syllabus-card{order:3!important}
+  html.er1900-pc body:not(#a):not(#a):not(#a) #er-notes-card{order:4!important}
+}
+</style>
+<script id="er-f1900-js">
+/* er-f1900: Neeche wala Practice button dabane par pehle poora
+   My Study hub (8 tile + Reminder) aata tha, asal abhyaas dedh
+   screen neeche tha aur heading bhi 'My Study' thi. Ab Practice
+   page par seedha Practice Centre ke vishay khule milte hain,
+   phir apna test banao, Progress aur Notes. My Study page
+   jaisa tha waisa hi hai. Content/sawal/hal nahi chhua. */
+(function(){
+  if(window.__er1900)return;window.__er1900=1;
+  function fix(){
+    try{
+      var pc=(location.hash||'')==='#practice-centre';
+      document.documentElement.classList.toggle('er1900-pc',pc);
+      var s=document.getElementById('er-my-study');
+      if(!s)return;
+      var head=s.querySelector('.er-sec-head');
+      if(head){
+        var en=false;
+        try{en=localStorage.getItem('erUiLang')==='en';}catch(e){}
+        var want=pc?(en?'Start Practice':'अभ्यास शुरू करो'):'My Study';
+        if(head.textContent.trim()!==want)head.textContent=want;
+      }
+      var hub=document.getElementById('er-hub-card');
+      if(pc&&hub&&hub.classList.contains('er-m0455-folded'))
+        hub.classList.remove('er-m0455-folded');
+      /* kuch hisse purane fixer inline !important se dikhate hain,
+         isliye yahan bhi inline band karo; My Study par wapas kholo */
+      var hide=['.er1300-dash','.er-study-jumps',
+        '#er-study-toggle-er-study-today','#er-study-today',
+        '#er-study-toggle-er-study-practice',
+        '#er-kendra-search-card','#er-offline-card',
+        '#er-hub-card .er-m0455-toggle','.er-sf-fold-btn'];
+      hide.forEach(function(sel){
+        document.querySelectorAll(sel).forEach(function(e){
+          if(pc){
+            if(e.style.display!=='none')
+              e.style.setProperty('display','none','important');
+          }else if(e.dataset.er1900off){
+            e.style.removeProperty('display');
+            delete e.dataset.er1900off;
+          }
+          if(pc)e.dataset.er1900off='1';
+        });
+      });
+    }catch(e){}
+  }
+  fix();
+  if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,900);
+  setInterval(fix,900);
+  window.addEventListener('hashchange',function(){
+    [60,300,800,1600].forEach(function(t){setTimeout(fix,t);});
+  });
+  var busy=false;
+  try{new MutationObserver(function(){
+    if(busy)return;busy=true;
+    setTimeout(function(){busy=false;fix();},80);
+  }).observe(document.body,{childList:true,subtree:true});}catch(x){}
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
