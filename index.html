@@ -761,7 +761,7 @@ setTimeout(fix,800);setTimeout(fix,2000);setTimeout(fix,4000);})();
 function set(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,"important");}catch(x){}}
 function fix(){if(window.innerWidth>640)return;
  var seg=document.getElementById("er-ui-lang"),lw=document.querySelector(".lang-wrap");
- if(lw)set(lw,"display",seg?"none":"flex");
+ if(lw)set(lw,"display","flex") /*er-f0525*/;
  var ti=document.querySelector(".topbar-in");if(ti)set(ti,"flex-wrap","wrap");
  var ic=document.querySelector(".top-icons");
  if(ic){set(ic,"display","flex");set(ic,"align-items","center");set(ic,"gap","4px");set(ic,"margin-left","auto");set(ic,"flex","0 0 auto");}
@@ -1077,7 +1077,7 @@ function fix(){if(window.innerWidth>640)return;
  var langs=[...document.querySelectorAll(".topbar .er-ui-lang,.topbar .lang-wrap")];
  if(langs.length>1)langs.slice(1).forEach(function(e){set(e,"display","none");});
  var eng=[...document.querySelectorAll(".topbar button")].filter(function(b){return b.textContent.trim()==="English"&&b.offsetParent;});
- if(eng.length>1)eng.slice(1).forEach(function(b){set(b.parentElement,"display","none");});
+ if(eng.length>1)/*er-f0525 dohra pill ek hi rakha, dono band nahi*/
  var tic=document.querySelector(".top-icons");
  if(tic){set(tic,"flex-wrap","nowrap");set(tic,"align-items","center");}
  var ti=document.querySelector(".topbar-in");
@@ -4243,7 +4243,7 @@ try{new MutationObserver(function(){fix();}).observe(document.documentElement,{s
 function set(el,k,v){try{if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}catch(e){}}
 function fix(){try{if(window.innerWidth>640)return;
 var br=document.querySelector(".topbar .brand");
-set(br,"flex","0 1 104px");set(br,"max-width","104px");set(br,"min-width","0");set(br,"overflow","hidden");
+set(br,"flex","0 1 118px");set(br,"max-width","118px") /*er-f0525*/;set(br,"min-width","0");set(br,"overflow","hidden");
 var ti=document.querySelector(".topbar .top-icons");
 set(ti,"flex","0 0 auto");set(ti,"width","auto");set(ti,"max-width","196px");set(ti,"gap","2px");set(ti,"margin-left","auto");
 var ul=document.querySelector(".topbar .er-ui-lang");
@@ -4437,7 +4437,7 @@ document.querySelectorAll('.topbar-in').forEach(function(t){
  var bm2=t.querySelector('.brand-mark');imp(bm2,'width','22px');imp(bm2,'height','22px');imp(bm2,'flex','0 0 22px');
  var hs=t.querySelector('.header-search');imp(hs,'flex','1 1 100%');imp(hs,'order','99');imp(hs,'width','100%');
  var ti=t.querySelector('.top-icons');imp(ti,'display','flex');imp(ti,'flex-wrap','nowrap');imp(ti,'gap','4px');imp(ti,'flex','0 0 auto');imp(ti,'margin-left','auto');
- if(ul){imp(ul,'display','inline-flex');imp(ul,'flex','0 0 auto');imp(ul,'white-space','nowrap');imp(ul,'width','auto');imp(ul,'min-width','max-content');imp(ul,'max-width','none');
+ if(ul){imp(ul,'display',document.querySelector('.lang-wrap')?'none':'inline-flex') /*er-f0525*/;imp(ul,'flex','0 0 auto');imp(ul,'white-space','nowrap');imp(ul,'width','auto');imp(ul,'min-width','max-content');imp(ul,'max-width','none');
   ul.querySelectorAll('button').forEach(function(b){imp(b,'padding','6px 8px');imp(b,'font-size','13px');imp(b,'white-space','nowrap')});}
  var ib=t.querySelector('.icon-btn');imp(ib,'flex','0 0 44px');imp(ib,'width','44px');imp(ib,'min-width','44px');imp(ib,'height','44px');
  var lb=t.querySelector('.er-login-btn');imp(lb,'flex','0 0 44px');imp(lb,'width','44px');imp(lb,'min-width','44px');imp(lb,'height','44px');imp(lb,'overflow','hidden');
@@ -4570,6 +4570,74 @@ document.querySelectorAll('.player-page').forEach(function(pg){
 }catch(x){}};
 fix();[0,300,900,2000].forEach(function(d){setTimeout(fix,d)});setInterval(fix,80);
 try{new MutationObserver(function(){fix()}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}
+window.addEventListener('hashchange',fix);window.addEventListener('resize',fix);})();
+</script><!-- er-f0525 --><script>
+;/*er-f0525: header ek pankti, dohra bhasha pill band, search filter ek pankti, aur-test button neeche, strip tap*/
+(function(){window.__erf0525=(window.__erf0525||0)+1;
+var imp=function(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}};
+var fix=function(){try{if(window.innerWidth>640)return;
+document.querySelectorAll('.topbar-in').forEach(function(tb){
+ imp(tb,'display','flex');imp(tb,'flex-wrap','wrap');imp(tb,'align-items','center');
+ imp(tb,'column-gap','4px');imp(tb,'row-gap','6px');imp(tb,'height','auto');imp(tb,'padding','4px 6px 6px');
+ var brand=tb.querySelector('.topbar-brand');
+ if(brand){imp(brand,'flex','0 1 auto');imp(brand,'width','auto');imp(brand,'max-width','128px');imp(brand,'min-width','0');imp(brand,'order','2');imp(brand,'position','static');imp(brand,'overflow','visible')}
+ var menu=tb.querySelector('.icon-btn');if(menu){imp(menu,'flex','0 0 40px');imp(menu,'width','40px');imp(menu,'order','1');imp(menu,'position','static')}
+ tb.querySelectorAll('.er-login-btn').forEach(function(e){imp(e,'flex','0 0 38px');imp(e,'width','38px');imp(e,'min-width','38px')});
+ tb.querySelectorAll('.er-dots-wrap,.er-dots-btn').forEach(function(e){imp(e,'flex','0 0 40px');imp(e,'width','40px')});
+ tb.querySelectorAll('.lang-wrap .er-m0110-lp').forEach(function(e){imp(e,'padding','0 4px');imp(e,'font-size','11.5px')});
+ var icons=tb.querySelector('.top-icons');
+ if(icons){imp(icons,'flex','0 0 auto');imp(icons,'width','auto');imp(icons,'order','3');imp(icons,'position','static');imp(icons,'margin-left','auto');imp(icons,'display','flex');imp(icons,'align-items','center');imp(icons,'gap','4px');imp(icons,'transform','none');imp(icons,'top','auto');imp(icons,'left','auto');imp(icons,'right','auto');imp(icons,'float','none')}
+ var search=tb.querySelector('.header-search');
+ if(search){imp(search,'flex','1 1 100%');imp(search,'width','100%');imp(search,'max-width','100%');imp(search,'order','4');imp(search,'position','relative');imp(search,'margin','0')}
+ var lw=tb.querySelector('.lang-wrap');if(lw){imp(lw,'display','block');lw.querySelectorAll('button').forEach(function(e){imp(e,'display','flex')});lw.querySelectorAll('span').forEach(function(e){imp(e,'display','inline-flex')})}
+ tb.querySelectorAll('.er-ui-lang').forEach(function(e){imp(e,'display',lw?'none':'flex');imp(e,'flex','0 0 auto');imp(e,'align-items','center')});
+});
+document.querySelectorAll('.er-sf').forEach(function(sf){
+ if(!sf.dataset.erf0525seen)sf.dataset.erf0525seen=getComputedStyle(sf).display==='none'?'hidden':'open';
+ if(sf.dataset.erf0525seen==='hidden')return;
+ imp(sf,'display','flex');imp(sf,'flex-wrap','nowrap');imp(sf,'overflow-x','auto');imp(sf,'overflow-y','hidden');
+ imp(sf,'gap','6px');imp(sf,'max-height','58px');imp(sf,'scrollbar-width','none');
+ sf.querySelectorAll(':scope>*').forEach(function(c){imp(c,'flex','0 0 auto')});
+});
+if(document.querySelector('.er-sf'))document.querySelectorAll('button').forEach(function(btn){
+ if(/^(फ़िल्टर|Filter)\s*[▾▼]?$/.test(btn.textContent.trim()))imp(btn,'display','none')});
+document.querySelectorAll('button.btn-primary').forEach(function(btn){
+ if(!/और टेस्ट दिखाओ|Show more tests/.test(btn.textContent))return;
+ imp(btn,'position','static');imp(btn,'transform','none');imp(btn,'margin','14px auto 18px');imp(btn,'display','block');
+ imp(btn,'order','99');
+ var block=btn.closest('main')||btn.closest('.exam-block,.cat-block,section')||btn.parentElement;
+ if(block&&btn.dataset.erf0525!=='1'&&block.lastElementChild!==btn){block.appendChild(btn);btn.dataset.erf0525='1'}
+});
+document.querySelectorAll('.player-page').forEach(function(pg){if(!pg.offsetParent&&getComputedStyle(pg).position!=='fixed')return;
+ var q=pg.querySelector('.q-text');if(!q)return;
+ var overflow=q.scrollHeight>q.clientHeight+8;
+ var atBottom=q.scrollTop+q.clientHeight>=q.scrollHeight-8;
+ pg.querySelectorAll('.er0625-strip').forEach(function(st){imp(st,'display','none')});
+ var orows=pg.querySelector('.opt-rows');
+ if(orows&&!pg.querySelector('.er-f0525-strip')){
+  var ns=document.createElement('div');ns.className='er-f0525-strip';ns.setAttribute('role','button');
+  ns.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+   var qq=pg.querySelector('.q-text');if(!qq)return;
+   if(qq.scrollTop+qq.clientHeight>=qq.scrollHeight-8)qq.scrollTo({top:0,behavior:'smooth'});
+   else qq.scrollBy({top:Math.round(qq.clientHeight*0.8),behavior:'smooth'});});
+  orows.parentElement.insertBefore(ns,orows);
+ }
+ pg.querySelectorAll('.er-f0525-strip').forEach(function(st){
+  imp(st,'display','block');imp(st,'visibility',overflow?'visible':'hidden');
+  imp(st,'height','26px');imp(st,'min-height','26px');imp(st,'max-height','26px');imp(st,'flex','0 0 26px');
+  imp(st,'line-height','26px');imp(st,'font-size','13px');imp(st,'font-weight','700');
+  imp(st,'color','#7a2e00');imp(st,'background','#ffd9a8');imp(st,'border-radius','999px');imp(st,'cursor','pointer');
+  var label=atBottom&&overflow?'सवाल का पहला हिस्सा ↑':'सवाल का बाकी हिस्सा ↓';
+  if(st.textContent.trim()!==label)st.textContent=label;
+  if(st.dataset.erf0525!=='1'){st.dataset.erf0525='1';st.setAttribute('role','button');
+   st.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+    var qq=pg.querySelector('.q-text');if(!qq)return;
+    if(qq.scrollTop+qq.clientHeight>=qq.scrollHeight-8)qq.scrollTo({top:0,behavior:'smooth'});
+    else qq.scrollBy({top:Math.round(qq.clientHeight*0.8),behavior:'smooth'});});}
+ });
+});
+}catch(x){}};
+fix();[0,300,900,2000].forEach(function(d){setTimeout(fix,d)});setInterval(fix,55);
 window.addEventListener('hashchange',fix);window.addEventListener('resize',fix);})();
 </script></body>
 </html>
