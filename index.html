@@ -444,7 +444,47 @@ html body:not(#a):not(#a):not(#a) .top-icons .profile-wrap{height:44px!important
 html body:not(#a):not(#a):not(#a) .er-f1115-wrap{order:10!important;flex:1 1 100%!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .topbar .header-search{width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;box-sizing:border-box!important}
 }
-</style></head>
+</style><style>/*er-f1345 exam series page mobile: pehla test pehli screen par*/
+@media (max-width:560px){
+html body .series-head{padding:8px 12px!important;margin:0 0 4px!important}
+html body .series-head h1{font-size:18px!important;line-height:1.25!important;margin:0 0 4px!important}
+html body .sections-info-btn{min-height:40px!important;height:40px!important}
+html body .series-tabs,html body .series-filter{scrollbar-width:none!important}
+html body .series-tabs>button,html body .series-filter>button{min-height:44px!important;height:44px!important;font-size:13px!important;padding:0 11px!important;white-space:nowrap!important}
+html body .test-row .test-lang{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:100%!important;line-height:1.35!important}
+html body .test-row .test-sections{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:100%!important;line-height:1.35!important;margin-top:2px!important}
+html body .er-offs-panel{margin-top:14px!important}
+html body .series-head [data-series-jump]{display:none!important}
+html body .crumb{margin-top:10px!important;padding-top:4px!important}
+html body .test-row .test-lang{padding:2px 10px!important;box-sizing:border-box!important}
+html body .test-row-main:has(>.test-lang){flex-wrap:wrap!important}
+html body .test-row .test-lang,html body .test-row .test-sections{flex:1 1 100%!important}
+}
+</style>
+<script>/*er-f1345: offline panel test list ke neeche (list hilti nahi), shunya filter chhupe, tab label chhote taaki chaaron chip poori dikhen, card par bhasha ek samay ek*/
+(function(){if(window.__erF1345)return;window.__erF1345=1;
+function fix(){
+ if(!/^#\/exam\//.test(location.hash))return;
+ var tl=document.querySelector('.test-list'),op=document.querySelector('.er-offs-panel');
+ if(tl&&op&&!(tl.compareDocumentPosition(op)&4)){tl.after(op);}
+ document.querySelectorAll('.series-filter>button').forEach(function(b){
+   if(/\(0\)/.test(b.textContent)&&b.getAttribute('aria-pressed')!=='true')b.style.setProperty('display','none','important');});
+ var tabs=document.querySelector('.series-tabs');
+ if(tabs&&!tabs.dataset.er1345){tabs.dataset.er1345='1';
+   tabs.querySelectorAll('button').forEach(function(b){
+     b.childNodes.forEach(function(n){if(n.nodeType===3){n.textContent=n.textContent.replace('Chapter-wise Test','Chapter-wise').replace('Sectional Test','Sectional').replace('Full Test','Full');}});});
+   tabs.scrollLeft=0;}
+ document.querySelectorAll('.series-head button').forEach(function(b){if(/Chapter-wise Tests/.test(b.textContent))b.style.setProperty('display','none','important');});
+ document.querySelectorAll('.series-tabs>button,.series-filter>button').forEach(function(b){b.style.setProperty('height','44px','important');b.style.setProperty('min-height','44px','important');});
+ document.querySelectorAll('.test-lang').forEach(function(e){
+   if(/Bilingual/.test(e.textContent))e.textContent=(document.documentElement.lang==='en'?'Hindi / English':'हिंदी / English');});
+}
+var t=null;function queue(){if(t)return;t=setTimeout(function(){t=null;try{fix()}catch(e){}},120);}
+new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('hashchange',queue);queue();
+})();
+</script>
+</head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
 <div class="er-skel-bar"><div class="er-skel-dot er-skel-sh"></div><div class="er-skel-line er-skel-sh" style="width:130px"></div><div class="er-skel-line er-skel-sh" style="width:64px;margin-left:auto"></div></div>
