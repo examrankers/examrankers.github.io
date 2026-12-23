@@ -5971,6 +5971,87 @@ setInterval(fix,900);
   }).observe(document.body,{childList:true,subtree:true});}catch(x){}
 })();
 </script>
+
+<!-- er-f1920: mobile Solutions sthir screen (23 Dec 2026) -->
+<style id="er-f1920-css">
+@media (max-width:640px){
+  /* bhasha select aadhi chaudaai par pehle se: All filter baad mein
+     aaye to select sikudta nahi, upari patti hilti nahi */
+  html.er1920-sol body:not(#a):not(#a):not(#a) #player-lang{
+    flex:1 1 0!important;max-width:calc(50% - 3px)!important}
+  html.er1920-sol body:not(#a):not(#a):not(#a) #player-filter{
+    flex:1 1 0!important;max-width:calc(50% - 3px)!important}
+  /* footer: Next/Paper/Summary antim naap par pehle se, beech mein
+     palette button ki jagah khaali rakhi hai taaki button aane par
+     baaki button jagah na badlein */
+  html.er1920-sol body:not(#a):not(#a):not(#a) #sol-next{
+    flex:0 0 calc((100% - 82px)/3)!important;min-width:0!important;order:1!important}
+  html.er1920-sol body:not(#a):not(#a):not(#a) #sol-qpaper{
+    flex:0 0 calc((100% - 82px)/3)!important;min-width:0!important;order:2!important}
+  html.er1920-sol body:not(#a):not(#a):not(#a) #sol-summary{
+    flex:0 0 calc((100% - 82px)/3)!important;min-width:0!important;order:3!important}
+  html.er1920-sol body:not(#a):not(#a):not(#a) .er-sol-pal-btn{
+    order:4!important}
+  /* dohari bej patti Solutions mein band: keval ek narangi patti */
+  html.er1920-sol body:not(#a):not(#a):not(#a) .er-f0525-strip,
+  html.er1920-sol body:not(#a):not(#a):not(#a) .er0625-strip{
+    display:none!important;height:0!important;min-height:0!important;
+    max-height:0!important;margin:0!important;padding:0!important;
+    flex:0 0 0!important;visibility:hidden!important;
+    position:absolute!important;left:-9999px!important;top:-9999px!important;
+    opacity:0!important;pointer-events:none!important}
+  html.er1920-sol body:not(#a):not(#a):not(#a) .er1445-more{
+    margin:8px 2px 2px!important;border-radius:999px!important}
+}
+</style>
+<script id="er-f1920-js">
+/* er-f1920: Solutions khulte hi upar ka hissa baar-baar badalta tha:
+   bhasha select poori chaudaai se aadha hota tha jab All filter aata,
+   footer mein palette button ghusne se button sikudte the aur
+   'Question Paper' ka naam badalta tha, aur lambe sawal par do
+   pattiyaan (narangi + bej) ek ke neeche ek aati-jaati thi jisse
+   vikalp 26-28px koodte the aur page ki unchaai baar-baar badalti
+   thi. Ab jagah pehle se pakki hai aur keval ek patti rehti hai.
+   Content/sawal/hal nahi chhua. */
+(function(){
+  if(window.__er1920)return;window.__er1920=1;
+  function isSol(){return (location.hash||'').indexOf('#/solutions/')===0;}
+  function fix(){
+    try{
+      var sol=isSol();
+      document.documentElement.classList.toggle('er1920-sol',sol);
+      if(!sol||window.innerWidth>640)return;
+      /* dohari bej patti hatao (purana fixer dobara jode to
+         MutationObserver turant hatayega, paint se pehle) */
+      document.querySelectorAll('.player-page .er-f0525-strip,.player-page .er0625-strip')
+        .forEach(function(e){e.remove();});
+      var strip=document.querySelector('.player-page .er1445-more');
+      if(strip&&strip.style.getPropertyValue('margin')!=='8px 2px 2px')
+        strip.style.setProperty('margin','8px 2px 2px','important');
+      /* footer palette button ki jagah */
+      var paper=document.getElementById('sol-qpaper');
+      if(paper){
+        if(paper.textContent.trim()==='Question Paper')
+          paper.textContent='Paper';
+        var foot=paper.parentElement;
+        if(foot)foot.classList.toggle('er1920-nopal',
+          !foot.querySelector('.er-sol-pal-btn'));
+      }
+    }catch(e){}
+  }
+  fix();
+  setInterval(fix,250);
+  window.addEventListener('hashchange',function(){
+    [0,60,200,600,1400].forEach(function(t){setTimeout(fix,t);});
+  });
+  var busy=false;
+  try{new MutationObserver(function(){
+    if(busy)return;busy=true;
+    try{fix();}catch(e){}
+    busy=false;
+  }).observe(document.body,{childList:true,subtree:true});}catch(x){}
+})();
+</script>
 </body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
