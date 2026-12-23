@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
+  <head><script>window.__er1645Hash=location.hash||'';</script><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
 (function(){if(window.__erF0950Geo)return;window.__erF0950Geo=1;
 var oSP=CSSStyleDeclaration.prototype.setProperty;window.__erGeo={map:new WeakMap()};
 function geoTables(){var _vh=window.innerHeight,_n5=document.querySelectorAll('.player-page .opt-row').length>=5,_tb=_vh<=720?40:46,_sec=_vh<=720?38:44,_strip=_vh<=720?20:26,_opt=_n5?(_vh<=720?52:58):(_vh<=720?60:68),/*er-f1330 paanch vikalp*/_head=_vh<=720?84:92,_tools=_vh<=720?38:44;var MAP=[
@@ -5465,6 +5465,58 @@ setInterval(function(){
     wasOpen=open;
   }catch(x){}
 },700);
+})();
+</script>
+<style>/* er-f1645: kata text poora - ghar card aur Instructions note */</style>
+<script>/* er-f1645: (1) Offline Test ka seedha link/refresh (#/offline, #offline-test) chupchaap ghar par girta tha - ab wahi offline page khulta hai, sidebar jaisa. (2) Ghar ke exam card ki dusri pankti aadhi kati dikhti thi (28px band dabba) aur Instructions note ki dusri pankti kholo-goli ke peeche kati thi - ab dono poori dikhti hain; purane fixer baad mein aakar purana aakar lagate the, isliye style badalte hi wahi pal apna aakar wapas (koi jhalak/hilna nahi). Content/sawal/hal nahi chhua. */
+(function(){
+var initialHash=window.__er1645Hash||location.hash||'';
+function isOfflineHash(h){return h==='#/offline'||h==='#offline-test';}
+var userTouched=false,opened=false;
+document.addEventListener('pointerdown',function(){userTouched=true;},true);
+function openOffline(){
+  try{
+    if(userTouched)return;
+    if(document.getElementById('er-offline-page')){opened=true;return;}
+    var b=document.getElementById('side-offline');
+    if(b){opened=true;b.click();}
+    else if(typeof window.erOfflinePage==='function'){opened=true;window.erOfflinePage();}
+  }catch(x){}
+}
+if(isOfflineHash(initialHash)){[900,1800,3000,4500,6500].forEach(function(ms){setTimeout(openOffline,ms);});}
+window.addEventListener('hashchange',function(){
+  try{
+    if(isOfflineHash(location.hash)&&!document.getElementById('er-offline-page')){
+      userTouched=false;
+      [350,1000,2000,3400].forEach(function(ms){setTimeout(openOffline,ms);});
+    }
+  }catch(x){}
+});
+function S(e,p,v){try{if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+function fixCat(e){
+  S(e,'font-size','12px');S(e,'line-height','1.5');S(e,'display','block');
+  S(e,'height','auto');S(e,'max-height','none');S(e,'min-height','36px');
+  S(e,'overflow','visible');S(e,'-webkit-line-clamp','unset');S(e,'white-space','normal');
+}
+function fixNote(e){
+  var open=e.classList.contains('er1315-open')||e.dataset.erOpen==='1';
+  S(e,'font-size','13px');S(e,'line-height','1.5');S(e,'margin','0');
+  S(e,'padding','8px 64px 8px 10px');S(e,'box-sizing','border-box');S(e,'mask-image','none');S(e,'-webkit-mask-image','none');
+  if(open){S(e,'display','block');S(e,'max-height','none');S(e,'height','auto');S(e,'overflow','visible');S(e,'-webkit-line-clamp','unset');}
+  else{S(e,'display','-webkit-box');S(e,'-webkit-line-clamp','2');S(e,'-webkit-box-orient','vertical');S(e,'overflow','hidden');S(e,'max-height','56px');S(e,'height','auto');}
+}
+function watch(e,fn){
+  if(!e||e.dataset.er1645w)return;e.dataset.er1645w='1';
+  try{e.__er1645obs=new MutationObserver(function(){if(window.innerWidth<=640)fn(e);});e.__er1645obs.observe(e,{attributes:true,attributeFilter:['style','class']});}catch(x){}
+}
+function fix(){
+  if(window.innerWidth>640)return;
+  document.querySelectorAll('.tb-home .er-cat-exams').forEach(function(e){fixCat(e);watch(e,fixCat);});
+  document.querySelectorAll('.instr-notes .lang-note').forEach(function(e){fixNote(e);watch(e,fixNote);});
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,700);
+setInterval(fix,900);
 })();
 </script>
 </body>
