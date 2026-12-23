@@ -3,7 +3,7 @@
    home view chahiye hone par ise load karta hai (index.html par
    preload). Category page par ye file tab tak nahi aati jab tak
    home view na khule. Badlaav yahin karo, app.js mein nahi. */
-window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
+window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try{window.exitFullScreenAuto&&window.exitFullScreenAuto()}catch(e){}
         /* Speed split (13 Dec 2026): series page ka code lazy hai —
            pehli baar exam khulne par home-series.js load hota hai,
            phir wahi page dobara render ho jata hai (saari binding
@@ -75,7 +75,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
 
         function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
         var bookIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
-        var searchIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
+        var searchIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
         var catIcons = {
           yct: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5.2L4.9 18a2 2 0 0 0 1.8 3h10.6a2 2 0 0 0 1.8-3L14 8.2V3"/><path d="M8.5 3h7"/><path d="M7.4 14.5h9.2"/><circle cx="12" cy="17.2" r="1.1"/><circle cx="14.6" cy="16.4" r="0.7"/></svg>',
           railway: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M9.5 20L11 16M14.5 20L13 16"/><path d="M9 13h.01M15 13h.01"/></svg>',
@@ -437,24 +437,25 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           return n;
         }
         function erFmt(n) { return n.toLocaleString("en-IN"); }
+        var erHeroEn = window.erUiLangPref === "en"; /* er-m1655 */
         var erHeroHtml =
           '<section class="er-hero" data-home-extra aria-label="ExamRankers">' +
             '<div class="er-hero-main">' +
-            '<span class="er-free-pill">SSC · रेलवे · डिफेंस — All Tests बिल्कुल फ्री</span>' +
-            '<h1>परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span></h1>' +
-            '<p><b class="num">' + erFmt(erTotalTests) + ' टेस्ट</b> · <b class="num">' + erFmt(erTotalQ) + ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>' +
+            '<span class="er-free-pill">' + (erHeroEn ? "SSC · Railway · Defence — All Tests Completely Free" : "SSC · रेलवे · डिफेंस — सभी टेस्ट बिल्कुल फ्री") + '</span>' +
+            '<h1>' + (erHeroEn ? 'Exam preparation,<br><span class="er-hero-hl">start with a test.</span>' : 'परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span>') + '</h1>' +
+            '<p><b class="num">' + erFmt(erTotalTests) + (erHeroEn ? ' Tests</b> · <b class="num">' : ' टेस्ट</b> · <b class="num">') + erFmt(erTotalQ) + (erHeroEn ? ' Questions</b> · Real PYQ papers · Detailed solution for every question. No payment after login.</p>' : ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>') +
             '<div class="er-hero-ctas">' +
               '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
-              '<button class="er-cta-secondary" type="button" data-er-allpapers>PYQ Papers देखें</button>' +
+              '<button class="er-cta-secondary" type="button" data-er-allpapers>' + (erHeroEn ? "View PYQ Papers" : "PYQ Papers देखें") + '</button>' +
             '</div>' +
             '<div class="er-hero-search">' + searchIc +
-              '<input id="er-hero-search" type="search" autocomplete="off" placeholder="SSC CGL, RRB NTPC, ALP खोजें…" aria-label="टेस्ट खोजें">' +
+              '<input id="er-hero-search" type="search" autocomplete="off" placeholder="' + (erHeroEn ? "Search SSC CGL, RRB NTPC, ALP…" : "SSC CGL, RRB NTPC, ALP खोजें…") + '" aria-label="' + (erHeroEn ? "Search tests" : "टेस्ट खोजें") + '">' +
             '</div>' +
-            '<div class="er-hero-pop"><span>लोकप्रिय:</span>' +
+            '<div class="er-hero-pop"><span>' + (erHeroEn ? "Popular:" : "लोकप्रिय:") + '</span>' +
               '<button type="button" data-er-pop="SSC CGL">SSC CGL</button>' +
               '<button type="button" data-er-pop="RRB NTPC">RRB NTPC</button>' +
               '<button type="button" data-er-pop="AFCAT">AFCAT</button>' +
-              '<button type="button" data-er-pop="सामान्य विज्ञान">सामान्य विज्ञान</button>' +
+              '<button type="button" data-er-pop="सामान्य विज्ञान">' + (erHeroEn ? "General Science" : "सामान्य विज्ञान") + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="er-hero-art" aria-hidden="true"><div class="er-rank-card">' +
@@ -549,7 +550,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
               (erPyqEn ? "View all PYQ papers" : "सभी PYQ पेपर देखें") + ' →</button>' +
           '</div>' +
           '<p class="er-pyq-subj-note">' + (erPyqEn ? "Subject-wise PYQ — choose a subject, then a chapter, then Part 1, Part 2…" : "Subject-wise PYQ — पहले Subject चुनो, फिर Chapter, फिर Part 1, Part 2…") + '</p>' +
-          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "गणित") + '</b><span class="num">11,049</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">20</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "रीज़निंग") + '</b><span class="num">9,140</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "सामान्य जागरूकता") + '</b><span class="num">9,783</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,928</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">13</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "विज्ञान") + '</b><span class="num">3,889</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
+          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "गणित") + '</b><span class="num">11,010</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">19</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "रीज़निंग") + '</b><span class="num">9,109</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "सामान्य जागरूकता") + '</b><span class="num">9,593</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,918</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">12</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "विज्ञान") + '</b><span class="num">4,159</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
         var erPyqSectionHtml =
           '<section class="er-pyq-section" data-home-extra aria-label="PYQ Previous Year Papers">' +
           erPyqHeadInner + '</section>';
@@ -569,11 +570,32 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
         app.innerHTML =
           '<div class="view-in tb-home">' +
           erHeroHtml +
-          adhureHtml +
+          (openExamKey ? '' : adhureHtml) +
           '<p class="search-count num" id="search-count" aria-live="polite"></p>' +
           erPyqPageHeadHtml +
           erSfBarHtml() +
           erCatHtml +
+          /* er-m1535: home par ek chhota kendra-khojo box; lambi
+             kendra pankti home par nahi, section-wise kendra
+             My Study ke andar hi khulte hain. */
+          (openExamKey ? '' :
+            '<section data-home-extra aria-label="' +
+            (erHeroEn ? 'Find a study centre' : 'केंद्र खोजो') +
+            '" style="margin:14px 0 4px">' +
+            '<button type="button" onclick="window.__erGoKendra&&window.__erGoKendra()" ' +
+            'style="width:100%;min-height:60px;display:flex;align-items:center;gap:12px;' +
+            'text-align:left;padding:12px 16px;border:1.5px solid var(--line,#d7dee8);' +
+            'border-radius:16px;background:var(--surface,#fff);color:inherit;' +
+            'font:inherit;cursor:pointer">' +
+            '<span aria-hidden="true" style="font-size:22px;line-height:1">🔎</span>' +
+            '<span style="flex:1;min-width:0"><b style="display:block;font-size:16.5px">' +
+            (erHeroEn ? 'Find a Study Centre' : 'केंद्र खोजो') + '</b>' +
+            '<span style="display:block;font-size:13px;opacity:.75">' +
+            (erHeroEn ? '97 centres, subject-wise — tap to search'
+                      : '97 केंद्र, विषय के अनुसार — खोजने के लिए दबाओ') +
+            '</span></span>' +
+            '<span aria-hidden="true" style="font-size:20px;opacity:.6">›</span>' +
+            '</button></section>') +
           erPyqSectionHtml +
           (openExamKey && openDef && typeof window.erSeriesPageHtml === "function" ?
             window.erSeriesPageHtml(openDef, openCat, openItems, {
@@ -585,16 +607,17 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
           erPillHtml +
           '<div id="series-sections">' + seriesHtml + '</div>' +
           '<div id="test-sections"></div>' +
-          '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
+          '<div class="no-results" id="no-results" hidden><b>कोई टेस्ट नहीं मिला</b><p>कोई बात नहीं, दूसरा नाम लिखकर खोजिए।</p><button class="btn btn-ghost btn-sm" id="no-results-clear" type="button">खोज साफ़ करें</button></div>' +
           (openExamKey ? "" : '<div id="er-study-slot" data-home-extra aria-hidden="true" style="min-height:700px"></div>') +
           erHowHtml +
           '<footer class="site-foot" data-home-extra><div class="foot-line"><span class="foot-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4-2-7.5-2v14c3.5 0 5.7.5 7.5 2 1.8-1.5 4-2 7.5-2V4c-3.5 0-5.7.5-7.5 2z"/><path d="M12 6v14"/></svg></span></div>' +
           '<b>ExamRankers</b> · अभी 100% फ्री।<br>' +
+          'छात्रों के लिए मेहनत से बनाई गई है — हर छात्र बिना पैसे अभ्यास कर सके, यही कोशिश है।<br>' +
           'किसी सरकारी संस्था से जुड़ा नहीं है।</footer>' +
           '</div>';
 
         app.querySelectorAll("[data-open-exam]").forEach(function (b) {
-          b.addEventListener("click", function () { renderHome(b.getAttribute("data-open-exam")); });
+          b.addEventListener("click", function () { var _h=document.getElementById("header-search"),_r=document.getElementById("er-hero-search"); if(_h)_h.value=""; if(_r)_r.value=""; renderHome(b.getAttribute("data-open-exam")); });
         });
         app.querySelectorAll("[data-pyq-subject]").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -771,5 +794,195 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {
     new MutationObserver(function () { enhance(); })
       .observe(app, { childList: true });
   }
+  enhance();
+})();
+
+/* er-m0400 My Study mobile fold + bottom-nav top se khule */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function foldExamKit(){
+    var card=document.getElementById("er-examkit-card");
+    if(!card)return;
+    if(card.dataset.erM0400){
+      var pr=document.getElementById("er-examkit-progress");
+      var bar=pr?pr.nextElementSibling:null;
+      [].slice.call(card.children).forEach(function(el){
+        if(el.tagName!=="H2"&&el!==pr&&el!==bar&&!el.classList.contains("er-m0400-toggle"))el.classList.add("er-m0400-body");
+      });
+      return;
+    }
+    card.dataset.erM0400="1";
+    var kids=[].slice.call(card.children);
+    var prog=document.getElementById("er-examkit-progress");
+    var anchor=prog?prog.nextElementSibling:null;
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0400-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide checklist and calculator ▴":"Checklist और calculator छिपाओ ▴"):(en()?"Open checklist and calculator ▾":"Checklist और calculator खोलो ▾")}
+    label(false);
+    kids.forEach(function(el){
+      if(el.tagName==="H2"||el===prog||el===anchor)return;
+      el.classList.add("er-m0400-body");
+    });
+    card.classList.add("er-m0400-folded");
+    if(anchor&&anchor.nextSibling)card.insertBefore(btn,anchor.nextSibling);
+    else card.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=card.classList.toggle("er-m0400-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function foldHub(){
+    var card=document.getElementById("er-hub-card");
+    if(!card||card.dataset.erM0400)return;
+    var tiles=card.querySelectorAll(".er-hub-tile");
+    if(tiles.length<=4)return;
+    card.dataset.erM0400="1";
+    var extra=0;
+    tiles.forEach(function(t,i){if(i>=4){t.classList.add("er-m0400-extra");extra++}});
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0400-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Show fewer practice options ▴":"कम अभ्यास दिखाओ ▴"):(en()?"Show more practice · "+extra+" more ▾":"और अभ्यास दिखाओ · बाकी "+extra+" ▾")}
+    label(false);
+    card.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=card.classList.toggle("er-m0400-open");
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function enhance(){try{foldExamKit();foldHub()}catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){
+    new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true});
+  }
+  enhance();
+  /* Bottom nav se naya page hamesha upar se khule, beech se nahi */
+  document.addEventListener("click",function(e){
+    var nav=e.target&&e.target.closest?e.target.closest("[data-er-mnav]"):null;
+    if(!nav)return;
+    var tries=0,stopped=false;
+    function stop(){stopped=true}
+    window.addEventListener("touchstart",stop,{once:true,passive:true});
+    window.addEventListener("wheel",stop,{once:true,passive:true});
+    var iv=setInterval(function(){
+      if(stopped||++tries>8){clearInterval(iv);return}
+      if(window.scrollY>0)window.scrollTo(0,0);
+    },180);
+  },true);
+})();
+
+/* er-m0415 mobile: Test Pattern + FAQ fold (test list chhoti) */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function fold(sec,bodySel,hi,eng){
+    if(!sec||sec.dataset.erM0415)return;
+    var body=sec.querySelector(bodySel); if(!body)return;
+    sec.dataset.erM0415="1";
+    body.classList.add("er-m0415-body");
+    if(bodySel==="details"){sec.querySelectorAll("details").forEach(function(d){d.classList.add("er-m0415-body")})}
+    sec.classList.add("er-m0415-folded");
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0415-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide "+eng+" ▴":hi+" छिपाओ ▴"):(en()?"Open "+eng+" ▾":hi+" खोलो ▾")}
+    label(false); sec.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=sec.classList.toggle("er-m0415-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function enhance(){try{
+    fold(document.querySelector(".series-pattern"),".series-pattern-table","Test Pattern","Test Pattern");
+    fold(document.querySelector(".series-faq"),"details","आम सवाल","FAQ");
+  }catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
+  enhance();
+})();
+
+/* er-m0430 mobile fold: test list pattern/FAQ, result guess, home countdown (<=640px CSS) */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function fold(sec,bodies,hi,eng){
+    if(!sec||sec.dataset.erM0430)return;
+    var list=(typeof bodies==="string"?[...sec.querySelectorAll(bodies)]:bodies).filter(Boolean);
+    if(!list.length)return;
+    sec.dataset.erM0430="1";
+    list.forEach(function(x){x.classList.add("er-m0430-body")});
+    sec.classList.add("er-m0430-folded");
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0430-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide "+eng+" ▴":hi+" छिपाओ ▴"):(en()?"Open "+eng+" ▾":hi+" खोलो ▾")}
+    label(false); sec.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=sec.classList.toggle("er-m0430-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function enhance(){try{
+    var g=document.querySelector(".guess-line");
+    if(g&&g.parentElement)fold(g.parentElement,[g],"अनुमान रणनीति","Guess Strategy");
+    var cd=document.querySelector(".er-cd");
+    if(cd)fold(cd,[...cd.children].filter(function(c){return !c.classList.contains("er-cd-title")}),"उलटी गिनती","Countdown");
+  }catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
+  enhance();
+})();
+
+/* er-m0455 mobile fold: My Study bade card + Solutions extra/mistake (<=640px CSS) */
+(function(){
+  function en(){return window.erUiLangPref==="en"}
+  function fold(sec,bodies,hi,eng){
+    if(!sec||sec.dataset.erM0455)return;
+    var list=(typeof bodies==="string"?[...sec.querySelectorAll(bodies)]:bodies).filter(Boolean);
+    if(!list.length)return;
+    sec.dataset.erM0455="1";
+    list.forEach(function(x){x.classList.add("er-m0455-body")});
+    sec.classList.add("er-m0455-folded");
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="er-m0455-toggle";
+    btn.setAttribute("aria-expanded","false");
+    function label(open){btn.textContent=open?(en()?"Hide "+eng+" ▴":hi+" छिपाओ ▴"):(en()?"Open "+eng+" ▾":hi+" खोलो ▾")}
+    label(false); sec.appendChild(btn);
+    btn.addEventListener("click",function(){
+      var open=sec.classList.toggle("er-m0455-folded")===false;
+      btn.setAttribute("aria-expanded",open?"true":"false");label(open);
+    });
+  }
+  function cardByHead(txt){
+    return [...document.querySelectorAll(".tb-card")].find(function(c){
+      var h=c.querySelector("h2,h3"); return h&&h.textContent.indexOf(txt)>-1;
+    });
+  }
+  function foldCard(txt,hi,eng){
+    var card=cardByHead(txt); if(!card||card.dataset.erM0455)return;
+    var head=card.querySelector("h2,h3");
+    var bodies=[...card.children].filter(function(c){return c!==head&&!c.contains(head)});
+    if(bodies.length)fold(card,bodies,hi,eng);
+  }
+  function enhance(){try{
+    foldCard("Practice Centre","Practice Centre","Practice Centre");
+    var sol=document.querySelector(".sol-body");
+    if(sol){
+      var extra=sol.querySelector(":scope > .sol-extra");
+      if(extra&&!extra.dataset.erM0455){
+        var kids=[...extra.children];
+        if(kids.length)fold(extra,kids,"अतिरिक्त जानकारी","Additional Information");
+      }
+      var mh=sol.querySelector(":scope > h3.mistake");
+      if(mh&&mh.nextElementSibling&&!mh.dataset.erM0455){
+        mh.dataset.erM0455="1";
+        var ul=mh.nextElementSibling;
+        var wrap=document.createElement("div"); wrap.className="er-m0455-wrap";
+        sol.insertBefore(wrap,mh); wrap.appendChild(mh); wrap.appendChild(ul);
+        fold(wrap,[mh,ul],"Mistake Points","Mistake Points");
+      }
+    }
+  }catch(e){}}
+  var app=document.getElementById("app");
+  if(app&&window.MutationObserver){new MutationObserver(function(){enhance()}).observe(app,{childList:true,subtree:true})}
   enhance();
 })();

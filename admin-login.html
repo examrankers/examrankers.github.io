@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none' https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -190,6 +190,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
         <button class="btn" type="button" id="login-google">Google login फिर करो</button>
         <button class="btn ghost" type="button" id="login-refresh">Refresh करो</button>
         <button class="btn ghost" type="button" id="login-export">Login list file download करो</button>
+        <button class="btn ghost" type="button" id="login-selftest">अपना record लिखकर जाँचो</button>
       </div>
       <div id="login-box"><p>देख रहे हैं…</p></div>
     </section>
@@ -658,9 +659,22 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       "इसलिए पहले के लोग इस list में नहीं आ सकते। अब जो भी site पर " +
       "login करेगा — Google या Email से — उसका नाम, email, पहला और " +
       "आख़िरी login यहीं दिखेगा।</div>";
+    var studentRows = allRows.filter(function (r) {
+      return String(r.email || "").toLowerCase() !== email;
+    });
+    if (allRows.length && !studentRows.length) {
+      html += '<div class="note"><b>अभी सिर्फ़ आपका record है।</b> ' +
+        "कोई student अभी login नहीं हुआ है, इसलिए list में सिर्फ़ " +
+        "आप दिख रहे हैं। Record चालू है — नीचे “अपना record लिखकर " +
+        "जाँचो” दबाकर खुद देख सकते हैं।</div>";
+    }
     if (!allRows.length) {
       html += '<div class="note">अभी कोई login record नहीं है। ' +
-        "जब कोई site पर login करेगा, उसका नाम और email यहाँ दिखेगा।</div>";
+        "जब कोई site पर login करेगा, उसका नाम और email यहाँ दिखेगा। " +
+        "Email से login सबके लिए चालू है। Google से student login " +
+        "तभी होगा जब Google Cloud में app publish हो — अभी वह " +
+        "Testing mode में है, इसलिए Google से सिर्फ़ आपका account " +
+        "login हो सकता है।</div>";
     } else if (!rows.length) {
       html += '<div class="note">इस खोज में कोई नहीं मिला। ' +
         "नाम या email ठीक लिखकर फिर देखो, या खोज खाली कर दो।</div>";
@@ -677,7 +691,10 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
           "<div><span>पहला login</span><b>" + esc(fmtDate(r.firstLogin)) + "</b></div>" +
           '<div><span>कितनी बार</span><b class="lu-count">' +
           esc(r.loginCount || 1) + " बार</b></div>" +
-          "</div></div>";
+          "</div>" +
+          '<button class="btn ghost" type="button" data-login-del="' +
+          esc(r.email || "") + '" style="margin-top:8px;padding:6px 12px;' +
+          'font-size:13px">यह record हटाओ</button></div>';
       });
       html += "</div>";
     }
@@ -720,6 +737,40 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     if (loginRowsCache) paintLogin(); else renderLogin();
   });
   $("login-refresh").addEventListener("click", function () { renderLogin(true); });
+  $("login-box").addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest
+      ? ev.target.closest("[data-login-del]") : null;
+    if (!btn || !window.erDeleteLoginRecord) return;
+    var em = btn.getAttribute("data-login-del") || "";
+    if (!window.confirm(em + " का login record हटाएँ?")) return;
+    btn.disabled = true; btn.textContent = "हटा रहे हैं…";
+    window.erDeleteLoginRecord(em).then(function () {
+      loginRowsCache = null; renderLogin(true);
+    }).catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = "नहीं हटा (" +
+        ((e && (e.code || e.message)) || "unknown") + ") — फिर कोशिश करो";
+    });
+  });
+  $("login-selftest").addEventListener("click", function () {
+    var btn = $("login-selftest"), box = $("login-box");
+    btn.disabled = true; btn.textContent = "Record लिख रहे हैं…";
+    var doneBtn = function () {
+      btn.disabled = false; btn.textContent = "अपना record लिखकर जाँचो";
+    };
+    if (!window.erRecordOwnLogin) { doneBtn(); return; }
+    window.erRecordOwnLogin().then(function () {
+      doneBtn(); loginRowsCache = null; renderLogin(true);
+    }).catch(function (e) {
+      doneBtn();
+      box.innerHTML = '<div class="note"><b>Record नहीं लिखा गया।</b> ' +
+        "ऊपर “Google login फिर करो” दबाकर admin account से login " +
+        "करो, फिर यह जाँच दोबारा करो।" +
+        (e && (e.code || e.message)
+          ? ' <span class="muted">(गलती: ' + esc(e.code || e.message) + ")</span>"
+          : "") + "</div>";
+    });
+  });
   $("login-export").addEventListener("click", function () {
     var rows = window.__erLoginRows || [];
     if (!rows.length) {

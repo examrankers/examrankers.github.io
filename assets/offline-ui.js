@@ -205,7 +205,7 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
       /* Test cards ke paas chhota button */
       function paintCardButtons() {
         var m = metaGet();
-        document.querySelectorAll("[data-start]").forEach(function (btn) {
+        document.querySelectorAll("[data-start],[data-resume]").forEach(function (btn) {
           var id = btn.getAttribute("data-start");
           if (!id || btn.id === "begin-test" ||
               btn.classList.contains("cat-card-main")) return;
@@ -268,6 +268,10 @@ __erExtrasStyle("er-offline-style", "\n      .er-off-panel{border:2px dashed #0c
         }
       }
       function paintAll() {
+        try {
+          var oc = document.getElementById("side-offline-count");
+          if (oc) oc.textContent = Object.keys(metaGet()).length;
+        } catch (e) {}
         try { paintPanel(); } catch (e) {}
         try { paintCardButtons(); } catch (e) {}
         try { paintHomeCard(); } catch (e) {}
@@ -504,10 +508,26 @@ __erExtrasStyle("er-offseries-style", "\n      .er-offs-panel{border:2px dashed 
         if (typeof erOfflineSave !== "function") return;
         document.querySelectorAll(".test-list").forEach(function (list) {
           var ids = listIds(list);
-          var prev = list.previousElementSibling;
-          var panel = (prev && prev.classList &&
-                       prev.classList.contains("er-offs-panel"))
-            ? prev : null;
+          /* er-big23: panel list ke upar ya neeche, dono jagah
+             pehchano; ek se zyada hon to baaki hatao. Pehle
+             keval upar wala pehchana jata tha, isliye neeche
+             sarka panel dekhkar naya panel banta rehta tha aur
+             card baar-baar hilte the. */
+          function isPanel(el) {
+            return !!(el && el.classList &&
+                      el.classList.contains("er-offs-panel"));
+          }
+          var panel = null, dup = [], sib;
+          for (sib = list.previousElementSibling; isPanel(sib);
+               sib = sib.previousElementSibling) dup.push(sib);
+          for (sib = list.nextElementSibling; isPanel(sib);
+               sib = sib.nextElementSibling) dup.push(sib);
+          panel = (running && dup.indexOf(running.panel) >= 0)
+            ? running.panel : (dup[0] || null);
+          dup.forEach(function (p) {
+            if (p !== panel && (!running || running.panel !== p))
+              p.remove();
+          });
           if (ids.length < 2) {
             if (panel && (!running || running.panel !== panel))
               panel.remove();
