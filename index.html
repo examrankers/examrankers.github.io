@@ -8,15 +8,21 @@ var MAP=[
 ['.player-page .player-main',{'gap':'0','row-gap':'0','margin':'0','padding':'0'}],
 ['.player-page .tb-topbar',{'height':'46px','min-height':'46px','max-height':'46px','padding':'1px 6px','flex':'0 0 46px','overflow':'hidden','box-sizing':'border-box'}],
 ['.player-page .tb-sections',{'height':'44px','min-height':'44px','max-height':'44px','padding':'2px 6px','flex':'0 0 44px','box-sizing':'border-box'}],
-['.player-page .er-stem',{'margin':'0','margin-top':'0','margin-bottom':'0'}],
+['.player-page .er-stem',{'margin':'0','margin-top':'0','margin-bottom':'0','height':'auto','min-height':'0','max-height':'160px'}],
 ['.player-page .er0625-strip',{'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','padding':'0','flex':'0 0 0','margin-top':'0','margin-bottom':'0'}],
 ['.player-page .er-f0525-strip',{'display':'block','height':'26px','min-height':'26px','max-height':'26px','margin':'0','flex':'0 0 26px','margin-top':'0','margin-bottom':'0'}],
+['.player-page .q-text',{'height':'auto','min-height':'0','max-height':'160px'}],
+['.player-page .q-head-meta>*',{'font-size':'12px','padding':'2px 6px'}],
 ['.player-page .opt-rows',{'margin-top':'4px','gap':'6px','flex':'0 0 auto'}],
 ['.player-page .opt-wrap',{'flex':'0 0 auto','min-height':'64px','margin':'0','padding':'0'}],
 ['.player-page .opt-row',{'min-height':'64px','margin':'0'}]
 ];
-var HEAD=[['.player-page .q-head-row',{'height':'103px','min-height':'103px','max-height':'103px','padding':'2px 6px 0','gap':'2px 6px','overflow':'hidden','flex':'0 0 103px','box-sizing':'border-box'}],
-['.player-page .q-tools',{'height':'44px','min-height':'44px','max-height':'44px','margin':'0','flex':'1 1 100%','width':'100%','max-width':'100%'}]];
+var HEAD=[['.player-page .q-head-row',{'height':'96px','min-height':'96px','max-height':'96px','padding':'2px 6px 0','gap':'2px 6px','overflow':'hidden','flex':'0 0 96px','box-sizing':'border-box'}],
+['.player-page .q-tools',{'height':'44px','min-height':'44px','max-height':'44px','margin':'0','flex':'1 1 100%','width':'100%','max-width':'100%','order':'5'}],
+['.player-page .q-head-row .q-timer',{'order':'1','height':'40px','min-height':'40px','max-height':'40px','margin':'0','flex':'0 0 auto'}],
+['.player-page .q-head-row .q-no',{'order':'2','height':'40px','min-height':'40px','max-height':'40px','margin':'0','flex':'0 0 auto'}],
+['.player-page .q-head-row .q-head-meta',{'order':'3','height':'40px','min-height':'40px','max-height':'40px','margin':'0','flex':'0 1 auto'}],
+['.player-page .q-head-row .tb-sections-right',{'order':'4','height':'40px','min-height':'40px','max-height':'40px','margin':'0 0 0 auto','flex':'0 0 auto','width':'auto'}]];
 function apply(list){for(var i=0;i<list.length;i++){var els=document.querySelectorAll(list[i][0]);for(var j=0;j<els.length;j++){var st=els[j].style,props=list[i][1];window.__erGeo.map.set(st,props);for(var k in props){if(st.getPropertyValue(k)!==props[k])oSP.call(st,k,props[k],'important')}}}}
 function enforceFrame(){
  try{if(window.innerWidth<=640&&document.querySelector('.player-page')){apply(MAP);if(!document.querySelector('.q-tools.tools-open'))apply(HEAD);else{var hh=document.querySelector('.player-page .q-head-row'),tt=document.querySelector('.player-page .q-tools');if(hh)window.__erGeo.map.delete(hh.style);if(tt)window.__erGeo.map.delete(tt.style)}document.querySelectorAll('.player-page .elim-hint,.player-page .conf-row').forEach(function(e){if(!e.textContent.trim()){window.__erGeo.map.set(e.style,{'display':'none','height':'0','margin':'0'});oSP.call(e.style,'display','none','important')}else window.__erGeo.map.delete(e.style)});var strip=document.querySelector('.player-page .er-f0525-strip');var orows=document.querySelector('.player-page .opt-rows');if(orows){var mt=strip?'4px':'30px';window.__erGeo.map.set(orows.style,{'margin-top':mt,'margin':mt+' 0 0','gap':'6px','flex':'0 0 auto'});if(orows.style.getPropertyValue('margin-top')!==mt)oSP.call(orows.style,'margin-top',mt,'important')}}}catch(x){}
@@ -4581,7 +4587,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){
  var sol=!!pg.querySelector('.sol-body');
  var stem=pg.querySelector('.er-stem'),q=pg.querySelector('.q-text');
  if(stem){imp(stem,'flex','0 0 auto');imp(stem,'height',sol?'148px':'84px');imp(stem,'max-height',sol?'148px':'84px') /*er-e0415*/;imp(stem,'min-height','0');imp(stem,'overflow','hidden');imp(stem,'padding','2px 4px 2px 0');imp(stem,'box-sizing','border-box')}
- if(q){imp(q,'font-size',sol?'16px':'17px');imp(q,'line-height','1.5');imp(q,'height',sol?'144px':'153px');imp(q,'max-height',sol?'144px':'153px') /*er-e0415*/;imp(q,'overflow-y','auto');imp(q,'margin','0');imp(q,'padding-bottom','0');imp(q,'scrollbar-width','none');
+ if(q){imp(q,'font-size',sol?'16px':'17px');imp(q,'line-height','1.5');imp(q,'height',sol?'144px':'auto');imp(q,'max-height',sol?'144px':'160px') /*er-f1048*/ /*er-e0415*/;imp(q,'overflow-y','auto');imp(q,'margin','0');imp(q,'padding-bottom','0');imp(q,'scrollbar-width','none');
   if(!q.__erc0300){q.__erc0300=1;q.addEventListener('scroll',function(){fix()},{passive:true})}}
  var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);
  pg.querySelectorAll('.er0625-strip').forEach(function(e){
@@ -4643,7 +4649,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){
   imp(e,'padding','0');imp(e,'line-height','22px');imp(e,'box-sizing','border-box');imp(e,'clear','both')});
  if(pg.querySelector('.sol-body'))return;
  var stem=pg.querySelector('.er-stem');if(stem){imp(stem,'height','auto');imp(stem,'min-height','0');imp(stem,'max-height','clamp(102px,calc(100dvh - 596px),156px)');imp(stem,'flex','0 1 auto');imp(stem,'overflow','hidden')}
- if(q){imp(q,'height','153px');imp(q,'min-height','153px');imp(q,'max-height','153px')}
+ if(q){imp(q,'height','auto');imp(q,'min-height','0');imp(q,'max-height','160px') /*er-f1048*/}
  pg.querySelectorAll('.opt-row').forEach(function(r){imp(r,'min-height','60px')});
  var orows=pg.querySelector('.opt-rows');if(orows){imp(orows,'margin-top','4px');imp(orows,'flex','0 1 auto');imp(orows,'min-height','0');imp(orows,'overflow-y','auto');imp(orows,'overscroll-behavior','contain');imp(orows,'padding-bottom','4px');
   var ft=pg.querySelector('.player-footer');var ftTop=ft?ft.getBoundingClientRect().bottom-55:window.innerHeight-55;

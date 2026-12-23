@@ -3674,7 +3674,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){
  var sol=!!pg.querySelector('.sol-body');
  var stem=pg.querySelector('.er-stem'),q=pg.querySelector('.q-text');
  if(stem){imp(stem,'flex','0 0 auto');imp(stem,'height',sol?'148px':'84px');imp(stem,'max-height',sol?'148px':'84px') /*er-e0415*/;imp(stem,'min-height','0');imp(stem,'overflow','hidden');imp(stem,'padding','2px 4px 2px 0');imp(stem,'box-sizing','border-box')}
- if(q){imp(q,'font-size',sol?'16px':'17px');imp(q,'line-height','1.5');imp(q,'height',sol?'144px':'153px');imp(q,'max-height',sol?'144px':'153px') /*er-e0415*/;imp(q,'overflow-y','auto');imp(q,'margin','0');imp(q,'padding-bottom','0');imp(q,'scrollbar-width','none');
+ if(q){imp(q,'font-size',sol?'16px':'17px');imp(q,'line-height','1.5');imp(q,'height',sol?'144px':'auto');imp(q,'max-height',sol?'144px':'160px') /*er-f1048*/ /*er-e0415*/;imp(q,'overflow-y','auto');imp(q,'margin','0');imp(q,'padding-bottom','0');imp(q,'scrollbar-width','none');
   if(!q.__erc0300){q.__erc0300=1;q.addEventListener('scroll',function(){fix()},{passive:true})}}
  var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);
  pg.querySelectorAll('.er0625-strip').forEach(function(e){
@@ -3736,7 +3736,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){
   imp(e,'padding','0');imp(e,'line-height','22px');imp(e,'box-sizing','border-box');imp(e,'clear','both')});
  if(pg.querySelector('.sol-body'))return;
  var stem=pg.querySelector('.er-stem');if(stem){imp(stem,'height','auto');imp(stem,'min-height','0');imp(stem,'max-height','clamp(102px,calc(100dvh - 596px),156px)');imp(stem,'flex','0 1 auto');imp(stem,'overflow','hidden')}
- if(q){imp(q,'height','153px');imp(q,'min-height','153px');imp(q,'max-height','153px')}
+ if(q){imp(q,'height','auto');imp(q,'min-height','0');imp(q,'max-height','160px') /*er-f1048*/}
  pg.querySelectorAll('.opt-row').forEach(function(r){imp(r,'min-height','60px')});
  var orows=pg.querySelector('.opt-rows');if(orows){imp(orows,'margin-top','4px');imp(orows,'flex','0 1 auto');imp(orows,'min-height','0');imp(orows,'overflow-y','auto');imp(orows,'overscroll-behavior','contain');imp(orows,'padding-bottom','4px');
   var ft=pg.querySelector('.player-footer');var ftTop=ft?ft.getBoundingClientRect().bottom-55:window.innerHeight-55;
