@@ -1,6 +1,30 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>/* er-f0840-gov: fixer bheed shaant 2 - naap 23 Dec: home 4s mein longtask kul 1580ms (max 572ms), header 100/102px hilta, Begin ke baad test screen headless mein atki. Wajah: 130+ fixer interval aur 28+ MutationObserver jo style badlav par ek-dusre ko jagate hain. Ilaaj: (1) 'fix' naam wale saare interval ek scheduler mein - keval DOM badle (childList/text) ya 4s heartbeat par, 10ms ke tukdon mein, chhupa page = band; (2) observer ke attributeFilter se 'style' hatao taaki style-ladai trigger na bane (class/checked bacha rahe); (3) baaki interval pehle jaise 1200ms floor, timer asal samay se. */
+  <head><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
+(function(){if(window.__erF0950Geo)return;window.__erF0950Geo=1;
+var oSP=CSSStyleDeclaration.prototype.setProperty;window.__erGeo={map:new WeakMap()};
+var MAP=[
+['.player-page .q-area',{'gap':'0','row-gap':'0','padding':'0 10px','margin':'0'}],
+['.player-page .player-main',{'gap':'0','row-gap':'0','margin':'0','padding':'0'}],
+['.player-page .tb-topbar',{'height':'46px','min-height':'46px','max-height':'46px','padding':'1px 6px','flex':'0 0 46px','overflow':'hidden','box-sizing':'border-box'}],
+['.player-page .tb-sections',{'height':'44px','min-height':'44px','max-height':'44px','padding':'2px 6px','flex':'0 0 44px','box-sizing':'border-box'}],
+['.player-page .er-stem',{'margin':'0','margin-top':'0','margin-bottom':'0'}],
+['.player-page .er0625-strip',{'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','padding':'0','flex':'0 0 0','margin-top':'0','margin-bottom':'0'}],
+['.player-page .er-f0525-strip',{'display':'block','height':'26px','min-height':'26px','max-height':'26px','margin':'0','flex':'0 0 26px','margin-top':'0','margin-bottom':'0'}],
+['.player-page .opt-rows',{'margin-top':'4px','gap':'6px','flex':'0 0 auto'}],
+['.player-page .opt-wrap',{'flex':'0 0 auto','min-height':'64px','margin':'0','padding':'0'}],
+['.player-page .opt-row',{'min-height':'64px','margin':'0'}]
+];
+var HEAD=[['.player-page .q-head-row',{'height':'103px','min-height':'103px','max-height':'103px','padding':'2px 6px 0','gap':'2px 6px','overflow':'hidden','flex':'0 0 103px','box-sizing':'border-box'}],
+['.player-page .q-tools',{'height':'44px','min-height':'44px','max-height':'44px','margin':'0','flex':'1 1 100%','width':'100%','max-width':'100%'}]];
+function apply(list){for(var i=0;i<list.length;i++){var els=document.querySelectorAll(list[i][0]);for(var j=0;j<els.length;j++){var st=els[j].style,props=list[i][1];window.__erGeo.map.set(st,props);for(var k in props){if(st.getPropertyValue(k)!==props[k])oSP.call(st,k,props[k],'important')}}}}
+function enforceFrame(){
+ try{if(window.innerWidth<=640&&document.querySelector('.player-page')){apply(MAP);if(!document.querySelector('.q-tools.tools-open'))apply(HEAD);else{var hh=document.querySelector('.player-page .q-head-row'),tt=document.querySelector('.player-page .q-tools');if(hh)window.__erGeo.map.delete(hh.style);if(tt)window.__erGeo.map.delete(tt.style)}document.querySelectorAll('.player-page .elim-hint,.player-page .conf-row').forEach(function(e){if(!e.textContent.trim()){window.__erGeo.map.set(e.style,{'display':'none','height':'0','margin':'0'});oSP.call(e.style,'display','none','important')}else window.__erGeo.map.delete(e.style)});var strip=document.querySelector('.player-page .er-f0525-strip');var orows=document.querySelector('.player-page .opt-rows');if(orows){var mt=strip?'4px':'30px';window.__erGeo.map.set(orows.style,{'margin-top':mt,'margin':mt+' 0 0','gap':'6px','flex':'0 0 auto'});if(orows.style.getPropertyValue('margin-top')!==mt)oSP.call(orows.style,'margin-top',mt,'important')}}}catch(x){}
+ requestAnimationFrame(enforceFrame);
+}
+requestAnimationFrame(enforceFrame);
+})();
+</script><script>/* er-f0840-gov: fixer bheed shaant 2 - naap 23 Dec: home 4s mein longtask kul 1580ms (max 572ms), header 100/102px hilta, Begin ke baad test screen headless mein atki. Wajah: 130+ fixer interval aur 28+ MutationObserver jo style badlav par ek-dusre ko jagate hain. Ilaaj: (1) 'fix' naam wale saare interval ek scheduler mein - keval DOM badle (childList/text) ya 4s heartbeat par, 10ms ke tukdon mein, chhupa page = band; (2) observer ke attributeFilter se 'style' hatao taaki style-ladai trigger na bane (class/checked bacha rahe); (3) baaki interval pehle jaise 1200ms floor, timer asal samay se. */
 (function(){if(window.__erF0840Gov)return;window.__erF0840Gov=1;window.__erAc1655Gov=1;
 var oSI=window.setInterval,oMO=window.MutationObserver;
 var fixes=[],dirty=true,lastRun=0,ptr=0,running=false;
@@ -46,7 +70,7 @@ var settleUntil=Date.now()+2000,locks=new WeakMap();
 var lastBase='',lastW=window.innerWidth;
 window.addEventListener('hashchange',function(){var base=(location.hash||'').split('/').slice(0,3).join('/');if(base!==lastBase){lastBase=base;settleUntil=Date.now()+900}});
 window.addEventListener('resize',function(){if(window.innerWidth!==lastW){lastW=window.innerWidth;settleUntil=Date.now()+900;locks=new WeakMap()}});
-CSP.setProperty=function(k,v,p){try{
+CSP.setProperty=function(k,v,p){try{var gm=window.__erGeo&&window.__erGeo.map.get(this);if(gm&&gm[k]!==undefined)v=gm[k];
  if(this.getPropertyValue(k)===String(v)&&this.getPropertyPriority(k)===(p||''))return;
  if(LAYOUT[k]&&Date.now()>settleUntil){
   var m=locks.get(this);if(!m){m={};locks.set(this,m)}
@@ -57,7 +81,7 @@ CSP.setProperty=function(k,v,p){try{
 }catch(x){}return oSP.call(this,k,v,p)};
 var props=['width','height','minWidth','maxWidth','minHeight','maxHeight','display','position','top','left','right','bottom','margin','marginTop','marginBottom','marginLeft','marginRight','padding','paddingTop','paddingBottom','paddingLeft','paddingRight','fontSize','lineHeight','color','background','backgroundColor','border','borderRadius','overflow','overflowX','overflowY','flex','flexBasis','order','gap','textAlign','visibility','opacity','transform','zIndex','whiteSpace','boxSizing','alignItems','justifyContent','flexWrap','flexDirection'];
 props.forEach(function(prop){try{var d=Object.getOwnPropertyDescriptor(CSP,prop);if(!d||!d.set)return;
-Object.defineProperty(CSP,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{if(String(v)===this[prop])return}catch(x){}return d.set.call(this,v)}});}catch(x){}});
+Object.defineProperty(CSP,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{var gm2=window.__erGeo&&window.__erGeo.map.get(this);var kk=prop.replace(/([A-Z])/g,'-$1').toLowerCase();if(gm2&&gm2[kk]!==undefined)v=gm2[kk];if(String(v)===this[prop])return}catch(x){}return d.set.call(this,v)}});}catch(x){}});
 var cd=Object.getOwnPropertyDescriptor(CSP,'cssText');
 if(cd&&cd.set)Object.defineProperty(CSP,'cssText',{configurable:true,enumerable:cd.enumerable,get:cd.get,set:function(v){try{if(String(v)===this.cssText)return}catch(x){}return cd.set.call(this,v)}});
 }catch(x){}
@@ -1468,15 +1492,15 @@ function H(sel){var e=document.querySelector(sel);return e?e.getBoundingClientRe
 function fix(){
  if(window.innerWidth>640)return;
  /* ---- TEST SCREEN: upar patla, sawal ko jagah ---- */
- SA('.tb-topbar','min-height','40px');SA('.tb-topbar','height','40px');SA('.tb-topbar','padding','0 8px');
- SA('.tb-sections','padding','4px 8px');SA('.tb-sections','height','46px');SA('.tb-sections','min-height','46px');SA('.tb-sections','box-sizing','border-box');
+ SA('.tb-topbar','min-height','46px');SA('.tb-topbar','height','46px');SA('.tb-topbar','padding','1px 6px');
+ SA('.tb-sections','padding','2px 6px');SA('.tb-sections','height','44px');SA('.tb-sections','min-height','44px');SA('.tb-sections','box-sizing','border-box');
  SA('.tb-sections-right select','height','38px');SA('.tb-sections-right select','min-height','38px');
- SA('.q-head-row','padding','4px 10px 0px');SA('.q-head-row','gap','4px 6px');SA('.q-pace','display','none');SA('.q-per-timer','display','none');
- SA('.q-tools','gap','5px');
+ SA('.q-head-row','padding','2px 6px 0');SA('.q-head-row','gap','2px 6px');SA('.q-pace','display','none');SA('.q-per-timer','display','none');
+ SA('.q-tools','gap','6px');
  
  SA('.q-timer','padding','4px 10px');SA('.meta-pill','padding','3px 8px');
  
- SA('.opt-rows','gap','0px');SA('.opt-wrap','margin','0px');
+ SA('.opt-rows','gap','6px');SA('.opt-wrap','margin','0px');
  /* sawal: keval poori panktiyan dikhen, aadhi kati pankti kabhi nahi */
  var stem=document.querySelector('.er-stem'),qt=document.querySelector('.q-text');
  if(stem&&qt){
@@ -1486,7 +1510,7 @@ function fix(){
   var lines=Math.max(4,Math.min(8,Math.floor(avail/lh)));
   var cap=Math.ceil(lines*lh);
   S(stem,'font-size','17px');S(stem,'line-height','1.5');S(stem,'overflow-y','auto');
-  S(stem,'padding-top','2px');S(stem,'padding-bottom','6px')/*er-ac0230*/;S(stem,'margin-bottom','2px');S(stem,'flex','0 1 auto') /*er-ac1900*/;
+  S(stem,'padding-top','2px');S(stem,'padding-bottom','6px')/*er-ac0230*/;S(stem,'margin-bottom','0');S(stem,'flex','0 1 auto') /*er-ac1900*/;
   /*er-ac0020*/
  }
  /* ---- INSTRUCTIONS: chhota, note poori 2 pankti ---- */
@@ -1896,7 +1920,7 @@ function fix(){
  if(window.innerWidth>640)return;
  /* ---- TEST SCREEN: rating taare test ke dauraan nahi, naam saaf ---- */
  SA('.tb-topbar .rate-wrap','display','none');
- SA('.tb-topbar','gap','8px');SA('.tb-topbar','padding','6px 10px');
+ SA('.tb-topbar','gap','8px');SA('.tb-topbar','padding','1px 6px');
  
  
  
@@ -2639,16 +2663,16 @@ function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v)
 function fix(){
  if(window.innerWidth>640)return;
  /* 1) Test screen: head + vikalp compact, sawal ko zyada jagah */
- SA('.q-head-row','padding','4px 10px 2px');SA('.q-head-row','gap','4px');
+ SA('.q-head-row','padding','2px 6px 0');SA('.q-head-row','gap','2px 6px');
  SA('.q-head-row button','min-height','40px');SA('.q-head-row button','height','40px');
  SA('.q-head-row button','padding','2px 10px');SA('.q-head-row button','font-size','13.5px');
  
  
  SA('.opt-text','font-size','15.5px');SA('.opt-text','line-height','1.32');
- SA('.opt-rows','gap','0');SA('.opt-wrap','margin-bottom','0');
+ SA('.opt-rows','gap','6px');SA('.opt-wrap','margin-bottom','0');
  
  
- SA('.tb-topbar','height','auto');SA('.tb-topbar','min-height','44px');
+ SA('.tb-topbar','height','46px');SA('.tb-topbar','min-height','46px');
  
  
  /* 2) My Study / Practice par home ki pattiyan nahi */
@@ -2766,7 +2790,7 @@ function fix(){
  if(!document.querySelector('.player-page'))return;
  
  
- SA('.tb-topbar','height','auto');SA('.tb-topbar','min-height','44px');
+ SA('.tb-topbar','height','46px');SA('.tb-topbar','min-height','46px');
  var cap=(window.__erStemCap?window.__erStemCap+'px':(window.innerWidth<=380?'190px':'214px'));
  document.querySelectorAll('.er-stem').forEach(function(st){});
  var hint=document.getElementById('er-stem-hint'),stem=document.querySelector('.er-stem');
@@ -3080,7 +3104,7 @@ function S(e,p,v){if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProp
 function SA(sel,p,v){document.querySelectorAll(sel).forEach(function(e){S(e,p,v);});}
 function test(){
  var page=document.querySelector('.player-page');if(!page)return;
- SA('.tb-topbar .rate-wrap','display','none');SA('.tb-topbar','max-height','52px');SA('.tb-topbar','overflow','hidden');SA('.opt-text','font-size','15px');SA('.opt-text','line-height','1.32');
+ SA('.tb-topbar .rate-wrap','display','none');SA('.tb-topbar','max-height','46px');SA('.tb-topbar','overflow','hidden');SA('.opt-text','font-size','15px');SA('.opt-text','line-height','1.32');
  var stem=document.querySelector('.er-stem'),opts=document.querySelectorAll('.opt-row'),foot=document.querySelector('.player-footer');
  if(!stem||!opts.length||!foot)return;
  var footTop=foot.getBoundingClientRect().top;if(footTop<240)return;
@@ -4177,7 +4201,7 @@ page.querySelectorAll(".view-select").forEach(function(p,i){var w="calc(50% - 3p
 page.querySelectorAll(".rate-wrap").forEach(function(r){set(r,"display","none");});
 var hd=page.querySelector(".q-head-row");set(hd,"height","auto");set(hd,"max-height","none");set(hd,"overflow","visible");set(hd,"flex-wrap","wrap");
 var qt=page.querySelector(".q-text");set(qt,"max-height","none");set(qt,"height","auto");set(qt,"min-height","0");set(qt,"overflow","visible");set(qt,"overflow-y","visible");set(qt,"flex","0 0 auto");
-var strip=page.querySelector(".er0625-strip");var qq2=page.querySelector(".q-text");set(strip,"display","block") /*er-e0415*/ /*er-c0300*/;
+var strip=page.querySelector(".er0625-strip");var qq2=page.querySelector(".q-text");set(strip,"display","none") /*er-e0415*/ /*er-c0300*/;
 page.querySelectorAll(".opt-row").forEach(function(r){set(r,"min-height","50px");});
 set(sol,"display","flex");set(sol,"flex-direction","column");set(sol,"max-height","none");set(sol,"overflow","visible");set(sol,"overflow-y","visible");set(sol,"height","auto");set(sol,"flex","0 0 auto");
 set(sol,"margin-bottom","96px");
@@ -4501,7 +4525,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){
  var rt=hd.querySelector('.tb-sections-right');
  imp(hd,'position','relative');imp(hd,'display','flex');imp(hd,'flex-wrap','wrap');imp(hd,'align-items','center');
  imp(hd,'gap','6px');imp(hd,'height','auto');imp(hd,'max-height','none');imp(hd,'min-height','44px');imp(hd,'overflow','visible');
- imp(hd,'padding-right','8px') /*er-d0335*/;pg.querySelectorAll('.er0625-strip').forEach(function(e){var q=pg.querySelector('.q-text');var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);imp(e,'display','block') /*er-e0415*/;imp(e,'visibility',more?'visible':'hidden')}); /*er-c0300*/
+ imp(hd,'padding-right','8px') /*er-d0335*/;pg.querySelectorAll('.er0625-strip').forEach(function(e){var q=pg.querySelector('.q-text');var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);imp(e,'display','none') /*er-f0950*/;imp(e,'visibility',more?'visible':'hidden')}); /*er-c0300*/
  if(rt){imp(rt,'position','static');imp(rt,'right','auto');imp(rt,'top','auto');imp(rt,'display','flex');imp(rt,'gap','6px');imp(rt,'order','3');imp(rt,'height','44px') /*er-d0335*/;
   imp(rt,'margin','0 0 0 auto');imp(rt,'width','auto');imp(rt,'flex','0 0 auto') /*er-d0335*/;
   rt.querySelectorAll('.view-select').forEach(function(e){imp(e,'width','96px');imp(e,'min-width','96px');imp(e,'max-width','96px');imp(e,'height','40px');imp(e,'min-height','40px');imp(e,'font-size','14px')});}
@@ -4520,7 +4544,7 @@ window.addEventListener('hashchange',fix);window.addEventListener('resize',fix);
 var imp=function(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}};
 var fix=function(){try{if(window.innerWidth>640)return;
 document.querySelectorAll('.player-page').forEach(function(pg){
- pg.querySelectorAll('.er0625-strip').forEach(function(e){var q=pg.querySelector('.q-text');var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);imp(e,'display','block') /*er-e0415*/;imp(e,'visibility',more?'visible':'hidden')}); /*er-c0300*/
+ pg.querySelectorAll('.er0625-strip').forEach(function(e){var q=pg.querySelector('.q-text');var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);imp(e,'display','none') /*er-f0950*/;imp(e,'visibility',more?'visible':'hidden')}); /*er-c0300*/
  var sb=pg.querySelector('.sol-body');if(!sb)return;
  var tb=pg.querySelector('.tb-sections'),rt=pg.querySelector('.tb-sections-right');
  if(tb&&rt&&rt.parentElement!==tb)tb.appendChild(rt);
@@ -4554,10 +4578,10 @@ document.querySelectorAll('.player-page').forEach(function(pg){
   if(!q.__erc0300){q.__erc0300=1;q.addEventListener('scroll',function(){fix()},{passive:true})}}
  var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);
  pg.querySelectorAll('.er0625-strip').forEach(function(e){
-  imp(e,'display','block') /*er-e0415*/;imp(e,'visibility',more?'visible':'hidden');
+  imp(e,'display','none') /*er-f0950*/;imp(e,'visibility',more?'visible':'hidden');
   imp(e,'height','22px');imp(e,'min-height','22px');imp(e,'margin','2px 0 4px');imp(e,'padding','0');
   imp(e,'font-size','12.5px');imp(e,'line-height','22px');imp(e,'text-align','center')});
- var orows=pg.querySelector('.opt-rows');if(orows)imp(orows,'margin-top','6px');
+ var orows=pg.querySelector('.opt-rows');if(orows)imp(orows,'margin-top','4px');
 });
 }catch(x){}};
 fix();[0,300,900,2000].forEach(function(d){setTimeout(fix,d)});setInterval(fix,400);
@@ -4575,9 +4599,9 @@ document.querySelectorAll('.player-page').forEach(function(pg){
  if(sol)return;
  var head=pg.querySelector('.q-head-row');if(!head)return;
  imp(head,'display','flex');imp(head,'flex-wrap','wrap');imp(head,'align-items','center');
- imp(head,'column-gap','6px');imp(head,'row-gap','6px');imp(head,'height','auto');
- imp(head,'min-height','0');imp(head,'max-height','none');imp(head,'padding','4px 8px 2px');
- imp(head,'flex','0 0 auto');imp(head,'box-sizing','border-box');imp(head,'overflow','visible');
+ imp(head,'column-gap','6px');imp(head,'row-gap','2px');imp(head,'height','103px');
+ imp(head,'min-height','103px');imp(head,'max-height','103px');imp(head,'padding','2px 6px 0');
+ imp(head,'flex','0 0 auto');imp(head,'box-sizing','border-box');imp(head,'overflow','hidden');
  var right=head.querySelector('.tb-sections-right');
  if(right){imp(right,'position','static');imp(right,'right','auto');imp(right,'top','auto');
   imp(right,'display','flex');imp(right,'align-items','center');imp(right,'gap','6px');
@@ -4606,7 +4630,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){
  var q=pg.querySelector('.q-text');
  var more=q&&q.scrollHeight>q.clientHeight+8&&(q.scrollTop+q.clientHeight<q.scrollHeight-8);
  pg.querySelectorAll('.er0625-strip').forEach(function(e){
-  imp(e,'display','block');imp(e,'visibility',more?'visible':'hidden');
+  imp(e,'display','none');imp(e,'visibility',more?'visible':'hidden');
   imp(e,'position','static');imp(e,'flex','0 0 22px');imp(e,'height','22px');
   imp(e,'min-height','22px');imp(e,'max-height','22px');imp(e,'margin','2px 0 4px');
   imp(e,'padding','0');imp(e,'line-height','22px');imp(e,'box-sizing','border-box');imp(e,'clear','both')});
