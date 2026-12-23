@@ -3799,7 +3799,7 @@ document.querySelectorAll('.player-page').forEach(function(pg){if(!pg.offsetPare
  var atBottom=q.scrollTop+q.clientHeight>=q.scrollHeight-8;
  pg.querySelectorAll('.er0625-strip').forEach(function(st){imp(st,'display','none')});
  var orows=pg.querySelector('.opt-rows');
- if(orows&&!pg.querySelector('.er-f0525-strip')){
+ if(false&&orows&&!pg.querySelector('.er-f0525-strip'))/*er-f2000 dohari patti band*/{
   var ns=document.createElement('div');ns.className='er-f0525-strip';ns.setAttribute('role','button');
   ns.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
    var qq=pg.querySelector('.q-text');if(!qq)return;
