@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
+  <head><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
 (function(){if(window.__erF0950Geo)return;window.__erF0950Geo=1;
 var oSP=CSSStyleDeclaration.prototype.setProperty;window.__erGeo={map:new WeakMap()};
 function geoTables(){var _vh=window.innerHeight,_n5=document.querySelectorAll('.player-page .opt-row').length>=5,_tb=_vh<=720?40:46,_sec=_vh<=720?38:44,_strip=_vh<=720?20:26,_opt=_n5?(_vh<=720?52:58):(_vh<=720?60:68),/*er-f1330 paanch vikalp*/_head=_vh<=720?84:92,_tools=_vh<=720?38:44;var MAP=[
@@ -5379,6 +5379,92 @@ var ROUTES={'#search-questions':'Search Questions','#vocabulary':'Vocabulary','#
 function routeCheck(){try{if(!loggedIn()&&ROUTES[location.hash])setTimeout(function(){if(!loggedIn()&&ROUTES[location.hash])openLogin(ROUTES[location.hash]);},700);}catch(x){}}
 window.addEventListener('hashchange',routeCheck);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',routeCheck);else routeCheck();
+})();
+</script>
+<style>/* er-f1610: Resume/My Study par ghar ki filter patti aur dohari soochi band, Resume card bada */
+@media (max-width:640px){
+html.er1610-clean body main#app .er-cat-pills.er-cat-pills.er-cat-pills,html.er1610-clean body main#app #er1645-pyq-btn,html.er1610-clean body main#app .er-sf-fold-btn.er-sf-fold-btn,html.er1610-clean body main#app #er-sf{display:none!important}
+html.er1610-resume body main#app #er-my-study{display:none!important}
+html.er1610-resume main #adhure-tests{padding:20px 18px!important;border-radius:20px!important;margin-top:14px!important}
+html.er1610-resume main #adhure-tests .btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:54px!important;font-size:17px!important;font-weight:800!important;border-radius:15px!important;margin-top:14px!important}
+html.er1610-resume main #adhure-tests .card-sub{font-size:15.5px!important;line-height:1.55!important}
+}
+</style>
+<script>/* er-f1610: My Progress bina login chup tha (sidebar/My Study card), seedha link (#my-progress/#search-questions aadi) bhi chup ghar par girta tha - ab login card wajah ke saath; #offline-test seedha offline page; login band karne par hash ghar se mel khata hai */
+(function(){
+var initialHash=window.__er1610Hash||location.hash||'';
+function loggedIn(){try{return !!window.erLoggedIn||!!localStorage.getItem('erProfile')}catch(x){return !!window.erLoggedIn}}
+function openLogin(name){
+  try{
+    var card=document.querySelector('#er-login-modal .er-login-card');
+    if(card){
+      var note=document.getElementById('er-f1550-note');
+      if(!note){note=document.createElement('p');note.id='er-f1550-note';var t=document.getElementById('er-login-title');if(t&&t.parentNode)t.parentNode.insertBefore(note,t.nextSibling);}
+      note.textContent=name?('“'+name+'” के लिए लॉगिन करो।'):'लॉगिन करो।';
+    }
+    if(typeof window.erOpenLogin==='function')window.erOpenLogin();
+    else{var m=document.getElementById('er-login-modal');if(m)m.hidden=false;}
+  }catch(x){}
+}
+document.addEventListener('click',function(e){
+  try{
+    if(loggedIn())return;
+    var t=e.target&&e.target.closest?e.target.closest('[data-dash-open],#side-progress'):null;
+    if(!t||t.disabled)return;
+    e.preventDefault();e.stopPropagation();
+    openLogin('My Progress');
+  }catch(x){}
+},true);
+var LOGIN_ROUTES={'#my-progress':'My Progress','#/progress':'My Progress','#search-questions':'Search Questions','#vocabulary':'Vocabulary','#study-plan':'Study Plan','#doubt-list':'Doubt List','#attempted-tests':'Attempted Tests'};
+var CLEAN={'#resume-tests':1,'#my-study':1,'#practice-centre':1,'#doubt-list':1};
+function syncClass(){
+  try{
+    var h=location.hash||'';
+    document.documentElement.classList.toggle('er1610-clean',!!CLEAN[h]);
+    document.documentElement.classList.toggle('er1610-resume',h==='#resume-tests');
+    var hide=!!CLEAN[h];
+    document.querySelectorAll('main .er-cat-pills,main #er1645-pyq-btn,main .er-sf-fold-btn,main #er-sf').forEach(function(el){
+      if(hide)el.style.setProperty('display','none','important');
+      else if(el.style.getPropertyValue('display')==='none')el.style.removeProperty('display');
+    });
+    var st=document.getElementById('er-my-study');
+    if(st){if(h==='#resume-tests')st.style.setProperty('display','none','important');
+      else if(st.style.getPropertyValue('display')==='none')st.style.removeProperty('display');}
+  }catch(x){}
+}
+window.addEventListener('hashchange',function(){
+  syncClass();
+  try{
+    var h=location.hash||'';
+    if(!loggedIn()&&LOGIN_ROUTES[h])setTimeout(function(){if(!loggedIn())openLogin(LOGIN_ROUTES[h]);},500);
+  }catch(x){}
+});
+syncClass();
+setInterval(syncClass,400);
+/* seedha link: app boot hash ko #home kar deta hai, isliye pehla hash yaad rakho */
+var userTouched=false;
+document.addEventListener('click',function(){userTouched=true;},true);
+[1100,2700,4000,5400].forEach(function(ms){setTimeout(function(){
+  try{
+    if(!loggedIn()&&LOGIN_ROUTES[initialHash]&&initialHash!=='#attempted-tests'){
+      var h=location.hash||'';
+      if(h==='#home'||h===''||h===initialHash)openLogin(LOGIN_ROUTES[initialHash]);
+    }
+  }catch(x){}
+},ms);});
+/* login band ho to hash aur dikh raha page ek rakho */
+var wasOpen=false;
+setInterval(function(){
+  try{
+    var m=document.getElementById('er-login-modal');
+    var open=!!(m&&!m.hidden);
+    if(wasOpen&&!open&&!loggedIn()){
+      var h=location.hash||'';
+      if(LOGIN_ROUTES[h])location.hash='#home';
+    }
+    wasOpen=open;
+  }catch(x){}
+},700);
 })();
 </script>
 </body>
