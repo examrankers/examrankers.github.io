@@ -4890,6 +4890,22 @@ window.addEventListener('hashchange',function(){stemKey='';setTimeout(function()
 window.addEventListener('resize',function(){stemKey='';fix(true)});
 try{new MutationObserver(function(ms){if(busy||window.innerWidth>640)return;for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType===1&&t.closest&&t.closest('.topbar-in,.player-page')){fix(false);break}}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true})}catch(x){}
 })();
-</script></body>
+</script><script>/* er-homefix1020b: mobile card naam poora, header gap */
+(function(){if(window.__erHomefix1020b)return;window.__erHomefix1020b=1;
+function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
+function fix(){if(window.innerWidth>640)return;
+ document.querySelectorAll(".tb-home .er-cat-card h3").forEach(function(n){
+  set(n,"white-space","normal");set(n,"overflow","visible");set(n,"text-overflow","clip");
+  set(n,"min-height","0");set(n,"line-height","1.25");
+  if(n.textContent.trim().length>14)set(n,"font-size","12.5px");});
+ document.querySelectorAll(".tb-home .er-cat-card").forEach(function(c){set(c,"min-height","0");set(c,"height","auto");});
+ var lw=document.querySelector(".topbar .lang-wrap");
+ if(lw){set(lw,"width","auto");set(lw,"flex","0 0 auto");set(lw,"min-width","0");set(lw,"max-width","none");set(lw,"margin-right","6px");}
+}
+fix();[300,900,1800].forEach(function(t){setTimeout(fix,t);});
+window.addEventListener("hashchange",function(){[200,800].forEach(function(t){setTimeout(fix,t);});});
+setInterval(fix,700);})();
+</script>
+</body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
