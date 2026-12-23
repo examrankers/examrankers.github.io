@@ -75,7 +75,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
 
         function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
         var bookIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
-        var searchIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
+        var searchIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
         var catIcons = {
           yct: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v5.2L4.9 18a2 2 0 0 0 1.8 3h10.6a2 2 0 0 0 1.8-3L14 8.2V3"/><path d="M8.5 3h7"/><path d="M7.4 14.5h9.2"/><circle cx="12" cy="17.2" r="1.1"/><circle cx="14.6" cy="16.4" r="0.7"/></svg>',
           railway: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><path d="M9.5 20L11 16M14.5 20L13 16"/><path d="M9 13h.01M15 13h.01"/></svg>',
@@ -441,7 +441,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
         var erHeroHtml =
           '<section class="er-hero" data-home-extra aria-label="ExamRankers">' +
             '<div class="er-hero-main">' +
-            '<span class="er-free-pill">' + (erHeroEn ? "SSC · Railway · Defence — All Tests Completely Free" : "SSC · रेलवे · डिफेंस — All Tests बिल्कुल फ्री") + '</span>' +
+            '<span class="er-free-pill">' + (erHeroEn ? "SSC · Railway · Defence — All Tests Completely Free" : "SSC · रेलवे · डिफेंस — सभी टेस्ट बिल्कुल फ्री") + '</span>' +
             '<h1>' + (erHeroEn ? 'Exam preparation,<br><span class="er-hero-hl">start with a test.</span>' : 'परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span>') + '</h1>' +
             '<p><b class="num">' + erFmt(erTotalTests) + (erHeroEn ? ' Tests</b> · <b class="num">' : ' टेस्ट</b> · <b class="num">') + erFmt(erTotalQ) + (erHeroEn ? ' Questions</b> · Real PYQ papers · Detailed solution for every question. No payment after login.</p>' : ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>') +
             '<div class="er-hero-ctas">' +

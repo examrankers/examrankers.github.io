@@ -1624,3 +1624,18 @@ html body:not(#a):not(#a):not(#a) .er-cat-card h3{min-height:20px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-counts{margin-top:auto!important}
 html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(102px,calc(100dvh - 596px),156px)!important;overflow-y:auto!important}
 }
+
+/* er-homefix1020: hero search icon size, rank card spacing, mobile card/header */
+.er-hero-search>svg{width:20px!important;height:20px!important;flex:0 0 20px!important;color:#64748b}
+.er-hero-search input{flex:1 1 auto;min-width:0}
+.er-rank-bars{display:flex;align-items:flex-end;gap:14px;height:64px;margin:10px 0 6px}
+.er-rank-bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#fb923c,#ea580c);display:block}
+.er-rank-labels{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#c7d2fe}
+.er-rank-foot{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#e0e7ff}
+@media(max-width:640px){
+ html body .tb-home .er-cat-card h3{font-size:13px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-height:0!important;line-height:1.25!important;word-break:break-word}
+ html body .tb-home .er-cat-card p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ html body .tb-home .er-cat-card{gap:4px!important;min-height:0!important}
+ html body .topbar .top-icons{gap:8px!important}
+ html body .topbar .top-icons>*{flex:0 0 auto!important;margin-left:0!important}
+}
