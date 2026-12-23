@@ -2137,3 +2137,18 @@ html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row 
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-text{height:auto!important;min-height:0!important;max-height:160px!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .er-stem{height:auto!important;min-height:0!important;max-height:160px!important;flex:0 1 auto!important;overflow-y:auto!important;margin:0!important;padding:2px 4px 2px 0!important;box-sizing:border-box!important}
 }
+
+/* er-f1115: mobile home - scroll par header ek pankti (khoj chhipti hai,
+   upar aane par wapas), hero chhota taaki pariksha card pehli screen par
+   zyada dikhein, khoj ka shabd bayein se shuru */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a) .header-search input{text-align:left!important}
+html body:not(#a):not(#a):not(#a) .er-f1115-wrap{flex:1 1 100%!important;order:10!important;width:100%!important}
+html.er-hdr-compact body:not(#a):not(#a):not(#a) .er-f1115-wrap{display:none!important}
+html body:not(#a):not(#a):not(#a) .tb-home .er-hero{padding:10px 12px!important;margin:6px 0 8px!important;border-radius:18px!important}
+html body:not(#a):not(#a):not(#a) .tb-home .er-hero h1{font-size:21px!important;line-height:1.18!important;margin:6px 0 4px!important}
+html body:not(#a):not(#a):not(#a) .tb-home .er-hero p{font-size:13px!important;line-height:1.4!important;margin:0 0 8px!important}
+html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas{gap:8px!important}
+html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas a,html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas button{min-height:46px!important;height:46px!important;font-size:15px!important}
+html body:not(#a):not(#a):not(#a) .tb-home .er-free-pill{font-size:11px!important;padding:4px 9px!important}
+}
