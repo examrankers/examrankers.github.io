@@ -515,6 +515,31 @@ new MutationObserver(queue).observe(document.documentElement,{childList:true,sub
 addEventListener('hashchange',queue);queue();setInterval(queue,900);
 })();
 </script>
+<style>/*er-f1420 PYQ paper-list mobile: lamba parichay aur saal-head band, pehle teen paper pehli screen par; submit khidki palette ke upar*/
+@media (max-width:560px){
+html body #app:has(.bank-row) .section-sub{display:none!important}
+html body #app:has(.bank-row) .bank-year-head{display:none!important}
+html body #app:has(.bank-row) .section-title{font-size:19px!important;line-height:1.3!important;margin:2px 0 4px!important}
+html body #app:has(.bank-row) .crumb{margin:0 0 8px!important;padding:0!important;min-height:44px!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:2px!important}
+html body #app:has(.bank-row) .crumb button{min-height:44px!important;font-size:14px!important;padding:0 6px!important}
+html body #app:has(.bank-row) .pyq-top-row{gap:8px!important;margin:0 0 6px!important}
+html body #app:has(.bank-row) .pyq-top-row .btn{min-height:44px!important;height:44px!important;font-size:14px!important;padding:0 14px!important}
+html body #app:has(.bank-row) .test-list{gap:8px!important;margin-top:12px!important;padding-top:14px!important}
+html body #app:has(.bank-row) .crumb{position:relative!important;z-index:2!important}
+html body .bank-row{padding:10px 12px!important;background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(15,23,42,.06)!important}
+html body .bank-row-main>*:nth-child(n+3){display:none!important}
+html body .bank-row-main>*:first-child{display:block!important;font-size:15.5px!important;line-height:1.35!important;margin:0 0 3px!important}
+html body .bank-row-main>*:nth-child(2){display:block!important;font-size:12.5px!important;line-height:1.45!important;margin:0!important}
+html body .bank-row-actions{margin-top:8px!important}
+html body .bank-row-actions .btn{width:100%!important;min-height:48px!important;height:48px!important;font-size:15px!important}
+html body .q-text{scrollbar-width:thin!important;scrollbar-color:#f97316 transparent!important}
+html body .q-text::-webkit-scrollbar{width:5px!important}
+html body .q-text::-webkit-scrollbar-thumb{background:#f97316!important;border-radius:3px!important}
+html body .modal-overlay{z-index:10050!important}
+html body .modal-card{max-height:calc(100dvh - 32px)!important;overflow-y:auto!important}
+html body .modal-actions .btn,html body .modal-actions button{min-height:52px!important;font-size:16px!important}
+}
+</style>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
