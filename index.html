@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>window.__er1705Hash=location.hash||'';</script><script>window.__er1645Hash=location.hash||'';</script><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
+  <head><script>window.__er1720Hash=location.hash||'';</script><script>window.__er1705Hash=location.hash||'';</script><script>window.__er1645Hash=location.hash||'';</script><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
 (function(){if(window.__erF0950Geo)return;window.__erF0950Geo=1;
 var oSP=CSSStyleDeclaration.prototype.setProperty;window.__erGeo={map:new WeakMap()};
 function geoTables(){var _vh=window.innerHeight,_n5=document.querySelectorAll('.player-page .opt-row').length>=5,_tb=_vh<=720?40:46,_sec=_vh<=720?38:44,_strip=_vh<=720?20:26,_opt=_n5?(_vh<=720?52:58):(_vh<=720?60:68),/*er-f1330 paanch vikalp*/_head=_vh<=720?84:92,_tools=_vh<=720?38:44;var MAP=[
@@ -5614,6 +5614,63 @@ function fix(){
 fix();
 if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,700);
 setInterval(fix,900);
+})();
+</script>
+<!-- er-f1720: mobile navigation safai — search dropdown dusri screen par nahi tairta, search result ka poora naam (Shift samet) dikhta hai, home card ki jaankari kati nahi, kendra ka sahi pata #kendra, My Study/Practice par bekaar filter pill nahi -->
+<style id="er-f1720-css">
+@media (max-width:640px){
+ .er-sg-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important;word-break:break-word}
+ .er-suggest>*{min-height:54px!important;align-items:flex-start!important;padding-top:9px!important;padding-bottom:9px!important}
+ .er-cat-card .er-cat-exams{display:block!important;height:auto!important;min-height:32px!important;max-height:none!important;-webkit-line-clamp:unset!important;overflow:visible!important;line-height:1.35!important;flex:0 0 auto!important}
+ .er-cat-card{height:auto!important;min-height:0!important}
+ html.er1720-nofilter .er-sf-fold-btn{display:none!important}
+}
+</style>
+<script id="er-f1720-js">
+(function(){
+ if(window.__er1720)return;window.__er1720=1;
+ function hideSuggest(){document.querySelectorAll('.er-suggest').forEach(function(s){s.style.display='none';});}
+ function filterClass(){
+  var h=location.hash||'';
+  document.documentElement.classList.toggle('er1720-nofilter',
+    h==='#my-study'||h==='#practice-centre'||h==='#kendra');
+ }
+ window.addEventListener('hashchange',function(){hideSuggest();filterClass();});
+ document.addEventListener('pointerdown',function(e){
+  if(!e.target.closest||(!e.target.closest('.er-suggest')&&e.target.id!=='header-search'&&!e.target.closest('.header-search')))hideSuggest();
+ },true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hideSuggest();});
+ function kendraOpen(){
+  return /केंद्र बंद करो|विषय के अनुसार केंद्र/.test(document.body.innerText||'');
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button,a'):null;if(!b)return;
+  var t=(b.innerText||'');
+  if(t.indexOf('केंद्र खोजो')>-1&&t.indexOf('बंद')<0){
+   setTimeout(function(){if(kendraOpen()){try{history.replaceState(null,'','#kendra');}catch(_){}filterClass();scrollKendra();}},900);
+  }else if(t.indexOf('केंद्र बंद करो')>-1){
+   setTimeout(function(){if(location.hash==='#kendra'){try{history.replaceState(null,'','#home');}catch(_){}}filterClass();},600);
+  }
+ },true);
+ function scrollKendra(){
+  var el=[].slice.call(document.querySelectorAll('button')).filter(function(x){
+   return (x.innerText||'').indexOf('केंद्र बंद करो')>-1;})[0];
+  if(el){var card=el;for(var i=0;i<4&&card.parentElement;i++)card=card.parentElement;
+   var y=card.getBoundingClientRect().top+window.scrollY-118;
+   window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}
+ }
+ filterClass();
+ if(window.__er1720Hash==='#kendra'){
+  var tries=0;
+  var iv=setInterval(function(){
+   tries++;
+   var btn=[].slice.call(document.querySelectorAll('button,a')).filter(function(x){
+    return (x.innerText||'').indexOf('केंद्र खोजो')>-1&&x.getBoundingClientRect().width>200;})[0];
+   if(btn){clearInterval(iv);btn.click();
+    setTimeout(function(){try{history.replaceState(null,'','#kendra');}catch(_){}filterClass();scrollKendra();},1200);}
+   else if(tries>40)clearInterval(iv);
+  },400);
+ }
 })();
 </script>
 </body>
