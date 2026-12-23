@@ -740,7 +740,7 @@ html body:not(#a):not(#a):not(#a) .test-row-actions-main button:not(.start-now){
 html body:not(#a):not(#a):not(#a) .er-hero{padding:14px 14px 12px!important}
 html body:not(#a):not(#a):not(#a) .er-hero-ctas button,html body:not(#a):not(#a):not(#a) .er-hero-ctas a{min-height:48px!important;padding:10px 8px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-card{padding:9px 8px!important;gap:3px!important}
-html body:not(#a):not(#a):not(#a) .er-cat-exams{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.35!important;min-height:31px!important}
+html body:not(#a):not(#a):not(#a) .er-cat-exams{display:block!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.35!important;min-height:31px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-counts{display:flex!important;flex-wrap:wrap!important;gap:1px 8px!important;white-space:normal!important;font-size:12.5px!important;line-height:1.35!important}
 html body:not(#a):not(#a):not(#a) .er-m0130-cl{white-space:nowrap!important}
 html body:not(#a):not(#a):not(#a) .series-filter{gap:6px!important;padding:2px 0!important}
@@ -1018,7 +1018,7 @@ html body:not(#a):not(#a):not(#a) .player-page .opt-row{min-height:50px!importan
 html body:not(#a):not(#a):not(#a) .mode-card{min-height:56px!important;padding:8px 10px!important}
 html body:not(#a):not(#a):not(#a) .instr-title{font-size:19px!important;line-height:1.22!important}
 html body:not(#a):not(#a):not(#a) .er-cat-counts{white-space:normal!important;overflow:visible!important;line-height:1.3!important}
-html body:not(#a):not(#a):not(#a) .er-cat-exams{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.3!important;min-height:30px!important}
+html body:not(#a):not(#a):not(#a) .er-cat-exams{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.3!important;min-height:30px!important}
 html body:not(#a):not(#a):not(#a) .yct-note,html body:not(#a):not(#a):not(#a) .lang-note{font-size:13px!important;line-height:1.4!important}
 }
 /* er-ac0145: mobile test geometry ek pakka aakar, hilna band */
@@ -2069,7 +2069,7 @@ html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap{flex:0 0 auto!important;
 html body:not(#a):not(#a):not(#a) .topbar-in .er-dots-btn{flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important}
 html body:not(#a):not(#a):not(#a) .topbar-in>.header-search{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .header-search input,#header-search,#er-hero-search{text-align:left!important}
-html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:102px!important;overflow-y:auto!important;scrollbar-width:thin!important}
+html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(102px,calc(100dvh - 596px),156px)!important;overflow-y:auto!important;scrollbar-width:thin!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-row{min-height:58px!important;margin:0 0 8px!important;padding-top:7px!important;padding-bottom:7px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-row:last-child{margin-bottom:2px!important}
 }
@@ -2100,4 +2100,12 @@ html body:not(#a):not(#a):not(#a) .palette-body{box-sizing:border-box!important;
 html body:not(#a):not(#a):not(#a) .result-page,.solution-card{max-width:100%!important;box-sizing:border-box!important;overflow-x:hidden!important}
 html body:not(#a):not(#a):not(#a) .solution-card{content-visibility:auto!important;contain-intrinsic-size:auto 320px!important}
 html body:not(#a):not(#a):not(#a) .result-actions button,.result-actions a{min-height:48px!important}
+}
+
+/* er-f0930: home card vivaran overlap band, lamba sawal poora dikhe */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a) .er-cat-exams{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;height:29px!important;min-height:29px!important;max-height:29px!important}
+html body:not(#a):not(#a):not(#a) .er-cat-card h3{min-height:20px!important}
+html body:not(#a):not(#a):not(#a) .er-cat-counts{margin-top:auto!important}
+html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(102px,calc(100dvh - 596px),156px)!important;overflow-y:auto!important}
 }
