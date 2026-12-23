@@ -315,6 +315,15 @@
       function erMoreWrap() {
         var testSec = document.getElementById("test-sections");
         if (!testSec) return null;
+        /* er-f1815: purane render ke bache hue duplicate button
+           home ke neeche dikhte the — ek hi rakho, baaki hatao */
+        document.querySelectorAll("#er-more-btn").forEach(function (btn) {
+          if (!btn.closest("#test-sections")) btn.remove();
+        });
+        var sabWrap = document.querySelectorAll("#er-more-wrap");
+        for (var wi = 1; wi < sabWrap.length; wi++) sabWrap[wi].remove();
+        if (sabWrap.length && sabWrap[0].parentNode !== testSec &&
+            !testSec.contains(sabWrap[0])) sabWrap[0].remove();
         var wrap = document.getElementById("er-more-wrap");
         if (!wrap) {
           wrap = document.createElement("div");
@@ -898,7 +907,11 @@
           ? erMoreWrap() : document.getElementById("er-more-wrap");
         if (moreWrap) {
           var bache = visible - erCardCap;
-          moreWrap.hidden = !(bache > 0);
+          /* er-f1815: khoj/PYQ ke bahar ye button kabhi na dikhe */
+          moreWrap.hidden = !((mode === "search" || mode === "papers") &&
+                              bache > 0);
+          if (moreWrap.hidden) moreWrap.style.display = "none";
+          else moreWrap.style.display = "";
           if (bache > 0) {
             var moreBtn = moreWrap.querySelector("#er-more-btn");
             if (moreBtn) moreBtn.textContent = erSfL( /* er-f1745 */
