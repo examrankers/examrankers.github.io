@@ -484,6 +484,37 @@ new MutationObserver(queue).observe(document.documentElement,{childList:true,sub
 addEventListener('hashchange',queue);queue();
 })();
 </script>
+<style>/*er-f1405 PYQ bank mobile: saal-chip band, pehla card pehli screen par, card compact*/
+@media (max-width:560px){
+html body .bank-year-chips{display:none!important}
+html body .pyq-top-row{gap:8px!important;margin:0 0 6px!important}
+html body .pyq-top-row .btn{min-height:44px!important;height:44px!important;font-size:14px!important;padding:0 14px!important}
+html body #app:has(.pyq-grid) .section-title{font-size:19px!important;line-height:1.3!important;margin:2px 0 4px!important}
+html body #app:has(.pyq-grid) .section-sub{display:none!important}
+html body .pyq-card .pyq-meta:nth-of-type(2),html body .pyq-card .pyq-meta:nth-of-type(3){display:none!important}
+html body #app:has(.pyq-grid) .crumb{margin:0 0 8px!important;padding:0!important;min-height:44px!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:2px!important}
+html body #app:has(.pyq-grid) .crumb button{min-height:44px!important;font-size:14px!important;padding:0 6px!important}
+html body .pyq-grid{gap:10px!important}
+html body .pyq-card{padding:12px 14px!important}
+html body .pyq-card h3{font-size:17px!important;line-height:1.35!important;margin:0 0 4px!important}
+html body .pyq-card .pyq-meta{font-size:13px!important;line-height:1.45!important;margin:2px 0!important}
+html body .pyq-actions{margin-top:8px!important}
+html body .pyq-actions .btn{width:100%!important;min-height:48px!important;height:48px!important;font-size:15px!important}
+}
+</style>
+<script>/*er-f1405: PYQ saal-waar chip mobile par band (niyam Subject-Chapter-Part), lamba parichay ek pankti, card par saal/section dohraav band*/
+(function(){if(window.__erF1405)return;window.__erF1405=1;
+function fix(){
+ if(!/^#\/pyq-bank/.test(location.hash))return;
+ if(innerWidth>560)return;
+ document.querySelectorAll('.bank-year-chips').forEach(function(e){
+   if(e.style.display!=='none')e.style.setProperty('display','none','important');});
+}
+var t=null;function queue(){if(t)return;t=setTimeout(function(){t=null;try{fix()}catch(e){}},120);}
+new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('hashchange',queue);queue();setInterval(queue,900);
+})();
+</script>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
