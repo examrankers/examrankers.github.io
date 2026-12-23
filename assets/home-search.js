@@ -320,7 +320,9 @@
           wrap = document.createElement("div");
           wrap.id = "er-more-wrap";
           wrap.style.cssText = "text-align:center;padding:18px 12px 26px";
-          wrap.innerHTML = '<button type="button" class="btn btn-primary" id="er-more-btn"></button>';
+          wrap.innerHTML = '<button type="button" class="btn btn-primary" id="er-more-btn">' +
+            (typeof erSfL === "function" ? erSfL("और टेस्ट दिखाओ", "Show more tests")
+                                         : "और टेस्ट दिखाओ") + '</button>'; /* er-f1745 */
           testSec.appendChild(wrap);
           wrap.querySelector("#er-more-btn").addEventListener("click", function () {
             erCardCap += 120;
@@ -352,8 +354,17 @@
               }
             }, { rootMargin: "900px" });
           }
-        } else if (wrap.parentNode !== testSec) {
-          testSec.appendChild(wrap);
+        } else {
+          if (wrap.parentNode !== testSec) testSec.appendChild(wrap);
+          if (!wrap.querySelector("#er-more-btn")) { /* er-f1745 */
+            wrap.innerHTML = '<button type="button" class="btn btn-primary" id="er-more-btn">' +
+              (typeof erSfL === "function" ? erSfL("और टेस्ट दिखाओ", "Show more tests")
+                                           : "और टेस्ट दिखाओ") + '</button>';
+            wrap.querySelector("#er-more-btn").addEventListener("click", function () {
+              erCardCap += 120;
+              applyHomeSearch();
+            });
+          }
         }
         return wrap;
       }
@@ -890,7 +901,7 @@
           moreWrap.hidden = !(bache > 0);
           if (bache > 0) {
             var moreBtn = moreWrap.querySelector("#er-more-btn");
-            moreBtn.textContent = erSfL(
+            if (moreBtn) moreBtn.textContent = erSfL( /* er-f1745 */
               "और टेस्ट दिखाओ · बचे हुए " + bache,
               "Show more tests · " + bache + " remaining");
             if (erMoreIO) { erMoreIO.disconnect(); erMoreIO.observe(moreWrap); }

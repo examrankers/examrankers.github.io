@@ -5591,22 +5591,22 @@ function S(e,p,v){try{if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.set
 function fix(){
   if(window.innerWidth>640)return;
   document.querySelectorAll('#sidebar .side-item').forEach(function(e){
-    S(e,'min-height','38px');S(e,'height','38px');S(e,'padding','2px 10px');S(e,'margin','0');
+    S(e,'min-height','40px');S(e,'height','40px');S(e,'padding','2px 10px');S(e,'margin','0'); /* er-f1745 */
   });
   document.querySelectorAll('#sidebar .side-group').forEach(function(e){
-    S(e,'margin','2px 8px');S(e,'padding','2px 4px');
+    S(e,'margin','0 8px');S(e,'padding','0 4px'); /* er-f1745 */
   });
   document.querySelectorAll('#sidebar .side-group-label,#sidebar .side-label').forEach(function(e){
-    S(e,'padding','1px 10px');S(e,'margin','0');S(e,'font-size','11px');S(e,'line-height','1.25');S(e,'height','15px');
+    S(e,'padding','0 10px');S(e,'margin','0');S(e,'font-size','10.5px');S(e,'line-height','13px');S(e,'height','13px'); /* er-f1745 */
   });
   var brand=document.getElementById('brand-home');
-  if(brand){S(brand,'min-height','40px');S(brand,'height','40px');S(brand,'padding','2px 10px');S(brand,'margin','2px 8px 0');}
+  if(brand){S(brand,'min-height','30px');S(brand,'height','30px');S(brand,'padding','1px 10px');S(brand,'margin','0 8px'); /* er-f1745 */}
   document.querySelectorAll('#sidebar .side-item').forEach(function(e){
     if(e.dataset.er1705w)return;e.dataset.er1705w='1';
-    try{e.__er1705obs=new MutationObserver(function(){if(window.innerWidth<=640){S(e,'min-height','38px');S(e,'height','38px');}});e.__er1705obs.observe(e,{attributes:true,attributeFilter:['style']});}catch(x){}
+    try{e.__er1705obs=new MutationObserver(function(){if(window.innerWidth<=640){S(e,'min-height','40px');S(e,'height','40px');}});e.__er1705obs.observe(e,{attributes:true,attributeFilter:['style']});}catch(x){}
   });
   var nav=document.getElementById('side-nav');
-  if(nav){S(nav,'padding-top','2px');S(nav,'padding-bottom','6px');}
+  if(nav){S(nav,'padding-top','0');S(nav,'padding-bottom','0'); /* er-f1745 */}
   document.querySelectorAll('.instr-panel.er-instr-fold').forEach(function(e){
     S(e,'width','100%');S(e,'max-width','100%');S(e,'box-sizing','border-box');
   });
@@ -5671,6 +5671,44 @@ setInterval(fix,900);
    else if(tries>40)clearInterval(iv);
   },400);
  }
+})();
+</script>
+<!-- er-f1745: mobile sidebar ek screen + chuna hua option saaf (23 Dec 2026) -->
+<style id="er-f1745-css">
+@media (max-width:640px){
+  html body:not(#a):not(#a):not(#a) .opt-row.sel{border:2px solid #ff9f1c!important;background:linear-gradient(180deg,#3d2f82,#322a6e)!important;box-shadow:0 0 0 2px rgba(255,159,28,.35),0 10px 22px -14px rgba(255,159,28,.8)!important}
+}
+</style>
+<script id="er-f1745-js">
+(function(){
+  function S(e,p,v){try{if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+  function fix(){
+    if(window.innerWidth>640)return;
+    var sb=document.querySelector('.sidebar');
+    if(sb){S(sb,'padding-top','2px');S(sb,'padding-bottom','0');}
+    document.querySelectorAll('.sidebar .side-label').forEach(function(l){
+      S(l,'min-height','13px');S(l,'height','13px');S(l,'line-height','13px');
+    });
+    document.querySelectorAll('.sidebar .side-stats').forEach(function(st){
+      S(st,'display','grid');S(st,'grid-template-columns','1fr 1fr');
+      S(st,'column-gap','10px');S(st,'row-gap','0');S(st,'gap','0 10px');
+      S(st,'padding','4px 10px');S(st,'margin','2px');
+      S(st,'font-size','11px');S(st,'line-height','1.2');
+      st.querySelectorAll('.row').forEach(function(r){
+        S(r,'display','flex');S(r,'flex-direction','column');
+        S(r,'align-items','flex-start');S(r,'padding','0');S(r,'line-height','1.2');
+        r.querySelectorAll('span').forEach(function(x){S(x,'font-size','10.5px');S(x,'line-height','1.2');});
+        r.querySelectorAll('b').forEach(function(x){S(x,'font-size','15px');S(x,'line-height','1.15');});
+      });
+      var fr=st.querySelector('.side-free');
+      if(fr){S(fr,'grid-column','1 / -1');S(fr,'font-size','10.5px');
+        S(fr,'line-height','1.3');S(fr,'white-space','nowrap');
+        S(fr,'overflow','hidden');S(fr,'text-overflow','ellipsis');S(fr,'margin-top','2px');}
+    });
+  }
+  fix();
+  if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,900);
+  setInterval(fix,1100);
 })();
 </script>
 </body>
