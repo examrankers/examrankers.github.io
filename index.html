@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>window.__er1645Hash=location.hash||'';</script><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
+  <head><script>window.__er1705Hash=location.hash||'';</script><script>window.__er1645Hash=location.hash||'';</script><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
 (function(){if(window.__erF0950Geo)return;window.__erF0950Geo=1;
 var oSP=CSSStyleDeclaration.prototype.setProperty;window.__erGeo={map:new WeakMap()};
 function geoTables(){var _vh=window.innerHeight,_n5=document.querySelectorAll('.player-page .opt-row').length>=5,_tb=_vh<=720?40:46,_sec=_vh<=720?38:44,_strip=_vh<=720?20:26,_opt=_n5?(_vh<=720?52:58):(_vh<=720?60:68),/*er-f1330 paanch vikalp*/_head=_vh<=720?84:92,_tools=_vh<=720?38:44;var MAP=[
@@ -5513,6 +5513,103 @@ function fix(){
   if(window.innerWidth>640)return;
   document.querySelectorAll('.tb-home .er-cat-exams').forEach(function(e){fixCat(e);watch(e,fixCat);});
   document.querySelectorAll('.instr-notes .lang-note').forEach(function(e){fixNote(e);watch(e,fixNote);});
+}
+fix();
+if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,700);
+setInterval(fix,900);
+})();
+</script>
+<style>/* er-f1705: About page + sidebar ek screen + Instructions card barabar chaudaai */
+#er1705-about{position:fixed;inset:0;z-index:99990;background:rgba(10,14,40,.55);display:flex;align-items:flex-end;justify-content:center}
+#er1705-about .er1705-card{background:#fff;color:#16204a;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit}
+#er1705-about h2{margin:0 44px 4px 0;font-size:22px;line-height:1.25}
+#er1705-about .er1705-sub{margin:0 0 14px;color:#5a648f;font-size:14px;line-height:1.5}
+#er1705-about .er1705-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#eef1ff;color:#16204a;font-size:20px;font-weight:700}
+#er1705-about .er1705-wrap{position:relative}
+#er1705-about .er1705-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+#er1705-about .er1705-stat{background:#f2f5ff;border:1px solid #dfe6ff;border-radius:16px;padding:12px;text-align:center}
+#er1705-about .er1705-stat b{display:block;font-size:20px;color:#24348f}
+#er1705-about .er1705-stat span{font-size:12.5px;color:#5a648f}
+#er1705-about ul{margin:0 0 16px;padding:0;list-style:none}
+#er1705-about li{padding:9px 2px;border-bottom:1px solid #edf0fb;font-size:15px;line-height:1.5}
+#er1705-about li:last-child{border-bottom:0}
+#er1705-about .er1705-btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:linear-gradient(90deg,#ff8a1e,#ff6a00);color:#fff;font-size:16.5px;font-weight:700;margin:0 0 10px}
+#er1705-about .er1705-link{display:block;text-align:center;padding:12px;color:#24348f;font-weight:600;text-decoration:none;font-size:15px}
+@media(min-width:641px){#er1705-about{align-items:center}#er1705-about .er1705-card{border-radius:22px}}
+</style>
+<script>/* er-f1705: (1) Sidebar ka About dabane par chupchaap ghar aa jata tha, About page khulta hi nahi tha - ab 'वेबसाइट के बारे में / About this website' saaf page khulta hai (bina naam/email/phone, keval website ki jaankari), band karne ka bada button, seedha link #/about bhi wahi kholta hai. (2) Sidebar mein About pehli screen ke neeche tha (nav 821px, screen 740px) - item/group jagah ghata kar poora sidebar ek screen par, About bina scroll dikhe. (3) Instructions ke fold card chaudaai alag-alag thi (346/303px) - sab barabar poori chaudaai. Content/sawal/hal nahi chhua. */
+(function(){
+function lang(){try{return localStorage.getItem('erUiLang')==='en'?'en':'hi';}catch(x){return 'hi';}}
+function counts(){
+  var t=(document.body&&document.body.innerText)||'';
+  var a=t.match(/1,880/),b=t.match(/1,42,457/);
+  return {tests:a?a[0]:'1,880',qs:b?b[0]:'1,42,457'};
+}
+function closeAbout(){
+  var e=document.getElementById('er1705-about');if(e)e.remove();
+  try{if(location.hash==='#/about')history.replaceState(null,'','#home');}catch(x){}
+  document.documentElement.style.overflow='';
+}
+function openAbout(){
+  if(document.getElementById('er1705-about'))return;
+  var en=lang()==='en',c=counts();
+  var d=document.createElement('div');d.id='er1705-about';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="er1705-card"><div class="er1705-wrap">'
+    +'<button type="button" class="er1705-close" aria-label="Close">✕</button>'
+    +'<h2>'+(en?'About this website':'वेबसाइट के बारे में')+'</h2>'
+    +'<p class="er1705-sub">'+(en?'ExamRankers is made with effort for students, so that practice never stops for want of money.':'ExamRankers छात्रों के लिए मेहनत से बनाई गई है, ताकि पैसे की कमी से अभ्यास कभी न रुके।')+'</p>'
+    +'<div class="er1705-grid"><div class="er1705-stat"><b>'+c.tests+'</b><span>'+(en?'Tests':'टेस्ट')+'</span></div>'
+    +'<div class="er1705-stat"><b>'+c.qs+'</b><span>'+(en?'Questions':'सवाल')+'</span></div></div>'
+    +'<ul>'
+    +'<li>'+(en?'100% Free Right Now — no payment after login.':'अभी 100% फ्री — लॉगिन के बाद कोई पेमेंट नहीं।')+'</li>'
+    +'<li>'+(en?'Every test in Hindi or English — choose your language inside the test.':'हर टेस्ट हिंदी या English में — टेस्ट के अंदर अपनी भाषा चुनो।')+'</li>'
+    +'<li>'+(en?'Previous Year Papers subject-wise, then chapter-wise, in Part 1, Part 2 and more.':'पिछले साल के पेपर Subject-wise, फिर Chapter-wise, Part 1, Part 2 में।')+'</li>'
+    +'<li>'+(en?'Detailed solution for every question, with Result and analysis after Submit.':'हर सवाल का विस्तृत हल, Submit के बाद Result और विश्लेषण।')+'</li>'
+    +'</ul>'
+    +'<button type="button" class="er1705-btn">'+(en?'Start Free Test':'Start Free Test')+'</button>'
+    +'<a class="er1705-link" href="privacy.html">'+(en?'Privacy Policy':'Privacy Policy · गोपनीयता नीति')+'</a>'
+    +'</div></div>';
+  document.body.appendChild(d);
+  document.documentElement.style.overflow='hidden';
+  try{if(location.hash!=='#/about')history.replaceState(null,'','#/about');}catch(x){}
+  d.querySelector('.er1705-close').addEventListener('click',closeAbout);
+  d.addEventListener('click',function(ev){if(ev.target===d)closeAbout();});
+  d.querySelector('.er1705-btn').addEventListener('click',function(){
+    closeAbout();
+    var b=document.getElementById('side-series');
+    if(b)b.click();else location.hash='#home';
+  });
+}
+document.addEventListener('click',function(ev){
+  var t=ev.target&&ev.target.closest?ev.target.closest('#side-about'):null;
+  if(t){ev.preventDefault();ev.stopPropagation();openAbout();}
+},true);
+var __ih=window.__er1705Hash||location.hash||'';
+if(__ih==='#/about'){[700,1600,3000].forEach(function(ms){setTimeout(openAbout,ms);});}
+window.addEventListener('hashchange',function(){if(location.hash==='#/about')setTimeout(openAbout,350);else{var e=document.getElementById('er1705-about');if(e){e.remove();document.documentElement.style.overflow='';}}});
+function S(e,p,v){try{if(e&&e.style&&e.style.getPropertyValue(p)!==v)e.style.setProperty(p,v,'important');}catch(x){}}
+function fix(){
+  if(window.innerWidth>640)return;
+  document.querySelectorAll('#sidebar .side-item').forEach(function(e){
+    S(e,'min-height','38px');S(e,'height','38px');S(e,'padding','2px 10px');S(e,'margin','0');
+  });
+  document.querySelectorAll('#sidebar .side-group').forEach(function(e){
+    S(e,'margin','2px 8px');S(e,'padding','2px 4px');
+  });
+  document.querySelectorAll('#sidebar .side-group-label,#sidebar .side-label').forEach(function(e){
+    S(e,'padding','1px 10px');S(e,'margin','0');S(e,'font-size','11px');S(e,'line-height','1.25');S(e,'height','15px');
+  });
+  var brand=document.getElementById('brand-home');
+  if(brand){S(brand,'min-height','40px');S(brand,'height','40px');S(brand,'padding','2px 10px');S(brand,'margin','2px 8px 0');}
+  document.querySelectorAll('#sidebar .side-item').forEach(function(e){
+    if(e.dataset.er1705w)return;e.dataset.er1705w='1';
+    try{e.__er1705obs=new MutationObserver(function(){if(window.innerWidth<=640){S(e,'min-height','38px');S(e,'height','38px');}});e.__er1705obs.observe(e,{attributes:true,attributeFilter:['style']});}catch(x){}
+  });
+  var nav=document.getElementById('side-nav');
+  if(nav){S(nav,'padding-top','2px');S(nav,'padding-bottom','6px');}
+  document.querySelectorAll('.instr-panel.er-instr-fold').forEach(function(e){
+    S(e,'width','100%');S(e,'max-width','100%');S(e,'box-sizing','border-box');
+  });
 }
 fix();
 if(window.__erRegFix)window.__erRegFix(fix);else setInterval(fix,700);
