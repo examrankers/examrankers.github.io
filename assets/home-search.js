@@ -1065,7 +1065,7 @@
     erPyqInstructions(subj, ch, refs, ch + " · Part " + (part + 1), "p" + (part + 1));
   }
   function erPyqInstructions(subj, ch, refs, label, idSuffix) {
-    var mode = "practice", lang = en() ? "en" : "both";
+    var mode = "practice", lang = en() ? "en" : "hi"; /*er-f1330 ek samay ek bhasha*/
     function modeCard(m, title, sub) {
       return '<button class="mode-card" type="button" data-pyq-mode="' + m +
         '" aria-pressed="' + (mode === m) + '"><b>' + title + '</b><span>' + sub + '</span></button>';
@@ -1088,10 +1088,9 @@
       '</div>' +
       '<p><label for="er-pyq-lang">' + (en() ? "Language" : "भाषा / Language") + '</label> ' +
       '<select class="instr-lang-select" id="er-pyq-lang">' +
-      '<option value="both"' + (lang === "both" ? " selected" : "") + '>Bilingual — दोनों (हिंदी + English)</option>' +
-      '<option value="hi">' + (en() ? "Hindi only" : "केवल हिंदी") + '</option>' +
+      '<option value="hi"' + (lang === "hi" ? " selected" : "") + '>' + (en() ? "Hindi" : "हिंदी") + '</option>' +
       '<option value="en"' + (lang === "en" ? " selected" : "") + '>' +
-      (en() ? "English only" : "केवल English") + '</option></select></p>' +
+      (en() ? "English" : "English") + '</option></select></p>' +
       '<p><button class="btn btn-primary" type="button" data-pyq-start>' +
       (en() ? "Start Test" : "Test शुरू करो") + '</button></p></div>';
     appEl().innerHTML = h; window.scrollTo(0, 0);
