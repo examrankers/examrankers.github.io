@@ -540,6 +540,56 @@ html body .modal-card{max-height:calc(100dvh - 32px)!important;overflow-y:auto!i
 html body .modal-actions .btn,html body .modal-actions button{min-height:52px!important;font-size:16px!important}
 }
 </style>
+<style>/*er-f1445 mobile test: lambe sawal ki strip hamesha dikhe, Instructions footer poori chaudaai, header tap 44px*/
+@media (max-width:640px){
+html body .player-page .er1445-more{display:none;align-items:center;justify-content:center;gap:6px;height:34px;min-height:34px;margin:8px 2px 2px;border-radius:999px;background:#f97316;color:#fff;font-size:14.5px;font-weight:800;letter-spacing:.1px;cursor:pointer;box-shadow:0 4px 14px rgba(249,115,22,.45);-webkit-tap-highlight-color:transparent}
+html body .player-page.er1445-long .er1445-more{display:flex}
+html body .player-page.er1445-long .opt-row{min-height:60px!important}
+html body .player-page.er1445-long .opt-wrap{min-height:60px!important}
+html body .instr-footer{left:0!important;right:0!important;width:100%!important;max-width:100%!important;margin:0!important;background:#ffffff!important;border-top:1px solid #e2e8f0!important;box-shadow:0 -8px 24px rgba(15,23,42,.14)!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+html body .instr-footer .declare-box{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body .instr-footer #ready-begin{width:100%!important;min-height:54px!important;font-size:17px!important;border-radius:14px!important}
+html body header button,html body .site-header button{min-width:44px!important;min-height:44px!important}
+}
+</style>
+<script>/*er-f1445 lambe sawal: strip + fade, tap par scroll; purane fixer display:none karte the isliye interval se pakka*/
+(function(){if(window.__er1445)return;window.__er1445=1;
+function imp(e,k,v){try{if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}catch(x){}}
+function fix(){try{if(window.innerWidth>640)return;
+document.querySelectorAll('.player-page').forEach(function(pg){
+ if(pg.querySelector('.sol-body'))return;
+ var q=pg.querySelector('.q-text');if(!q)return;
+ var opts=pg.querySelector('.opt-rows');if(!opts)return;
+ pg.querySelectorAll('.er-f0525-strip,.er0625-strip').forEach(function(e){e.remove()});
+ var strip=pg.querySelector('.er1445-more');
+ if(!strip){strip=document.createElement('div');strip.className='er1445-more';strip.setAttribute('role','button');
+  strip.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+   var qq=pg.querySelector('.q-text');if(!qq)return;
+   if(qq.scrollTop+qq.clientHeight>=qq.scrollHeight-8)qq.scrollTo({top:0,behavior:'smooth'});
+   else qq.scrollBy({top:Math.max(70,Math.round(qq.clientHeight*0.85)),behavior:'smooth'});
+   setTimeout(fix,450);});
+  opts.parentNode.insertBefore(strip,opts);}
+ if(!q.__er1445){q.__er1445=1;q.addEventListener('scroll',function(){requestAnimationFrame(fix)},{passive:true});}
+ var over=q.scrollHeight>q.clientHeight+8;
+ var atBottom=over&&q.scrollTop+q.clientHeight>=q.scrollHeight-8;
+ pg.classList.toggle('er1445-long',over);
+ var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(x){}
+ var label=atBottom?(en?'↑ First part of the question':'↑ पहला हिस्सा देखो'):(en?'↓ Rest of the question · Tap here':'↓ बाकी सवाल देखो · यहाँ दबाओ');
+ if(strip.className.indexOf('er1445')>-1&&strip.textContent!==label)strip.textContent=label;
+ strip.setAttribute('aria-label',label);
+ imp(strip,'display',over?'block':'none');imp(strip,'visibility','visible');imp(strip,'height','32px');imp(strip,'min-height','32px');imp(strip,'max-height','32px');imp(strip,'flex','0 0 32px');imp(strip,'opacity','1');imp(strip,'background','#f97316');imp(strip,'color','#ffffff');imp(strip,'font-size','14.5px');imp(strip,'font-weight','800');imp(strip,'line-height','32px');imp(strip,'text-align','center');imp(strip,'border-radius','999px');imp(strip,'margin','0');imp(strip,'position','absolute');imp(strip,'left','10px');imp(strip,'right','10px');imp(strip,'z-index','6');
+ var _qa2=pg.querySelector('.q-area');if(_qa2){imp(_qa2,'position','relative');var _top=Math.round(q.getBoundingClientRect().bottom-_qa2.getBoundingClientRect().top+2);imp(strip,'top',_top+'px')}imp(strip,'cursor','pointer');
+ if(over){imp(q,'max-height','100px');var _st=pg.querySelector('.er-stem');if(_st)imp(_st,'max-height','100px');pg.querySelectorAll('.q-tools .tool-btn,.q-tools button').forEach(function(e){imp(e,'height','36px');imp(e,'min-height','36px')});imp(opts,'gap','6px');imp(opts,'min-height','0');imp(opts,'flex','1 1 auto');var _qa=pg.querySelector('.q-area');if(_qa){imp(_qa,'padding-bottom','10px');imp(_qa,'min-height','0')}pg.querySelectorAll('.opt-wrap').forEach(function(e){imp(e,'flex','1 1 0')});pg.querySelectorAll('.opt-row').forEach(function(e){imp(e,'min-height','60px');imp(e,'height','62px');imp(e,'padding-top','6px');imp(e,'padding-bottom','6px')});pg.querySelectorAll('.opt-wrap').forEach(function(e){imp(e,'min-height','60px');imp(e,'height','62px')});}
+ document.querySelectorAll('header button').forEach(function(e){imp(e,'min-width','44px');imp(e,'min-height','44px')});
+ var mask=(over&&!atBottom)?'linear-gradient(to bottom,#000 78%,transparent 100%)':'none';
+ imp(q,'mask-image',mask);imp(q,'-webkit-mask-image',mask);
+});
+}catch(x){}}
+fix();setInterval(fix,300);
+try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&/er-f0525-strip|er0625-strip/.test(n.className||''))n.remove()})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}
+document.addEventListener('click',function(){setTimeout(fix,350);setTimeout(fix,900)},true);
+})();
+</script>
 </head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
