@@ -2502,22 +2502,22 @@ function tidy(){
 tidy();0/*er-old18 interval band*/;
 document.addEventListener('click',function(){setTimeout(tidy,90);setTimeout(tidy,350);},true);
 /* kendra: seedha card par, uchhal band */
-window.__erGoKendra=function(){/* er-m0035: kendra tap par My Study ka upar hissa jhalak nahi; halka dhacha tab tak jab tak kendra card apni jagah par na aa jaye, phir seedha card dikhe */
+window.__erGoKendra=function(){/*er-f1305*/if(window.__erKendraBusy)return;window.__erKendraBusy=1;/* er-m0035: kendra tap par My Study ka upar hissa jhalak nahi; halka dhacha tab tak jab tak kendra card apni jagah par na aa jaye, phir seedha card dikhe */
  var en=false;try{en=localStorage.getItem('erUiLang')==='en'}catch(e){}
- var ov=document.createElement('div');ov.id='er-kendra-wait';ov.setAttribute('role','status');
+ var ov=document.getElementById('er-kendra-wait')||document.createElement('div');ov.id='er-kendra-wait';ov.setAttribute('role','status');
  ov.style.cssText='position:fixed;inset:0;z-index:9991;background:var(--bg,#f4f6fb);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:700 19px system-ui,sans-serif';
  ov.innerHTML='<div style="font-size:34px" aria-hidden="true">🔎</div><div>'+(en?'Find a Study Centre':'केंद्र खोजो')+'</div><div style="font-size:15px;font-weight:600;opacity:.75">'+(en?'Opening…':'खुल रहा है…')+'</div><div style="width:min(320px,86vw);height:14px;border-radius:999px;background:rgba(120,130,160,.25);overflow:hidden"><div style="width:45%;height:100%;border-radius:999px;background:#f97316"></div></div>';
- document.body.appendChild(ov);
- try{location.hash='my-study';}catch(e){}
+ if(!ov.parentNode)document.body.appendChild(ov);
+ window.__erNavUntil=Date.now()+1200;/*er-f1305*/try{location.hash='my-study';}catch(e){}
  var stop=false,t0=Date.now(),opened=false,settled=0;
- function done(){if(ov.parentNode)ov.remove();}
+ function done(){window.__erKendraBusy=0;if(ov.parentNode)ov.remove();}
  function userStop(){stop=true;done();}
  window.addEventListener('touchstart',userStop,{passive:true,once:true});
  window.addEventListener('wheel',userStop,{passive:true,once:true});
- var iv=setInterval(function(){
-  if(stop||Date.now()-t0>6000){clearInterval(iv);done();return;}
+ var cardAt=0;function step(){
+  if(stop||Date.now()-t0>6000){done();return;}
   var card=document.querySelector('#er-kendra-search-card');
-  if(!card)return;
+  if(!card){setTimeout(step,50);return;}if(!cardAt)cardAt=Date.now();
   if(!opened){
    var wrap=card.querySelector('.er-kbox-wrap');
    var vis=wrap&&wrap.offsetParent&&wrap.getBoundingClientRect().height>10;
@@ -2531,8 +2531,9 @@ window.__erGoKendra=function(){/* er-m0035: kendra tap par My Study ka upar hiss
   var y=card.getBoundingClientRect().top+window.scrollY-172;
   if(Math.abs(window.scrollY-y)>24)window.scrollTo(0,Math.max(0,y));
   var top=card.getBoundingClientRect().top;
-  if(top>100&&top<260){settled++;if(settled>=2)done();}else settled=0;
- },60);
+  if(top>60&&top<340&&card.getBoundingClientRect().width>300){done();var pin=0;function pinStep(){if(stop||pin++>14)return;var c2=document.querySelector('#er-kendra-search-card');if(!c2)return;var t2=c2.getBoundingClientRect().top;if(t2<120||t2>240)window.scrollTo(0,Math.max(0,t2+window.scrollY-172));setTimeout(pinStep,120);}setTimeout(pinStep,120);return;}
+  setTimeout(step,50);}
+ setTimeout(step,50);
 };
 }catch(e){}})();
 
