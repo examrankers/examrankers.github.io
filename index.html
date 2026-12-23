@@ -668,7 +668,7 @@ var CHAINS={study:['assets/progress-tools.js','assets/home-study.js','assets/cli
  practice:['assets/progress-tools.js','assets/practice-data.js','assets/practice-ui.js'],
  test:['assets/home-series.js','assets/section-tools.js'],
  search:['assets/home-search.js'],
- player:['assets/player-shared.js','assets/test-ui.js','assets/test.css']};
+ player:['assets/player-shared.js','assets/test-ui.js','assets/test.css','assets/section-tools.js','assets/click-tools.js','assets/progress-tools.js','assets/settings-ui.js','assets/offline-ui.js','assets/extras.js']};/*er-f1235*/
 var pre={};
 function preload(chain,low){(CHAINS[chain]||[]).forEach(function(u){
  if(pre[u])return;pre[u]=1;var l=document.createElement('link');
@@ -694,6 +694,9 @@ function sig(){var app=document.getElementById('app');if(!app)return '';
   (app.querySelector('.er-cat-card')?'c':'');}
 function ready(){var app=document.getElementById('app');if(!app)return false;
  if(sig()===startSig)return false;
+ var _h=(location.hash||'');
+ if(_h.indexOf('#/test/')===0)return !!(app.querySelector('#ready-begin,.instr-page,.opt-row'));/*er-f1235*/
+ if(_h.indexOf('#/result')===0||_h.indexOf('#/solutions')===0||_h.indexOf('#/analysis')===0)return !!(app.querySelector('.result-page,.sol-page,.analysis-page,.opt-row'));/*er-f1235*/
  var k=app.querySelector('#er-kendra-search-card');
  if(k&&(app.innerText||'').length>420)return true;
  var h=(location.hash||'').replace(/^#/,'');
@@ -706,6 +709,7 @@ function hide(){if(showTimer){clearTimeout(showTimer);showTimer=null}
  if(skel){skel.remove();skel=null}}
 function show(title){pendingTitle=title;startSig=sig();
  if(showTimer||skel)return;
+ var _imm=/^(Instructions|Result|Solutions|Analysis|Test Series)$/.test(title);/*er-f1235*/
  showTimer=setTimeout(function(){showTimer=null;
   if(ready())return;
   var d=build();shownAt=Date.now();
@@ -714,14 +718,20 @@ function show(title){pendingTitle=title;startSig=sig();
   d.setAttribute('aria-label',pendingTitle+(en()?' opening':' खुल रहा है'));
   var n=0;hideIv=setInterval(function(){n++;
    if((ready()&&Date.now()-shownAt>300)||n>100)hide();},120);
- },180);}
+ },_imm?0:180);}/*er-f1235*/
 function titleFor(hash){var h=(hash||'').replace(/^#/,'').split(/[/?]/)[0];
- if(!h||h==='home')return '';
+ if((!h||h==='home')&&(location.hash||'').indexOf('#/')!==0)return '';/*er-f1235*/
  if(TITLES[h])return TITLES[h][en()?1:0];
  if(h.indexOf('exams-')===0)return en()?'Exam Tests':'परीक्षा के टेस्ट';
  if(h.indexOf('pyq')===0)return 'Previous Year Papers';
+ if(h==='test'||h.indexOf('/test/')===0||(location.hash||'').indexOf('#/test/')===0)return 'Instructions';/*er-f1235*/
+ if((location.hash||'').indexOf('#/exam/')===0)return 'Test Series';/*er-f1235*/
+ if((location.hash||'').indexOf('#/result')===0)return 'Result';/*er-f1235*/
+ if((location.hash||'').indexOf('#/solutions')===0)return 'Solutions';/*er-f1235*/
+ if((location.hash||'').indexOf('#/analysis')===0)return 'Analysis';/*er-f1235*/
  return '';}
 window.addEventListener('hashchange',function(){
+ if((location.hash||'').indexOf('#/test/')===0)preload('player');/*er-f1235*/
  var t=titleFor(location.hash);
  if(!t){hide();return}
  if(ready()&&document.querySelector('#er-kendra-search-card'))return;
@@ -733,7 +743,7 @@ function intent(e){var el=e.target&&e.target.closest?e.target.closest('button,a,
  else if(/^Practice/.test(txt)){preload('practice');show('Practice');}
  else if(/^Search/.test(txt)){preload('search');show(en()?'Search Tests':'टेस्ट खोजो');}
  else if(/^Test$/.test(txt)){preload('test');show('Test Series');}
- else if(/Start Test|Start Free Test|टेस्ट शुरू/.test(txt)){preload('player');}
+ else if(/^(Start|Start Test|Start Free Test|शुरू|शुरू करें|Reattempt|Resume|फिर से)/.test(txt)||el.closest('[data-test-id],[data-er-test]')){preload('player');show('Instructions');}/*er-f1235*/
  else if(el.classList&&el.classList.contains('er-cat-card')){preload('test');}}
 ['pointerdown','touchstart','focusin'].forEach(function(ev){
  document.addEventListener(ev,intent,{capture:true,passive:true});});
