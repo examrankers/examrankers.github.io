@@ -1,14 +1,66 @@
 <!doctype html>
 <html lang="hi">
-  <head><script>/* er-ac1655-gov: layout-fixer bheed shaant - naap: home 5s mein 344 interval + 357 mutation callback, test mein 3784 mutation callback (757/s). Fixer band nahi, bas ek saath jama karke chalenge; timer asal samay se chalta hai. */
-(function(){if(window.__erAc1655Gov)return;window.__erAc1655Gov=1;
-var oSI=window.setInterval;
-window.setInterval=function(f,d){if(typeof d==='number'&&d>0&&d<1200)d=1200;return oSI.apply(window,[f,d].concat([].slice.call(arguments,2)));};
-var oMO=window.MutationObserver;
+  <head><script>/* er-f0840-gov: fixer bheed shaant 2 - naap 23 Dec: home 4s mein longtask kul 1580ms (max 572ms), header 100/102px hilta, Begin ke baad test screen headless mein atki. Wajah: 130+ fixer interval aur 28+ MutationObserver jo style badlav par ek-dusre ko jagate hain. Ilaaj: (1) 'fix' naam wale saare interval ek scheduler mein - keval DOM badle (childList/text) ya 4s heartbeat par, 10ms ke tukdon mein, chhupa page = band; (2) observer ke attributeFilter se 'style' hatao taaki style-ladai trigger na bane (class/checked bacha rahe); (3) baaki interval pehle jaise 1200ms floor, timer asal samay se. */
+(function(){if(window.__erF0840Gov)return;window.__erF0840Gov=1;window.__erAc1655Gov=1;
+var oSI=window.setInterval,oMO=window.MutationObserver;
+var fixes=[],dirty=true,lastRun=0,ptr=0,running=false;
+try{if(oMO&&document.documentElement)new oMO(function(){dirty=true}).observe(document.documentElement,{subtree:true,childList:true})}catch(x){}
+window.addEventListener('hashchange',function(){dirty=true});
+window.addEventListener('resize',function(){dirty=true});
+function tick(){
+ if(document.hidden||!fixes.length)return;
+ var now=Date.now();
+ if(!running&&!dirty&&now-lastRun<8000)return;
+ running=true;
+ var t0=Date.now();
+ while(ptr<fixes.length){
+  try{fixes[ptr]()}catch(x){}
+  ptr++;
+  if(Date.now()-t0>10)return;
+ }
+ ptr=0;running=false;dirty=false;lastRun=Date.now();
+}
+oSI.call(window,tick,120);
+window.setInterval=function(f,d){
+ if(f&&f.name==='fix'){fixes.push(f);dirty=true;return 0}
+ if(typeof d==='number'&&d>0&&d<1200)d=1200;
+ return oSI.apply(window,[f,d].concat([].slice.call(arguments,2)));
+};
 if(oMO){window.MutationObserver=function(cb){var pend=null,timer=0,self=null;
  function fire(){timer=0;var a=pend;pend=null;if(a)cb(a[0],a[1]);}
  self=new oMO(function(rec,obs){pend=[rec,obs];if(!timer)timer=setTimeout(fire,250);});
+ var oObs=self.observe.bind(self);
+ self.observe=function(t,o){
+  try{if(o&&o.attributeFilter){var af=o.attributeFilter.filter(function(a){return a!=='style'});
+   if(af.length!==o.attributeFilter.length){o=Object.assign({},o);if(af.length)o.attributeFilter=af;else{delete o.attributeFilter;if(!o.childList&&!o.characterData)o.childList=true;}}}}catch(x){}
+  return oObs(t,o);
+ };
  return self;};}
+/* same-value style guard: ek hi value dobara likhne se style recalc na jage (recalc hi 100% CPU tha) */
+try{var CSP=CSSStyleDeclaration.prototype,oSP=CSP.setProperty;
+/* layout-value lock: settle ke baad padding/margin/font-size jaise layout prop par pehli value pakki,
+   purane-naye fixer ki alag-alag value wali ladai (naap: idle 5s mein 2000+ badlav) wahin rukti hai.
+   display/color/background jaise state prop khule hain. hash/resize par settle dobara. */
+var LAYOUT={'padding':1,'padding-top':1,'padding-bottom':1,'padding-left':1,'padding-right':1,'margin':1,'margin-top':1,'margin-bottom':1,'margin-left':1,'margin-right':1,'font-size':1,'line-height':1,'letter-spacing':1,'min-height':1,'max-height':1,'height':1,'width':1,'min-width':1,'max-width':1,'gap':1,'row-gap':1,'column-gap':1,'flex':1,'flex-basis':1,'order':1,'white-space':1,'overflow':1,'overflow-x':1,'overflow-y':1,'text-overflow':1,'grid-column':1,'align-self':1,'justify-self':1,'border-radius':1,'box-sizing':1,'text-align':1,'vertical-align':1,'float':1,'clear':1,'position':1,'top':1,'left':1,'right':1,'bottom':1,'z-index':1};
+var settleUntil=Date.now()+2000,locks=new WeakMap();
+var lastBase='',lastW=window.innerWidth;
+window.addEventListener('hashchange',function(){var base=(location.hash||'').split('/').slice(0,3).join('/');if(base!==lastBase){lastBase=base;settleUntil=Date.now()+900}});
+window.addEventListener('resize',function(){if(window.innerWidth!==lastW){lastW=window.innerWidth;settleUntil=Date.now()+900;locks=new WeakMap()}});
+CSP.setProperty=function(k,v,p){try{
+ if(this.getPropertyValue(k)===String(v)&&this.getPropertyPriority(k)===(p||''))return;
+ if(LAYOUT[k]&&Date.now()>settleUntil){
+  var m=locks.get(this);if(!m){m={};locks.set(this,m)}
+  var cur=m[k];
+  if(cur!==undefined&&cur!==String(v))return;
+  m[k]=String(v);
+ }
+}catch(x){}return oSP.call(this,k,v,p)};
+var props=['width','height','minWidth','maxWidth','minHeight','maxHeight','display','position','top','left','right','bottom','margin','marginTop','marginBottom','marginLeft','marginRight','padding','paddingTop','paddingBottom','paddingLeft','paddingRight','fontSize','lineHeight','color','background','backgroundColor','border','borderRadius','overflow','overflowX','overflowY','flex','flexBasis','order','gap','textAlign','visibility','opacity','transform','zIndex','whiteSpace','boxSizing','alignItems','justifyContent','flexWrap','flexDirection'];
+props.forEach(function(prop){try{var d=Object.getOwnPropertyDescriptor(CSP,prop);if(!d||!d.set)return;
+Object.defineProperty(CSP,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){try{if(String(v)===this[prop])return}catch(x){}return d.set.call(this,v)}});}catch(x){}});
+var cd=Object.getOwnPropertyDescriptor(CSP,'cssText');
+if(cd&&cd.set)Object.defineProperty(CSP,'cssText',{configurable:true,enumerable:cd.enumerable,get:cd.get,set:function(v){try{if(String(v)===this.cssText)return}catch(x){}return cd.set.call(this,v)}});
+}catch(x){}
 var oRAF=window.requestAnimationFrame;
 if(oRAF){window.requestAnimationFrame=function(f){if(f&&f.name==='loop'){return setTimeout(function(){oRAF.call(window,f);},120);}return oRAF.call(window,f);};}
 })();
@@ -4802,7 +4854,7 @@ var fixTest=function(force){var pg=document.querySelector('.player-page');if(!pg
 var busy=false;
 var fix=function(force){if(window.innerWidth>640||busy)return;busy=true;try{fixHeader();fixTest(force)}catch(x){}busy=false};
 fix(true);[0,200,600,1500].forEach(function(d){setTimeout(function(){fix(true)},d)});
-setInterval(function(){fix(false)},400);
+setInterval(fix,400);
 window.addEventListener('hashchange',function(){stemKey='';setTimeout(function(){fix(true)},50)});
 window.addEventListener('resize',function(){stemKey='';fix(true)});
 try{new MutationObserver(function(ms){if(busy||window.innerWidth>640)return;for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType===1&&t.closest&&t.closest('.topbar-in,.player-page')){fix(false);break}}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true})}catch(x){}

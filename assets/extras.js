@@ -3978,7 +3978,7 @@ var fixTest=function(force){var pg=document.querySelector('.player-page');if(!pg
 var busy=false;
 var fix=function(force){if(window.innerWidth>640||busy)return;busy=true;try{fixHeader();fixTest(force)}catch(x){}busy=false};
 fix(true);[0,200,600,1500].forEach(function(d){setTimeout(function(){fix(true)},d)});
-setInterval(function(){fix(false)},400);
+setInterval(fix,400);
 window.addEventListener('hashchange',function(){stemKey='';setTimeout(function(){fix(true)},50)});
 window.addEventListener('resize',function(){stemKey='';fix(true)});
 try{new MutationObserver(function(ms){if(busy||window.innerWidth>640)return;for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType===1&&t.closest&&t.closest('.topbar-in,.player-page')){fix(false);break}}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['style','class'],childList:true})}catch(x){}
