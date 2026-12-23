@@ -2152,3 +2152,23 @@ html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas{gap:8px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas a,html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas button{min-height:46px!important;height:46px!important;font-size:15px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-free-pill{font-size:11px!important;padding:4px 9px!important}
 }
+
+/* er-f1135: mobile header har baar ek jaisa - naap 23 Dec 360px: kabhi
+   header 147px teen pankti (menu/naam, phir bhasha+G+dots, phir khoj),
+   kuch second baad 97px do pankti; card 50px uchhalte the. Wajah: 130+
+   fixer alag-alag naap likhte the, jo pehle chala wahi tika. Ab pehli
+   paint se pakka naap: menu 40, naam bachi jagah, bhasha/profile/dots
+   ek pankti mein, khoj dusri pankti poori chaudaai. */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a) .topbar-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;padding:4px 6px 6px!important;gap:6px 2px!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a) .topbar .icon-btn{order:0!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:44px!important;min-height:44px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .topbar-brand{order:1!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 2px!important;overflow:hidden!important;white-space:nowrap!important}
+html body:not(#a):not(#a):not(#a) .topbar .topnav{display:none!important}
+html body:not(#a):not(#a):not(#a) .top-icons{order:2!important;flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:2px!important;margin:0 0 0 auto!important;height:44px!important}
+html body:not(#a):not(#a):not(#a) .top-icons .lang-wrap{margin:0!important;height:44px!important;flex:0 0 auto!important}
+html body:not(#a):not(#a):not(#a) .top-icons .er-login-btn{width:38px!important;min-width:38px!important;height:44px!important;min-height:44px!important;flex:0 0 38px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .top-icons .er-dots-wrap{width:40px!important;min-width:40px!important;height:44px!important;min-height:44px!important;flex:0 0 40px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .top-icons .profile-wrap{height:44px!important;flex:0 0 auto!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .er-f1115-wrap{order:10!important;flex:1 1 100%!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .topbar .header-search{width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;box-sizing:border-box!important}
+}

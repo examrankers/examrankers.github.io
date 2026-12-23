@@ -22,10 +22,22 @@ var HEAD=[['.player-page .q-head-row',{'height':_head+'px','min-height':_head+'p
 ['.player-page .q-head-row .q-timer',{'order':'1','height':'40px','min-height':'40px','max-height':'40px','margin':'0','flex':'0 0 auto'}],
 ['.player-page .q-head-row .q-no',{'order':'2','height':'40px','min-height':'40px','max-height':'40px','margin':'0','flex':'0 0 auto'}],
 ['.player-page .q-head-row .q-head-meta',{'order':'3','height':'40px','min-height':'40px','max-height':'40px','margin':'0','flex':'0 1 auto'}],
-['.player-page .q-head-row .tb-sections-right',{'order':'4','height':'40px','min-height':'40px','max-height':'40px','margin':'0 0 0 auto','flex':'0 0 auto','width':'auto'}]];return[MAP,HEAD]}/*er-f1025*/
+['.player-page .q-head-row .tb-sections-right',{'order':'4','height':'40px','min-height':'40px','max-height':'40px','margin':'0 0 0 auto','flex':'0 0 auto','width':'auto'}]];
+var HDR=[['.topbar-in',{'display':'flex','flex-wrap':'wrap','align-items':'center','padding':'4px 6px 6px','gap':'6px 2px','box-sizing':'border-box','height':'auto','min-height':'0','max-height':'none','margin':'0'}],
+['.topbar .icon-btn',{'order':'0','flex':'0 0 40px','width':'40px','min-width':'40px','height':'44px','min-height':'44px','margin':'0'}],
+['.topbar-brand',{'order':'1','flex':'1 1 auto','width':'auto','min-width':'0','max-width':'none','height':'44px','min-height':'44px','margin':'0','padding':'0 2px','overflow':'hidden','white-space':'nowrap'}],
+['.topbar .topnav',{'display':'none'}],
+['.top-icons',{'order':'2','flex':'0 0 auto','display':'flex','flex-wrap':'nowrap','align-items':'center','gap':'2px','margin':'0 0 0 auto','height':'44px'}],
+['.top-icons .lang-wrap',{'margin':'0','height':'44px','flex':'0 0 auto'}],
+['.top-icons .er-login-btn',{'width':'38px','min-width':'38px','height':'44px','min-height':'44px','flex':'0 0 38px','margin':'0'}],
+['.top-icons .er-dots-wrap',{'width':'40px','min-width':'40px','height':'44px','min-height':'44px','flex':'0 0 40px','margin':'0'}],
+['.top-icons .profile-wrap',{'height':'44px','flex':'0 0 auto','margin':'0'}],
+['.er-f1115-wrap',{'order':'10','flex':'1 1 100%','width':'100%','height':'36px','min-height':'36px','max-height':'36px','margin':'0'}],
+['.topbar .header-search',{'width':'100%','height':'36px','min-height':'36px','max-height':'36px','margin':'0','box-sizing':'border-box'}]]/*er-f1135*/;
+return[MAP,HEAD,HDR]}/*er-f1025*/
 function apply(list){for(var i=0;i<list.length;i++){var els=document.querySelectorAll(list[i][0]);for(var j=0;j<els.length;j++){var st=els[j].style,props=list[i][1];window.__erGeo.map.set(st,props);for(var k in props){if(st.getPropertyValue(k)!==props[k])oSP.call(st,k,props[k],'important')}}}}
 function enforceFrame(){
- try{if(window.innerWidth<=640&&document.querySelector('.player-page')){var _gt=geoTables();apply(_gt[0]);if(!document.querySelector('.q-tools.tools-open'))apply(_gt[1]);else{var hh=document.querySelector('.player-page .q-head-row'),tt=document.querySelector('.player-page .q-tools');if(hh)window.__erGeo.map.delete(hh.style);if(tt)window.__erGeo.map.delete(tt.style)}document.querySelectorAll('.player-page .elim-hint,.player-page .conf-row').forEach(function(e){if(!e.textContent.trim()){window.__erGeo.map.set(e.style,{'display':'none','height':'0','margin':'0'});oSP.call(e.style,'display','none','important')}else window.__erGeo.map.delete(e.style)});var strip=document.querySelector('.player-page .er-f0525-strip');var orows=document.querySelector('.player-page .opt-rows');if(orows){var mt=strip?'4px':'30px';window.__erGeo.map.set(orows.style,{'margin-top':mt,'margin':mt+' 0 0','gap':'6px','flex':'0 0 auto'});if(orows.style.getPropertyValue('margin-top')!==mt)oSP.call(orows.style,'margin-top',mt,'important')}}}catch(x){}
+ try{if(window.innerWidth<=640){var _gt=geoTables();apply(_gt[2])/*er-f1135*/;if(document.querySelector('.player-page')){apply(_gt[0]);if(!document.querySelector('.q-tools.tools-open'))apply(_gt[1]);else{var hh=document.querySelector('.player-page .q-head-row'),tt=document.querySelector('.player-page .q-tools');if(hh)window.__erGeo.map.delete(hh.style);if(tt)window.__erGeo.map.delete(tt.style)}document.querySelectorAll('.player-page .elim-hint,.player-page .conf-row').forEach(function(e){if(!e.textContent.trim()){window.__erGeo.map.set(e.style,{'display':'none','height':'0','margin':'0'});oSP.call(e.style,'display','none','important')}else window.__erGeo.map.delete(e.style)});var strip=document.querySelector('.player-page .er-f0525-strip');var orows=document.querySelector('.player-page .opt-rows');if(orows){var mt=strip?'4px':'30px';window.__erGeo.map.set(orows.style,{'margin-top':mt,'margin':mt+' 0 0','gap':'6px','flex':'0 0 auto'});if(orows.style.getPropertyValue('margin-top')!==mt)oSP.call(orows.style,'margin-top',mt,'important')}}}}catch(x){}/*er-f1135*/
  requestAnimationFrame(enforceFrame);
 }
 requestAnimationFrame(enforceFrame);
@@ -410,6 +422,26 @@ html body:not(#a):not(#a):not(#a) .tb-home .er-hero p{font-size:13px!important;l
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas{gap:8px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas a,html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas button{min-height:46px!important;height:46px!important;font-size:15px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-free-pill{font-size:11px!important;padding:4px 9px!important}
+}
+</style><style>
+/* er-f1135: mobile header har baar ek jaisa - naap 23 Dec 360px: kabhi
+   header 147px teen pankti (menu/naam, phir bhasha+G+dots, phir khoj),
+   kuch second baad 97px do pankti; card 50px uchhalte the. Wajah: 130+
+   fixer alag-alag naap likhte the, jo pehle chala wahi tika. Ab pehli
+   paint se pakka naap: menu 40, naam bachi jagah, bhasha/profile/dots
+   ek pankti mein, khoj dusri pankti poori chaudaai. */
+@media (max-width:640px){
+html body:not(#a):not(#a):not(#a) .topbar-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;padding:4px 6px 6px!important;gap:6px 2px!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a) .topbar .icon-btn{order:0!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:44px!important;min-height:44px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .topbar-brand{order:1!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 2px!important;overflow:hidden!important;white-space:nowrap!important}
+html body:not(#a):not(#a):not(#a) .topbar .topnav{display:none!important}
+html body:not(#a):not(#a):not(#a) .top-icons{order:2!important;flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:2px!important;margin:0 0 0 auto!important;height:44px!important}
+html body:not(#a):not(#a):not(#a) .top-icons .lang-wrap{margin:0!important;height:44px!important;flex:0 0 auto!important}
+html body:not(#a):not(#a):not(#a) .top-icons .er-login-btn{width:38px!important;min-width:38px!important;height:44px!important;min-height:44px!important;flex:0 0 38px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .top-icons .er-dots-wrap{width:40px!important;min-width:40px!important;height:44px!important;min-height:44px!important;flex:0 0 40px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .top-icons .profile-wrap{height:44px!important;flex:0 0 auto!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .er-f1115-wrap{order:10!important;flex:1 1 100%!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important}
+html body:not(#a):not(#a):not(#a) .topbar .header-search{width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;box-sizing:border-box!important}
 }
 </style></head>
   <body>
