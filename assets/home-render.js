@@ -26,7 +26,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             '<span class="tb-spinner" aria-hidden="true"></span>' +
             '<p class="tb-loading-title">Test Series</p>' +
             '<p>टेस्ट खुल रहा है, थोड़ा इंतज़ार करें…</p>' +
-            '<button class="btn btn-ghost" type="button" id="tb-load-back">वापस जाएँ</button>' +
+            '<button class="btn btn-ghost" type="button" id="tb-load-back">Go Back</button>' +
             '</div>';
           document.getElementById("tb-load-back").addEventListener("click", function () { renderHome(); });
           window.scrollTo(0, 0);
@@ -267,7 +267,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             return '<span>' + esc(it.c.name) + '</span>';
           }).join("");
           if (items.length > 3) bullets += '<span class="series-more">+' + (items.length - 3) + ' more tests</span>';
-          return '<button class="series-card" type="button" data-open-exam="' + def.key + '" aria-label="' + escAttr(def.title) + ' — ' + items.length + ' टेस्ट देखें">' +
+          return '<button class="series-card" type="button" data-open-exam="' + def.key + '" aria-label="' + escAttr(({"सामान्य विज्ञान (हिंदी)":"General Science (Hindi)","कंप्यूटर + SSC + UP GK (हिंदी)":"Computer + SSC + UP GK (Hindi)","तर्कशक्ति":"Reasoning"}[def.title]||def.title)) + ' — ' + items.length + ' View Tests">' +
             '<span class="series-band"><span class="series-badge">' + items[0].c.icon + '</span>' +
             '<span class="series-bolt" aria-hidden="true">' + icBolt + '</span></span>' +
             '<span class="series-body">' +
@@ -330,7 +330,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
         }).join("");
         var catPillLabels = { ssc: "SSC", railway: "Railway", yct: "Subject-wise", defence: "Defence", banking: "Banking", state: "BPSC", other: "अन्य" };
         var erPillHtml = '<nav class="er-cat-pills" data-home-extra aria-label="श्रेणी चुनो">' +
-          '<button type="button" class="er-cat-pill active" data-cat-filter="all" aria-pressed="true">सभी</button>' +
+          '<button type="button" class="er-cat-pill active" data-cat-filter="all" aria-pressed="true">All</button>' +
           catInfos.map(function (info) {
             return '<button type="button" class="er-cat-pill" data-cat-filter="' + info.cat.cat + '" aria-pressed="false">' + esc(catPillLabels[info.cat.cat] || info.cat.title) + '</button>';
           }).join("") + '</nav>';
@@ -386,7 +386,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
               '</div></section>';
         }
         /* Your Exams row hataya (homepage clean, 11 Dec 2026) — wahi 18
-           exams "अपनी परीक्षा चुनो" grid mein pehle se hain; duplicate row
+           exams "Choose Your Exam" grid mein pehle se hain; duplicate row
            sirf jagah khati thi. Koi exam/test delete nahi hua. */
 
         /* ===== ExamRank brief homepage: hero -> trust -> categories ->
@@ -441,25 +441,25 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
         var erHeroHtml =
           '<section class="er-hero" data-home-extra aria-label="ExamRankers">' +
             '<div class="er-hero-main">' +
-            '<span class="er-free-pill">' + (erHeroEn ? "SSC · Railway · Defence — All Tests Completely Free" : "SSC · रेलवे · डिफेंस — सभी टेस्ट बिल्कुल फ्री") + '</span>' +
-            '<h1>' + (erHeroEn ? 'Exam preparation,<br><span class="er-hero-hl">start with a test.</span>' : 'परीक्षा की तैयारी,<br><span class="er-hero-hl">टेस्ट से शुरू करो।</span>') + '</h1>' +
-            '<p><b class="num">' + erFmt(erTotalTests) + (erHeroEn ? ' Tests</b> · <b class="num">' : ' टेस्ट</b> · <b class="num">') + erFmt(erTotalQ) + (erHeroEn ? ' Questions</b> · Real PYQ papers · Detailed solution for every question. No payment after login.</p>' : ' सवाल</b> · असली PYQ पेपर · हर सवाल का विस्तृत हल। लॉगिन के बाद कोई पेमेंट नहीं।</p>') +
+            '<span class="er-free-pill">' + (erHeroEn ? "SSC · Railway · Defence — All Tests Completely Free" : "SSC · Railway · Defence — 100% Free Right Now") + '</span>' +
+            '<h1>' + (erHeroEn ? 'Exam preparation,<br><span class="er-hero-hl">start with a test.</span>' : 'Exam Preparation,<br><span class="er-hero-hl">Start with a Test.</span>') + '</h1>' +
+            '<p><b class="num">' + erFmt(erTotalTests) + (erHeroEn ? ' Tests</b> · <b class="num">' : ' Tests</b> · <b class="num">') + erFmt(erTotalQ) + (erHeroEn ? ' Questions</b> · Real PYQ papers · Detailed solution for every question. No payment after login.</p>' : ' Questions</b> · Original PYQ Papers · Detailed Solution for Every Question. No Payment after Login.</p>') +
             '<div class="er-hero-ctas">' +
               '<button class="er-cta-primary" type="button" data-er-start>Start Free Test</button>' +
-              '<button class="er-cta-secondary" type="button" data-er-allpapers>' + (erHeroEn ? "View PYQ Papers" : "PYQ Papers देखें") + '</button>' +
+              '<button class="er-cta-secondary" type="button" data-er-allpapers>' + (erHeroEn ? "View PYQ Papers" : "View PYQ Papers") + '</button>' +
             '</div>' +
             '<div class="er-hero-search">' + searchIc +
-              '<input id="er-hero-search" type="search" autocomplete="off" placeholder="' + (erHeroEn ? "Search SSC CGL, RRB NTPC, ALP…" : "SSC CGL, RRB NTPC, ALP खोजें…") + '" aria-label="' + (erHeroEn ? "Search tests" : "टेस्ट खोजें") + '">' +
+              '<input id="er-hero-search" type="search" autocomplete="off" placeholder="' + (erHeroEn ? "Search SSC CGL, RRB NTPC, ALP…" : "Search SSC CGL, RRB NTPC, ALP…") + '" aria-label="' + (erHeroEn ? "Search tests" : "Search Tests") + '">' +
             '</div>' +
             '<div class="er-hero-pop"><span>' + (erHeroEn ? "Popular:" : "लोकप्रिय:") + '</span>' +
               '<button type="button" data-er-pop="SSC CGL">SSC CGL</button>' +
               '<button type="button" data-er-pop="RRB NTPC">RRB NTPC</button>' +
               '<button type="button" data-er-pop="AFCAT">AFCAT</button>' +
-              '<button type="button" data-er-pop="सामान्य विज्ञान">' + (erHeroEn ? "General Science" : "सामान्य विज्ञान") + '</button>' +
+              '<button type="button" data-er-pop="General Science">' + (erHeroEn ? "General Science" : "General Science") + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="er-hero-art" aria-hidden="true"><div class="er-rank-card">' +
-            '<h3>टेस्ट के बाद ऐसा रिज़ल्ट</h3>' +
+            '<h3>Result after the Test</h3>' +
             '<div class="er-rank-big">132.5/200 <small>नमूना</small></div>' +
             '<div class="er-rank-bars"><i style="height:68%"></i><i style="height:79%"></i><i style="height:71%"></i><i style="height:86%"></i></div>' +
             '<div class="er-rank-labels"><span>Quant</span><span>Reasoning</span><span>एक्यूरेसी</span><span>हल किए</span></div>' +
@@ -469,14 +469,14 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
         var erCatDefs = [
           { title: "SSC", exams: "CGL · CHSL · GD Constable · MTS", icon: catIcons.ssc, counts: erCountCat("ssc"), bm: bmCountCat("ssc"), attr: 'data-er-scroll="cat-ssc"' },
           { title: "Railway", exams: "RRB ALP · NTPC · Group D · JE · RPF SI · Technician", icon: catIcons.railway, counts: erCountCat("railway"), bm: bmCountCat("railway"), attr: 'data-er-scroll="cat-railway"' },
-          { title: "Subject-wise Test", exams: "सामान्य विज्ञान · GK · कंप्यूटर · English Tests", icon: catIcons.yct, counts: erCountCat("yct"), bm: bmCountCat("yct"), attr: 'data-er-scroll="cat-yct"' },
+          { title: "Subject-wise Test", exams: "General Science · GK · Computer · English Tests", icon: catIcons.yct, counts: erCountCat("yct"), bm: bmCountCat("yct"), attr: 'data-er-scroll="cat-yct"' },
           { title: "Defence", exams: "CDS · NDA · AFCAT · Agniveer", icon: catIcons.defence, counts: erCountCat("defence"), bm: bmCountCat("defence"), attr: 'data-er-scroll="cat-defence"' },
           { title: "Banking", exams: "IBPS Clerk · IBPS PO", icon: catIcons.banking, counts: erCountCat("banking"), bm: bmCountCat("banking"), attr: 'data-er-scroll="cat-banking"' },
           { title: "BPSC", exams: "BPSC CCE Prelims", icon: catIcons.state, counts: erCountCat("state"), bm: bmCountCat("state"), attr: 'data-er-scroll="cat-state"' }
         ];
         var erCatHtml =
           '<section data-home-extra aria-label="परीक्षा श्रेणियाँ">' +
-            '<div class="er-sec-head"><h2>अपनी परीक्षा चुनो</h2></div>' +
+            '<div class="er-sec-head"><h2>Choose Your Exam</h2></div>' +
             '<div class="er-cat-grid">' +
             erCatDefs.filter(function (d) { return d.counts.t > 0; }).map(function (d) {
               return '<button class="er-cat-card" type="button" ' + d.attr + '>' +
@@ -539,7 +539,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
           '<div class="er-pyq-band">' +
             '<div class="er-pyq-band-text">' +
               '<span class="er-pyq-kicker">PYQ · Previous Year Papers</span>' +
-              '<h2>' + (erPyqEn ? "Real papers from past years" : "पिछले सालों के असली पेपर") + '</h2>' +
+              '<h2>' + (erPyqEn ? "Real papers from past years" : "Previous Year Original Papers") + '</h2>' +
               '<p><b class="num">' + erPyqTotal + '</b> ' + (erPyqEn ? "original papers" : "असली पेपर") +
               ' · <b class="num">' + erFmt(erPyqQ) + '</b> ' + (erPyqEn ? "questions" : "सवाल") +
               ' · ' + (erPyqEn ? "detailed solution with every question" : "हर सवाल का विस्तृत हल") + '</p>' +
@@ -547,10 +547,10 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
               '<span class="er-pyq-lang">' + icGlobe + 'हिंदी + English</span></span>' +
             '</div>' +
             '<button class="er-pyq-all" type="button" data-pyq-all>' +
-              (erPyqEn ? "View all PYQ papers" : "सभी PYQ पेपर देखें") + ' →</button>' +
+              (erPyqEn ? "View all PYQ papers" : "View All PYQ Papers") + ' →</button>' +
           '</div>' +
           '<p class="er-pyq-subj-note">' + (erPyqEn ? "Subject-wise PYQ — choose a subject, then a chapter, then Part 1, Part 2…" : "Subject-wise PYQ — पहले Subject चुनो, फिर Chapter, फिर Part 1, Part 2…") + '</p>' +
-          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "गणित") + '</b><span class="num">11,010</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">19</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "रीज़निंग") + '</b><span class="num">9,109</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "सामान्य जागरूकता") + '</b><span class="num">9,593</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,918</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">12</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "विज्ञान") + '</b><span class="num">4,159</span> ' + (erPyqEn ? "PYQ questions" : "PYQ सवाल") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
+          '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "Maths") + '</b><span class="num">11,010</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">19</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "Reasoning") + '</b><span class="num">9,109</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "General Awareness") + '</b><span class="num">9,593</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,918</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">12</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "Science") + '</b><span class="num">4,159</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
         var erPyqSectionHtml =
           '<section class="er-pyq-section" data-home-extra aria-label="PYQ Previous Year Papers">' +
           erPyqHeadInner + '</section>';
@@ -580,7 +580,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
              My Study ke andar hi khulte hain. */
           (openExamKey ? '' :
             '<section data-home-extra aria-label="' +
-            (erHeroEn ? 'Find a study centre' : 'केंद्र खोजो') +
+            (erHeroEn ? 'Find a study centre' : 'Search Centre') +
             '" style="margin:14px 0 4px">' +
             '<button type="button" onclick="window.__erGoKendra&&window.__erGoKendra()" ' +
             'style="width:100%;min-height:60px;display:flex;align-items:center;gap:12px;' +
@@ -589,10 +589,10 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             'font:inherit;cursor:pointer">' +
             '<span aria-hidden="true" style="font-size:22px;line-height:1">🔎</span>' +
             '<span style="flex:1;min-width:0"><b style="display:block;font-size:16.5px">' +
-            (erHeroEn ? 'Find a Study Centre' : 'केंद्र खोजो') + '</b>' +
+            (erHeroEn ? 'Find a Study Centre' : 'Search Centre') + '</b>' +
             '<span style="display:block;font-size:13px;opacity:.75">' +
             (erHeroEn ? '97 centres, subject-wise — tap to search'
-                      : '97 केंद्र, विषय के अनुसार — खोजने के लिए दबाओ') +
+                      : '97 Centres, Subject-wise — Tap to Search') +
             '</span></span>' +
             '<span aria-hidden="true" style="font-size:20px;opacity:.6">›</span>' +
             '</button></section>') +
@@ -754,7 +754,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
     function label() {
       var open = grid.classList.contains("hh-open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.innerHTML = (open ? "कम देखो" : "सभी देखो (" + total + ")") +
+      btn.innerHTML = (open ? "Show Less" : "Show All (" + total + ")") +
         ' <span class="hh-chev" aria-hidden="true">▾</span>';
     }
     btn.addEventListener("click", function () {

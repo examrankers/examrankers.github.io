@@ -1702,3 +1702,10 @@ html body:not(#a):not(#a):not(#a) .top-icons .profile-wrap{height:44px!important
 html body:not(#a):not(#a):not(#a) .er-f1115-wrap{order:10!important;flex:1 1 100%!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .topbar .header-search{width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;box-sizing:border-box!important}
 }
+
+/* er-float25 homepage sthirta: click par screen na hile */
+html{scrollbar-gutter:stable}
+body{-webkit-tap-highlight-color:transparent}
+#app a,#app button{transition-property:background-color,border-color,box-shadow,color,opacity!important}
+#app a:active,#app button:active{transform:none!important}
+@media(hover:none){#app a:hover,#app button:hover{transform:none!important}}

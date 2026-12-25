@@ -24,10 +24,10 @@
         var sec = Math.round(plan.perQ);
         if (sec >= 90) {
           var m = Math.floor(sec / 60), r = sec % 60;
-          return _T("हर सवाल ~" + m + " मिनट" + (r ? " " + r + " सेकंड" : ""),
+          return _T("~" + m + " min" + (r ? " " + r + " sec" : "") + " per question",
                     "~" + m + " min" + (r ? " " + r + " sec" : "") + " per question");
         }
-        return _T("हर सवाल ~" + sec + " सेकंड", "~" + sec + " sec per question");
+        return "~" + sec + " sec per question";
       }
       function erPaceLabel(s) {
         var plan = s && erPacePlan(s.test);
@@ -37,15 +37,15 @@
         (s.answers || []).forEach(function (a) { if (a >= 0) answered++; });
         var expected = Math.min(n, (s.elapsed || 0) / plan.usable * n);
         var diff = Math.round(answered - expected);
-        var title = _T("गति योजना: अभी तक ~" + Math.round(expected) + " सवाल होने चाहिए थे, हुए " + answered + "। " + erPacePerQText(plan) + " (आख़िरी " + Math.max(1, Math.round(plan.buffer / 60)) + " मिनट review के लिए)।",
+        var title = _T("Pacing plan: about " + Math.round(expected) + " questions should be done by now, " + answered + "। " + erPacePerQText(plan) + " (last " + Math.max(1, Math.round(plan.buffer / 60)) + " min kept for review).",
                        "Pacing plan: about " + Math.round(expected) + " questions should be done by now, " + answered + " done. " + erPacePerQText(plan) + " (last " + Math.max(1, Math.round(plan.buffer / 60)) + " min kept for review).");
         if ((s.elapsed || 0) < 30)
           return { cls: "pace-plan", text: erPacePerQText(plan), title: title };
         if (diff >= 1)
-          return { cls: "pace-ahead", text: _T("गति आगे +" + diff, "Ahead +" + diff), title: title };
+          return { cls: "pace-ahead", text: _T("Ahead +" + diff, "Ahead +" + diff), title: title };
         if (diff <= -1)
-          return { cls: "pace-behind", text: _T("गति पीछे −" + (-diff), "Behind −" + (-diff)), title: title };
-        return { cls: "pace-ok", text: _T("गति ठीक है", "On pace"), title: title };
+          return { cls: "pace-behind", text: _T("Behind −" + (-diff), "Behind −" + (-diff)), title: title };
+        return { cls: "pace-ok", text: _T("On pace", "On pace"), title: title };
       }
       function erPaceChipHtml(s) {
         var p = erPaceLabel(s);
@@ -363,7 +363,7 @@
       }
       function sectionsStripHtml(lang, langLock, filter, filterOpts, t, currentIdx,showSubmit) {
         lang = (langLock === "en" || langLock === "hi") ? langLock : (lang === "en" ? "en" : "hi");
-        var langOpts = [["hi", "हिंदी"], ["en", "English"]].map(function (o) {
+        var langOpts = [["hi", "Hindi"], ["en", "English"]].map(function (o) {
           return '<option value="' + o[0] + '"' + (lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
         }).join("");
         var fOpts = filterOpts.map(function (o) {

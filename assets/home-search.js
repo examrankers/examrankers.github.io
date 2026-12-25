@@ -1006,7 +1006,7 @@
         (en() ? "Back" : "वापस") + '</button></p>' +
         '<h2>PYQ · ' + esc(en() ? NAMES[subj][1] : NAMES[subj][0]) + '</h2>' +
         '<p><b class="num">' + total.toLocaleString("en-IN") + '</b> ' +
-        (en() ? "PYQ questions · choose a chapter" : "PYQ सवाल · Chapter चुनो") +
+        (en() ? "PYQ questions · choose a chapter" : "PYQ Questions · Chapter चुनो") +
         ' <span class="tag-free">FREE</span> हिंदी + English</p>' +
         searchBox("er-pyq-ch-search", en() ? "Search chapter…" : "Chapter खोजें…") +
         '<div class="er-pyq-ch-grid">';
@@ -1040,7 +1040,7 @@
     var h = '<div class="view-in er-pyq-page"><p><button class="btn btn-ghost" type="button" data-pyq-back>← ' +
       (en() ? "Back" : "वापस") + '</button></p>' +
       '<h2>' + esc(ch) + '</h2><p><b class="num">' + refs.length.toLocaleString("en-IN") + '</b> ' +
-      (en() ? "PYQ questions" : "PYQ सवाल") + ' <span class="tag-free">FREE</span> हिंदी + English</p>' +
+      (en() ? "PYQ questions" : "PYQ Questions") + ' <span class="tag-free">FREE</span> हिंदी + English</p>' +
       '<p><button class="btn btn-primary" type="button" data-pyq-random>' +
       (en() ? "Random 25 questions" : "Random 25 सवाल") + '</button> ' +
       '<span>' + (en() ? "25 questions shuffled from this chapter"
@@ -1110,7 +1110,7 @@
       modeCard("hall", "Exam Hall Mode",
         en() ? "Timer + Negative marking · No pause" : "Timer + Negative marking · Pause नहीं") +
       '</div>' +
-      '<p><label for="er-pyq-lang">' + (en() ? "Language" : "भाषा / Language") + '</label> ' +
+      '<p><label for="er-pyq-lang">' + (en() ? "Language" : "Language") + '</label> ' +
       '<select class="instr-lang-select" id="er-pyq-lang">' +
       '<option value="hi"' + (lang === "hi" ? " selected" : "") + '>' + (en() ? "Hindi" : "हिंदी") + '</option>' +
       '<option value="en"' + (lang === "en" ? " selected" : "") + '>' +

@@ -103,7 +103,7 @@
     box.setAttribute("aria-label", "भाषा चुनें / Choose your language");
     box.innerHTML = '<button type="button" class="x" aria-label="बंद करें / Close">✕</button>' +
       '<p>भाषा चुनें / Choose your language</p>' +
-      '<div class="row"><button type="button" data-ask-lang="hi">हिंदी</button>' +
+      '<div class="row"><button type="button" data-ask-lang="hi">Hindi</button>' +
       '<button type="button" data-ask-lang="en">English</button></div>';
     document.body.appendChild(box);
     function done() {
