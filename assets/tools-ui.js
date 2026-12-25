@@ -4323,14 +4323,111 @@
          wahi se is attempt ke chapter aankde bante hain. Sirf
          apna attempt, dusre student ka koi data nahi. Jahan
          chapter data nahi hai, wahan hissa dikhta hi nahi. */
+      /* er-speed25: jahan chapter data nahi hai (PYQ index ke bahar ke
+         test), wahan Analysis mein subject/section-wise hissa hamesha
+         dikhe — khaali jagah nahi, jhootha chapter naam nahi. Sawal ke
+         apne sec/subject/topic field se group, kamzor pehle. */
+      function erSubjectWiseFill(r, t, box) {
+        try {
+          if (!box || !t || !t.questions) return;
+          var rows = {}, order = [];
+          t.questions.forEach(function (q, i) {
+            if (!q || q.del) return;
+            var name = q.chapter || q.topic || q.subject || q.sec || "";
+            if (!name && t.sections) {
+              for (var s = 0; s < t.sections.length; s++) {
+                if (i >= t.sections[s].from && i <= t.sections[s].to) {
+                  name = t.sections[s].name; break;
+                }
+              }
+            }
+            if (!name) name = _T("सभी सवाल", "All Questions");
+            if (!rows[name]) {
+              rows[name] = { name: name, total: 0, att: 0, cor: 0,
+                wr: 0, sk: 0, time: 0 };
+              order.push(rows[name]);
+            }
+            var st = rows[name];
+            st.total++;
+            if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
+            var a = (r.answers && typeof r.answers[i] === "number")
+              ? r.answers[i] : -1;
+            if (a === -1) st.sk++;
+            else { st.att++; if (a === q.a) st.cor++; else st.wr++; }
+          });
+          if (!order.length) return;
+          order.sort(function (x, y) {
+            var ax = x.att ? x.cor / x.att : 2;
+            var ay = y.att ? y.cor / y.att : 2;
+            return ax - ay || y.total - x.total;
+          });
+          var worst = null;
+          order.forEach(function (st) {
+            if (st.att >= 2 && st.wr > 0 &&
+                (!worst || st.cor / st.att < worst.cor / worst.att))
+              worst = st;
+          });
+          var SEC_EN = { "रीज़निंग": "Reasoning", "तर्कशक्ति": "Reasoning",
+            "सामान्य जागरूकता": "General Awareness",
+            "मात्रात्मक योग्यता": "Quantitative Aptitude",
+            "गणित": "Maths", "अंग्रेज़ी": "English",
+            "सामान्य विज्ञान": "General Science", "विज्ञान": "Science",
+            "कंप्यूटर": "Computer" };
+          var en = window.erUiLangPref === "en";
+          box.innerHTML = "<h2>" +
+            _T("विषय-वार एनालिसिस", "Subject-wise Analysis") + "</h2>" +
+            '<table class="tb-table sectional-table resp-table"><thead><tr>' +
+            "<th>" + _T("विषय", "Subject") + "</th><th>" +
+            _T("सवाल", "Questions") + "</th><th>" +
+            _T("किए", "Attempted") + "</th><th>" +
+            _T("सही", "Correct") + "</th><th>" +
+            _T("गलत", "Incorrect") + "</th><th>" +
+            _T("छोड़े", "Skipped") + "</th><th>" +
+            _T("एक्यूरेसी", "Accuracy") + "</th><th>" +
+            _T("समय", "Time") + "</th></tr></thead><tbody>" +
+            order.map(function (st) {
+              var acc = st.att ? Math.round(st.cor / st.att * 100) : 0;
+              var nm = en && SEC_EN[st.name] ? SEC_EN[st.name] : st.name;
+              return "<tr" + (st === worst ? ' class="worst-row"' : "") +
+                '><td data-label="' + _T("विषय", "Subject") + '">' +
+                esc(nm) + '</td><td data-label="' +
+                _T("सवाल", "Questions") + '" class="num">' + st.total +
+                '</td><td data-label="' + _T("किए", "Attempted") +
+                '" class="num">' + st.att + '</td><td data-label="' +
+                _T("सही", "Correct") + '" class="num">' + st.cor +
+                '</td><td data-label="' + _T("गलत", "Incorrect") +
+                '" class="num">' + st.wr + '</td><td data-label="' +
+                _T("छोड़े", "Skipped") + '" class="num">' + st.sk +
+                '</td><td data-label="' + _T("एक्यूरेसी", "Accuracy") +
+                '" class="num">' + (st.att ? acc + "%" : "—") +
+                '</td><td data-label="' + _T("समय", "Time") +
+                '" class="num">' + fmtClock(st.time) + "</td></tr>";
+            }).join("") + "</tbody></table>" +
+            (worst
+              ? '<p class="worst-line">' +
+                _T("सबसे कमज़ोर विषय: ", "Weakest subject: ") +
+                "<b>" + esc(en && SEC_EN[worst.name]
+                  ? SEC_EN[worst.name] : worst.name) + "</b> — " +
+                '<span class="num">' + worst.wr + "</span> " +
+                _T("गलत · एक्यूरेसी", "wrong · Accuracy") +
+                ' <span class="num">' +
+                Math.round(worst.cor / worst.att * 100) + "%</span></p>"
+              : "") +
+            '<p class="yct-note">' +
+            _T("सिर्फ़ आपके इस attempt से।",
+               "From your attempt only.") + "</p>";
+          box.hidden = false;
+        } catch (e) {}
+      }
+
       function erChapterWiseFill(r, t) {
         var box = document.getElementById("er-chapter-wise");
         if (!box || !t || !t.questions) return;
         function build() {
           var data = window.__ER_PYQ_CH;
-          if (!data || !data.papers || !data.subjects) return;
-          var pi = data.papers.indexOf(r.testId);
-          if (pi < 0) return;
+          var pi = (data && data.papers) ? data.papers.indexOf(r.testId) : -1;
+          if (pi < 0) { erSubjectWiseFill(r, t, box); return; }
+          if (!data.subjects) { erSubjectWiseFill(r, t, box); return; }
           var byQ = {};
           Object.keys(data.subjects).forEach(function (subj) {
             var chs = data.subjects[subj] || {};
@@ -4432,7 +4529,7 @@
         var sc = document.createElement("script");
         sc.src = "assets/pyq-chapters.js";
         sc.onload = build;
-        sc.onerror = function () {};
+        sc.onerror = function () { erSubjectWiseFill(r, t, box); };
         document.head.appendChild(sc);
       }
 
