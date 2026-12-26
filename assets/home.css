@@ -2210,3 +2210,6 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 /* Reva cinematic 3D se liya: gehri parchhai, reduced-motion */
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .tb-card,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .test-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.18),0 2px 4px rgba(10,16,50,.18),0 14px 26px -10px rgba(10,16,50,.38)!important}
 @media (prefers-reduced-motion:reduce){html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) button:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card:hover{transform:none!important;transition:none!important}}
+
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-hero{background-image:none!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .q-tools .tool-btn{font-size:11px!important;padding:0 5px!important}
