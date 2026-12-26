@@ -343,18 +343,43 @@
     var em = String(email || "").trim().toLowerCase();
     if (!em) return Promise.reject(new Error("no-email"));
     return loadSdk().then(function (fb) {
-      var user = fb.auth().currentUser;
-      if (!user || !user.emailVerified ||
-          !window.erIsAdminEmail(user.email)) {
-        throw new Error("not-admin");
-      }
-      return firebase.firestore().collection("users")
-        .where("email", "==", em).get()
-        .then(function (snap) {
-          var jobs = [];
-          snap.forEach(function (doc) { jobs.push(doc.ref.delete()); });
-          return Promise.all(jobs).then(function () { return jobs.length; });
+      /* Session restore ka intezaar (26 Dec raat): pehle currentUser
+         turant dekha jata tha, restore se pehle null milta tha aur
+         hatana "not-admin" par ruk jata tha — Amarjeet: "hatane par
+         bhi nahi hat raha". Ab list ki tarah 5 second intezaar. */
+      return new Promise(function (resolve, reject) {
+        var settled = false, timer = null;
+        var unsub = fb.auth().onAuthStateChanged(function (user) {
+          if (settled) return;
+          if (!user) {
+            if (!timer) timer = setTimeout(function () {
+              if (settled) return; settled = true;
+              if (unsub) unsub(); reject(new Error("not-logged-in"));
+            }, 5000);
+            return;
+          }
+          settled = true;
+          if (timer) clearTimeout(timer);
+          if (unsub) unsub();
+          if (!user.emailVerified || !window.erIsAdminEmail(user.email)) {
+            reject(new Error("not-admin")); return;
+          }
+          var col = firebase.firestore().collection("users");
+          col.where("email", "==", em).get().then(function (snap) {
+            var jobs = [];
+            snap.forEach(function (doc) { jobs.push(doc.ref.delete()); });
+            if (!jobs.length) { reject(new Error("record-not-found")); return; }
+            return Promise.all(jobs).then(function () {
+              /* Pakka jaanch: hatane ke baad phir padho, record
+                 bacha ho to saaf galti batao, jhootha "hat gaya" nahi. */
+              return col.where("email", "==", em).get().then(function (snap2) {
+                if (!snap2.empty) throw new Error("still-there");
+                resolve(jobs.length);
+              });
+            });
+          }).catch(reject);
         });
+      });
     });
   };
 

@@ -101,7 +101,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
 .login-user .lu-count{color:#3b2fb0}
 @media(max-width:520px){.login-grid{grid-template-columns:1fr}.login-tools .btn{flex:1 1 auto}}
 </style>
-<script>/* er-frame-guard + er-attr-guard (18 Dec 2026): dusri site ke frame mein ExamRankers na khule; font CSS aur catalog error bina inline handler ke (CSP script-src-attr none). */(function(){try{if(window.top!==window.self){var ok=false;try{ok=window.top.location.origin===location.origin;}catch(e){}if(!ok){document.documentElement.style.display="none";try{window.top.location.href=location.href;}catch(e){}}}}catch(e){}try{var ls=document.querySelectorAll("link[data-er-fontcss]");ls.forEach(function(l){var sw=function(){l.rel="stylesheet";};l.addEventListener("load",sw);window.addEventListener("load",function(){if(l.rel==="preload")sw();});});}catch(e){}try{window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&t.tagName==="SCRIPT"&&/catalog-index\.js/.test(t.src||"")&&window.erCatalogFail)window.erCatalogFail();},true);}catch(e){}})();</script></head>
+<script>/* er-frame-guard + er-attr-guard (18 Dec 2026): dusri site ke frame mein ExamRankers na khule; font CSS aur catalog error bina inline handler ke (CSP script-src-attr none). */(function(){try{if(window.top!==window.self){var ok=false;try{ok=window.top.location.origin===location.origin;}catch(e){}if(!ok){document.documentElement.style.display="none";try{window.top.location.href=location.href;}catch(e){}}}}catch(e){}try{var ls=document.querySelectorAll("link[data-er-fontcss]");ls.forEach(function(l){var sw=function(){l.rel="stylesheet";};l.addEventListener("load",sw);window.addEventListener("load",function(){if(l.rel==="preload")sw();});});}catch(e){}try{window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&t.tagName==="SCRIPT"&&/catalog-index\.js/.test(t.src||"")&&window.erCatalogFail)window.erCatalogFail();},true);}catch(e){}})();</script><style>/* er-3d26 admin */.card,.btn,button,.stat,.login-user{background-image:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.02) 48%,rgba(0,0,0,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(0,0,0,.16),0 5px 12px rgba(20,30,90,.20)}@media(hover:hover){button:hover,.btn:hover{transform:scale(1.06);transition:transform .15s ease;position:relative;z-index:3}}</style></head>
 <body>
 <header>
   <img src="assets/logo-mark.webp" alt="ExamRankers">
@@ -334,6 +334,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       <label>बदलाव file वापस लाओ (import)</label>
       <input type="file" id="import-edits" accept=".json,application/json">
       <button class="btn danger" type="button" id="clear-edits">सारे draft बदलाव हटाओ</button>
+      <button class="btn danger" type="button" id="reset-live">सब हटाकर पहले जैसा करो (live भी)</button>
       <div id="save-msg"></div>
       <h3>Setup की हालत</h3>
       <p>Setup <b>पूरा है</b>: Google login चालू है, login करने वालों
@@ -346,7 +347,7 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   </div>
 </main>
 <script src="assets/login-record.js"></script>
-<script src="assets/site-control.js"></script>
+<script src="assets/site-control.js?v=974"></script>
 <script src="assets/catalog-index.js"></script>
 <script src="assets/catalog-en.js"></script>
 <script>
@@ -742,14 +743,23 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
       ? ev.target.closest("[data-login-del]") : null;
     if (!btn || !window.erDeleteLoginRecord) return;
     var em = btn.getAttribute("data-login-del") || "";
-    if (!window.confirm(em + " का login record हटाएँ?")) return;
+    if (!window.confirm(em + " का login record हमेशा के लिए हटाएँ?\n" +
+        "यह वापस नहीं आएगा। सिर्फ़ test record हटाओ, असली student का नहीं।")) return;
     btn.disabled = true; btn.textContent = "हटा रहे हैं…";
     window.erDeleteLoginRecord(em).then(function () {
       loginRowsCache = null; renderLogin(true);
+      logActivity("Login record हटाया: " + em);
     }).catch(function (e) {
+      var m = (e && (e.code || e.message)) || "unknown";
       btn.disabled = false;
-      btn.textContent = "नहीं हटा (" +
-        ((e && (e.code || e.message)) || "unknown") + ") — फिर कोशिश करो";
+      btn.textContent = "नहीं हटा — फिर कोशिश करो";
+      window.alert("Record नहीं हटा। वजह: " + (
+        m === "not-logged-in" ? "Google/Firebase session नहीं है। ऊपर \u201cGoogle login फिर करो\u201d दबाकर admin account चुनो, फिर हटाओ।" :
+        m === "not-admin" ? "इस account को हटाने की अनुमति नहीं है। Admin email से login करो।" :
+        m === "permission-denied" ? "Server (Firestore rules) ने हटाने की अनुमति नहीं दी। Rules में admin को delete की अनुमति चाहिए।" :
+        m === "record-not-found" ? "Server पर इस email का record मिला ही नहीं — list Refresh करो।" :
+        m === "still-there" ? "हटाने के बाद भी record server पर है। फिर कोशिश करो।" :
+        m) + " (गलती: " + m + ")");
     });
   });
   $("login-selftest").addEventListener("click", function () {
@@ -1336,6 +1346,15 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   });
   $("live-edits").addEventListener("click", function () {
     if (!window.erSiteControlSaveRemote) return;
+    /* Galti se site band na ho (26 Dec raat fvgbn wala haadsa):
+       maintenance bhara ho to live se pehle saaf chetaavni. */
+    if (ctrl.maintenance && !window.confirm(
+        "Maintenance sandesh bhara hai:\n\"" + ctrl.maintenance + "\"\n\n" +
+        "Live karte hi poori site sab students ke liye band dikhegi. " +
+        "Pakka live karna hai?")) return;
+    if (ctrl.announcement && !window.confirm(
+        "Ghoshna sabko site ke upar dikhegi:\n\"" + ctrl.announcement +
+        "\"\n\nPakka live karna hai?")) return;
     $("save-msg").innerHTML = "<p>Live हो रहा है…</p>";
     window.erSiteControlSaveRemote(ctrl).then(function () {
       if (window.erSiteControlSaveDraft) window.erSiteControlSaveDraft(ctrl);
@@ -1349,7 +1368,36 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
         m === "setup-pending" ? "Setup अभी बाकी है।" :
         m === "not-logged-in" ? "Google/Firebase session नहीं है, इसलिए live नहीं हुआ। ऊपर “Google login फिर करो” दबाकर admin account चुनो, फिर यहाँ live करो। तुम्हारे edit draft में save हैं, मिटे नहीं।" :
         m === "not-admin" ? "इस account को live करने की अनुमति नहीं है। Admin email से login करो।" :
+        m === "verify-failed" ? "Server पर save की जाँच मेल नहीं खाई, इसलिए live नहीं माना गया। फिर \u201cसबके लिए live करो\u201d दबाओ। तुम्हारे edit draft में save हैं।" :
         "Live नहीं हो पाया — server तक पहुँच नहीं हुई। Internet जाँचकर “Google login फिर करो” दबाओ, फिर यहाँ live करो। तुम्हारे edit draft में save हैं, मिटे नहीं।") +
+        (m ? ' <span class="muted">(गलती: ' + esc(m) + ")</span>" : "") + "</div>";
+    });
+  });
+  /* Pehle jaisa karo (26 Dec raat): draft + live dono saaf, pakka
+     server par khaali setting save karke jaanch ke saath. Amarjeet
+     ka test badlaav (fvgbn/hello/amit) isi se hamesha ke liye hatega. */
+  $("reset-live").addEventListener("click", function () {
+    if (!window.confirm("Saare dashboard badlaav hatakar site pehle jaisi kar dein?\n" +
+        "Ghoshna, maintenance, hero text, chhupaye test, design — sab hat jayega aur sabko pehle jaisi site dikhegi.")) return;
+    ctrl = { announcement:"", maintenance:"", hiddenTests:[],
+             customTests:[], edits:{}, design:{}, texts:{},
+             sections:{ names:{}, order:[], hidden:[] } };
+    renderDesign(); renderTexts(); renderSections(); renderHidden();
+    renderCustomList(); renderStats(); renderSaveState();
+    $("set-ann").value = ""; $("set-maint").value = "";
+    saveDraft($("save-msg"), "Draft saaf ho gaya. Ab live bhi pehle jaisa kar rahe hain…");
+    if (!window.erSiteControlSaveRemote) return;
+    window.erSiteControlSaveRemote(ctrl).then(function () {
+      logActivity("Sab badlaav hatakar pehle jaisa kiya (live)");
+      $("save-msg").innerHTML =
+        '<div class="ok">हो गया — site पहले जैसी हो गई, सबके लिए live। Refresh करके देखो, badlaav wapas nahi aayega।</div>';
+    }).catch(function (err) {
+      var m = err && (err.code || err.message);
+      $("save-msg").innerHTML = '<div class="note">Draft saaf ho gaya, par live pehle jaisa nahi hua — ' +
+        esc(m === "not-logged-in" ? "Google/Firebase session nahi hai. Upar Google login karke phir ye button dabao." :
+            m === "not-admin" ? "Admin account se login karo." :
+            m === "permission-denied" ? "Server ne anumati nahi di. Google login phir karke dabao." :
+            "Server tak pahuncha nahi. Internet jaanchkar phir dabao.") +
         (m ? ' <span class="muted">(गलती: ' + esc(m) + ")</span>" : "") + "</div>";
     });
   });
@@ -1384,10 +1432,13 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
   $("clear-edits").addEventListener("click", function () {
     if (!window.confirm("सारे draft बदलाव हटाने हैं?")) return;
     ctrl = { announcement:"", maintenance:"", hiddenTests:[],
-             customTests:[], edits:{}, design:{} }; renderDesign();
+             customTests:[], edits:{}, design:{}, texts:{},
+             sections:{ names:{}, order:[], hidden:[] } };
+    renderDesign(); renderTexts(); renderSections(); renderHidden();
+    renderCustomList();
     $("set-ann").value = ""; $("set-maint").value = "";
-    saveDraft($("save-msg"), "सारे draft बदलाव हट गए।");
-    renderStats();
+    saveDraft($("save-msg"), "सारे draft बदलाव हट गए। Dhyaan do: ye abhi sirf draft saaf hua hai — server par live badlaav ab bhi hai. Sabke liye pehle jaisa karne ke liye \u201cसब हटाकर पहले जैसा करो (live भी)\u201d dabao।");
+    renderStats(); renderSaveState();
   });
   /* ---------- research upgrade: chart, bulk, health, backup ---------- */
   function renderChart() {
@@ -1696,6 +1747,10 @@ th{position:sticky;top:0;background:#111b35;color:#fff}
     var emptyDraft = !ctrl.announcement && !ctrl.maintenance &&
       !ctrl.hiddenTests.length && !ctrl.customTests.length &&
       !Object.keys(ctrl.edits || {}).length &&
+      !(ctrl.texts && Object.keys(ctrl.texts).some(function (k) { return ctrl.texts[k]; })) &&
+      !(ctrl.sections && ((ctrl.sections.order || []).length ||
+        (ctrl.sections.hidden || []).length ||
+        Object.keys(ctrl.sections.names || {}).length)) &&
       !(ctrl.design && (ctrl.design.bannerText ||
         (ctrl.design.theme && ctrl.design.theme !== "navy") ||
         ctrl.design.showLogo === false ||

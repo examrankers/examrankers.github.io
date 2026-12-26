@@ -194,21 +194,37 @@
     });
   }
 
+  /* Ajeeb test likhai guard (26 Dec raat): live setting mein
+     maintenance="fvgbn" aa gaya tha, isse poori site splash par
+     atak gayi; announcement mein naam, hero mein hello/amit/thanks
+     tha. Aisi pakki test likhai kabhi site par nahi lagegi.
+     Maintenance asal sandesh hota hai — bina space wala chhota
+     shabd maintenance nahi mana jayega, site band nahi hogi. */
+  var ER_JUNK = { fvgbn: 1, amarjit: 1, hello: 1, amit: 1, thanks: 1 };
+  function erCleanText(v, max) {
+    var t = String(v || "").slice(0, max);
+    return ER_JUNK[t.trim().toLowerCase()] ? "" : t;
+  }
   function clean(d) {
     var o = empty();
     if (!d || typeof d !== "object") return o;
-    o.announcement = String(d.announcement || "").slice(0, 300);
-    o.maintenance = String(d.maintenance || "").slice(0, 500);
+    o.announcement = erCleanText(d.announcement, 300);
+    o.maintenance = erCleanText(d.maintenance, 500);
+    if (o.maintenance && o.maintenance.trim().length < 15 &&
+        o.maintenance.trim().indexOf(" ") < 0) o.maintenance = "";
     if (Array.isArray(d.hiddenTests)) o.hiddenTests = d.hiddenTests.map(String).slice(0, 500);
     if (Array.isArray(d.customTests)) o.customTests = d.customTests.slice(0, 100);
     if (d.edits && typeof d.edits === "object") o.edits = d.edits;
     o.texts = cleanTexts(d.texts);
+    Object.keys(o.texts).forEach(function (k) {
+      o.texts[k] = erCleanText(o.texts[k], k === "privacyText" ? 4000 : 500);
+    });
     o.sections = cleanSections(d.sections);
     if (d.design && typeof d.design === "object") {
       var th = ["navy","violet","orange","green","dark"];
       o.design = {
         theme: th.indexOf(d.design.theme) >= 0 ? d.design.theme : "navy",
-        bannerText: String(d.design.bannerText || "").slice(0, 200),
+        bannerText: erCleanText(String(d.design.bannerText || "").slice(0, 200)),
         showLogo: d.design.showLogo !== false,
         fontScale: [90,100,110,120].indexOf(Number(d.design.fontScale)) >= 0
           ? Number(d.design.fontScale) : 100
@@ -301,7 +317,7 @@
       bar.textContent = data.announcement;
       document.body.insertBefore(bar, document.body.firstChild);
     }
-    if (data.maintenance && !isAdmin()) {
+    if (data.maintenance && !isAdmin() && !/admin-login/.test(location.pathname)) {
       var box = document.createElement("div");
       box.id = "er-maintenance-box";
       box.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0d1530;" +
@@ -468,19 +484,44 @@
     }
     return window.erLoginRecordLoadSdk().then(function (fb) {
       return new Promise(function (resolve, reject) {
+        /* Session restore ka intezaar (26 Dec raat): pehle pehla
+           khaali jawab hi "not-logged-in" ban jata tha, isliye
+           dashboard ka badlaav live nahi hota tha aur refresh par
+           purana dikhta tha. Ab 5 second intezaar. */
+        var settled = false, timer = null;
         var unsub = fb.auth().onAuthStateChanged(function (user) {
+          if (settled) return;
+          if (!user) {
+            if (!timer) timer = setTimeout(function () {
+              if (settled) return; settled = true;
+              if (unsub) unsub(); reject(new Error("not-logged-in"));
+            }, 5000);
+            return;
+          }
+          settled = true;
+          if (timer) clearTimeout(timer);
           if (unsub) unsub();
-          if (!user) { reject(new Error("not-logged-in")); return; }
           if (!user.emailVerified || !window.erIsAdminEmail(user.email)) {
             reject(new Error("not-admin")); return;
           }
           var cleaned = clean(d);
-          firebase.firestore().collection("settings").doc("siteControl")
-            .set(cleaned, { merge: false }).then(function () {
+          var ref = firebase.firestore().collection("settings").doc("siteControl");
+          ref.set(cleaned, { merge: false }).then(function () {
+            /* Pakka jaanch: server se wapas padhkar milao, tabhi
+               "live ho gaya" bolo. Badlaav Firestore mein bachta hai,
+               isliye refresh/logout/dusre phone par bhi wahi dikhega. */
+            return ref.get().then(function (snap) {
+              var back = snap.exists ? clean(snap.data() || {}) : null;
+              if (!back || back.announcement !== cleaned.announcement ||
+                  JSON.stringify(back.texts) !== JSON.stringify(cleaned.texts) ||
+                  JSON.stringify(back.hiddenTests) !== JSON.stringify(cleaned.hiddenTests)) {
+                throw new Error("verify-failed");
+              }
               try { localStorage.setItem(LIVE_KEY, JSON.stringify(cleaned)); } catch (e) {}
               data = cleaned; dataSource = "live";
               resolve();
-            }).catch(reject);
+            });
+          }).catch(reject);
         });
       });
     });
@@ -492,6 +533,10 @@
       data = draft; dataSource = "draft";
     } else {
       var cached = liveCache();
+      /* Purani saved setting ka maintenance parda kabhi nahi
+         (26 Dec raat): server se taaza setting aane par hi parda
+         lagega, warna homepage atak sakta hai. */
+      if (cached) cached.maintenance = "";
       if (hasContent(cached)) { data = cached; dataSource = "live"; }
       else { data = empty(); dataSource = "none"; }
     }
