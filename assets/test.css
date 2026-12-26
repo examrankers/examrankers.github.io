@@ -3025,3 +3025,48 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 @media (prefers-reduced-motion:reduce){.cat-card,.tb-card,.test-card,button,.btn{transition:none!important}}
 /*er-future26 futuristic cube chamak sirf shadow/transform se, rang wahi*/
 @media (hover:hover) and (pointer:fine){.cat-card,.tb-card,.test-card,.card,button,.btn,.section-pill,.conf-pill,.player-page .opt-row{transition:transform .18s ease,box-shadow .18s ease!important}.cat-card:hover,.tb-card:hover,.test-card:hover,.card:hover,button:hover,.btn:hover,.player-page .opt-row:hover{transform:scale(1.03)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.16),0 6px 0 rgba(0,0,0,.16),0 16px 28px -8px rgba(10,16,50,.42),0 0 0 1px rgba(255,255,255,.18),0 0 22px -6px rgba(99,102,241,.45)!important}}
+
+/*er-night26 raat update: tools naam poore, option sawal ke turant neeche,
+  palette aakhri patti andar, Analysis table mobile par kata nahi,
+  figure/table suraksha. Rang/layout/likhai pehle jaisi, gradient nahi.*/
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page) .q-area{justify-content:flex-start!important;row-gap:10px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page) .conf-row{margin-top:auto!important}
+@media(min-width:1024px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page) .q-tools{flex-wrap:wrap!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;row-gap:6px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page) .q-tools .tool-btn{flex:1 1 auto!important;min-width:max-content!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;height:34px!important;min-height:34px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail{overflow-y:auto!important;scrollbar-width:thin!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .pal-grid2{gap:5px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .pal-grid2 button{height:36px!important;min-height:36px!important}
+}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .q-text img{max-width:100%!important;height:auto!important;object-fit:contain!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row img{max-width:100%!important;max-height:120px!important;object-fit:contain!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .q-text table{display:block!important;max-width:100%!important;overflow-x:auto!important}
+@media(max-width:760px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table.tb-table,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table.sectional-table{font-size:11px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table.tb-table th,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table.tb-table td,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table.sectional-table th,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table.sectional-table td{padding:4px 3px!important;white-space:normal!important;word-break:break-word!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .tb-card{overflow-x:auto!important}
+}
+}
+@media(min-width:1024px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .pal-grid2{gap:5px!important;margin-top:6px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .pal-grid2 button{height:35px!important;min-height:35px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .sec-prog-row{min-height:0!important;padding:6px 8px!important}
+}
+@media(min-width:1024px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .legend-grid{gap:2px 10px!important;margin:0 0 4px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .legend-item{font-size:11.5px!important;padding:1px 0!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .sec-prog{gap:6px!important;margin-bottom:6px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .sec-prog-row{padding:5px 7px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .palette-body{padding-top:6px!important}
+}
+@media(min-width:1024px){html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .palette-rail{padding-bottom:6px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .palette-body{padding-bottom:2px!important}}
+@media(max-width:760px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table th{font-size:10px!important;letter-spacing:0!important;padding:4px 2px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table td{font-size:11.5px!important;padding:4px 2px!important}
+}
+@media(max-width:760px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table td::before{font-size:9px!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+}
+@media(max-width:760px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table td::before{font-size:8.5px!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+}
