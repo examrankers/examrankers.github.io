@@ -255,11 +255,62 @@
         d.design.showLogo === false ||
         (d.design.fontScale && d.design.fontScale !== 100)))));
   }
-  function isAdmin() {
+  /* Admin jaanch yahin bhi (26 Dec raat): login-record lazy load
+     hota hai, uske bina isAdmin hamesha false tha aur maintenance
+     parda admin ko bhi dhak deta tha. Hash wahi hai. */
+  var ER_ADMIN_HASH_SC = "453e1fcbdf4cc397a7a11e7f88c0d6a1b2ffdde7f34489824424899cabcf4393";
+  function erSha256(ascii) {
+    function rr(v,a){return (v>>>a)|(v<<(32-a));}
+    var maxWord=Math.pow(2,32), result="", words=[], bitLen=ascii.length*8;
+    var hash=erSha256.h=erSha256.h||[], k=erSha256.k=erSha256.k||[];
+    var primeCounter=k.length, isComposite={};
+    for (var candidate=2; primeCounter<64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (var i=0;i<313;i+=candidate) isComposite[i]=candidate;
+        hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+        k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+      }
+    }
+    ascii+="\x80";
+    while (ascii.length%64-56) ascii+="\x00";
+    for (var i=0;i<ascii.length;i++) {
+      var j=ascii.charCodeAt(i); if (j>>8) return "";
+      words[i>>2]|=j<<((3-i)%4)*8;
+    }
+    words[words.length]=(bitLen/maxWord)|0;
+    words[words.length]=bitLen;
+    for (var j=0;j<words.length;) {
+      var w=words.slice(j,j+=16), oldHash=hash;
+      hash=hash.slice(0,8);
+      for (var i=0;i<64;i++) {
+        var w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+        var temp1=hash[7]
+          +(rr(e,6)^rr(e,11)^rr(e,25))
+          +((e&hash[5])^((~e)&hash[6]))+k[i]
+          +(w[i]=(i<16)?w[i]:(w[i-16]
+            +(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]
+            +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+        var temp2=(rr(a,2)^rr(a,13)^rr(a,22))
+          +((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+        hash=[(temp1+temp2)|0].concat(hash);
+        hash[4]=(hash[4]+temp1)|0;
+      }
+      for (var i=0;i<8;i++) hash[i]=(hash[i]+oldHash[i])|0;
+    }
+    for (var i=0;i<8;i++) {
+      for (var j=3;j+1;j--) {
+        var b=(hash[i]>>(j*8))&255;
+        result+=((b<16)?"0":"")+b.toString(16);
+      }
+    }
+    return result;
+  }
+    function isAdmin() {
     try {
       var p = JSON.parse(localStorage.getItem("erProfile") || "null");
-      return !!(p && window.erIsAdminEmail &&
-        window.erIsAdminEmail(p.email));
+      if (!p || !p.email) return false;
+      if (window.erIsAdminEmail) return window.erIsAdminEmail(p.email);
+      return erSha256(String(p.email).trim().toLowerCase()) === ER_ADMIN_HASH_SC;
     } catch (e) { return false; }
   }
   window.erSiteControlData = function () { return data || localDraft(); };
