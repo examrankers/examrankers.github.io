@@ -1360,7 +1360,7 @@
   all('.player-page .er-stem',{'max-height':'none'});
   all('.player-page .q-no',{'font-size':'16px'});
   all('.player-page .er-pal-actions',{'padding':'8px 12px','gap':'8px'});
-  all('.er-cat-card',{'min-height':'0','padding':'9px'});
+  all('.er-cat-card',{'min-height':'154px','padding':'9px'});
   document.querySelectorAll('.player-page .player-footer .foot-btn').forEach(function(el){
     var t=(el.textContent||'').trim();
     set(el,{'font-size':'13px','white-space':'nowrap','overflow':'hidden','flex':(/Questions/.test(t)?'1.18 1 0':/Previous|Summary/.test(t)?'1.05 1 0':/Mark & Next|Save & Next/.test(t)?'1.28 1 0':/Clear/.test(t)?'0.82 1 0':/Paper/.test(t)?'0.85 1 0':/Next/.test(t)?'0.8 1 0':'0.55 1 0')});});
@@ -1409,8 +1409,8 @@
     if(el.style.getPropertyValue('-webkit-mask-image')!==m){el.style.setProperty('-webkit-mask-image',m,'important');el.style.setProperty('mask-image',m,'important');}
     if(!el.__erM0440s){el.__erM0440s=1;el.addEventListener('scroll',function(){f();},{passive:true});}});
   // home/list/instr/result kasaa
-  all('.er-cat-card',{'min-height':'0','padding':'9px'});
-  all('.er-hero',{'padding':'12px'});
+  all('.er-cat-card',{'min-height':'154px','padding':'9px'});
+  all('.er-hero',{'padding':'10px 12px','margin':'2px 0 6px'});
   all('.series-head',{'padding':'10px 38px 10px 10px' /*er-ac1900*/});
   all('.series-stats',{'gap':'6px','flex-wrap':'wrap','font-size':'13px'});
   all('.er-instr-declare',{'padding':'8px'});
@@ -1438,7 +1438,7 @@
   document.querySelectorAll('.topbar .lang-switch button,.topbar .ui-lang button').forEach(function(el){set(el,{'padding':'0 7px','font-size':'12.5px','height':'36px','min-height':'36px'});});
   all('.topbar .profile-btn',{'width':'40px','height':'40px','min-width':'40px'});
   // home/list khaali jagah kam
-  all('.er-cat-card',{'min-height':'0','padding':'9px','gap':'2px'});
+  all('.er-cat-card',{'min-height':'154px','padding':'9px','gap':'2px'});
   all('.er-cat-counts',{'font-size':'11.5px','line-height':'1.3'});
   document.querySelectorAll('.er-cat-card h3').forEach(function(el){set(el,{'font-size':'14px','line-height':'1.2','margin':'2px 0'});});
   document.querySelectorAll('.topbar .brand-text,.topbar .brand-text *').forEach(function(el){set(el,{'font-size':'13.5px'});});
