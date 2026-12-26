@@ -294,7 +294,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             '</button>';
         }
 
-        /* series page ka code assets/home-series.js?v=980 mein hai (upar loader dekho) */
+        /* series page ka code assets/home-series.js?v=981 mein hai (upar loader dekho) */
         var seriesHtml = "", examCount = 0, openCat = null, openDef = null, openItems = null;
         var catInfos = [];
         EXAM_CATALOG.forEach(function (cat) {
@@ -465,7 +465,8 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             '<div class="er-rank-labels"><span>Quant</span><span>Reasoning</span><span>एक्यूरेसी</span><span>हल किए</span></div>' +
             '<div class="er-rank-foot"><span>स्कोर पहले</span><span>सेक्शन-वार एनालिसिस</span></div>' +
           '</div></div>' +
-          '</section>'; /* trust strip hatayi (11 Dec): wahi counts/free/login hero mein pehle se hain */
+          '</section>' +
+          '<section id="er-streak-card" aria-label="रोज़ की पढ़ाई और कमज़ोर विषय" style="margin:14px 0;padding:16px;border:1.5px solid var(--line,#d7dee8);border-radius:16px;background:var(--surface,#fff)"></section>'; /* trust strip hatayi (11 Dec): wahi counts/free/login hero mein pehle se hain */
         var erCatDefs = [
           { title: "SSC", exams: "CGL · CHSL · GD Constable · MTS", icon: catIcons.ssc, counts: erCountCat("ssc"), bm: bmCountCat("ssc"), attr: 'data-er-scroll="cat-ssc"' },
           { title: "Railway", exams: "RRB ALP · NTPC · Group D · JE · RPF SI · Technician", icon: catIcons.railway, counts: erCountCat("railway"), bm: bmCountCat("railway"), attr: 'data-er-scroll="cat-railway"' },

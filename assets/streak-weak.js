@@ -94,15 +94,23 @@
   function render() {
     var hash = (location.hash || "").replace(/^#/, "");
     if (hash && hash !== "home") return;
-    if (document.getElementById("er-streak-card")) return;
     var app = document.getElementById("app");
     if (!app) return;
     var stats = streakStats(load().days);
     var weak = weakTopics(histories()).slice(0, 3);
-    var card = el("section", null,
-      "margin:14px 0;padding:16px;border:1.5px solid var(--line,#d7dee8);border-radius:16px;background:var(--surface,#fff)");
-    card.id = "er-streak-card";
+    var sig = stats.current + "|" + stats.longest + "|" + stats.total + "|" +
+      (stats.todayDone ? 1 : 0) + "|" + weak.map(function (w) { return w.key + w.pct; }).join(",");
+    var card = document.getElementById("er-streak-card");
+    if (card && card.getAttribute("data-er-sig") === sig && card.children.length) return;
+    var fresh = !card;
+    if (fresh) {
+      card = el("section", null,
+        "margin:14px 0;padding:16px;border:1.5px solid var(--line,#d7dee8);border-radius:16px;background:var(--surface,#fff)");
+      card.id = "er-streak-card";
+    }
     card.setAttribute("aria-label", "रोज़ की पढ़ाई और कमज़ोर विषय");
+    card.setAttribute("data-er-sig", sig);
+    while (card.firstChild) card.removeChild(card.firstChild);
     card.appendChild(el("h2", "🔥 रोज़ की पढ़ाई — " + stats.current + " दिन का स्ट्रीक",
       "margin:0 0 6px;font-size:18px"));
     card.appendChild(el("p",
@@ -119,9 +127,11 @@
     } else {
       card.appendChild(el("p", "प्रैक्टिस सेंटर में एक अभ्यास करो, कमज़ोर विषय यहीं दिखेगा।", "margin:0;opacity:.85"));
     }
-    var hero = app.querySelector(".er-hero");
-    if (hero && hero.parentNode) hero.parentNode.insertBefore(card, hero.nextSibling);
-    else app.insertBefore(card, app.firstChild);
+    if (fresh) {
+      var hero = app.querySelector(".er-hero");
+      if (hero && hero.parentNode) hero.parentNode.insertBefore(card, hero.nextSibling);
+      else app.insertBefore(card, app.firstChild);
+    }
   }
   /* test/practice shuru = aaj ki padhai pakki */
   document.addEventListener("click", function (e) {
@@ -135,6 +145,7 @@
   /* home ka asal content baad me banta hai — card gayab ho to phir lagao */
   var tries = 0, iv = setInterval(function () {
     tries++; render();
-    if (document.getElementById("er-streak-card") || tries > 20) clearInterval(iv);
-  }, 700);
+    var c = document.getElementById("er-streak-card");
+    if ((c && c.children.length && tries > 24) || tries > 60) clearInterval(iv);
+  }, 500);
 })(typeof window !== "undefined" ? window : this);
