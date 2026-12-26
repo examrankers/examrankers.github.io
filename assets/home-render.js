@@ -28,7 +28,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             '<p>टेस्ट खुल रहा है, थोड़ा इंतज़ार करें…</p>' +
             '<button class="btn btn-ghost" type="button" id="tb-load-back">Go Back</button>' +
             '</div>';
-          document.getElementById("tb-load-back").addEventListener("click", function () { renderHome(); });
+          var _tlb=document.getElementById("tb-load-back"); if(_tlb)_tlb.addEventListener("click", function () { renderHome(); });
           window.scrollTo(0, 0);
           var wantExamKey = examKey;
           erLoadHomeSeries(function (ok) {
@@ -691,7 +691,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
            khatra nahi, aur tap par turant feedback milta hai */
 
         /* header search ka filter (applyHomeSearch shell code mein hai) */
-        document.getElementById("no-results-clear").addEventListener("click", function () { clearHomeSearch(true); });
+        var _nrc=document.getElementById("no-results-clear"); if(_nrc)_nrc.addEventListener("click", function () { clearHomeSearch(true); });
         erSfBind();
         if (typeof erHomeSearchNeeded !== "function" || erHomeSearchNeeded())
           applyHomeSearch();

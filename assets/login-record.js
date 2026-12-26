@@ -271,7 +271,7 @@
         }
       });
     }
-    document.getElementById("er-email-login").addEventListener("click", function () {
+    (document.getElementById("er-email-login")||{addEventListener:function(){}}).addEventListener("click", function () {
       var v = vals();
       if (!v.email || !v.pass) { showErr(t.need); return; }
       busy(true);
@@ -280,7 +280,7 @@
       }).then(function (res) { busy(false); done(res.user, v.name); })
         .catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
     });
-    document.getElementById("er-email-signup").addEventListener("click", function () {
+    (document.getElementById("er-email-signup")||{addEventListener:function(){}}).addEventListener("click", function () {
       var v = vals();
       if (!v.email || !v.pass) { showErr(t.need); return; }
       if (v.pass.length < 6) { showErr(t.short); return; }
@@ -293,7 +293,7 @@
         return p.then(function () { busy(false); done(user, v.name); });
       }).catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
     });
-    document.getElementById("er-email-forgot").addEventListener("click", function () {
+    (document.getElementById("er-email-forgot")||{addEventListener:function(){}}).addEventListener("click", function () {
       var v = vals();
       if (!v.email) { showErr(t.need); return; }
       busy(true);

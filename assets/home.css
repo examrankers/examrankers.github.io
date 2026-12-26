@@ -2264,3 +2264,16 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 @media(max-width:760px){
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table td::before{font-size:8.5px!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
 }
+
+/*er-night27 Analysis chhota (Amarjeet: Analysis bahut bada, jarurat ke
+  hisab se chhota): card padding/gap simta, table pankti patli.
+  Kamzor pehle wala kram, rang, likhai pehle jaisi — kuch chhupa nahi.*/
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card{padding:10px 12px!important;margin-bottom:8px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head{padding:10px 12px!important;margin-bottom:8px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .resp-table td{padding:1px 2px!important;line-height:1.25!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .resp-table th{padding:2px 4px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .resp-table tr{padding:4px 6px!important;gap:1px 4px!important}
+@media(max-width:760px){
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card{padding:8px 10px!important;margin-bottom:7px!important}
+html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card h2,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card h3{margin:0 0 6px!important}
+}
