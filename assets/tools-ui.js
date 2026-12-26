@@ -1,6 +1,6 @@
 /* ExamRankers tools code (12 Dec 2026 speed split 2).
    My Progress (dashboard), Study Plan (plan), सवाल खोज
-   (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js
+   (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js?v=972
    mein tha aur har page par load hota tha. Ab pehli baar inmein
    se koi page khulne par hi load hota hai (erLoadTools).
    Naya sudhaar yahin karo; planLoad/planSave app.js mein bhi
@@ -4318,7 +4318,7 @@
          pehle se load kar deta hai. ===== */
 
       /* er-big23: Chapter-wise Analysis — asal chapter data se.
-         PYQ paper ke har sawal ka chapter assets/pyq-chapters.js
+         PYQ paper ke har sawal ka chapter assets/pyq-chapters.js?v=972
          ke index mein hai (subject -> chapter -> [paper, sawal]);
          wahi se is attempt ke chapter aankde bante hain. Sirf
          apna attempt, dusre student ka koi data nahi. Jahan
@@ -4527,7 +4527,7 @@
         }
         if (window.__ER_PYQ_CH) { build(); return; }
         var sc = document.createElement("script");
-        sc.src = "assets/pyq-chapters.js";
+        sc.src = "assets/pyq-chapters.js?v=972";
         sc.onload = build;
         sc.onerror = function () { erSubjectWiseFill(r, t, box); };
         document.head.appendChild(sc);

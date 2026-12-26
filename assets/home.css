@@ -1402,7 +1402,7 @@ html body:not(#a):not(#a):not(#a) .player-page .q-timer{padding:5px 9px!importan
 html body:not(#a):not(#a):not(#a) .player-page .q-area{padding:0 8px 6px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row{padding:4px 2px 0!important;row-gap:4px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-tools{margin:0!important;padding:0!important;gap:5px!important}
-html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:calc(100dvh - 440px)!important;font-size:16.5px!important;line-height:1.42!important;padding:4px 2px 2px!important}
+html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:calc(100svh - 440px)!important;font-size:16.5px!important;line-height:1.42!important;padding:4px 2px 2px!important}
 html body:not(#a):not(#a):not(#a) .player-page .er0625-strip{margin:2px 0 4px!important;padding:2px 8px!important;font-size:12.5px!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-row{min-height:50px!important;padding:7px 42px 7px 10px!important;font-size:16px!important;line-height:1.32!important;margin:0 0 5px!important;border-radius:14px!important}
 html body:not(#a):not(#a):not(#a) .player-page .player-footer{padding:4px 6px calc(4px + env(safe-area-inset-bottom))!important;gap:6px!important}
@@ -1979,7 +1979,7 @@ html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .opt-rows{ma
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .er0625-strip{display:block!important;position:static!important;flex:0 0 22px!important;height:22px!important;min-height:22px!important;max-height:22px!important;margin:2px 0 4px!important;padding:0!important;font-size:12.5px!important;line-height:22px!important;text-align:center!important;box-sizing:border-box!important;clear:both!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .opt-row{min-height:60px!important;box-sizing:border-box!important}
-html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .opt-rows{margin-top:4px!important;gap:6px!important;flex:0 1 auto!important;min-height:0!important;max-height:calc(100dvh - 468px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-bottom:4px!important;box-sizing:border-box!important}
+html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .opt-rows{margin-top:4px!important;gap:6px!important;flex:0 1 auto!important;min-height:0!important;max-height:calc(100svh - 468px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-bottom:4px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .er-stem{height:157px!important;min-height:157px!important;max-height:157px!important;flex:0 0 157px!important;box-sizing:border-box!important;overflow:hidden!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-text{height:153px!important;min-height:153px!important;max-height:153px!important;box-sizing:border-box!important}
 }
@@ -2053,7 +2053,7 @@ html body:not(#a):not(#a):not(#a) .player-page .opt-row:last-child{margin-bottom
 html body:not(#a):not(#a):not(#a) .player-page .player-footer{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .player-footer button{min-height:48px!important;white-space:nowrap!important}
 html body:not(#a):not(#a):not(#a) html{scrollbar-gutter:stable!important}
-html body:not(#a):not(#a):not(#a) body{min-height:100dvh!important}
+html body:not(#a):not(#a):not(#a) body{min-height:100svh!important}
 html body:not(#a):not(#a):not(#a) img{max-width:100%!important;height:auto!important}
 html body:not(#a):not(#a):not(#a) .topbar-in{min-height:52px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .er-bottom-nav,.bottom-nav{padding-bottom:env(safe-area-inset-bottom)!important;box-sizing:border-box!important}
@@ -2069,7 +2069,7 @@ html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap{flex:0 0 auto!important;
 html body:not(#a):not(#a):not(#a) .topbar-in .er-dots-btn{flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important}
 html body:not(#a):not(#a):not(#a) .topbar-in>.header-search{order:3!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .header-search input,#header-search,#er-hero-search{text-align:left!important}
-html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(72px,calc(100dvh - 556px),148px)!important;overflow-y:auto!important;scrollbar-width:thin!important}
+html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(72px,calc(100svh - 556px),148px)!important;overflow-y:auto!important;scrollbar-width:thin!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-row{min-height:58px!important;margin:0 0 8px!important;padding-top:7px!important;padding-bottom:7px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-row:last-child{margin-bottom:2px!important}
 }
@@ -2107,7 +2107,7 @@ html body:not(#a):not(#a):not(#a) .result-actions button,.result-actions a{min-h
 html body:not(#a):not(#a):not(#a) .er-cat-exams{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;height:29px!important;min-height:29px!important;max-height:29px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-card h3{min-height:20px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-counts{margin-top:auto!important}
-html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(72px,calc(100dvh - 556px),148px)!important;overflow-y:auto!important}
+html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(72px,calc(100svh - 556px),148px)!important;overflow-y:auto!important}
 }
 
 /* er-f0950: test screen poora sthir - upari patti/sections/head/sawal/vikalp jagah pakki, dohari strip band */

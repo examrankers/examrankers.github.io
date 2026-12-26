@@ -969,7 +969,7 @@
       };
 
 /* PYQ Subject-wise (15 Dec 2026): Subject -> Chapter -> Part 1/2...
-   Chapter index assets/pyq-chapters.js (lazy) — asal original
+   Chapter index assets/pyq-chapters.js?v=972 (lazy) — asal original
    papers ke sawal, chapter shabd-milan se bandhe hue; jinka
    chapter pakka nahi woh "Mixed Questions" mein hain.
    17 Dec 2026 bada sudhaar: Chapter khoj, Part khoj, Chapter
@@ -985,7 +985,7 @@
   function loadIdx(cb) {
     if (window.__ER_PYQ_CH) return cb();
     var s = document.createElement("script");
-    s.src = "assets/pyq-chapters.js"; s.onload = cb;
+    s.src = "assets/pyq-chapters.js?v=972"; s.onload = cb;
     s.onerror = function () { cb(); };
     document.head.appendChild(s);
   }

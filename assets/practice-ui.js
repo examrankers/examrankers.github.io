@@ -1,7 +1,7 @@
 /* ExamRankers abhyaas code (12 Dec 2026 speed split).
-   Pehle ye sab assets/app.js mein tha aur har page par load hota tha.
+   Pehle ye sab assets/app.js?v=972 mein tha aur har page par load hota tha.
    Ab pehli baar abhyaas khulne par hi load hota hai (erLoadPractice:
-   pehle ye file, phir assets/practice-data.js — kram zaruri hai,
+   pehle ye file, phir assets/practice-data.js?v=972 — kram zaruri hai,
    kyunki yahan data wale var null se shuru hote hain).
    Naya abhyaas/sudhaar yahin karo; home card ke helper app.js mein
    bhi hain, dono jagah ek jaisa rakho. */
@@ -12,7 +12,7 @@
       var ER_NOTES = 1;
       var ER_NOTE_SUBJECTS = ["गणित", "तर्कशक्ति", "English Grammar",
         "सामान्य विज्ञान", "कंप्यूटर", "संविधान और GK"];
-      var ER_NOTE_DATA = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_NOTE_DATA = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erNoteView = { subject: "all", filter: "all", q: "", only: -1 };
       function erNotesDoneLoad() {
         try {
@@ -180,7 +180,7 @@
       var ER_VOCAB = 1;
       var ER_VOCAB_CATS = ["रोज़ के शब्द", "क्रिया (Verbs)",
         "विशेषण (Adjectives)", "परीक्षा के शब्द"];
-      var ER_VOCAB_DATA = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_VOCAB_DATA = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erVocabView = { cat: "all", filter: "all", q: "", quiz: null };
       function erVocabDoneLoad() {
         try {
@@ -614,7 +614,7 @@
       var ER_TYPE = 1;
       var ER_TYPE_CATS = ["English अनुच्छेद", "English शब्द",
         "Hindi अनुच्छेद", "संख्या और चिन्ह"];
-      var ER_TYPE_TEXT = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_TYPE_TEXT = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erTypeView = { cat: "English अनुच्छेद", dur: 60, idx: 0,
         running: false, finished: false, text: "", typed: "",
         startedAt: 0, endsAt: 0, timer: null, saved: false,
@@ -3062,8 +3062,8 @@
         "वाक्य क्रम", "सक्रिय-निष्क्रिय", "प्रत्यक्ष-अप्रत्यक्ष",
         "पर्यायवाची", "विलोम", "वर्तनी", "मिश्रित"];
       var ER_GRAM_LEVELS = ["आसान", "मध्यम", "कठिन"];
-      var ER_GRAM_BANK = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
-      var ER_CLOZE = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_GRAM_BANK = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_CLOZE = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       function erGramClozeQuestion(v) {
         var lvl = ER_GRAM_LEVELS.indexOf(v.level);
         var pool = ER_CLOZE.filter(function (p) { return p[0] === lvl; });
@@ -3341,7 +3341,7 @@
         "मेमोरी और स्टोरेज", "Windows और ऑपरेटिंग सिस्टम",
         "क्लाउड, AI और नई तकनीक", "मिश्रित"];
       var ER_COMP_LEVELS = ["आसान", "मध्यम", "कठिन"];
-      var ER_COMP_BANK = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_COMP_BANK = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erCompView = { cat: "मिश्रित", level: "आसान", dur: 120,
         running: false, finished: false, q: null, picked: -1, lastKey: "",
         score: 0, wrong: 0, skipped: 0, byCat: {}, startedAt: 0,
@@ -3580,7 +3580,7 @@
       var ER_GK = 1;
       var ER_GK_CATS = ["इतिहास", "राजव्यवस्था", "भूगोल", "अर्थव्यवस्था", "सामान्य विज्ञान", "संस्कृति और खेल", "रेलवे सामान्य ज्ञान", "पुरस्कार, दिवस और संगठन", "लेखक और रचनाएँ", "राज्य, राजधानी और प्रतीक", "योजनाएँ और सरकारी कार्यक्रम", "विश्व सामान्य ज्ञान", "मिश्रित"];
       var ER_GK_LEVELS = ["आसान", "मध्यम", "कठिन"];
-      var ER_GK_BANK = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_GK_BANK = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erGkView = { cat: "मिश्रित", level: "आसान", dur: 120,
         running: false, finished: false, q: null, picked: -1, lastKey: "",
         score: 0, wrong: 0, skipped: 0, byCat: {}, startedAt: 0,
@@ -3819,7 +3819,7 @@
       var ER_SCI = 1;
       var ER_SCI_CATS = ["भौतिकी", "रसायन विज्ञान", "जीव विज्ञान", "मानव शरीर", "पर्यावरण", "अंतरिक्ष और तकनीक", "आविष्कार और वैज्ञानिक", "रोग और स्वास्थ्य", "पौधे और कृषि", "मापन और मात्रक", "धातु और अधातु", "ऊर्जा और ऊर्जा के स्रोत", "मिश्रित"];
       var ER_SCI_LEVELS = ["आसान", "मध्यम", "कठिन"];
-      var ER_SCI_BANK = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_SCI_BANK = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erSciView = { cat: "मिश्रित", level: "आसान", dur: 120,
         running: false, finished: false, q: null, picked: -1, lastKey: "",
         score: 0, wrong: 0, skipped: 0, byCat: {}, startedAt: 0,
@@ -4058,7 +4058,7 @@
       var ER_HIN = 1;
       var ER_HIN_CATS = ["संधि और समास", "पर्यायवाची और विलोम", "मुहावरे और लोकोक्तियाँ", "वाक्य शुद्धि और वर्तनी", "शब्द रचना", "रस, अलंकार और छंद", "कारक और विभक्ति", "लिंग और वचन", "सर्वनाम और विशेषण", "क्रिया और काल", "वाक्य भेद और वाच्य", "अव्यय और विराम चिह्न", "मिश्रित"];
       var ER_HIN_LEVELS = ["आसान", "मध्यम", "कठिन"];
-      var ER_HIN_BANK = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_HIN_BANK = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erHinView = { cat: "मिश्रित", level: "आसान", dur: 120,
         running: false, finished: false, q: null, picked: -1, lastKey: "",
         score: 0, wrong: 0, skipped: 0, byCat: {}, startedAt: 0,
@@ -4298,8 +4298,8 @@
       var ER_DI = 1;
       var ER_DI_CATS = ["तालिका", "स्तंभ आलेख", "वृत्त आलेख", "रेखा आलेख", "मिश्रित"];
       var ER_DI_LEVELS = ["आसान", "मध्यम", "कठिन"];
-      var ER_DI_SCENES = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
-      var ER_DI_PIE_SCENES = null; /* data assets/practice-data.js mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_DI_SCENES = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
+      var ER_DI_PIE_SCENES = null; /* data assets/practice-data.js?v=972 mein hai, pehle abhyaas khulne par load hota hai */
       var erDiView = { cat: "मिश्रित", level: "आसान", dur: 300,
         running: false, finished: false, q: null, picked: -1,
         score: 0, wrong: 0, skipped: 0, byCat: {}, startedAt: 0,

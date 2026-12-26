@@ -294,7 +294,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             '</button>';
         }
 
-        /* series page ka code assets/home-series.js mein hai (upar loader dekho) */
+        /* series page ka code assets/home-series.js?v=972 mein hai (upar loader dekho) */
         var seriesHtml = "", examCount = 0, openCat = null, openDef = null, openItems = null;
         var catInfos = [];
         EXAM_CATALOG.forEach(function (cat) {

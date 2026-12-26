@@ -110,7 +110,7 @@ function __erExtrasStyle(id, css) {
       window.addEventListener("online", netState);
       netState();
       /* Install button lazy (13 Dec 2026): button ka poora UI
-         assets/pwa-install.js mein hai, sirf beforeinstallprompt
+         assets/pwa-install.js?v=972 mein hai, sirf beforeinstallprompt
          aane par load hota hai. Stub event yaad rakh leta hai,
          isliye pehli baar bhi button dikhta hai. */
       window.addEventListener("beforeinstallprompt", function (e) {
@@ -120,7 +120,7 @@ function __erExtrasStyle(id, css) {
         if (window.__erPwaInstallLoading) return;
         window.__erPwaInstallLoading = 1;
         var s = document.createElement("script");
-        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js"; s.async = true;
+        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js?v=972"; s.async = true;
         s.onerror = function () { window.__erPwaInstallLoading = 0; };
         document.head.appendChild(s);
       });
@@ -129,7 +129,7 @@ function __erExtrasStyle(id, css) {
       });
       /* Naya version suchna (13 Dec 2026): khula tab har 30 minute,
          tab wapas dikhne aur online aane par naya version jaanchta
-         hai. Suchna ka poora UI assets/sw-notice.js mein hai aur
+         hai. Suchna ka poora UI assets/sw-notice.js?v=972 mein hai aur
          sirf naya worker sambhalne par lazy-load hota hai — aam
          session use download/parse nahi karta. Test/instructions
          chalte ya type karte samay suchna nahi aati, surakshit
@@ -146,7 +146,7 @@ function __erExtrasStyle(id, css) {
           if (erSwLoading) { if (cb) erSwLoading.push(cb); return; }
           erSwLoading = cb ? [cb] : [];
           var s = document.createElement("script");
-          s.src = "assets/sw-notice.js"; s.async = true;
+          s.src = "assets/sw-notice.js?v=972"; s.async = true;
           s.onload = function () {
             var q = erSwLoading; erSwLoading = null;
             q.forEach(function (f) { f(); });
@@ -169,6 +169,7 @@ function __erExtrasStyle(id, css) {
           } catch (e) {}
         }
         navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (window.__erSwEarly) return;
           /* 20 Dec 2026: page apne aap refresh KABHI nahi hoga.
              Pehle naya version aate hi location.reload() ho jata
              tha — har kuchh minute mein update aane se khula page
@@ -199,7 +200,7 @@ function __erExtrasStyle(id, css) {
     })();
     
 /* er-offline lazy (13 Dec 2026): offline pack/series/size ka
-   poora code assets/offline-ui.js mein hai aur ab sirf saved
+   poora code assets/offline-ui.js?v=972 mein hai aur ab sirf saved
    pack / series-exams-instructions page / us taraf ke sanket
    (hover/focus/click) / homepage scroll / profile sanket par
    load hota hai — aam homepage session use download/parse
@@ -213,7 +214,7 @@ function __erExtrasStyle(id, css) {
     loading = cb ? [cb] : [];
     if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
-    s.src = "assets/offline-ui.js"; s.async = true;
+    s.src = "assets/offline-ui.js?v=972"; s.async = true;
     s.onload = function () {
       var done = function () {
         var q = loading; loading = null;
@@ -293,7 +294,7 @@ function __erExtrasStyle(id, css) {
 })();
 
 /* er-settings lazy (13 Dec 2026): kam-data + padhne-suvidha ka
-   poora code assets/settings-ui.js mein hai aur ab sirf saved
+   poora code assets/settings-ui.js?v=972 mein hai aur ab sirf saved
    pasand / dheema internet / profile button (hover/focus/click)
    par load hota hai — bina pasand wale aam session use
    download/parse nahi karte. Stub turant erLowDataOn, chuni
@@ -357,7 +358,7 @@ function __erExtrasStyle(id, css) {
     loading = cb ? [cb] : [];
     if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
-    s.src = "assets/settings-ui.js"; s.async = true;
+    s.src = "assets/settings-ui.js?v=972"; s.async = true;
     s.onload = function () {
       var done = function () {
         var q = loading; loading = null;
@@ -392,7 +393,7 @@ function __erExtrasStyle(id, css) {
 __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:center;border:1.5px solid var(--line,#d7dee8);border-radius:999px;overflow:hidden;background:var(--surface,#fff);flex:none}\n.er-ui-lang button{border:0;background:transparent;color:var(--muted,#5b6b7f);font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;cursor:pointer;line-height:1.2}\n.er-ui-lang button.on{background:var(--tb-cyan,#0891b2);color:#fff}\n@media(max-width:640px){.er-ui-lang button{font-size:11px;padding:4px 6px}}\n.series-lang,.test-lang,.card-lang{background:rgba(8,145,178,.10);border:1px solid rgba(8,145,178,.35);border-radius:999px;padding:2px 10px}\n.test-lang,.card-lang{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0090c1}\n.er-lang-ask{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1200;background:var(--surface,#fff);color:var(--ink,#141a24);border:1.5px solid var(--line,#d7dee8);border-radius:16px;box-shadow:0 12px 40px rgba(10,25,47,.25);padding:14px 16px;text-align:center;max-width:min(92vw,420px)}\n.er-lang-ask p{margin:0 0 10px;font-weight:700;font-size:15px}\n.er-lang-ask .row{display:flex;gap:10px;justify-content:center}\n.er-lang-ask .row button{font:inherit;font-weight:800;font-size:15px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--tb-cyan,#0891b2);background:transparent;color:var(--tb-cyan,#0891b2);cursor:pointer}\n.er-lang-ask .row button:hover{background:var(--tb-cyan,#0891b2);color:#fff}\n.er-lang-ask .x{position:absolute;top:4px;right:8px;border:0;background:transparent;font-size:16px;cursor:pointer;color:var(--muted,#5b6b7f);padding:6px}\n");
 /* Interface bhasha: header mein हिंदी | English switch, default
    Hindi, chunav erUiLang mein (logout par stash, wahi account
-   par wapas). Bhaari hissa assets/lang-ui.js mein hai — English
+   par wapas). Bhaari hissa assets/lang-ui.js?v=972 mein hai — English
    pref par turant, pehli baar 700ms par load; returning
    Hindi user par load NAHI hota — pref watcher (login/
    logout/dusra tab) isi stub mein hai. Dictionary sirf
@@ -410,7 +411,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (loading) { if (cb) loading.push(cb); return; }
     loading = cb ? [cb] : [];
     var s = document.createElement("script");
-    s.src = "assets/lang-ui.js"; s.async = true;
+    s.src = "assets/lang-ui.js?v=972"; s.async = true;
     s.onload = function () {
       var q = loading; loading = null;
       q.forEach(function (f) { f(); });
@@ -518,7 +519,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   else start();
 })();
 /* Speed split (13 Dec 2026): zoom/keyboard/modal/status/
-   result/home-card ke trigger assets/extras-lazy.js mein hain —
+   result/home-card ke trigger assets/extras-lazy.js?v=972 mein hain —
    pehle paint ke liye zaroori nahi. Halka stub: khaali samay
    (idle) ya pehle sparsh/kunji/scroll par load; Data Saver/2g
    par idle load nahi, sirf asal istemaal par. Pehla figure
@@ -531,7 +532,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (loading || window.__erExtrasLazy) return;
     loading = true;
     var s = document.createElement("script");
-    s.src = "assets/extras-lazy.js";
+    s.src = "assets/extras-lazy.js?v=972";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {} /* er-m1817 */
     s.onload = function () { window.__erExtrasLazy = 1; };
@@ -692,14 +693,14 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (done["assets/t/" + id + ".js"] || count >= 6) return;
     if (!allowed()) return;
     count++;
-    warm("assets/test-ui.js");
-    warm("assets/player-shared.js");
+    warm("assets/test-ui.js?v=972");
+    warm("assets/player-shared.js?v=972");
     warm("assets/t/" + id + ".js");
-    if (!done["assets/test.css"]) {
-      done["assets/test.css"] = 1;
+    if (!done["assets/test.css?v=972"]) {
+      done["assets/test.css?v=972"] = 1;
       var lc = document.createElement("link");
       lc.rel = "prefetch"; lc.as = "style";
-      lc.href = "assets/test.css";
+      lc.href = "assets/test.css?v=972";
       document.head.appendChild(lc);
     }
   }
@@ -2316,7 +2317,7 @@ f();0/*er-old18 interval band*/;})();
       screen dekhkar student ko lagega nahi ki test atka hai. */
 (function(){
   if(window.__erM0800)return; window.__erM0800=1;
-  var BUNDLE=["assets/test.css","assets/player-shared.js","assets/test-ui.js"];
+  var BUNDLE=["assets/test.css?v=972","assets/player-shared.js?v=972","assets/test-ui.js?v=972"];
   var prefetched={};
   function prefetch(url){
     if(prefetched[url])return; prefetched[url]=1;

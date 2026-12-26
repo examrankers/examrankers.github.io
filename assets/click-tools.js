@@ -1,6 +1,6 @@
 /* ExamRankers click-tools code (13 Dec 2026 speed split).
    Vaishvik click handler ke tools/abhyaas/study khand — pehle
-   ye sab assets/app.js ke mukhya handler mein tha aur har page
+   ye sab assets/app.js?v=972 ke mukhya handler mein tha aur har page
    par parse hota tha. Ab file sirf tab load hoti hai jab study
    card, tools page ya abhyaas page khulta hai
    (erLoadHomeStudy / erLoadPractice chain, app.js dekho).
