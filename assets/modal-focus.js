@@ -1,8 +1,3 @@
-/* Modal focus (13 Dec 2026, lazy file): har modal (submit/pause/analytics/
-   report/login/summary/flashcard/figure zoom) khulte hi focus
-   surakshit jagah (submit/pause-confirm par Cancel pehle), Tab
-   andar hi ghoome, peeche scroll band, band par focus kholne wale
-   button par wapas (rerender ke baad usi id par). */
 (function(){if(window.__erModalFocus)return;window.__erModalFocus=1;
 var SEL=".modal-overlay:not([hidden]),.er-img-zoom,.er-a11y-back,.er-keys-ov";
 var SAFE={"submit-modal":"#btn-submit-cancel","pause-confirm-modal":"#btn-pause-cancel",
