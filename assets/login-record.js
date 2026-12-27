@@ -198,7 +198,8 @@
       pass: "Password", login: "Log in with Email", signup: "Create new account",
       forgot: "Forgot password?", wait: "Please wait…",
       need: "Enter your email and password.",
-      short: "Password must be at least 6 characters.",
+      short: "Password must be at least 8 characters.",
+      verify: "Account created. A verification email has been sent — please verify your email.",
       wrong: "Email or password is wrong. Try again.",
       exists: "Account could not be created. If you already have an account, log in instead.",
       bademail: "This email does not look right.",
@@ -210,7 +211,8 @@
       pass: "Password", login: "Email से Login करो", signup: "नया account बनाओ",
       forgot: "Password भूल गए?", wait: "रुको…",
       need: "Email और password दोनों लिखो।",
-      short: "Password कम से कम 6 अक्षर का रखो।",
+      short: "Password कम से कम 8 अक्षर का रखो।",
+      verify: "Account बन गया। Verification email भेज दिया है — कृपया अपना email verify करो।",
       wrong: "Email या password गलत है। फिर कोशिश करो।",
       exists: "Account नहीं बन पाया। पहले से account हो तो Login करो।",
       bademail: "Email सही नहीं लग रहा।",
@@ -263,6 +265,29 @@
         pass: document.getElementById("er-email-pass").value || ""
       };
     }
+    /* Ek hi password field login aur signup dono ke liye hai
+       (27 Dec 2026): signup par autocomplete new-password,
+       login par current-password — password manager sahi
+       samjhe, login autofill na toote. */
+    function setPassAuto(v) {
+      var f = document.getElementById("er-email-pass");
+      if (f) f.setAttribute("autocomplete", v);
+    }
+    /* Naam wala khana sirf naye account ke liye hai — wahan
+       jaate hi signup samjho. */
+    var nameF = document.getElementById("er-email-name");
+    if (nameF) {
+      nameF.addEventListener("focus", function () { setPassAuto("new-password"); });
+      nameF.addEventListener("input", function () { setPassAuto("new-password"); });
+    }
+    [["er-email-signup", "new-password"],
+     ["er-email-login", "current-password"]].forEach(function (pair) {
+      var b = document.getElementById(pair[0]);
+      if (!b) return;
+      b.addEventListener("focus", function () { setPassAuto(pair[1]); });
+      b.addEventListener("mouseenter", function () { setPassAuto(pair[1]); });
+      b.addEventListener("touchstart", function () { setPassAuto(pair[1]); }, { passive: true });
+    });
     function busy(on) {
       ["er-email-login", "er-email-signup", "er-email-forgot"].forEach(function (id) {
         var b = document.getElementById(id); if (b) b.disabled = on;
@@ -285,6 +310,7 @@
       });
     }
     (document.getElementById("er-email-login")||{addEventListener:function(){}}).addEventListener("click", function () {
+      setPassAuto("current-password");
       var v = vals();
       if (!v.email || !v.pass) { showErr(t.need); return; }
       busy(true);
@@ -294,16 +320,36 @@
         .catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
     });
     (document.getElementById("er-email-signup")||{addEventListener:function(){}}).addEventListener("click", function () {
+      setPassAuto("new-password");
       var v = vals();
       if (!v.email || !v.pass) { showErr(t.need); return; }
-      if (v.pass.length < 6) { showErr(t.short); return; }
+      if (v.pass.length < 8) { showErr(t.short); return; }
       busy(true);
       loadSdk().then(function (fb) {
         return fb.auth().createUserWithEmailAndPassword(v.email, v.pass);
       }).then(function (res) {
         var user = res.user;
         var p = v.name ? user.updateProfile({ displayName: v.name }).catch(function () {}) : Promise.resolve();
-        return p.then(function () { busy(false); done(user, v.name); });
+        /* Email verification (27 Dec 2026): naya account bante hi
+           verification email bhejo. Login roka nahi jata — purane
+           account aur abhi ka flow waise hi chalega; email na jaye
+           (rate limit aadi) to bhi signup/login nahi rukega. */
+        var sent = (user && user.sendEmailVerification)
+          ? user.sendEmailVerification().then(function () { return true; })
+              .catch(function () { return false; })
+          : Promise.resolve(false);
+        return Promise.all([p, sent]).then(function (r) {
+          busy(false); done(user, v.name);
+          if (r[1]) {
+            var note = document.createElement("div");
+            note.id = "er-verify-notice";
+            note.setAttribute("role", "status");
+            note.textContent = t.verify;
+            note.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9990;background:#0c1a36;color:#fff;padding:10px 18px;border-radius:999px;font:600 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;text-align:center";
+            document.body.appendChild(note);
+            setTimeout(function () { note.remove(); }, 7000);
+          }
+        });
       }).catch(function (e) { busy(false); showErr(erEmailError(e && e.code, t)); });
     });
     (document.getElementById("er-email-forgot")||{addEventListener:function(){}}).addEventListener("click", function () {
