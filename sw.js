@@ -1,18 +1,18 @@
-/* ExamRankers offline worker v986 (27 Dec 2026).
+/* ExamRankers offline worker v987 (27 Dec 2026).
    HTML network-first chhote timeout ke saath — naya version usi
    khulne par, dheema/band net ho to cache wali copy.
-   Version wale asset (?v=986) cache-first exact — purana cache
+   Version wale asset (?v=987) cache-first exact — purana cache
    istemal hi nahi hota. Bina version wale asset cache se turant,
    peeche taaza copy. Admin page aur sw.js kabhi cache se nahi.
    Cross-origin kabhi cache nahi. */
-var CACHE = "examrankers-v986";
+var CACHE = "examrankers-v987";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 var SHELL = ["index.html", "manifest.webmanifest",
              "assets/logo-mark.webp",
-             "assets/app.css?v=986", "assets/home.css?v=986",
-             "assets/app.js?v=986",
-             "assets/streak-weak.js?v=986",
+             "assets/app.css?v=987", "assets/home.css?v=987",
+             "assets/app.js?v=987",
+             "assets/streak-weak.js?v=987",
              "assets/page-data/index.js"];
 var SHELL_PATHS = {};
 SHELL.forEach(function (u) {
