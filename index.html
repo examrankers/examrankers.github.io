@@ -1,6 +1,150 @@
 <!doctype html>
 <html lang="hi">
-  <head><style>/*er-night7 pehli paint sthir: CSS aane se pehle body margin/rang/font wahi jo baad mein hai, shell khiske nahi*/html,body{margin:0;padding:0}body{background:#f4f6fc;font-family:"Mukta","Hind",system-ui,-apple-system,"Segoe UI",sans-serif}.shell{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start;min-height:100svh}@media(max-width:1023px){.shell{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.tb-home .er-hero{padding:10px 12px!important;margin:2px 0 6px!important}.tb-home .er-hero-main{padding:9px 12px!important;gap:2px!important}.tb-home .er-hero h1{font-size:21px!important;line-height:1.25!important;margin:6px 0!important;min-height:26px}.tb-home .er-hero-main>p{font-size:13px!important;line-height:1.45!important;margin:4px 0 10px!important}.tb-home .er-free-pill{font-size:11.5px!important;padding:3px 9px!important;line-height:1.3!important;margin:0!important}.tb-home .er-hero-ctas{min-height:48px;margin:0!important;gap:8px!important}.tb-home .er-cat-grid{gap:7px!important}.tb-home .er-cat-card{padding:9px!important;min-height:154px!important;gap:3px!important;box-sizing:border-box!important}.tb-home .er-cat-top{min-height:22px!important;margin:0 0 1px!important}.tb-home .er-cat-card h3{font-size:14px!important;line-height:1.25!important;margin:1px 0!important;min-height:34px!important}.tb-home .er-cat-exams{font-size:11.5px!important;line-height:1.28!important;display:block!important;height:28px!important;min-height:28px!important;max-height:28px!important;overflow:hidden!important;margin:0!important}.tb-home .er-cat-counts{font-size:10.5px!important;line-height:1.4!important;margin:4px 0 0!important;padding:4px 0 0!important;min-height:34px!important}}@media(max-width:380px){.tb-home .er-hero h1{font-size:19px!important}}</style><script>/* er-20261226 guard: test screen par fixer bilkul band (sirf timer),
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin">
+    <meta name="color-scheme" content="light" />
+    <!-- er-head-order: charset/CSP/viewport sabse upar hi rakho; naya fixer/style inke neeche lagao, upar nahi -->
+<style>/*er-night7 pehli paint sthir: CSS aane se pehle body margin/rang/font wahi jo baad mein hai, shell khiske nahi*/html,body{margin:0;padding:0}body{background:#f4f6fc;font-family:"Mukta","Hind",system-ui,-apple-system,"Segoe UI",sans-serif}.shell{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start;min-height:100svh}@media(max-width:1023px){.shell{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.tb-home .er-hero{padding:10px 12px!important;margin:2px 0 6px!important}.tb-home .er-hero-main{padding:9px 12px!important;gap:2px!important}.tb-home .er-hero h1{font-size:21px!important;line-height:1.25!important;margin:6px 0!important;min-height:26px}.tb-home .er-hero-main>p{font-size:13px!important;line-height:1.45!important;margin:4px 0 10px!important}.tb-home .er-free-pill{font-size:11.5px!important;padding:3px 9px!important;line-height:1.3!important;margin:0!important}.tb-home .er-hero-ctas{min-height:48px;margin:0!important;gap:8px!important}.tb-home .er-cat-grid{gap:7px!important}.tb-home .er-cat-card{padding:9px!important;min-height:154px!important;gap:3px!important;box-sizing:border-box!important}.tb-home .er-cat-top{min-height:22px!important;margin:0 0 1px!important}.tb-home .er-cat-card h3{font-size:14px!important;line-height:1.25!important;margin:1px 0!important;min-height:34px!important}.tb-home .er-cat-exams{font-size:11.5px!important;line-height:1.28!important;display:block!important;height:28px!important;min-height:28px!important;max-height:28px!important;overflow:hidden!important;margin:0!important}.tb-home .er-cat-counts{font-size:10.5px!important;line-height:1.4!important;margin:4px 0 0!important;padding:4px 0 0!important;min-height:34px!important}}@media(max-width:380px){.tb-home .er-hero h1{font-size:19px!important}}</style><script>/* er-stable27 mover+geometry lock: guard/governor ke MutationObserver
+   hijack se PEHLE lagta hai, isliye asli observer milta hai.
+   Render/click-fixer ke turant baad, paint se pehle: bhasha/filter +
+   timer apni tay jagah, stem ghara, figure mode, lambe vikalp, aur
+   key tatvon ki inline geometry CSS var wali tay value par wapas.
+   Rang/likhai/layout nahi badalta — sirf naap ek jagah se aata hai. */
+(function(){if(window.__erStable27)return;window.__erStable27=1;
+var RealMO=window.MutationObserver;
+var RealSet=CSSStyleDeclaration.prototype.setProperty;
+var busy=false;
+function set(el,prop,val){
+  if(!el)return;
+  try{
+    if(el.style.getPropertyValue(prop)!==val||el.style.getPropertyPriority(prop)!=='important')
+      RealSet.call(el.style,prop,val,'important');
+  }catch(e){}
+}
+function setAll(els,props){
+  els.forEach(function(el){for(var k in props)set(el,k,props[k]);});
+}
+function fix(){
+  if(busy)return;
+  busy=true;
+  try{
+    var pg=document.querySelector('.player-page');
+    if(!pg)return;
+    var sol=!!pg.querySelector('.sol-body')||pg.classList.contains('er-sol-page');
+    var head=pg.querySelector('.q-head-row');
+    var tools=head?head.querySelector('.q-tools'):null;
+    var sr=pg.querySelector('.tb-sections-right');
+    var tb=pg.querySelector('.tb-sections');
+    if(sr&&head&&tb){
+      if(sol){if(sr.parentElement!==tb)tb.appendChild(sr);}
+      else if(sr.parentElement!==head)head.insertBefore(sr,tools||null);
+    }
+    var timer=pg.querySelector('#timer-box');
+    var tr=pg.querySelector('.tb-top-right');
+    if(timer&&tr&&!sol&&timer.parentElement!==tr)tr.insertBefore(timer,tr.firstChild);
+    if(sol)return;
+    var wide=window.innerWidth>900;
+    var area=pg.querySelector('.q-area');
+    if(area&&!area.querySelector('.er-stem')){
+      var first=area.querySelector('.lang-note, .q-text, .q-fig');
+      if(first){
+        var stem=document.createElement('div');
+        stem.className='er-stem';
+        area.insertBefore(stem,first);
+        var node=first;
+        while(node&&node.classList&&(node.classList.contains('lang-note')||
+              node.classList.contains('q-text')||node.classList.contains('q-fig'))){
+          var next=node.nextSibling;
+          stem.appendChild(node);
+          node=next;
+        }
+      }
+    }
+    var fig=!!pg.querySelector('img.q-fig,.opt-img');
+    if(pg.classList.contains('er-figmode')!==fig)pg.classList.toggle('er-figmode',fig);
+    pg.querySelectorAll('img.q-fig,.opt-img').forEach(function(im){
+      if(im.loading!=='eager')im.loading='eager';
+      im.decoding='async';
+    });
+    pg.querySelectorAll('.opt-row').forEach(function(o){
+      var t=o.querySelector('.opt-text');
+      var long=!!(t&&(t.textContent||'').trim().length>42);
+      if(o.classList.contains('er-opt-long')!==long)o.classList.toggle('er-opt-long',long);
+    });
+    /* ---- geometry lock: sab naap CSS var se ---- */
+    var q=function(s){return pg.querySelector(s)};
+    var qa=function(s){return pg.querySelectorAll(s)};
+    setAll([pg],{display:'flex','flex-direction':'column',height:'100svh','max-height':'100svh',
+      overflow:'hidden',padding:wide?'0px':'4px 0px 72px',margin:'0px',width:'100%','max-width':'100%','box-sizing':'border-box'});
+    setAll([q('.tb-topbar')],{height:'44px','min-height':'44px','max-height':'44px',
+      margin:wide?'8px 14px 0px':'6px 10px 0px',padding:'0px 8px','flex-wrap':'nowrap',overflow:'hidden'});
+    setAll([q('.q-prog')],{height:'3px','min-height':'3px','max-height':'3px',
+      margin:wide?'8px 22px 0px':'7px 16px 0px'});
+    setAll([tb],{height:wide?'42px':'38px','min-height':wide?'42px':'38px','max-height':wide?'42px':'38px',
+      margin:wide?'8px 14px 0px':'8px 10px 0px',padding:wide?'5px 8px':'4px','flex-wrap':'nowrap',overflow:'hidden'});
+    setAll(qa('.section-pill'),{height:'30px','min-height':'30px','max-height':'30px','line-height':'30px',
+      flex:wide?'0 0 auto':'1 1 0px','min-width':wide?'92px':'0px','white-space':'nowrap',overflow:'hidden'});
+    setAll([q('.player-main')],{padding:wide?'0px 382px 0px 14px':'0px',margin:'0px',gap:'0px',overflow:'hidden',flex:'1 1 auto','min-height':'0px','min-width':'0px',display:'flex',position:'relative'});
+    setAll([area],{gap:'var(--er-gap)',padding:wide?'8px 2px 74px':'8px 10px 8px',margin:'0px',
+      height:'100%','min-height':'0px',overflow:'hidden',display:'flex','flex-direction':'column'});
+    setAll([head],{height:'var(--er-head-h)','min-height':'var(--er-head-h)','max-height':'var(--er-head-h)',
+      padding:'6px 10px',gap:'5px',margin:'0px','flex-wrap':'wrap','align-content':'flex-start',overflow:'visible'});
+    var toolsOpen=tools&&tools.classList.contains('tools-open')&&!wide;
+    if(tools&&!toolsOpen)setAll([tools],{height:'var(--er-tools-h)','min-height':'var(--er-tools-h)',
+      'max-height':'var(--er-tools-h)','flex-wrap':'nowrap',overflow:'hidden',gap:'4px',margin:'0px',padding:'0px',
+      position:'static',display:'flex'});
+    if(tools)setAll(tools.querySelectorAll('button'),{height:toolsOpen?'42px':'34px',
+      'min-height':toolsOpen?'42px':'34px','max-height':toolsOpen?'42px':'34px',flex:'1 1 0px','min-width':'0px',
+      margin:'0px','white-space':'nowrap',overflow:'hidden'});
+    if(wide)setAll([q('#btn-mark-next'),q('#btn-clear'),q('#btn-tools-toggle')],{display:'none'});
+    setAll([q('.er-stem')],{height:'var(--er-stem-h)','min-height':'var(--er-stem-h)','max-height':'var(--er-stem-h)',
+      padding:wide?'0px':'14px 16px',margin:'0px',flex:'0 0 auto','overflow-y':'auto','overflow-x':'hidden'});
+    setAll([q('.q-text')],wide?
+      {height:fig?'auto':'100%','min-height':'0px','max-height':fig?'64px':'100%',padding:'14px 18px',
+       margin:'0px','overflow-y':'auto','line-height':'27px'}:
+      {height:'auto','min-height':'0px','max-height':'none',padding:'0px',margin:'0px','line-height':'25.5px'});
+    setAll(qa('img.q-fig'),{height:'var(--er-qfig-h)','min-height':'var(--er-qfig-h)','max-height':'var(--er-qfig-h)',
+      width:'auto','max-width':'100%','object-fit':'contain',display:'block'});
+    setAll([q('.opt-rows')],{'max-height':'none',margin:'0px',padding:'0px',gap:wide?'10px':'8px',
+      display:(wide||fig)?'grid':'flex','grid-template-columns':(wide||fig)?'1fr 1fr':'none',
+      'flex-direction':'column',overflow:'visible',flex:'0 0 auto'});
+    setAll(qa('.opt-wrap,.opt-row'),{height:'var(--er-opt-h)','min-height':'var(--er-opt-h)','max-height':'var(--er-opt-h)',margin:'0px'});
+    setAll(qa('.opt-row'),{padding:'7px 42px 7px 12px',overflow:'hidden','border-width':'1.5px'});
+    setAll(qa('.opt-img'),{height:'var(--er-optimg-h)','min-height':'var(--er-optimg-h)','max-height':'var(--er-optimg-h)',
+      width:'auto','max-width':'100%','object-fit':'contain'});
+    setAll([q('.conf-row')],{height:'var(--er-conf-h)','min-height':'var(--er-conf-h)','max-height':'var(--er-conf-h)',
+      'flex-wrap':'nowrap',margin:'auto 2px 0px',padding:'0px',gap:'8px',overflow:'hidden',display:'flex'});
+    setAll(qa('.conf-pill'),{height:'32px','min-height':'32px','max-height':'32px','white-space':'nowrap',overflow:'hidden'});
+    setAll([q('.elim-hint')],{display:'none'});
+    setAll([sr],{height:'34px','min-height':'34px','max-height':'34px',margin:'0px 0px 0px auto',padding:'0px',display:'flex',gap:'4px'});
+    setAll(qa('.tb-sections-right select'),{height:'34px','min-height':'34px','max-height':'34px',
+      width:wide?'98px':'88px','max-width':wide?'98px':'88px',flex:wide?'0 0 98px':'0 0 88px','min-width':'0px'});
+    if(window.innerWidth<=640)setAll([q('#player-filter')],{display:'none'});
+    setAll([timer],{width:'106px','min-width':'106px','max-width':'106px',height:'40px','min-height':'40px',
+      'max-height':'40px','white-space':'nowrap',flex:'0 0 106px'});
+    setAll([q('.player-footer')],{height:'56px','min-height':'56px','max-height':'56px','flex-wrap':'nowrap',
+      overflow:'hidden',margin:'0px',padding:'6px 8px',gap:'6px',position:'fixed',
+      left:wide?'14px':'10px',right:wide?'14px':'10px',bottom:wide?'6px':'10px',top:'auto','z-index':'60',display:'flex'});
+    setAll(qa('.player-footer .foot-btn'),{height:'42px','min-height':'42px','max-height':'42px',margin:'0px','white-space':'nowrap',overflow:'hidden'});
+    if(wide)setAll([q('.palette-rail')],{position:'absolute',top:'8px',right:'14px',bottom:'74px',
+      width:'340px','min-width':'340px','max-width':'340px',margin:'0px'});
+    setAll([q('.er1445-more')],{position:'absolute',
+      top:'calc(8px + var(--er-head-h) + var(--er-gap) + var(--er-stem-h) - 44px)',
+      left:'10px',right:'10px',height:'44px','min-height':'44px','max-height':'44px',margin:'0px','z-index':'5'});
+  }catch(e){}finally{busy=false;}
+}
+try{
+  new RealMO(function(){fix();}).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+}catch(e){}
+document.addEventListener('DOMContentLoaded',fix);
+window.addEventListener('resize',fix);
+fix();
+})();
+</script><script>/* er-20261226 guard: test screen par fixer bilkul band (sirf timer),
    kill switch ?fixer=off / localStorage erFixerKill=1, SW update queue
    (test ke beech reload kabhi nahi) */
 (function(){if(window.__erGuard1226)return;window.__erGuard1226=1;
@@ -29,10 +173,10 @@ if(oMO){window.MutationObserver=function(cb){
 oSI(function(){try{if(!testActive()||window.innerWidth<1024)return;
  ['.player-page .q-tools','.player-page .q-head-row','.player-page .player-footer'].forEach(function(sel){
   document.querySelectorAll(sel).forEach(function(e){
-   var want={'height':'auto','max-height':'none','overflow':'visible','overflow-x':'visible','overflow-y':'visible','flex-wrap':'wrap'};
+   var want=sel.indexOf('q-head-row')>-1?{'height':'var(--er-head-h)','min-height':'var(--er-head-h)','max-height':'var(--er-head-h)','overflow':'visible','flex-wrap':'wrap'}:sel.indexOf('q-tools')>-1?{'height':'var(--er-tools-h)','min-height':'var(--er-tools-h)','max-height':'var(--er-tools-h)','overflow':'hidden','flex-wrap':'nowrap'}:{'height':'56px','min-height':'56px','max-height':'56px','overflow':'hidden','flex-wrap':'nowrap'};/*er-stable27*/
    for(var k in want){if(e.style.getPropertyValue(k)!==want[k])e.style.setProperty(k,want[k],'important');}});});
  document.querySelectorAll('.player-page .opt-row').forEach(function(e){
-   ['height','max-height','min-height'].forEach(function(k){if(e.style.getPropertyValue(k)!=='56px')e.style.setProperty(k,'56px','important');});});
+   ['height','max-height','min-height'].forEach(function(k){if(e.style.getPropertyValue(k)!=='var(--er-opt-h)')e.style.setProperty(k,'var(--er-opt-h)','important');});/*er-stable27*/});
  document.querySelectorAll('.player-page .elim-hint').forEach(function(e){
    var w={'display':'none'};
    for(var k in w){if(e.style.getPropertyValue(k)!==w[k])e.style.setProperty(k,w[k],'important');}});
@@ -63,7 +207,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
      if(reg)reg.update().catch(function(){});
    }).catch(function(){});});
 }
-})();</script><script>window.__er1720Hash=location.hash||'';</script><script>window.__er1705Hash=location.hash||'';</script><script>window.__er1645Hash=location.hash||'';</script><script>window.__er1610Hash=location.hash||'';</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
+})();</script><script>(function(){var h=location.hash||'';try{var inside=sessionStorage.getItem('er-inside');var ref=false;try{ref=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}/*fix-pyq 27Dec: fresh bahari deep link par saved hash khaali, warna guard ke home bhejne ke baad kendra/about/offline/login phir khul jaata tha; andar click/refresh par pehle jaisa*/if(!inside&&!ref&&h&&h!=='#home')h='';}catch(e){}window.__er1720Hash=h;window.__er1705Hash=h;window.__er1645Hash=h;window.__er1610Hash=h;})();</script><script>/* er-f0950-geo: test screen ki jagah pakki - purane fixer alag-alag naap likhkar sawal/vikalp hila rahe the (naap 23 Dec: stem 201-217, vikalp 345-425). Har frame paint se pehle ek hi naap pakka; Tools khula ho to head khula rehta hai. */
 (function(){if(window.__erF0950Geo)return;window.__erF0950Geo=1;
 var oSP=CSSStyleDeclaration.prototype.setProperty;window.__erGeo={map:new WeakMap()};
 function geoTables(){var _vh=window.innerHeight,_vw=window.innerWidth,/*er-f2055*/_figQ=!!document.querySelector('.player-page .q-fig'),_figO=!!document.querySelector('.player-page .opt-img'),_n5=document.querySelectorAll('.player-page .opt-row').length>=5,_tb=52,_sec=48,_strip=_vh<=720?20:26,_opt=_figO?104:(_n5?52:(_vw>1023?56:52))/*er-f2055 chhoti screen: vikalp 56, sawal 84 se ~100px*/,/*er-f1330 paanch vikalp*/_head=106,_tools=44,_qEl=document.querySelector('.player-page .q-text'),_baseCap=_figQ?78:(_n5?96:132),_longQ=!!(_qEl&&_qEl.scrollHeight>_baseCap+8),_optsH=_figO?(2*_opt+8):((_n5?5:4)*_opt+(_n5?20:18)),_budget=_vh-688-(_n5?66:0),_stemCap=_figQ?340:Math.max(96,Math.min(196,_budget)),_qCap=_stemCap;/*er-f2030 lamba sawal: strip ki 50px jagah budget mein, badi screen par sawal zyada dikhe*/var MAP=[
@@ -72,17 +216,17 @@ function geoTables(){var _vh=window.innerHeight,_vw=window.innerWidth,/*er-f2055
 ['.player-page .tb-topbar',{'height':'44px','min-height':'44px','max-height':'44px','margin':_vw>1023?'8px 14px 0':'6px 10px 0','margin-top':_vw>1023?'8px':'6px','margin-bottom':'0','margin-left':'10px','margin-right':'10px','padding':'0 8px','padding-top':'0','padding-bottom':'0','padding-left':'8px','padding-right':'8px','flex':'0 0 auto','display':'flex','flex-wrap':'nowrap','align-items':'center','gap':'8px','overflow':'hidden','box-sizing':'border-box','width':'auto','max-width':'none','position':'relative','transform':'none'}],
 ['.player-page .q-prog',{'height':'3px','min-height':'3px','max-height':'3px','margin':'7px 16px 0','margin-top':'7px','margin-bottom':'0','margin-left':'16px','margin-right':'16px','padding':'0','flex':'0 0 auto','width':'auto','max-width':'none','transform':'none','overflow':'hidden'}],
 ['.player-page .tb-sections',{'height':_vw>1023?'40px':'38px','min-height':_vw>1023?'40px':'38px','max-height':_vw>1023?'40px':'38px','margin':'8px 10px 0','margin-top':'8px','margin-bottom':'0','margin-left':'10px','margin-right':'10px','padding':'4px','padding-top':'4px','padding-bottom':'4px','padding-left':'4px','padding-right':'4px','flex':'0 0 auto','display':'flex','flex-wrap':'nowrap','align-items':'center','gap':'4px','overflow-x':'auto','overflow-y':'hidden','box-sizing':'border-box','width':'auto','max-width':'none','position':'relative','transform':'none'}],
-['.player-page .section-pill',{'height':'30px','min-height':'30px','max-height':'30px','flex':_vw>1023?'0 0 auto':'1 1 auto','min-width':_vw>1023?'92px':'54px','padding':'0 12px','padding-top':'0','padding-bottom':'0','padding-left':'12px','padding-right':'12px','margin':'0','font-size':'13.5px','line-height':_vw>1023?'34px':'40px','display':'block','text-align':'center','white-space':'nowrap','overflow':'hidden','box-sizing':'border-box','transform':'none'}],
-['.player-page .er-stem',{'margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'14px 16px','padding-top':'14px','padding-bottom':'14px','padding-left':'16px','padding-right':'16px','height':'auto','min-height':'52px','max-height':_vw>1023?(_figQ?'19svh':'26svh'):'19svh'/*er-speed25 stem sthir*/,'overflow-y':'auto','overflow-x':'hidden','position':'relative','box-sizing':'border-box','width':'auto','max-width':'100%','transform':'none','flex':'0 0 auto'}],
+['.player-page .section-pill',{'height':'30px','min-height':'30px','max-height':'30px','flex':_vw>1023?'0 0 auto':'1 1 auto','min-width':_vw>1023?'92px':'54px','padding':'0 12px','padding-top':'0','padding-bottom':'0','padding-left':'12px','padding-right':'12px','margin':'0','font-size':'13.5px','line-height':'30px','display':'block','text-align':'center','white-space':'nowrap','overflow':'hidden','box-sizing':'border-box','transform':'none'}],
+['.player-page .er-stem',{'margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'14px 16px','padding-top':'14px','padding-bottom':'14px','padding-left':'16px','padding-right':'16px','height':'var(--er-stem-h)','min-height':'var(--er-stem-h)','max-height':'var(--er-stem-h)'/*er-speed25 stem sthir*/,'overflow-y':'auto','overflow-x':'hidden','position':'relative','box-sizing':'border-box','width':'auto','max-width':'100%','transform':'none','flex':'0 0 auto'}],
 ['.player-page .er0625-strip',{'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','padding':'0','flex':'0 0 0','margin-top':'0','margin-bottom':'0'}],
 ['.player-page .er-f0525-strip',{'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','flex':'0 0 0'}],
-['.player-page .q-text',{'height':'auto','min-height':'52px','max-height':_vw>1023?(_figQ?'19svh':'26svh'):'19svh','overflow':'visible','overflow-y':'auto','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':_vw>1023?'12px 16px':'11px 13px','padding-top':_vw>1023?'18px':'0','padding-bottom':_vw>1023?'18px':'0','padding-left':_vw>1023?'22px':'0','padding-right':_vw>1023?'22px':'0','font-size':_vw>1023?'18px':'16.5px','line-height':'1.55','transform':'none','width':'auto','max-width':'100%'}],
+['.player-page .q-text',{'height':'auto','min-height':'0','max-height':'none','overflow':'visible','overflow-y':'auto','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':_vw>1023?'12px 16px':'11px 13px','padding-top':_vw>1023?'18px':'0','padding-bottom':_vw>1023?'18px':'0','padding-left':_vw>1023?'22px':'0','padding-right':_vw>1023?'22px':'0','font-size':_vw>1023?'18px':'16.5px','line-height':'1.55','transform':'none','width':'auto','max-width':'100%'}],
 ['.player-page .q-head-meta>*',{'font-size':'12px','padding':'2px 6px'}],
-['.player-page .q-fig',{'max-height':_vw>1023?'19svh':'17svh','height':'auto','width':'auto','margin':'6px auto 2px','margin-top':'6px','margin-bottom':'2px','display':'block','overflow':'hidden','box-sizing':'border-box','transform':'none'}],
-['.player-page .opt-img',{'max-height':'76px','height':'auto','width':'auto'}],
-['.player-page .opt-rows',{'margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','gap':_vw>1023?'10px':'8px','flex':'0 0 auto','display':(_figO||_vw>1023)?'grid':'flex','grid-template-columns':(_figO||_vw>1023)?'1fr 1fr':'none','flex-direction':'column','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','transform':'none','width':'auto','max-width':'100%','overflow':'visible'}],
-['.player-page .opt-wrap',{'flex':'0 0 auto','display':'flex','min-height':_opt+'px','height':'auto','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','position':'relative','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'}],
-['.player-page .opt-row',{'min-height':_opt+'px','height':'auto','width':'100%','max-width':'100%','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'8px 42px 8px 12px','padding-top':'10px','padding-bottom':'10px','padding-left':'12px','padding-right':'46px','font-size':'16px','line-height':'1.35','flex':'1 1 auto','align-items':'center','gap':'12px','box-sizing':'border-box','overflow':'visible','border-width':'1.5px','transform':'none','position':'relative','display':'flex','text-align':'left'}],
+['.player-page .q-fig',{'max-height':'var(--er-qfig-h)','height':'var(--er-qfig-h)','min-height':'var(--er-qfig-h)','width':'auto','margin':'6px auto 2px','margin-top':'6px','margin-bottom':'2px','display':'block','overflow':'hidden','box-sizing':'border-box','transform':'none'}],
+['.player-page .opt-img',{'max-height':'var(--er-optimg-h)','height':'var(--er-optimg-h)','min-height':'var(--er-optimg-h)','width':'auto'}],
+['.player-page .opt-rows',{'max-height':'none','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','gap':_vw>1023?'10px':'8px','flex':'0 0 auto','display':(_figO||_vw>1023)?'grid':'flex','grid-template-columns':(_figO||_vw>1023)?'1fr 1fr':'none','flex-direction':'column','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','transform':'none','width':'auto','max-width':'100%','overflow':'visible'}],
+['.player-page .opt-wrap',{'flex':'0 0 auto','display':'flex','min-height':'var(--er-opt-h)','height':'var(--er-opt-h)','max-height':'var(--er-opt-h)','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','position':'relative','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'}],
+['.player-page .opt-row',{'min-height':'var(--er-opt-h)','height':'var(--er-opt-h)','max-height':'var(--er-opt-h)','width':'100%','max-width':'100%','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','padding':'7px 42px 7px 12px','padding-top':'7px','padding-bottom':'7px','padding-left':'12px','padding-right':'46px','font-size':'16px','line-height':'1.35','flex':'1 1 auto','align-items':'center','gap':'12px','box-sizing':'border-box','overflow':'visible','border-width':'1.5px','transform':'none','position':'relative','display':'flex','text-align':'left'}],
 ['.player-page .opt-letter',{'flex':'0 0 auto','width':'36px','height':'36px','min-width':'36px','margin':'0','padding':'0','transform':'none','box-sizing':'border-box'}],
 ['.player-page .elim-btn',{'position':'absolute','right':'6px','top':'50%','width':'40px','height':'40px','min-width':'40px','min-height':'40px','margin':'-20px 0 0','margin-top':'-20px','padding':'0','flex':'0 0 auto','box-sizing':'border-box'}],
 ['.player-page .er1445-more',{'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','padding':'0','flex':'0 0 0'}],
@@ -95,12 +239,12 @@ function geoTables(){var _vh=window.innerHeight,_vw=window.innerWidth,/*er-f2055
 ['.player-page .player-footer .foot-btn',{'flex':_vw>1023?'0 0 auto':'1 1 0','min-width':'0','height':'42px','min-height':'42px','max-height':'42px','margin':'0','padding':'0 6px','padding-left':'6px','padding-right':'6px','font-size':_vw<=380?'13.5px':'14.5px','white-space':'nowrap','overflow':'hidden','box-sizing':'border-box','transform':'none'}],
 ['.player-page .player-footer .pal-toggle',{'flex':'0 0 52px','width':'52px','min-width':'52px','height':'42px','min-height':'42px','max-height':'42px','margin':'0'}],
 ['.player-page .palette-rail',{'left':_vw>1023?'auto':'10px','right':_vw>1023?'14px':'10px','top':_vw>1023?'8px':'auto','position':_vw>1023?'absolute':'fixed','width':_vw>1023?'340px':'auto','max-width':_vw>1023?'340px':'none','bottom':_vw>1023?'74px':'calc(10px + env(safe-area-inset-bottom))','margin':'0','padding':'10px','max-height':_vw>1023?'none':'82svh','overflow-y':'auto','overflow-x':'hidden','box-sizing':'border-box'}],
-['.player-page .conf-row',{'flex':'0 0 auto','margin':'auto 2px 0','padding':'0','padding-top':'0','min-height':'32px','height':'auto','display':'flex','flex-wrap':'wrap','gap':'8px','align-items':'center','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'}],
-['.player-page .elim-hint',{'flex':'0 0 auto','margin':'0','padding':'0 4px','height':'auto','min-height':'0','width':'auto','max-width':'100%','transform':'none'}]
+['.player-page .conf-row',{'flex':'0 0 auto','margin':'auto 2px 0','padding':'0','padding-top':'0','min-height':'var(--er-conf-h)','height':'var(--er-conf-h)','max-height':'var(--er-conf-h)','display':'flex','flex-wrap':'nowrap','gap':'8px','align-items':'center','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'}],
+['.player-page .elim-hint',{'display':'none','flex':'0 0 auto','margin':'0','padding':'0 4px','height':'auto','min-height':'0','width':'auto','max-width':'100%','transform':'none'}]
 ];
 var HEAD=[
-['.player-page .q-head-row',{'height':'auto','min-height':'0','max-height':'none','margin':'0','padding':'6px 10px','padding-top':'6px','padding-bottom':'6px','padding-left':'10px','padding-right':'10px','gap':'6px','overflow':_vw>1023?'visible':'hidden','flex':'0 0 auto','box-sizing':'border-box','display':'flex','flex-wrap':'wrap','align-items':'center','width':'auto','max-width':'100%','position':'relative','transform':'none'}],
-['.player-page .q-tools',{'height':_vw>1023?'auto':'36px','min-height':'36px','max-height':_vw>1023?'none':'36px','margin':'0','padding':'0','flex':'1 1 100%','width':'100%','min-width':'0','max-width':'100%','order':'5','display':'flex','flex-wrap':_vw>1023?'wrap':'nowrap','gap':'6px','row-gap':'6px','overflow-x':_vw>1023?'visible':'auto','overflow-y':_vw>1023?'visible':'hidden','box-sizing':'border-box','transform':'none'}],
+['.player-page .q-head-row',{'height':'var(--er-head-h)','min-height':'var(--er-head-h)','max-height':'var(--er-head-h)','margin':'0','padding':'6px 10px','padding-top':'6px','padding-bottom':'6px','padding-left':'10px','padding-right':'10px','gap':'6px','overflow':_vw>1023?'visible':'hidden','flex':'0 0 auto','box-sizing':'border-box','display':'flex','flex-wrap':'wrap','align-items':'center','width':'auto','max-width':'100%','position':'relative','transform':'none'}],
+['.player-page .q-tools',{'height':'var(--er-tools-h)','min-height':'var(--er-tools-h)','max-height':'var(--er-tools-h)','margin':'0','padding':'0','flex':'1 1 100%','width':'100%','min-width':'0','max-width':'100%','order':'5','display':'flex','flex-wrap':_vw>1023?'wrap':'nowrap','gap':'6px','row-gap':'6px','overflow-x':_vw>1023?'visible':'auto','overflow-y':_vw>1023?'visible':'hidden','box-sizing':'border-box','transform':'none'}],
 ['.player-page .q-tools button',{'height':'34px','min-height':'34px','max-height':'34px','flex':'0 1 auto','min-width':'0','width':'auto','white-space':'nowrap','margin':'0','padding':'0 9px','padding-left':'9px','padding-right':'9px','font-size':'12.5px','transform':'none','box-sizing':'border-box'}],
 ['.player-page .q-head-row .q-no',{'order':'2','height':'34px','min-height':'34px','max-height':'34px','margin':'0','padding':'0','flex':'0 0 auto','display':'inline-flex','align-items':'center','gap':'8px','transform':'none'}],
 ['.player-page .q-head-row .q-head-meta',{'order':'3','height':'34px','min-height':'34px','max-height':'34px','margin':'0','padding':'0','flex':'0 1 auto','display':'inline-flex','align-items':'center','gap':'6px','transform':'none'}],
@@ -123,7 +267,7 @@ var HDR=[['.topbar-in',{'display':'flex','flex-wrap':'wrap','align-items':'cente
 var INSTR=[['.instr-page .er1140-fold h2,.instr-page .er-instr-fold h2',{'white-space':'normal','overflow':'visible','text-overflow':'clip','font-size':'15.5px','line-height':'1.3','height':'auto','min-height':'0','max-height':'none','margin':'0'}],['.instr-page .er1140-fold,.instr-page .er-instr-fold',{'height':'auto','min-height':'44px','max-height':'none','overflow':'visible'}],['.instr-page .er0540-declare',{'position':'sticky','bottom':'8px','left':'0','right':'0','width':'100%','max-width':'100%','display':'flex','flex-direction':'column','flex-wrap':'nowrap','align-items':'stretch','gap':'8px','row-gap':'8px','padding':'10px 12px','margin':'0','box-sizing':'border-box','height':'auto','min-height':'0','max-height':'none','overflow':'visible','z-index':'60'}],['.instr-page .er0540-declare .declare-box',{'flex':'0 0 auto','width':'100%','max-width':'100%','min-height':'48px','height':'auto','display':'flex','align-items':'center','gap':'10px','margin':'0','padding':'6px 10px','box-sizing':'border-box'}],['.instr-page .er0540-declare .ready-row',{'flex':'0 0 auto','width':'100%','max-width':'100%','display':'block','margin':'0','padding':'0','box-sizing':'border-box'}],['.instr-page .er0540-declare #ready-begin',{'width':'100%','max-width':'100%','height':'52px','min-height':'52px','margin':'0','box-sizing':'border-box','font-size':'16.5px'}],['.instr-page .lang-note',{'height':'44px','min-height':'44px','max-height':'44px','padding':'4px 56px 4px 0','padding-top':'4px','padding-bottom':'4px','box-sizing':'border-box','overflow':'hidden','line-height':'18px'}],['.instr-page .instr-col',{'padding':'2px 8px 140px','padding-top':'2px','padding-bottom':'140px','box-sizing':'border-box'}],['.instr-page .instr-title',{'font-size':'18px','line-height':'1.22','margin':'0','margin-top':'0','margin-bottom':'0','padding-top':'2px','min-height':'0','height':'auto'}],['.instr-page .instr-sub',{'font-size':'12px','line-height':'1.3','margin':'0','margin-top':'0','margin-bottom':'0','height':'16px','min-height':'16px','max-height':'16px','overflow':'hidden','white-space':'nowrap','text-overflow':'ellipsis'}],['.instr-page .instr-sec-line',{'font-size':'11.5px','line-height':'1.3','margin':'2px 0 4px','margin-top':'2px','margin-bottom':'4px','padding':'0','padding-top':'0','padding-bottom':'0'}],['.instr-page .er1610-chips',{'margin':'0 0 4px','margin-bottom':'4px','gap':'5px'}],['.instr-page .er1610-chip',{'height':'32px','min-height':'32px','max-height':'32px','font-size':'12.5px','padding':'0 6px','padding-left':'6px','padding-right':'6px','box-sizing':'border-box'}],['.instr-page .instr-lang-row',{'height':'44px','min-height':'44px','max-height':'44px','margin':'0 0 4px','margin-bottom':'4px'}],['.instr-page .instr-lang-select',{'height':'44px','min-height':'44px','max-height':'44px'}],['.instr-page .instr-notes',{'padding':'4px 8px','padding-top':'4px','padding-bottom':'4px','margin':'0 0 4px','margin-top':'0','margin-bottom':'4px'}],['.instr-page .lang-note',{'height':'36px','min-height':'36px','max-height':'36px','font-size':'12.5px','line-height':'15px','padding':'2px 52px 2px 0','padding-top':'2px','padding-bottom':'2px'}],['.instr-page .er1300-mode-head',{'margin':'2px 0 3px','margin-top':'2px','margin-bottom':'3px','font-size':'14.5px','line-height':'1.25','height':'18px','min-height':'18px'}],['.instr-page .mode-row',{'gap':'6px','row-gap':'6px','column-gap':'6px','margin':'0 0 6px','margin-bottom':'6px'}],['.instr-page .mode-card',{'padding':'6px 8px','padding-top':'6px','padding-bottom':'6px','min-height':'54px','font-size':'13px','line-height':'1.3','box-sizing':'border-box'}],['.instr-page .mode-card>*',{'font-size':'12px','line-height':'1.25','margin':'0','margin-top':'0','margin-bottom':'0'}],['.instr-page .er1840-foldbtn',{'height':'44px','min-height':'44px','max-height':'44px','padding':'6px 12px','padding-top':'6px','padding-bottom':'6px','margin':'0 0 6px','margin-bottom':'6px','width':'100%','max-width':'100%','box-sizing':'border-box'}],['.instr-page .er1140-fold,.instr-page .er-instr-fold',{'width':'100%','max-width':'100%','min-height':'44px','padding':'8px 12px','padding-top':'8px','padding-bottom':'8px','margin':'0 0 6px','margin-bottom':'6px','box-sizing':'border-box'}],['.instr-page .er-off-panel',{'width':'100%','max-width':'100%','min-height':'44px','padding':'4px 8px','padding-top':'4px','padding-bottom':'4px','margin':'0 0 6px','margin-bottom':'6px','box-sizing':'border-box'}],['.instr-page .er-off-panel h2',{'min-height':'44px','height':'auto','padding':'6px 10px','padding-top':'6px','padding-bottom':'6px','margin':'0','box-sizing':'border-box'}],['.instr-page .er0540-declare',{'padding':'8px 10px','padding-top':'8px','padding-bottom':'8px','gap':'6px','row-gap':'6px','box-shadow':'0 -6px 18px rgba(15,23,42,.14)'}],['.instr-page .er0540-declare .declare-box',{'min-height':'44px','height':'44px','max-height':'44px','padding':'4px 10px','padding-top':'4px','padding-bottom':'4px'}],['.instr-page .er0540-declare #ready-begin',{'height':'50px','min-height':'50px','max-height':'50px'}]]/*er-f2110 Instructions ek screen, Mode card Begin ke neeche dhake nahi, fold poori chaudaai; er-f2055 Begin footer poora chauda sthir, checkbox upar Begin neeche poora; note teesri pankti aadhi kati nahi*/;return[MAP,HEAD,HDR,INSTR]}/*er-f1025*/
 var _gtCache=null,_gtH=0,_elCache={},_geoDirty=true,_lastEnf=0;try{new MutationObserver(function(){_geoDirty=true}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})}catch(x){}window.addEventListener('resize',function(){_geoDirty=true});function apply(list){for(var i=0;i<list.length;i++){var sel=list[i][0],els=_elCache[sel];if(!els){els=document.querySelectorAll(sel);_elCache[sel]=els}for(var j=0;j<els.length;j++){var st=els[j].style,props=list[i][1];window.__erGeo.map.set(st,props);for(var k in props){if(st.getPropertyValue(k)!==props[k])oSP.call(st,k,props[k],'important')}}}}/*er-f1215*/
 function enforceFrame(){
- try{var _now=Date.now();if(document.querySelector('.player-page .opt-row')&&_now-_lastEnf<250){requestAnimationFrame(enforceFrame);return}/*er-f2000 har frame enforce: 600ms throttle se beech mein purane fixer alag naap likhkar screen hila rahe the*/ _lastEnf=_now;if(_geoDirty){_elCache={};_geoDirty=false} if(window.innerWidth<=640){var _oc=(document.querySelectorAll('.player-page .opt-row').length>=5?5:4)+(document.querySelector('.player-page .q-fig')?10:0)+(document.querySelector('.player-page .opt-img')?20:0);var _qq0=document.querySelector('.player-page .q-text');if(_qq0&&_qq0.scrollHeight>((document.querySelector('.player-page .q-fig')?78:(document.querySelectorAll('.player-page .opt-row').length>=5?96:132))+8))_oc+=40;/*er-f2030*/if(!_gtCache||_gtH!==window.innerHeight+':'+_oc){_gtCache=geoTables();_gtH=window.innerHeight+':'+_oc}/*er-f1330*/var _gt=_gtCache;/*er-f1215*/apply(_gt[2])/*er-f1135*/;if(document.querySelector('.instr-page'))apply(_gt[3]);/*er-f2030*/if(document.querySelector('.player-page')){apply(_gt[0]);var _qs=document.querySelector('.player-page .q-text'),_ms=document.querySelector('.player-page .er1445-more'),_or=document.querySelector('.player-page .opt-rows');if(_qs&&!_ms&&_or){_ms=document.createElement('div');_ms.className='er1445-more';_ms.setAttribute('role','button');var _en=false;try{_en=localStorage.getItem('erUiLang')==='en'}catch(x){}_ms.textContent='↓ Rest of the question · Tap here';_ms.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var qq=document.querySelector('.player-page .q-text');if(!qq)return;if(qq.scrollTop+qq.clientHeight>=qq.scrollHeight-8)qq.scrollTo({top:0,behavior:'smooth'});else qq.scrollBy({top:Math.max(70,Math.round(qq.clientHeight*0.85)),behavior:'smooth'})});_or.parentNode.insertBefore(_ms,_or)}/*er-f2030 strip geo khud banaye, fixer ke intezaar mein options na hilein*/if(_qs&&_ms){var _over=_qs.scrollHeight>_qs.clientHeight+8,_atBot=_over&&_qs.scrollTop+_qs.clientHeight>=_qs.scrollHeight-8;var _mp={'position':'static','display':_over?'flex':'none','visibility':_atBot?'hidden':'visible','height':'44px','min-height':'44px','max-height':'44px','flex':'0 0 44px','margin':'6px 0 0','margin-top':'6px','margin-bottom':'0','margin-left':'0','margin-right':'0','width':'100%','box-sizing':'border-box'};window.__erGeo.map.set(_ms.style,_mp);for(var _k in _mp){if(_ms.style.getPropertyValue(_k)!==_mp[_k])oSP.call(_ms.style,_k,_mp[_k],'important')}document.querySelectorAll('.player-page .er0625-strip,.player-page .er-f0525-strip').forEach(function(_os){var _op={'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','padding':'0','flex':'0 0 0'};window.__erGeo.map.set(_os.style,_op);for(var _ok in _op){if(_os.style.getPropertyValue(_ok)!==_op[_ok])oSP.call(_os.style,_ok,_op[_ok],'important')}});/*er-f2030 purani dohari patti har frame band, 28px hilna band*/var _mask=(_over&&!_atBot)?'linear-gradient(to bottom,#000 80%,transparent 100%)':'none';if(_qs.style.getPropertyValue('mask-image')!==_mask){oSP.call(_qs.style,'-webkit-mask-image',_mask,'important');oSP.call(_qs.style,'mask-image',_mask,'important')}}/*er-f2030 fade + aur dekho sanket, ant par gayab, options/footer nahi hilte*/if(!document.querySelector('.q-tools.tools-open'))apply(_gt[1]);else{var hh=document.querySelector('.player-page .q-head-row'),tt=document.querySelector('.player-page .q-tools');if(hh)window.__erGeo.map.delete(hh.style);if(tt)window.__erGeo.map.delete(tt.style)}document.querySelectorAll('.player-page .elim-hint,.player-page .conf-row').forEach(function(e){if(!e.textContent.trim()){window.__erGeo.map.set(e.style,{'display':'none','height':'0','margin':'0'});oSP.call(e.style,'display','none','important')}else window.__erGeo.map.delete(e.style)});var strip=document.querySelector('.player-page .er-f0525-strip');var orows=document.querySelector('.player-page .opt-rows');if(orows){var mt='0px';/*er-f2000 30px khaali jagah band*/window.__erGeo.map.set(orows.style,{'margin-top':mt,'margin':mt+' 0 0','margin-bottom':'0','margin-left':'0','margin-right':'0','gap':'8px','flex':'0 0 auto','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','transform':'none'});if(orows.style.getPropertyValue('margin-top')!==mt)oSP.call(orows.style,'margin-top',mt,'important')}}}}catch(x){}/*er-f1135*/
+ try{var _now=Date.now();if(document.querySelector('.player-page .opt-row')&&_now-_lastEnf<250){requestAnimationFrame(enforceFrame);return}/*er-f2000 har frame enforce: 600ms throttle se beech mein purane fixer alag naap likhkar screen hila rahe the*/ _lastEnf=_now;if(_geoDirty){_elCache={};_geoDirty=false} if(window.innerWidth<=640){var _oc=(document.querySelectorAll('.player-page .opt-row').length>=5?5:4)+(document.querySelector('.player-page .q-fig')?10:0)+(document.querySelector('.player-page .opt-img')?20:0);var _qq0=document.querySelector('.player-page .q-text');if(_qq0&&_qq0.scrollHeight>((document.querySelector('.player-page .q-fig')?78:(document.querySelectorAll('.player-page .opt-row').length>=5?96:132))+8))_oc+=40;/*er-f2030*/if(!_gtCache||_gtH!==window.innerHeight+':'+_oc){_gtCache=geoTables();_gtH=window.innerHeight+':'+_oc}/*er-f1330*/var _gt=_gtCache;/*er-f1215*/apply(_gt[2])/*er-f1135*/;if(document.querySelector('.instr-page'))apply(_gt[3]);/*er-f2030*/if(document.querySelector('.player-page')){apply(_gt[0]);var _qs=document.querySelector('.player-page .q-text'),_ms=document.querySelector('.player-page .er1445-more'),_or=document.querySelector('.player-page .opt-rows');if(_qs&&!_ms&&_or){_ms=document.createElement('div');_ms.className='er1445-more';_ms.setAttribute('role','button');var _en=false;try{_en=localStorage.getItem('erUiLang')==='en'}catch(x){}_ms.textContent='↓ Rest of the question · Tap here';_ms.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var qq=document.querySelector('.player-page .q-text');if(!qq)return;if(qq.scrollTop+qq.clientHeight>=qq.scrollHeight-8)qq.scrollTo({top:0,behavior:'smooth'});else qq.scrollBy({top:Math.max(70,Math.round(qq.clientHeight*0.85)),behavior:'smooth'})});_or.parentNode.insertBefore(_ms,_or)}/*er-f2030 strip geo khud banaye, fixer ke intezaar mein options na hilein*/if(_qs&&_ms){var _over=_qs.scrollHeight>_qs.clientHeight+8,_atBot=_over&&_qs.scrollTop+_qs.clientHeight>=_qs.scrollHeight-8;var _mp={'position':'absolute','top':'calc(8px + var(--er-head-h) + var(--er-gap) + var(--er-stem-h) - 44px)','left':'10px','right':'10px','z-index':'5','display':_over?'flex':'none','visibility':_atBot?'hidden':'visible','height':'44px','min-height':'44px','max-height':'44px','flex':'0 0 44px','margin':'0','margin-top':'0','margin-bottom':'0','margin-left':'0','margin-right':'0','width':'auto','box-sizing':'border-box'};/*er-stable27 strip overlay*/window.__erGeo.map.set(_ms.style,_mp);for(var _k in _mp){if(_ms.style.getPropertyValue(_k)!==_mp[_k])oSP.call(_ms.style,_k,_mp[_k],'important')}document.querySelectorAll('.player-page .er0625-strip,.player-page .er-f0525-strip').forEach(function(_os){var _op={'display':'none','height':'0','min-height':'0','max-height':'0','margin':'0','padding':'0','flex':'0 0 0'};window.__erGeo.map.set(_os.style,_op);for(var _ok in _op){if(_os.style.getPropertyValue(_ok)!==_op[_ok])oSP.call(_os.style,_ok,_op[_ok],'important')}});/*er-f2030 purani dohari patti har frame band, 28px hilna band*/var _mask=(_over&&!_atBot)?'linear-gradient(to bottom,#000 80%,transparent 100%)':'none';if(_qs.style.getPropertyValue('mask-image')!==_mask){oSP.call(_qs.style,'-webkit-mask-image',_mask,'important');oSP.call(_qs.style,'mask-image',_mask,'important')}}/*er-f2030 fade + aur dekho sanket, ant par gayab, options/footer nahi hilte*/if(!document.querySelector('.q-tools.tools-open'))apply(_gt[1]);else{var hh=document.querySelector('.player-page .q-head-row'),tt=document.querySelector('.player-page .q-tools');if(hh)window.__erGeo.map.delete(hh.style);if(tt)window.__erGeo.map.delete(tt.style)}document.querySelectorAll('.player-page .elim-hint,.player-page .conf-row').forEach(function(e){if(!e.textContent.trim()){window.__erGeo.map.set(e.style,{'display':'none','height':'0','margin':'0'});oSP.call(e.style,'display','none','important')}else window.__erGeo.map.delete(e.style)});var strip=document.querySelector('.player-page .er-f0525-strip');var orows=document.querySelector('.player-page .opt-rows');if(orows){var mt='0px';/*er-f2000 30px khaali jagah band*/window.__erGeo.map.set(orows.style,{'margin-top':mt,'margin':mt+' 0 0','margin-bottom':'0','margin-left':'0','margin-right':'0','gap':'8px','flex':'0 0 auto','padding':'0','padding-top':'0','padding-bottom':'0','padding-left':'0','padding-right':'0','transform':'none'});if(orows.style.getPropertyValue('margin-top')!==mt)oSP.call(orows.style,'margin-top',mt,'important')}}}}catch(x){}/*er-f1135*/
  requestAnimationFrame(enforceFrame);
 }
 requestAnimationFrame(enforceFrame);
@@ -210,13 +354,13 @@ var oRAF=window.requestAnimationFrame;
 if(oRAF){window.requestAnimationFrame=function(f){if(f&&f.name==='loop'){return setTimeout(function(){oRAF.call(window,f);},120);}return oRAF.call(window,f);};}
 })();
 </script><script>/* er-ac1035 mobile: Instructions patti chhoti, Mode poora, dots menu saaf */</script><script>/* er-ac1005 mobile: Submit taalika saaf, header ek pankti, card ginati andar */</script><script>/* er-ac0940 mobile: Instructions chhota, vikalp X apni jagah, sawal 6 poori pankti */</script><script>/* er-ac0915: tez fixer ghadiyaan 400ms se tez nahi - test screen hilna aur phone garam hona band, timer asal samay se chalta hai isliye sahi rehta hai */(function(){if(window.__erIv0915)return;window.__erIv0915=1;var o=window.setInterval;window.setInterval=function(f,d){if(typeof d==='number'&&d>0&&d<400)d=400;return o.apply(window,[f,d].concat([].slice.call(arguments,2)));};})();</script><!-- er-m1225: home halka, dohraayi CSS hati --><style id="er-m1145-skel">body{background:#eef1f8;margin:0}.er-skel{position:fixed;inset:0;z-index:9980;background:#eef1f8;padding:14px;pointer-events:none;overflow:hidden}.er-skel .sk-bar{height:52px;border-radius:14px;background:#fff;margin-bottom:12px}.er-skel .sk-hero{height:132px;border-radius:18px;background:linear-gradient(120deg,#1e2a6b,#3b2a8f);margin-bottom:12px}.er-skel .sk-card{height:86px;border-radius:16px;background:#fff;margin-bottom:10px}.er-skel .sk-shim{position:relative;overflow:hidden}.er-skel .sk-shim:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:erSkelShim 1.15s infinite}@keyframes erSkelShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.er-skel .sk-shim:after{animation:none}}</style><style>/* er-ac1805-early: test screen pehli paint se sthir */@media(max-width:640px){html body .player-page .q-tools .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}html body .player-page .tb-title-wrap span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}html body .player-page .er-stem{max-height:clamp(72px,calc(100svh - 556px),148px)!important /*er-ac1900*/}}@media(max-width:380px){html body .player-page .er-stem{max-height:clamp(72px,calc(100svh - 556px),148px)!important /*er-ac1900*/}}</style>
-    <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://accounts.google.com https://www.gstatic.com; frame-src 'self' https://accounts.google.com https://examrank-517209.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin">
+    
 
-    <script>/* Search landing (17 Dec 2026): Google/search se exam page seedha khulega; test ka seedha link (hash/search) bahar se aaye to saaf exam page par rukega, test login ke baad site ke andar se khulega. Refresh par wahi page/test jaari rahega. */(function(){try{var p=location.pathname.split("/").pop();var home=(p===""||p==="index.html");var inside=null;try{inside=sessionStorage.getItem("er-inside")}catch(e){}var ref=false;try{ref=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}/*er-deeplink-home 27Dec: fresh bahari deep link pehle home, andar click/refresh pehle jaisa*/if(home&&!inside&&!ref&&location.hash&&location.hash!=="#home"){try{sessionStorage.removeItem("tb-view")}catch(e){}history.replaceState(null,"","index.html#home")}else if(!inside&&!ref&&(location.hash||location.search)&&!home){history.replaceState(null,"",p)}try{sessionStorage.setItem("er-inside","1")}catch(e){}}catch(e){}})();/* English pref: bhasha files turant preload, Hindi jhalak nahi (13 Dec 2026) */(function(){try{if(localStorage.getItem("erUiLang")==="en"){document.documentElement.lang="en";["assets/lang-ui.js?v=985","assets/i18n-en.js?v=985","assets/catalog-en.js?v=985"].forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="script";l.href=h;document.head.appendChild(l);});}}catch(e){}})();</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+
+
+    <script>/* Search landing (17 Dec 2026): Google/search se exam page seedha khulega; test ka seedha link (hash/search) bahar se aaye to saaf exam page par rukega, test login ke baad site ke andar se khulega. Refresh par wahi page/test jaari rahega. */(function(){try{var p=location.pathname.split("/").pop();var home=(p===""||p==="index.html");var inside=null;try{inside=sessionStorage.getItem("er-inside")}catch(e){}var ref=false;try{ref=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}/*er-deeplink-home 27Dec: fresh bahari deep link pehle home, andar click/refresh pehle jaisa*/if(home&&!inside&&!ref&&location.hash&&location.hash!=="#home"){try{sessionStorage.removeItem("tb-view")}catch(e){}history.replaceState(null,"","index.html#home")}else if(!inside&&!ref&&(location.hash||location.search)&&!home){history.replaceState(null,"",p)}try{sessionStorage.setItem("er-inside","1")}catch(e){}}catch(e){}})();/* English pref: bhasha files turant preload, Hindi jhalak nahi (13 Dec 2026) */(function(){try{if(localStorage.getItem("erUiLang")==="en"){document.documentElement.lang="en";["assets/lang-ui.js?v=986","assets/i18n-en.js?v=986","assets/catalog-en.js?v=986"].forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="script";l.href=h;document.head.appendChild(l);});}}catch(e){}})();</script>
+
+    
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <title>Free Mock Test Hindi + English — SSC, Railway, Banking, Defence | ExamRankers</title>
@@ -304,10 +448,10 @@ if(oRAF){window.requestAnimationFrame=function(f){if(f&&f.name==='loop'){return 
  if(window.requestIdleCallback)requestIdleCallback(loadGsi,{timeout:6000});
  else setTimeout(loadGsi,4000);
 })();</script>
-<link rel="preload" as="style" href="assets/app.css?v=985" data-er-css fetchpriority="high"><noscript><link rel="stylesheet" href="assets/app.css?v=985"></noscript>
-<link rel="preload" as="style" href="assets/home.css?v=985" data-er-css fetchpriority="high"><noscript><link rel="stylesheet" href="assets/home.css?v=985"></noscript>
-<noscript><link rel="stylesheet" href="assets/app-deferred.css?v=985"><link rel="stylesheet" href="assets/home-deferred.css?v=985"></noscript>
-<script>/* er-m1655: baad wali CSS (exam/test/result aadi) pehle paint ke baad - idle mein, sparsh/kunji par turant, dusre page ke hash par turant. Kram: app, app-deferred, home, home-deferred. */(function(){var done=false;function load(){if(done)return;if(document.getElementById("er-home-snap")){setTimeout(load,500);return;}done=true;(location.hash.indexOf("#/test/")===0?[["assets/app-deferred.css?v=985","assets/app.css?v=985"]]:[["assets/app-deferred.css?v=985","assets/app.css?v=985"],["assets/home-deferred.css?v=985","assets/home.css?v=985"]]).forEach(function(p){/*er-speed25*/var l=document.createElement("link");l.rel="stylesheet";l.href=p[0];try{l.fetchPriority=(location.hash&&location.hash!=="#home")?"high":"low";}catch(e){} /* er-m1817 */var a=document.querySelector('link[href="'+p[1]+'"]');if(a&&a.parentNode)a.parentNode.insertBefore(l,a.nextSibling);else document.head.appendChild(l);});}window.__erLoadDeferredCss=load;var h=(location.hash||"").replace(/^#/,"");if(h&&h!=="home"){load();return;}["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,load,{once:true,passive:true});});/* er-load2126: home halka - deferred CSS idle mein nahi, tap/hash par */window.addEventListener("hashchange",function(){if(location.hash.indexOf("#/test/")!==0&&!document.querySelector('link[href="assets/home-deferred.css?v=985"]')){done=false;load();}});/*er-speed25*/})();</script>
+<link rel="preload" as="style" href="assets/app.css?v=986" data-er-css fetchpriority="high"><noscript><link rel="stylesheet" href="assets/app.css?v=986"></noscript>
+<link rel="preload" as="style" href="assets/home.css?v=986" data-er-css fetchpriority="high"><noscript><link rel="stylesheet" href="assets/home.css?v=986"></noscript>
+<noscript><link rel="stylesheet" href="assets/app-deferred.css?v=986"><link rel="stylesheet" href="assets/home-deferred.css?v=986"></noscript>
+<script>/* er-m1655: baad wali CSS (exam/test/result aadi) pehle paint ke baad - idle mein, sparsh/kunji par turant, dusre page ke hash par turant. Kram: app, app-deferred, home, home-deferred. */(function(){var done=false;function load(){if(done)return;if(document.getElementById("er-home-snap")){setTimeout(load,500);return;}done=true;(location.hash.indexOf("#/test/")===0?[["assets/app-deferred.css?v=986","assets/app.css?v=986"]]:[["assets/app-deferred.css?v=986","assets/app.css?v=986"],["assets/home-deferred.css?v=986","assets/home.css?v=986"]]).forEach(function(p){/*er-speed25*/var l=document.createElement("link");l.rel="stylesheet";l.href=p[0];try{l.fetchPriority=(location.hash&&location.hash!=="#home")?"high":"low";}catch(e){} /* er-m1817 */var a=document.querySelector('link[href="'+p[1]+'"]');if(a&&a.parentNode)a.parentNode.insertBefore(l,a.nextSibling);else document.head.appendChild(l);});}window.__erLoadDeferredCss=load;var h=(location.hash||"").replace(/^#/,"");if(h&&h!=="home"){load();return;}["pointerdown","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,load,{once:true,passive:true});});/* er-load2126: home halka - deferred CSS idle mein nahi, tap/hash par */window.addEventListener("hashchange",function(){if(location.hash.indexOf("#/test/")!==0&&!document.querySelector('link[href="assets/home-deferred.css?v=986"]')){done=false;load();}});/*er-speed25*/})();</script>
     
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://examrankers.github.io/#website","url":"https://examrankers.github.io/","name":"ExamRankers","description":"ExamRankers पर 1,880 free mock test और 1,42,457 सवाल — SSC, Railway, Banking, Defence, UPSC, BPSC और UP Police SI के पिछले साल के पेपर व practice test, Hindi और English दोनों में, detailed solution के साथ। अभी 100% फ्री।","inLanguage":["hi","en"],"isAccessibleForFree":true},{"@type":"Organization","@id":"https://examrankers.github.io/#org","url":"https://examrankers.github.io/","name":"ExamRankers","logo":"https://examrankers.github.io/assets/icon-512.png"},{"@type":"ItemList","name":"Free Mock Tests by Exam","itemListElement":[{"@type":"ListItem","position":1,"name":"SSC CGL Free Mock Test","url":"https://examrankers.github.io/ssc-cgl.html"},{"@type":"ListItem","position":2,"name":"SSC CHSL Free Mock Test","url":"https://examrankers.github.io/ssc-chsl.html"},{"@type":"ListItem","position":3,"name":"SSC GD Constable Free Mock Test","url":"https://examrankers.github.io/ssc-gd.html"},{"@type":"ListItem","position":4,"name":"SSC MTS Free Mock Test","url":"https://examrankers.github.io/ssc-mts.html"},{"@type":"ListItem","position":5,"name":"RRB NTPC Free Mock Test","url":"https://examrankers.github.io/rrb-ntpc.html"},{"@type":"ListItem","position":6,"name":"RRB ALP Free Mock Test","url":"https://examrankers.github.io/rrb-alp.html"},{"@type":"ListItem","position":7,"name":"RRB Group D Free Mock Test","url":"https://examrankers.github.io/rrb-groupd.html"},{"@type":"ListItem","position":8,"name":"RRB JE Free Mock Test","url":"https://examrankers.github.io/rrb-je.html"},{"@type":"ListItem","position":9,"name":"RRB Technician Free Mock Test","url":"https://examrankers.github.io/rrb-technician.html"},{"@type":"ListItem","position":10,"name":"RPF SI Free Mock Test","url":"https://examrankers.github.io/rpf-si.html"},{"@type":"ListItem","position":11,"name":"Railway Practice Free Mock Test","url":"https://examrankers.github.io/railway-practice.html"},{"@type":"ListItem","position":12,"name":"Railway Subject-wise Free Mock Test","url":"https://examrankers.github.io/railway-subject.html"},{"@type":"ListItem","position":13,"name":"IBPS Clerk Free Mock Test","url":"https://examrankers.github.io/ibps-clerk.html"},{"@type":"ListItem","position":14,"name":"IBPS PO Free Mock Test","url":"https://examrankers.github.io/ibps-po.html"},{"@type":"ListItem","position":15,"name":"CDS Free Mock Test","url":"https://examrankers.github.io/cds.html"},{"@type":"ListItem","position":16,"name":"NDA Free Mock Test","url":"https://examrankers.github.io/nda.html"},{"@type":"ListItem","position":17,"name":"AFCAT Free Mock Test","url":"https://examrankers.github.io/afcat.html"},{"@type":"ListItem","position":18,"name":"Agniveer Army GD Free Mock Test","url":"https://examrankers.github.io/agniveer.html"},{"@type":"ListItem","position":19,"name":"BPSC CCE Prelims Free Mock Test","url":"https://examrankers.github.io/bpsc.html"},{"@type":"ListItem","position":20,"name":"UP Police SI Free Mock Test","url":"https://examrankers.github.io/up-police-si.html"},{"@type":"ListItem","position":21,"name":"UPSSSC Lekhpal Free Mock Test","url":"https://examrankers.github.io/lekhpal.html"},{"@type":"ListItem","position":22,"name":"MPPSC Free Mock Test","url":"https://examrankers.github.io/mppsc.html"},{"@type":"ListItem","position":23,"name":"Section Controller Free Mock Test","url":"https://examrankers.github.io/section-controller.html"},{"@type":"ListItem","position":24,"name":"Reasoning Free Mock Test","url":"https://examrankers.github.io/reasoning.html"},{"@type":"ListItem","position":25,"name":"PCS General Studies Free Mock Test","url":"https://examrankers.github.io/pcs-gs.html"},{"@type":"ListItem","position":26,"name":"Computer, SSC and UP GK (Hindi) Free Mock Test","url":"https://examrankers.github.io/books-hindi.html"},{"@type":"ListItem","position":27,"name":"General Science and GK (Hindi) Free Mock Test","url":"https://examrankers.github.io/yct-hindi.html"},{"@type":"ListItem","position":28,"name":"English Tests Free Mock Test","url":"https://examrankers.github.io/yct-english.html"},{"@type":"ListItem","position":29,"name":"Other Exams Free Mock Test","url":"https://examrankers.github.io/other.html"},{"@type":"ListItem","position":30,"name":"UPSC Free Mock Test","url":"https://examrankers.github.io/upsc.html"},{"@type":"ListItem","position":31,"name":"UPSC Polity Free Mock Test","url":"https://examrankers.github.io/upsc-polity.html"},{"@type":"ListItem","position":32,"name":"UPSC Economy Free Mock Test","url":"https://examrankers.github.io/upsc-economy.html"},{"@type":"ListItem","position":33,"name":"UPSC Geography Free Mock Test","url":"https://examrankers.github.io/upsc-geography.html"},{"@type":"ListItem","position":34,"name":"UPSC Ancient History Free Mock Test","url":"https://examrankers.github.io/upsc-ancient-history.html"},{"@type":"ListItem","position":35,"name":"UPSC Modern History Free Mock Test","url":"https://examrankers.github.io/upsc-modern-history.html"},{"@type":"ListItem","position":36,"name":"UPSC Environment Free Mock Test","url":"https://examrankers.github.io/upsc-environment.html"},{"@type":"ListItem","position":37,"name":"UPSC Science Free Mock Test","url":"https://examrankers.github.io/upsc-science.html"},{"@type":"ListItem","position":38,"name":"ECG Technician Free Mock Test","url":"https://examrankers.github.io/ecg-technician.html"},{"@type":"ListItem","position":39,"name":"Health & Malaria Inspector Free Mock Test","url":"https://examrankers.github.io/health-malaria-inspector.html"},{"@type":"ListItem","position":40,"name":"JE Mechanical Free Mock Test","url":"https://examrankers.github.io/je-mechanical.html"},{"@type":"ListItem","position":41,"name":"RRB NTPC Reasoning Free Mock Test","url":"https://examrankers.github.io/rrb-ntpc-reasoning.html"},{"@type":"ListItem","position":42,"name":"Banking Awareness Free Mock Test","url":"https://examrankers.github.io/bank-ga.html"},{"@type":"ListItem","position":43,"name":"Current Affairs Free Mock Test","url":"https://examrankers.github.io/current-affairs.html"},{"@type":"ListItem","position":44,"name":"RPF Constable Free Mock Test","url":"https://examrankers.github.io/rpf-constable.html"},{"@type":"ListItem","position":45,"name":"SSC Selection Post Free Mock Test","url":"https://examrankers.github.io/ssc-selection-post.html"},{"@type":"ListItem","position":46,"name":"Maths Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-maths.html"},{"@type":"ListItem","position":47,"name":"Reasoning Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-reasoning.html"},{"@type":"ListItem","position":48,"name":"General Knowledge and General Science Free Mock Test","url":"https://examrankers.github.io/subj-gkgs.html"},{"@type":"ListItem","position":49,"name":"History Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-history.html"},{"@type":"ListItem","position":50,"name":"Polity Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-polity.html"},{"@type":"ListItem","position":51,"name":"Geography Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-geography.html"},{"@type":"ListItem","position":52,"name":"Economy Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-economy.html"},{"@type":"ListItem","position":53,"name":"Science Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-science.html"},{"@type":"ListItem","position":54,"name":"Computer Chapter-wise Free Mock Test","url":"https://examrankers.github.io/subj-computer.html"},{"@type":"ListItem","position":55,"name":"MS Office Computer Free Mock Test","url":"https://examrankers.github.io/ms-office.html"},{"@type":"ListItem","position":56,"name":"PCS Economy Free Mock Test","url":"https://examrankers.github.io/pcs-economy.html"},{"@type":"ListItem","position":57,"name":"PCS Polity Free Mock Test","url":"https://examrankers.github.io/pcs-polity.html"},{"@type":"ListItem","position":58,"name":"PCS Science Free Mock Test","url":"https://examrankers.github.io/pcs-science.html"},{"@type":"ListItem","position":59,"name":"Railway Maths Free Mock Test","url":"https://examrankers.github.io/rrb-maths.html"},{"@type":"ListItem","position":60,"name":"SSC CHSL Practice Set Free Mock Test","url":"https://examrankers.github.io/ssc-chsl-practice-set.html"},{"@type":"ListItem","position":61,"name":"SSC MTS Practice Set Free Mock Test","url":"https://examrankers.github.io/ssc-mts-practice-set.html"},{"@type":"ListItem","position":62,"name":"Biology Free Mock Test","url":"https://examrankers.github.io/subj-biology.html"},{"@type":"ListItem","position":63,"name":"Chemistry Free Mock Test","url":"https://examrankers.github.io/subj-chemistry.html"},{"@type":"ListItem","position":64,"name":"Physics Free Mock Test","url":"https://examrankers.github.io/subj-physics.html"},{"@type":"ListItem","position":65,"name":"Traditional GK Free Mock Test","url":"https://examrankers.github.io/subj-traditional-gk.html"},{"@type":"ListItem","position":66,"name":"Uttar Pradesh GK Free Mock Test","url":"https://examrankers.github.io/up-gk.html"},{"@type":"ListItem","position":67,"name":"UP Police SI General Knowledge Free Mock Test","url":"https://examrankers.github.io/up-police-si-gk.html"},{"@type":"ListItem","position":68,"name":"UP Police SI Maths Free Mock Test","url":"https://examrankers.github.io/up-police-si-maths.html"},{"@type":"ListItem","position":69,"name":"UP Police SI Mool Vidhi Free Mock Test","url":"https://examrankers.github.io/up-police-si-mool-vidhi.html"},{"@type":"ListItem","position":70,"name":"UP Police SI Reasoning Free Mock Test","url":"https://examrankers.github.io/up-police-si-reasoning.html"}]}]}</script>
   <script>/* er-frame-guard + er-attr-guard (18 Dec 2026): dusri site ke frame mein ExamRankers na khule; font CSS aur catalog error bina inline handler ke (CSP script-src-attr none). */(function(){try{if(window.top!==window.self){var ok=false;try{ok=window.top.location.origin===location.origin;}catch(e){}if(!ok){document.documentElement.style.display="none";try{window.top.location.href=location.href;}catch(e){}}}}catch(e){}try{var ls=document.querySelectorAll("link[data-er-fontcss]");ls.forEach(function(l){var sw=function(){l.rel="stylesheet";};l.addEventListener("load",sw);window.addEventListener("load",function(){if(l.rel==="preload")sw();});});}catch(e){}try{window.addEventListener("error",function(ev){var t=ev&&ev.target;if(t&&t.tagName==="SCRIPT"&&/catalog-index\.js/.test(t.src||"")&&window.erCatalogFail)window.erCatalogFail();},true);}catch(e){}})();</script><!-- er-m1330 mobile home halka --><!-- er-m1735: test CSS baanti — test screen pehle, Result/Solutions CSS peeche --><style id="er-old18-reserve">@media(max-width:640px){.topbar{min-height:83px!important}.content-col{min-height:calc(100svh - 83px)}}</style><script>/* er-ac1115-sched: saare mobile fix ek shaant scheduler mein */
@@ -427,7 +571,7 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  html body .declare-box label{min-height:52px!important;width:100%!important;display:flex!important;align-items:center!important;gap:10px!important}
 }
 </style>
-<link rel="prefetch" href="assets/home-study.js?v=985" as="script"><style>/* er-ac1540-css: mobile — Instructions Start screen compact-saaf, PYQ subject card chhote, Begin box patla */
+<style>/* er-ac1540-css: mobile — Instructions Start screen compact-saaf, PYQ subject card chhote, Begin box patla */
 @media (max-width:640px){
  html body .instr-col{gap:7px!important;padding-bottom:26px!important}
  html body .instr-title{font-size:16.5px!important;line-height:1.22!important;margin:0 0 2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
@@ -474,8 +618,13 @@ if(document.body)start();else document.addEventListener("DOMContentLoaded",start
  html body .elim-btn{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important}
  html body .pal-close{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important}
  html body #er1605-cat-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:52px!important;margin:2px 0 10px!important;border-radius:15px!important;font-size:16px!important;font-weight:700!important}
- html body:not(.er1605-cat-open) .tb-home .cat-block{display:none!important}
+ html body:not(.er1605-cat-open):not(.er1605-not-home) .tb-home .cat-block{display:none!important}
+ /* fix-pyq 27Dec: PYQ page mobile par sirf Subject; purana fold button/list fixer !important se wapas na laaye */
+ html body:not(#a):not(#a):not(#a).er-pyq-subject-only #series-sections,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #test-sections,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #er1645-pyq-btn,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #er-sf{display:none!important}
 }
+</style>
+<style>/* fix-pyq 27Dec: PYQ page har chaudaai par sirf Subject chunav — category pill/list/filter nahi */
+html body:not(#a):not(#a):not(#a).er-pyq-subject-only .er-cat-pills,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #series-sections,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #test-sections,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #er-sf,html body:not(#a):not(#a):not(#a).er-pyq-subject-only #er-study-slot{display:none!important}
 </style>
 <style>/* er-ac1630-css: mobile — Instructions FREE badge kata theek, note ek pankti, Result card gap kam, thanks card compact */
 @media (max-width:640px){
@@ -1009,12 +1158,18 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
   }
 @media (hover:hover) and (pointer:fine){
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) button:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .btn:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .test-card:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .side-item:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-ic:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .side-ic:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .pal-grid2 button:hover{
-  transform:scale(1.06)!important;transition:transform .15s ease!important;position:relative!important;z-index:3!important}
+  transform:scale(1.06)!important;transition:transform .15s ease!important;z-index:3!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .test-card:hover{transform:scale(1.03)!important}
 }
 @media (hover:none){
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) button:active,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card:active{transform:scale(1.03)!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row:active{transform:none!important}
+}
+
+/* er-head5: desktop par ek search (home=hero, baaki=header) aur ek language control (Hindi|English pill) */
+@media(min-width:1024px){
+html body:has(#er-ui-lang) .lang-wrap{display:none!important}
+html body:has(.tb-home) .topbar .header-search{display:none!important}
 }
 
 /* er-fit26: test mein sidebar/header jagah na le, poori screen test ki */
@@ -1077,7 +1232,7 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 </style><style>@media(max-width:760px){
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) table td::before{font-size:8.5px!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
 }
-</style><style>/*er-night4: hero jagah pehle tay (462->520 shift band), mobile cat-grid 2 column pehli paint se*/@media(min-width:1024px){html body .tb-home .er-hero{min-height:520px!important}}@media(max-width:640px){html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-cat-grid.er-cat-grid.er-cat-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home #er-streak-card{min-height:179px!important;box-sizing:border-box!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-hero{padding:10px 12px!important;margin:2px 0 6px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-hero-main{padding:9px 12px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-cat-card.er-cat-card{min-height:154px!important;box-sizing:border-box!important}}@media(min-width:641px){html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home #er-streak-card{min-height:128px!important;box-sizing:border-box!important}}</style><style>/*er-night6: hilna band - view rise 8px slide hataya, mobile sidebar pehli paint se band (jhalak nahi, .open par khulega), scrollbar jagah tay*/html{scrollbar-gutter:stable}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .view-in{animation:none!important}@media(max-width:1023px){html body:not(#a):not(#a):not(#a):not(#a):not(#a) .sidebar:not(.open){transform:translateX(-105%)!important;visibility:hidden!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .sidebar.open{transform:none!important;visibility:visible!important}}</style><script src="assets/streak-weak.js?v=985" defer></script></head>
+</style><style>/*er-night4: hero jagah pehle tay (462->520 shift band), mobile cat-grid 2 column pehli paint se*/@media(min-width:1024px){html body .tb-home .er-hero{min-height:520px!important}}@media(max-width:640px){html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-cat-grid.er-cat-grid.er-cat-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home #er-streak-card{min-height:179px!important;box-sizing:border-box!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-hero{padding:10px 12px!important;margin:2px 0 6px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-hero-main{padding:9px 12px!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home .er-cat-card.er-cat-card{min-height:154px!important;box-sizing:border-box!important}}@media(min-width:641px){html body:not(#a):not(#a):not(#a):not(#a):not(#a) .tb-home #er-streak-card{min-height:128px!important;box-sizing:border-box!important}}</style><style>/*er-night6: hilna band - view rise 8px slide hataya, mobile sidebar pehli paint se band (jhalak nahi, .open par khulega), scrollbar jagah tay*/html{scrollbar-gutter:stable}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .view-in{animation:none!important}@media(max-width:1023px){html body:not(#a):not(#a):not(#a):not(#a):not(#a) .sidebar:not(.open){transform:translateX(-105%)!important;visibility:hidden!important}html body:not(#a):not(#a):not(#a):not(#a):not(#a) .sidebar.open{transform:none!important;visibility:visible!important}}</style><script src="assets/streak-weak.js?v=986" defer></script></head>
   <body>
 <div class="er-skel" id="er-skel" role="status" aria-label="पेज खुल रहा है"><div class="er-skel-in">
 <div class="er-skel-bar"><div class="er-skel-dot er-skel-sh"></div><div class="er-skel-line er-skel-sh" style="width:130px"></div><div class="er-skel-line er-skel-sh" style="width:64px;margin-left:auto"></div></div>
@@ -1108,7 +1263,7 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
             <nav class="topnav" aria-label="मुख्य"><button type="button" data-er-scroll="series-sections">Test Series</button><button type="button" data-pyq-bank>Question Bank</button><button type="button" data-pyq-analysis>PYQ Analysis</button></nav>
             <div class="header-search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-              <input id="header-search" type="search" autocomplete="off" placeholder="Search Tests — e.g. ALP 2025, CGL, NTPC, 3 Nov Shift 2…" aria-label="Search Tests">
+              <input id="header-search" type="search" autocomplete="off" placeholder="Search Tests…" aria-label="Search Tests">
               <button class="search-clear" id="header-search-clear" type="button" hidden>Clear ✕</button>
             </div>
             <div class="top-icons">
@@ -1182,14 +1337,14 @@ else if(sn>150)clearInterval(siv);},200);})();</script></main><noscript><nav ari
     <script>/* er-m1720: bhaari code jhalak ke baad — pehla paint halka */
 (function(){var done=false;window.__erAppPending=true;
 function load(){if(done)return;done=true;window.__erAppPending=false;
-['assets/home-render.js?v=985','assets/site-control.js?v=985'].forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;l.fetchPriority='high';document.head.appendChild(l);});
-['assets/page-data/index.js','assets/app.js?v=985','assets/catalog-index.js?v=985'].forEach(function(u){var sc=document.createElement('script');sc.src=u;sc.async=false;sc.fetchPriority='high';
-if(u.indexOf('app.js')>0)sc.onerror=function(){setTimeout(function(){var a=document.createElement('script');a.src='assets/app.js?v=985';a.async=false;document.head.appendChild(a);var c=document.createElement('script');c.src='assets/catalog-index.js?v=985';c.async=false;document.head.appendChild(c);},2500);};
+['assets/home-render.js?v=986','assets/site-control.js?v=986'].forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;l.fetchPriority='high';document.head.appendChild(l);});
+['assets/page-data/index.js','assets/app.js?v=986','assets/catalog-index.js?v=986'].forEach(function(u){var sc=document.createElement('script');sc.src=u;sc.async=false;sc.fetchPriority='high';
+if(u.indexOf('app.js')>0)sc.onerror=function(){setTimeout(function(){var a=document.createElement('script');a.src='assets/app.js?v=986';a.async=false;document.head.appendChild(a);var c=document.createElement('script');c.src='assets/catalog-index.js?v=986';c.async=false;document.head.appendChild(c);},2500);};
 document.head.appendChild(sc);});}
 /* er-f1025: asal app ki files halki prathmikta par peeche taiyaar,
    Data Saver/2G par nahi - tap/idle par intezaar kam. */
 try{var _c=navigator.connection||{};if(!_c.saveData&&!/(^|-)2g$/.test(_c.effectiveType||'')){
-['assets/page-data/index.js','assets/app.js?v=985','assets/catalog-index.js?v=985'].forEach(function(u){
+['assets/page-data/index.js','assets/app.js?v=986','assets/catalog-index.js?v=986'].forEach(function(u){
 var l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;l.fetchPriority='low';document.head.appendChild(l);});}}catch(e){}
 window.__erLoadApp=load;
 
@@ -1289,7 +1444,7 @@ function load(e){if(done)return;if(document.getElementById('er-home-snap')){setT
  if(!window.__erExtrasDeferred&&(location.hash.indexOf('#/test/')===0||document.querySelector('.instr-page,.player-page')||(e&&e.target&&e.target.closest&&e.target.closest('[data-test-id],.start-now,a[href*="#/test/"]')))){
   window.__erExtrasDeferred=1;setTimeout(function(){load();},7000);return;}
  done=true;
- var s=document.createElement('script');s.src='assets/extras.js?v=985';s.async=true;try{s.fetchPriority=(urgent||(h&&h!=='home'))?'auto':'low';}catch(e){} /* er-m1817 */
+ var s=document.createElement('script');s.src='assets/extras.js?v=986';s.async=true;try{s.fetchPriority=(urgent||(h&&h!=='home'))?'auto':'low';}catch(e){} /* er-m1817 */
  s.onerror=function(){done=false;setTimeout(load,3000);};
  document.head.appendChild(s);}
 window.__erLoadExtras=load;
@@ -1317,11 +1472,11 @@ var TITLES={'my-study':['My Study','My Study'],'practice':['Practice','Practice'
  'attempted':['Attempted Tests','Attempted Tests'],'resume':['Resume Tests','Resume Tests'],
  'offline':['Offline Test','Offline Test'],'vocabulary':['Vocabulary','Vocabulary'],
  'study-plan':['Study Plan','Study Plan'],'doubt':['Doubt List','Doubt List']};
-var CHAINS={study:['assets/progress-tools.js?v=985','assets/home-study.js?v=985','assets/click-tools.js?v=985'],
- practice:['assets/progress-tools.js?v=985','assets/practice-data.js?v=985','assets/practice-ui.js?v=985'],
- test:['assets/home-series.js?v=985','assets/section-tools.js?v=985'],
- search:['assets/home-search.js?v=985'],
- player:['assets/player-shared.js?v=985','assets/test-ui.js?v=985','assets/test.css?v=985','assets/section-tools.js?v=985']/*er-speed25*/};/*er-f1235*/
+var CHAINS={study:['assets/progress-tools.js?v=986','assets/home-study.js?v=986','assets/click-tools.js?v=986'],
+ practice:['assets/progress-tools.js?v=986','assets/practice-data.js?v=986','assets/practice-ui.js?v=986'],
+ test:['assets/home-series.js?v=986','assets/section-tools.js?v=986'],
+ search:['assets/home-search.js?v=986'],
+ player:['assets/player-shared.js?v=986','assets/test-ui.js?v=986','assets/test.css?v=986','assets/section-tools.js?v=986']/*er-speed25*/};/*er-f1235*/
 var pre={};
 function preload(chain,low){(CHAINS[chain]||[]).forEach(function(u){
  if(pre[u])return;pre[u]=1;var l=document.createElement('link');
@@ -3188,7 +3343,11 @@ function fix(){
   var label=open?(hindi?'परीक्षा केंद्र बंद करो ▴':'Hide exam centres ▴'):(hindi?'सभी परीक्षा केंद्र खोलो ▾':'Show all exam centres ▾');
   if(btn.textContent!==label)btn.textContent=label;
   S(btn,'display','flex');S(btn,'min-height','52px');
-  blocks.forEach(function(b){S(b,'display',open?'block':'none');});
+  /*er-pill-fix 27Dec: pill se category chuni ho to fold fixer use na chhupaye*/
+  var _chip=document.querySelector('.er-cat-pill.active[data-cat-filter]');
+  var _f=_chip?_chip.getAttribute('data-cat-filter'):null;
+  if(_f&&_f!=='all'){S(btn,'display','none');blocks.forEach(function(b){S(b,'display',b.id==='cat-'+_f?'block':'none');});}
+  else blocks.forEach(function(b){S(b,'display',open?'block':'none');});
  }
  /* test list compact */
  SA('.test-row','padding','10px 12px');SA('.test-row','margin','0 0 8px');SA('.test-row','border-radius','16px');
@@ -3325,7 +3484,7 @@ function fix(){
      S(list,'display',open?'none':'block');
     });
    }
-   var __q2045=((document.getElementById('header-search')||{}).value||'').trim();var __exam2110=/^#exams-/.test(location.hash||'')||location.hash==='#test-series';if(__exam2110&&!__q2045){btn.dataset.er2110hide='1';S(btn,'display','none');S(list,'display','block');}else if(!__q2045){if(btn.dataset.er2110hide==='1'){btn.style.removeProperty('display');delete btn.dataset.er2110hide;}if(btn.dataset.open!=='1')S(list,'display','none');if(head.hidden){if(/सभी PYQ पेपर खोलो/.test(btn.textContent))btn.textContent='Open All Test Series ▾';if(/Close All PYQ Papers/.test(btn.textContent))btn.textContent='Close All Test Series ▴';}}/* er-ac2110: pariksha/Test page par series soochi seedha khuli, khaali page nahi; ghar par button ka sahi naam; er-ac2045 khoj niyam barkarar */
+   var __q2045=((document.getElementById('header-search')||{}).value||'').trim();var __exam2110=/^#exams-/.test(location.hash||'')||location.hash==='#test-series';var __chip27=document.querySelector('.er-cat-pill.active[data-cat-filter]');var __pill27=__chip27&&__chip27.getAttribute('data-cat-filter')!=='all';if((__exam2110||__pill27)&&!__q2045)/*er-pill-fix*/{btn.dataset.er2110hide='1';S(btn,'display','none');S(list,'display','block');}else if(!__q2045){if(btn.dataset.er2110hide==='1'){btn.style.removeProperty('display');delete btn.dataset.er2110hide;}if(btn.dataset.open!=='1')S(list,'display','none');if(head.hidden){if(/सभी PYQ पेपर खोलो/.test(btn.textContent))btn.textContent='Open All Test Series ▾';if(/Close All PYQ Papers/.test(btn.textContent))btn.textContent='Close All Test Series ▴';}}/* er-ac2110: pariksha/Test page par series soochi seedha khuli, khaali page nahi; ghar par button ka sahi naam; er-ac2045 khoj niyam barkarar */
   }
  }
  /* Instructions declaration ek pankti */
@@ -5617,7 +5776,7 @@ var fixHeader=function(){var tb=document.querySelector('.topbar-in');if(!tb)retu
 var stemKey='',stemH='',stemMax='',stripEl=null,stripDisp='';
 var fixTest=function(force){var pg=document.querySelector('.player-page');if(!pg)return;
  var opts=pg.querySelectorAll('.opt-row');
- opts.forEach(function(e){if(e.offsetParent)set(e,{'min-height':'62px','margin':'0','padding-top':'10px','padding-bottom':'10px','box-sizing':'border-box'})});
+ opts.forEach(function(e){if(e.offsetParent)set(e,{'height':'var(--er-opt-h)','min-height':'var(--er-opt-h)','max-height':'var(--er-opt-h)','margin':'0','padding-top':'7px','padding-bottom':'7px','box-sizing':'border-box'})});/*er-stable27*/
  var stem=pg.querySelector('.er-stem');if(!stem)return;
  var key=stem.textContent.length+'|'+window.innerWidth+'x'+window.innerHeight+'|'+opts.length;
  if(force||key!==stemKey){stemKey=key;
@@ -5635,7 +5794,7 @@ var fixTest=function(force){var pg=document.querySelector('.player-page');if(!pg
   if(stem.scrollHeight<=target+4){stemH='auto';stemMax='none';stripDisp='none'}
   else{stemH=target+'px';stemMax=target+'px';stripDisp=''}
  }
- set(stem,{'height':stemH,'max-height':stemMax,'overflow-y':'auto'});
+ set(stem,{'height':'var(--er-stem-h)','min-height':'var(--er-stem-h)','max-height':'var(--er-stem-h)','overflow-y':'auto'});/*er-stable27*/
  if(stripEl&&stripEl.isConnected)imp(stripEl,'display',stripDisp);
 };
 var busy=false;
@@ -5924,7 +6083,8 @@ function syncClass(){
     var hide=!!CLEAN[h];
     document.querySelectorAll('main .er-cat-pills,main #er1645-pyq-btn,main .er-sf-fold-btn,main #er-sf').forEach(function(el){
       if(hide)el.style.setProperty('display','none','important');
-      else if(el.style.getPropertyValue('display')==='none')el.style.removeProperty('display');
+      /* fix-pyq 27Dec: PYQ page par pill/filter band hi rahe, ye 400ms wala saaf use wapas na khole */
+      else if(el.style.getPropertyValue('display')==='none'&&h!=='#previous-year-papers')el.style.removeProperty('display');
     });
     var st=document.getElementById('er-my-study');
     if(st){if(h==='#resume-tests')st.style.setProperty('display','none','important');
@@ -6706,6 +6866,390 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head .ah-right .cyan-btn{flex:1 1 150px!important;width:auto!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .resp-table{max-height:250px!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .stat-rows{margin-top:6px!important}
+}
+</style><style id="er-stable27-css">/* er-stable27: test screen ek hi geometry source.
+   Rang/layout/likhai pehle jaisi; sirf jagah pehle se tay, cube
+   box-shadow, hover par transform. Koi nayi likhai nahi.
+   Fixer/geo/canon inline naap bhi inhi CSS var se bandhe hain. */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+  --er-gap:8px; --er-head-h:90px; --er-tools-h:36px;
+  --er-stem-h:156px; --er-opt-h:60px; --er-conf-h:32px;
+  --er-qfig-h:118px; --er-optimg-h:76px;
+  position:relative!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+    --er-head-h:89px; --er-stem-h:144px; --er-opt-h:62px; --er-conf-h:34px;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:216px; --er-opt-h:100px;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:208px; --er-opt-h:104px;
+  }
+}
+@media (max-width:900px) and (max-height:700px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+    --er-gap:6px; --er-head-h:82px; --er-tools-h:34px;
+    --er-stem-h:88px; --er-opt-h:50px; --er-conf-h:28px;
+    --er-qfig-h:64px; --er-optimg-h:56px;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:132px; --er-opt-h:88px;
+  }
+}
+@media (max-width:900px) and (max-height:600px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+    --er-head-h:78px; --er-stem-h:72px; --er-opt-h:46px; --er-conf-h:26px;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:112px; --er-opt-h:76px;
+  }
+}
+/* paanch vikalp: stem chhota, vikalp tay */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)):has(.opt-rows>.opt-wrap:nth-child(5)){
+  --er-opt-h:52px;
+}
+@media (max-width:900px) and (min-height:701px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)):has(.opt-rows>.opt-wrap:nth-child(5)){
+    --er-stem-h:124px;
+  }
+}
+
+/* ---- frame: jagah tay, hilna band ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar{
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  flex:0 0 auto!important;flex-wrap:nowrap!important;overflow:hidden!important;
+  margin:6px 10px 0!important;padding:0 8px!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar{margin:8px 14px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-prog{margin:8px 22px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{margin:8px 14px 0!important;padding:5px 8px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-main{padding:0 382px 0 14px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{padding:8px 2px 74px!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-prog{
+  height:3px!important;min-height:3px!important;max-height:3px!important;flex:0 0 auto!important;margin:7px 16px 0!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  flex:0 0 auto!important;flex-wrap:nowrap!important;overflow:hidden!important;margin:8px 10px 0!important;padding:4px!important;
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{
+    height:38px!important;min-height:38px!important;max-height:38px!important;
+  }
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill{
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  line-height:30px!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;box-sizing:border-box!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill{
+    flex:0 0 auto!important;min-width:92px!important;text-align:center!important;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill{
+    flex:1 1 0!important;min-width:0!important;text-align:center!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .sections-label{display:none!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-main{
+  flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:var(--er-gap)!important;height:100%!important;min-height:0!important;min-width:0!important;
+  overflow:hidden!important;box-sizing:border-box!important;position:relative!important;
+  scrollbar-gutter:stable!important;padding:8px 10px 8px!important;margin:0!important;
+}
+@media (max-height:500px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{overflow-y:auto!important}
+}
+
+/* ---- head + tools: ek tay unchaai, wrap se stem nahi khiskega ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row{
+  height:var(--er-head-h)!important;min-height:var(--er-head-h)!important;max-height:var(--er-head-h)!important;
+  flex:0 0 auto!important;display:flex!important;flex-wrap:wrap!important;align-content:flex-start!important;
+  align-items:center!important;gap:5px!important;padding:6px 10px!important;margin:0!important;
+  overflow:visible!important;position:relative!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-no,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-head-meta,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .tb-sections-right{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-no{flex:0 0 auto!important;white-space:nowrap!important}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-head-meta{flex:0 1 auto!important;min-width:0!important}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .tb-sections-right{
+  flex:0 0 auto!important;margin-left:auto!important;width:auto!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections-right select{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  width:98px!important;max-width:98px!important;min-width:0!important;box-sizing:border-box!important;
+}
+@media (max-width:640px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections-right #player-filter{display:none!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections-right select{width:88px!important;max-width:88px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) #pace-chip{display:none!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) #pace-chip{
+  flex:0 1 auto!important;min-width:0!important;max-width:170px!important;height:22px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-timer{
+  flex:0 0 106px!important;width:106px!important;min-width:106px!important;max-width:106px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools{
+  flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:var(--er-tools-h)!important;min-height:var(--er-tools-h)!important;max-height:var(--er-tools-h)!important;
+  display:flex!important;flex-wrap:nowrap!important;gap:4px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;box-sizing:border-box!important;order:5!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools button{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 6px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-sizing:border-box!important;
+}
+@media (min-width:901px){
+  /* footer mein Mark & Next / Clear pehle se hain; upar dohre button
+     dusri tools-pankti banakar sawal dhakelte the */
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-mark-next,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-clear,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-tools-toggle{display:none!important}
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools button{display:none!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-pause,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-mark,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-bookmark,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-tools-toggle{display:block!important}
+  /* Tools khulne par overlay panel; sawal/option apni jagah */
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools.tools-open{
+    position:absolute!important;top:calc(var(--er-head-h) + 6px)!important;left:0!important;right:0!important;
+    height:auto!important;min-height:0!important;max-height:60svh!important;overflow-y:auto!important;
+    display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;
+    padding:10px!important;z-index:70!important;border-radius:18px!important;
+    background:linear-gradient(160deg,rgba(46,54,128,.97),rgba(16,21,60,.98))!important;
+    border:1px solid rgba(155,168,255,.34)!important;
+    box-shadow:0 22px 48px rgba(2,5,28,.55),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35)!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools.tools-open button{
+    display:block!important;height:42px!important;min-height:42px!important;max-height:42px!important;
+  }
+}
+
+/* ---- stem: tay slot, andar scroll; options turant neeche tay jagah ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{
+  height:var(--er-stem-h)!important;min-height:var(--er-stem-h)!important;max-height:var(--er-stem-h)!important;
+  flex:0 0 auto!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  position:relative!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;
+  scrollbar-gutter:stable!important;transition:none!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{
+    padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+    height:100%!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;
+    padding:14px 18px!important;margin:0!important;box-sizing:border-box!important;
+    font-size:18px!important;line-height:27px!important;scrollbar-gutter:stable!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)) .er-stem{overflow-y:auto!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+    height:auto!important;max-height:64px!important;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{padding:14px 16px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+    padding:0!important;margin:0!important;font-size:16.5px!important;line-height:25.5px!important;
+  }
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-fig{
+  display:block!important;height:var(--er-qfig-h)!important;min-height:var(--er-qfig-h)!important;
+  max-height:var(--er-qfig-h)!important;width:auto!important;max-width:100%!important;
+  object-fit:contain!important;margin:6px auto 2px!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .lang-note{margin:0 0 6px!important}
+/* stem ghara na bana ho tab bhi sawal tay slot mein (100% unchaai kabhi nahi) */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area>.q-text{
+  height:var(--er-stem-h)!important;min-height:var(--er-stem-h)!important;max-height:var(--er-stem-h)!important;
+  flex:0 0 auto!important;overflow-y:auto!important;box-sizing:border-box!important;
+}
+/* lamba sawal strip: stem ke upar overlay, options nahi dhakelta */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er1445-more{
+  position:absolute!important;left:10px!important;right:10px!important;z-index:5!important;
+  top:calc(8px + var(--er-head-h) + var(--er-gap) + var(--er-stem-h) - 44px)!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;
+  align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+}
+
+/* ---- options: tay unchaai, selected par sirf rang/glow ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+  flex:0 0 auto!important;margin:0!important;padding:0!important;gap:8px!important;
+  max-height:none!important;overflow:visible!important;width:auto!important;max-width:100%!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+    display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+    display:flex!important;flex-direction:column!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+    display:grid!important;grid-template-columns:1fr 1fr!important;
+  }
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-wrap{
+  flex:0 0 auto!important;display:flex!important;height:var(--er-opt-h)!important;
+  min-height:var(--er-opt-h)!important;max-height:var(--er-opt-h)!important;
+  margin:0!important;padding:0!important;position:relative!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row{
+  height:var(--er-opt-h)!important;min-height:var(--er-opt-h)!important;max-height:var(--er-opt-h)!important;
+  width:100%!important;max-width:100%!important;margin:0!important;padding:7px 42px 7px 12px!important;
+  display:flex!important;align-items:center!important;gap:12px!important;box-sizing:border-box!important;
+  border-width:1.5px!important;overflow:hidden!important;position:relative!important;text-align:left!important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-text{
+  margin:0!important;padding:0!important;line-height:1.35!important;overflow:hidden!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row.er-opt-long .opt-text{
+  font-size:14.5px!important;line-height:1.3!important;-webkit-line-clamp:3!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-letter{
+  flex:0 0 auto!important;width:36px!important;height:36px!important;min-width:36px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-img{
+  height:var(--er-optimg-h)!important;min-height:var(--er-optimg-h)!important;max-height:var(--er-optimg-h)!important;
+  width:auto!important;max-width:100%!important;object-fit:contain!important;display:block!important;margin:0 auto!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .elim-btn{
+  position:absolute!important;right:6px!important;top:50%!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;margin:-20px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .elim-hint{display:none!important}
+
+/* ---- conf + footer + palette: tay jagah ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-row{
+  flex:0 0 auto!important;height:var(--er-conf-h)!important;min-height:var(--er-conf-h)!important;
+  max-height:var(--er-conf-h)!important;margin:auto 2px 0!important;padding:0!important;
+  display:flex!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important;
+  overflow:hidden!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill{
+  height:32px!important;min-height:32px!important;max-height:32px!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;box-sizing:border-box!important;
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-q{display:none!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill{flex:1 1 0!important;min-width:0!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-footer{
+  position:fixed!important;height:56px!important;min-height:56px!important;max-height:56px!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;
+  margin:0!important;padding:6px 8px!important;overflow:hidden!important;box-sizing:border-box!important;z-index:60!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-footer .foot-btn{
+  height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;
+  white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .palette-rail{
+    position:absolute!important;top:8px!important;right:14px!important;bottom:74px!important;
+    width:340px!important;min-width:340px!important;max-width:340px!important;margin:0!important;
+    overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;scrollbar-gutter:stable!important;
+  }
+}
+/* rough/calculator overlay hi rahen, sawal na dhakelein */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .calc-box{
+  position:fixed!important;right:14px!important;bottom:76px!important;z-index:80!important;max-height:70svh!important;overflow-y:auto!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .rough-box{
+  position:fixed!important;left:14px!important;right:14px!important;bottom:76px!important;z-index:80!important;
+  max-height:52svh!important;overflow-y:auto!important;
+}
+
+/* ---- cinematic cube: sirf box-shadow, rang wahi ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .palette-rail,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-footer{
+  box-shadow:0 18px 42px rgba(2,5,28,.52),0 4px 14px rgba(2,5,28,.38),
+    inset 0 1px 0 rgba(255,255,255,.20),inset 0 -3px 0 rgba(0,0,0,.34),0 3px 0 rgba(0,0,0,.28)!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+  box-shadow:0 18px 42px rgba(2,5,28,.52),inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -3px 0 rgba(0,0,0,.34),0 3px 0 rgba(0,0,0,.28)!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{box-shadow:none!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row{
+  box-shadow:0 12px 28px rgba(2,5,28,.42),inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -3px 0 rgba(0,0,0,.32),0 3px 0 rgba(0,0,0,.26)!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row.sel{
+  box-shadow:0 14px 34px rgba(76,29,149,.55),0 0 0 3px rgba(249,115,22,.28),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.30),0 3px 0 rgba(0,0,0,.26)!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tool-btn,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .foot-btn,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.30),
+    0 2px 0 rgba(0,0,0,.24),0 6px 14px rgba(2,5,28,.30)!important;
+}
+/* cursor par hissa bada (desktop), layout nahi hilta; click par scale nahi */
+@media (hover:hover) and (pointer:fine) and (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row:hover{transform:scale(1.015)!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tool-btn:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .foot-btn:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill:hover{transform:scale(1.04)!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections:hover{transform:scale(1.004)!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row:active,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) button:active{transform:none!important}
+/* geometry transition/animation band; rang/shadow/transform chalega */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-row,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{
+  animation:none!important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+@media (prefers-reduced-motion:reduce){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) *{transition:none!important;animation:none!important}
+}
+/* desktop frame (base ke baad, isliye yahi jeetega) */
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar{margin:8px 14px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-prog{margin:8px 22px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{margin:8px 14px 0!important;padding:5px 8px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-main{padding:0 382px 0 14px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{padding:8px 2px 74px!important}
 }
 </style></body>
 </html>

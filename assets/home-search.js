@@ -78,6 +78,9 @@
       function erSfL(hi, en) { return erSfEn() ? en : hi; }
       var erSfRowsCache = {};
       function erSfRowsHtml(scope) {
+        /* fix-pyq 27Dec: PYQ page par Year/Exam filter aur saal
+           sort nahi — sirf Subject->Chapter->Part. */
+        if (scope === "papers") return "";
         var _ck = scope + "|" + (erSfEn() ? "en" : "hi") + "|" +
           erFavLoad().length + "|" + (erSfOpenGroup || "");
         if (erSfRowsCache[_ck]) return erSfRowsCache[_ck];
@@ -625,20 +628,39 @@
            chaaron "seriesonly" mein gir kar Test Series dikha dete
            the aur asli section chhup jata tha. Khoj/chhantai lage to
            search mode pehle jaisa hi aage rahega. */
+        /* fix-pyq 27Dec: category badli (Railway click/hash) to
+           purana search/filter saaf — warna mode "search" jeet
+           kar chuni category ko hara deta tha. Wahi category par
+           dobara apply (bhasha badlaav aadi) par reset nahi. */
+        if (erSideOnly && erSideOnly.indexOf("cat:") === 0 &&
+            window.__erLastCatSide !== erSideOnly) {
+          window.__erLastCatSide = erSideOnly;
+          erSfReset();
+          input.value = ""; q = "";
+          var _hs2 = document.getElementById("er-hero-search");
+          if (_hs2) _hs2.value = "";
+          if (clearBtn) clearBtn.hidden = true;
+        }
         var sideCard = ["resume", "practice", "study", "doubt"]
           .indexOf(erSideOnly) !== -1;
         var mode = (showAllPapers || erSideOnly === "papers") ? "papers"
           : ((q || erSfActive()) ? "search"
             : (sideCard ? "sidecard"
               : (openExamKey ? "exam" : (erSideOnly ? "seriesonly" : "series"))));
-        if ((mode === "search" || mode === "papers") && ensureTestSections) ensureTestSections();
+        /* fix-pyq 27Dec: mobile home-fold CSS sirf asal home
+           (mode series) par lage; Railway/search/PYQ par nahi. */
+        try { document.body.classList.toggle("er1605-not-home", mode !== "series");
+              document.body.classList.toggle("er-pyq-subject-only", mode === "papers"); } catch (e) {}
+        if (mode === "search" && ensureTestSections) ensureTestSections();
         var seriesSec = document.getElementById("series-sections");
         var testSec = document.getElementById("test-sections");
         var seriesPage = document.getElementById("series-page");
         var howWrap = document.getElementById("how-wrap");
         var adhureSec = document.getElementById("adhure-tests");
         if (seriesSec) seriesSec.style.display = (mode === "series" || mode === "seriesonly") ? "" : "none";
-        if (testSec) testSec.style.display = (mode === "search" || mode === "papers") ? "" : "none";
+        /* fix-pyq 27Dec: PYQ page par exam/saal wali paper list
+           nahi dikhegi — keval Subject chunav (pyqHead). */
+        if (testSec) testSec.style.display = mode === "search" ? "" : "none";
         if (seriesPage) seriesPage.style.display = mode === "exam" ? "" : "none";
         if (howWrap) howWrap.style.display = mode === "series" ? "" : "none";
         /* keval wahi khule: side-only mode mein home ke baaki hisse
@@ -702,6 +724,14 @@
             }
           }
         });
+        /* fix-pyq 27Dec: PYQ page par category pill bhi band;
+           inline !important, warna baad wali CSS use flex
+           karke wapas dikha deti hai (desktop par parkha). */
+        app.querySelectorAll(".er-cat-pills").forEach(function (el) {
+          if (mode === "papers") el.style.setProperty("display", "none", "important");
+          else if (el.style.getPropertyPriority("display") === "important")
+            el.style.removeProperty("display");
+        });
         /* My Study ke andar Practice/Doubt par sirf wahi card —
            baaki samooh, heading aur jump chip band; My Study/home
            par sab wapas */
@@ -754,6 +784,16 @@
         if (mode === "seriesonly" && seriesSec) {
           var wantCat = erSideOnly && erSideOnly.indexOf("cat:") === 0
             ? erSideOnly.slice(4) : null;
+          /* fix-pyq 27Dec: galat category (#exams-railwayy) par
+             khaali page nahi — saari category dikhao, hash bhi
+             #test-series kar do taaki baaki fixer use galat
+             category samajhkar sab band na karein. */
+          if (wantCat && !document.getElementById("cat-" + wantCat)) {
+            wantCat = null;
+            erSideOnly = "series";
+            window.__erLastCatSide = null;
+            try { history.replaceState(null, "", "#test-series"); } catch (e) {}
+          }
           seriesSec.querySelectorAll(".cat-block").forEach(function (blk) {
             blk.style.display = (!wantCat || blk.id === "cat-" + wantCat) ? "" : "none";
           });
@@ -795,14 +835,14 @@
             sfBar.innerHTML = erSfRowsHtml(sfScope);
             erSfBind();
           }
-          sfBar.hidden = !(mode === "search" || mode === "papers");
+          sfBar.hidden = mode !== "search";
         }
         erSfSync();
         var tokens = q ? q.split(/\s+/) : [];
         var visible = 0;
         var capSig = mode + "|" + q + "|" + JSON.stringify(erSf);
         if (capSig !== erCapSig) { erCapSig = capSig; erCardCap = 60; }
-        if (mode === "search" || mode === "papers") {
+        if (mode === "search") {
           /* ek hi pass: pehle har divider/block ke liye saare card
              dobara khoje jaate the, phone par home atak jata tha */
           var ygSeen = {}, blkSeen = [], secSeen = [];
@@ -903,13 +943,12 @@
             if (q) testSec.style.flexDirection = "column";
           }
         }
-        var moreWrap = (mode === "search" || mode === "papers")
+        var moreWrap = mode === "search"
           ? erMoreWrap() : document.getElementById("er-more-wrap");
         if (moreWrap) {
           var bache = visible - erCardCap;
           /* er-f1815: khoj/PYQ ke bahar ye button kabhi na dikhe */
-          moreWrap.hidden = !((mode === "search" || mode === "papers") &&
-                              bache > 0);
+          moreWrap.hidden = !(mode === "search" && bache > 0);
           if (moreWrap.hidden) moreWrap.style.display = "none";
           else moreWrap.style.display = "";
           if (bache > 0) {
@@ -921,18 +960,16 @@
           } else if (erMoreIO) erMoreIO.disconnect();
         }
         var noResults = document.getElementById("no-results");
-        if (noResults) noResults.hidden = !((q || erSfActive()) && visible === 0);
+        if (noResults) noResults.hidden = !(mode === "search" && (q || erSfActive()) && visible === 0);
         if (window.__erSearchSuggestSync)
           window.__erSearchSuggestSync(q, visible);
         var searchCount = document.getElementById("search-count");
         if (searchCount) {
-          searchCount.textContent = q
+          searchCount.textContent = (mode === "search" && q)
             ? (erSfL("\u201c" + input.value.trim() + "\u201d के लिए " + visible + " टेस्ट मिले",
                      visible + " tests found for \u201c" + input.value.trim() + "\u201d"))
-            : (erSfActive() ? erSfL("छँटाई के बाद " + visible + " टेस्ट मिले",
-                                    visible + " tests after filtering")
-              : (mode === "papers" ? erSfL("PYQ — Previous Year Papers · " + visible + " पेपर",
-                                           "PYQ — Previous Year Papers · " + visible + " papers") : ""));
+            : (mode === "search" && erSfActive() ? erSfL("छँटाई के बाद " + visible + " टेस्ट मिले",
+                                    visible + " tests after filtering") : "");
         }
       }
       function clearHomeSearch(focusIt) {
@@ -948,12 +985,10 @@
         if (focusIt) input.focus();
       }
 
-      /* PYQ section se seedha wahi exam/saal filter laga kar
-         PYQ page kholo (15 Dec 2026). */
+      /* fix-pyq 27Dec: PYQ sirf Subject->Chapter->Part; purane
+         exam/saal wale bulave bhi subject page hi kholenge. */
       window.erPyqOpen = function (examKey, year) {
         erSfReset();
-        if (examKey) erSf.exam = examKey;
-        if (year) erSf.year = String(year);
         showAllPapers = true;
         erSideOnly = "papers";
         openExamKey = null;
@@ -969,7 +1004,7 @@
       };
 
 /* PYQ Subject-wise (15 Dec 2026): Subject -> Chapter -> Part 1/2...
-   Chapter index assets/pyq-chapters.js?v=985 (lazy) — asal original
+   Chapter index assets/pyq-chapters.js?v=986 (lazy) — asal original
    papers ke sawal, chapter shabd-milan se bandhe hue; jinka
    chapter pakka nahi woh "Mixed Questions" mein hain.
    17 Dec 2026 bada sudhaar: Chapter khoj, Part khoj, Chapter
@@ -985,7 +1020,7 @@
   function loadIdx(cb) {
     if (window.__ER_PYQ_CH) return cb();
     var s = document.createElement("script");
-    s.src = "assets/pyq-chapters.js?v=985"; s.onload = cb;
+    s.src = "assets/pyq-chapters.js?v=986"; s.onload = cb;
     s.onerror = function () { cb(); };
     document.head.appendChild(s);
   }

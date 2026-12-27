@@ -104,6 +104,19 @@
   }
   window.erLoginRecordLoadSdk = loadSdk;
 
+  /* Logout par Firebase session band (27 Dec 2026). Dusra account
+     pehle hi login ho to use sign-out nahi karna. */
+  window.erFirebaseSignOut = function (email) {
+    if (!configured()) return Promise.resolve(false);
+    return loadSdk().then(function (fb) {
+      var auth = fb.auth(), u = auth.currentUser;
+      if (u && email && u.email &&
+          String(u.email).toLowerCase() !== String(email).toLowerCase())
+        return false;
+      return auth.signOut().then(function () { return true; });
+    }).catch(function () { return false; });
+  };
+
   /* Login screen par saaf notice — sirf tab jab record asal mein
      chalu ho, warna jhootha vaada nahi. */
   window.erLoginRecordNotice = function () {

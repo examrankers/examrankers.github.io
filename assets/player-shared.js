@@ -438,14 +438,8 @@
         return { effQ: effQ, attempted: attempted, pct: pct };
       }
       function negLostOf(r, t) {
-        if (!r || !t || r.mode !== "exam" || !r.wrong || !t.questions) return 0;
-        var lost = 0;
-        t.questions.forEach(function (q, i) {
-          if (!q || q.del) return;
-          var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-          if (a !== -1 && a !== q.a) lost += (q.neg != null ? q.neg : (t.negEach || 0));
-        });
-        return Math.round(lost * 100) / 100;
+        if (!r || !t || !t.questions || !erPenalise(r.mode)) return 0;
+        return erTally(t, r.answers, r.mode).negLost;
       }
       function startWrongRetry(r, t) {
         var rt = wrongRetryTest(r, t);
@@ -685,7 +679,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         var any = false;
         t.__origIdx.forEach(function (orig, i) {
           var q = t.questions[i];
-          if (!q || q.del) return;
+          if (!q) return;
           var k = -1;
           for (var j = 0; j < secs.length; j++) { if (orig >= secs[j].from && orig <= secs[j].to) { k = j; break; } }
           if (k < 0) return;
@@ -694,10 +688,10 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           st.q++;
           if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
           var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-          if (a === -1) { st.skipped++; return; }
-          st.attempted++;
-          if (erQOk(q, a)) { st.correct++; st.score += t.marksEach; }
-          else { st.wrong++; if (r.mode === "exam") st.score -= (q.neg != null ? q.neg : t.negEach); }
+          var qs = erQScore(q, a, t, r.mode);
+          st.score += qs.marks;
+          if (qs.kind === "skip") st.skipped++;
+          else { st.attempted++; if (qs.kind === "wrong") st.wrong++; else st.correct++; }
         });
         if (!any) return null;
         rows = rows.filter(function (x) { return x.st.q > 0; });
@@ -732,7 +726,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         var idx = [];
         t.questions.forEach(function (q, i) {
           if (q.del) return;
-          if (r.answers && r.answers[i] !== -1 && r.answers[i] !== q.a) idx.push(i);
+          if (r.answers && r.answers[i] !== -1 && !erQOk(q, r.answers[i])) idx.push(i);
         });
         if (!idx.length) return null;
         var qs = idx.map(function (i) { return t.questions[i]; });
@@ -911,17 +905,20 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         html += both ? solExtraBothHtml(solParts.extra, enParts.extra)
           : (enSteps.length && (enMode || !hiSteps.length)) ? solExtraHtml(enParts.extra, "en")
           : solExtraHtml(solParts.extra, "hi");
+        /* dusri bhasha khuli nahi — band details mein, dabane par hi */
         if (enMode && enSteps.length && hiSteps.length && !sameLangText(q.e, enExp)) {
-          html += '<div class="sol-head"><span class="en-chip">हिंदी</span>मुख्य बिंदु</div>' +
+          html += '<details class="er-sol-other"><summary>हिंदी में हल देखें</summary>' +
+            '<div class="sol-head"><span class="en-chip">हिंदी</span>मुख्य बिंदु</div>' +
             '<ol class="sol-steps">' + hiSteps.map(function (s) {
               return '<li>' + esc(s) + '</li>';
-            }).join("") + '</ol>' + solExtraHtml(solParts.extra, "hi");
+            }).join("") + '</ol>' + solExtraHtml(solParts.extra, "hi") + '</details>';
         }
         if (langMode === "hi" && enSteps.length && hiSteps.length && !sameLangText(q.e, enExp)) {
-          html += '<div class="sol-head"><span class="en-chip">EN</span>Key Points</div>' +
+          html += '<details class="er-sol-other"><summary>English में हल देखें</summary>' +
+            '<div class="sol-head"><span class="en-chip">EN</span>Key Points</div>' +
             '<ol class="sol-steps">' + enSteps.map(function (s) {
               return '<li>' + esc(s) + '</li>';
-            }).join("") + '</ol>' + solExtraHtml(enParts.extra, "en");
+            }).join("") + '</ol>' + solExtraHtml(enParts.extra, "en") + '</details>';
         }
         html += enMode
           ? '<div class="sol-note"><b>Remember:</b> try solving it yourself first.</div>'
@@ -1362,24 +1359,18 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         stopTimer();
         clearProgress(session.test.id);
         var s = session, t = s.test;
-        var correct = 0, wrong = 0, skipped = 0, penalty = 0;
-        var grace = 0;
-        t.questions.forEach(function (q, i) {
-          if (q.del) { grace++; return; } /* nirast/adhura sawal: sabko poore ank */
-          if (s.answers[i] === -1) skipped++;
-          else if (erQOk(q, s.answers[i])) correct++;
-          else { wrong++; penalty += (q.neg != null ? q.neg : t.negEach); }
-        });
-        var score = (correct + grace) * t.marksEach - (s.mode === "exam" || s.mode === "hall" ? penalty : 0);
-        score = Math.round(score * 100) / 100;
+        /* ek hi hisaab: erTally — grace Correct/Attempted mein bhi,
+           isliye score 2/200 par Correct 0 wali gadbad nahi */
+        var tally = erTally(t, s.answers, s.mode);
+        var correct = tally.correct, wrong = tally.wrong, skipped = tally.skipped;
+        var score = tally.score;
         var maxScore = Math.round(t.questions.length * t.marksEach * 100) / 100;
-        var attempted = correct + wrong;
-        var accuracy = attempted ? Math.round(correct / attempted * 100) : 0;
+        var accuracy = tally.acc;
         var attemptNo = 1;
         attempts.forEach(function (a) { if (a.testId === t.id) attemptNo++; });
         var result = {
           testId: t.id, name: t.name, en: t.en || "", mode: s.mode, lang: s.lang === "en" ? "en" : "hi", score: score, max: maxScore,
-          correct: correct, wrong: wrong, skipped: skipped, accuracy: accuracy,
+          correct: correct, wrong: wrong, skipped: skipped, grace: tally.grace, accuracy: accuracy,
           timeUsed: s.elapsed, answers: s.answers.slice(), auto: auto,
           qTimes: (s.qTimes || []).slice(), marked: (s.marked || []).slice(),
           firstAns: (s.firstAns || []).slice(), changes: (s.changes || []).slice(), conf: (s.conf || []).slice(),

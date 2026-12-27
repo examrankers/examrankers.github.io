@@ -474,6 +474,9 @@ function erSeriesFilterSync() {
     var btn = p.querySelector(".er-more-tests");
     var shown = parseInt(p.getAttribute("data-er-shown") || "12", 10);
     if (!(shown >= 12)) shown = 12;
+    /* fix-pyq 27Dec: desktop par more-button CSS se band hai,
+       isliye wahan fold hi nahi — saare test khule dikhein. */
+    if (window.innerWidth > 640) shown = prows.length;
     var fold = prows.length > shown;
     prows.forEach(function (row, i) {
       row.classList.toggle("er-row-fold", i >= shown);
@@ -488,7 +491,12 @@ function erSeriesFilterSync() {
         ? "Show more tests \u00b7 " + (prows.length - shown) + " more \u25be"
         : "\u0914\u0930 \u091f\u0947\u0938\u094d\u091f \u0926\u093f\u0916\u093e\u0913 \u00b7 \u092c\u093e\u0915\u0940 " + (prows.length - shown) + " \u091f\u0947\u0938\u094d\u091f \u25be");
       btn.hidden = false;
-      if (prows[shown - 1].nextSibling !== btn) p.insertBefore(btn, prows[shown - 1].nextSibling);
+      /* fix-pyq 27Dec: row ka parent panel nahi bhi ho sakta hai
+         (chapter-wise mein .yct-chapter) — button row ke apne
+         parent mein lagao, warna NotFoundError aur 12 se aage
+         ke test band reh jaate the. */
+      var _anchor = prows[shown - 1], _par = _anchor.parentNode || p;
+      if (_anchor.nextSibling !== btn) _par.insertBefore(btn, _anchor.nextSibling);
     } else if (btn) btn.hidden = true;
   });
   document.querySelectorAll(".test-list .year-divider").forEach(function (div) {

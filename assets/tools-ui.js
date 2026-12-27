@@ -1,6 +1,6 @@
 /* ExamRankers tools code (12 Dec 2026 speed split 2).
    My Progress (dashboard), Study Plan (plan), सवाल खोज
-   (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js?v=985
+   (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js?v=986
    mein tha aur har page par load hota tha. Ab pehli baar inmein
    se koi page khulne par hi load hota hai (erLoadTools).
    Naya sudhaar yahin karo; planLoad/planSave app.js mein bhi
@@ -4318,7 +4318,7 @@
          pehle se load kar deta hai. ===== */
 
       /* er-big23: Chapter-wise Analysis — asal chapter data se.
-         PYQ paper ke har sawal ka chapter assets/pyq-chapters.js?v=985
+         PYQ paper ke har sawal ka chapter assets/pyq-chapters.js?v=986
          ke index mein hai (subject -> chapter -> [paper, sawal]);
          wahi se is attempt ke chapter aankde bante hain. Sirf
          apna attempt, dusre student ka koi data nahi. Jahan
@@ -4332,7 +4332,7 @@
           if (!box || !t || !t.questions) return;
           var rows = {}, order = [];
           t.questions.forEach(function (q, i) {
-            if (!q || q.del) return;
+            if (!q) return;
             var name = q.chapter || q.topic || q.subject || q.sec || "";
             if (!name && t.sections) {
               for (var s = 0; s < t.sections.length; s++) {
@@ -4352,8 +4352,9 @@
             if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
             var a = (r.answers && typeof r.answers[i] === "number")
               ? r.answers[i] : -1;
-            if (a === -1) st.sk++;
-            else { st.att++; if (a === q.a) st.cor++; else st.wr++; }
+            var qs = erQScore(q, a, t, r.mode);
+            if (qs.kind === "skip") st.sk++;
+            else { st.att++; if (qs.kind === "wrong") st.wr++; else st.cor++; }
           });
           if (!order.length) return;
           order.sort(function (x, y) {
@@ -4439,7 +4440,7 @@
           });
           var rows = {}, order = [];
           t.questions.forEach(function (q, i) {
-            if (!q || q.del) return;
+            if (!q) return;
             var m = byQ[i];
             if (!m) return;
             var key = m.subj + "||" + m.ch;
@@ -4453,10 +4454,11 @@
             if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
             var a = (r.answers && typeof r.answers[i] === "number")
               ? r.answers[i] : -1;
-            if (a === -1) st.sk++;
+            var qs = erQScore(q, a, t, r.mode);
+            if (qs.kind === "skip") st.sk++;
             else {
               st.att++;
-              if (a === q.a) st.cor++; else st.wr++;
+              if (qs.kind === "wrong") st.wr++; else st.cor++;
             }
           });
           if (!order.length) return;
@@ -4527,13 +4529,14 @@
         }
         if (window.__ER_PYQ_CH) { build(); return; }
         var sc = document.createElement("script");
-        sc.src = "assets/pyq-chapters.js?v=985";
+        sc.src = "assets/pyq-chapters.js?v=986";
         sc.onload = build;
         sc.onerror = function () { erSubjectWiseFill(r, t, box); };
         document.head.appendChild(sc);
       }
 
       function renderAnalysis(r, t) {
+        erNormResult(r, t);
         if (findCat(r.testId))
           erSaveView({ v: "analysis", id: r.testId, at: r.attemptedAt });
         clearLastResult();
@@ -4773,7 +4776,12 @@
         solState.idx = i;
         var q = t.questions[i];
         var letters = ["A", "B", "C", "D", "E"];
-        var lang = t.langLock || r.lang || "both";
+        /* default chuni bhasha hi — dono ek saath kabhi nahi;
+           purane attempt mein lang na ho to UI ki bhasha */
+        var lang = (t.langLock === "en" || t.langLock === "hi") ? t.langLock
+          : (r.lang === "en" || r.lang === "hi") ? r.lang
+          : (window.erUiLangPref === "en" ? "en" : "hi");
+        erNormResult(r, t);
         var mine = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
         var state = q.del ? "deleted" : (mine === -1 ? "skip" : (erQOk(q, mine) ? "ok" : "bad"));
         /* Re-attempt fresh (13 Dec 2026): toggle ON par purana
@@ -4797,7 +4805,7 @@
             : state === "ok"
               ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
               : state === "bad"
-                ? '<span class="meta-pill pill-bad">Marks ' + (r.mode === "exam" && negTxt !== "0" ? "−" + negTxt : "0") + '</span>'
+                ? '<span class="meta-pill pill-bad">Marks ' + (erPenalise(r.mode) && negTxt !== "0" ? "−" + negTxt : "0") + '</span>'
                 : '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>';
         var statePill = reFresh ? ""
           : reDone
@@ -4813,12 +4821,12 @@
           return '<div class="opt-rows">' + list.map(function (opt, oi) {
             var cls = "opt-row", inner = '<span class="dot"></span>';
             if (!reFresh && !q.del && erQOk(q, oi)) { cls += " right"; inner = TB_ICONS.tick; }
-            else if (!reFresh && !q.del && (reDone ? reChoice : mine) === oi && (reDone ? reChoice : mine) !== q.a) { cls += " wrong"; inner = TB_ICONS.cross; }
+            else if (!reFresh && !q.del && (reDone ? reChoice : mine) === oi && !erQOk(q, reDone ? reChoice : mine)) { cls += " wrong"; inner = TB_ICONS.cross; }
             if (reDone && reChoice === oi) cls += " re-chosen";
             var optLabel = 'Option ' + letters[oi] + ': ' + optTextLabel(q, oi, figLang || lang) +
               (reFresh ? '' :
                !q.del && erQOk(q, oi) ? ' — Correct answer' :
-               (!q.del && (reDone ? reChoice : mine) === oi && (reDone ? reChoice : mine) !== q.a) ? ' — Your incorrect answer' : '');
+               (!q.del && (reDone ? reChoice : mine) === oi && !erQOk(q, reDone ? reChoice : mine)) ? ' — Your incorrect answer' : '');
             return '<button class="' + cls + '" data-reopt="' + oi + '" type="button" aria-label="' + esc(optLabel).replace(/"/g, "&quot;") + '"' + (solState.reattemptOn ? "" : " disabled") + '>' +
               '<span class="radio" aria-hidden="true">' + inner + '</span>' +
               '<span class="opt-letter num">' + letters[oi] + '</span>' +
@@ -4945,6 +4953,10 @@
         }
 
         var helpfulVal = r.helpful[i] || "";
+        /* heading dikhne wale hal ki bhasha mein */
+        var solHeadEn = (lang === "en" && enSteps.length) || (!hiSteps.length && enSteps.length);
+        var solHead = solHeadEn ? "Key Points" : "मुख्य बिंदु";
+        var solTab = lang === "en" ? "Solution" : "हल";
         /* YCT: ek hi verbatim Solution block — numbered steps (sirf
            formatting), koi invented line nahi, koi Mistake Points nahi */
         function yctSolHtml() {
@@ -4972,12 +4984,13 @@
               solExtraHtml(enParts.extra, "en"),
               '<span class="en-chip">EN</span>');
           }
-          return '<div class="sol-tabs"><span class="sol-tab" aria-current="page">Solution</span></div>' +
+          return '<div class="sol-tabs"><span class="sol-tab" aria-current="page">' + solTab + '</span></div>' +
             '<div class="sol-body"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (lang === "en" ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (lang === "en" ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>' +
             (correctLine ? '<p class="sol-correct-line">' + correctLine + '</p>' : '') +
             solLangNote +
-            '<h3 class="sol-subhead">' + TB_ICONS.key + (solBoth ? 'मुख्य बिंदु / Key Points' : 'Key Points') + '</h3>' +
-            '<ul class="key-points">' + ySteps + '</ul>' + yExtra + enSolHtml +
+            '<h3 class="sol-subhead">' + TB_ICONS.key + solHead + '</h3>' +
+            '<ul class="key-points">' + ySteps + '</ul>' + yExtra +
+            (enSolHtml ? '<details class="er-sol-other"><summary>' + (lang === "en" ? "हिंदी में हल देखें" : "English में हल देखें") + '</summary>' + enSolHtml + '</details>' : '') +
             (qTime > 0 ? (lang === "en"
               ? '<p class="yct-note">You spent <span class="num">' + fmtTime(qTime) + '</span> on this question' + ((t.minutes > 0 && t.questions.length && qTime > 2 * (t.minutes * 60 / t.questions.length)) ? ' — more than the average budget' : '') + '.</p>'
               : '<p class="yct-note">इस सवाल पर <span class="num">' + fmtTime(qTime) + '</span> लगे' + ((t.minutes > 0 && t.questions.length && qTime > 2 * (t.minutes * 60 / t.questions.length)) ? ' — औसत बजट से ज़्यादा समय' : '') + '।</p>') : '') +
@@ -4989,15 +5002,15 @@
         }
 
         var solHtml = (t.theme === "yct") ? yctSolHtml() :
-          '<div class="sol-tabs"><span class="sol-tab" aria-current="page">Solution</span></div>' +
+          '<div class="sol-tabs"><span class="sol-tab" aria-current="page">' + solTab + '</span></div>' +
           '<div class="sol-body"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (lang === "en" ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (lang === "en" ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>' +
             (correctLine ? '<p class="sol-correct-line">' + correctLine + '</p>' : '') +
             solLangNote +
-            '<h3 class="sol-subhead">' + TB_ICONS.key + (solBoth ? 'मुख्य बिंदु / Key Points' : 'Key Points') + '</h3>' +
+            '<h3 class="sol-subhead">' + TB_ICONS.key + solHead + '</h3>' +
             '<ul class="key-points">' + keyPoints + '</ul>' +
             solExtraBlock + (enSolBlock ? '<details class="er-sol-other"><summary>' + (lang === "en" ? "हिंदी में हल देखें" : "English में हल देखें") + '</summary>' + enSolBlock + '</details>' : '') + /* er-m2205 ek samay ek bhasha */
             (mistakePoints
-              ? '<h3 class="sol-subhead mistake">' + TB_ICONS.alert + 'Mistake Points</h3>' +
+              ? '<h3 class="sol-subhead mistake">' + TB_ICONS.alert + (lang === "en" ? 'Mistake Points' : 'गलती के बिंदु') + '</h3>' +
                 '<ul class="key-points">' + mistakePoints + '</ul>'
               : '') +
             '<div class="helpful-row"><span>Was the solution helpful?</span>' +
@@ -5023,7 +5036,7 @@
         }
         function solFilterMatch(st, pi) {
           if (solState.filter === "all") return true;
-          if (solState.filter === "correct") return st === "ok";
+          if (solState.filter === "correct") return st === "ok" || st === "deleted";
           if (solState.filter === "incorrect") return st === "bad";
           if (solState.filter === "unattempted") return st === "skip";
           if (solState.filter === "saved") return !!(r.savedQs && r.savedQs[pi]);
@@ -5062,7 +5075,7 @@
           for (var pi = sec.from; pi <= sec.to && pi < t.questions.length; pi++) {
             var st = qState(pi);
             c.total++;
-            if (st === "ok") c.correct++;
+            if (st === "ok" || st === "deleted") c.correct++;
             else if (st === "bad") c.wrong++;
             else if (st === "skip") c.skipped++;
           }
@@ -5081,8 +5094,8 @@
           var st = qState(pi);
           var reSt = !solState.reattemptOn ? st
             : (r.reattempt[pi] == null ? "skip"
-              : (r.reattempt[pi] === t.questions[pi].a && !t.questions[pi].del ? "ok" : "bad"));
-          var cls = "pal-tile " + (reSt === "ok" ? "st-correct" : reSt === "bad" ? "st-incorrect" : "st-unattempted");
+              : (erQOk(t.questions[pi], r.reattempt[pi]) && !t.questions[pi].del ? "ok" : "bad"));
+          var cls = "pal-tile " + (reSt === "ok" || reSt === "deleted" ? "st-correct" : reSt === "bad" ? "st-incorrect" : "st-unattempted");
           if (pi === i) cls += " is-current";
           if (!solFilterMatch(st, pi)) cls += " dim";
           var spd = solState.reattemptOn ? "" : speedCls(pi);

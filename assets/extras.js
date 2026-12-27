@@ -110,7 +110,7 @@ function __erExtrasStyle(id, css) {
       window.addEventListener("online", netState);
       netState();
       /* Install button lazy (13 Dec 2026): button ka poora UI
-         assets/pwa-install.js?v=985 mein hai, sirf beforeinstallprompt
+         assets/pwa-install.js?v=986 mein hai, sirf beforeinstallprompt
          aane par load hota hai. Stub event yaad rakh leta hai,
          isliye pehli baar bhi button dikhta hai. */
       window.addEventListener("beforeinstallprompt", function (e) {
@@ -120,7 +120,7 @@ function __erExtrasStyle(id, css) {
         if (window.__erPwaInstallLoading) return;
         window.__erPwaInstallLoading = 1;
         var s = document.createElement("script");
-        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js?v=985"; s.async = true;
+        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js?v=986"; s.async = true;
         s.onerror = function () { window.__erPwaInstallLoading = 0; };
         document.head.appendChild(s);
       });
@@ -129,7 +129,7 @@ function __erExtrasStyle(id, css) {
       });
       /* Naya version suchna (13 Dec 2026): khula tab har 30 minute,
          tab wapas dikhne aur online aane par naya version jaanchta
-         hai. Suchna ka poora UI assets/sw-notice.js?v=985 mein hai aur
+         hai. Suchna ka poora UI assets/sw-notice.js?v=986 mein hai aur
          sirf naya worker sambhalne par lazy-load hota hai — aam
          session use download/parse nahi karta. Test/instructions
          chalte ya type karte samay suchna nahi aati, surakshit
@@ -146,7 +146,7 @@ function __erExtrasStyle(id, css) {
           if (erSwLoading) { if (cb) erSwLoading.push(cb); return; }
           erSwLoading = cb ? [cb] : [];
           var s = document.createElement("script");
-          s.src = "assets/sw-notice.js?v=985"; s.async = true;
+          s.src = "assets/sw-notice.js?v=986"; s.async = true;
           s.onload = function () {
             var q = erSwLoading; erSwLoading = null;
             q.forEach(function (f) { f(); });
@@ -200,7 +200,7 @@ function __erExtrasStyle(id, css) {
     })();
     
 /* er-offline lazy (13 Dec 2026): offline pack/series/size ka
-   poora code assets/offline-ui.js?v=985 mein hai aur ab sirf saved
+   poora code assets/offline-ui.js?v=986 mein hai aur ab sirf saved
    pack / series-exams-instructions page / us taraf ke sanket
    (hover/focus/click) / homepage scroll / profile sanket par
    load hota hai — aam homepage session use download/parse
@@ -214,7 +214,7 @@ function __erExtrasStyle(id, css) {
     loading = cb ? [cb] : [];
     if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
-    s.src = "assets/offline-ui.js?v=985"; s.async = true;
+    s.src = "assets/offline-ui.js?v=986"; s.async = true;
     s.onload = function () {
       var done = function () {
         var q = loading; loading = null;
@@ -294,7 +294,7 @@ function __erExtrasStyle(id, css) {
 })();
 
 /* er-settings lazy (13 Dec 2026): kam-data + padhne-suvidha ka
-   poora code assets/settings-ui.js?v=985 mein hai aur ab sirf saved
+   poora code assets/settings-ui.js?v=986 mein hai aur ab sirf saved
    pasand / dheema internet / profile button (hover/focus/click)
    par load hota hai — bina pasand wale aam session use
    download/parse nahi karte. Stub turant erLowDataOn, chuni
@@ -358,7 +358,7 @@ function __erExtrasStyle(id, css) {
     loading = cb ? [cb] : [];
     if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
-    s.src = "assets/settings-ui.js?v=985"; s.async = true;
+    s.src = "assets/settings-ui.js?v=986"; s.async = true;
     s.onload = function () {
       var done = function () {
         var q = loading; loading = null;
@@ -393,7 +393,7 @@ function __erExtrasStyle(id, css) {
 __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:center;border:1.5px solid var(--line,#d7dee8);border-radius:999px;overflow:hidden;background:var(--surface,#fff);flex:none}\n.er-ui-lang button{border:0;background:transparent;color:var(--muted,#5b6b7f);font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;cursor:pointer;line-height:1.2}\n.er-ui-lang button.on{background:var(--tb-cyan,#0891b2);color:#fff}\n@media(max-width:640px){.er-ui-lang button{font-size:11px;padding:4px 6px}}\n.series-lang,.test-lang,.card-lang{background:rgba(8,145,178,.10);border:1px solid rgba(8,145,178,.35);border-radius:999px;padding:2px 10px}\n.test-lang,.card-lang{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0090c1}\n.er-lang-ask{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1200;background:var(--surface,#fff);color:var(--ink,#141a24);border:1.5px solid var(--line,#d7dee8);border-radius:16px;box-shadow:0 12px 40px rgba(10,25,47,.25);padding:14px 16px;text-align:center;max-width:min(92vw,420px)}\n.er-lang-ask p{margin:0 0 10px;font-weight:700;font-size:15px}\n.er-lang-ask .row{display:flex;gap:10px;justify-content:center}\n.er-lang-ask .row button{font:inherit;font-weight:800;font-size:15px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--tb-cyan,#0891b2);background:transparent;color:var(--tb-cyan,#0891b2);cursor:pointer}\n.er-lang-ask .row button:hover{background:var(--tb-cyan,#0891b2);color:#fff}\n.er-lang-ask .x{position:absolute;top:4px;right:8px;border:0;background:transparent;font-size:16px;cursor:pointer;color:var(--muted,#5b6b7f);padding:6px}\n");
 /* Interface bhasha: header mein हिंदी | English switch, default
    Hindi, chunav erUiLang mein (logout par stash, wahi account
-   par wapas). Bhaari hissa assets/lang-ui.js?v=985 mein hai — English
+   par wapas). Bhaari hissa assets/lang-ui.js?v=986 mein hai — English
    pref par turant, pehli baar 700ms par load; returning
    Hindi user par load NAHI hota — pref watcher (login/
    logout/dusra tab) isi stub mein hai. Dictionary sirf
@@ -411,7 +411,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (loading) { if (cb) loading.push(cb); return; }
     loading = cb ? [cb] : [];
     var s = document.createElement("script");
-    s.src = "assets/lang-ui.js?v=985"; s.async = true;
+    s.src = "assets/lang-ui.js?v=986"; s.async = true;
     s.onload = function () {
       var q = loading; loading = null;
       q.forEach(function (f) { f(); });
@@ -490,6 +490,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     wrap.id = "er-ui-lang";
     wrap.setAttribute("role", "group");
     wrap.setAttribute("aria-label", "Language");
+    wrap.title = "हर टेस्ट में एक समय पर एक ही भाषा — केवल Hindi या केवल English";
     wrap.innerHTML = '<button type="button" data-ui-lang="hi">Hindi</button>' +
       '<button type="button" data-ui-lang="en">English</button>';
     var langWrap = host.querySelector(".lang-wrap");
@@ -519,7 +520,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   else start();
 })();
 /* Speed split (13 Dec 2026): zoom/keyboard/modal/status/
-   result/home-card ke trigger assets/extras-lazy.js?v=985 mein hain —
+   result/home-card ke trigger assets/extras-lazy.js?v=986 mein hain —
    pehle paint ke liye zaroori nahi. Halka stub: khaali samay
    (idle) ya pehle sparsh/kunji/scroll par load; Data Saver/2g
    par idle load nahi, sirf asal istemaal par. Pehla figure
@@ -532,7 +533,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (loading || window.__erExtrasLazy) return;
     loading = true;
     var s = document.createElement("script");
-    s.src = "assets/extras-lazy.js?v=985";
+    s.src = "assets/extras-lazy.js?v=986";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {} /* er-m1817 */
     s.onload = function () { window.__erExtrasLazy = 1; };
@@ -693,14 +694,14 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (done["assets/t/" + id + ".js"] || count >= 6) return;
     if (!allowed()) return;
     count++;
-    warm("assets/test-ui.js?v=985");
-    warm("assets/player-shared.js?v=985");
+    warm("assets/test-ui.js?v=986");
+    warm("assets/player-shared.js?v=986");
     warm("assets/t/" + id + ".js");
-    if (!done["assets/test.css?v=985"]) {
-      done["assets/test.css?v=985"] = 1;
+    if (!done["assets/test.css?v=986"]) {
+      done["assets/test.css?v=986"] = 1;
       var lc = document.createElement("link");
       lc.rel = "prefetch"; lc.as = "style";
-      lc.href = "assets/test.css?v=985";
+      lc.href = "assets/test.css?v=986";
       document.head.appendChild(lc);
     }
   }
@@ -2317,7 +2318,7 @@ f();0/*er-old18 interval band*/;})();
       screen dekhkar student ko lagega nahi ki test atka hai. */
 (function(){
   if(window.__erM0800)return; window.__erM0800=1;
-  var BUNDLE=["assets/test.css?v=985","assets/player-shared.js?v=985","assets/test-ui.js?v=985"];
+  var BUNDLE=["assets/test.css?v=986","assets/player-shared.js?v=986","assets/test-ui.js?v=986"];
   var prefetched={};
   function prefetch(url){
     if(prefetched[url])return; prefetched[url]=1;
@@ -2350,12 +2351,28 @@ f();0/*er-old18 interval band*/;})();
       '<div class="er-open-txt">'+(hi?"टेस्ट खुल रहा है…":"Opening your test…")+'</div>'+
       '<div class="er-open-sub">'+(hi?"धीमे इंटरनेट पर थोड़ा समय लग सकता है, पेज बंद न करें।":"On a slow connection this can take a few seconds. Please keep this page open.")+'</div>';
     document.body.appendChild(d);
-    var t0=Date.now();
-    var iv=setInterval(function(){
-      if(document.querySelector(".instr-page,.opt-row")||Date.now()-t0>20000){
-        clearInterval(iv); d.remove();
-      }
-    },200);
+    /* er-fix-loader 27Dec: parda pehle sirf interval se hatta tha;
+       governor interval ko 1200ms karke player khulte hi callback rok
+       deta hai, isliye Begin jaldi dabane par parda poore test par
+       chipka rehta tha aur bina-login Start par login card dhaka
+       rehta tha. Ab teen raaste, jo pehle ho jaye:
+       (1) setTimeout hard-hide 2.5s — governor setTimeout nahi rokta;
+       (2) 200ms jaanch — Instructions/player/login-modal dikhte hi hide;
+       (3) turant jaanch. Hide ek hi baar, dono timer saaf. */
+    var gone=false;
+    function ready(){
+      if(document.querySelector(".instr-page,.player-page .opt-row"))return true;
+      var lm=document.getElementById("er-login-modal");
+      return !!(lm&&!lm.hidden&&lm.getClientRects().length);
+    }
+    function hide(){
+      if(gone)return; gone=true;
+      clearInterval(iv); clearTimeout(hard);
+      if(d.parentNode)d.remove();
+    }
+    var iv=setInterval(function(){ if(ready())hide(); },200);
+    var hard=setTimeout(hide,2500);
+    if(ready())hide();
   }
   document.addEventListener("pointerdown",function(e){
     var t=e.target;
@@ -2957,13 +2974,13 @@ function canonMap(el,c,small,fig){
     kinare se alag, glass card jaisa; size/position koi fixer nahi
     badal sakta. Selected state mein sirf rang/glow badlega. */
  if(c.contains('q-text'))return sol?{'font-size':'16px','line-height':'1.5','margin':'0px','padding':'0px','height':'144px','max-height':'144px','overflow-y':'auto','mask-image':'none','transform':'none'}
-  :{'font-size':wide?'18px':'16.5px','line-height':'1.5','margin':'0px','padding':wide?'12px 16px':'11px 13px','height':'auto','max-height':wide?(fig?'19svh':'26svh'):'19svh','min-height':'52px','overflow':'auto','overflow-y':'auto','overflow-x':'hidden','flex':'0 0 auto','box-sizing':'border-box','mask-image':'none','transform':'none','width':'auto','max-width':'100%'};
+  :{'font-size':wide?'18px':'16.5px','line-height':wide?'27px':'25.5px','margin':'0px','padding':wide?'14px 18px':'0px','height':wide?(fig?'auto':'100%'):'auto','max-height':wide?(fig?'64px':'100%'):'none','min-height':'0px','overflow':'auto','overflow-y':'auto','overflow-x':'hidden','flex':'0 0 auto','box-sizing':'border-box','mask-image':'none','transform':'none','width':'auto','max-width':'100%'};
  if(c.contains('er-stem'))return sol?{'flex':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':fig?'none':'clamp(72px,calc(100svh - 556px),148px)','overflow-y':'auto','margin':'0px','padding':'2px 4px 2px 0px','scrollbar-width':'none','position':'relative'}
-  :{'flex':'0 0 auto','transition':'none','min-height':'0px','height':'auto','max-height':fig?'340px':(wide?'228px':'196px'),'overflow-y':'auto','overflow-x':'hidden','margin':'0px','padding':wide?'18px 22px':'14px 16px','scrollbar-width':'thin','position':'relative','box-sizing':'border-box','width':'auto','max-width':'100%','transform':'none'};
- if(c.contains('opt-rows'))return fig===2?{'gap':'8px','flex':'0 0 auto','margin':'0px','padding':'0px','display':'grid','grid-template-columns':'1fr 1fr','width':'auto','max-width':'100%','transform':'none','overflow':'visible'}
+  :{'flex':'0 0 auto','transition':'none','min-height':'var(--er-stem-h)','height':'var(--er-stem-h)','max-height':'var(--er-stem-h)','overflow-y':'auto','overflow-x':'hidden','margin':'0px','padding':wide?'0px':'14px 16px','scrollbar-width':'thin','position':'relative','box-sizing':'border-box','width':'auto','max-width':'100%','transform':'none'};
+ if(c.contains('opt-rows'))return fig?{'gap':'8px','flex':'0 0 auto','margin':'0px','padding':'0px','display':'grid','grid-template-columns':'1fr 1fr','width':'auto','max-width':'100%','transform':'none','overflow':'visible'}
   :{'gap':wide?'10px':'8px','flex':'0 1 auto','margin':'0px','padding':'0px','display':wide?'grid':'flex','grid-template-columns':wide?'1fr 1fr':'none','flex-direction':'column','width':'auto','max-width':'100%','transform':'none','overflow':'visible'};
- if(c.contains('opt-wrap'))return{'flex':'0 0 auto','display':'flex','min-height':fig===2?'104px':'0px','height':'auto','margin':'0px','padding':'0px','position':'relative','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'};
- if(c.contains('opt-row'))return{'min-height':fig===2?'104px':(sol?'54px':(wide?'56px':'52px')),'height':'auto','width':'100%','max-width':'100%','padding':fig===2?'8px 30px 8px 10px':(sol?'4px 38px 4px 10px':'8px 42px 8px 12px'),'transition':'background-color .16s ease,border-color .16s ease','font-size':wide?'16.5px':'16px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin':'0px','box-sizing':'border-box','overflow':'visible','border-width':'1.5px','transform':'none','position':'relative'};
+ if(c.contains('opt-wrap'))return{'flex':'0 0 auto','display':'flex','min-height':'var(--er-opt-h)','height':'var(--er-opt-h)','max-height':'var(--er-opt-h)','margin':'0px','padding':'0px','position':'relative','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'};
+ if(c.contains('opt-row'))return{'min-height':sol?'54px':'var(--er-opt-h)','height':sol?'auto':'var(--er-opt-h)','max-height':sol?'none':'var(--er-opt-h)','width':'100%','max-width':'100%','padding':sol?'4px 38px 4px 10px':'7px 42px 7px 12px','transition':'background-color .16s ease,border-color .16s ease','font-size':wide?'16.5px':'16px','line-height':'1.35','flex':'1 1 auto','align-items':'center','margin':'0px','box-sizing':'border-box','overflow':'visible','border-width':'1.5px','transform':'none','position':'relative'};
  if(c.contains('opt-text'))return (el.querySelector&&el.querySelector('img'))?{'font-size':'0','line-height':'0'}:{'font-size':wide?'16.5px':'16px','line-height':'1.35','margin':'0px','padding':'0px','transform':'none'};
  if(c.contains('opt-letter'))return{'flex':'0 0 auto','width':wide?'38px':'36px','height':wide?'38px':'36px','min-width':wide?'38px':'36px','margin':'0px','padding':'0px','transform':'none','box-sizing':'border-box'};
  if(c.contains('elim-btn'))return{'position':'absolute','right':'6px','top':'50%','width':'40px','height':'40px','min-width':'40px','min-height':'40px','margin':'-20px 0px 0px','padding':'0px','flex':'0 0 auto','box-sizing':'border-box'};
@@ -2976,23 +2993,23 @@ function canonMap(el,c,small,fig){
  if(c.contains('tb-top-right'))return{'height':'40px','min-height':'40px','max-height':'40px','display':'flex','align-items':'center','gap':'6px','flex':'0 0 auto','margin':'0px','padding':'0px','transform':'none','box-sizing':'border-box'};
  if(c.contains('q-timer'))return{'width':'106px','min-width':'106px','max-width':'106px','height':wide?'40px':'40px','min-height':'40px','max-height':'40px','flex':'0 0 auto','display':'inline-flex','align-items':'center','justify-content':'center','gap':'6px','margin':'0px','padding':'0px 10px','box-sizing':'border-box','transform':'none','white-space':'nowrap'};
  if(c.contains('tb-sections'))return sol?{'height':'auto','min-height':'0','max-height':'none','flex':'0 0 auto','overflow-x':'visible','overflow-y':'visible','display':'flex','flex-wrap':'wrap','align-items':'center'}
-  :{'height':'42px','min-height':'42px','max-height':'42px','flex':'0 0 auto','margin':wide?'8px 14px 0px':'8px 10px 0px','padding':wide?'5px 8px':'4px','display':'flex','flex-wrap':'nowrap','align-items':'center','gap':'4px','overflow-x':'auto','overflow-y':'hidden','box-sizing':'border-box','width':'auto','max-width':'none','position':'relative','transform':'none','scrollbar-width':'none'};
+  :{'height':wide?'42px':'38px','min-height':wide?'42px':'38px','max-height':wide?'42px':'38px','flex':'0 0 auto','margin':wide?'8px 14px 0px':'8px 10px 0px','padding':wide?'5px 8px':'4px','display':'flex','flex-wrap':'nowrap','align-items':'center','gap':'4px','overflow-x':'auto','overflow-y':'hidden','box-sizing':'border-box','width':'auto','max-width':'none','position':'relative','transform':'none','scrollbar-width':'none'};
  if(c.contains('sections-label'))return{'flex':'0 0 auto','margin':'0px 6px 0px 2px','padding':'0px','white-space':'nowrap','transform':'none','display':wide?'block':'none'};
  if(c.contains('section-pill'))return{'height':'30px','min-height':'30px','max-height':'30px','flex':'0 0 auto','min-width':wide?'92px':'58px','white-space':'nowrap','overflow':'hidden','text-overflow':'ellipsis','font-size':'13.5px','line-height':'30px','text-align':'center','padding':'0px 12px','margin':'0px','box-sizing':'border-box','transform':'none','display':'block'};
  if(c.contains('q-prog'))return{'height':'3px','min-height':'3px','max-height':'3px','flex':'0 0 auto','margin':wide?'8px 22px 0px':'7px 16px 0px','padding':'0px','width':'auto','max-width':'none','transform':'none','overflow':'hidden'};
  if(c.contains('q-head-row'))return sol?{'flex':'0 0 auto','margin':'0px','padding':'5px 6px','gap':'4px','height':'46px','min-height':'46px','max-height':'46px','display':'flex','flex-wrap':'nowrap','align-items':'center','overflow':'hidden'}
-  :{'flex':'0 0 auto','margin':'0px','padding':'6px 10px','gap':'5px','height':'auto','min-height':'0px','max-height':'none','display':'flex','flex-wrap':'wrap','align-items':'center','overflow':'visible','box-sizing':'border-box','width':'auto','max-width':'100%','position':'relative','transform':'none'};
+  :{'flex':'0 0 auto','margin':'0px','padding':'6px 10px','gap':'5px','height':'var(--er-head-h)','min-height':'var(--er-head-h)','max-height':'var(--er-head-h)','display':'flex','flex-wrap':'wrap','align-items':'center','overflow':'visible','box-sizing':'border-box','width':'auto','max-width':'100%','position':'relative','transform':'none'};
  if(c.contains('q-tools'))return (c.contains('tools-open')&&!wide)?{'height':'auto','max-height':'60svh','flex':'1 1 100%','display':'grid','grid-template-columns':'repeat(3,1fr)','gap':'8px','width':'100%','overflow-y':'auto','margin':'0px','padding':'0px','transform':'none'}
-  :{'height':wide?'auto':'36px','min-height':'36px','max-height':wide?'none':'36px','flex':'1 1 100%','display':'flex','gap':'4px','row-gap':'6px','width':'100%','min-width':'0px','max-width':'100%','overflow-x':wide?'visible':'auto','overflow-y':'hidden','flex-wrap':wide?'wrap':'nowrap','margin':'0px','padding':'0px','order':'5','transform':'none','scrollbar-width':'none','box-sizing':'border-box'};
+  :{'height':'var(--er-tools-h)','min-height':'var(--er-tools-h)','max-height':'var(--er-tools-h)','flex':'1 1 100%','display':'flex','gap':'4px','row-gap':'6px','width':'100%','min-width':'0px','max-width':'100%','overflow-x':'hidden','overflow-y':'hidden','flex-wrap':'nowrap','margin':'0px','padding':'0px','order':'5','transform':'none','scrollbar-width':'none','box-sizing':'border-box'};
  if(c.contains('tb-sections-right'))return{'height':'34px','min-height':'34px','max-height':'34px','margin':'0px 0px 0px auto','padding':'0px','display':'flex','gap':'4px','flex':'0 0 auto','transform':'none'};
- if(el.tagName==='BUTTON'&&el.closest&&el.closest('.q-tools'))return{'height':'34px','min-height':'34px','max-height':'34px','flex':wide?'1 1 auto':'0 1 auto','min-width':wide?'max-content':'0px','width':'auto','white-space':'nowrap','margin':'0px','padding':'0px 6px','font-size':'11.5px','overflow':'hidden','text-overflow':'ellipsis','transform':'none','box-sizing':'border-box'};
- if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'height':'34px','min-height':'34px','max-height':'34px','width':sol?'calc(50% - 3px)':'98px','max-width':sol?'calc(50% - 3px)':'98px','min-width':'0px','padding':'0px 24px 0px 10px','font-size':'13px','margin':'0px','transform':'none','box-sizing':'border-box'};
+ if(el.tagName==='BUTTON'&&el.closest&&el.closest('.q-tools'))return{'height':'34px','min-height':'34px','max-height':'34px','flex':'1 1 0px','min-width':wide?'max-content':'0px','width':'auto','white-space':'nowrap','margin':'0px','padding':'0px 6px','font-size':'11.5px','overflow':'hidden','text-overflow':'ellipsis','transform':'none','box-sizing':'border-box'};
+ if((el.tagName==='SELECT'||el.tagName==='BUTTON')&&el.closest&&el.closest('.tb-sections-right'))return{'display':(!wide&&!sol&&el.id==='player-filter')?'none':'block','height':'34px','min-height':'34px','max-height':'34px','width':sol?'calc(50% - 3px)':'98px','max-width':sol?'calc(50% - 3px)':'98px','min-width':'0px','padding':'0px 24px 0px 10px','font-size':'13px','margin':'0px','transform':'none','box-sizing':'border-box'};
  if(c.contains('palette-rail'))return wide?{'position':'absolute','top':'8px','right':'14px','bottom':'74px','flex':'0 0 340px','width':'340px','min-width':'340px','max-width':'340px','margin':'0px','padding':'12px','max-height':'none','min-height':'0px','overflow-y':'auto','overflow-x':'hidden','box-sizing':'border-box','scrollbar-gutter':'stable'}
   :{'margin':'0px','padding':'12px 12px calc(12px + env(safe-area-inset-bottom))','max-height':'82svh','overflow-y':'auto','overflow-x':'hidden','box-sizing':'border-box','width':'auto','max-width':'none'};
- if(c.contains('conf-row'))return{'flex':'0 0 auto','margin':'auto 2px 0px','padding':'0px','min-height':'32px','height':'auto','display':'flex','flex-wrap':'wrap','gap':'8px','align-items':'center','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'};
- if(c.contains('elim-hint'))return{'flex':'0 0 auto','margin':'0px','padding':'0px 4px','height':'auto','min-height':'0px','width':'auto','max-width':'100%','transform':'none'};
- if(el.tagName==='IMG'&&el.closest&&el.closest('.opt-row'))return{'height':fig?'76px':(small?'44px':'52px'),'max-height':fig?'76px':(small?'44px':'52px'),'width':'auto','max-width':'100%','object-fit':'contain','flex':'0 0 auto','display':'block','margin':'0 auto'};
- if(c.contains('q-fig'))return{'height':'auto','min-height':'0','max-height':wide?'19svh':'17svh','width':'auto','max-width':'100%','object-fit':'contain','margin':'0px auto','display':'block','overflow':'hidden','flex':'0 1 auto','box-sizing':'border-box','transform':'none'};
+ if(c.contains('conf-row'))return{'flex':'0 0 auto','margin':'auto 2px 0px','padding':'0px','min-height':'var(--er-conf-h)','height':'var(--er-conf-h)','max-height':'var(--er-conf-h)','display':'flex','flex-wrap':'nowrap','gap':'8px','align-items':'center','width':'auto','max-width':'100%','transform':'none','box-sizing':'border-box'};
+ if(c.contains('elim-hint'))return{'display':'none','flex':'0 0 auto','margin':'0px','padding':'0px 4px','height':'auto','min-height':'0px','width':'auto','max-width':'100%','transform':'none'};
+ if(el.tagName==='IMG'&&el.closest&&el.closest('.opt-row'))return{'height':'var(--er-optimg-h)','min-height':'var(--er-optimg-h)','max-height':'var(--er-optimg-h)','width':'auto','max-width':'100%','object-fit':'contain','flex':'0 0 auto','display':'block','margin':'0 auto'};
+ if(c.contains('q-fig'))return{'height':'var(--er-qfig-h)','min-height':'var(--er-qfig-h)','max-height':'var(--er-qfig-h)','width':'auto','max-width':'100%','object-fit':'contain','margin':'0px auto','display':'block','overflow':'hidden','flex':'0 1 auto','box-sizing':'border-box','transform':'none'};
  if(c.contains('q-no'))return{'height':'34px','min-height':'34px','max-height':'34px','line-height':'21px','margin':'0px','padding':'0px','transform':'none'};
  if(c.contains('q-head-meta'))return{'height':'34px','min-height':'34px','max-height':'34px','line-height':'21px','margin':'0px','padding':'0px','transform':'none'};
  if(el.tagName==='IMG'&&el.closest&&el.closest('.q-fig'))return{'height':'auto','max-height':'100%','min-height':'0px','width':'auto','max-width':'100%','object-fit':'contain','display':'block'};
@@ -3044,7 +3061,7 @@ function fix(){
  var pg=document.querySelector('.player-page');if(!pg)return;
  /* er-m2005: pehli paint se hi settled layout — bhasha/filter aur timer apni jagah par, section kata nahi */
  try{var hd=pg.querySelector('.q-head-row'),sr=pg.querySelector('.tb-sections-right'),tl=pg.querySelector('.q-tools');if(hd&&sr&&sr.parentElement!==hd&&!pg.querySelector('.sol-body'))hd.insertBefore(sr,tl||null);var tm=pg.querySelector('.q-timer'),tr=pg.querySelector('.tb-top-right');if(tm&&tr&&tm.parentElement!==tr)tr.insertBefore(tm,tr.firstChild);pg.querySelectorAll('.q-head-meta > *').forEach(function(ch){if(/^Marks /.test(ch.textContent))ch.textContent=ch.textContent.replace(/^Marks /,'');}); /* er-m2005b */var st=pg.querySelector('.er-stem');if(st){var more=st.scrollHeight>st.clientHeight+6&&st.scrollTop+st.clientHeight<st.scrollHeight-6;var mk=more?'none':'none';if(st.style.webkitMaskImage!==mk){st.style.webkitMaskImage=mk;st.style.maskImage=mk;}}}catch(e){}
- pg.classList.toggle('er-figmode',!!pg.querySelector('.q-fig')); pg.querySelectorAll('.q-fig img,.opt-row img').forEach(function(im){try{if(im.loading!=='eager')im.loading='eager';im.decoding='async';if(im.closest('.q-fig'))im.fetchPriority='high';}catch(e){}}); /* er-m1955 */
+ pg.classList.toggle('er-figmode',!!pg.querySelector('.q-fig')); pg.querySelectorAll('img.q-fig,.opt-img,.opt-row img').forEach(function(im){try{if(im.loading!=='eager')im.loading='eager';im.decoding='async';if(im.closest('.q-fig'))im.fetchPriority='high';}catch(e){}}); /* er-m1955 */
  for(var i=1;i<=6;i++)if(pg.classList.contains('er-fit-'+i))pg.classList.remove('er-fit-'+i);
  pg.querySelectorAll('.q-text,.er-stem,.opt-rows,.opt-wrap,.opt-row,.opt-text,.opt-letter,.elim-btn,.elim-hint,.conf-row,.q-area,.player-main,.player-footer,.foot-btn,.tb-topbar,.tb-title-wrap,.tb-top-right,.q-timer,.tb-sections,.sections-label,.section-pill,.q-prog,.q-head-row,.q-tools,.tb-sections-right,.palette-rail,.q-tools button,.tb-sections-right select,.tb-sections-right button,.opt-row img,.q-fig,.q-fig img,.q-no,.q-head-meta').forEach(function(el){
   var map=canon(el);if(!map)return;

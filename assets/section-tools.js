@@ -146,21 +146,14 @@
 
       /* ek section ke andar ke attempt ke aankde (finishTest jaisi scoring) */
       function sectionStats(t, r, sec) {
-        var attempted = 0, correct = 0, wrong = 0, skipped = 0, score = 0, time = 0, effQ = 0;
+        /* ek hi hisaab: erTally (app.js) — grace/__also/hall-negative
+           kul score jaisa hi yahan bhi */
+        var s = erTally(t, r.answers, r.mode, sec.from, sec.to);
+        var time = 0;
         for (var i = sec.from; i <= sec.to && i < t.questions.length; i++) {
-          var q = t.questions[i];
-          if (!q) continue; /* unloaded paper: questions sparse array hai */
-          if (q.del) continue;
-          effQ++;
-          if (r.qTimes && r.qTimes[i]) time += r.qTimes[i];
-          var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-          if (a === -1) { skipped++; continue; }
-          attempted++;
-          if (a === q.a) { correct++; score += t.marksEach; }
-          else { wrong++; if (r.mode === "exam") score -= (q.neg != null ? q.neg : t.negEach); }
+          if (t.questions[i] && r.qTimes && r.qTimes[i]) time += r.qTimes[i];
         }
-        score = Math.round(score * 100) / 100;
-        return { q: effQ, attempted: attempted, correct: correct, wrong: wrong, skipped: skipped, score: score, acc: attempted ? Math.round(correct / attempted * 100) : 0, time: time };
+        return { q: s.q, attempted: s.attempted, correct: s.correct, wrong: s.wrong, skipped: s.skipped, grace: s.grace, score: s.score, acc: s.acc, time: time };
       }
       /* sections mein sabse zyada galti wala section (wrong max;
          barabar ho to accuracy min). Sirf attempted sections mein se;

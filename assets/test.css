@@ -2996,7 +2996,7 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
   }
 @media (hover:hover) and (pointer:fine){
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) button:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .btn:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .test-card:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .side-item:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .er-cat-ic:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .side-ic:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .opt-row:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page .pal-grid2 button:hover{
-  transform:scale(1.06)!important;transition:transform .15s ease!important;position:relative!important;z-index:3!important}
+  transform:scale(1.06)!important;transition:transform .15s ease!important;z-index:3!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .cat-card:hover,html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .test-card:hover{transform:scale(1.03)!important}
 }
 @media (hover:none){
@@ -3115,3 +3115,389 @@ html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .resp-table{max-height:250px!important}
 html body:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .analysis-head~section.tb-card .stat-rows{margin-top:6px!important}
 }
+
+/* er-stable27: test screen ek hi geometry source.
+   Rang/layout/likhai pehle jaisi; sirf jagah pehle se tay, cube
+   box-shadow, hover par transform. Koi nayi likhai nahi.
+   Fixer/geo/canon inline naap bhi inhi CSS var se bandhe hain. */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+  --er-gap:8px; --er-head-h:90px; --er-tools-h:36px;
+  --er-stem-h:156px; --er-opt-h:60px; --er-conf-h:32px;
+  --er-qfig-h:118px; --er-optimg-h:76px;
+  position:relative!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+    --er-head-h:89px; --er-stem-h:144px; --er-opt-h:62px; --er-conf-h:34px;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:216px; --er-opt-h:100px;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:208px; --er-opt-h:104px;
+  }
+}
+@media (max-width:900px) and (max-height:700px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+    --er-gap:6px; --er-head-h:82px; --er-tools-h:34px;
+    --er-stem-h:88px; --er-opt-h:50px; --er-conf-h:28px;
+    --er-qfig-h:64px; --er-optimg-h:56px;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:132px; --er-opt-h:88px;
+  }
+}
+@media (max-width:900px) and (max-height:600px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)){
+    --er-head-h:78px; --er-stem-h:72px; --er-opt-h:46px; --er-conf-h:26px;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)){
+    --er-stem-h:112px; --er-opt-h:76px;
+  }
+}
+/* paanch vikalp: stem chhota, vikalp tay */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)):has(.opt-rows>.opt-wrap:nth-child(5)){
+  --er-opt-h:52px;
+}
+@media (max-width:900px) and (min-height:701px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)):has(.opt-rows>.opt-wrap:nth-child(5)){
+    --er-stem-h:124px;
+  }
+}
+
+/* ---- frame: jagah tay, hilna band ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar{
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+  flex:0 0 auto!important;flex-wrap:nowrap!important;overflow:hidden!important;
+  margin:6px 10px 0!important;padding:0 8px!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar{margin:8px 14px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-prog{margin:8px 22px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{margin:8px 14px 0!important;padding:5px 8px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-main{padding:0 382px 0 14px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{padding:8px 2px 74px!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-prog{
+  height:3px!important;min-height:3px!important;max-height:3px!important;flex:0 0 auto!important;margin:7px 16px 0!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  flex:0 0 auto!important;flex-wrap:nowrap!important;overflow:hidden!important;margin:8px 10px 0!important;padding:4px!important;
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{
+    height:38px!important;min-height:38px!important;max-height:38px!important;
+  }
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill{
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  line-height:30px!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;box-sizing:border-box!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill{
+    flex:0 0 auto!important;min-width:92px!important;text-align:center!important;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill{
+    flex:1 1 0!important;min-width:0!important;text-align:center!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .sections-label{display:none!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-main{
+  flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:var(--er-gap)!important;height:100%!important;min-height:0!important;min-width:0!important;
+  overflow:hidden!important;box-sizing:border-box!important;position:relative!important;
+  scrollbar-gutter:stable!important;padding:8px 10px 8px!important;margin:0!important;
+}
+@media (max-height:500px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{overflow-y:auto!important}
+}
+
+/* ---- head + tools: ek tay unchaai, wrap se stem nahi khiskega ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row{
+  height:var(--er-head-h)!important;min-height:var(--er-head-h)!important;max-height:var(--er-head-h)!important;
+  flex:0 0 auto!important;display:flex!important;flex-wrap:wrap!important;align-content:flex-start!important;
+  align-items:center!important;gap:5px!important;padding:6px 10px!important;margin:0!important;
+  overflow:visible!important;position:relative!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-no,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-head-meta,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .tb-sections-right{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-no{flex:0 0 auto!important;white-space:nowrap!important}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .q-head-meta{flex:0 1 auto!important;min-width:0!important}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row .tb-sections-right{
+  flex:0 0 auto!important;margin-left:auto!important;width:auto!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections-right select{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  width:98px!important;max-width:98px!important;min-width:0!important;box-sizing:border-box!important;
+}
+@media (max-width:640px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections-right #player-filter{display:none!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections-right select{width:88px!important;max-width:88px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) #pace-chip{display:none!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) #pace-chip{
+  flex:0 1 auto!important;min-width:0!important;max-width:170px!important;height:22px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-timer{
+  flex:0 0 106px!important;width:106px!important;min-width:106px!important;max-width:106px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools{
+  flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:var(--er-tools-h)!important;min-height:var(--er-tools-h)!important;max-height:var(--er-tools-h)!important;
+  display:flex!important;flex-wrap:nowrap!important;gap:4px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;box-sizing:border-box!important;order:5!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools button{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  flex:1 1 0!important;min-width:0!important;width:auto!important;margin:0!important;padding:0 6px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-sizing:border-box!important;
+}
+@media (min-width:901px){
+  /* footer mein Mark & Next / Clear pehle se hain; upar dohre button
+     dusri tools-pankti banakar sawal dhakelte the */
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-mark-next,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-clear,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-tools-toggle{display:none!important}
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools button{display:none!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-pause,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-mark,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-bookmark,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools #btn-tools-toggle{display:block!important}
+  /* Tools khulne par overlay panel; sawal/option apni jagah */
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools.tools-open{
+    position:absolute!important;top:calc(var(--er-head-h) + 6px)!important;left:0!important;right:0!important;
+    height:auto!important;min-height:0!important;max-height:60svh!important;overflow-y:auto!important;
+    display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;
+    padding:10px!important;z-index:70!important;border-radius:18px!important;
+    background:linear-gradient(160deg,rgba(46,54,128,.97),rgba(16,21,60,.98))!important;
+    border:1px solid rgba(155,168,255,.34)!important;
+    box-shadow:0 22px 48px rgba(2,5,28,.55),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35)!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-tools.tools-open button{
+    display:block!important;height:42px!important;min-height:42px!important;max-height:42px!important;
+  }
+}
+
+/* ---- stem: tay slot, andar scroll; options turant neeche tay jagah ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{
+  height:var(--er-stem-h)!important;min-height:var(--er-stem-h)!important;max-height:var(--er-stem-h)!important;
+  flex:0 0 auto!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+  position:relative!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;
+  scrollbar-gutter:stable!important;transition:none!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{
+    padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+    height:100%!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;
+    padding:14px 18px!important;margin:0!important;box-sizing:border-box!important;
+    font-size:18px!important;line-height:27px!important;scrollbar-gutter:stable!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)) .er-stem{overflow-y:auto!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+    height:auto!important;max-height:64px!important;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{padding:14px 16px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+    padding:0!important;margin:0!important;font-size:16.5px!important;line-height:25.5px!important;
+  }
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-fig{
+  display:block!important;height:var(--er-qfig-h)!important;min-height:var(--er-qfig-h)!important;
+  max-height:var(--er-qfig-h)!important;width:auto!important;max-width:100%!important;
+  object-fit:contain!important;margin:6px auto 2px!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .lang-note{margin:0 0 6px!important}
+/* stem ghara na bana ho tab bhi sawal tay slot mein (100% unchaai kabhi nahi) */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area>.q-text{
+  height:var(--er-stem-h)!important;min-height:var(--er-stem-h)!important;max-height:var(--er-stem-h)!important;
+  flex:0 0 auto!important;overflow-y:auto!important;box-sizing:border-box!important;
+}
+/* lamba sawal strip: stem ke upar overlay, options nahi dhakelta */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er1445-more{
+  position:absolute!important;left:10px!important;right:10px!important;z-index:5!important;
+  top:calc(8px + var(--er-head-h) + var(--er-gap) + var(--er-stem-h) - 44px)!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;
+  align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+}
+
+/* ---- options: tay unchaai, selected par sirf rang/glow ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+  flex:0 0 auto!important;margin:0!important;padding:0!important;gap:8px!important;
+  max-height:none!important;overflow:visible!important;width:auto!important;max-width:100%!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+    display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;
+  }
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+    display:flex!important;flex-direction:column!important;
+  }
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page.er-figmode:not(.er-sol-page):not(:has(.sol-body)) .opt-rows{
+    display:grid!important;grid-template-columns:1fr 1fr!important;
+  }
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-wrap{
+  flex:0 0 auto!important;display:flex!important;height:var(--er-opt-h)!important;
+  min-height:var(--er-opt-h)!important;max-height:var(--er-opt-h)!important;
+  margin:0!important;padding:0!important;position:relative!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row{
+  height:var(--er-opt-h)!important;min-height:var(--er-opt-h)!important;max-height:var(--er-opt-h)!important;
+  width:100%!important;max-width:100%!important;margin:0!important;padding:7px 42px 7px 12px!important;
+  display:flex!important;align-items:center!important;gap:12px!important;box-sizing:border-box!important;
+  border-width:1.5px!important;overflow:hidden!important;position:relative!important;text-align:left!important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-text{
+  margin:0!important;padding:0!important;line-height:1.35!important;overflow:hidden!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row.er-opt-long .opt-text{
+  font-size:14.5px!important;line-height:1.3!important;-webkit-line-clamp:3!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-letter{
+  flex:0 0 auto!important;width:36px!important;height:36px!important;min-width:36px!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-img{
+  height:var(--er-optimg-h)!important;min-height:var(--er-optimg-h)!important;max-height:var(--er-optimg-h)!important;
+  width:auto!important;max-width:100%!important;object-fit:contain!important;display:block!important;margin:0 auto!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .elim-btn{
+  position:absolute!important;right:6px!important;top:50%!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;margin:-20px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .elim-hint{display:none!important}
+
+/* ---- conf + footer + palette: tay jagah ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-row{
+  flex:0 0 auto!important;height:var(--er-conf-h)!important;min-height:var(--er-conf-h)!important;
+  max-height:var(--er-conf-h)!important;margin:auto 2px 0!important;padding:0!important;
+  display:flex!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important;
+  overflow:hidden!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill{
+  height:32px!important;min-height:32px!important;max-height:32px!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;box-sizing:border-box!important;
+}
+@media (max-width:900px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-q{display:none!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill{flex:1 1 0!important;min-width:0!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-footer{
+  position:fixed!important;height:56px!important;min-height:56px!important;max-height:56px!important;
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;
+  margin:0!important;padding:6px 8px!important;overflow:hidden!important;box-sizing:border-box!important;z-index:60!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-footer .foot-btn{
+  height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;
+  white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .palette-rail{
+    position:absolute!important;top:8px!important;right:14px!important;bottom:74px!important;
+    width:340px!important;min-width:340px!important;max-width:340px!important;margin:0!important;
+    overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;scrollbar-gutter:stable!important;
+  }
+}
+/* rough/calculator overlay hi rahen, sawal na dhakelein */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .calc-box{
+  position:fixed!important;right:14px!important;bottom:76px!important;z-index:80!important;max-height:70svh!important;overflow-y:auto!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .rough-box{
+  position:fixed!important;left:14px!important;right:14px!important;bottom:76px!important;z-index:80!important;
+  max-height:52svh!important;overflow-y:auto!important;
+}
+
+/* ---- cinematic cube: sirf box-shadow, rang wahi ---- */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .palette-rail,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-footer{
+  box-shadow:0 18px 42px rgba(2,5,28,.52),0 4px 14px rgba(2,5,28,.38),
+    inset 0 1px 0 rgba(255,255,255,.20),inset 0 -3px 0 rgba(0,0,0,.34),0 3px 0 rgba(0,0,0,.28)!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text{
+  box-shadow:0 18px 42px rgba(2,5,28,.52),inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -3px 0 rgba(0,0,0,.34),0 3px 0 rgba(0,0,0,.28)!important;
+}
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem{box-shadow:none!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row{
+  box-shadow:0 12px 28px rgba(2,5,28,.42),inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -3px 0 rgba(0,0,0,.32),0 3px 0 rgba(0,0,0,.26)!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row.sel{
+  box-shadow:0 14px 34px rgba(76,29,149,.55),0 0 0 3px rgba(249,115,22,.28),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.30),0 3px 0 rgba(0,0,0,.26)!important;
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tool-btn,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .foot-btn,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.30),
+    0 2px 0 rgba(0,0,0,.24),0 6px 14px rgba(2,5,28,.30)!important;
+}
+/* cursor par hissa bada (desktop), layout nahi hilta; click par scale nahi */
+@media (hover:hover) and (pointer:fine) and (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row:hover{transform:scale(1.015)!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tool-btn:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .foot-btn:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .section-pill:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-pill:hover{transform:scale(1.04)!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row:hover,
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections:hover{transform:scale(1.004)!important}
+}
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-row:active,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) button:active{transform:none!important}
+/* geometry transition/animation band; rang/shadow/transform chalega */
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-head-row,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .er-stem,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-text,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .opt-rows,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .conf-row,
+html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{
+  animation:none!important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+@media (prefers-reduced-motion:reduce){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) *{transition:none!important;animation:none!important}
+}
+/* desktop frame (base ke baad, isliye yahi jeetega) */
+@media (min-width:901px){
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-topbar{margin:8px 14px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-prog{margin:8px 22px 0!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .tb-sections{margin:8px 14px 0!important;padding:5px 8px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .player-main{padding:0 382px 0 14px!important}
+  html body.player:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .player-page:not(.er-sol-page):not(:has(.sol-body)) .q-area{padding:8px 2px 74px!important}
+}
+

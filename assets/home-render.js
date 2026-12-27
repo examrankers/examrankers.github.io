@@ -294,7 +294,7 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             '</button>';
         }
 
-        /* series page ka code assets/home-series.js?v=985 mein hai (upar loader dekho) */
+        /* series page ka code assets/home-series.js?v=986 mein hai (upar loader dekho) */
         var seriesHtml = "", examCount = 0, openCat = null, openDef = null, openItems = null;
         var catInfos = [];
         EXAM_CATALOG.forEach(function (cat) {
@@ -495,47 +495,19 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
            mock/practice PYQ mein nahi milte. Card dabane par
            wahi exam/saal filter lag kar PYQ page khulta hai
            (home-search erPyqOpen). */
+        /* fix-pyq 27Dec: PYQ niyam sirf Subject->Chapter->Part.
+           Exam/saal card aur unki ginati hata di; band par kul
+           paper/sawal ginati asal data se pehle jaisi. */
         var erPyqEn = window.erUiLangPref === "en";
-        var erPyqExams = [], erPyqYears = {}, erPyqTotal = 0, erPyqQ = 0;
+        var erPyqTotal = 0, erPyqQ = 0;
         EXAM_CATALOG.forEach(function (cat) {
           cat.exams.forEach(function (def) {
             var items = (byExam[def.key] || []).filter(function (it) { return erIsPyq(it.c); });
             if (!items.length) return;
-            var q = 0, yrs = {};
-            items.forEach(function (it) {
-              q += it.c.questions.length;
-              var y = paperYear(it.c);
-              if (y) { yrs[y] = 1; erPyqYears[y] = (erPyqYears[y] || 0) + 1; }
-            });
-            erPyqTotal += items.length; erPyqQ += q;
-            erPyqExams.push({ key: def.key, title: def.title, cat: cat.cat,
-              n: items.length, q: q, icon: items[0].c.icon,
-              years: Object.keys(yrs).sort(function (a, b) { return b - a; }) });
+            items.forEach(function (it) { erPyqQ += it.c.questions.length; });
+            erPyqTotal += items.length;
           });
         });
-        erPyqExams.sort(function (a, b) { return b.n - a.n; });
-        var erPyqYearList = Object.keys(erPyqYears).sort(function (a, b) { return b - a; });
-        function erPyqExamCards() {
-          return erPyqExams.map(function (e) {
-            return '<button class="er-pyq-exam" type="button" data-pyq-exam="' + e.key + '">' +
-              '<span class="er-pyq-exam-top"><span class="er-pyq-exam-ic">' + e.icon + '</span>' +
-              '<span class="tag-free">FREE</span></span>' +
-              '<b>' + esc(e.title) + '</b>' +
-              '<span class="er-pyq-exam-meta"><span class="num">' + e.n + '</span> PYQ ' +
-              (erPyqEn ? "papers" : "पेपर") + ' · <span class="num">' + erFmt(e.q) + '</span> ' +
-              (erPyqEn ? "questions" : "सवाल") + '</span>' +
-              '<span class="er-pyq-exam-years num">' + e.years.slice(0, 4).join(" · ") +
-              (e.years.length > 4 ? " …" : "") + '</span>' +
-              '<span class="er-pyq-exam-lang">' + icGlobe + 'हिंदी + English</span>' +
-              '</button>';
-          }).join("");
-        }
-        function erPyqYearChips() {
-          return erPyqYearList.map(function (y) {
-            return '<button class="er-pyq-year" type="button" data-pyq-year="' + y + '">' +
-              '<span class="num">' + y + '</span><small class="num">' + erPyqYears[y] + '</small></button>';
-          }).join("");
-        }
         var erPyqHeadInner =
           '<div class="er-pyq-band">' +
             '<div class="er-pyq-band-text">' +
@@ -547,8 +519,6 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
               '<span class="er-pyq-badges"><span class="tag-free">FREE</span>' +
               '<span class="er-pyq-lang">' + icGlobe + 'हिंदी + English</span></span>' +
             '</div>' +
-            '<button class="er-pyq-all" type="button" data-pyq-all>' +
-              (erPyqEn ? "View all PYQ papers" : "View All PYQ Papers") + ' →</button>' +
           '</div>' +
           '<p class="er-pyq-subj-note">' + (erPyqEn ? "Subject-wise PYQ — choose a subject, then a chapter, then Part 1, Part 2…" : "Subject-wise PYQ — पहले Subject चुनो, फिर Chapter, फिर Part 1, Part 2…") + '</p>' +
           '<div class="er-pyq-subj-grid">' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Maths"><b>' + (erPyqEn ? "Maths" : "Maths") + '</b><span class="num">11,010</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">19</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="Reasoning"><b>' + (erPyqEn ? "Reasoning" : "Reasoning") + '</b><span class="num">9,109</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">16</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="GK"><b>' + (erPyqEn ? "General Awareness" : "General Awareness") + '</b><span class="num">9,593</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">11</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' +'<button class="er-pyq-subj" type="button" data-pyq-subject="English"><b>' + (erPyqEn ? "English" : "English") + '</b><span class="num">3,918</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">12</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '<button class="er-pyq-subj" type="button" data-pyq-subject="Science"><b>' + (erPyqEn ? "Science" : "Science") + '</b><span class="num">4,159</span> ' + (erPyqEn ? "PYQ questions" : "PYQ Questions") + ' · <span class="num">5</span> ' + (erPyqEn ? "chapters" : "Chapter") + '<span class="tag-free">FREE</span></button>' + '</div>';
@@ -628,19 +598,6 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
             });
           });
         });
-        app.querySelectorAll("[data-pyq-exam],[data-pyq-year],[data-pyq-all]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var ex = b.getAttribute("data-pyq-exam");
-            var yr = b.getAttribute("data-pyq-year");
-            if (typeof window.erPyqOpen === "function") window.erPyqOpen(ex, yr);
-            else if (typeof erLoadHomeSearch === "function")
-              erLoadHomeSearch(function (ok) {
-                if (ok && typeof window.erPyqOpen === "function") window.erPyqOpen(ex, yr);
-                else if (typeof erSideAction === "function") erSideAction("papers");
-              });
-            else if (typeof erSideAction === "function") erSideAction("papers");
-          });
-        });
         app.querySelectorAll("[data-cat-filter]").forEach(function (b) {
           b.addEventListener("click", function () {
             var f = b.getAttribute("data-cat-filter");
@@ -664,8 +621,14 @@ window.erRenderHomeReal = function renderHome(examKey, allPapers, sideOnly) {try
               x.classList.toggle("active", on);
               x.setAttribute("aria-pressed", on ? "true" : "false");
             });
+            /* fix-pyq 27Dec: pill se category chuni to home-fold
+               wala mobile niyam chune block ko na chhupaye. */
+            try { document.body.classList.toggle("er1605-not-home", f !== "all"); } catch (e) {}
             app.querySelectorAll("#series-sections .cat-block").forEach(function (blk) {
-              blk.style.display = (f === "all" || blk.id === "cat-" + f) ? "" : "none";
+              /* er-pill-fix 27Dec: mobile CSS display:flex!important ko
+                 haraane ke liye band karna important se, khula wala saaf */
+              if (f === "all" || blk.id === "cat-" + f) blk.style.removeProperty("display");
+              else blk.style.setProperty("display", "none", "important");
             });
           });
         });
