@@ -1438,9 +1438,9 @@
   document.querySelectorAll('.topbar .lang-switch button,.topbar .ui-lang button').forEach(function(el){set(el,{'padding':'0 7px','font-size':'12.5px','height':'36px','min-height':'36px'});});
   all('.topbar .profile-btn',{'width':'40px','height':'40px','min-width':'40px'});
   // home/list khaali jagah kam
-  all('.er-cat-card',{'min-height':'154px','padding':'9px','gap':'2px'});
-  all('.er-cat-counts',{'font-size':'11.5px','line-height':'1.3'});
-  document.querySelectorAll('.er-cat-card h3').forEach(function(el){set(el,{'font-size':'14px','line-height':'1.2','margin':'2px 0'});});
+  all('.er-cat-card',{'min-height':'154px','padding':'9px','gap':'3px'});
+  all('.er-cat-counts',{'font-size':'10.5px','line-height':'1.4','margin':'4px 0 0','padding':'4px 0 0','gap':'1px'});
+  document.querySelectorAll('.er-cat-card h3').forEach(function(el){set(el,{'font-size':'14px','line-height':'1.25','margin':'1px 0','min-height':'34px'});});
   document.querySelectorAll('.topbar .brand-text,.topbar .brand-text *').forEach(function(el){set(el,{'font-size':'13.5px'});});
   document.querySelectorAll('.series-stats > *').forEach(function(el){if(el.offsetParent)set(el,{'min-height':'24px','height':'auto','padding-top':'2px','padding-bottom':'2px','font-size':'12px'});});
   all('.series-head',{'padding':'10px 38px 10px 10px' /*er-ac1900*/});
@@ -1491,8 +1491,8 @@
   all('.player-page select',{'height':'36px','min-height':'36px','max-width':'112px','font-size':'13px','padding':'0 22px 0 10px'});
   all('.player-page .q-text',{'line-height':'1.45'});
   all('.player-page .opt-row',{'min-height':'58px','padding':'10px 38px 10px 10px' /*er-ac1900*/});
-  all('.er-cat-card',{'padding':'8px'});
-  all('.er-cat-counts',{'font-size':'11px'});
+  all('.er-cat-card',{'padding':'9px','gap':'3px'});
+  all('.er-cat-counts',{'font-size':'10.5px','line-height':'1.4','margin':'4px 0 0','padding':'4px 0 0','gap':'1px'});
   all('.report-tiles',{'gap':'6px'});
   all('.report-tile',{'padding':'7px 4px','min-height':'0'});
   all('.er-result-bar',{'bottom':'8px'});

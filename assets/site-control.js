@@ -598,7 +598,7 @@
     /* login-record.js config ke liye; na ho to chup */
     if (!window.erLoginRecordConfigured) {
       var s = document.createElement("script");
-      s.src = "assets/login-record.js?v=983"; s.async = true;
+      s.src = "assets/login-record.js?v=984"; s.async = true;
       s.onload = loadRemote;
       document.head.appendChild(s);
     } else {

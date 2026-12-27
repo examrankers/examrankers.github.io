@@ -110,7 +110,7 @@ function __erExtrasStyle(id, css) {
       window.addEventListener("online", netState);
       netState();
       /* Install button lazy (13 Dec 2026): button ka poora UI
-         assets/pwa-install.js?v=983 mein hai, sirf beforeinstallprompt
+         assets/pwa-install.js?v=984 mein hai, sirf beforeinstallprompt
          aane par load hota hai. Stub event yaad rakh leta hai,
          isliye pehli baar bhi button dikhta hai. */
       window.addEventListener("beforeinstallprompt", function (e) {
@@ -120,7 +120,7 @@ function __erExtrasStyle(id, css) {
         if (window.__erPwaInstallLoading) return;
         window.__erPwaInstallLoading = 1;
         var s = document.createElement("script");
-        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js?v=983"; s.async = true;
+        return; /* Install sirf sidebar */ s.src = "assets/pwa-install.js?v=984"; s.async = true;
         s.onerror = function () { window.__erPwaInstallLoading = 0; };
         document.head.appendChild(s);
       });
@@ -129,7 +129,7 @@ function __erExtrasStyle(id, css) {
       });
       /* Naya version suchna (13 Dec 2026): khula tab har 30 minute,
          tab wapas dikhne aur online aane par naya version jaanchta
-         hai. Suchna ka poora UI assets/sw-notice.js?v=983 mein hai aur
+         hai. Suchna ka poora UI assets/sw-notice.js?v=984 mein hai aur
          sirf naya worker sambhalne par lazy-load hota hai — aam
          session use download/parse nahi karta. Test/instructions
          chalte ya type karte samay suchna nahi aati, surakshit
@@ -146,7 +146,7 @@ function __erExtrasStyle(id, css) {
           if (erSwLoading) { if (cb) erSwLoading.push(cb); return; }
           erSwLoading = cb ? [cb] : [];
           var s = document.createElement("script");
-          s.src = "assets/sw-notice.js?v=983"; s.async = true;
+          s.src = "assets/sw-notice.js?v=984"; s.async = true;
           s.onload = function () {
             var q = erSwLoading; erSwLoading = null;
             q.forEach(function (f) { f(); });
@@ -200,7 +200,7 @@ function __erExtrasStyle(id, css) {
     })();
     
 /* er-offline lazy (13 Dec 2026): offline pack/series/size ka
-   poora code assets/offline-ui.js?v=983 mein hai aur ab sirf saved
+   poora code assets/offline-ui.js?v=984 mein hai aur ab sirf saved
    pack / series-exams-instructions page / us taraf ke sanket
    (hover/focus/click) / homepage scroll / profile sanket par
    load hota hai — aam homepage session use download/parse
@@ -214,7 +214,7 @@ function __erExtrasStyle(id, css) {
     loading = cb ? [cb] : [];
     if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
-    s.src = "assets/offline-ui.js?v=983"; s.async = true;
+    s.src = "assets/offline-ui.js?v=984"; s.async = true;
     s.onload = function () {
       var done = function () {
         var q = loading; loading = null;
@@ -294,7 +294,7 @@ function __erExtrasStyle(id, css) {
 })();
 
 /* er-settings lazy (13 Dec 2026): kam-data + padhne-suvidha ka
-   poora code assets/settings-ui.js?v=983 mein hai aur ab sirf saved
+   poora code assets/settings-ui.js?v=984 mein hai aur ab sirf saved
    pasand / dheema internet / profile button (hover/focus/click)
    par load hota hai — bina pasand wale aam session use
    download/parse nahi karte. Stub turant erLowDataOn, chuni
@@ -358,7 +358,7 @@ function __erExtrasStyle(id, css) {
     loading = cb ? [cb] : [];
     if (window.erLoadHomeCss) window.erLoadHomeCss(function () {});
     var s = document.createElement("script");
-    s.src = "assets/settings-ui.js?v=983"; s.async = true;
+    s.src = "assets/settings-ui.js?v=984"; s.async = true;
     s.onload = function () {
       var done = function () {
         var q = loading; loading = null;
@@ -393,7 +393,7 @@ function __erExtrasStyle(id, css) {
 __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:center;border:1.5px solid var(--line,#d7dee8);border-radius:999px;overflow:hidden;background:var(--surface,#fff);flex:none}\n.er-ui-lang button{border:0;background:transparent;color:var(--muted,#5b6b7f);font:inherit;font-size:12.5px;font-weight:700;padding:5px 9px;cursor:pointer;line-height:1.2}\n.er-ui-lang button.on{background:var(--tb-cyan,#0891b2);color:#fff}\n@media(max-width:640px){.er-ui-lang button{font-size:11px;padding:4px 6px}}\n.series-lang,.test-lang,.card-lang{background:rgba(8,145,178,.10);border:1px solid rgba(8,145,178,.35);border-radius:999px;padding:2px 10px}\n.test-lang,.card-lang{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#0090c1}\n.er-lang-ask{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1200;background:var(--surface,#fff);color:var(--ink,#141a24);border:1.5px solid var(--line,#d7dee8);border-radius:16px;box-shadow:0 12px 40px rgba(10,25,47,.25);padding:14px 16px;text-align:center;max-width:min(92vw,420px)}\n.er-lang-ask p{margin:0 0 10px;font-weight:700;font-size:15px}\n.er-lang-ask .row{display:flex;gap:10px;justify-content:center}\n.er-lang-ask .row button{font:inherit;font-weight:800;font-size:15px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--tb-cyan,#0891b2);background:transparent;color:var(--tb-cyan,#0891b2);cursor:pointer}\n.er-lang-ask .row button:hover{background:var(--tb-cyan,#0891b2);color:#fff}\n.er-lang-ask .x{position:absolute;top:4px;right:8px;border:0;background:transparent;font-size:16px;cursor:pointer;color:var(--muted,#5b6b7f);padding:6px}\n");
 /* Interface bhasha: header mein हिंदी | English switch, default
    Hindi, chunav erUiLang mein (logout par stash, wahi account
-   par wapas). Bhaari hissa assets/lang-ui.js?v=983 mein hai — English
+   par wapas). Bhaari hissa assets/lang-ui.js?v=984 mein hai — English
    pref par turant, pehli baar 700ms par load; returning
    Hindi user par load NAHI hota — pref watcher (login/
    logout/dusra tab) isi stub mein hai. Dictionary sirf
@@ -411,7 +411,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (loading) { if (cb) loading.push(cb); return; }
     loading = cb ? [cb] : [];
     var s = document.createElement("script");
-    s.src = "assets/lang-ui.js?v=983"; s.async = true;
+    s.src = "assets/lang-ui.js?v=984"; s.async = true;
     s.onload = function () {
       var q = loading; loading = null;
       q.forEach(function (f) { f(); });
@@ -519,7 +519,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
   else start();
 })();
 /* Speed split (13 Dec 2026): zoom/keyboard/modal/status/
-   result/home-card ke trigger assets/extras-lazy.js?v=983 mein hain —
+   result/home-card ke trigger assets/extras-lazy.js?v=984 mein hain —
    pehle paint ke liye zaroori nahi. Halka stub: khaali samay
    (idle) ya pehle sparsh/kunji/scroll par load; Data Saver/2g
    par idle load nahi, sirf asal istemaal par. Pehla figure
@@ -532,7 +532,7 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (loading || window.__erExtrasLazy) return;
     loading = true;
     var s = document.createElement("script");
-    s.src = "assets/extras-lazy.js?v=983";
+    s.src = "assets/extras-lazy.js?v=984";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {} /* er-m1817 */
     s.onload = function () { window.__erExtrasLazy = 1; };
@@ -693,14 +693,14 @@ __erExtrasStyle("er-i18n-css", "\n.er-ui-lang{display:inline-flex;align-items:ce
     if (done["assets/t/" + id + ".js"] || count >= 6) return;
     if (!allowed()) return;
     count++;
-    warm("assets/test-ui.js?v=983");
-    warm("assets/player-shared.js?v=983");
+    warm("assets/test-ui.js?v=984");
+    warm("assets/player-shared.js?v=984");
     warm("assets/t/" + id + ".js");
-    if (!done["assets/test.css?v=983"]) {
-      done["assets/test.css?v=983"] = 1;
+    if (!done["assets/test.css?v=984"]) {
+      done["assets/test.css?v=984"] = 1;
       var lc = document.createElement("link");
       lc.rel = "prefetch"; lc.as = "style";
-      lc.href = "assets/test.css?v=983";
+      lc.href = "assets/test.css?v=984";
       document.head.appendChild(lc);
     }
   }
@@ -821,8 +821,8 @@ f();0/*er-old18 interval band*/;})();
   set(document.querySelector('.brand-text'),{'font-size':'13px','letter-spacing':'-.03em','white-space':'nowrap'});
   all('.er-ui-lang button',{'padding':'0 7px','font-size':'13px','min-width':'0'});
   all('.er-cat-card',{'overflow':'hidden','min-width':'0'});
-  all('.er-cat-card h3',{'font-size':'14.5px','line-height':'1.2','overflow-wrap':'break-word','min-width':'0','white-space':'normal','word-break':'break-word'});
-  all('.er-cat-counts',{'font-size':'12px','line-height':'1.35'});
+  all('.er-cat-card h3',{'font-size':'14px','line-height':'1.25','margin':'1px 0','min-height':'34px','overflow-wrap':'break-word','min-width':'0','white-space':'normal','word-break':'break-word'});
+  all('.er-cat-counts',{'font-size':'10.5px','line-height':'1.4','margin':'4px 0 0','padding':'4px 0 0','gap':'1px'});
   var page=document.querySelector('.instr-page');if(!page)return;
   set(page,{'padding-bottom':'104px'});
   set(page.querySelector('.instr-col'),{'padding':'8px 12px 12px'});
@@ -1954,7 +1954,7 @@ f();0/*er-old18 interval band*/;})();
   var bar=document.querySelector('.er-result-bar');
   if(bar){all('.er-mnav',{'display':'none'});set(bar,{'bottom':'8px'});}
   all('.player-page .q-text.er-scrollable',{'-webkit-mask-image':'none','mask-image':'none','overscroll-behavior':'contain'});
-  all('.er-cat-card',{'min-height':'154px' /*er-ac1900*/,'height':'100%'});
+  all('.er-cat-card',{'min-height':'154px' /*er-ac1900*/,'height':'auto','padding':'9px','gap':'3px'});
  }catch(e){}}
  f();0/*er-old18 interval band*/;
 })();
@@ -2019,7 +2019,7 @@ f();0/*er-old18 interval band*/;})();
   all('.mode-card',{'min-height':'84px','height':'auto','padding':'10px 38px 10px 10px' /*er-ac1900*/});
   all('.instr-lang-select',{'width':'150px','max-width':'150px','height':'44px','min-height':'44px'});
   all('.declare-box input[type=checkbox]',{'width':'24px','height':'24px','min-width':'24px','max-width':'24px','flex':'0 0 24px'});
-  all('.er-cat-card',{'height':'100%','min-height':'154px','padding':'9px'});
+  all('.er-cat-card',{'height':'auto','min-height':'154px','padding':'9px','gap':'3px'});
   document.querySelectorAll('.player-page .q-area').forEach(function(qa){
     if(qa.querySelector('.sol-body')){set(qa,{'display':'block','overflow-y':'auto','overflow-x':'hidden'});
       qa.querySelectorAll(':scope > *').forEach(function(c){set(c,{'flex':'none','position':'relative','clear':'both'});});
@@ -2144,9 +2144,9 @@ f();0/*er-old18 interval band*/;})();
   document.querySelectorAll('.topbar .lang-switch button,.topbar .ui-lang button').forEach(function(el){set(el,{'padding':'0 7px','font-size':'12.5px','height':'36px','min-height':'36px'});});
   all('.topbar .profile-btn',{'width':'40px','height':'40px','min-width':'40px'});
   // home/list khaali jagah kam
-  all('.er-cat-card',{'min-height':'154px','padding':'9px','gap':'2px'});
-  all('.er-cat-counts',{'font-size':'11.5px','line-height':'1.3'});
-  document.querySelectorAll('.er-cat-card h3').forEach(function(el){set(el,{'font-size':'14px','line-height':'1.2','margin':'2px 0'});});
+  all('.er-cat-card',{'min-height':'154px','padding':'9px','gap':'3px'});
+  all('.er-cat-counts',{'font-size':'10.5px','line-height':'1.4','margin':'4px 0 0','padding':'4px 0 0','gap':'1px'});
+  document.querySelectorAll('.er-cat-card h3').forEach(function(el){set(el,{'font-size':'14px','line-height':'1.25','margin':'1px 0','min-height':'34px'});});
   document.querySelectorAll('.topbar .brand-text,.topbar .brand-text *').forEach(function(el){set(el,{'font-size':'13.5px'});});
   document.querySelectorAll('.series-stats > *').forEach(function(el){if(el.offsetParent)set(el,{'min-height':'24px','height':'auto','padding-top':'2px','padding-bottom':'2px','font-size':'12px'});});
   all('.series-head',{'padding':'10px 38px 10px 10px' /*er-ac1900*/});
@@ -2197,8 +2197,8 @@ f();0/*er-old18 interval band*/;})();
   all('.player-page select',{'height':'36px','min-height':'36px','max-width':'112px','font-size':'13px','padding':'0 22px 0 10px'});
   all('.player-page .q-text',{'line-height':'1.45'});
   all('.player-page .opt-row',{'min-height':'58px','padding':'10px 38px 10px 10px' /*er-ac1900*/});
-  all('.er-cat-card',{'padding':'8px'});
-  all('.er-cat-counts',{'font-size':'11px'});
+  all('.er-cat-card',{'padding':'9px','gap':'3px'});
+  all('.er-cat-counts',{'font-size':'10.5px','line-height':'1.4','margin':'4px 0 0','padding':'4px 0 0','gap':'1px'});
   all('.report-tiles',{'gap':'6px'});
   all('.report-tile',{'padding':'7px 4px','min-height':'0'});
   all('.er-result-bar',{'bottom':'8px'});
@@ -2317,7 +2317,7 @@ f();0/*er-old18 interval band*/;})();
       screen dekhkar student ko lagega nahi ki test atka hai. */
 (function(){
   if(window.__erM0800)return; window.__erM0800=1;
-  var BUNDLE=["assets/test.css?v=983","assets/player-shared.js?v=983","assets/test-ui.js?v=983"];
+  var BUNDLE=["assets/test.css?v=984","assets/player-shared.js?v=984","assets/test-ui.js?v=984"];
   var prefetched={};
   function prefetch(url){
     if(prefetched[url])return; prefetched[url]=1;
