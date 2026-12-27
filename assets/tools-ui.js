@@ -1,6 +1,6 @@
 /* ExamRankers tools code (12 Dec 2026 speed split 2).
    My Progress (dashboard), Study Plan (plan), सवाल खोज
-   (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js?v=986
+   (qsearch) aur प्रश्न-पत्र प्रिंट — pehle ye sab assets/app.js?v=987
    mein tha aur har page par load hota tha. Ab pehli baar inmein
    se koi page khulne par hi load hota hai (erLoadTools).
    Naya sudhaar yahin karo; planLoad/planSave app.js mein bhi
@@ -1812,7 +1812,7 @@
         var body = "";
         if (kind === "key") {
           body += '<div class="key-grid">' + t.questions.map(function (q, qi) {
-            var ans = (q.del || q.unv)
+            var ans = (erQGrace(q) || q.unv)
               ? "सभी को अंक" 
               : "(" + erAnsLetters(q) + ") " + erPaperText(
                   (q.o || [])[q.a] || "",
@@ -1834,7 +1834,7 @@
             var single = t.enOnly || q.enOnlyQ || q.hiMissing;
             var enOpts = qEnOpts(q);
             var opts = (q.o || []).map(function (o, oi) {
-              var mark = kind === "sol" && erQOk(q, oi) && !q.del && !q.unv;
+              var mark = kind === "sol" && erQOk(q, oi) && !erQGrace(q) && !q.unv;
               return '<li' + (mark ? ' class="right"' : "") + ">(" +
                 letters[oi] + ") " +
                 erPaperText(o, enOpts ? enOpts[oi] : "", lang, single) +
@@ -4318,7 +4318,7 @@
          pehle se load kar deta hai. ===== */
 
       /* er-big23: Chapter-wise Analysis — asal chapter data se.
-         PYQ paper ke har sawal ka chapter assets/pyq-chapters.js?v=986
+         PYQ paper ke har sawal ka chapter assets/pyq-chapters.js?v=987
          ke index mein hai (subject -> chapter -> [paper, sawal]);
          wahi se is attempt ke chapter aankde bante hain. Sirf
          apna attempt, dusre student ka koi data nahi. Jahan
@@ -4529,7 +4529,7 @@
         }
         if (window.__ER_PYQ_CH) { build(); return; }
         var sc = document.createElement("script");
-        sc.src = "assets/pyq-chapters.js?v=986";
+        sc.src = "assets/pyq-chapters.js?v=987";
         sc.onload = build;
         sc.onerror = function () { erSubjectWiseFill(r, t, box); };
         document.head.appendChild(sc);
@@ -4783,7 +4783,7 @@
           : (window.erUiLangPref === "en" ? "en" : "hi");
         erNormResult(r, t);
         var mine = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
-        var state = q.del ? "deleted" : (mine === -1 ? "skip" : (erQOk(q, mine) ? "ok" : "bad"));
+        var state = erQGrace(q) ? "deleted" : (mine === -1 ? "skip" : (erQOk(q, mine) ? "ok" : "bad"));
         /* Re-attempt fresh (13 Dec 2026): toggle ON par purana
            sahi/galat rang, badge, marks, solution sab chhupe;
            naya jawab chunne ke baad hi dikhe. */
@@ -4799,7 +4799,7 @@
         var negTxt = q.neg != null ? String(q.neg) : (t.negLabel || "0.25");
         var marksPill = reFresh ? ""
           : reDone
-            ? (erQOk(q, reChoice) && !q.del
+            ? ((erQGrace(q) || erQOk(q, reChoice))
               ? '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>'
               : '<span class="meta-pill pill-bad">Marks 0</span>')
             : state === "ok"
@@ -4809,7 +4809,7 @@
                 : '<span class="meta-pill pill-ok">Marks +' + (Math.round(t.marksEach * 100) / 100) + '</span>';
         var statePill = reFresh ? ""
           : reDone
-            ? (erQOk(q, reChoice) && !q.del
+            ? ((erQGrace(q) || erQOk(q, reChoice))
               ? '<span class="meta-pill pill-ok">Correct</span>'
               : '<span class="meta-pill pill-bad">Incorrect</span>')
             : state === "ok" ? '<span class="meta-pill pill-ok">Correct</span>'
@@ -4820,13 +4820,13 @@
         function solOpts(list, enBilingual, figLang) {
           return '<div class="opt-rows">' + list.map(function (opt, oi) {
             var cls = "opt-row", inner = '<span class="dot"></span>';
-            if (!reFresh && !q.del && erQOk(q, oi)) { cls += " right"; inner = TB_ICONS.tick; }
-            else if (!reFresh && !q.del && (reDone ? reChoice : mine) === oi && !erQOk(q, reDone ? reChoice : mine)) { cls += " wrong"; inner = TB_ICONS.cross; }
+            if (!reFresh && !erQGrace(q) && erQOk(q, oi)) { cls += " right"; inner = TB_ICONS.tick; }
+            else if (!reFresh && !erQGrace(q) && (reDone ? reChoice : mine) === oi && !erQOk(q, reDone ? reChoice : mine)) { cls += " wrong"; inner = TB_ICONS.cross; }
             if (reDone && reChoice === oi) cls += " re-chosen";
             var optLabel = 'Option ' + letters[oi] + ': ' + optTextLabel(q, oi, figLang || lang) +
               (reFresh ? '' :
-               !q.del && erQOk(q, oi) ? ' — Correct answer' :
-               (!q.del && (reDone ? reChoice : mine) === oi && !erQOk(q, reDone ? reChoice : mine)) ? ' — Your incorrect answer' : '');
+               !erQGrace(q) && erQOk(q, oi) ? ' — Correct answer' :
+               (!erQGrace(q) && (reDone ? reChoice : mine) === oi && !erQOk(q, reDone ? reChoice : mine)) ? ' — Your incorrect answer' : '');
             return '<button class="' + cls + '" data-reopt="' + oi + '" type="button" aria-label="' + esc(optLabel).replace(/"/g, "&quot;") + '"' + (solState.reattemptOn ? "" : " disabled") + '>' +
               '<span class="radio" aria-hidden="true">' + inner + '</span>' +
               '<span class="opt-letter num">' + letters[oi] + '</span>' +
@@ -4855,7 +4855,7 @@
         if (!steps.length) steps = [String(solParts.main || q.e || "")];
         var isCalc = /=/.test(q.e || "") && /[0-9]/.test(q.e || "");
         var correctLine = "";
-        if (!q.del) {
+        if (!erQGrace(q)) {
           if (lang === "en") correctLine = "The correct answer is (" + letters[q.a] + ") " + esc(optTextLabel(q, q.a, "en"));
           else if (lang === "hi" || !hasEn) correctLine = "सही उत्तर है — विकल्प (" + letters[q.a] + "): " + esc(optTextLabel(q, q.a, "hi"));
           else correctLine = "सही उत्तर है — विकल्प (" + letters[q.a] + "): " + esc(optTextLabel(q, q.a, "hi")) + (enOpts && !sameLangText(q.o[q.a], enList[q.a]) ? " / The correct answer is (" + letters[q.a] + ") " + esc(enList[q.a]) : "");
@@ -5024,7 +5024,7 @@
         var budget = t.questions.length ? (t.minutes * 60 / t.questions.length) : 60;
         function qState(pi) {
           var qq = t.questions[pi], a = r.answers[pi];
-          if (qq.del) return "deleted";
+          if (erQGrace(qq)) return "deleted";
           return a === -1 ? "skip" : (erQOk(qq, a) ? "ok" : "bad");
         }
         function speedCls(pi) {
@@ -5130,7 +5130,7 @@
             (reFresh
               ? '<p class="lang-note" style="margin-top:14px;">Practice mode — option चुनो, फिर सही जवाब और Solution दिखेगा।</p>'
               : reDone
-                ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + (erQOk(q, reChoice) && !q.del ? 'Correct ✓' : 'Incorrect — सही option green में दिखाया है।') + '</p>'
+                ? '<p class="lang-note" style="margin-top:14px;">Re-attempt: ' + ((erQGrace(q) || erQOk(q, reChoice)) ? 'Correct ✓' : 'Incorrect — सही option green में दिखाया है।') + '</p>'
                 : '') +
             (reFresh ? '' : solHtml +
             roughSolHtml(r, i, lang === "en" || window.erUiLangPref === "en"));

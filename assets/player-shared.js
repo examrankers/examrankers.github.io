@@ -703,7 +703,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
         if (!r || !t || !t.questions || !r.answers) return null;
         var idx = [];
         t.questions.forEach(function (q, i) {
-          if (q.del) return;
+          if (erQGrace(q)) return;
           if (r.answers[i] === -1) idx.push(i);
         });
         if (!idx.length) return null;
@@ -725,7 +725,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
       function wrongRetryTest(r, t) {
         var idx = [];
         t.questions.forEach(function (q, i) {
-          if (q.del) return;
+          if (erQGrace(q)) return;
           if (r.answers && r.answers[i] !== -1 && !erQOk(q, r.answers[i])) idx.push(i);
         });
         if (!idx.length) return null;
@@ -871,7 +871,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           : steps.filter(function (s) { return String(s || "").trim(); });
         var isCalc = /=/.test(q.e || "") && /[0-9]/.test(q.e || "");
         var html = '<div class="sol"><p style="margin:0 0 6px"><button class="tool-btn" type="button" data-er-speak-sol aria-label="' + (enMode ? "Listen to the solution" : "हल आवाज़ में सुनें") + '">' + (enMode ? "🔊 Listen" : "🔊 हल सुनो") + '</button></p>';
-        if (!hideAns && !q.del) {
+        if (!hideAns && !erQGrace(q)) {
           if (enMode) {
             html += '<div class="sol-ans">The correct answer is (' + erAnsLetters(q) + ') ' +
               esc(enOpts && enOpts[q.a] ? enOpts[q.a] : opts[q.a]) + '</div>';
@@ -894,7 +894,7 @@ var PYQ_ANALYSIS = {"generated":"2026-12-12","papers":1791,"questions":138609,"r
           enSteps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
         else if (both && enSteps.length) html += solPairStepsHtml(steps, enSteps);
         else steps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
-        if (hiSteps.length === 1 && !q.del && !both && !enMode) {
+        if (hiSteps.length === 1 && !erQGrace(q) && !both && !enMode) {
           html += '<li>इसलिए सही उत्तर विकल्प (' + letters[q.a] + ') — “' + esc(opts[q.a]) + '” ही होगा।</li>';
         }
         html += '</ol>';
