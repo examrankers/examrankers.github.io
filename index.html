@@ -1328,7 +1328,7 @@ function preload(chain,low){(CHAINS[chain]||[]).forEach(function(u){
  l.rel='preload';l.as=u.slice(-4)==='.css'?'style':'script';l.href=u;
  if(low)l.fetchPriority='low';document.head.appendChild(l);});}
 function en(){try{return localStorage.getItem('erUiLang')==='en'}catch(e){return false}}
-var skel=null,showTimer=null,hideIv=null,shownAt=0,pendingTitle='';
+var skel=null,showTimer=null,hideIv=null,hardTimer=null,shownAt=0,pendingTitle='';
 function build(){if(skel)return skel;
  var d=document.createElement('div');d.id='er-nav-dhacha';d.setAttribute('role','status');
  d.style.cssText='position:fixed;left:0;right:0;top:118px;bottom:62px;z-index:8900;background:#eef1f8;pointer-events:none;padding:18px 16px 24px;overflow:hidden;font-family:system-ui,sans-serif';
@@ -1346,6 +1346,9 @@ function sig(){var app=document.getElementById('app');if(!app)return '';
   (app.querySelector('#er-kendra-search-card')?'k':'')+
   (app.querySelector('.er-cat-card')?'c':'');}
 function ready(){var app=document.getElementById('app');if(!app)return false;
+ /*er-open-fix 27Dec: player/instructions/login khula ho to parda taiyaar maane*/
+ if(app.querySelector('.player-page,.instr-page,#ready-begin'))return true;
+ var _lm=document.getElementById('er-login-modal');if(_lm&&_lm.getClientRects().length)return true;
  if(sig()===startSig)return false;
  var _h=(location.hash||'');
  if(_h.indexOf('#/test/')===0)return !!(app.querySelector('#ready-begin,.instr-page,.opt-row'));/*er-f1235*/
@@ -1358,10 +1361,11 @@ function ready(){var app=document.getElementById('app');if(!app)return false;
  if(app.querySelector('.opt-row,[data-er-kendra-search]'))return true;
  var t=(app.innerText||'').replace(/\s+/g,' ').trim();return t.length>420;}
 function hide(){if(showTimer){clearTimeout(showTimer);showTimer=null}
+ if(hardTimer){clearTimeout(hardTimer);hardTimer=null}
  if(hideIv){clearInterval(hideIv);hideIv=null}
  if(skel){skel.remove();skel=null}}
-function show(title){pendingTitle=title;startSig=sig();
- if(showTimer||skel)return;
+function show(title){pendingTitle=title;
+ if(showTimer||skel)return;startSig=sig();
  var _imm=/^(Instructions|Result|Solutions|Analysis|Test Series)$/.test(title);/*er-f1235*/
  showTimer=setTimeout(function(){showTimer=null;
   if(ready())return;
@@ -1369,8 +1373,10 @@ function show(title){pendingTitle=title;startSig=sig();
   d.querySelector('[data-t]').textContent=pendingTitle;
   d.querySelector('[data-s]').textContent=en()?'Opening…':'खुल रहा है…';
   d.setAttribute('aria-label',pendingTitle+(en()?' opening':' खुल रहा है'));
-  var n=0;hideIv=setInterval(function(){n++;
-   if((ready()&&Date.now()-shownAt>300)||n>100)hide();},120);
+  /*er-open-fix: hard hide setTimeout se — setInterval guard/governor use rok nahi sakta*/
+  hardTimer=setTimeout(hide,2500);
+  var n=0;hideIv=setInterval(function(){/*instr-progress*/n++;
+   if((ready()&&Date.now()-shownAt>300)||n>20)hide();},120);
  },_imm?0:180);}/*er-f1235*/
 function titleFor(hash){var h=(hash||'').replace(/^#/,'').split(/[/?]/)[0];
  if((!h||h==='home')&&(location.hash||'').indexOf('#/')!==0)return '';/*er-f1235*/
@@ -1390,7 +1396,7 @@ window.addEventListener('hashchange',function(){
  if(ready()&&document.querySelector('#er-kendra-search-card'))return;
  show(t);});
 function intent(e){var el=e.target&&e.target.closest?e.target.closest('button,a,[role=button]'):null;
- if(!el)return;var txt=(el.innerText||el.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim();
+ if(!el||document.querySelector('.player-page,.instr-page'))return;var txt=(el.innerText||el.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim();
  if(/Search Centre|Find a Study Centre/.test(txt)){preload('study');show(en()?'Find a Study Centre':'Search Centre');}
  else if(/^My Study/.test(txt)||/My Study$/.test(txt)){preload('study');show('My Study');}
  else if(/^Practice/.test(txt)){preload('practice');show('Practice');}
@@ -1398,8 +1404,9 @@ function intent(e){var el=e.target&&e.target.closest?e.target.closest('button,a,
  else if(/^Test$/.test(txt)){preload('test');show('Test Series');}
  else if(/^(Start|Start Test|Start Free Test|शुरू|शुरू करें|Reattempt|Resume|फिर से)/.test(txt)||el.closest('[data-test-id],[data-er-test]')){preload('player');show('Instructions');}/*er-f1235*/
  else if(el.classList&&el.classList.contains('er-cat-card')){preload('test');}}
-['pointerdown','touchstart','focusin'].forEach(function(ev){
+['pointerdown','touchstart'].forEach(function(ev){
  document.addEventListener(ev,intent,{capture:true,passive:true});});
+window.addEventListener('pointercancel',hide,{passive:true});
 /* Tez net par khaali samay mein taiyaari; dheeme par nahi. */
 /* er-m1817: idle taiyaari kram se - pehle Test, phir My Study,
    aakhir mein Practice (sabse bhaari). Student ne sparsh kiya ya
