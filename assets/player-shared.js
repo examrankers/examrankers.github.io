@@ -84,6 +84,8 @@ return (r > 0 ? "+" : "") + r;
 }
 
 function erGuessVerdictHtml(r, t) {
+/* er-analysis-patli: anumaan/estimate wali line band — jhootha estimate nahi */
+return "";
 var g = erGuessMath(t);
 if (!g || g.neg <= 0 || r.mode === "practice") return "";
 var acc = r.accuracy || 0, good = acc >= g.breakEven;

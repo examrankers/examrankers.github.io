@@ -4223,212 +4223,141 @@ if (!keepScroll) window.scrollTo(0, 0);
          dikhe — khaali jagah nahi, jhootha chapter naam nahi. Sawal ke
          apne sec/subject/topic field se group, kamzor pehle. */
 
+      /* er-analysis-patli: kamzor top-5 patli row (half-q, maujooda rang/likhai).
+   Subject-wise group sirf subject/sec/section se â chapter/topic se nahi
+   (PYQ chapter-wise neeche alag hai). Bina attempt wala hissa kamzor nahi
+   dikhaya jata. */
+function erWeakRowHtml(name, st) {
+  var acc = st.att ? Math.round(st.cor / st.att * 100) : 0;
+  var col = acc < 50 ? "#e23b3b" : (acc < 75 ? "#f2b705" : "#12a150");
+  return '<div class="half-q"><span class="half-lbl" style="flex-basis:150px">' + esc(name) +
+    '</span><span class="half-track"><span class="half-fill" style="display:block;width:' +
+    acc + '%;background:' + col + '"></span></span>' +
+    '<span class="half-val"><span class="num">' + st.wr + '</span> ' +
+    _T("गलत · एक्यूरेसी", "wrong · Accuracy") +
+    ' <span class="num">' + acc + '%</span></span></div>';
+}
+function erWeakTop5(order) {
+  order.sort(function (x, y) {
+    var ax = x.att ? x.cor / x.att : 2;
+    var ay = y.att ? y.cor / y.att : 2;
+    return ax - ay || y.wr - x.wr || y.total - x.total;
+  });
+  return order.filter(function (st) { return st.att > 0; }).slice(0, 5);
+}
+function erSubjectWiseHtml(r, t) {
+  try {
+    if (!t || !t.questions) return "";
+    var secs = [];
+    try { secs = getSections(t) || []; } catch (e) {}
+    var rows = {}, order = [];
+    t.questions.forEach(function (q, i) {
+      if (!q) return;
+      var name = q.subject || q.sec || "";
+      if (!name) {
+        for (var k = 0; k < secs.length; k++) {
+          if (i >= secs[k].from && i <= secs[k].to) { name = secs[k].name; break; }
+        }
+      }
+      if (!name || name === "Test") name = _T("सभी सवाल", "All Questions");
+      if (!rows[name]) {
+        rows[name] = { name: name, total: 0, att: 0, cor: 0, wr: 0, sk: 0 };
+        order.push(rows[name]);
+      }
+      var st = rows[name];
+      st.total++;
+      var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
+      var qs = erQScore(q, a, t, r.mode);
+      if (qs.kind === "skip") st.sk++;
+      else { st.att++; if (qs.kind === "wrong") st.wr++; else st.cor++; }
+    });
+    var top = erWeakTop5(order);
+    if (!top.length) return "";
+    var SEC_EN = { "रीज़निंग": "Reasoning", "तर्कशक्ति": "Reasoning",
+      "सामान्य जागरूकता": "General Awareness",
+      "मात्रात्मक योग्यता": "Quantitative Aptitude",
+      "गणित": "Maths", "अंग्रेज़ी": "English",
+      "सामान्य विज्ञान": "General Science", "विज्ञान": "Science",
+      "कंप्यूटर": "Computer" };
+    var en = window.erUiLangPref === "en";
+    return "<h2>" + _T("विषय-वार एनालिसिस", "Subject-wise Analysis") + "</h2>" +
+      top.map(function (st) {
+        return erWeakRowHtml(en && SEC_EN[st.name] ? SEC_EN[st.name] : st.name, st);
+      }).join("");
+  } catch (e) { return ""; }
+}
 function erSubjectWiseFill(r, t, box) {
-try {
-if (!box || !t || !t.questions) return;
-var rows = {}, order = [];
-t.questions.forEach(function (q, i) {
-if (!q) return;
-var name = q.chapter || q.topic || q.subject || q.sec || "";
-if (!name && t.sections) {
-for (var s = 0; s < t.sections.length; s++) {
-if (i >= t.sections[s].from && i <= t.sections[s].to) {
-name = t.sections[s].name; break;
+  if (!box) return;
+  var h = erSubjectWiseHtml(r, t);
+  if (h) { box.innerHTML = h; box.hidden = false; }
 }
-}
-}
-if (!name) name = _T("सभी सवाल", "All Questions");
-if (!rows[name]) {
-rows[name] = { name: name, total: 0, att: 0, cor: 0,
-wr: 0, sk: 0, time: 0 };
-order.push(rows[name]);
-}
-var st = rows[name];
-st.total++;
-if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
-var a = (r.answers && typeof r.answers[i] === "number")
-? r.answers[i] : -1;
-var qs = erQScore(q, a, t, r.mode);
-if (qs.kind === "skip") st.sk++;
-else { st.att++; if (qs.kind === "wrong") st.wr++; else st.cor++; }
-});
-if (!order.length) return;
-order.sort(function (x, y) {
-var ax = x.att ? x.cor / x.att : 2;
-var ay = y.att ? y.cor / y.att : 2;
-return ax - ay || y.total - x.total;
-});
-var worst = null;
-order.forEach(function (st) {
-if (st.att >= 2 && st.wr > 0 &&
-(!worst || st.cor / st.att < worst.cor / worst.att))
-worst = st;
-});
-var SEC_EN = { "रीज़निंग": "Reasoning", "तर्कशक्ति": "Reasoning",
-"सामान्य जागरूकता": "General Awareness",
-"मात्रात्मक योग्यता": "Quantitative Aptitude",
-"गणित": "Maths", "अंग्रेज़ी": "English",
-"सामान्य विज्ञान": "General Science", "विज्ञान": "Science",
-"कंप्यूटर": "Computer" };
-var en = window.erUiLangPref === "en";
-box.innerHTML = "<h2>" +
-_T("विषय-वार एनालिसिस", "Subject-wise Analysis") + "</h2>" +
-'<table class="tb-table sectional-table resp-table"><thead><tr>' +
-"<th>" + _T("विषय", "Subject") + "</th><th>" +
-_T("सवाल", "Questions") + "</th><th>" +
-_T("किए", "Attempted") + "</th><th>" +
-_T("सही", "Correct") + "</th><th>" +
-_T("गलत", "Incorrect") + "</th><th>" +
-_T("छोड़े", "Skipped") + "</th><th>" +
-_T("एक्यूरेसी", "Accuracy") + "</th><th>" +
-_T("समय", "Time") + "</th></tr></thead><tbody>" +
-order.map(function (st) {
-var acc = st.att ? Math.round(st.cor / st.att * 100) : 0;
-var nm = en && SEC_EN[st.name] ? SEC_EN[st.name] : st.name;
-return "<tr" + (st === worst ? ' class="worst-row"' : "") +
-'><td data-label="' + _T("विषय", "Subject") + '">' +
-esc(nm) + '</td><td data-label="' +
-_T("सवाल", "Questions") + '" class="num">' + st.total +
-'</td><td data-label="' + _T("किए", "Attempted") +
-'" class="num">' + st.att + '</td><td data-label="' +
-_T("सही", "Correct") + '" class="num">' + st.cor +
-'</td><td data-label="' + _T("गलत", "Incorrect") +
-'" class="num">' + st.wr + '</td><td data-label="' +
-_T("छोड़े", "Skipped") + '" class="num">' + st.sk +
-'</td><td data-label="' + _T("एक्यूरेसी", "Accuracy") +
-'" class="num">' + (st.att ? acc + "%" : "—") +
-'</td><td data-label="' + _T("समय", "Time") +
-'" class="num">' + fmtClock(st.time) + "</td></tr>";
-}).join("") + "</tbody></table>" +
-(worst
-? '<p class="worst-line">' +
-_T("सबसे कमज़ोर विषय: ", "Weakest subject: ") +
-"<b>" + esc(en && SEC_EN[worst.name]
-? SEC_EN[worst.name] : worst.name) + "</b> — " +
-'<span class="num">' + worst.wr + "</span> " +
-_T("गलत · एक्यूरेसी", "wrong · Accuracy") +
-' <span class="num">' +
-Math.round(worst.cor / worst.att * 100) + "%</span></p>"
-: "") +
-'<p class="yct-note">' +
-_T("सिर्फ़ आपके इस attempt से।",
-"From your attempt only.") + "</p>";
-box.hidden = false;
-} catch (e) {}
+
+      /* er-analysis-patli: PYQ chapter-wise kamzor top-5. Chapter data load
+   na ho to null â renderAnalysis tab subject-wise top-5 pehle hi bhar
+   deta hai (khaali dabba nahi), data aate hi chapter-wise se badal jata hai. */
+function erChapterWiseHtml(r, t) {
+  var data = window.__ER_PYQ_CH;
+  if (!data || !data.papers || !data.subjects || !t || !t.questions) return null;
+  var pi = data.papers.indexOf(r.testId);
+  if (pi < 0) return null;
+  var byQ = {};
+  Object.keys(data.subjects).forEach(function (subj) {
+    var chs = data.subjects[subj] || {};
+    Object.keys(chs).forEach(function (ch) {
+      (chs[ch] || []).forEach(function (pair) {
+        if (pair[0] === pi) byQ[pair[1]] = { subj: subj, ch: ch };
+      });
+    });
+  });
+  var rows = {}, order = [];
+  t.questions.forEach(function (q, i) {
+    if (!q) return;
+    var m = byQ[i];
+    if (!m) return;
+    var key = m.subj + "||" + m.ch;
+    if (!rows[key]) {
+      rows[key] = { subj: m.subj, ch: m.ch, total: 0, att: 0, cor: 0, wr: 0, sk: 0 };
+      order.push(rows[key]);
+    }
+    var st = rows[key];
+    st.total++;
+    var a = (r.answers && typeof r.answers[i] === "number") ? r.answers[i] : -1;
+    var qs = erQScore(q, a, t, r.mode);
+    if (qs.kind === "skip") st.sk++;
+    else { st.att++; if (qs.kind === "wrong") st.wr++; else st.cor++; }
+  });
+  if (!order.length) return null;
+  var top = erWeakTop5(order);
+  if (!top.length) return "";
+  var SUBJ = { Reasoning: ["रीज़निंग", "Reasoning"],
+    Maths: ["गणित", "Maths"],
+    GK: ["सामान्य जागरूकता", "General Awareness"],
+    English: ["English", "English"],
+    Science: ["विज्ञान", "Science"] };
+  var en = window.erUiLangPref === "en";
+  return "<h2>" + _T("अध्याय-वार एनालिसिस", "Chapter-wise Analysis") + "</h2>" +
+    top.map(function (st) {
+      var sn = SUBJ[st.subj] ? SUBJ[st.subj][en ? 1 : 0] : st.subj;
+      return erWeakRowHtml(st.ch + " (" + sn + ")", st);
+    }).join("");
 }
 function erChapterWiseFill(r, t) {
-var box = document.getElementById("er-chapter-wise");
-if (!box || !t || !t.questions) return;
-function build() {
-var data = window.__ER_PYQ_CH;
-var pi = (data && data.papers) ? data.papers.indexOf(r.testId) : -1;
-if (pi < 0) { erSubjectWiseFill(r, t, box); return; }
-if (!data.subjects) { erSubjectWiseFill(r, t, box); return; }
-var byQ = {};
-Object.keys(data.subjects).forEach(function (subj) {
-var chs = data.subjects[subj] || {};
-Object.keys(chs).forEach(function (ch) {
-(chs[ch] || []).forEach(function (pair) {
-if (pair[0] === pi) byQ[pair[1]] = { subj: subj, ch: ch };
-});
-});
-});
-var rows = {}, order = [];
-t.questions.forEach(function (q, i) {
-if (!q) return;
-var m = byQ[i];
-if (!m) return;
-var key = m.subj + "||" + m.ch;
-if (!rows[key]) {
-rows[key] = { subj: m.subj, ch: m.ch, total: 0, att: 0,
-cor: 0, wr: 0, sk: 0, time: 0 };
-order.push(rows[key]);
+  var box = document.getElementById("er-chapter-wise");
+  if (!box || !t || !t.questions) return;
+  var h = erChapterWiseHtml(r, t);
+  if (h !== null) { if (h) { box.innerHTML = h; box.hidden = false; } return; }
+  if (window.__ER_PYQ_CH) { erSubjectWiseFill(r, t, box); return; }
+  var sc = document.createElement("script");
+  sc.src = "assets/pyq-chapters.js?v=988";
+  sc.onload = function () {
+    var h2 = erChapterWiseHtml(r, t);
+    if (h2) { box.innerHTML = h2; box.hidden = false; }
+    else if (h2 === null) erSubjectWiseFill(r, t, box);
+  };
+  sc.onerror = function () { erSubjectWiseFill(r, t, box); };
+  document.head.appendChild(sc);
 }
-var st = rows[key];
-st.total++;
-if (r.qTimes && r.qTimes[i]) st.time += r.qTimes[i];
-var a = (r.answers && typeof r.answers[i] === "number")
-? r.answers[i] : -1;
-var qs = erQScore(q, a, t, r.mode);
-if (qs.kind === "skip") st.sk++;
-else {
-st.att++;
-if (qs.kind === "wrong") st.wr++; else st.cor++;
-}
-});
-if (!order.length) return;
-order.sort(function (x, y) {
-var ax = x.att ? x.cor / x.att : 2;
-var ay = y.att ? y.cor / y.att : 2;
-return ax - ay || y.total - x.total;
-});
-var SUBJ = { Reasoning: ["रीज़निंग", "Reasoning"],
-Maths: ["गणित", "Maths"],
-GK: ["सामान्य जागरूकता", "General Awareness"],
-English: ["English", "English"],
-Science: ["विज्ञान", "Science"] };
-var en = window.erUiLangPref === "en";
-var worst = null;
-order.forEach(function (st) {
-if (st.att >= 2 && st.wr > 0 &&
-(!worst || st.cor / st.att < worst.cor / worst.att))
-worst = st;
-});
-var html = "<h2>" + _T("अध्याय-वार एनालिसिस",
-"Chapter-wise Analysis") + "</h2>" +
-'<table class="tb-table sectional-table resp-table"><thead><tr>' +
-"<th>" + _T("अध्याय", "Chapter") + "</th><th>" +
-_T("विषय", "Subject") + "</th><th>" +
-_T("सवाल", "Questions") + "</th><th>" +
-_T("किए", "Attempted") + "</th><th>" +
-_T("सही", "Correct") + "</th><th>" +
-_T("गलत", "Incorrect") + "</th><th>" +
-_T("छोड़े", "Skipped") + "</th><th>" +
-_T("एक्यूरेसी", "Accuracy") + "</th><th>" +
-_T("समय", "Time") + "</th></tr></thead><tbody>" +
-order.map(function (st) {
-var acc = st.att ? Math.round(st.cor / st.att * 100) : 0;
-var sn = SUBJ[st.subj]
-? SUBJ[st.subj][en ? 1 : 0] : st.subj;
-return "<tr" + (st === worst ? ' class="worst-row"' : "") +
-'><td data-label="' + _T("अध्याय", "Chapter") + '">' +
-esc(st.ch) + '</td><td data-label="' +
-_T("विषय", "Subject") + '">' + esc(sn) +
-'</td><td data-label="' + _T("सवाल", "Questions") +
-'" class="num">' + st.total + '</td><td data-label="' +
-_T("किए", "Attempted") + '" class="num">' + st.att +
-'</td><td data-label="' + _T("सही", "Correct") +
-'" class="num">' + st.cor + '</td><td data-label="' +
-_T("गलत", "Incorrect") + '" class="num">' + st.wr +
-'</td><td data-label="' + _T("छोड़े", "Skipped") +
-'" class="num">' + st.sk + '</td><td data-label="' +
-_T("एक्यूरेसी", "Accuracy") + '" class="num">' +
-(st.att ? acc + "%" : "—") + '</td><td data-label="' +
-_T("समय", "Time") + '" class="num">' +
-fmtClock(st.time) + "</td></tr>";
-}).join("") + "</tbody></table>" +
-(worst
-? '<p class="worst-line">' +
-_T("सबसे कमज़ोर अध्याय: ", "Weakest chapter: ") +
-"<b>" + esc(worst.ch) + "</b> — " +
-'<span class="num">' + worst.wr + "</span> " +
-_T("गलत · एक्यूरेसी", "wrong · Accuracy") +
-' <span class="num">' +
-Math.round(worst.cor / worst.att * 100) + "%</span></p>"
-: "") +
-'<p class="yct-note">' +
-_T("सिर्फ़ आपके इस attempt से।",
-"From your attempt only.") + "</p>";
-box.innerHTML = html;
-box.hidden = false;
-}
-if (window.__ER_PYQ_CH) { build(); return; }
-var sc = document.createElement("script");
-sc.src = "assets/pyq-chapters.js?v=988";
-sc.onload = build;
-sc.onerror = function () { erSubjectWiseFill(r, t, box); };
-document.head.appendChild(sc);
-}
+
 function renderAnalysis(r, t) {
 erNormResult(r, t);
 if (findCat(r.testId))
@@ -4439,7 +4368,6 @@ setPlayerMode(false);
 applyYctTheme(t.theme === "yct" || isYctPage());
 setTabs("results");
 var m = resultMeta(r, t);
-var grade = m.pct >= 80 ? "Excellent" : m.pct >= 60 ? "Good" : m.pct >= 40 ? "Average" : "Needs Improvement";
 var _negLost = negLostOf(r, t);
 var dateStr = attemptDateStr(r.attemptedAt);
 var dateShort = r.attemptedAt ? new Date(r.attemptedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—";
@@ -4451,38 +4379,6 @@ function statRow(icon, bg, color, label, value, valCls) {
 return '<div class="stat-row2"><span class="ic" style="background:' + bg + ';color:' + color + '">' + icon + '</span>' +
 label + '<b class="num ' + valCls + '">' + value + '</b></div>';
 }
-var sectionalRow = function (label, st, bold, worst) {
-var marks = st ? Math.round(st.q * t.marksEach * 100) / 100 : r.max;
-var effQ = st ? st.q : m.effQ;
-var att = st ? st.attempted : m.attempted;
-var cor = st ? st.correct : r.correct;
-var wr = st ? st.wrong : r.wrong;
-var sk = st ? st.skipped : r.skipped;
-var sc = st ? st.score : r.score;
-var ac = st ? st.acc : r.accuracy;
-var tm = st ? st.time : r.timeUsed;
-return '<tr' + (bold ? ' class="total-row"' : (worst ? ' class="worst-row"' : '')) + '>' +
-'<td data-label="Section">' + esc(label) + '</td>' +
-'<td data-label="Marks" class="num">' + marks + '</td>' +
-'<td data-label="Questions" class="num">' + effQ + '</td>' +
-'<td data-label="Attempted" class="num">' + att + '</td>' +
-'<td data-label="Correct" class="num">' + cor + '</td>' +
-'<td data-label="Incorrect" class="num">' + wr + '</td>' +
-'<td data-label="Skipped" class="num">' + sk + '</td>' +
-'<td data-label="Score" class="num">' + sc + '</td>' +
-'<td data-label="Accuracy" class="num">' + ac + '%</td>' +
-'<td data-label="Time Taken" class="num">' + fmtClock(tm) + '</td>' +
-'<td data-label="Date">' + dateShort + '</td></tr>';
-};
-var _derivedSecs = derivedSectionsFor(t);
-var _secs = _derivedSecs || getSections(t);
-var _aWorst = worstSectionOf(t, r);
-var sectionalRowsHtml = _secs.map(function (sec) {
-return sectionalRow(sec.name, sectionStats(t, r, sec), false, _aWorst && _aWorst.sec.name === sec.name);
-}).join("") + sectionalRow("Total", null, true);
-var worstSectionLineHtml = (_aWorst && _secs.length > 1)
-? '<p class="worst-line">' + _T('सबसे ज़्यादा गलती: ', 'Most mistakes: ') + '<b>' + esc(_aWorst.sec.name) + '</b> — <span class="num">' + _aWorst.st.wrong + '</span> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + _aWorst.st.acc + '%</span></p>' + bmWorstSectionBtnHtml(t, _aWorst) : '';
-var maxTimeLine = maxTimeLineHtml(t, r);
 var weakChaptersHtml = "";
 if (t.theme === "yct") {
 var weak = yctWeakChapters();
@@ -4495,36 +4391,11 @@ weakChaptersHtml = '<section class="tb-card yct-weak"><h3>' + _T('कमज़�
 : '<p class="yct-note">' + _T('अभी कोई attempt नहीं।', 'No attempt yet.') + '</p>')) +
 '</section>';
 }
-var chapterSummaryHtml = "";
-if (t.theme === "yct") {
-var _ch = yctChapterOfId(r.testId);
-if (_ch) {
-var _cs = yctChapterStats(_ch.chapter);
-
-var _sub = yctSubjectChapterStats(_ch.kind);
-var _chRows = _sub.chapters.map(function (b) {
-var isCur = b.key === _ch.chapter;
-var isWorst = _sub.worst && _sub.worst.key === b.key;
-return '<tr' + (isWorst ? ' class="worst-row"' : '') + '><td data-label="Chapter">' + esc(b.label) + (isCur ? ' · <b>' + _T('यह अध्याय', 'This chapter') + '</b>' : '') + '</td>' +
-'<td data-label="Questions" class="num">' + erFmt(b.questions) + '</td>' +
-'<td data-label="Attempted" class="num">' + b.attempted + '</td>' +
-'<td data-label="Correct" class="num">' + b.correct + '</td>' +
-'<td data-label="Incorrect" class="num">' + b.wrong + '</td>' +
-'<td data-label="Accuracy" class="num">' + (b.acc == null ? '—' : b.acc + '%') + '</td></tr>';
-}).join("");
-var _worstChLine = _sub.worst
-? '<p class="worst-line">' + _T('सबसे ज़्यादा गलती: ', 'Most mistakes: ') + '<b>' + esc(_sub.worst.label) + '</b> — <span class="num">' + _sub.worst.wrong + '</span> ' + _T('गलत · एक्यूरेसी', 'wrong · Accuracy') + ' <span class="num">' + (_sub.worst.acc == null ? '—' : _sub.worst.acc + '%') + '</span></p>' + bmWorstChapterBtnHtml(_sub.worst) : '';
-chapterSummaryHtml = '<section class="tb-card yct-weak"><h3>' + _T('इस अध्याय का सार (Chapter Summary)', 'Chapter Summary') + '</h3>' +
-'<div class="yct-weak-row"><span>' + esc(_cs.label || _ch.subject) + '</span><span><span class="num">' + _cs.tests + '</span> ' + _T('टेस्ट', 'tests') + ' · <span class="num">' + erFmt(_cs.questions) + '</span> ' + _T('सवाल', 'questions') + '</span></div>' +
-(_cs.attempted
-? '<div class="yct-weak-row"><span>' + _T('तुम्हारी एक्यूरेसी (इस अध्याय में)', 'Your accuracy (in this chapter)') + '</span><span><span class="num">' + _cs.correct + '/' + _cs.attempted + '</span> ' + _T('सही', 'correct') + ' · <b class="num">' + _cs.acc + '%</b></span></div>' +
-'<p class="yct-note">सिर्फ़ आपके attempts से।</p>'
-: '<p class="yct-note">' + _T('इस अध्याय में अभी कोई attempt नहीं।', 'No attempt in this chapter yet.') + '</p>') +
-'<h3 style="margin-top:14px;">' + _T('अध्याय-वार: किस अध्याय से कितना आया', 'Chapter-wise: how much came from each chapter') + '</h3>' +
-'<table class="tb-table resp-table"><thead><tr><th>Chapter</th><th>Questions</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Accuracy</th></tr></thead><tbody>' + _chRows + '</tbody></table>' +
-_worstChLine +
-'</section>';
-}
+/* er-analysis-patli: kamzor top-5 pehle render mein hi (khaali dabba nahi) */
+var _weakHtml = "";
+if (t.theme !== "yct") {
+_weakHtml = erChapterWiseHtml(r, t);
+if (_weakHtml === null) _weakHtml = erSubjectWiseHtml(r, t);
 }
 app.innerHTML =
 '<div class="view-in">' +
@@ -4540,80 +4411,23 @@ app.innerHTML =
 '<button class="cyan-btn" id="btn-solutions" type="button">Solutions</button>' +
 '</div>' +
 '</section>' +
-prevAttemptHtml(r) +
 '<section class="tb-card">' +
 '<h2>Overall Summary</h2>' +
-'<div class="overall-flex">' +
-'<div class="gauge-box">' +
-'<svg width="230" height="122" viewBox="0 0 230 122" aria-hidden="true">' +
-'<path d="M25 110 A90 90 0 0 1 205 110" fill="none" stroke="#edf1f6" stroke-width="17" stroke-linecap="round"/>' +
-'<path d="M25 110 A90 90 0 0 1 205 110" fill="none" stroke="#00a9ce" stroke-width="17" stroke-linecap="round" stroke-dasharray="' + (Math.PI * 90 * Math.max(0, Math.min(1, r.max > 0 ? r.score / r.max : 0))) + ' ' + (Math.PI * 90) + '"/>' +
-'</svg>' +
-'<div class="gauge-centre"><b class="num">' + r.score + '</b><span>Out of <span class="num">' + r.max + '</span></span></div>' +
-'<span class="grade-label">' + grade + '</span>' +
-'</div>' +
-'<div class="stat-rows">' +
+            '<div class="stat-rows">' +
+statRow(TB_ICONS.star, "#e6f7fb", "#0090c1", "Score", r.score + " / " + r.max, "") +
 statRow(TB_ICONS.target, "#e6f7fb", "#0090c1", "Accuracy", r.accuracy + "%", "c-cyan") +
 statRow(TB_ICONS.list, "#eef2ff", "#42526a", "Attempted", m.attempted + " / " + m.effQ, "") +
 statRow(TB_ICONS.tick, "#e2f4e9", "#12a150", "Correct", r.correct, "c-green") +
 statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", "Incorrect", r.wrong, "c-red") +
-(_negLost > 0 ? statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", _T("नेगेटिव से कटे अंक", "Marks lost to negative marking"), "−" + _negLost, "c-red") : '') +
+                (_negLost > 0 ? statRow(TB_ICONS.cross, "#fbe7e7", "#e23b3b", _T("नेगेटिव से कटे अंक", "Marks lost to negative marking"), "−" + _negLost, "c-red") : '') +
 '</div>' +
-'</div>' +
-'</section>' +
-'<section class="tb-card">' +
-'<h2>Sectional Summary</h2>' +
-'<table class="tb-table sectional-table resp-table"><thead><tr>' +
-'<th>Section</th><th>Marks</th><th>Questions</th><th>Attempted</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Score</th><th>Accuracy</th><th>Time Taken</th><th>Date</th>' +
-'</tr></thead><tbody>' + sectionalRowsHtml + '</tbody></table>' +
-worstSectionLineHtml +
-maxTimeLine +
 '<div class="stacked-bar" aria-hidden="true">' + seg(r.correct, "#12a150") + seg(r.wrong, "#e23b3b") + seg(r.skipped, "#cbd5e1") + '</div>' +
 '</section>' +
 (t.theme === "yct" ? "" :
-'<section class="tb-card" id="er-chapter-wise" hidden></section>') +
-nextStepHtml(r, t) +
-secOrderHtml(r, t) +
-optPatternHtml(r, t) +
-longOptHtml(r, t) +
-negStemHtml(r, t) +
-stmtHtml(r, t) +
-calcQHtml(r, t) +
-allNoneHtml(r, t) +
-dateQHtml(r, t) +
-placeQHtml(r, t) +
-abbrQHtml(r, t) +
-matchQHtml(r, t) +
-orderQHtml(r, t) +
-figQHtml(r, t) +
-tableQHtml(r, t) +
-passageQHtml(r, t) +
-vocabQHtml(r, t) +
-confHtml(r, t) +
-halfHtml(r, t) +
-timeSplitHtml(r, t) +
-progressHtml(r, t) +
-speedHtml(r, t) +
-skippedHtml(r, t) +
-streakHtml(r, t) +
-mpmHtml(r, t) +
-revisionHtml(r, t) +
-weakSevHtml(r, t) +
-boostHtml(r, t) +
-ansChangeHtml(r, t) +
-slowestHtml(t, r) +
-origSectionTableHtml(t, r) +
-chapterSummaryHtml +
+'<section class="tb-card" id="er-chapter-wise"' + (_weakHtml ? '' : ' hidden') + '>' + _weakHtml + '</section>') +
 weakChaptersHtml +
 '<section class="tb-card">' +
-'<h2>' + (t.theme === "yct" ? "Marks Distribution" : "Question Distribution") + '</h2>' +
-'<div class="stacked-bar" aria-hidden="true">' + seg(r.correct, "#12a150") + seg(r.skipped, "#f2b705") + seg(r.wrong, "#e23b3b") + '</div>' +
-'<div class="stack-legend">' +
-'<span class="row"><span class="swatch" style="background:#12a150"></span>Correct <b class="num">' + r.correct + '</b></span>' +
-'<span class="row"><span class="swatch" style="background:#f2b705"></span>Unattempted <b class="num">' + r.skipped + '</b></span>' +
-'<span class="row"><span class="swatch" style="background:#e23b3b"></span>Incorrect <b class="num">' + r.wrong + '</b></span>' +
-'</div>' +
-'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">' +
+'<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
 '<button class="cyan-btn" id="btn-solutions2" type="button">Solutions</button>' +
 '<button class="outline-cyan-btn" id="btn-retry" type="button">Reattempt</button>' +
 (r.wrong > 0 ? '<button class="outline-cyan-btn" id="btn-wrong-retry" type="button">Mistake Practice <span class="num">(' + r.wrong + ')</span></button>' : '') + skippedRetryBtnHtml(r, t) + bmResultBtnHtml(t) + '<button class="outline-cyan-btn" id="btn-print-result" type="button">' + _T('🖨️ रिज़ल्ट प्रिंट करें', '🖨️ Print Result') + '</button>' +
@@ -4622,10 +4436,13 @@ weakChaptersHtml +
 '</section>' +
 '</div>';
 bindStars(function (v) { r.rating = v; storeAttempts(); });
-erChapterWiseFill(r, t);
-document.getElementById("btn-solutions").addEventListener("click", function () { openSolutions(r, t, 0); });
-document.getElementById("btn-solutions2").addEventListener("click", function () { openSolutions(r, t, 0); });
-document.getElementById("btn-retry").addEventListener("click", function () { renderInstructions(r.testId); });
+if (t.theme !== "yct" && !window.__ER_PYQ_CH) erChapterWiseFill(r, t);
+var bsol = document.getElementById("btn-solutions");
+if (bsol) bsol.addEventListener("click", function () { openSolutions(r, t, 0); });
+var bsol2 = document.getElementById("btn-solutions2");
+if (bsol2) bsol2.addEventListener("click", function () { openSolutions(r, t, 0); });
+var bretry = document.getElementById("btn-retry");
+if (bretry) bretry.addEventListener("click", function () { renderInstructions(r.testId); });
 var bwr2 = document.getElementById("btn-wrong-retry");
 if (bwr2) bwr2.addEventListener("click", function () { startWrongRetry(r, t); });
 var bsr2 = document.getElementById("btn-skipped-retry");
@@ -4634,8 +4451,8 @@ var bbm2 = document.getElementById("btn-bm-retry");
 if (bbm2) bbm2.addEventListener("click", function () { startBookmarkDrill(t.__srcId || t.id); });
 var bpr2 = document.getElementById("btn-print-result");
 if (bpr2) bpr2.addEventListener("click", function () { window.print(); });
-document.getElementById("btn-attempted").addEventListener("click", renderAttempts);
-bindNextStep(r, t);
+var batt = document.getElementById("btn-attempted");
+if (batt) batt.addEventListener("click", renderAttempts);
 window.scrollTo(0, 0);
 }
 var solState = { key: "", idx: 0, view: "q", reattemptOn: false, filter: "all" };

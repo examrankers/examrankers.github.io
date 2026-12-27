@@ -1030,139 +1030,140 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page.er0520-sol .opt-rows{flex:0 0 auto!important;gap:5px!important;margin-top:6px!important}
  .player-page.er0520-sol .opt-row{min-height:44px!important;padding:6px 10px!important}
  .player-page.er0520-sol .sol-body{flex:0 1 auto!important;max-height:34dvh!important;overflow-y:auto!important;margin-top:8px!important;padding:8px 10px!important;border-top:2px solid rgba(255,255,255,.25)!important;scrollbar-width:none!important}
- .player-page.er0520-sol .sol-body::-webkit-scrollbar{display:none!important}
- .player-page.er0520-sol .sol-body .q-tools{margin:0 0 4px!important}
+ /*er-shrink1: yahan ke 90 duplicate rules hate - wahi rules assets/test.css mein hain aur test-deferred usse pehle load hota hai, isliye layout/rang waisa hi*/
+
+ 
  }
 
 /* er-ac0540 instructions ek screen compact + patla sticky begin; hint pill sawal nahi dhakta */
 @media (max-width:640px){
- .instr-page{padding:0 8px 132px!important}
- .instr-topbar{min-height:44px!important;height:44px!important}
- .instr-title{font-size:18px!important;line-height:1.25!important;margin:4px 0 2px!important}
- .instr-sub{font-size:12.5px!important;line-height:1.35!important;margin:0 0 2px!important}
- .instr-sec-line{font-size:12px!important;line-height:1.35!important;margin:0 0 6px!important}
- .instr-lang-row{min-height:44px!important;margin:0 0 6px!important;gap:8px!important}
- .instr-lang-select{height:44px!important;min-height:44px!important;font-size:15px!important}
- .instr-notes{padding:6px 10px!important;margin:0 0 6px!important}
- .instr-notes .lang-note{font-size:12px!important;line-height:1.35!important;margin:0!important}
- .instr-panel{padding:10px 12px!important;margin:0 0 8px!important}
- .instr-panel h2{font-size:16px!important;margin:0 0 6px!important;line-height:1.3!important}
- .instr-list{font-size:13.5px!important;line-height:1.45!important;margin:0!important;padding-left:20px!important}
- .instr-list li{margin:0 0 3px!important}
- .instr-panel .mode-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
- .instr-panel .mode-row>*{min-height:56px!important;padding:8px 10px!important;margin:0!important}
- .instr-panel .marking-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
- .instr-panel .marking-grid>*{padding:6px 4px!important;margin:0!important;min-height:60px!important}
- .instr-panel.er1140-fold{min-height:44px!important;padding:8px 12px!important}
- .instr-panel.er1140-fold h2{margin:0!important;font-size:14.5px!important}
- .er0540-offline{padding:10px 12px!important}
- .er0540-offline button{min-height:44px!important;height:44px!important}
- .er0540-declare{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;z-index:80!important;padding:8px 10px!important;margin:0!important;box-shadow:0 -4px 24px rgba(0,0,0,.28)!important}
- .er0540-declare .declare-box{display:flex!important;align-items:center!important;gap:10px!important;min-height:44px!important;padding:4px 8px!important;margin:0 0 6px!important;font-size:14.5px!important}
- .er0540-declare .declare-box input[type=checkbox]{width:26px!important;height:26px!important;flex:0 0 26px!important;margin:0!important}
- .er0540-declare .ready-row{margin:0!important;padding:0!important}
- .er0540-declare .ready-row button,.er0540-declare button{min-height:48px!important;height:48px!important;font-size:15.5px!important;width:100%!important}
- .player-page .q-text{padding-bottom:32px!important;scroll-padding-bottom:32px!important}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* er-ac0645 test: All/language select poora, sawal poori pankti, footer chauda; Instructions offline fold + compact */
 @media (max-width:640px){
- .player-page .q-head-row .view-select{border-radius:10px!important}
- .player-page .q-head-row .view-select:first-child{width:80px!important;min-width:80px!important}
- .player-page .q-head-row .view-select:nth-child(2){width:70px!important;min-width:70px!important}
- .player-page .tb-sections button,.player-page .section-tabs button{min-height:40px!important;height:40px!important}
- .player-page .opt-rows{gap:6px!important}
- .player-page .opt-row{padding-top:8px!important;padding-bottom:8px!important}
- .player-page .player-footer button{font-size:14.5px!important;padding:0 4px!important;white-space:nowrap!important}
- .player-page .player-footer .er0645-qbtn{flex:0 0 58px!important;min-width:58px!important;font-size:21px!important}
- .instr-page .instr-title{margin:2px 0 4px!important}
- .instr-page .instr-sub,.instr-page .instr-sec-line{font-size:13px!important;line-height:1.35!important;margin:2px 0!important}
- .instr-page .instr-notes{margin:6px 0!important}
- .instr-page .instr-panel{padding:11px 13px!important;margin:8px 0!important}
- .instr-page .instr-list li{font-size:14.5px!important;line-height:1.45!important;margin:2px 0!important}
- .instr-page .er0645-off{padding:0!important;overflow:hidden!important}
- .instr-page .er0645-off>*:first-child{display:flex!important;align-items:center!important;min-height:48px!important;margin:0!important;padding:6px 13px!important;cursor:pointer!important;font-size:15.5px!important}
- .instr-page .er0645-off:not(.er0645-open)>*:not(:first-child){display:none!important}
- .instr-page .er0645-off.er0645-open{padding-bottom:11px!important}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* er-ac0720 test topbar: poora naam 2 pankti, sitare hata, bhasha select poora, Hindi akshar na toote */
 @media (max-width:640px){
- html body.player .tb-topbar{max-height:none!important;height:auto!important;gap:8px!important;padding:6px 10px!important;min-height:52px!important;align-items:center!important}
- .player-page .tb-back{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
- .player-page .tb-title-wrap{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
- html body.player .tb-title-wrap>span{display:block!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;font-size:13px!important;line-height:1.28!important;font-weight:700!important;letter-spacing:0!important}
- .player-page .tb-top-right{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important}
- .player-page .q-timer{font-size:14.5px!important;padding:7px 10px!important;white-space:nowrap!important}
- .player-page .fullscreen-btn{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
- html body.player .tb-topbar .rate-wrap,html body.player .er0720-star{display:none!important}
  
- .player-page .er-stem,.player-page .q-text,.player-page .opt-text{word-break:normal!important;overflow-wrap:break-word!important}
- .instr-page .instr-title{font-size:18.5px!important;line-height:1.3!important}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* er-ac0745 test: bhasha select poora shabd (hindi/All), Hindi shabd na toote, Pause patti 44px, sawal poori pankti */
 @media (max-width:640px){
- .player-page .q-head-row .view-select{-webkit-appearance:none!important;appearance:none!important;height:42px!important;min-height:42px!important;font-size:15px!important;font-weight:700!important;padding:0 24px 0 12px!important;letter-spacing:0!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important}
- .player-page .q-tools-row button,.player-page .pause-row button{min-height:44px!important;height:44px!important}
  
- .player-page .er-stem,.player-page .q-text,.player-page .opt-text{letter-spacing:0!important;word-spacing:normal!important;text-align:left!important}
+ 
+ 
+ 
 }
 
 /* er-ac0840: kata hua kuch nahi - home ginati poori, vikalp poora, sawal poori pankti */
 @media (max-width:640px){
- .er-cat-card .er-cat-counts{font-size:10.5px!important;line-height:1.4!important;letter-spacing:-.2px!important;white-space:normal!important;overflow:visible!important}
- .er-cat-card .er-cat-counts .num{font-size:11.5px!important}
- .player-page .opt-row{height:auto!important;min-height:56px!important;align-items:center!important;flex:0 0 auto!important}
- .player-page .opt-text{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;line-height:1.38!important;padding:2px 0!important}
- .player-page .er-stem,.player-page .q-text{scroll-behavior:smooth!important}
- .player-page .er0625-strip{cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* er-ac0915: test screen CPU loop band ke saath kata label poora, header naam poora */
 @media (max-width:640px){
- .player-page .player-footer .foot-btn{font-size:13px!important;padding:0 2px!important;letter-spacing:-.2px!important;white-space:nowrap!important}
- .player-page .q-tools button{font-size:12px!important;padding:0 1px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
- html body:not(#a):not(#a):not(#a) .topbar .topbar-brand{overflow:visible!important;}
- html body:not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text{font-size:11.5px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
- html body:not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text b{font-size:11.5px!important}
- html body:not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text em{font-size:11px!important}
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* er-ac0940: Instructions ek nazar mein (Mode+Begin jaldi), vikalp X apni jagah, sawal 6 poori pankti */
 @media (max-width:640px){
  
- html body:not(#a):not(#a):not(#a) .player-page .elim-btn{right:2px!important}
  
  
  
  
  
  
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel{padding:9px 12px!important;margin:6px 0!important}
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel h2{font-size:16px!important;}
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel li{font-size:13.5px!important;line-height:1.42!important;margin:2px 0!important}
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel ol,html body:not(#a):not(#a):not(#a) .instr-page .instr-panel ul{margin:0!important;padding-left:20px!important}
  
- html body:not(#a):not(#a):not(#a) .instr-page .er-off-panel{min-height:48px!important;padding:8px 12px!important;margin:6px 0!important}
  
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel{order:4!important}
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel:has(ol){order:1!important}
- html body:not(#a):not(#a):not(#a) .instr-page .instr-panel:has(.mode-card){order:2!important}
- html body:not(#a):not(#a):not(#a) .instr-page .er-off-panel{order:5!important}
- html body:not(#a):not(#a):not(#a) .instr-page .er1140-fold{order:6!important}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* er-ac1005: Submit khidki ki taalika mobile par saaf 6 column, header ek pankti, card ginati andar, Instructions footer chhota */
 @media (max-width:640px){
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table{display:block!important;width:100%!important;border-collapse:separate!important}
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table thead,.modal-card .resp-table tbody{display:block!important;width:100%!important}
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table tr{display:grid!important;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr))!important;gap:2px!important;align-items:center!important;padding:5px 6px!important;margin:0 0 6px!important;min-height:0!important}
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table th{width:auto!important;min-width:0!important;max-width:none!important;font-size:9.5px!important;line-height:1.15!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:center!important;padding:3px 1px!important;word-break:break-word!important}
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table th:first-child{text-align:left!important;font-size:11px!important}
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table td{width:auto!important;min-width:0!important;max-width:none!important;font-size:14px!important;text-align:center!important;padding:4px 1px!important;white-space:normal!important;overflow:visible!important}
-html body:not(#a):not(#a):not(#a) .modal-card .resp-table td:first-child{grid-column:auto!important;text-align:left!important;font-size:12.5px!important;font-weight:700!important;line-height:1.25!important;padding-bottom:4px!important}
-html body:not(#a):not(#a):not(#a) .modal-card .submit-jump{min-width:38px!important;min-height:44px!important;padding:2px 4px!important}
+
+
+
+
+
+
+
+
 html body:not(#a):not(#a):not(#a) .modal-card{max-height:94dvh!important;overflow-y:auto!important}
 html body:not(#a):not(#a):not(#a) .modal-card .modal-title{font-size:19px!important;margin:2px 0 4px!important}
 html body:not(#a):not(#a):not(#a) .modal-card .submit-jump-hint{font-size:12.5px!important;line-height:1.35!important;margin:0 0 8px!important}
