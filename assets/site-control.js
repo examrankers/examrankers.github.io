@@ -86,7 +86,11 @@
     blocks.forEach(function (blk) {
       var id = (blk.id || "").replace(/^cat-/, "");
       if (!id) return;
-      blk.style.display = s.hidden.indexOf(id) >= 0 ? "none" : "";
+      /*er-railway-fix: chuna filter (chip/hash) se alag block band rakho*/
+      var _fm=/^#exams-([a-z-]+)$/.exec(location.hash||"");
+      var _chip=document.querySelector(".er-cat-pill.active[data-cat-filter]");
+      var _sel=_fm?_fm[1]:(_chip?_chip.getAttribute("data-cat-filter"):null);
+      blk.style.display = (s.hidden.indexOf(id) >= 0 || (_sel && _sel!=="all" && _sel!==id)) ? "none" : "";
       var h = blk.querySelector(".cat-band-text h2");
       if (h && s.names[id] && h.textContent !== s.names[id])
         h.textContent = s.names[id];
@@ -598,7 +602,7 @@
     /* login-record.js config ke liye; na ho to chup */
     if (!window.erLoginRecordConfigured) {
       var s = document.createElement("script");
-      s.src = "assets/login-record.js?v=984"; s.async = true;
+      s.src = "assets/login-record.js?v=985"; s.async = true;
       s.onload = loadRemote;
       document.head.appendChild(s);
     } else {
