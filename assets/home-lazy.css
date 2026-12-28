@@ -6,14 +6,11 @@ html body:not(#a):not(#a):not(#a) .series-stats{display:flex!important;flex-wrap
 html body:not(#a):not(#a):not(#a) .series-stats>*{flex:0 1 auto!important;min-width:0!important}
 html body:not(#a):not(#a):not(#a) .series-progress{flex:1 1 96px!important;min-width:84px!important}
 
-
 html body:not(#a):not(#a):not(#a) .test-row .test-meta{margin-top:1px!important}
-
 
 html body:not(#a):not(#a):not(#a) .thanks-card>div:has(>#btn-analysis){display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px!important}
 html body:not(#a):not(#a):not(#a) .thanks-card>div:has(>#btn-analysis)>button{flex:1 1 30%!important;min-width:0!important;min-height:48px!important;height:auto!important;padding:4px 6px!important;font-size:14px!important;white-space:normal!important;line-height:1.2!important}
 }
-
 
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .sidebar.sidebar{padding:6px 8px 8px!important}
@@ -25,7 +22,6 @@ html body:not(#a):not(#a):not(#a) .sidebar .side-stats{padding:5px 8px!important
 html body:not(#a):not(#a):not(#a) .tb-home{gap:8px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero{margin-bottom:8px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero-main{gap:2px!important}
-
 
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas{margin-top:4px!important}
 html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas>*{min-height:44px!important}
@@ -63,11 +59,8 @@ html body:not(#a):not(#a):not(#a) .er-next-grid{gap:7px!important}
 html body:not(#a):not(#a):not(#a) .er-next-card{padding:8px 10px!important}
 html body:not(#a):not(#a):not(#a) .er-next-card button{min-height:44px!important}
 }
-/* er-m1225: dohraayi fixer CSS app.css mein ek hi jagah; ye file halki. */
-/* er-m1255: test list card - Start/Offline bade saaf, kata nahi */
+
 @media (max-width:640px){
-
-
 
 html body:not(#a):not(#a):not(#a) .test-row-actions,html body:not(#a):not(#a):not(#a) .test-row-actions-main{display:flex!important;width:100%!important;gap:8px!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .test-row .start-now{flex:1.5 1 0!important;min-width:0!important;height:48px!important;min-height:48px!important;font-size:15px!important;font-weight:700!important;overflow:visible!important;border-radius:12px!important}
@@ -75,29 +68,19 @@ html body:not(#a):not(#a):not(#a) .test-row .er-off-dl{flex:1 1 0!important;min-
 html body:not(#a):not(#a):not(#a) .sections-info-btn{display:inline-flex!important;align-items:center!important}
 }
 
-/* er-ac0610 mobile bada: home pehli screen par kendra, khoj/list card compact zyada test ek screen */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-hero{min-height:0!important;}
 
 html body:not(#a):not(#a):not(#a) .er-hero h1,html body:not(#a):not(#a):not(#a) .er-hero-main h1{font-size:21px!important;line-height:1.25!important;margin:6px 0 4px!important}
 
-
-
 html body:not(#a):not(#a):not(#a) .er-sec-head{min-height:28px!important}
-
 
 html body:not(#a):not(#a):not(#a) .er-cat-ic{font-size:15px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-card h3,html body:not(#a):not(#a):not(#a) .er-cat-name{font-size:16px!important;margin:4px 0 2px!important;line-height:1.2!important}
 
-
-
-
-
-
 html body:not(#a):not(#a):not(#a) .cat-card .meta,html body:not(#a):not(#a):not(#a) .cat-card-main p{font-size:12px!important;line-height:1.35!important;margin:2px 0!important}
 html body:not(#a):not(#a):not(#a) .cat-card .start-test,html body:not(#a):not(#a):not(#a) .cat-card-main .start-btn{min-height:44px!important;padding:8px 12px!important;font-size:13.5px!important}
 html body:not(#a):not(#a):not(#a) .test-row{grid-template-columns:minmax(0,html body:not(#a):not(#a):not(#a) 1fr) auto!important;column-gap:8px!important;}
-
 
 html body:not(#a):not(#a):not(#a) .test-row-main{grid-column:1!important;}
 html body:not(#a):not(#a):not(#a) .test-row-actions-main{grid-column:2!important;}
@@ -105,25 +88,17 @@ html body:not(#a):not(#a):not(#a) .test-row .start-now{width:auto!important;whit
 html body:not(#a):not(#a):not(#a) .cat-card-main{grid-template-columns:minmax(0,html body:not(#a):not(#a):not(#a) 1fr) auto!important;column-gap:8px!important}
 html body:not(#a):not(#a):not(#a) .er-hero-ctas button{height:44px!important}
 
-
 html body:not(#a):not(#a):not(#a) .test-row .meta,html body:not(#a):not(#a):not(#a) .test-row-main p{font-size:12px!important;line-height:1.35!important;margin:2px 0!important}
 html body:not(#a):not(#a):not(#a) .test-row-actions-main{margin-top:6px!important}
 
-
-
-
-
-
 }
 
-/* er-ac0625 mobile bada: home neeche ke cat-block/PYQ compact, kendra subject card chhote, zyada test ek screen */
 @media(max-width:640px){
 
 html body:not(#a):not(#a):not(#a) .cat-band{gap:8px!important}
 html body:not(#a):not(#a):not(#a) .cat-band-text h2{font-size:17px!important;line-height:1.2!important;margin:0!important}
 
 html body:not(#a):not(#a):not(#a) .series-grid{padding:0!important;margin-top:6px!important}
-
 
 html body:not(#a):not(#a):not(#a) .series-body h3{line-height:1.25!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .series-counts{margin:1px 0!important}
@@ -138,18 +113,11 @@ html body:not(#a):not(#a):not(#a) .er-pyq-band-text h2{line-height:1.25!importan
 html body:not(#a):not(#a):not(#a) .er-pyq-band-text p{margin:2px 0!important}
 html body:not(#a):not(#a):not(#a) .er-pyq-kicker{font-size:11px!important}
 
-
-
-
 html body:not(#a):not(#a):not(#a) .er-pyq-subj b{margin-right:4px!important}
-
-
-
 
 html body:not(#a):not(#a):not(#a) .er-ab-skel{min-height:96px!important}
 }
 
-/* er-ac0640 mobile bada: test list row compact (title chauda, Start bagal), home hero/PYQ/pills/kendra halke */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .test-row{display:flex!important;min-height:0!important}
 html body:not(#a):not(#a):not(#a) .test-row-main{flex:1 1 auto!important;width:auto!important}
@@ -160,11 +128,6 @@ html body:not(#a):not(#a):not(#a) .test-row .test-sections{display:none!importan
 html body:not(#a):not(#a):not(#a) .test-row-actions-main{width:auto!important;display:flex!important;flex-direction:column!important;}
 html body:not(#a):not(#a):not(#a) .start-now{border-radius:12px!important}
 
-
-
-
-
-
 html body:not(#a):not(#a):not(#a) .er-hero-ctas a,html body:not(#a):not(#a):not(#a) .er-hero-ctas button{min-height:44px!important;padding:9px 12px!important;font-size:13.5px!important}
 
 html body:not(#a):not(#a):not(#a) .er-cat-pills button,html body:not(#a):not(#a):not(#a) .er-cat-pills a{min-height:44px!important;padding:7px 12px!important;font-size:13px!important}
@@ -173,23 +136,17 @@ html body:not(#a):not(#a):not(#a) .er-pyq-band-text h2{font-size:17px!important}
 html body:not(#a):not(#a):not(#a) .er-pyq-band-text p{font-size:12px!important;line-height:1.38!important}
 html body:not(#a):not(#a):not(#a) .er-pyq-all{min-height:44px!important;padding:7px 11px!important;font-size:13px!important}
 
-
 html body:not(#a):not(#a):not(#a) .series-body h3{font-size:14.5px!important}
-
 
 html body:not(#a):not(#a):not(#a) .er-hero-main h1{font-size:21px!important;line-height:1.28!important;margin:4px 0 2px!important}
 html body:not(#a):not(#a):not(#a) .er-hero-main p{font-size:12.5px!important;line-height:1.42!important;margin:2px 0 6px!important}
 
 html body:not(#a):not(#a):not(#a) .cat-block .series-cta{display:none!important}
 
-
-
 }
 
-/* er-ac0650 mobile bada: search khaali khand gap band, filter pill ek pankti, search card compact */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-cat-pills{margin:2px 0!important;min-height:0!important;height:auto!important}
-
 
 html body:not(#a):not(#a):not(#a) .cat-band{margin-top:8px!important}
 html body:not(#a):not(#a):not(#a) .search-count{line-height:1.35!important;}
@@ -207,14 +164,12 @@ html body:not(#a):not(#a):not(#a) .cat-card .er-fav-btn{min-height:44px!importan
 html body:not(#a):not(#a):not(#a) .er-m2310-more{min-height:44px!important;margin:8px 0!important;padding:8px!important;font-size:13.5px!important}
 }
 
-/* er-ac0705 mobile bada: home hero/cat-card/cat-block/PYQ/footer compact, study skeleton aadha */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-hero{border-radius:18px!important}
 html body:not(#a):not(#a):not(#a) .er-hero-main{gap:5px!important;}
 
 html body:not(#a):not(#a):not(#a) .er-hero-ctas{margin-top:2px!important}
 html body:not(#a):not(#a):not(#a) .er-hero-ctas button{min-height:48px!important;padding:8px 10px!important}
-
 
 html body:not(#a):not(#a):not(#a) .er-cat-top{line-height:1.2!important}
 
@@ -228,20 +183,16 @@ html body:not(#a):not(#a):not(#a) .series-grid{gap:8px!important}
 
 html body:not(#a):not(#a):not(#a) .series-body{gap:2px!important}
 
-
 html body:not(#a):not(#a):not(#a) .series-tabs-line{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 html body:not(#a):not(#a):not(#a) .hh-more{padding:8px!important}
 
 html body:not(#a):not(#a):not(#a) .er-pyq-band{gap:6px!important;}
-
-
 
 html body:not(#a):not(#a):not(#a) .er-study-loading{min-height:196px!important;padding:10px!important;margin:8px 12px!important}
 html body:not(#a):not(#a):not(#a) .er-study-loading::before{height:52px!important;margin-bottom:8px!important}
 html body:not(#a):not(#a):not(#a) .er-study-loading::after{height:104px!important}
 }
 
-/* er-ac0715 mobile bada: test list pehla test upar, tabs/filter ek pankti side-scroll, meta kata nahi */
 @media(max-width:640px){
 
 html body:not(#a):not(#a):not(#a) .series-head{gap:8px!important}
@@ -270,9 +221,7 @@ html body:not(#a):not(#a):not(#a) .er-off-dl{min-height:44px!important;font-size
 html body:not(#a):not(#a):not(#a) .er-more-tests{min-height:48px!important;margin:6px 0!important;font-size:14px!important}
 }
 
-/* er-ac0730 mobile bada: PYQ subject card ginati FREE badge ke neeche kati thi theek, chapter/part saaf chhote, home cat card text kata nahi, My Study compact */
 @media(max-width:640px){
-
 
 html body:not(#a):not(#a):not(#a) .er-pyq-band h1,html body:not(#a):not(#a):not(#a) .er-pyq-band h2,html body:not(#a):not(#a):not(#a) .er-pyq-band h3{font-size:19px!important;line-height:1.3!important;margin:0 0 4px!important}
 html body:not(#a):not(#a):not(#a) .er-pyq-band p{font-size:12.5px!important;line-height:1.45!important;margin:2px 0!important}
@@ -296,7 +245,6 @@ html body:not(#a):not(#a):not(#a) .er-study-jumps{gap:6px!important;padding:6px!
 html body:not(#a):not(#a):not(#a) .er-study-jumps button{min-height:44px!important;font-size:13px!important;padding:6px 10px!important}
 }
 
-/* er-ac0740 mobile bada: kendra vishay card 92px khaali the, ek line naam+ginati chhote; kendra khoj card compact, kendra item tap bada */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) #er-kendra-search-card{padding:11px 12px!important;margin:8px 0!important;border-radius:16px!important}
 html body:not(#a):not(#a):not(#a) #er-kendra-search-card h2{font-size:19px!important;line-height:1.3!important;margin:0 0 7px!important}
@@ -312,43 +260,26 @@ html body:not(#a):not(#a):not(#a) .er-kbox-grid{gap:6px!important;padding:0 8px 
 html body:not(#a):not(#a):not(#a) .er-kbox-item{min-height:48px!important;padding:7px 9px!important;font-size:13.5px!important;line-height:1.35!important;border-radius:11px!important}
 }
 
-/* er-ac0800 mobile bada: test list filter chip kate the (scroll 98px), ab saare chip wrap hokar poore dikhenge; test card Start+star ek line, card chhota */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .series-tabs{flex-wrap:wrap!important;overflow-x:visible!important;}
 
 html body:not(#a):not(#a):not(#a) .er-m0130-actions button{max-height:none!important;}
 html body:not(#a):not(#a):not(#a) .er-m0130-actions button span{white-space:normal!important;text-align:center!important;overflow-wrap:break-word!important;max-width:100%!important}
 
-
-
-
 html body:not(#a):not(#a):not(#a) .test-row-actions-main button:not(.start-now){width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;font-size:17px!important}
 }
 
-/* er-ac0815 mobile bada: home cat card ka kata text poora, ginati saaf; test list card lang+section ek line, list chhoti; filter chip compact */
 @media(max-width:640px){
-
-
-
 
 html body:not(#a):not(#a):not(#a) .er-cat-counts{display:flex!important;flex-wrap:wrap!important;gap:1px 8px!important;}
 html body:not(#a):not(#a):not(#a) .er-m0130-cl{white-space:nowrap!important}
 html body:not(#a):not(#a):not(#a) .series-filter{padding:2px 0!important}
 
-
-
-
-
-
-
-
 html body:not(#a):not(#a):not(#a) .test-lang{display:block!important;margin-top:1px!important}
-
 
 html body:not(#a):not(#a):not(#a) .test-row-actions-main .start-now{min-height:46px!important;padding:8px 12px!important;font-size:14px!important;white-space:nowrap!important}
 }
 
-/* er-ac0835 mobile bada: category pill Defence/Banking/BPSC screen se bahar kate the, ab wrap hokar saare poore; series tabs dahina column kata tha, ab 2 barabar column; search card star Start button par chadha tha, ab alag; filter chip barabar */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-cat-pills{width:100%!important;flex:1 1 100%!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;scroll-snap-type:none!important}
 html body:not(#a):not(#a):not(#a) .er-cat-pill{flex:1 1 auto!important;white-space:nowrap!important;scroll-snap-align:none!important}
@@ -363,24 +294,13 @@ html body:not(#a):not(#a):not(#a) .cat-card-main h3{padding-right:40px!important
 html body:not(#a):not(#a):not(#a) .test-lang svg,html body:not(#a):not(#a):not(#a) .test-lang .ic{width:13px!important;height:13px!important;vertical-align:-2px!important;margin-right:3px!important}
 }
 
-/* er-ac0850 mobile bada: test list pehla test aadhe parde ke baad aata tha, ab head/tabs/filter/note compact; home hero/cat card barabar compact; search pill tight; page ke neeche khaali skeleton jagah hati */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-ab-skel{display:none!important}
 
 html body:not(#a):not(#a):not(#a) .header-search{margin-top:2px!important}
 
-
-
-
-
-
-
-
-
-
 html body:not(#a):not(#a):not(#a) .hh-more{margin:8px 0 2px!important;font-size:14.5px!important}
 html body:not(#a):not(#a):not(#a) .crumb{margin:0!important;min-height:0!important}
-
 
 html body:not(#a):not(#a):not(#a) .series-stats{margin:0!important}
 html body:not(#a):not(#a):not(#a) .series-stats button,html body:not(#a):not(#a):not(#a) .series-stats a{font-size:13.5px!important;padding:5px 8px!important}
@@ -389,39 +309,20 @@ html body:not(#a):not(#a):not(#a) .series-tabs button{padding:5px 5px!important;
 
 html body:not(#a):not(#a):not(#a) .series-filter button{padding:4px 10px!important;font-size:13px!important}
 
-
-
-
 html body:not(#a):not(#a):not(#a) .er-cat-pill{min-height:44px!important;height:44px!important;padding:5px 11px!important;font-size:13px!important}
 html body:not(#a):not(#a):not(#a) .cat-card{border-radius:16px!important}
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .mode-row button{padding:9px 10px!important;min-height:56px!important;border-radius:14px!important}
 
 html body:not(#a):not(#a):not(#a) .instr-list{padding-left:20px!important;}
 }
 
-/* er-ac0905 mobile bada: Instructions chaaron Mode pehli screen par (title/note/language/mode compact), test list pehla test aur upar, home hero/cat/pyq compact, Result compact */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-hero{padding:6px 10px 2px!important}
 
-
-
-
 html body:not(#a):not(#a):not(#a) .er-sec-head{margin:8px 2px 5px!important;font-size:16.5px!important}
 
-
-
-
-
-
-
 html body:not(#a):not(#a):not(#a) .crumb{padding:4px 2px!important;font-size:12.5px!important}
-
 
 html body:not(#a):not(#a):not(#a) .series-stats button,html body:not(#a):not(#a):not(#a) .series-stats a{min-height:42px!important;height:42px!important}
 html body:not(#a):not(#a):not(#a) .series-tabs{gap:5px!important;margin:0 0 5px!important}
@@ -429,10 +330,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button{min-height:44px!important;
 html body:not(#a):not(#a):not(#a) .series-filter{gap:5px!important;margin:0 0 2px!important}
 html body:not(#a):not(#a):not(#a) .series-filter button{min-height:44px!important;height:44px!important}
 html body:not(#a):not(#a):not(#a) .series-tab-note{font-size:12.5px!important;line-height:1.35!important;}
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .instr-lang-row{gap:7px!important}
 html body:not(#a):not(#a):not(#a) .instr-lang-row select,html body:not(#a):not(#a):not(#a) .instr-lang-select{min-height:44px!important;height:44px!important;font-size:15px!important}
@@ -447,23 +344,12 @@ html body:not(#a):not(#a):not(#a) .instr-list{font-size:13.5px!important;line-he
 html body:not(#a):not(#a):not(#a) .tb-card{border-radius:17px!important}
 }
 
-/* er-ac0925 mobile bada: kendra khojo toota script theek (index), search khaali category block ki 112px khaali jagah band, search-clear 44px, list pehla test aur upar, Result button compact, home hero/cat halka */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .search-clear{min-height:44px!important;height:44px!important;padding:6px 10px!important}
 
-
-
 html body:not(#a):not(#a):not(#a) .exam-block{margin-top:4px!important}
 
-
-
 html body:not(#a):not(#a):not(#a) .series-tab-note{margin:1px 2px 4px!important}
-
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .lang-note{font-size:12px!important;line-height:1.38!important}
 
@@ -471,7 +357,6 @@ html body:not(#a):not(#a):not(#a) .mode-row button,html body:not(#a):not(#a):not
 
 }
 
-/* er-ac0945 mobile bada: filter pill ek pankti sarake (2 pankti band), search pehla result upar, list tabs/filter ek pankti pehla test upar, home cat-block compact, search card compact */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-cat-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;gap:6px!important;padding:3px 2px!important;-webkit-overflow-scrolling:touch!important}
 html body:not(#a):not(#a):not(#a) .er-cat-pills::-webkit-scrollbar{display:none!important}
@@ -487,15 +372,12 @@ html body:not(#a):not(#a):not(#a) .series-tabs>button,html body:not(#a):not(#a):
 
 html body:not(#a):not(#a):not(#a) .series-tab-note{display:none!important}
 
-
 html body:not(#a):not(#a):not(#a) .cat-block.er0945-empty{padding:0!important;margin:0!important;border:0!important;min-height:0!important;height:0!important;overflow:hidden!important}
 html body:not(#a):not(#a):not(#a) .cat-band{padding:2px 2px 5px!important}
 html body:not(#a):not(#a):not(#a) .hh-more,html body:not(#a):not(#a):not(#a) .cat-more{min-height:44px!important;height:44px!important;padding:0 14px!important;margin:5px 0 0 auto!important}
 
-
 }
 
-/* er-ac1015 mobile bada: Solutions hal pehli screen par (meta+Save/Report ek pankti, sawal/vikalp sate), Instructions panel/mode compact, Result action/report compact, test stem chip jagah nahi khaata */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .q-head-row{padding:1px 0 3px!important;margin:0!important;gap:4px!important}
 html body:not(#a):not(#a):not(#a) .q-meta,html body:not(#a):not(#a):not(#a) .q-head-meta{flex-wrap:nowrap!important;gap:4px!important;font-size:12.5px!important;min-width:0!important;overflow:hidden!important}
@@ -509,14 +391,10 @@ html body:not(#a):not(#a):not(#a) .sol-head,html body:not(#a):not(#a):not(#a) .s
 html body:not(#a):not(#a):not(#a) .sol-steps,html body:not(#a):not(#a):not(#a) .sol-text{line-height:1.45!important}
 html body:not(#a):not(#a):not(#a) .er-stem-more{margin-top:-24px!important;margin-bottom:2px!important;position:relative!important;z-index:3!important}
 
-
 html body:not(#a):not(#a):not(#a) .instr-sub,html body:not(#a):not(#a):not(#a) .instr-sec-line{font-size:13.5px!important;line-height:1.4!important;margin:2px 0!important}
-
-
 
 html body:not(#a):not(#a):not(#a) .marking-grid{gap:5px!important}
 html body:not(#a):not(#a):not(#a) .marking-cell{padding:6px 8px!important;min-height:0!important;line-height:1.35!important}
-
 
 html body:not(#a):not(#a):not(#a) .tb-card{padding:10px 11px!important;margin:7px 0!important}
 
@@ -528,7 +406,6 @@ html body:not(#a):not(#a):not(#a) .er-m0130-actions{padding:7px!important}
 html body:not(#a):not(#a):not(#a) .thanks-card{padding:10px 11px!important}
 }
 
-/* er-ac1040 mobile bada: Instructions chaaron Mode Begin patti ke upar poore, Result button label kata nahi (2 chaudi pankti), test/solutions sawal 6 poori pankti aadhi pankti kati nahi, list pehla tab kata nahi Sections Info poori chaudi */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .instr-title{margin:0 0 3px!important}
 html body:not(#a):not(#a):not(#a) .instr-sub{font-size:13px!important;line-height:1.35!important;margin:1px 0!important}
@@ -536,7 +413,6 @@ html body:not(#a):not(#a):not(#a) .instr-sec-line{font-size:13px!important;line-
 html body:not(#a):not(#a):not(#a) .instr-lang-row{min-height:40px!important;margin:3px 0!important}
 html body:not(#a):not(#a):not(#a) .instr-lang-row select{min-height:40px!important;height:40px!important}
 html body:not(#a):not(#a):not(#a) .instr-notes{max-height:66px!important;overflow-y:auto!important;font-size:12.5px!important;line-height:1.4!important;padding:7px 9px!important;margin:5px 0!important;-webkit-overflow-scrolling:touch}
-
 
 html body:not(#a):not(#a):not(#a) .instr-panel{padding:8px 10px!important;margin:5px 0!important}
 
@@ -547,10 +423,8 @@ html body:not(#a):not(#a):not(#a) .er-m0130-actions button{grid-column:span 2!im
 html body:not(#a):not(#a):not(#a) .er-m0130-actions button:nth-child(4),html body:not(#a):not(#a):not(#a) .er-m0130-actions button:nth-child(5),html body:not(#a):not(#a):not(#a) .er-m0130-actions button:nth-child(6),html body:not(#a):not(#a):not(#a) .er-m0130-actions button:nth-child(7){grid-column:span 3!important}
 html body:not(#a):not(#a):not(#a) .series-tabs,html body:not(#a):not(#a):not(#a) .series-filter{scroll-padding-inline:2px!important;padding-inline:2px!important;justify-content:flex-start!important;-webkit-mask-image:none!important;mask-image:none!important}
 
-
 }
 
-/* er-ac1055 mobile bada: home chhota (hero/cat/PYQ/cat-block/footer compact, kendra box upar saaf), test list compact (Sections Info poori chaudi, test card chhota Start bada), Instructions upar compact */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .tb-home{padding-bottom:6px!important}
 html body:not(#a):not(#a):not(#a) .er-hero{margin:6px 0 8px!important}
@@ -564,7 +438,6 @@ html body:not(#a):not(#a):not(#a) .er-hero-ctas button,html body:not(#a):not(#a)
 html body:not(#a):not(#a):not(#a) .er-cat-card{border-radius:15px!important;}
 html body:not(#a):not(#a):not(#a) .er-cat-top{min-height:22px!important;margin:0 0 2px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-ic{width:24px!important;height:24px!important}
-
 
 html body:not(#a):not(#a):not(#a) .er-cat-counts{font-size:12px!important;padding-top:4px!important}
 html body:not(#a):not(#a):not(#a) .er-pyq-section{padding:8px!important;margin:6px 0!important;border-radius:16px!important}
@@ -595,10 +468,8 @@ html body:not(#a):not(#a):not(#a) .test-row-actions-main{gap:4px!important;align
 html body:not(#a):not(#a):not(#a) .start-now{min-width:96px!important;min-height:44px!important;height:44px!important;font-size:14.5px!important;padding:0 10px!important}
 html body:not(#a):not(#a):not(#a) .er-fav-btn{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
 
-
 }
 
-/* er-ac1115 mobile bada: test screen sthir (17 fix-loop ek scheduler mein), sawal 17px uncha stem, hint chip khaali patti mein, Instructions note band/mode compact, home card naam poora */
 @media(max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .er-stem{padding-bottom:8px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-text{overflow:visible!important}
@@ -611,7 +482,7 @@ html body:not(#a):not(#a):not(#a) .er-cat-counts{white-space:normal!important;ov
 html body:not(#a):not(#a):not(#a) .er-cat-exams{white-space:normal!important;text-overflow:clip!important;font-size:11.5px!important;line-height:1.3!important;}
 html body:not(#a):not(#a):not(#a) .yct-note,html body:not(#a):not(#a):not(#a) .lang-note{font-size:13px!important;line-height:1.4!important}
 }
-/* er-ac0145: mobile test geometry ek pakka aakar, hilna band */
+
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .tb-topbar{flex-wrap:nowrap!important;align-items:center!important}
 
@@ -619,19 +490,13 @@ html body:not(#a):not(#a):not(#a) .player-page .section-pill{height:44px!importa
 
 html body:not(#a):not(#a):not(#a) .player-page .tool-btn{height:44px!important;min-height:44px!important;max-height:44px!important}
 
-
 html body:not(#a):not(#a):not(#a) .player-page .foot-btn{height:48px!important;min-height:48px!important;max-height:48px!important}
-
-
 
 html body:not(#a):not(#a):not(#a) .player-page .opt-wrap{margin:0!important;padding:0!important}
 
 html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):not(#a) .series-filter button{height:44px!important;min-height:44px!important;max-height:44px!important}
 }
 
-/* er-ac0210: test screen pehle second se sthir + sab tap 44x44 + Instructions checkbox bada.
-   Naap: vikalp panktio ki unchai 48<->54px uchhal rahi thi (padding fixer barii-barii),
-   optTop 404<->429; header button 40-42px chaude, GK section pill 35px, declare checkbox 28x36. */
 @media (max-width:640px){
  .player-page .opt-row{padding:8px 12px!important;margin:0!important;box-sizing:border-box!important}
  .player-page .opt-rows{margin:0!important;padding:0!important}
@@ -645,12 +510,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .mode-card{padding:10px 12px!important;min-height:64px!important;box-sizing:border-box!important}
 }
 
-/* er-ac0210b: bhasha pill (top-icon-btn) 44px pin se bahar, pill poora dikhe. */
-
-/* er-ac0230: chhota sawal = chhoti stem patti, vikalp turant neeche; q-head patla;
-   Instructions compact. Naap (390px): stem har sawal par pakka 168px tha, chhote
-   Maths sawal (q-text 99-123px) par 45-69px khaali jagah, vikalp 384px se shuru;
-   q-head 98px, sawal 216px se shuru. Instructions 1506px. */
 @media (max-width:640px){
  .player-page .q-head-row{height:90px!important;min-height:90px!important;max-height:90px!important;box-sizing:border-box!important;padding:1px 0 3px!important;gap:3px!important}
  
@@ -662,9 +521,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  
 }
 
-/* er-ac0430: Instructions ek-haath compact. Naap (390px): declare sticky patti
-   167px unchi, Begin sirf 168px chauda (aadha), hint alag pankti; Mode panel
-   178px, Marking 154px, fold 40px (tap 44 se chhota), docH 1469-1635px. */
 @media (max-width:640px){
  html body .instr-panel:has(.declare-box){align-items:stretch!important;gap:4px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important}
  html body .declare-box{min-height:48px!important;padding:2px 8px!important;gap:10px!important;font-size:15px!important}
@@ -688,7 +544,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  html body .er-off-btn,.er-os-btn{min-height:44px!important;height:44px!important}
 }
 
-/* er-ac0450 test card sthir poori unchai, sawal hissa bachi jagah, vikalp neeche sthir */
 @media (max-width:640px){
  .player-page{padding-bottom:72px!important}
  .player-page .q-area{display:flex!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;padding:0 10px 10px!important;box-sizing:border-box!important}
@@ -698,7 +553,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .player-footer .foot-btn,.player-page .player-footer button{min-width:0!important;flex:1 1 0!important;font-size:14px!important;padding:6px 4px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 }
 
-/* er-ac0520 solutions ek screen: sawal scroll, vikalp sthir, hal card ke andar dikhe; hint pill ke liye alag patti */
 @media (max-width:640px){
  .player-page.er0520-sol .q-head-row{min-height:0!important;height:48px!important;max-height:48px!important;padding:4px 0 2px!important;margin:0!important;overflow:hidden!important}
  .player-page.er0520-sol .q-no{height:auto!important}
@@ -711,7 +565,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page.er0520-sol .sol-body .q-tools{margin:0 0 4px!important}
  }
 
-/* er-ac0540 instructions ek screen compact + patla sticky begin; hint pill sawal nahi dhakta */
 @media (max-width:640px){
  .instr-page{padding:0 8px 132px!important}
  .instr-topbar{min-height:44px!important;height:44px!important}
@@ -742,7 +595,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .q-text{padding-bottom:32px!important;scroll-padding-bottom:32px!important}
 }
 
-/* er-ac0645 test: All/language select poora, sawal poori pankti, footer chauda; Instructions offline fold + compact */
 @media (max-width:640px){
  .player-page .q-head-row .view-select{border-radius:10px!important}
  .player-page .q-head-row .view-select:first-child{width:80px!important;min-width:80px!important}
@@ -763,7 +615,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .instr-page .er0645-off.er0645-open{padding-bottom:11px!important}
 }
 
-/* er-ac0720 test topbar: poora naam 2 pankti, sitare hata, bhasha select poora, Hindi akshar na toote */
 @media (max-width:640px){
  html body.player .tb-topbar{max-height:none!important;height:auto!important;gap:8px!important;padding:6px 10px!important;min-height:52px!important;align-items:center!important}
  .player-page .tb-back{flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important}
@@ -778,7 +629,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .instr-page .instr-title{font-size:18.5px!important;line-height:1.3!important}
 }
 
-/* er-ac0745 test: bhasha select poora shabd (hindi/All), Hindi shabd na toote, Pause patti 44px, sawal poori pankti */
 @media (max-width:640px){
  .player-page .q-head-row .view-select{-webkit-appearance:none!important;appearance:none!important;height:42px!important;min-height:42px!important;font-size:15px!important;font-weight:700!important;padding:0 24px 0 12px!important;letter-spacing:0!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important}
  .player-page .q-tools-row button,.player-page .pause-row button{min-height:44px!important;height:44px!important}
@@ -786,7 +636,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .er-stem,.player-page .q-text,.player-page .opt-text{letter-spacing:0!important;word-spacing:normal!important;text-align:left!important}
 }
 
-/* er-ac0840: kata hua kuch nahi - home ginati poori, vikalp poora, sawal poori pankti */
 @media (max-width:640px){
  .er-cat-card .er-cat-counts{font-size:10.5px!important;line-height:1.4!important;letter-spacing:-.2px!important;white-space:normal!important;overflow:visible!important}
  .er-cat-card .er-cat-counts .num{font-size:11.5px!important}
@@ -796,7 +645,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  .player-page .er0625-strip{cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 }
 
-/* er-ac0915: test screen CPU loop band ke saath kata label poora, header naam poora */
 @media (max-width:640px){
  .player-page .player-footer .foot-btn{font-size:13px!important;padding:0 2px!important;letter-spacing:-.2px!important;white-space:nowrap!important}
  .player-page .q-tools button{font-size:12px!important;padding:0 1px!important;letter-spacing:-.3px!important;white-space:nowrap!important}
@@ -806,7 +654,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  html body:not(#a):not(#a):not(#a) .topbar .topbar-brand .brand-text em{font-size:11px!important}
 }
 
-/* er-ac0940: Instructions ek nazar mein (Mode+Begin jaldi), vikalp X apni jagah, sawal 6 poori pankti */
 @media (max-width:640px){
  
  html body:not(#a):not(#a):not(#a) .player-page .elim-btn{right:2px!important}
@@ -830,7 +677,6 @@ html body:not(#a):not(#a):not(#a) .series-tabs button,html body:not(#a):not(#a):
  html body:not(#a):not(#a):not(#a) .instr-page .er1140-fold{order:6!important}
 }
 
-/* er-ac1005: Submit khidki ki taalika mobile par saaf 6 column, header ek pankti, card ginati andar, Instructions footer chhota */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .modal-card .resp-table{display:block!important;width:100%!important;border-collapse:separate!important}
 html body:not(#a):not(#a):not(#a) .modal-card .resp-table thead,.modal-card .resp-table tbody{display:block!important;width:100%!important}
@@ -848,7 +694,6 @@ html body:not(#a):not(#a):not(#a) .topbar .topbar-brand{font-size:14px!important
 
 html body:not(#a):not(#a):not(#a) .topbar .brand-text b,.topbar .brand-text em{font-size:12.5px!important;letter-spacing:-.3px!important}
 
-
 html body:not(#a):not(#a):not(#a) .topbar .topbar-brand img{width:24px!important;height:24px!important}
 html body:not(#a):not(#a):not(#a) .topbar .brand-mark{width:24px!important;height:24px!important;flex:0 0 24px!important}
 
@@ -861,11 +706,9 @@ html body:not(#a):not(#a):not(#a) .topbar .er-dots-btn{flex:0 0 38px!important;m
 html body:not(#a):not(#a):not(#a) .er-cat-card .er-cat-counts .num{font-size:11px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-card .er-m0130-cl{font-size:10px!important;letter-spacing:-.2px!important}
 
-
 html body:not(#a):not(#a):not(#a) .report-card .stat-label,.result-page .stat-label{font-size:10.5px!important;white-space:normal!important;overflow:visible!important}
 }
 
-/* er-ac1035: Instructions neeche patti chhoti, Mode card shabd poora, dots menu saaf soochi */
 @media (max-width:640px){
 
 html body:not(#a):not(#a):not(#a) .instr-panel.er-instr-declare{padding:8px 10px 10px!important;gap:6px!important}
@@ -884,9 +727,7 @@ html body:not(#a):not(#a):not(#a) .er-dots-menu .menu-item{display:flex!importan
 html body:not(#a):not(#a):not(#a) .instr-panel{scroll-margin-bottom:190px!important}
 }
 
-/* er-ac1055d: header 360 par ek pankti, test sawal 7 pankti, upar patti sikudi */
 @media (max-width:640px){
-
 
 html body:not(#a):not(#a):not(#a) .topbar-brand{display:flex!important;align-items:center!important;}
 html body:not(#a):not(#a):not(#a) .topbar-brand img{width:28px!important;height:28px!important;flex:0 0 28px!important}
@@ -910,23 +751,17 @@ html body:not(#a):not(#a):not(#a) .ready-row .cyan-btn{min-height:48px!important
 
 }
 
-/* er-ac1120: dots menu band rahe, test sawal ko zyada jagah */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-dots-menu[hidden],.dropdown[hidden]{display:none!important}
 html body:not(#a):not(#a):not(#a) .er-dots-menu:not([hidden]){display:flex!important;flex-direction:column!important}
 
-
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections button{height:38px!important;min-height:38px!important}
-
 
 html body:not(#a):not(#a):not(#a) .player-page .q-tools .tool-btn,.player-page .tool-btn{height:41px!important;min-height:41px!important;max-height:41px!important}
 html body:not(#a):not(#a):not(#a) .player-page .view-select{max-height:41px!important}
 
-
-
 }
 
-/* er-ac1145: Result->Solutions turant pratikriya, patti takraav band */
 @keyframes er1145spin{to{transform:rotate(360deg)}}
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) #btn-analysis,#btn-solutions,#btn-retry{min-height:52px!important}
@@ -936,7 +771,6 @@ html body:not(#a):not(#a):not(#a) .player-page .er-stem,.player-page .q-text{ove
 html body:not(#a):not(#a):not(#a) .player-page .er0625-strip{z-index:2!important}
 }
 
-/* er-ac1225: kata hua kuch nahi - test/hal/result ek-screen fit */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .q-tools,.player-page .q-tools-row{display:flex!important;gap:6px!important;width:100%!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-tools button,.player-page .q-tools-row button{flex:1 1 0!important;min-width:0!important;font-size:13px!important;padding:0 2px!important;letter-spacing:-.3px!important;white-space:nowrap!important;overflow:visible!important}
@@ -954,7 +788,6 @@ html body:not(#a):not(#a):not(#a) .player-page .tb-sections-right{margin-left:au
 html body:not(#a):not(#a):not(#a) #btn-analysis,#btn-solutions,#btn-solutions2,#btn-retry{width:100%!important;max-width:100%!important;display:block!important;box-sizing:border-box!important}
 }
 
-/* er-ac1300: My Study dashboard, Mode pehle, sidebar ek screen */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .er1300-sub #er1645-pyq-btn,.er1300-sub .er-sf-fold-btn,.er1300-sub .er-cat-pills{display:none!important}
 html body:not(#a):not(#a):not(#a) .er1300-dash{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:10px 0 12px!important;width:100%!important;box-sizing:border-box!important}
@@ -972,7 +805,6 @@ html body:not(#a):not(#a):not(#a) .sidebar .side-brand{padding:8px 10px!importan
 
 html body:not(#a):not(#a):not(#a) .instr-page .instr-sub,.instr-page .instr-sec-line{font-size:13px!important;line-height:1.35!important;margin:2px 0!important}
 
-
 html body:not(#a):not(#a):not(#a) .instr-page .instr-notes{font-size:13px!important;}
 html body:not(#a):not(#a):not(#a) .er1300-mode-head{font-size:16px!important;font-weight:700!important;margin:10px 2px 6px!important;color:#17203a!important}
 
@@ -984,13 +816,11 @@ html body:not(#a):not(#a):not(#a) .instr-page .instr-footer{padding:8px 10px cal
 html.er1300-sub #er1645-pyq-btn,html.er1300-sub .er-sf-fold-btn,html.er1300-sub .er-cat-pills{display:none!important}
 }
 
-/* er-ac1430: test screen ek-screen fit, compact patti */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .tb-topbar{gap:6px!important}
 html body:not(#a):not(#a):not(#a) .player-page .tb-title-wrap{font-size:13.5px!important;line-height:1.2!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-timer{padding:5px 9px!important;font-size:13.5px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-area{padding:0 8px 6px!important}
-
 
 html body:not(#a):not(#a):not(#a) .player-page .er-stem{font-size:16.5px!important;line-height:1.42!important;}
 
@@ -1007,7 +837,6 @@ html body:not(#a):not(#a):not(#a) .player-page .sol{padding:8px 10px!important;m
 html body:not(#a):not(#a):not(#a) .player-page .sol-ans{font-size:15.5px!important;line-height:1.4!important}
 }
 
-/* er-ac1510: Solutions poora sawal + sahi jawab pehle, andar scroll band */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) html.er1510-solpage .player-page{max-height:none!important;height:auto!important;overflow:visible!important}
 html body:not(#a):not(#a):not(#a) html.er1510-solpage .player-page .player-main{max-height:none!important;height:auto!important;overflow:visible!important}
@@ -1034,23 +863,15 @@ html body:not(#a):not(#a):not(#a) html.er1510-solpage .player-page .sol-body but
 html body:not(#a):not(#a):not(#a) html.er1510-solpage .player-page .sol-body .sol-extra,.sol-body .mistake{color:#f4f7ff!important}
 }
 
-/* er-ac1545: header/result/test-tools/instr kata-dhaka band */
 @media (max-width:640px){
-
 
 html body:not(#a):not(#a):not(#a) .topbar .brand,.topbar .topbar-brand{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;margin:0!important;padding:0!important;gap:4px!important}
 
 html body:not(#a):not(#a):not(#a) .topbar .top-icons{margin:0!important}
 
-
-
-
-
 html body:not(#a):not(#a):not(#a) .header-search{box-sizing:border-box!important;margin-left:6px!important;margin-right:6px!important;}
 html body:not(#a):not(#a):not(#a) .er-cat-card{box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .er-cat-card h3{align-items:flex-start!important}
-
-
 
 html body:not(#a):not(#a):not(#a) .player-footer .foot-btn{font-size:13.5px!important;padding:0 4px!important;letter-spacing:-.2px!important}
 html body:not(#a):not(#a):not(#a) .report-tiles{gap:5px!important}
@@ -1060,11 +881,9 @@ html body:not(#a):not(#a):not(#a) .report-tile .sub2{text-align:center!important
 html body:not(#a):not(#a):not(#a) .instr-page .instr-panel{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
 html body:not(#a):not(#a):not(#a) .instr-page .instr-panel h2{order:0!important;margin:0 0 8px!important}
 
-
 html body:not(#a):not(#a):not(#a) .instr-declare{min-height:48px!important;height:auto!important;padding:6px 10px!important;box-sizing:border-box!important}
 }
 
-/* er-ac1610: instructions ek-screen saar, lamba sawal vikalp poore, header naam poora */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar-in{max-width:100vw!important}
 html body:not(#a):not(#a):not(#a) .topbar .brand{gap:3px!important;margin:0!important}
@@ -1074,11 +893,6 @@ html body:not(#a):not(#a):not(#a) .topbar .lang-wrap>button{width:84px!important
 html body:not(#a):not(#a):not(#a) .topbar .er-login-btn{margin:0!important}
 html body:not(#a):not(#a):not(#a) .topbar .er-dots-wrap{width:44px!important;height:44px!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .topbar .er-dots-btn{margin:0!important}
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .instr-page .lang-note{padding:7px 9px!important;font-size:12.5px!important;line-height:1.35!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .instr-page .er1300-mode-head{min-height:0!important;height:auto!important}
@@ -1097,7 +911,6 @@ html body:not(#a):not(#a):not(#a) .player-page.er1610-xlong .opt-row{min-height:
 html body:not(#a):not(#a):not(#a) .player-page.er1610-xlong .q-tools{margin:2px 0!important}
 }
 
-/* er-ac1655: header ek pankti, home card chhote, tools kata nahi, solutions dhaka nahi */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar-in{align-content:flex-start!important}
 html body:not(#a):not(#a):not(#a) .topbar .brand{flex:0 1 104px!important;max-width:104px!important;min-width:0!important;overflow:hidden!important}
@@ -1119,7 +932,6 @@ html body:not(#a):not(#a):not(#a) .player-page .sol-body .q-tools{max-height:non
 
 }
 
-/* er-ac1720: lamba sawal ek screen - stem andar scroll, D vikalp poora, Solutions mein hal pehli screen par */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page.er-sol-compact .q-area{overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:14px!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important}
 
@@ -1135,7 +947,6 @@ html body:not(#a):not(#a):not(#a) .player-page:not(.er-sol-compact) .opt-row .op
 html body:not(#a):not(#a):not(#a) .player-page .q-area{padding-bottom:8px!important}
 }
 
-/* er-ac1740: Solutions sthir+chhota upar, hal pehli screen, footer/brand kata nahi */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page.er-sol-compact .tb-sections{padding:4px 6px!important;min-height:50px!important;height:50px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page.er-sol-compact .section-pill{height:42px!important;min-height:42px!important}
@@ -1154,7 +965,6 @@ html body:not(#a):not(#a):not(#a) .instr-page{padding-bottom:200px!important}
 html body:not(#a):not(#a):not(#a) .player-page.er-sol-compact .tb-sections-right{margin-left:auto!important}
 }
 
-/* er-ac1830: header ek pankti, Solutions section/select overlap band, vikalp path chauda, test mein All select nahi, report label kata nahi */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;padding-left:6px!important;padding-right:6px!important}
 
@@ -1176,7 +986,7 @@ html body:not(#a):not(#a):not(#a) .report-tile .sub,.report-tile small{font-size
 }
 
 @media (max-width:640px){html body.player:not(#a):not(#a):not(#a) .topbar,html body.player:not(#a):not(#a):not(#a) .er-mnav{display:none!important}}
-/* er-ac1850: select ek aakar, vikalp shabd na tootein, test mein All band */
+
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .opt-text,.player-page .q-text,.player-page .sol-body{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important;max-width:none!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(.er-sol-compact) .tb-sections-right .view-select~.view-select{display:none!important}
@@ -1187,7 +997,6 @@ html body:not(#a):not(#a):not(#a) .player-page .q-tools .tool-btn{letter-spacing
 
 }
 
-/* er-ac1900: layout sthir, vikalp ek aakar, sawal poori pankti */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .er-stem,.player-page .q-text,.player-page .opt-row,.player-page .player-footer,.player-page .tb-sections{transition:none!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-letter{min-width:34px!important;width:34px!important;height:34px!important;flex:0 0 34px!important}
@@ -1196,14 +1005,12 @@ html body:not(#a):not(#a):not(#a) .er-cat-card{min-height:0!important}
 
 }
 
-/* er-ac1935: D vikalp footer ke upar pakka, Solutions mein hal pehli screen par */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .opt-row{flex:0 0 auto!important}
 html body:not(#a):not(#a):not(#a) .player-page.er-sol-compact .q-text{height:101px!important;max-height:101px!important;font-size:15px!important;line-height:1.34!important}
 html body:not(#a):not(#a):not(#a) .player-page.er-sol-compact .opt-row{min-height:54px!important}
 }
 
-/* er-ac1950: Solutions upar ki patti ek pankti pakki, hal aur neeche dikhe */
 @media (max-width:640px){
 
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-no{margin:0!important;justify-content:flex-start!important;display:flex!important;gap:4px!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important}
@@ -1220,7 +1027,6 @@ html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .player-footer .fo
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .tb-sections:has(.tb-sections-right) .section-pill{flex:1 1 0!important;min-width:0!important;font-size:12px!important;padding:0 2px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 }
 
-/* er-ac2020: Solutions hal safed-bada sthir, Save/Report-HalSuno takraav band, section kata nahi */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .sol-body{color:#eef1ff!important;font-size:15px!important;line-height:1.55!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .sol-body li,.player-page:has(.sol-body) .sol-body p,.player-page:has(.sol-body) .sol-body b,.player-page:has(.sol-body) .sol-body summary{color:#eef1ff!important;font-size:15px!important;line-height:1.55!important}
@@ -1240,19 +1046,12 @@ html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .tb-sections .tb-s
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row .tb-sections-right{margin-left:auto!important;height:36px!important;align-items:center!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row .tb-sections-right .view-select{padding:0 18px 0 8px!important}
 
-
-
 }
 
-/* er-ac2200: header bhasha-pill takraav band, test taare band, result tile kata nahi, lambe sawal fade */
 @media (max-width:640px){
-
-
-
 
 html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap .top-icon-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;overflow:hidden!important}
 html body:not(#a):not(#a):not(#a) .topbar-in .er-m0110-lp{padding:0 5px!important;font-size:12px!important;line-height:34px!important;height:34px!important;white-space:nowrap!important}
-
 
 html body:not(#a):not(#a):not(#a) .tb-topbar .rate-wrap{display:none!important}
 html body:not(#a):not(#a):not(#a) .tb-topbar .tb-title-wrap{flex:1 1 auto!important;min-width:0!important}
@@ -1262,9 +1061,7 @@ html body:not(#a):not(#a):not(#a) .report-tile .sub2{line-height:1.25!important;
 
 }
 
-/* er-ac2230b: header ek pankti naam poora, result tile ek pankti, solutions Save/Report saaf, badge andar, sawal patti patli */
 @media (max-width:640px){
-
 
 html body:not(#a):not(#a):not(#a) .topbar-in .brand{gap:5px!important;padding:0!important}
 
@@ -1273,11 +1070,8 @@ html body:not(#a):not(#a):not(#a) .topbar-in .brand-text{letter-spacing:-.3px!im
 html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap,.topbar-in .er-ui-lang{flex:0 0 84px!important;width:84px!important;margin:0!important}
 html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap .top-icon-btn,.topbar-in .er-ui-lang button{width:84px!important;overflow:hidden!important}
 
-
-
 html body:not(#a):not(#a):not(#a) .report-tile{padding:7px 2px!important;min-width:0!important}
 html body:not(#a):not(#a):not(#a) .report-tile .sub2{font-size:8.5px!important;letter-spacing:-.2px!important;white-space:nowrap!important;overflow:visible!important}
-
 
 html body:not(#a):not(#a):not(#a) .player-page .sol-body>p>.tool-btn{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;width:100%!important;min-height:44px!important}
 html body:not(#a):not(#a):not(#a) .analysis-actions button,.result-actions button{overflow:hidden!important}
@@ -1288,14 +1082,12 @@ html body:not(#a):not(#a):not(#a) .player-page .er-stem::-webkit-scrollbar-thumb
 html body:not(#a):not(#a):not(#a) .topbar-in .er-ui-lang button,.topbar-in .lang-wrap button{font-size:11px!important;padding:0 3px!important;white-space:nowrap!important}
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections{width:100%!important;}
 
-
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row .view-select{flex:0 0 74px!important;width:74px!important;font-size:13px!important}
 
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections .tb-sections-right{margin-top:4px!important}
 
 }
 
-/* er-ac2305: bhasha select sawal par nahi, q-head kram sthir, solutions poora sawal, footer label poora */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row{column-gap:6px!important;row-gap:4px!important;}
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row .q-no{order:1!important;flex:0 0 auto!important}
@@ -1305,8 +1097,6 @@ html body:not(#a):not(#a):not(#a) .player-page .q-head-row .tb-sections-right .v
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row .tb-sections-right .view-select:first-child{flex-basis:72px!important;width:72px!important;min-width:72px!important;max-width:72px!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row .tb-sections-right .view-select:last-child{flex-basis:64px!important;width:64px!important;min-width:64px!important;max-width:64px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row .q-tools{order:4!important;}
-
-
 
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-text{height:auto!important;overflow:visible!important;margin-bottom:10px!important;position:static!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .er-stem{height:auto!important;overflow:visible!important}
@@ -1319,25 +1109,9 @@ html body:not(#a):not(#a):not(#a) .player-page .tb-sections .tb-sections-right{o
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections .tb-sections-right .view-select{max-width:72px!important;}
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections .tb-sections-right .view-select:last-child{flex-basis:64px!important;width:64px!important;min-width:64px!important;max-width:64px!important}
 
-
 }
 
-/* er-ac2325: header sthir naam poora, mnav active sahi, kendra poora chauda, solutions ghost band */
 @media (max-width:640px){
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) #er-study-practice{display:block!important}
 html body:not(#a):not(#a):not(#a) #er-study-practice>*{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-bottom:10px!important}
@@ -1349,44 +1123,15 @@ html body:not(#a):not(#a):not(#a) .player-page .sol-body{padding-bottom:92px!imp
 html body:not(#a):not(#a):not(#a) .player-page .q-area{scroll-padding-bottom:92px!important}
 }
 
-/* er-ac2350: header har page poora sthir, lang pill login par nahi, tap 44, test vikalp bade */
 @media (max-width:640px){
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row select,.player-page select.view-select{min-height:44px!important;height:44px!important}
 
-
 }
 
-/* er-ac0010: Solutions section poore, Save/Report overlap band, footer label poore, header pill naam par nahi, test bhasha select Tools par nahi */
 @media (max-width:640px){
 
-
-
-
-
-
 html body:not(#a):not(#a):not(#a) .lang-wrap{height:44px!important;}
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .header-search input{font-size:16px!important;box-sizing:border-box!important}
 
@@ -1399,14 +1144,11 @@ html body:not(#a):not(#a):not(#a) .player-page .q-tools{box-sizing:border-box!im
 html body:not(#a):not(#a):not(#a) .player-page .q-tools .tool-btn{width:auto!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .sol-body .q-tools{margin-bottom:8px!important}
 
-
-
 html body:not(#a):not(#a):not(#a) .player-page .q-tools{margin-top:10px!important}
 
 html body:not(#a):not(#a):not(#a) .player-page .q-text,.player-page .er-stem{margin-bottom:8px!important;overflow:auto!important}
 
 html body:not(#a):not(#a):not(#a) .lang-wrap,.top-icons{flex-shrink:0!important}
-
 
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row{padding-bottom:4px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row select{height:38px!important;min-height:38px!important}
@@ -1414,7 +1156,6 @@ html body:not(#a):not(#a):not(#a) html{scroll-padding-bottom:150px!important}
 html body:not(#a):not(#a):not(#a) main.wrap{padding-bottom:96px!important;box-sizing:border-box!important}
 }
 
-/* er-ac0030: test tools sawal par nahi, solutions section+select alag pankti, Save Report poora, footer Previous, header English poora */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row{align-items:center!important;}
 html body:not(#a):not(#a):not(#a) .player-page .q-head-row .q-tools{position:static!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;display:flex!important;gap:6px!important;margin:2px 0 0!important;overflow:visible!important;box-sizing:border-box!important}
@@ -1425,7 +1166,6 @@ html body:not(#a):not(#a):not(#a) .player-page .tb-sections{display:flex!importa
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections .section-pill{flex:1 1 20%!important;min-width:0!important;width:auto!important;height:44px!important;min-height:44px!important;padding:0 2px!important;font-size:12.5px!important;white-space:nowrap!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections .tb-sections-right{flex:1 1 100%!important;width:100%!important;max-width:100%!important;display:flex!important;gap:6px!important;margin:0!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections .tb-sections-right .view-select{flex:1 1 0!important;min-width:0!important;width:auto!important;height:42px!important;min-height:42px!important;font-size:14px!important;box-sizing:border-box!important}
-
 
 html body:not(#a):not(#a):not(#a) .player-page .sol-body>p:first-of-type{margin-top:6px!important;clear:both!important}
 html body:not(#a):not(#a):not(#a) .player-footer{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;padding:8px!important;box-sizing:border-box!important}
@@ -1455,26 +1195,13 @@ html body:not(#a):not(#a):not(#a) .player-page .sol-body .q-tools{background:non
 html body:not(#a):not(#a):not(#a) .player-page .sol-body .q-tools .tool-btn{box-shadow:none!important}
 }
 
-/* er-ac0105: solutions chaaron section saaf, bhasha-filter doosri pankti, Save Report hal ke upar, footer barabar */
 @media (max-width:640px){
-
-
-
-
-
-
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row .tb-sections-right{flex:1 1 100%!important;width:100%!important;max-width:100%!important;gap:6px!important;margin:0!important;order:99!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row .tb-sections-right .view-select{flex:1 1 0!important;min-width:0!important;max-width:none!important;width:auto!important;height:42px!important;min-height:42px!important;font-size:14px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-head-row>*{min-width:0!important;box-sizing:border-box!important}
 }
 
-/* er-ac0135: test aur solutions upari hissa sthir, flip-flop band */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .tb-sections{min-height:0!important;align-items:center!important;}
 
@@ -1490,15 +1217,10 @@ html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .player-footer{dis
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .player-footer button{flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:52px!important;padding:0 3px!important;font-size:12.5px!important;line-height:1.15!important;white-space:normal!important;overflow:hidden!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body){padding-bottom:84px!important;box-sizing:border-box!important}
 
-
-
-
-
 html body:not(#a):not(#a):not(#a) .player-page .opt-rows{display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .opt-row{padding:7px 10px!important;}
 }
 
-/* er-ac0205: header ek pankti, dohra bhasha-pill band, test bhasha Q pankti me */
 @media (max-width:640px){
 
 html body:not(#a):not(#a):not(#a) .topbar-in .icon-btn{min-width:44px!important}
@@ -1516,14 +1238,13 @@ html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap .top-icon-btn{width:auto
 html body:not(#a):not(#a):not(#a) .topbar-in .er-login-btn{overflow:hidden!important}
 
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row{position:relative!important;padding-right:104px!important;}
-html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row .tb-sections-right{flex:0 0 auto!important /*er-d0335*/}
+html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row .tb-sections-right{flex:0 0 auto!important }
 
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-tools{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;margin:27px -104px 0 0!important;position:static!important;overflow:visible!important;box-sizing:border-box!important}
 
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-tools .tool-btn{flex:1 1 0!important;min-width:0!important;width:auto!important;height:44px!important;min-height:44px!important;padding:0 2px!important;font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important}
 }
 
-/* er-b0230: Solutions select aadha-aadha poori chaudaai, Save/Report hal ke upar chipka, strip band */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .tb-sections{display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:6px!important;height:auto!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .tb-sections .sections-label{display:none!important}
@@ -1536,20 +1257,17 @@ html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .sol-body .q-tools
 
 }
 
-/* er-c0300: sawal ki poori pankti, aadhi jhalak band, Solutions sawal bada */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .er-stem{flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:hidden!important;padding:2px 4px 2px 0!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-text{font-size:17px!important;line-height:1.5!important;height:auto!important;max-height:153px!important;overflow-y:auto!important;margin:0!important;padding-bottom:0!important;scrollbar-width:none!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .er-stem{max-height:148px!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .q-text{font-size:16px!important;line-height:1.5!important;max-height:144px!important}
 
-
 html body:not(#a):not(#a):not(#a) .player-page .er-stem.er2200-more{-webkit-mask-image:none!important;mask-image:none!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-text{-webkit-mask-image:none!important;mask-image:none!important}
 html body:not(#a):not(#a):not(#a) .player-page .player-footer button{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box!important}
 }
 
-/* er-d0335: test head do pankti, bhasha select poora dikhe, strip flow mein */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row{column-gap:6px!important;row-gap:6px!important;}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row .tb-sections-right{position:static!important;right:auto!important;top:auto!important;display:flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important}
@@ -1562,10 +1280,8 @@ html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row 
 html body:not(#a):not(#a):not(#a) .player-page .opt-rows{position:static!important;clear:both!important}
 html body:not(#a):not(#a):not(#a) .player-page:has(.sol-body) .er-stem{flex:0 0 auto!important}
 
-
 }
 
-/* er-e0415: strip jagah aarakshit vikalp sthir, test head tay unchai */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .er0625-strip{position:static!important;text-align:center!important;box-sizing:border-box!important;clear:both!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .opt-row{min-height:60px!important;box-sizing:border-box!important}
@@ -1574,7 +1290,6 @@ html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .er-stem{ove
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-text{box-sizing:border-box!important}
 }
 
-/* er-f0525: header ek pankti, search filter ek pankti, strip tap */
 @media (max-width:640px){
 
 html body:not(#a):not(#a):not(#a) .topbar-in .icon-btn{flex:0 0 44px!important;width:44px!important;height:44px!important;order:1!important;position:static!important}
@@ -1598,7 +1313,6 @@ html body:not(#a):not(#a):not(#a) .er-sf select{height:auto!important;max-height
 html body:not(#a):not(#a):not(#a) .player-page .er0625-strip{line-height:26px!important;font-size:13px!important;font-weight:700!important;color:#7a2e00!important;background:#ffd9a8!important;border-radius:999px!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 }
 
-/* er-f0600: Instructions pehli screen Mode+Begin, PYQ banner poora, bhasha pill sthir */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar-in .lang-wrap{visibility:visible!important;opacity:1!important;}
 html body:not(#a):not(#a):not(#a) .topbar-in .er-ui-lang{display:none!important}
@@ -1627,7 +1341,6 @@ html body:not(#a):not(#a):not(#a) .instr-page #ready-begin{min-height:52px!impor
 html body:not(#a):not(#a):not(#a) .instr-page .instr-col{padding-bottom:168px!important;box-sizing:border-box!important}
 }
 
-/* er-f0640: test poori chaudaai, tools pankti sawal se alag, vikalp gap saaf, hilna band */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-area{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
@@ -1649,22 +1362,12 @@ html body:not(#a):not(#a):not(#a) img{max-width:100%!important;height:auto!impor
 html body:not(#a):not(#a):not(#a) .er-bottom-nav,.bottom-nav{padding-bottom:env(safe-area-inset-bottom)!important;box-sizing:border-box!important}
 }
 
-/* er-f0715: header sthir ek pankti, lamba sawal zyada dikhe, vikalp compact bade */
 @media (max-width:640px){
-
-
-
-
-
-
 
 html body:not(#a):not(#a):not(#a) .header-search input,#header-search,#er-hero-search{text-align:left!important}
 
-
-
 }
 
-/* er-f0810: header ek pakka aakaar, hilna band, test vikalp sthir */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar-in{column-gap:2px!important;row-gap:6px!important;height:auto!important;min-height:54px!important;max-height:none!important;position:relative!important}
 html body:not(#a):not(#a):not(#a) .topbar-in>.icon-btn{order:0!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:44px!important;min-height:44px!important}
@@ -1681,7 +1384,6 @@ html body:not(#a):not(#a):not(#a) .player-page .opt-row{min-height:58px!importan
 html body:not(#a):not(#a):not(#a) .player-page .opt-row:last-child{margin-bottom:2px!important}
 }
 
-/* er-f0840: palette/result/solutions sthir, solutions halka render */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar-in{border:0!important;}
 html body:not(#a):not(#a):not(#a) .palette-rail{max-width:100vw!important;box-sizing:border-box!important;overflow-x:hidden!important}
@@ -1692,7 +1394,6 @@ html body:not(#a):not(#a):not(#a) .solution-card{content-visibility:auto!importa
 html body:not(#a):not(#a):not(#a) .result-actions button,.result-actions a{min-height:48px!important}
 }
 
-/* er-f0930: home card vivaran overlap band, lamba sawal poora dikhe */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .er-cat-exams{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;height:29px!important;min-height:29px!important;max-height:29px!important}
 html body:not(#a):not(#a):not(#a) .er-cat-card h3{min-height:20px!important}
@@ -1700,11 +1401,10 @@ html body:not(#a):not(#a):not(#a) .er-cat-counts{margin-top:auto!important}
 html body:not(#a):not(#a):not(#a) .player-page .er-stem{max-height:clamp(72px,calc(100svh - 556px),148px)!important;overflow-y:auto!important}
 }
 
-/* er-f0950: test screen poora sthir - upari patti/sections/head/sawal/vikalp jagah pakki, dohari strip band */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page .tb-topbar{height:46px!important;min-height:46px!important;max-height:46px!important;padding:1px 6px!important;box-sizing:border-box!important;overflow:hidden!important;flex:0 0 46px!important}
 html body:not(#a):not(#a):not(#a) .player-page .tb-sections{height:44px!important;min-height:44px!important;max-height:44px!important;padding:2px 6px!important;box-sizing:border-box!important;flex:0 0 44px!important}
-html body:not(#a):not(#a):not(#a) .player-page .q-head-row{height:92px!important;min-height:92px!important;max-height:92px!important;padding:2px 6px 0!important;gap:2px 6px!important;box-sizing:border-box!important;overflow:hidden!important;flex:0 0 92px!important}/*er-f1025*/
+html body:not(#a):not(#a):not(#a) .player-page .q-head-row{height:92px!important;min-height:92px!important;max-height:92px!important;padding:2px 6px 0!important;gap:2px 6px!important;box-sizing:border-box!important;overflow:hidden!important;flex:0 0 92px!important}
 html body:not(#a):not(#a):not(#a) .player-page .q-tools{height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;flex:1 1 100%!important;width:100%!important}
 html body:not(#a):not(#a):not(#a) .player-page .er-stem{margin:0!important}
 html body:not(#a):not(#a):not(#a) .player-page .er0625-strip{display:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;flex:0 0 0!important}
@@ -1713,7 +1413,6 @@ html body:not(#a):not(#a):not(#a) .player-page .opt-rows{margin-top:4px!importan
 html body:not(#a):not(#a):not(#a) .player-page .opt-wrap{flex:0 0 auto!important}
 }
 
-/* er-f1048: test head ek hi kram - timer/Q/marks/bhasha pehli pankti, Pause/Mark/Bookmark/Tools doosri; sawal chhota to vikalp turant neeche, lamba to 6 poori pankti */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;align-content:flex-start!important;height:96px!important;min-height:96px!important;max-height:96px!important;flex:0 0 96px!important;padding:2px 6px 0!important;gap:2px 6px!important;overflow:hidden!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-head-row .q-timer{order:1!important;flex:0 0 auto!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important}
@@ -1728,9 +1427,6 @@ html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .q-text{heig
 html body:not(#a):not(#a):not(#a) .player-page:not(:has(.sol-body)) .er-stem{height:auto!important;min-height:0!important;max-height:160px!important;flex:0 1 auto!important;overflow-y:auto!important;margin:0!important;padding:2px 4px 2px 0!important;box-sizing:border-box!important}
 }
 
-/* er-f1115: mobile home - scroll par header ek pankti (khoj chhipti hai,
-   upar aane par wapas), hero chhota taaki pariksha card pehli screen par
-   zyada dikhein, khoj ka shabd bayein se shuru */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .header-search input{text-align:left!important}
 
@@ -1743,12 +1439,6 @@ html body:not(#a):not(#a):not(#a) .tb-home .er-hero-ctas a,html body:not(#a):not
 html body:not(#a):not(#a):not(#a) .tb-home .er-free-pill{font-size:11px!important;padding:4px 9px!important}
 }
 
-/* er-f1135: mobile header har baar ek jaisa - naap 23 Dec 360px: kabhi
-   header 147px teen pankti (menu/naam, phir bhasha+G+dots, phir khoj),
-   kuch second baad 97px do pankti; card 50px uchhalte the. Wajah: 130+
-   fixer alag-alag naap likhte the, jo pehle chala wahi tika. Ab pehli
-   paint se pakka naap: menu 40, naam bachi jagah, bhasha/profile/dots
-   ek pankti mein, khoj dusri pankti poori chaudaai. */
 @media (max-width:640px){
 html body:not(#a):not(#a):not(#a) .topbar-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;padding:4px 6px 6px!important;gap:6px 2px!important;box-sizing:border-box!important}
 html body:not(#a):not(#a):not(#a) .topbar .icon-btn{order:0!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:44px!important;min-height:44px!important;margin:0!important}

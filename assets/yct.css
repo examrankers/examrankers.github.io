@@ -1,11 +1,5 @@
-/* ExamRankers YCT theme (Ivory & Forest) — sirf YCT page/test par
-   load hoti hai (app.js applyYctTheme / YCT pageon ke <link> se).
-   app.css ke BAAD lagti hai, isliye kram pehle jaisa rehta hai.
-   Home series-card wala hissa app.css mein hai. */
-/* ============ YCT Original theme ("Ivory & Forest") — scoped to YCT only ============
-   Merge step: <body> par class "yct" tab lagayein jab khula exam/test YCT ka ho
-   (test id yct-hin-* ya exam key ycthin), aur hatayein jab YCT se bahar jayein.
-   Home page par YCT series card ko [data-open-exam="ycthin"] selector cover karta hai. */
+
+
 body.yct {
   --bg: #FAF8F3; --surface: #FFFFFF; --surface-2: #F3F6F2;
   --ink: #1B2A22; --muted: #68786D; --line: #E6E2D8;
@@ -19,14 +13,13 @@ body.yct :focus-visible { outline: 3px solid rgba(14,92,67,.35); outline-offset:
 
 body.yct .elim-btn { border: 1.5px solid #E6E2D8; border-radius: 14px; }
 body.yct .elim-btn.is-on { background: #FDF0EF; border-color: #E5A49E; color: #B42318; }
-/* --- exam page header / breadcrumb / sections info --- */
+
 body.yct .cat-band-ic { border-radius: 14px; background: #E4F0E9; color: #0E5C43; }
 body.yct .cat-band-count { color: #0E5C43; }
 body.yct .crumb button { color: #0E5C43; }
 body.yct .sections-info-btn { color: #0E5C43; }
 body.yct .sections-info { background: #F3F6F2; border-color: #E6E2D8; }
 
-/* --- test screen topbar (white, NOT cyan) --- */
 body.yct .player-page { background: #FAF8F3; }
 body.yct .tb-topbar { background: #fff; color: #1B2A22; border-bottom: 1px solid #E6E2D8; }
 body.yct .tb-back { color: #1B2A22; }
@@ -46,7 +39,6 @@ body.yct .q-timer.low, body.yct .timer.low { background: #FDECEA; color: #B42318
 body.yct .q-timer.warn, body.yct .timer.warn { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
 body.yct .q-per-timer { color: #68786D; }
 
-/* --- palette (live classes: .pal-tile + .st-* states, .leg-shape legend) --- */
 body.yct .palette-rail { background: #FBFAF7; border-left-color: #E6E2D8; }
 body.yct .pal-btn { border-radius: 10px; border-color: #E6E2D8; background: #fff; color: #1B2A22; min-height: 44px; }
 body.yct .pal-btn.answered { background: #0E5C43; border-color: #0E5C43; color: #fff; }
@@ -64,19 +56,16 @@ body.yct .st-not-visited { background: #F3F6F2; border-color: #E6E2D8; color: #3
 body.yct .pal-tile { min-height: 44px; border-radius: 10px; }
 body.yct .pal-tile.is-current { outline: 3px solid #0E5C43; outline-offset: 1px; }
 
-/* --- options --- */
 body.yct .opt-row { border: 1.5px solid #E6E2D8; border-radius: 14px; background: #fff; }
 body.yct .opt-row:hover { border-color: #9DBFA9; background: #F7FAF8; }
 body.yct .opt-row.sel { border-color: #0E5C43; background: #EAF3EC; }
 body.yct .opt-row.sel .radio { border-color: #0E5C43; }
 body.yct .opt-row.sel .radio .dot { background: #0E5C43; }
 body.yct .opt-row.re-chosen { outline: 3px solid #0E5C43; }
-/* solutions: keep the correct (green) / wrong-chosen (red) bars visible —
-   body.yct .opt-row above sets background:#fff, which would hide their white text */
+
 body.yct .opt-row.right { background: #12a150; border-color: #12a150; color: #fff; }
 body.yct .opt-row.wrong { background: #e23b3b; border-color: #e23b3b; color: #fff; }
 
-/* --- footer / buttons --- */
 body.yct .player-footer { background: #fff; border-top: 1px solid #E6E2D8; }
 body.yct .foot-btn { border-radius: 10px; }
 body.yct .foot-prev { background: #F3F6F2; color: #33463B; }
@@ -92,7 +81,6 @@ body.yct .cyan-btn:hover { background: #0A4634; }
 body.yct .outline-cyan-btn { border-color: #0E5C43; color: #0E5C43; }
 body.yct .outline-cyan-btn:hover { background: #E4F0E9; }
 
-/* --- instructions / cards / modals / analysis / solutions --- */
 body.yct .instr-page { background: #FAF8F3; }
 body.yct .tb-card { border-color: #E6E2D8; border-radius: 16px; box-shadow: 0 1px 2px rgba(27,42,34,.06), 0 8px 24px rgba(27,42,34,.08); }
 body.yct .modal-card { border: 1px solid #E6E2D8; border-radius: 18px; }
@@ -102,7 +90,6 @@ body.yct .sol-ans { border-left: 4px solid #0E5C43; }
 body.yct .attempted-card { border-color: #E6E2D8; border-radius: 16px; }
 body.yct .tool-btn.is-on { color: #0E5C43; border-color: #0E5C43; }
 
-/* --- YCT series page: subject jump nav, grouped subject sections, suggested next, weak chapters --- */
 body.yct .yct-jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; }
 body.yct .yct-jump a, body.yct .yct-jump button { font: inherit; cursor: pointer; border: 1.5px solid #E6E2D8; background: #fff; color: #0E5C43; border-radius: 99px; padding: 9px 16px; font-weight: 700; font-size: 14.5px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 body.yct .yct-jump a:hover, body.yct .yct-jump button:hover { background: #E4F0E9; border-color: #0E5C43; }
@@ -126,7 +113,6 @@ body.yct .yct-note { color: #68786D; font-weight: 600; }
 body.yct .yct-submit-sec { background: #0E5C43; color: #fff; border: none; border-radius: 10px; padding: 9px 16px; font-weight: 700; cursor: pointer; min-height: 44px; margin-left: 8px; }
 body.yct .yct-submit-sec:hover { background: #0A4634; }
 
-/* --- mobile --- */
 @media (max-width: 680px) {
   body.yct .tb-topbar { padding: 8px 12px; }
   body.yct .q-area { padding: 14px 14px 24px; border-right: 0; }
