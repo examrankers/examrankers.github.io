@@ -212,6 +212,34 @@
       }, { timeout: 8000 });
     });
   }
+
+  function newsAnswer(doubt, en) {
+    var d = String(doubt || "");
+    if (!/(news|khabar|खबर|ख़बर|समाचार|current affairs|aaj ki|आज की)/i.test(d)) return null;
+    var topic = d.replace(/(news|khabar|खबर|ख़बर|समाचार|current affairs|aaj|आज|ki|की|ka|का|batao|बताओ|kya|क्या|hai|है|\?)/gi, " ")
+      .replace(/\s+/g, " ").trim();
+    if (!topic || /[^\x00-\x7F]/.test(topic)) topic = "India";
+    var url = "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&maxrecords=5&format=json&sort=datedesc&timespan=1d&query=" +
+      encodeURIComponent(topic.slice(0, 80));
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (to) clearTimeout(to); if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var arts = (j && j.articles) || [];
+        if (!arts.length) throw new Error("empty");
+        var lines = arts.slice(0, 5).map(function (a, i) {
+          var dt = String(a.seendate || "");
+          var when = dt.length >= 8 ? dt.slice(6, 8) + "/" + dt.slice(4, 6) + "/" + dt.slice(0, 4) : dt;
+          return (i + 1) + ". " + a.title + "\n   " + when + " · " + (a.domain || "") + "\n   " + a.url;
+        });
+        return (en ? "Latest news (last 24 hours, Source: GDELT):\n" : "ताज़ा खबर (पिछले 24 घंटे, Source: GDELT):\n") + lines.join("\n");
+      }).catch(function () {
+        if (to) clearTimeout(to);
+        return en ? "News could not be loaded right now. I will not call old news today's news. Ask again in a little while."
+                  : "अभी खबर नहीं आ पाई। पुरानी खबर को आज की नहीं कहूँगा। थोड़ी देर में फिर पूछो।";
+      });
+  }
   function wikiSearch(doubt, en) {
     var host = en ? "en.wikipedia.org" : "hi.wikipedia.org";
     var url = "https://" + host + "/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch=" +
@@ -338,6 +366,8 @@
         if (lt) { out.textContent = lt; return; }
         var wa = weatherAnswer(doubt, en);
         if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
+        var na = newsAnswer(doubt, en);
+        if (na) { na.then(function (a) { out.textContent = a; }); return; }
         wikiSearch(doubt, en).then(function (wiki) {
         return askAI(doubt, p, en, hist.slice(-6), wiki).then(function (a) {
           out.textContent = a;
@@ -397,6 +427,94 @@
       });
     });
   }
+
+  function ensureHomeTutor() {
+    var h = location.hash || "";
+    if (h && h !== "#/" && h !== "#home") return;
+    if (document.getElementById("er-home-tutor")) return;
+    var hero = document.querySelector(".er-hero");
+    if (!hero || !hero.parentNode) return;
+    var en = lang() === "en";
+    if (!document.getElementById("er-tutor-css")) {
+      var st = document.createElement("style");
+      st.id = "er-tutor-css"; st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    var sec = document.createElement("section");
+    sec.id = "er-home-tutor";
+    sec.setAttribute("aria-label", "AI Tutor");
+    sec.style.cssText = "margin:14px 0;padding:18px 16px;border-radius:18px;background:#141f4d;border:1px solid #26356e;box-shadow:0 6px 0 #060b24;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+    sec.innerHTML =
+      '<div style="display:flex;align-items:center;gap:12px">' +
+      '<div style="width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#f6821f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px">T</div>' +
+      '<div style="flex:1;min-width:0"><h2 style="margin:0;font-size:20px;line-height:1.25">AI Tutor</h2>' +
+      '<p style="margin:3px 0 0;color:#cdd7ff;font-size:14px;line-height:1.45">' +
+      (en ? "Ask anything without giving a test — Maths, Reasoning, GK, Science, news, weather. Direct answer, free."
+          : "बिना test दिए कुछ भी पूछो — Maths, Reasoning, GK, Science, खबर, मौसम। सीधा जवाब, free।") + "</p></div></div>" +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">' +
+      ["Maths", "Reasoning", "GK", "Science", en ? "Today's news" : "आज की खबर", en ? "Weather" : "मौसम"].map(function (c) {
+        return '<span style="background:#1c2a5e;border:1px solid #3a4a8a;color:#cdd7ff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">' + c + "</span>";
+      }).join("") + "</div>" +
+      '<button type="button" id="er-home-tutor-btn" style="width:100%;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:#f6821f;color:#fff;font-weight:800;font-size:16px;cursor:pointer">' +
+      (en ? "Ask AI Tutor" : "AI Tutor से पूछो") + "</button>" +
+      '<div id="er-home-tutor-box"></div>';
+    hero.parentNode.insertBefore(sec, hero.nextSibling);
+    var hist = [];
+    sec.querySelector("#er-home-tutor-btn").addEventListener("click", function () {
+      var box = sec.querySelector("#er-home-tutor-box");
+      if (box.querySelector(".er-tutor-panel")) { box.querySelector("input").focus(); return; }
+      var panel = document.createElement("div");
+      panel.className = "er-tutor-panel";
+      panel.innerHTML =
+        '<div class="er-tutor-head"><div class="er-tutor-ava">T</div><div><b>AI Tutor</b><span>' +
+        (en ? "Free \u00b7 Ask anything, direct answer" : "Free \u00b7 कुछ भी पूछो, सीधा जवाब") +
+        '</span></div><div class="er-tutor-dot"></div></div>' +
+        '<div class="er-tutor-msgs"></div>' +
+        '<div class="er-tutor-bar"><input type="text" aria-label="Question" placeholder="' +
+        (en ? "Write your question\u2026" : "अपना सवाल लिखो\u2026") +
+        '"><button type="button" class="er-tutor-send" aria-label="Ask">\u2191</button></div>';
+      box.appendChild(panel);
+      var msgs = panel.querySelector(".er-tutor-msgs");
+      function addMsg(text, who) {
+        var m = document.createElement("div");
+        m.className = "er-tutor-msg " + (who || "ai");
+        m.textContent = text; msgs.appendChild(m); return m;
+      }
+      addMsg(en ? "Ask me anything — study, general knowledge, news, weather or time."
+                : "मुझसे कुछ भी पूछो — पढ़ाई, आम जानकारी, खबर, मौसम या समय।", "ai");
+      var input = panel.querySelector("input");
+      function ask() {
+        var doubt = (input.value || "").trim();
+        if (!doubt) { input.focus(); return; }
+        input.value = "";
+        addMsg(doubt, "me");
+        var out = addMsg("", "ai");
+        out.innerHTML = '<span class="er-tutor-typing"><i></i><i></i><i></i></span>';
+        var lt = localTimeAnswer(doubt, en);
+        if (lt) { out.textContent = lt; return; }
+        var wa = weatherAnswer(doubt, en);
+        if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
+        var na = newsAnswer(doubt, en);
+        if (na) { na.then(function (a) { out.textContent = a; }); return; }
+        wikiSearch(doubt, en).then(function (wiki) {
+          var p = { question: doubt, options: [], correct: "", steps: [], extra: [] };
+          return askAI(doubt, p, en, hist.slice(-6), wiki).then(function (a) {
+            out.textContent = a;
+            hist.push({ role: "user", content: doubt.slice(0, 300) });
+            hist.push({ role: "assistant", content: a.slice(0, 600) });
+          }).catch(function () {
+            out.textContent = (wiki
+              ? (en ? "From Wikipedia search:\n" : "Wikipedia search से:\n") + wiki
+              : (en ? "Free AI limit is over right now. Ask again in a little while."
+                    : "अभी free AI की limit पूरी है। थोड़ी देर में फिर पूछो।"));
+          });
+        });
+      }
+      panel.querySelector(".er-tutor-send").addEventListener("click", ask);
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") ask(); });
+      input.focus();
+    });
+  }
   function scan() {
     if (!/^#\/solutions/.test(location.hash || "")) return;
     document.querySelectorAll(".q-area").forEach(attach);
@@ -423,7 +541,39 @@
     if (/^#\/solutions/.test(location.hash || "") &&
         document.querySelector(".q-area .sol-body") &&
         !document.querySelector(".er-tutor-btn")) scan();
-    setTimeout(loop, 1500);
+    ensureHomeTutor();
+    try {
+      document.querySelectorAll(".pal-tile").forEach(function (tile) {
+        tile.style.setProperty("min-height", "44px", "important");
+        tile.style.setProperty("height", "44px", "important");
+        var bg = tile.classList.contains("st-answered") ? "#16a34a"
+          : tile.classList.contains("st-marked-answered") || tile.classList.contains("st-marked") ? "#8e44ad"
+          : tile.classList.contains("st-not-answered") ? "#c0392b" : "#1c2a5e";
+        tile.style.setProperty("background", bg, "important");
+        tile.style.setProperty("color", "#fff", "important");
+        if (tile.classList.contains("st-marked") || tile.classList.contains("st-marked-answered"))
+          tile.style.setProperty("border-radius", "22px", "important");
+        if (tile.classList.contains("is-current"))
+          tile.style.setProperty("outline", "3px solid #f5821f", "important");
+      });
+      var tm = document.querySelector(".q-timer");
+      if (tm) {
+        var parts = (tm.textContent || "").trim().split(":").map(Number);
+        var secs = parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+          : parts.length === 2 ? parts[0] * 60 + parts[1] : 9999;
+        tm.style.setProperty("background", secs <= 60 ? "#c0392b" : secs <= 300 ? "#f5821f" : "#1c2a5e", "important");
+        tm.style.setProperty("color", "#fff", "important");
+      }
+      var tiles = document.querySelectorAll(".pal-tile");
+      var bar = document.getElementById("er-test-progress");
+      if (tiles.length && /^#\/test/.test(location.hash || "")) {
+        if (!bar) { bar = document.createElement("div"); bar.id = "er-test-progress"; document.body.appendChild(bar); }
+        var done = document.querySelectorAll(".pal-tile.st-answered,.pal-tile.st-marked-answered").length;
+        bar.style.width = Math.round(done * 100 / tiles.length) + "%";
+        bar.style.display = "block";
+      } else if (bar) bar.style.display = "none";
+    } catch (e) {}
+    setTimeout(loop, 700);
   })();
   queue();
 })();
