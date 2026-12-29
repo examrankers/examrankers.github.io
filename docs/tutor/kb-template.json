@@ -1,0 +1,5 @@
+{
+  "entry_format": ["key1|key2|hindi key", "Hindi jawab: seedha jawab pehle, phir formula/trick, aam galti", "English answer: direct answer first, then formula/trick, common mistake"],
+  "example": ["simple interest|saadhaaran byaj|साधारण ब्याज", "सीधा जवाब: साधारण ब्याज = मूलधन × दर × समय / 100। Trick: पहले एक साल का ब्याज निकालो। आम गलती: समय महीने में हो तो साल में बदलना भूल जाना।", "Direct answer: SI = Principal × Rate × Time / 100. Trick: find one year interest first. Mistake: forgetting to convert months to years."],
+  "rules": ["apne shabd, paid sawal copy nahi", "pakka tathya hi", "date/vacancy/cutoff nahi", "niji jaankari nahi", "live jaanch ke baad hi"]
+}
