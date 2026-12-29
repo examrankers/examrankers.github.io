@@ -805,7 +805,9 @@
       }).join("") + "</div>" +
       '<button type="button" id="er-home-tutor-btn" style="width:100%;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:#f6821f;color:#fff;font-weight:800;font-size:16px;cursor:pointer">' +
       (en ? "Ask AI Tutor" : "AI Tutor से पूछो") + "</button>" +
-      '<div id="er-home-tutor-box"></div>';
+      '<div id="er-home-tutor-box"></div>' +
+      '<p style="margin:10px 0 0;font-size:13px"><a href="tutor-join.html" style="color:#ffb26b;font-weight:700">' +
+      (en ? "Teach the tutor (open source) — anyone can add knowledge" : "Tutor ko sikhao (open source) — koi bhi jaankari jod sakta hai") + "</a></p>";
     hero.parentNode.insertBefore(sec, hero.nextSibling);
     var hist = [];
     sec.querySelector("#er-home-tutor-btn").addEventListener("click", function () {
