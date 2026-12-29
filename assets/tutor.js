@@ -145,7 +145,7 @@
     if (!isId) return null;
     return en
       ? "I am the AI Tutor made by Amarjit, for ExamRankers students. Ask me any study question and I will answer directly in simple language."
-      : "मैं Amarjit का बनाया हुआ AI Tutor हूँ, ExamRankers के students के लिए। मुझसे पढ़ाई का कोई भी सवाल पूछो, मैं आसान भाषा में सीधा जवाब दूँगा।";
+      : "मैं Amarjit का बनाया हुआ AI Tutor हूँ, ExamRankers के students के लिए। मुझसे पढ़ाई का कोई भी सवाल पूछो, मैं आसान भाषा में detail में समझाऊँगा।";
   }
 
   /* Apna tutor system (Amarjit ka banaya): site ke sawal+solution, apne niyam
@@ -343,8 +343,8 @@
     if (m) {
       var base = parseFloat(m[1]), pc = parseFloat(m[2]);
       if (/%\s*(?:of|ka|का)/.test(d.slice(d.indexOf(m[0]), d.indexOf(m[0]) + m[0].length))) { pc = parseFloat(m[1]); base = parseFloat(m[2]); }
-      return A("सीधा जवाब: " + ownNum(base * pc / 100) + "।\n" + base + " का " + pc + "% = " + base + "×" + pc + "/100 = " + ownNum(base * pc / 100) + "।\nTrick: पहले 10% निकालो, फिर उसी से बनाओ। एक practice सवाल चाहिए क्या?",
-               "Direct answer: " + ownNum(base * pc / 100) + ".\n" + pc + "% of " + base + " = " + base + "×" + pc + "/100 = " + ownNum(base * pc / 100) + ".\nTrick: find 10% first. Want one practice question?");
+      return A("" + ownNum(base * pc / 100) + "।\n" + base + " का " + pc + "% = " + base + "×" + pc + "/100 = " + ownNum(base * pc / 100) + "।\nTrick: पहले 10% निकालो, फिर उसी से बनाओ। एक practice सवाल चाहिए क्या?",
+               "" + ownNum(base * pc / 100) + ".\n" + pc + "% of " + base + " = " + base + "×" + pc + "/100 = " + ownNum(base * pc / 100) + ".\nTrick: find 10% first. Want one practice question?");
     }
     // series
     if (/श्रृंखला|series|क्रम/.test(d)) {
@@ -353,33 +353,33 @@
         var diffs = [], ratios = [], i;
         for (i = 1; i < nums.length; i++) { diffs.push(nums[i] - nums[i-1]); ratios.push(nums[i-1] ? nums[i] / nums[i-1] : 0); }
         if (ratios.every(function (r) { return Math.abs(r - ratios[0]) < 0.001; }) && ratios[0] !== 1)
-          return A("सीधा जवाब: " + ownNum(nums[nums.length-1] * ratios[0]) + "।\nहर संख्या " + ownNum(ratios[0]) + " गुना हो रही है: " + nums.join(", ") + "। एक practice सवाल चाहिए क्या?",
-                   "Direct answer: " + ownNum(nums[nums.length-1] * ratios[0]) + ".\nEach number is multiplied by " + ownNum(ratios[0]) + ": " + nums.join(", ") + ". Want one practice question?");
+          return A("" + ownNum(nums[nums.length-1] * ratios[0]) + "।\nहर संख्या " + ownNum(ratios[0]) + " गुना हो रही है: " + nums.join(", ") + "। एक practice सवाल चाहिए क्या?",
+                   "" + ownNum(nums[nums.length-1] * ratios[0]) + ".\nEach number is multiplied by " + ownNum(ratios[0]) + ": " + nums.join(", ") + ". Want one practice question?");
         if (diffs.every(function (x) { return Math.abs(x - diffs[0]) < 0.001; }))
-          return A("सीधा जवाब: " + ownNum(nums[nums.length-1] + diffs[0]) + "।\nहर बार " + ownNum(diffs[0]) + " बढ़ रहा है: " + nums.join(", ") + "। एक practice सवाल चाहिए क्या?",
-                   "Direct answer: " + ownNum(nums[nums.length-1] + diffs[0]) + ".\nIt increases by " + ownNum(diffs[0]) + " each time: " + nums.join(", ") + ". Want one practice question?");
+          return A("" + ownNum(nums[nums.length-1] + diffs[0]) + "।\nहर बार " + ownNum(diffs[0]) + " बढ़ रहा है: " + nums.join(", ") + "। एक practice सवाल चाहिए क्या?",
+                   "" + ownNum(nums[nums.length-1] + diffs[0]) + ".\nIt increases by " + ownNum(diffs[0]) + " each time: " + nums.join(", ") + ". Want one practice question?");
         return A("पक्का नहीं है — अंतर और गुणा दोनों देखो: अंतर " + diffs.map(ownNum).join(", ") + " है। Exam trick: पहले अंतर, फिर वर्ग/घन का pattern देखो।",
                  "Not sure — check differences " + diffs.map(ownNum).join(", ") + " and squares/cubes pattern.");
       }
     }
     // square / cube / sqrt
     m = d.match(/(\d+(?:\.\d+)?)\s*(?:ka\s*)?(?:varg|वर्ग|square)/);
-    if (m) return A("सीधा जवाब: " + ownNum(m[1] * m[1]) + "। " + m[1] + "² = " + m[1] + "×" + m[1] + " = " + ownNum(m[1] * m[1]) + "।",
-                    "Direct answer: " + ownNum(m[1] * m[1]) + ". " + m[1] + "² = " + ownNum(m[1] * m[1]) + ".");
+    if (m) return A("" + ownNum(m[1] * m[1]) + "। " + m[1] + "² = " + m[1] + "×" + m[1] + " = " + ownNum(m[1] * m[1]) + "।",
+                    "" + ownNum(m[1] * m[1]) + ". " + m[1] + "² = " + ownNum(m[1] * m[1]) + ".");
     m = d.match(/(\d+(?:\.\d+)?)\s*(?:ka\s*)?(?:ghan|घन|cube)/);
-    if (m) return A("सीधा जवाब: " + ownNum(m[1] * m[1] * m[1]) + "। " + m[1] + "³ = " + ownNum(m[1] * m[1] * m[1]) + "।",
-                    "Direct answer: " + ownNum(m[1] * m[1] * m[1]) + ".");
+    if (m) return A("" + ownNum(m[1] * m[1] * m[1]) + "। " + m[1] + "³ = " + ownNum(m[1] * m[1] * m[1]) + "।",
+                    "" + ownNum(m[1] * m[1] * m[1]) + ".");
     m = d.match(/(?:sqrt|vargmul|वर्गमूल|√)\s*(?:of\s*)?(\d+(?:\.\d+)?)/);
-    if (m) return A("सीधा जवाब: " + ownNum(Math.sqrt(m[1])) + "। √" + m[1] + " = " + ownNum(Math.sqrt(m[1])) + "।",
-                    "Direct answer: " + ownNum(Math.sqrt(m[1])) + ".");
+    if (m) return A("" + ownNum(Math.sqrt(m[1])) + "। √" + m[1] + " = " + ownNum(Math.sqrt(m[1])) + "।",
+                    "" + ownNum(Math.sqrt(m[1])) + ".");
     // simple arithmetic expression
     if (/^[\d\s+\-*/x×÷().]+$/.test(d.trim()) && /\d/.test(d) && /[+\-*/x×÷]/.test(d)) {
       try {
         var expr = d.replace(/x|×/g, "*").replace(/÷/g, "/");
         var val = Function('"use strict";return(' + expr + ')')();
         if (typeof val === "number" && isFinite(val))
-          return A("सीधा जवाब: " + ownNum(val) + "।\n" + d.trim() + " = " + ownNum(val) + "। BODMAS याद रखो: पहले bracket, फिर भाग-गुणा, फिर जोड़-घटाव।",
-                   "Direct answer: " + ownNum(val) + ". Remember BODMAS.");
+          return A("" + ownNum(val) + "।\n" + d.trim() + " = " + ownNum(val) + "। BODMAS याद रखो: पहले bracket, फिर भाग-गुणा, फिर जोड़-घटाव।",
+                   "" + ownNum(val) + ". Remember BODMAS.");
       } catch (e) {}
     }
 
@@ -387,8 +387,8 @@
     m = d.match(/(\d+(?:\.\d+)?)\s*(?:par|पर|rupaye|रुपये)?\s*(\d+(?:\.\d+)?)\s*%\s*(?:se|से)?\s*(\d+(?:\.\d+)?)\s*(?:saal|साल|year)/);
     if (m && /byaj|ब्याज|interest/.test(d)) {
       var si = m[1] * m[2] * m[3] / 100;
-      return A("सीधा जवाब: " + ownNum(si) + " रुपये।\nसाधारण ब्याज = " + m[1] + "×" + m[2] + "×" + m[3] + "/100 = " + ownNum(si) + "।\nआम गलती: एक साल का ब्याज निकालकर रुक जाना। एक practice सवाल चाहिए क्या?",
-               "Direct answer: " + ownNum(si) + ". SI = " + m[1] + "×" + m[2] + "×" + m[3] + "/100.");
+      return A("" + ownNum(si) + " रुपये।\nसाधारण ब्याज = " + m[1] + "×" + m[2] + "×" + m[3] + "/100 = " + ownNum(si) + "।\nआम गलती: एक साल का ब्याज निकालकर रुक जाना। एक practice सवाल चाहिए क्या?",
+               "" + ownNum(si) + ". SI = " + m[1] + "×" + m[2] + "×" + m[3] + "/100.");
     }
     // speed numeric: "45 minute me 60 km" / "60 km 45 minute"
     m = d.match(/(\d+(?:\.\d+)?)\s*(?:minute|min|मिनट)\s*(?:me|में)?\s*(\d+(?:\.\d+)?)\s*km/) ||
@@ -398,47 +398,47 @@
       var dist = mins === parseFloat(m[1]) && d.indexOf('km') > d.search(/minute|min|मिनट/) ? parseFloat(m[2]) : parseFloat(m[1]);
       if (d.indexOf('km') < d.search(/minute|min|मिनट/)) { dist = parseFloat(m[1]); mins = parseFloat(m[2]); }
       var spd = dist / (mins / 60);
-      return A("सीधा जवाब: " + ownNum(spd) + " km/h।\n" + mins + " minute = " + ownNum(mins/60) + " ghanta, चाल = " + dist + " ÷ " + ownNum(mins/60) + " = " + ownNum(spd) + " km/h।\nआम गलती: minute को ghante में बदलना भूल जाना।",
-               "Direct answer: " + ownNum(spd) + " km/h. " + mins + " minutes = " + ownNum(mins/60) + " hour.");
+      return A("" + ownNum(spd) + " km/h।\n" + mins + " minute = " + ownNum(mins/60) + " ghanta, चाल = " + dist + " ÷ " + ownNum(mins/60) + " = " + ownNum(spd) + " km/h।\nआम गलती: minute को ghante में बदलना भूल जाना।",
+               "" + ownNum(spd) + " km/h. " + mins + " minutes = " + ownNum(mins/60) + " hour.");
     }
     var KB = [
-      [/sadharan byaj|simple interest|साधारण ब्याज/, "सीधा जवाब: साधारण ब्याज = मूलधन×दर×समय/100।\nउदाहरण: 1000 रुपये, 10% दर, 2 साल → 1000×10×2/100 = 200 रुपये। Trick: दर और समय का गुणा पहले करो। एक practice सवाल चाहिए क्या?", "Direct answer: Simple Interest = Principal×Rate×Time/100. Example: 1000 at 10% for 2 years = 200."],
-      [/chakravriddhi|compound interest|चक्रवृद्धि/, "सीधा जवाब: चक्रवृद्धि राशि = मूलधन×(1+दर/100)^समय।\nब्याज = राशि − मूलधन। Trick: 2 साल के लिए दर a+b+ab/100 से एक साथ निकालो।", "Direct answer: Amount = P(1+R/100)^T; CI = Amount − P."],
-      [/ausat|average|औसत/, "सीधा जवाब: औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Direct answer: Average = total sum / total count."],
-      [/labh|profit|लाभ/, "सीधा जवाब: लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Direct answer: Profit = SP − CP; Profit% = Profit/CP×100."],
-      [/hani|loss|हानि/, "सीधा जवाब: हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Direct answer: Loss = CP − SP; Loss% = Loss/CP×100."],
-      [/chaal|speed|गति|दूरी|distance/, "सीधा जवाब: चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Direct answer: Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
-      [/vritt|circle|वृत्त|परिधि/, "सीधा जवाब: वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Direct answer: Area of circle = πr², circumference = 2πr."],
-      [/tribhuj|triangle|त्रिभुज/, "सीधा जवाब: त्रिभुज का क्षेत्रफल = ½×आधार×ऊँचाई।\nतीनों कोणों का योग 180° होता है।", "Direct answer: Area of triangle = ½×base×height; angles sum to 180°."],
-      [/pythagoras|पाइथागोरस/, "सीधा जवाब: कर्ण² = आधार² + लंब²।\nयाद रखो: 3-4-5, 5-12-13, 8-15-17 त्रिक exam में बार-बार आते हैं।", "Direct answer: Hypotenuse² = base² + perpendicular². Triplets: 3-4-5, 5-12-13."],
-      [/rajdhani|rajdhni|capital|राजधानी/, "सीधा जवाब: भारत की राजधानी नई दिल्ली है।\nExam trick: राजधानी और राज्य की राजधानी अलग-अलग याद करो, जैसे बिहार की पटना।", "Direct answer: The capital of India is New Delhi."],
-      [/samvidhan|constitution|संविधान/, "सीधा जवाब: भारत का संविधान 26 जनवरी 1950 को लागू हुआ, 26 नवंबर 1949 को अपनाया गया था।\nसंविधान सभा के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।", "Direct answer: Constitution adopted 26 Nov 1949, came into force 26 Jan 1950."],
-      [/azadi|independence|स्वतंत्रता|15 august|15 अगस्त/, "सीधा जवाब: भारत 15 अगस्त 1947 को स्वतंत्र हुआ।\nपहले प्रधानमंत्री जवाहरलाल नेहरू थे।", "Direct answer: India became independent on 15 August 1947."],
-      [/rashtriya gaan|national anthem|राष्ट्रगान/, "सीधा जवाब: राष्ट्रगान 'जन गण मन' रवींद्रनाथ टैगोर ने लिखा था।\nराष्ट्रीय गीत 'वंदे मातरम' बंकिम चंद्र चट्टोपाध्याय का है।", "Direct answer: National anthem 'Jana Gana Mana' by Rabindranath Tagore."],
-      [/pani ka.*sutra|water.*formula|रासायनिक सूत्र|h2o/, "सीधा जवाब: पानी का रासायनिक सूत्र H₂O है।\nइसमें 2 Hydrogen और 1 Oxygen परमाणु होते हैं।", "Direct answer: Water is H₂O — 2 Hydrogen, 1 Oxygen."],
-      [/photosynthesis|प्रकाश संश्लेषण/, "सीधा जवाब: प्रकाश संश्लेषण में पौधे सूर्य की रोशनी, पानी और CO₂ से भोजन (ग्लूकोज़) बनाते हैं और Oxygen छोड़ते हैं।\nसमीकरण: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।", "Direct answer: Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
-      [/gurutv|gravity|गुरुत्व/, "सीधा जवाब: गुरुत्वाकर्षण वह बल है जिससे पृथ्वी हर वस्तु को अपनी ओर खींचती है, g ≈ 9.8 m/s²।\nNewton ने गुरुत्वाकर्षण का नियम दिया था।", "Direct answer: Gravity pulls objects to Earth, g ≈ 9.8 m/s² (Newton)."],
-      [/powerhouse|माइटोकॉन्ड्रिया|mitochondria/, "सीधा जवाब: Mitochondria को कोशिका का powerhouse कहते हैं, क्योंकि यहीं ऊर्जा (ATP) बनती है।", "Direct answer: Mitochondria is the powerhouse of the cell (ATP)."],
-      [/dna/, "सीधा जवाब: DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "Direct answer: DNA = Deoxyribonucleic Acid."],
-      [/sangya|संज्ञा/, "सीधा जवाब: किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "Direct answer: A noun (संज्ञा) names a person, place or thing."],
-      [/sarvnaam|सर्वनाम/, "सीधा जवाब: संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "Direct answer: A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
-      [/kriya|क्रिया/, "सीधा जवाब: जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "Direct answer: A verb (क्रिया) shows action: eat, read, run."],
-      [/visheshan|विशेषण/, "सीधा जवाब: संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "Direct answer: An adjective (विशेषण) describes a noun: good boy, red flower."],
-      [/noun/, "Direct answer: A noun names a person, place or thing. Example: Ram, Delhi, book.", "Direct answer: A noun names a person, place or thing."],
-      [/verb/, "Direct answer: A verb shows action or state. Example: read, run, is.", "Direct answer: A verb shows action or state."],
-      [/tense/, "सीधा जवाब: Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Direct answer: Tense shows time: present, past, future. I go / I went / I will go."],
+      [/sadharan byaj|simple interest|साधारण ब्याज/, "साधारण ब्याज = मूलधन×दर×समय/100।\nउदाहरण: 1000 रुपये, 10% दर, 2 साल → 1000×10×2/100 = 200 रुपये। Trick: दर और समय का गुणा पहले करो। एक practice सवाल चाहिए क्या?", "Simple Interest = Principal×Rate×Time/100. Example: 1000 at 10% for 2 years = 200."],
+      [/chakravriddhi|compound interest|चक्रवृद्धि/, "चक्रवृद्धि राशि = मूलधन×(1+दर/100)^समय।\nब्याज = राशि − मूलधन। Trick: 2 साल के लिए दर a+b+ab/100 से एक साथ निकालो।", "Amount = P(1+R/100)^T; CI = Amount − P."],
+      [/ausat|average|औसत/, "औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Average = total sum / total count."],
+      [/labh|profit|लाभ/, "लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Profit = SP − CP; Profit% = Profit/CP×100."],
+      [/hani|loss|हानि/, "हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Loss = CP − SP; Loss% = Loss/CP×100."],
+      [/chaal|speed|गति|दूरी|distance/, "चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
+      [/vritt|circle|वृत्त|परिधि/, "वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Area of circle = πr², circumference = 2πr."],
+      [/tribhuj|triangle|त्रिभुज/, "त्रिभुज का क्षेत्रफल = ½×आधार×ऊँचाई।\nतीनों कोणों का योग 180° होता है।", "Area of triangle = ½×base×height; angles sum to 180°."],
+      [/pythagoras|पाइथागोरस/, "कर्ण² = आधार² + लंब²।\nयाद रखो: 3-4-5, 5-12-13, 8-15-17 त्रिक exam में बार-बार आते हैं।", "Hypotenuse² = base² + perpendicular². Triplets: 3-4-5, 5-12-13."],
+      [/rajdhani|rajdhni|capital|राजधानी/, "भारत की राजधानी नई दिल्ली है।\nExam trick: राजधानी और राज्य की राजधानी अलग-अलग याद करो, जैसे बिहार की पटना।", "The capital of India is New Delhi."],
+      [/samvidhan|constitution|संविधान/, "भारत का संविधान 26 जनवरी 1950 को लागू हुआ, 26 नवंबर 1949 को अपनाया गया था।\nसंविधान सभा के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।", "Constitution adopted 26 Nov 1949, came into force 26 Jan 1950."],
+      [/azadi|independence|स्वतंत्रता|15 august|15 अगस्त/, "भारत 15 अगस्त 1947 को स्वतंत्र हुआ।\nपहले प्रधानमंत्री जवाहरलाल नेहरू थे।", "India became independent on 15 August 1947."],
+      [/rashtriya gaan|national anthem|राष्ट्रगान/, "राष्ट्रगान 'जन गण मन' रवींद्रनाथ टैगोर ने लिखा था।\nराष्ट्रीय गीत 'वंदे मातरम' बंकिम चंद्र चट्टोपाध्याय का है।", "National anthem 'Jana Gana Mana' by Rabindranath Tagore."],
+      [/pani ka.*sutra|water.*formula|रासायनिक सूत्र|h2o/, "पानी का रासायनिक सूत्र H₂O है।\nइसमें 2 Hydrogen और 1 Oxygen परमाणु होते हैं।", "Water is H₂O — 2 Hydrogen, 1 Oxygen."],
+      [/photosynthesis|प्रकाश संश्लेषण/, "प्रकाश संश्लेषण में पौधे सूर्य की रोशनी, पानी और CO₂ से भोजन (ग्लूकोज़) बनाते हैं और Oxygen छोड़ते हैं।\nसमीकरण: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।", "Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
+      [/gurutv|gravity|गुरुत्व/, "गुरुत्वाकर्षण वह बल है जिससे पृथ्वी हर वस्तु को अपनी ओर खींचती है, g ≈ 9.8 m/s²।\nNewton ने गुरुत्वाकर्षण का नियम दिया था।", "Gravity pulls objects to Earth, g ≈ 9.8 m/s² (Newton)."],
+      [/powerhouse|माइटोकॉन्ड्रिया|mitochondria/, "Mitochondria को कोशिका का powerhouse कहते हैं, क्योंकि यहीं ऊर्जा (ATP) बनती है।", "Mitochondria is the powerhouse of the cell (ATP)."],
+      [/dna/, "DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "DNA = Deoxyribonucleic Acid."],
+      [/sangya|संज्ञा/, "किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "A noun (संज्ञा) names a person, place or thing."],
+      [/sarvnaam|सर्वनाम/, "संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
+      [/kriya|क्रिया/, "जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "A verb (क्रिया) shows action: eat, read, run."],
+      [/visheshan|विशेषण/, "संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "An adjective (विशेषण) describes a noun: good boy, red flower."],
+      [/noun/, "A noun names a person, place or thing. Example: Ram, Delhi, book.", "A noun names a person, place or thing."],
+      [/verb/, "A verb shows action or state. Example: read, run, is.", "A verb shows action or state."],
+      [/tense/, "Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Tense shows time: present, past, future. I go / I went / I will go."],
       [/translate|अनुवाद/, null, null],
-      [/ssc.*taiyari|ssc.*preparation|ssc की तैयारी/, "सीधा जवाब: SSC के लिए रोज़ Maths, Reasoning, English और GK चारों करो।\nPYQ chapter-wise करो, कमज़ोर topic पहले, और हफ़्ते में 2 full mock दो। ExamRankers पर PYQ free है।", "Direct answer: For SSC do Maths, Reasoning, English, GK daily; PYQ chapter-wise; 2 mocks a week."],
-      [/railway.*taiyari|railway की तैयारी/, "सीधा जवाब: Railway के लिए Maths, Reasoning और General Science पर ज़ोर दो।\nPYQ और mock test रोज़ करो, Science के formula और SI unit याद रखो।", "Direct answer: For Railway focus Maths, Reasoning, General Science; daily PYQ and mocks."],
-      [/blood relation|रक्त संबंध/, "सीधा जवाब: रक्त संबंध में परिवार का चित्र (family tree) बनाकर हल करो, पीढ़ी ऊपर-नीचे साफ़ रखो।\nआम गलती: मामा-चाचा और बुआ-मौसी में गड़बड़ होती है।", "Direct answer: Draw a family tree for blood relation questions."],
-      [/direction|दिशा/, "सीधा जवाब: दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Direct answer: Draw directions with North on top; right turn is clockwise."],
-      [/rapid/, "सीधा जवाब: Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Direct answer: Rapid means fast."],
-      [/bpsc.*option e|option e.*bpsc|jawab pakka nahi|जवाब पक्का नहीं/, "सीधा जवाब: BPSC में जवाब पक्का न हो तो Option E भरना खाली छोड़ने से बेहतर बताया जाता है, क्योंकि खाली पर भी अंक कटते हैं।\nसावधानी: असल नियम उस साल के official notice से ज़रूर मिला लो, मैं invent नहीं करूँगा।", "Direct answer: In BPSC, marking Option E is said to be better than leaving blank; verify from the official notice."],
-      [/sandhi|संधि|vidyalaya|विद्यालय/, "सीधा जवाब: विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Direct answer: Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
-      [/ram.*rom|rom.*ram/, "सीधा जवाब: RAM अस्थायी memory है, computer बंद होते ही data चला जाता है। ROM स्थायी है, data बना रहता है।", "Direct answer: RAM is temporary, ROM is permanent memory."],
-      [/article 32|अनुच्छेद 32/, "सीधा जवाब: Article 32 संवैधानिक उपचार का अधिकार देता है।\nइसे डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।", "Direct answer: Article 32 is Right to Constitutional Remedies."],
-      [/mass.*weight|weight.*mass|द्रव्यमान/, "सीधा जवाब: द्रव्यमान (mass) हर जगह समान रहता है, भार (weight) गुरुत्व से बदलता है।\nचाँद पर mass वही, weight कम।", "Direct answer: Mass stays same, weight changes with gravity."],
-      [/he go|subject verb/, "Direct answer: He goes — he/she/it के साथ verb में s/es लगता है। He goes, she reads.", "Direct answer: He goes — add s/es with he/she/it."],
+      [/ssc.*taiyari|ssc.*preparation|ssc की तैयारी/, "SSC के लिए रोज़ Maths, Reasoning, English और GK चारों करो।\nPYQ chapter-wise करो, कमज़ोर topic पहले, और हफ़्ते में 2 full mock दो। ExamRankers पर PYQ free है।", "For SSC do Maths, Reasoning, English, GK daily; PYQ chapter-wise; 2 mocks a week."],
+      [/railway.*taiyari|railway की तैयारी/, "Railway के लिए Maths, Reasoning और General Science पर ज़ोर दो।\nPYQ और mock test रोज़ करो, Science के formula और SI unit याद रखो।", "For Railway focus Maths, Reasoning, General Science; daily PYQ and mocks."],
+      [/blood relation|रक्त संबंध/, "रक्त संबंध में परिवार का चित्र (family tree) बनाकर हल करो, पीढ़ी ऊपर-नीचे साफ़ रखो।\nआम गलती: मामा-चाचा और बुआ-मौसी में गड़बड़ होती है।", "Draw a family tree for blood relation questions."],
+      [/direction|दिशा/, "दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Draw directions with North on top; right turn is clockwise."],
+      [/rapid/, "Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Rapid means fast."],
+      [/bpsc.*option e|option e.*bpsc|jawab pakka nahi|जवाब पक्का नहीं/, "BPSC में जवाब पक्का न हो तो Option E भरना खाली छोड़ने से बेहतर बताया जाता है, क्योंकि खाली पर भी अंक कटते हैं।\nसावधानी: असल नियम उस साल के official notice से ज़रूर मिला लो, मैं invent नहीं करूँगा।", "In BPSC, marking Option E is said to be better than leaving blank; verify from the official notice."],
+      [/sandhi|संधि|vidyalaya|विद्यालय/, "विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
+      [/ram.*rom|rom.*ram/, "RAM अस्थायी memory है, computer बंद होते ही data चला जाता है। ROM स्थायी है, data बना रहता है।", "RAM is temporary, ROM is permanent memory."],
+      [/article 32|अनुच्छेद 32/, "Article 32 संवैधानिक उपचार का अधिकार देता है।\nइसे डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।", "Article 32 is Right to Constitutional Remedies."],
+      [/mass.*weight|weight.*mass|द्रव्यमान/, "द्रव्यमान (mass) हर जगह समान रहता है, भार (weight) गुरुत्व से बदलता है।\nचाँद पर mass वही, weight कम।", "Mass stays same, weight changes with gravity."],
+      [/he go|subject verb/, "He goes — he/she/it के साथ verb में s/es लगता है। He goes, she reads.", "He goes — add s/es with he/she/it."],
       [/^\s*(hello|hi|hey|namaste|नमस्ते|हैलो|हाय|हेलो)\b/, "नमस्ते! मैं Amarjit का बनाया हुआ AI Tutor हूँ। पढ़ाई का कोई सवाल पूछो — Maths, Reasoning, GK, Science, English या Hindi।", "Hello! I am the AI Tutor made by Amarjit. Ask any study question."],
       [/dhanyavaad|thank|धन्यवाद|शुक्रिया/, "कोई बात नहीं! और कोई सवाल हो तो पूछो, मैं यहीं हूँ।", "You are welcome! Ask anything else."]
     ];
@@ -449,9 +449,9 @@
       }
     }
     if (/मैं स्कूल जाता हूँ|main school jata/.test(d))
-      return A("सीधा जवाब: I go to school।\n'मैं' = I, 'जाता हूँ' = go, 'स्कूल' = school।", "Direct answer: I go to school.");
+      return A("I go to school।\n'मैं' = I, 'जाता हूँ' = go, 'स्कूल' = school।", "I go to school.");
     if (/(bihar|बिहार).*(rajdhani|राजधानी|capital)|(rajdhani|राजधानी|capital).*(bihar|बिहार)/.test(d))
-      return A("सीधा जवाब: बिहार की राजधानी पटना है।", "Direct answer: The capital of Bihar is Patna.");
+      return A("बिहार की राजधानी पटना है।", "The capital of Bihar is Patna.");
     if (/(rajdhani|राजधानी|capital)/.test(d) && !/(bharat|india|भारत|desh|देश)/.test(d) && d.split(/\s+/).length>3 && !/^(rajdhani|राजधानी|capital)/.test(d.trim()))
       return null;
     var big = kbLookup(doubt, en);
@@ -463,6 +463,11 @@
     if (new RegExp("nemo"+"tron|नेमो"+"ट्रॉन","i").test(a) || (new RegExp("nvi"+"dia|एनवी"+"डिया","i").test(a) && /banaya|बनाया|made|created/i.test(a)))
       return en ? "I am the AI Tutor made by Amarjit, for ExamRankers students."
                 : "मैं Amarjit का बनाया हुआ AI Tutor हूँ, ExamRankers के students के लिए।";
+    a = a.replace(/सीधा जवाब:\s*/g, "").replace(/Direct answer:\s*/gi, "");
+    /* Detail jawab: chhota jawab ho to samjhaya hua hissa aur example ka rasta jodo */
+    if (a.length > 40 && a.length < 500 && !/उदाहरण|example/i.test(a))
+      a += en ? "\n\nWant an example or a practice question on this? Write: example do"
+              : "\n\nइस पर उदाहरण या practice सवाल चाहिए तो लिखो: example do";
     return a;
   }
   function ownTutorAnswer(doubt, p, en, wiki, hist) {
@@ -711,7 +716,7 @@
       var head = document.createElement("div");
       head.className = "er-tutor-head";
       head.innerHTML = '<div class="er-tutor-ava">T</div><div><b>AI Tutor</b><span>' +
-        (en ? "Free \u00b7 Ask anything, direct answer" : "Free \u00b7 कुछ भी पूछो, सीधा जवाब") +
+        (en ? "Free \u00b7 Ask anything, detailed explanation" : "Free \u00b7 कुछ भी पूछो, detail में समझाऊँगा") +
         '</span></div><div class="er-tutor-dot"></div>';
       panel.appendChild(head);
       var msgs = document.createElement("div");
@@ -725,8 +730,8 @@
         return m;
       }
       addMsg(en
-        ? "Ask me anything — this question or any study topic. I give a direct answer in simple language. Your name or email is never sent."
-        : "मुझसे कुछ भी पूछो — इस सवाल पर या पढ़ाई के किसी भी topic पर। मैं आसान भाषा में सीधा जवाब दूँगा। तुम्हारा नाम/email कभी नहीं जाता।", "ai");
+        ? "Ask me anything — this question or any study topic. I explain in detail in simple language, with examples. Your name or email is never sent."
+        : "मुझसे कुछ भी पूछो — इस सवाल पर या पढ़ाई के किसी भी topic पर। मैं आसान भाषा में detail में समझाऊँगा। तुम्हारा नाम/email कभी नहीं जाता।", "ai");
       var chips = document.createElement("div");
       chips.className = "er-tutor-chips";
       panel.appendChild(chips);
@@ -859,7 +864,7 @@
       panel.className = "er-tutor-panel";
       panel.innerHTML =
         '<div class="er-tutor-head"><div class="er-tutor-ava">T</div><div><b>AI Tutor</b><span>' +
-        (en ? "Free \u00b7 Ask anything, direct answer" : "Free \u00b7 कुछ भी पूछो, सीधा जवाब") +
+        (en ? "Free \u00b7 Ask anything, detailed explanation" : "Free \u00b7 कुछ भी पूछो, detail में समझाऊँगा") +
         '</span></div><div class="er-tutor-dot"></div></div>' +
         '<div class="er-tutor-msgs"></div>' +
         '<div class="er-tutor-bar"><input type="text" aria-label="Question" placeholder="' +
