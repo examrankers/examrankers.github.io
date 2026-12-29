@@ -51,10 +51,21 @@ button{font:inherit;cursor:pointer;transform:none!important}
 .strip div{background:#141f4d;border:1px solid #26356e;border-radius:12px;padding:10px 4px;text-align:center}
 .strip b{display:block;font-size:20px}.strip span{font-size:12px;color:#9fb0e8}
 .sol{font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:10px;color:#e6ebff}
-.tutor{margin-top:12px;border-top:1px dashed #3a4a8a;padding-top:10px}
-.tutor .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tutor input{flex:1;min-width:150px;padding:12px;border-radius:10px;border:1px solid #3a4a8a;background:#0a1230;color:#fff;font-size:15px}
-.hint{background:#0d173f;border:1px solid #26356e;border-radius:10px;padding:11px;margin-top:8px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.tutor{margin-top:14px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;color:#1f2937;overflow:hidden;box-shadow:0 4px 16px rgba(16,24,40,.10);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.tutor .thead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f0f1f3}
+.tutor .tava{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#f6821f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.tutor .thead b{font-size:15px;color:#111827;display:block;line-height:1.25}
+.tutor .thead span{font-size:12px;color:#6b7280}
+.tutor .tdot{width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:auto}
+.tutor .tmsgs{padding:14px 14px 6px;background:#f9fafb;display:flex;flex-direction:column;gap:8px}
+.tutor .tmsg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.tutor .tmsg.ai{align-self:flex-start;background:#fff;border:1px solid #e5e7eb;border-bottom-left-radius:4px}
+.tutor .tmsg.me{align-self:flex-end;background:#fff3e8;border:1px solid #ffd9b3;color:#7c3a06;border-bottom-right-radius:4px}
+.tutor .row{display:flex;gap:8px;align-items:center;padding:12px 14px 14px;background:#f9fafb}
+.tutor input{flex:1;min-width:100px;min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:#111827;font-size:15px;outline:none}
+.tutor input:focus{border-color:#f6821f;box-shadow:0 0 0 3px rgba(246,130,31,.18)}
+.tutor .thintbtn{min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #f6821f;background:#fff;color:#c75b06;font-weight:700;font-size:14px}
+.tutor .tsend{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;background:#f6821f;color:#fff;font-size:19px;font-weight:800}
 .note{color:#9fb0e8;font-size:13px;text-align:center;padding:16px 0}
 a{color:#ffb26b}
 
@@ -147,17 +158,17 @@ function drawResult(){var right=0,wrong=0,skip=0,score=0;
   var s='<div class="card"><div class="qno">Q.'+(i+1)+(grace(q)?' · Grace':ans[i]==q.a?' · ✓':ans[i]<0?' · '+(lang=='hi'?'छूटा':'Skipped'):' · ✗')+'</div><div class="qtext">'+esc(qText(q))+'</div>';
   s+=opts.map(function(o,j){return '<button class="opt'+(j==q.a?' right':j==ans[i]?' wrong':'')+'" disabled><span class="lt">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span><span class="ck" style="visibility:'+(j==q.a?'visible':'hidden')+'">✓</span></button>'}).join('');
   if(sol)s+='<div class="sol">'+esc(sol)+'</div>';
-  s+='<div class="tutor"><b>Ask Tutor — '+(lang=='hi'?'doubt पूछो':'ask doubt')+'</b><div class="row"><button class="ghost" onclick="tutorHint('+i+')">Hint '+(lang=='hi'?'दो':'')+'</button><input id="db'+i+'" placeholder="'+(lang=='hi'?'अपना doubt लिखो…':'Write your doubt…')+'"><button class="ghost" onclick="tutorAsk('+i+')">'+(lang=='hi'?'पूछो':'Ask')+'</button></div><div id="th'+i+'"></div></div></div>';
+  s+='<div class="tutor"><div class="thead"><div class="tava">T</div><div><b>AI Tutor</b><span>'+(lang=='hi'?'Free \u00b7 पहले hint, फिर एक step':'Free \u00b7 Hint first, then one step')+'</span></div><div class="tdot"></div></div><div class="tmsgs" id="th'+i+'"><div class="tmsg ai">'+(lang=='hi'?'इस सवाल पर अपना doubt पूछो। मैं सिर्फ़ सवाल और solution से जवाब दूँगा।':'Ask your doubt on this question. I answer only from the question and solution.')+'</div></div><div class="row"><button class="thintbtn" onclick="tutorHint('+i+')">Hint '+(lang=='hi'?'दो':'')+'</button><input id="db'+i+'" placeholder="'+(lang=='hi'?'अपना doubt लिखो\u2026':'Write your doubt\u2026')+'"><button class="tsend" aria-label="Ask" onclick="tutorAsk('+i+')">\u2191</button></div></div></div>';
   return s}).join('');
  document.getElementById('app').innerHTML=h}
 function solLines(q){var sol=(lang=='en'&&q.ee?q.ee:q.e)||'';return sol.split(/(?<=[।.])\s+/).filter(function(x){return x.trim().length>8})}
 function tutorHint(i){var lines=solLines(T.questions[i]),n=hintStep[i]||0;hintStep[i]=n+1;
- var el=document.getElementById('th'+i);if(!lines.length){el.innerHTML='<div class="hint">'+(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.')+'</div>';return}
- el.innerHTML='<div class="hint">'+esc(lines.slice(0,Math.min(n+1,lines.length)).join(' '))+'</div>'}
+ var el=document.getElementById('th'+i);if(!lines.length){el.innerHTML+='<div class="tmsg ai">'+(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.')+'</div>';return}
+ el.innerHTML+='<div class="tmsg ai">'+esc((n==0?'Hint: ':'')+lines[Math.min(n,lines.length-1)])+'</div>'}
 function tutorAsk(i){var q=T.questions[i],d=(document.getElementById('db'+i).value||'').toLowerCase(),lines=solLines(q);
  var words=d.split(/[^a-z0-9\u0900-\u097f]+/).filter(function(w){return w.length>2});
  var best=null,bs=0;lines.forEach(function(l){var s=0;words.forEach(function(w){if(l.toLowerCase().indexOf(w)>=0)s++});if(s>bs){bs=s;best=l}});
- document.getElementById('th'+i).innerHTML='<div class="hint">'+esc(best&&bs>0?best:(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.'))+'</div>'}
+ var db=document.getElementById('db'+i);document.getElementById('th'+i).innerHTML+='<div class="tmsg me">'+esc(db.value)+'</div><div class="tmsg ai">'+esc(best&&bs>0?best:(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.'))+'</div>';db.value=''}
 paintLang();drawHome();
 loadScript('../assets/catalog-index.js',function(){CAT=window.__ER_CATALOG||[];drawHome()});
 </script></body></html>
