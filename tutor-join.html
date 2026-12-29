@@ -36,27 +36,28 @@ pre{white-space:pre-wrap;word-break:break-word;background:#0d173d;border-radius:
 <body>
 <div class="wrap">
 <h1>Teach the Tutor</h1>
-<p class="sub">The ExamRankers AI Tutor is open source — <b>anyone can add knowledge</b>, for as long as Amarjit allows. Amarjit keeps the control to close this. Added knowledge goes <b>live only after checking</b>; wrong entries never go live directly. कोई भी जानकारी जोड़ सकता है, जब तक Amarjit चाहे। जाँच के बाद ही live होगी।</p>
+<p class="sub"><b>No login needed to fill and send an entry.</b> बिना login entry भरकर भेज सकते हो। The ExamRankers AI Tutor is open source — <b>anyone can add knowledge</b>, for as long as Amarjit allows. Amarjit keeps the control to close this. Added knowledge goes <b>live only after checking</b>; wrong entries never go live directly. कोई भी जानकारी जोड़ सकता है, जब तक Amarjit चाहे। जाँच के बाद ही live होगी।</p>
 <div class="card" id="joinBox">
 <form id="joinForm" novalidate>
 <label for="topic">Topic / Chapter *</label>
 <input id="topic" maxlength="120" placeholder="e.g. Percentage, Harappa, Newton laws" autocomplete="off">
 <label for="keys">What students will type (keys, separated by |) *</label>
 <input id="keys" maxlength="300" placeholder="percentage|pratishat|प्रतिशत" autocomplete="off">
-<label for="hi">Hindi answer — सीधा जवाब पहले, formula/trick, आम गलती *</label>
-<textarea id="hi" maxlength="2000" placeholder="सीधा जवाब: ..."></textarea>
+<label for="hi">Hindi answer — detail mein samjhakar, formula/trick, आम गलती *</label>
+<textarea id="hi" maxlength="2000" placeholder="Detail jawab: ..."></textarea>
 <label for="en">English answer * (write in English — Hindi will not be copied here)</label>
-<textarea id="en" maxlength="2000" placeholder="Direct answer: ..."></textarea>
+<textarea id="en" maxlength="2000" placeholder="Detailed answer: ..."></textarea>
 <label for="src">Source * (e.g. NCERT Class 10, Wikipedia page name — source is required)</label>
 <input id="src" maxlength="200" placeholder="Source name" autocomplete="off">
 <div class="count" id="lenCount"></div>
 <div class="warn" id="lenWarn"></div>
 <div class="err" id="errBox" role="alert"></div>
 <button type="submit" id="make">Send for checking / जाँच के लिए भेजो</button>
-<p class="note">This button opens a GitHub issue with your entry filled in. Submit it there. If checking passes, the entry goes live in the tutor knowledge bank. No copied paid questions, no dates/vacancies/cutoffs, no personal information (name/email/phone) — email or phone number in any box will be blocked. Source is required: without a source the entry will not be sent. Keep answers short: the entry travels inside a web address (URL), so a very long answer can be cut off — if it is too long, this page will stop you and show the copy option below.</p>
+<p class="note">No login is needed on this page. The button prepares your entry and opens the share/copy options — send it from there for checking. GitHub is only an optional extra route and GitHub may ask for its own login. इस page पर login नहीं चाहिए। Button entry तैयार करके share/copy खोलेगा, वहीं से जाँच के लिए भेजो। GitHub सिर्फ़ optional रास्ता है, वहाँ GitHub अपना login माँग सकता है। If checking passes, the entry goes live in the tutor knowledge bank. No copied paid questions, no dates/vacancies/cutoffs, no personal information (name/email/phone) — email or phone number in any box will be blocked. Source is required: without a source the entry will not be sent. Keep answers short: the entry travels inside a web address (URL), so a very long answer can be cut off — if it is too long, this page will stop you and show the copy option below.</p>
 <div id="outBox" hidden>
 <p class="note" id="outNote"></p>
-<a class="openlink" id="openLink" href="#" target="_blank" rel="noopener">Open GitHub issue / GitHub खोलो</a>
+<button type="button" id="shareBtn">Share entry — no login / बिना login भेजो</button>
+<a class="openlink" id="openLink" href="#" target="_blank" rel="noopener">Optional: Open GitHub issue / GitHub खोलो</a>
 <button type="button" class="copybtn" id="copyBtn">Copy entry / entry copy करो</button>
 <pre id="out"></pre>
 </div>
@@ -152,11 +153,22 @@ var TUTOR_JOIN_OPEN = true;
     var link = document.getElementById("openLink");
     link.href = built.url.length <= MAX_URL ? built.url :
       "https://github.com/examrankers/examrankers.github.io/issues/new?title=" + encodeURIComponent("Tutor knowledge");
+    document.getElementById("shareBtn").onclick = function () { shareEntry(built); };
     document.getElementById("copyBtn").onclick = function () {
       var text = built.body, done = function () { document.getElementById("outNote").textContent = "Copy हो गया — GitHub issue में paste कर दो। / Copied — paste it into the GitHub issue."; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
       else { fallbackCopy(text); done(); }
     };
+  }
+  function shareEntry(built) {
+    var text = built.body;
+    if (navigator.share) {
+      navigator.share({ title: "Tutor knowledge entry", text: text }).then(function () {
+        document.getElementById("outNote").textContent = "Entry share हो गई — जाँच के बाद ही live होगी। / Entry shared — it will go live only after checking.";
+      }).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
   }
   function fallbackCopy(text) {
     var ta = document.createElement("textarea");
@@ -187,7 +199,12 @@ var TUTOR_JOIN_OPEN = true;
     return;
   }
   ["topic", "keys", "hi", "en", "src"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", updateCount);
+    var el = document.getElementById(id);
+    try { var saved = localStorage.getItem("erTutorJoinDraft:" + id); if (saved && !el.value) el.value = saved; } catch (e) {}
+    el.addEventListener("input", function () {
+      try { localStorage.setItem("erTutorJoinDraft:" + id, el.value); } catch (e) {}
+      updateCount();
+    });
   });
   document.getElementById("joinForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -207,12 +224,8 @@ var TUTOR_JOIN_OPEN = true;
       var note = dup === null ?
         "Duplicate check नहीं हो पाया — जाँच में यह देखा जाएगा। / Duplicate check could not run — checking will cover it." :
         "जाँच के लिए तैयार है। / Ready for checking.";
-      showOut(r.built, note + " अगर GitHub page न खुले (popup block), तो नीचे वाले link पर tap करो या entry copy करके paste करो। / If the GitHub page does not open (popup blocked), tap the link below or copy the entry and paste it.");
-      var win = window.open(r.built.url, "_blank");
-      if (!win) {
-        document.getElementById("outNote").textContent =
-          "Popup block हो गया — नीचे वाले link पर tap करो, या entry copy करके GitHub issue में paste करो। / Popup was blocked — tap the link below, or copy the entry and paste it into a GitHub issue.";
-      }
+      showOut(r.built, note + " बिना login भेजने के लिए Share button दबाओ, या entry copy कर लो। GitHub optional है। / Press Share to send without login, or copy the entry. GitHub is optional.");
+      shareEntry(r.built);
     });
   });
   window.ER_JOIN_TEST = { validate: validate, buildEntry: buildEntry, hasPersonal: hasPersonal, MAX_URL: MAX_URL };
