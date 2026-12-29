@@ -32,3 +32,8 @@ Company ke har batch me scraper (Obscura / free search) se nayi jaankari
 jama karke, jaanch karke, knowledge bank badhaya jayega.
 
 License: `docs/tutor/LICENSE-TUTOR` (MIT, sirf tutor files ke liye).
+
+## Website se jodna
+`tutor-join.html` page se koi bhi form bhar kar jaankari bhej sakta hai
+(GitHub issue banta hai, jaanch ke baad live). Band karne ka control
+Amarjit ke paas hai: page me `TUTOR_JOIN_OPEN = false` karte hi band.
