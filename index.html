@@ -1440,14 +1440,14 @@ else if(sn>150)clearInterval(siv);},200);})();</script></main><noscript><nav ari
 (function(){var done=false;window.__erAppPending=true;
 function load(){if(done)return;done=true;window.__erAppPending=false;
 ['assets/home-render.js?v=990','assets/site-control.js?v=990'].forEach(function(u){var l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;l.fetchPriority='high';document.head.appendChild(l);});
-['assets/page-data/index.js','assets/app.js?v=1014','assets/catalog-index.js?v=990'].forEach(function(u){var sc=document.createElement('script');sc.src=u;sc.async=false;sc.fetchPriority='high';
-if(u.indexOf('app.js')>0)sc.onerror=function(){setTimeout(function(){var a=document.createElement('script');a.src='assets/app.js?v=1014';a.async=false;document.head.appendChild(a);var c=document.createElement('script');c.src='assets/catalog-index.js?v=990';c.async=false;document.head.appendChild(c);},2500);};
+['assets/page-data/index.js','assets/app.js?v=1017','assets/catalog-index.js?v=990'].forEach(function(u){var sc=document.createElement('script');sc.src=u;sc.async=false;sc.fetchPriority='high';
+if(u.indexOf('app.js')>0)sc.onerror=function(){setTimeout(function(){var a=document.createElement('script');a.src='assets/app.js?v=1017';a.async=false;document.head.appendChild(a);var c=document.createElement('script');c.src='assets/catalog-index.js?v=990';c.async=false;document.head.appendChild(c);},2500);};
 document.head.appendChild(sc);});}
 /* er-f1025: asal app ki files halki prathmikta par peeche taiyaar,
    Data Saver/2G par nahi - tap/idle par intezaar kam. */
 
 try{var _c=navigator.connection||{};if(!_c.saveData&&!/(^|-)2g$/.test(_c.effectiveType||'')){
-['assets/page-data/index.js','assets/app.js?v=1014','assets/catalog-index.js?v=990'].forEach(function(u){
+['assets/page-data/index.js','assets/app.js?v=1017','assets/catalog-index.js?v=990'].forEach(function(u){
 var l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;l.fetchPriority='low';document.head.appendChild(l);});}}catch(e){}
 window.__erLoadApp=load;
 /* er-f1115: scroll neeche -> header ek pankti (khoj chhipti hai), upar/top
@@ -2306,8 +2306,8 @@ window.addEventListener("resize",fix);
 (window.__erRegFix?window.__erRegFix(fix):setInterval(fix,400));
 })();
 </script>
-<script>/* er-ac1015-js: Solutions meta + Save/Report ek hi pankti mein, taaki hal pehli screen par dikhe */
-(function(){if(window.__erAc1015)return;window.__erAc1015=1;
+<script>/* er-ac1017-js: Solutions meta + Save/Report ek hi pankti mein, taaki hal pehli screen par dikhe */
+(function(){if(window.__erAc1017)return;window.__erAc1017=1;
 function set(el,k,v){if(el&&el.style.getPropertyValue(k)!==v)el.style.setProperty(k,v,"important");}
 function fix(){if(window.innerWidth>640)return;
 document.querySelectorAll("button.tool-btn").forEach(function(b){
@@ -2350,7 +2350,7 @@ fix();window.addEventListener("hashchange",function(){[60,400,1100].forEach(func
 document.addEventListener("click",function(){[120,600,1400].forEach(function(t){setTimeout(fix,t);});},true);
 window.addEventListener("resize",fix);
 (window.__erRegFix?window.__erRegFix(fix):setInterval(fix,400));
-try{var obs=new MutationObserver(function(){clearTimeout(window.__er1015t);window.__er1015t=setTimeout(fix,30);});obs.observe(document.documentElement,{attributes:true,attributeFilter:["style","class"],subtree:true,childList:true});}catch(e){}
+try{var obs=new MutationObserver(function(){clearTimeout(window.__er1017t);window.__er1017t=setTimeout(fix,30);});obs.observe(document.documentElement,{attributes:true,attributeFilter:["style","class"],subtree:true,childList:true});}catch(e){}
 })();
 </script>
 <script>/* er-ac1040-js: test list ke tabs shuru se dikhen, pehla tab kata na rahe */
@@ -7189,6 +7189,6 @@ if(ld){if(!seen.tb)seen.tb=now();var a2=now()-seen.tb;if(a2>4000&&!ld.querySelec
 var spin=document.querySelector('#app .tb-spinner,#app .er-open-spin');if(spin&&!ld){if(!seen.spin)seen.spin=now();if(now()-seen.spin>8000)showBar('Page atka hai — Try Again dabao.')}else seen.spin=0;
 if(now()-t0>6000&&blank()&&!ld){showBar('Page khaali hai — Try Again dabao.');if(now()-t0>10000&&errs>0)guardReload('blank-error')}
 if(!blank()&&!ld&&!stuckEl()&&navigator.onLine)hideBar()}
-(function loop(){check();setTimeout(loop,500);})();setTimeout(check,1000);})();</script><script defer src="assets/free2050.js?v=995"></script><script defer src="assets/tutor.js?v=1015"></script></body>
+(function loop(){check();setTimeout(loop,500);})();setTimeout(check,1000);})();</script><script defer src="assets/free2050.js?v=995"></script><script defer src="assets/tutor.js?v=1017"></script></body>
 </html>
 <!-- er-m1255 --><!-- er-m1305 -->
