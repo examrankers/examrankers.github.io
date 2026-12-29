@@ -2827,11 +2827,12 @@ d.setAttribute("aria-label","लोड हो रहा है");
 d.innerHTML=skelHTML();
 document.body.appendChild(d);
 var t0=Date.now(), startTxt=document.body.innerText.length;
-var iv=setInterval(function(){
-if(Date.now()-t0>9000){clearInterval(iv);d.remove();return;}
+var iv=setTimeout(function tick(){
+if(Date.now()-t0>9000){d.remove();return;}
 if(Date.now()-t0>700 && document.querySelector(".instr-page,.opt-row,.series-card,.start-now,.er-exam-page,.test-list")){
-clearInterval(iv); d.remove();
+d.remove();return;
 }
+iv=setTimeout(tick,180);
 },180);
 }
 document.addEventListener("pointerdown",function(e){
