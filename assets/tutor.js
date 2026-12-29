@@ -169,7 +169,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1025" : "assets/tutor-kb.js?v=1025");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1026" : "assets/tutor-kb.js?v=1026");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -429,11 +429,11 @@
     var KB = [
       [/sadharan byaj|simple interest|साधारण ब्याज/, "साधारण ब्याज = मूलधन×दर×समय/100।\nउदाहरण: 1000 रुपये, 10% दर, 2 साल → 1000×10×2/100 = 200 रुपये। Trick: दर और समय का गुणा पहले करो। एक practice सवाल चाहिए क्या?", "Simple Interest = Principal×Rate×Time/100. Example: 1000 at 10% for 2 years = 200."],
       [/chakravriddhi|compound interest|चक्रवृद्धि/, "चक्रवृद्धि राशि = मूलधन×(1+दर/100)^समय।\nब्याज = राशि − मूलधन। Trick: 2 साल के लिए दर a+b+ab/100 से एक साथ निकालो।", "Amount = P(1+R/100)^T; CI = Amount − P."],
-      [/ausat|average|औसत/, "औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Average = total sum / total count."],
-      [/labh|profit|लाभ/, "लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Profit = SP − CP; Profit% = Profit/CP×100."],
-      [/hani|loss|हानि/, "हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Loss = CP − SP; Loss% = Loss/CP×100."],
-      [/chaal|speed|गति|दूरी|distance/, "चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
-      [/vritt|circle|वृत्त|परिधि/, "वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Area of circle = πr², circumference = 2πr."],
+      [/\bausat\b|\baverage\b|औसत/, "औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Average = total sum / total count."],
+      [/\blabh\b|\bprofit\b|लाभ/, "लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Profit = SP − CP; Profit% = Profit/CP×100."],
+      [/\bhani\b|\bloss\b|हानि/, "हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Loss = CP − SP; Loss% = Loss/CP×100."],
+      [/\bchaal\b|\bspeed\b|गति|दूरी|\bdistance\b/, "चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
+      [/\bvritt\b|\bcircle\b|वृत्त|परिधि/, "वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Area of circle = πr², circumference = 2πr."],
       [/tribhuj|triangle|त्रिभुज/, "त्रिभुज का क्षेत्रफल = ½×आधार×ऊँचाई।\nतीनों कोणों का योग 180° होता है।", "Area of triangle = ½×base×height; angles sum to 180°."],
       [/pythagoras|पाइथागोरस/, "कर्ण² = आधार² + लंब²।\nयाद रखो: 3-4-5, 5-12-13, 8-15-17 त्रिक exam में बार-बार आते हैं।", "Hypotenuse² = base² + perpendicular². Triplets: 3-4-5, 5-12-13."],
       [/rajdhani|rajdhni|capital|राजधानी/, "भारत की राजधानी नई दिल्ली है।\nExam trick: राजधानी और राज्य की राजधानी अलग-अलग याद करो, जैसे बिहार की पटना।", "The capital of India is New Delhi."],
@@ -444,22 +444,22 @@
       [/photosynthesis|प्रकाश संश्लेषण/, "प्रकाश संश्लेषण में पौधे सूर्य की रोशनी, पानी और CO₂ से भोजन (ग्लूकोज़) बनाते हैं और Oxygen छोड़ते हैं।\nसमीकरण: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।", "Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
       [/gurutv|gravity|गुरुत्व/, "गुरुत्वाकर्षण वह बल है जिससे पृथ्वी हर वस्तु को अपनी ओर खींचती है, g ≈ 9.8 m/s²।\nNewton ने गुरुत्वाकर्षण का नियम दिया था।", "Gravity pulls objects to Earth, g ≈ 9.8 m/s² (Newton)."],
       [/powerhouse|माइटोकॉन्ड्रिया|mitochondria/, "Mitochondria को कोशिका का powerhouse कहते हैं, क्योंकि यहीं ऊर्जा (ATP) बनती है।", "Mitochondria is the powerhouse of the cell (ATP)."],
-      [/dna/, "DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "DNA = Deoxyribonucleic Acid."],
+      [/\bdna\b/, "DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "DNA = Deoxyribonucleic Acid."],
       [/sangya|संज्ञा/, "किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "A noun (संज्ञा) names a person, place or thing."],
       [/sarvnaam|सर्वनाम/, "संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
       [/kriya|क्रिया/, "जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "A verb (क्रिया) shows action: eat, read, run."],
       [/visheshan|विशेषण/, "संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "An adjective (विशेषण) describes a noun: good boy, red flower."],
-      [/noun/, "A noun names a person, place or thing. Example: Ram, Delhi, book.", "A noun names a person, place or thing."],
-      [/verb/, "A verb shows action or state. Example: read, run, is.", "A verb shows action or state."],
-      [/tense/, "Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Tense shows time: present, past, future. I go / I went / I will go."],
+      [/\bnoun\b/, "A noun names a person, place or thing. Example: Ram, Delhi, book.", "A noun names a person, place or thing."],
+      [/\bverb\b/, "A verb shows action or state. Example: read, run, is.", "A verb shows action or state."],
+      [/\btense\b/, "Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Tense shows time: present, past, future. I go / I went / I will go."],
       [/translate|अनुवाद/, null, null],
       [/ssc.*taiyari|ssc.*preparation|ssc की तैयारी/, "SSC के लिए रोज़ Maths, Reasoning, English और GK चारों करो।\nPYQ chapter-wise करो, कमज़ोर topic पहले, और हफ़्ते में 2 full mock दो। ExamRankers पर PYQ free है।", "For SSC do Maths, Reasoning, English, GK daily; PYQ chapter-wise; 2 mocks a week."],
       [/railway.*taiyari|railway की तैयारी/, "Railway के लिए Maths, Reasoning और General Science पर ज़ोर दो।\nPYQ और mock test रोज़ करो, Science के formula और SI unit याद रखो।", "For Railway focus Maths, Reasoning, General Science; daily PYQ and mocks."],
       [/blood relation|रक्त संबंध/, "रक्त संबंध में परिवार का चित्र (family tree) बनाकर हल करो, पीढ़ी ऊपर-नीचे साफ़ रखो।\nआम गलती: मामा-चाचा और बुआ-मौसी में गड़बड़ होती है।", "Draw a family tree for blood relation questions."],
-      [/direction|दिशा/, "दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Draw directions with North on top; right turn is clockwise."],
-      [/rapid/, "Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Rapid means fast."],
+      [/\bdirection\b|दिशा/, "दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Draw directions with North on top; right turn is clockwise."],
+      [/\brapid\b/, "Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Rapid means fast."],
       [/bpsc.*option e|option e.*bpsc|jawab pakka nahi|जवाब पक्का नहीं/, "BPSC में जवाब पक्का न हो तो Option E भरना खाली छोड़ने से बेहतर बताया जाता है, क्योंकि खाली पर भी अंक कटते हैं।\nसावधानी: असल नियम उस साल के official notice से ज़रूर मिला लो, मैं invent नहीं करूँगा।", "In BPSC, marking Option E is said to be better than leaving blank; verify from the official notice."],
-      [/sandhi|संधि|vidyalaya|विद्यालय/, "विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
+      [/\bsandhi\b|संधि|\bvidyalaya\b|विद्यालय/, "विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
       [/ram.*rom|rom.*ram/, "RAM अस्थायी memory है, computer बंद होते ही data चला जाता है। ROM स्थायी है, data बना रहता है।", "RAM is temporary, ROM is permanent memory."],
       [/article 32|अनुच्छेद 32/, "Article 32 संवैधानिक उपचार का अधिकार देता है।\nइसे डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।", "Article 32 is Right to Constitutional Remedies."],
       [/mass.*weight|weight.*mass|द्रव्यमान/, "द्रव्यमान (mass) हर जगह समान रहता है, भार (weight) गुरुत्व से बदलता है।\nचाँद पर mass वही, weight कम।", "Mass stays same, weight changes with gravity."],
