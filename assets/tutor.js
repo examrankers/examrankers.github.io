@@ -1,4 +1,4 @@
-/* ExamRankers AI Tutor v999 (29 Dec 2026)
+/* ExamRankers AI Tutor v1001 (29 Dec 2026) — Cloudflare-style saaf professional chat design (safed panel, orange accent, chat bubbles). Cloudflare Workers AI endpoint pehle, phir Pollinations, phir solution fallback.
    Asal AI, bina Cloudflare account/deploy, bina paisa/card/API key:
    Pollinations free anonymous AI (model openai-fast / Nemotron).
    Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
@@ -14,18 +14,39 @@
     try { return localStorage.getItem("erUiLang") === "en" ? "en" : "hi"; }
     catch (e) { return "hi"; }
   }
-  var CSS = ".er-tutor{margin:12px 0 4px}" +
-    ".er-tutor-btn{min-height:44px;padding:10px 18px;border:0;border-radius:12px;" +
-    "background:#f5821f;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}" +
-    ".er-tutor-panel{margin-top:10px;padding:14px;border:1.5px solid rgba(245,130,31,.55);" +
-    "border-radius:14px;background:rgba(245,130,31,.08)}" +
-    ".er-tutor-panel p{margin:0 0 8px;font-size:15px;line-height:1.55;white-space:pre-wrap}" +
-    ".er-tutor-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}" +
-    ".er-tutor-row button,.er-tutor-row a{min-height:44px;padding:9px 16px;border-radius:11px;cursor:pointer;" +
-    "border:1.5px solid #f5821f;background:transparent;color:inherit;font:700 14.5px system-ui,sans-serif;" +
+  var CSS = ".er-tutor{margin:14px 0 4px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
+    ".er-tutor-btn{min-height:44px;padding:10px 20px;border:0;border-radius:999px;" +
+    "background:#f6821f;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;" +
+    "box-shadow:0 1px 2px rgba(16,24,40,.18)}" +
+    ".er-tutor-panel{margin-top:12px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;" +
+    "color:#1f2937;overflow:hidden;box-shadow:0 4px 16px rgba(16,24,40,.10);text-align:left}" +
+    ".er-tutor-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f0f1f3;background:#fff}" +
+    ".er-tutor-ava{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#f6821f;color:#fff;" +
+    "display:flex;align-items:center;justify-content:center;font:800 16px system-ui,sans-serif}" +
+    ".er-tutor-head b{font-size:15px;color:#111827;display:block;line-height:1.25}" +
+    ".er-tutor-head span{font-size:12px;color:#6b7280}" +
+    ".er-tutor-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:auto;flex:0 0 8px}" +
+    ".er-tutor-msgs{padding:14px 14px 6px;background:#f9fafb;display:flex;flex-direction:column;gap:8px}" +
+    ".er-tutor-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.55;" +
+    "white-space:pre-wrap;word-break:break-word}" +
+    ".er-tutor-msg.ai{align-self:flex-start;background:#fff;border:1px solid #e5e7eb;color:#1f2937;border-bottom-left-radius:4px}" +
+    ".er-tutor-msg.me{align-self:flex-end;background:#fff3e8;border:1px solid #ffd9b3;color:#7c3a06;border-bottom-right-radius:4px}" +
+    ".er-tutor-msg.sys{align-self:center;background:transparent;color:#6b7280;font-size:12.5px;text-align:center;max-width:100%}" +
+    ".er-tutor-typing i{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:#f6821f;opacity:.35;animation:erTb 1s infinite}" +
+    ".er-tutor-typing i:nth-child(2){animation-delay:.15s}.er-tutor-typing i:nth-child(3){animation-delay:.3s}" +
+    "@keyframes erTb{0%,100%{opacity:.25}50%{opacity:1}}" +
+    ".er-tutor-chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 2px;background:#f9fafb}" +
+    ".er-tutor-chips button,.er-tutor-chips a{min-height:38px;padding:7px 14px;border-radius:999px;cursor:pointer;" +
+    "border:1px solid #e5e7eb;background:#fff;color:#374151;font:600 13.5px system-ui,sans-serif;" +
     "display:inline-flex;align-items:center;text-decoration:none}" +
-    ".er-tutor-row input{flex:1;min-width:180px;min-height:44px;padding:9px 12px;border-radius:11px;" +
-    "border:1.5px solid rgba(128,140,165,.6);background:transparent;color:inherit;font:inherit;font-size:15px}";
+    ".er-tutor-bar{display:flex;gap:8px;align-items:center;padding:12px 14px 14px;background:#f9fafb}" +
+    ".er-tutor-bar input{flex:1;min-width:120px;min-height:46px;padding:10px 16px;border-radius:999px;" +
+    "border:1px solid #d1d5db;background:#fff;color:#111827;font:inherit;font-size:15px;outline:none}" +
+    ".er-tutor-bar input:focus{border-color:#f6821f;box-shadow:0 0 0 3px rgba(246,130,31,.18)}" +
+    ".er-tutor-send{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;background:#f6821f;color:#fff;" +
+    "font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.2)}" +
+    ".er-tutor-hint{min-height:46px;padding:10px 16px;border-radius:999px;cursor:pointer;border:1px solid #f6821f;" +
+    "background:#fff;color:#c75b06;font:700 14px system-ui,sans-serif}";
   function txt(el) { return el ? (el.innerText || "").trim().replace(/\s+/g, " ") : ""; }
   function partsOf(qa) {
     var steps = [], extra = [], opts = [];
@@ -112,6 +133,7 @@
   }
 
   var AI_URL = "https://text.pollinations.ai/openai";
+  var CF_URL = "https://examrankers-tutor.amarjitkumar3210.workers.dev/";
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return "erAiTutor" + (h >>> 0).toString(36); }
   function aiCacheGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function aiCacheSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -134,6 +156,25 @@
       "\n\nCorrect answer:\n" + p.correct + "\n\nSolution:\n" +
       p.steps.concat(p.extra).join("\n").slice(0, 2200) +
       "\n\nStudent doubt:\n" + doubt.slice(0, 500);
+    var ctrl0 = ("AbortController" in window) ? new AbortController() : null;
+    var to0 = ctrl0 ? setTimeout(function () { ctrl0.abort(); }, 15000) : null;
+    return fetch(CF_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: p.question, options: p.options,
+        solution: p.steps.concat(p.extra).join("\n").slice(0, 2200),
+        doubt: doubt.slice(0, 500), lang: en ? "en" : "hi" }),
+      signal: ctrl0 ? ctrl0.signal : undefined
+    }).then(function (r) {
+      if (to0) clearTimeout(to0);
+      if (!r.ok) throw new Error("cf " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var a = String((j && j.answer) || "").trim();
+      if (!a || a.length < 10) throw new Error("cf empty");
+      aiCacheSet(key, a);
+      return a;
+    }).catch(function () {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 35000) : null;
     return fetch(AI_URL, {
@@ -154,6 +195,7 @@
         throw new Error("empty");
       aiCacheSet(key, a);
       return a;
+    });
     });
   }
   function attach(qa) {
@@ -177,29 +219,48 @@
       var p = partsOf(qa), shown = 0;
       var panel = document.createElement("div");
       panel.className = "er-tutor-panel";
-      var msg = document.createElement("p");
-      msg.textContent = en
-        ? "AI Tutor (free): first a hint, then one step. Your doubt, question and solution go to the AI service — never your name or email."
-        : "AI Tutor (free): पहले hint, फिर एक-एक step। तुम्हारा doubt, सवाल और solution AI service को जाएगा — नाम/email कभी नहीं।";
-      panel.appendChild(msg);
-      var row = document.createElement("div");
-      row.className = "er-tutor-row";
+      var head = document.createElement("div");
+      head.className = "er-tutor-head";
+      head.innerHTML = '<div class="er-tutor-ava">T</div><div><b>AI Tutor</b><span>' +
+        (en ? "Free \u00b7 Hint first, then one step" : "Free \u00b7 पहले hint, फिर एक step") +
+        '</span></div><div class="er-tutor-dot"></div>';
+      panel.appendChild(head);
+      var msgs = document.createElement("div");
+      msgs.className = "er-tutor-msgs";
+      panel.appendChild(msgs);
+      function addMsg(text, who) {
+        var m = document.createElement("div");
+        m.className = "er-tutor-msg " + (who || "ai");
+        m.textContent = text;
+        msgs.appendChild(m);
+        return m;
+      }
+      addMsg(en
+        ? "Ask your doubt on this question. I answer only from the question and solution \u2014 your name or email is never sent."
+        : "इस सवाल पर अपना doubt पूछो। मैं सिर्फ़ सवाल और solution से जवाब दूँगा \u2014 तुम्हारा नाम/email कभी नहीं जाता।", "ai");
+      var chips = document.createElement("div");
+      chips.className = "er-tutor-chips";
+      panel.appendChild(chips);
+      var bar = document.createElement("div");
+      bar.className = "er-tutor-bar";
       var hintBtn = document.createElement("button");
-      hintBtn.type = "button"; hintBtn.textContent = en ? "Hint" : "Hint दो";
+      hintBtn.type = "button"; hintBtn.className = "er-tutor-hint";
+      hintBtn.textContent = en ? "Hint" : "Hint दो";
       var input = document.createElement("input");
       input.type = "text";
-      input.placeholder = en ? "Write your doubt…" : "अपना doubt लिखो…";
+      input.placeholder = en ? "Write your doubt\u2026" : "अपना doubt लिखो\u2026";
       input.setAttribute("aria-label", "Doubt");
       var askBtn = document.createElement("button");
-      askBtn.type = "button"; askBtn.textContent = en ? "Ask" : "पूछो";
-      row.appendChild(hintBtn); row.appendChild(input); row.appendChild(askBtn);
-      panel.appendChild(row);
-      var chips = document.createElement("div");
-      chips.className = "er-tutor-row";
+      askBtn.type = "button"; askBtn.className = "er-tutor-send";
+      askBtn.textContent = "\u2191";
+      askBtn.setAttribute("aria-label", en ? "Ask" : "पूछो");
+      bar.appendChild(hintBtn); bar.appendChild(input); bar.appendChild(askBtn);
+      panel.appendChild(bar);
+      wrap.appendChild(panel);
       function ask(doubt) {
-        var out = document.createElement("p");
-        out.textContent = en ? "AI Tutor is thinking…" : "AI Tutor सोच रहा है…";
-        panel.insertBefore(out, row);
+        addMsg(doubt, "me");
+        var out = addMsg("", "ai");
+        out.innerHTML = '<span class="er-tutor-typing"><i></i><i></i><i></i></span>';
         askAI(doubt, p, en).then(function (a) {
           out.textContent = a;
         }).catch(function () {
@@ -209,10 +270,9 @@
             answerDoubt(doubt, p, en);
         });
       }
-      function askLocal(doubt) {
-        var out = document.createElement("p");
-        out.textContent = answerDoubt(doubt, p, en);
-        panel.insertBefore(out, row);
+      function askLocal(label, doubt) {
+        addMsg(label, "me");
+        addMsg(answerDoubt(doubt, p, en), "ai");
       }
       [[en ? "Formula?" : "Formula क्या है?", "formula"],
        [en ? "Why is my option wrong?" : "मेरा option गलत क्यों?", "galat option kyun"],
@@ -221,37 +281,29 @@
         b.type = "button"; b.textContent = c[0];
         b.addEventListener("click", function () {
           if (c[1] === "__practice") {
-            var out = document.createElement("p");
-            out.textContent = en
+            addMsg(c[0], "me");
+            addMsg(en
               ? "Do this topic again in Practice, then reattempt this test. Weak questions come first there."
-              : "Practice में यही topic फिर करो, फिर यह test दोबारा दो। वहाँ कमज़ोर सवाल पहले आते हैं।";
-            panel.insertBefore(out, chips);
-            var linkRow = document.createElement("div");
-            linkRow.className = "er-tutor-row";
+              : "Practice में यही topic फिर करो, फिर यह test दोबारा दो। वहाँ कमज़ोर सवाल पहले आते हैं।", "ai");
             var a = document.createElement("a");
             a.href = "#/practice";
             a.textContent = en ? "Open Practice" : "Practice खोलो";
-            linkRow.appendChild(a);
-            panel.insertBefore(linkRow, chips);
-          } else askLocal(c[1]);
+            chips.appendChild(a);
+          } else askLocal(c[0], c[1]);
         });
         chips.appendChild(b);
       });
-      panel.appendChild(chips);
-      wrap.appendChild(panel);
       hintBtn.addEventListener("click", function () {
         if (shown < p.steps.length) {
-          var el = document.createElement("p");
-          el.textContent = (shown === 0 ? "Hint: " : (en ? "Next step: " : "अगला step: "))
-            + p.steps[shown];
-          panel.insertBefore(el, row);
+          addMsg((shown === 0 ? "Hint: " : (en ? "Next step: " : "अगला step: "))
+            + p.steps[shown], "ai");
           shown++;
           if (shown >= p.steps.length)
             hintBtn.textContent = en ? "All steps shown" : "सारे step दिख गए";
         } else {
-          msg.textContent = en
+          addMsg(en
             ? "All steps are shown above. See the full solution."
-            : "सारे step ऊपर दिख गए हैं। पूरा solution देखो।";
+            : "सारे step ऊपर दिख गए हैं। पूरा solution देखो।", "sys");
         }
       });
       askBtn.addEventListener("click", function () {
