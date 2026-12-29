@@ -169,7 +169,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1012" : "assets/tutor-kb.js?v=1012");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1013" : "assets/tutor-kb.js?v=1013");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -195,7 +195,7 @@
       }
       if (score > bestScore) { bestScore = score; best = KB[i]; }
     }
-    if (!best || bestScore < 4) return null;
+    if (!best || bestScore < 3) return null;
     var dw = d.trim().split(/\s+/);
     if (dw.length === 1 && bestKey !== dw[0]) return null;
     return en ? (best[2] || best[1]) : best[1];
