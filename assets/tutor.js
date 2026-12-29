@@ -163,7 +163,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1006" : "assets/tutor-kb.js?v=1006");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1009" : "assets/tutor-kb.js?v=1009");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -844,8 +844,8 @@
       '<div style="width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#f6821f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px">T</div>' +
       '<div style="flex:1;min-width:0"><h2 style="margin:0;font-size:20px;line-height:1.25">AI Tutor</h2>' +
       '<p style="margin:3px 0 0;color:#cdd7ff;font-size:14px;line-height:1.45">' +
-      (en ? "Ask anything without giving a test — Maths, Reasoning, GK, Science, news, weather. Direct answer, free."
-          : "बिना test दिए कुछ भी पूछो — Maths, Reasoning, GK, Science, खबर, मौसम। सीधा जवाब, free।") + "</p></div></div>" +
+      (en ? "Ask anything without giving a test — Maths, Reasoning, GK, Science, news, weather. Free."
+          : "बिना test दिए कुछ भी पूछो — Maths, Reasoning, GK, Science, खबर, मौसम। बिल्कुल free।") + "</p></div></div>" +
       '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">' +
       ["Maths", "Reasoning", "GK", "Science", en ? "Today's news" : "आज की खबर", en ? "Weather" : "मौसम"].map(function (c) {
         return '<span style="background:#1c2a5e;border:1px solid #3a4a8a;color:#cdd7ff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">' + c + "</span>";
