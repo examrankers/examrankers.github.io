@@ -1,4 +1,4 @@
-/* ExamRankers offline worker v992 (29 Dec 2026).
+/* ExamRankers offline worker v993 (29 Dec 2026).
    HTML network-first chhote timeout ke saath — naya version usi
    khulne par, dheema/band net ho to cache wali copy.
    Version wale asset (?v=990) cache-first exact — purana cache
@@ -6,13 +6,13 @@
    peeche taaza copy. Admin page aur sw.js kabhi cache se nahi.
    Cross-origin kabhi cache nahi. */
 
-var CACHE = "examrankers-v992";
+var CACHE = "examrankers-v993";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 var SHELL = ["index.html", "manifest.webmanifest",
 "assets/logo-mark.webp",
 "assets/app.css?v=990", "assets/home.css?v=990",
-"assets/app.js?v=990",
+"assets/app.js?v=993",
 "assets/streak-weak.js?v=990",
 "assets/page-data/index.js"];
 var SHELL_PATHS = {};
