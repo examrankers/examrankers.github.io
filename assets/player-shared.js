@@ -437,7 +437,7 @@ startTest(rt, "practice", null, r.lang === "en" ? "en" : "hi");
 function skippedRetryBtnHtml(r, t) {
 var rt = skippedRetryTest(r, t);
 if (!rt) return "";
-return '<button class="outline-cyan-btn" id="btn-skipped-retry" type="button">' + _T('छूटे सवाल फिर से', 'Skipped Questions Again') + ' <span class="num">(' + rt.questions.length + ')</span></button>';
+return '<button class="outline-cyan-btn" id="btn-skipped-retry" type="button">' + 'Skipped Questions Again' + ' <span class="num">(' + rt.questions.length + ')</span></button>';
 }
 function bmResultBtnHtml(t) {
 var pid = (t && t.__srcId) || (t && t.id) || "";
