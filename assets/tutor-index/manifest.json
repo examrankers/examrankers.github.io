@@ -1,0 +1,81 @@
+{
+ "computer": {
+  "files": 1,
+  "chunks": 6282,
+  "chunk_files": 13,
+  "skipped": [],
+  "bytes": 2088791
+ },
+ "economy": {
+  "files": 1,
+  "chunks": 693,
+  "chunk_files": 2,
+  "skipped": [],
+  "bytes": 226320
+ },
+ "english": {
+  "files": 1,
+  "chunks": 3481,
+  "chunk_files": 7,
+  "skipped": [],
+  "bytes": 1490739
+ },
+ "geography": {
+  "files": 1,
+  "chunks": 1808,
+  "chunk_files": 4,
+  "skipped": [],
+  "bytes": 560149
+ },
+ "gk": {
+  "files": 3,
+  "chunks": 6263,
+  "chunk_files": 13,
+  "skipped": [
+   "BPSC-71st-Prelims-GS.pdf"
+  ],
+  "bytes": 2468695
+ },
+ "hindi": {
+  "files": 1,
+  "chunks": 4716,
+  "chunk_files": 10,
+  "skipped": [],
+  "bytes": 1690486
+ },
+ "history": {
+  "files": 1,
+  "chunks": 1091,
+  "chunk_files": 3,
+  "skipped": [],
+  "bytes": 367602
+ },
+ "maths": {
+  "files": 1,
+  "chunks": 6561,
+  "chunk_files": 14,
+  "skipped": [],
+  "bytes": 2388031
+ },
+ "polity": {
+  "files": 1,
+  "chunks": 524,
+  "chunk_files": 2,
+  "skipped": [],
+  "bytes": 158566
+ },
+ "reasoning": {
+  "files": 1,
+  "chunks": 8,
+  "chunk_files": 1,
+  "skipped": [],
+  "bytes": 3676
+ },
+ "science": {
+  "files": 1,
+  "chunks": 6516,
+  "chunk_files": 14,
+  "skipped": [],
+  "bytes": 2135292
+ }
+}
