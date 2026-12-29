@@ -1,7 +1,11 @@
-/* ExamRankers Ask Tutor v997 (29 Dec 2026)
-   Solution-based tutor — AI nahi, Cloudflare nahi, paisa/API key nahi.
-   Sab phone par hi: hint/step, doubt ke shabd se solution ka sahi
-   hissa, formula/key point, galat option kyun, practice suggestion. */
+/* ExamRankers AI Tutor v998 (29 Dec 2026)
+   Asal AI, bina Cloudflare account/deploy, bina paisa/card/API key:
+   Pollinations free anonymous AI (model openai-fast / Nemotron).
+   Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
+   limit/fail par phone par solution-based tutor fallback, student
+   atka nahi. Naam/email AI ko kabhi nahi, sirf sawal+solution+doubt.
+   Phone-browser model (Qwen3-0.6B ~358MB download, ~1.3GB RAM,
+   Hindi kamzor) isliye nahi lagaya — phone bhari padega. */
 (function () {
   "use strict";
   if (window.__erTutor) return;
@@ -41,7 +45,8 @@
       var t = txt(o);
       if (t && opts.indexOf(t) < 0) opts.push(t);
     });
-    return { steps: steps.slice(0, 12), extra: extra.slice(0, 4),
+    return { question: txt(qa.querySelector(".q-text")).slice(0, 1200),
+             steps: steps.slice(0, 12), extra: extra.slice(0, 4),
              options: opts.slice(0, 6),
              correct: txt(qa.querySelector(".sol-correct-line, .sol-ans")) };
   }
@@ -105,6 +110,52 @@
       ? "This doubt is not covered in the solution. Use Hint for the steps, or see the full solution above."
       : "यह doubt solution में नहीं है। Hint से step देखो, या ऊपर पूरा solution पढ़ो।";
   }
+
+  var AI_URL = "https://text.pollinations.ai/openai";
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return "erAiTutor" + (h >>> 0).toString(36); }
+  function aiCacheGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function aiCacheSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function askAI(doubt, p, en) {
+    var key = hash(p.question + "|" + doubt + "|" + (en ? "en" : "hi"));
+    var hit = aiCacheGet(key);
+    if (hit) return Promise.resolve(hit);
+    var now = Date.now(), last = 0, day = null;
+    try { last = +localStorage.getItem("erAiTutorLast") || 0;
+      day = JSON.parse(localStorage.getItem("erAiTutorDay") || "{}"); } catch (e) {}
+    var today = new Date().toISOString().slice(0, 10);
+    var used = day && day.date === today ? (day.n || 0) : 0;
+    if (used >= 20 || now - last < 45000) return Promise.reject(new Error("limit"));
+    try { localStorage.setItem("erAiTutorLast", String(now));
+      localStorage.setItem("erAiTutorDay", JSON.stringify({ date: today, n: used + 1 })); } catch (e) {}
+    var system = en
+      ? "You are a tutor for Indian competitive exams. Use ONLY the given question, options, correct answer and solution. First a hint, then one small step explaining the student's doubt. Do not invent facts. If the solution does not cover the doubt, say: Not sure, see the solution. Short, simple English, under 110 words."
+      : "तुम Indian competitive exam के tutor हो। सिर्फ़ दिए गए सवाल, options, सही जवाब और solution से बोलो, बाहर से नया तथ्य मत बनाओ। पहले hint, फिर doubt समझाने का एक छोटा step। Solution में doubt का जवाब न हो या पक्का न हो तो साफ़ कहो: पक्का नहीं है, solution देखो। आसान Hindi (Devanagari) में, technical शब्द English में, 110 शब्द से कम।";
+    var user = "Question:\n" + p.question + "\n\nOptions:\n" + p.options.join("\n") +
+      "\n\nCorrect answer:\n" + p.correct + "\n\nSolution:\n" +
+      p.steps.concat(p.extra).join("\n").slice(0, 2200) +
+      "\n\nStudent doubt:\n" + doubt.slice(0, 500);
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 35000) : null;
+    return fetch(AI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai-fast", messages: [
+        { role: "system", content: system }, { role: "user", content: user }] }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (to) clearTimeout(to);
+      if (!r.ok) throw new Error("ai " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var a = j && j.choices && j.choices[0] && j.choices[0].message
+        ? String(j.choices[0].message.content || "") : "";
+      a = a.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+      if (!a || a.length < 10 || /payment required|api key|enter\.pollinations/i.test(a))
+        throw new Error("empty");
+      aiCacheSet(key, a);
+      return a;
+    });
+  }
   function attach(qa) {
     var sol = qa.querySelector(".sol-body");
     if (!sol || qa.querySelector(".er-tutor")) return;
@@ -128,8 +179,8 @@
       panel.className = "er-tutor-panel";
       var msg = document.createElement("p");
       msg.textContent = en
-        ? "First a hint, then one step at a time. Try yourself first."
-        : "पहले hint, फिर एक-एक step। पहले खुद सोचो।";
+        ? "AI Tutor (free): first a hint, then one step. Your doubt, question and solution go to the AI service — never your name or email."
+        : "AI Tutor (free): पहले hint, फिर एक-एक step। तुम्हारा doubt, सवाल और solution AI service को जाएगा — नाम/email कभी नहीं।";
       panel.appendChild(msg);
       var row = document.createElement("div");
       row.className = "er-tutor-row";
@@ -146,6 +197,19 @@
       var chips = document.createElement("div");
       chips.className = "er-tutor-row";
       function ask(doubt) {
+        var out = document.createElement("p");
+        out.textContent = en ? "AI Tutor is thinking…" : "AI Tutor सोच रहा है…";
+        panel.insertBefore(out, row);
+        askAI(doubt, p, en).then(function (a) {
+          out.textContent = a;
+        }).catch(function () {
+          out.textContent = (en
+            ? "AI is busy or today's free limit is over. From the solution:\n"
+            : "AI busy है या आज की free limit पूरी हो गई। Solution से:\n") +
+            answerDoubt(doubt, p, en);
+        });
+      }
+      function askLocal(doubt) {
         var out = document.createElement("p");
         out.textContent = answerDoubt(doubt, p, en);
         panel.insertBefore(out, row);
@@ -169,7 +233,7 @@
             a.textContent = en ? "Open Practice" : "Practice खोलो";
             linkRow.appendChild(a);
             panel.insertBefore(linkRow, chips);
-          } else ask(c[1]);
+          } else askLocal(c[1]);
         });
         chips.appendChild(b);
       });
