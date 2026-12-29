@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutor ko Sikhao — ExamRankers AI Tutor Open Source</title>
-<meta name="description" content="Koi bhi ExamRankers AI Tutor ko nayi jaankari sikha sakta hai. Jaanch ke baad hi live lagegi.">
+<title>Teach the Tutor — ExamRankers AI Tutor Open Source</title>
+<meta name="description" content="Anyone can teach the ExamRankers AI Tutor. New entries go live only after checking.">
 <style>
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0a1230;color:#fff}
 .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
@@ -20,45 +20,45 @@ pre{white-space:pre-wrap;word-break:break-word;background:#0d173d;border-radius:
 </head>
 <body>
 <div class="wrap">
-<h1>Tutor ko Sikhao</h1>
-<p class="sub">ExamRankers AI Tutor open source hai — <b>koi bhi jaankari jod sakta hai</b>, jab tak Amarjit chahe. Band karne ka control Amarjit ke paas hai. Jodi gayi jaankari <b>jaanch ke baad hi live</b> lagegi, galat jaankari seedha live nahi hogi.</p>
+<h1>Teach the Tutor</h1>
+<p class="sub">The ExamRankers AI Tutor is open source — <b>anyone can add knowledge</b>, for as long as Amarjit allows. Amarjit keeps the control to close this. Added knowledge goes <b>live only after checking</b>; wrong entries never go live directly. कोई भी जानकारी जोड़ सकता है, जब तक Amarjit चाहे। जाँच के बाद ही live होगी।</p>
 <div class="card" id="joinBox">
 <label for="topic">Topic / Chapter</label>
-<input id="topic" placeholder="jaise: Percentage, Harappa, Newton niyam">
-<label for="keys">Student kya likhega (keys, | se alag)</label>
+<input id="topic" placeholder="e.g. Percentage, Harappa, Newton laws">
+<label for="keys">What students will type (keys, separated by |)</label>
 <input id="keys" placeholder="percentage|pratishat|प्रतिशत">
-<label for="hi">Hindi jawab (seedha jawab pehle, formula/trick, aam galti)</label>
+<label for="hi">Hindi answer — सीधा जवाब पहले, formula/trick, आम गलती</label>
 <textarea id="hi" placeholder="सीधा जवाब: ..."></textarea>
 <label for="en">English answer</label>
 <textarea id="en" placeholder="Direct answer: ..."></textarea>
-<label for="src">Source (jaise NCERT, Wikipedia)</label>
-<input id="src" placeholder="Source ka naam">
-<button type="button" id="make">Jaankari bhejo (jaanch ke liye)</button>
-<p class="note">Button dabane se GitHub par ek issue khulega jisme tumhari entry bhari hogi. Wahan submit kar do. Jaanch PASS hone par entry tutor ke knowledge bank me live lagegi. Paid sawal copy nahi, date/vacancy/cutoff nahi, niji jaankari (naam/email/phone) nahi.</p>
+<label for="src">Source (e.g. NCERT, Wikipedia)</label>
+<input id="src" placeholder="Source name">
+<button type="button" id="make">Send for checking</button>
+<p class="note">This button opens a GitHub issue with your entry filled in. Submit it there. If checking passes, the entry goes live in the tutor knowledge bank. No copied paid questions, no dates/vacancies/cutoffs, no personal information (name/email/phone).</p>
 <pre id="out" hidden></pre>
 </div>
-<p class="note">Niyam aur license: <a href="docs/tutor/README.md">docs/tutor/README.md</a> · <a href="https://github.com/examrankers/examrankers.github.io">GitHub repo</a> · <a href="./">ExamRankers home</a></p>
+<p class="note">Rules and licence: <a href="docs/tutor/README.md">docs/tutor/README.md</a> · <a href="https://github.com/examrankers/examrankers.github.io">GitHub repo</a> · <a href="./">ExamRankers home</a></p>
 </div>
 <script>
-/* Amarjit ka control: band karna ho to sirf ye line false kar do. */
+/* Amarjit control: set this line to false to close joining. */
 var TUTOR_JOIN_OPEN = true;
 (function () {
   if (!TUTOR_JOIN_OPEN) {
     document.getElementById("joinBox").innerHTML =
-      "<p class='note'>Abhi jaankari jodna band hai. Amarjit jab chahega, phir khulega.</p>";
+      "<p class='note'>Adding knowledge is closed right now. It will open again when Amarjit allows.</p>";
     return;
   }
   document.getElementById("make").addEventListener("click", function () {
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var topic = v("topic"), keys = v("keys"), hi = v("hi"), en = v("en"), src = v("src");
-    if (!topic || !keys || !hi) { alert("Topic, keys aur Hindi jawab zaroor bharo."); return; }
+    if (!topic || !keys || !hi) { alert("Please fill Topic, keys and the Hindi answer."); return; }
     var entry = JSON.stringify([keys, hi, en || hi]) + ",";
-    var body = "Tutor ko nayi jaankari sikhaana hai.\n\nTopic: " + topic +
-      "\nSource: " + (src || "nahi diya") +
-      "\n\nEntry (jaanch ke baad live karein):\n```js\n" + entry + "\n```\n\n" +
-      "Niyam jaanch: apne shabd, pakka tathya, date/vacancy/cutoff nahi, niji jaankari nahi.";
+    var body = "New knowledge for the tutor.\n\nTopic: " + topic +
+      "\nSource: " + (src || "not given") +
+      "\n\nEntry (make live only after checking):\n```js\n" + entry + "\n```\n\n" +
+      "Rules check: own words, sure facts, no dates/vacancies/cutoffs, no personal information.";
     var url = "https://github.com/examrankers/examrankers.github.io/issues/new?title=" +
-      encodeURIComponent("Tutor jaankari: " + topic) + "&body=" + encodeURIComponent(body);
+      encodeURIComponent("Tutor knowledge: " + topic) + "&body=" + encodeURIComponent(body);
     var out = document.getElementById("out");
     out.hidden = false; out.textContent = entry;
     window.open(url, "_blank");
