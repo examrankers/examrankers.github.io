@@ -193,6 +193,7 @@ function drawHome(){T=null;submitted=false;clearInterval(timer);
  var list=CAT?CAT.filter(function(r){return matchChip(r)&&(!query||(r[1]+' '+(r[2]||'')+' '+r[0]).toLowerCase().indexOf(query)>=0)}):[];
  var cats=[['SSC','CGL · CHSL · GD · MTS','ssc',''],['Railway','NTPC · Group D · ALP','rail',''],['Banking','IBPS PO · Clerk','all','banking'],['Defence','NDA · CDS · AFCAT','all','defence'],['BPSC','State PCS','all','bpsc'],['UPSC','History · Polity · GS','all','upsc'],['UP Police','SI · GK · Maths','all','up police'],['All Tests','Every exam test','all','']];
  var h='<div class="hero"><span class="pill">SSC · Railway · Defence — '+(lang=='hi'?'अभी 100% फ्री':'100% Free Right Now')+'</span><h1>Exam Preparation,<br><b>Start with a Test.</b></h1><p><b>1,880 Tests</b> · <b>1,42,457 '+(lang=='hi'?'सवाल':'Questions')+'</b> · SSC · Railway · BPSC · UPSC</p><div class="ctas"><button class="cta1" onclick="goTests()">Start Free Test</button><button class="cta2" onclick="setCat(\'pyq\',\'\')">View PYQ Papers</button></div></div>';
+ h+='<section aria-label="AI Tutor" style="margin-top:14px;background:#141f4d;border:1px solid #26356e;border-radius:18px;padding:16px;box-shadow:0 6px 0 #060b24"><div style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#f6821f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px">T</div><div><h2 style="font-size:20px">AI Tutor</h2><p style="color:#cdd7ff;font-size:14px;line-height:1.45;margin-top:3px">'+(lang=='hi'?'बिना test दिए कुछ भी पूछो — Maths, Reasoning, GK, Science, खबर, मौसम। सीधा जवाब, free।':'Ask anything without giving a test — Maths, Reasoning, GK, Science, news, weather. Direct answer, free.')+'</p></div></div><div class="pop" style="margin-top:12px">'+['Maths','Reasoning','GK','Science',lang=='hi'?'आज की खबर':'Today news',lang=='hi'?'मौसम':'Weather'].map(function(c){return '<button onclick="tutorHomeChip(\''+c+'\')">'+c+'</button>'}).join('')+'</div><div class="tutor" style="margin-top:12px"><div class="thead"><div class="tava">T</div><div><b>AI Tutor</b><span>'+(lang=='hi'?'Free \u00b7 कुछ भी पूछो, सीधा जवाब':'Free \u00b7 Ask anything, direct answer')+'</span></div><div class="tdot"></div></div><div class="tmsgs" id="thHome"><div class="tmsg ai">'+(lang=='hi'?'मुझसे कुछ भी पूछो — पढ़ाई, आम जानकारी, खबर, मौसम या समय।':'Ask me anything — study, general knowledge, news, weather or time.')+'</div></div><div class="row"><input id="dbHome" placeholder="'+(lang=='hi'?'अपना सवाल लिखो\u2026':'Write your question\u2026')+'"><button class="tsend" aria-label="Ask" onclick="tutorHomeAsk()">\u2191</button></div></div></section>';
  h+='<input class="search" placeholder="'+(lang=='hi'?'Test खोजो…':'Search test…')+'" value="'+esc(query)+'" oninput="query=this.value.toLowerCase();shown=40;drawList()">';
  h+='<div class="pop"><span>'+(lang=='hi'?'लोकप्रिय:':'Popular:')+'</span>'+['SSC CGL','RRB NTPC','AFCAT','General Science'].map(function(x){return '<button onclick="setCat(\'all\',\''+x.toLowerCase()+'\')">'+x+'</button>'}).join('')+'</div>';
  h+='<h2 class="sechead">Choose Your Exam</h2><div class="catgrid">'+cats.map(function(c){return '<button class="catcard" onclick="setCat(\''+c[2]+'\',\''+c[3]+'\')"><span class="free">FREE</span><h3>'+c[0]+'</h3><p>'+c[1]+'</p></button>'}).join('')+'</div>';
@@ -321,6 +322,34 @@ function weatherAnswer(doubt) {
     }, { timeout: 8000 });
   });
 }
+
+function newsAnswer(doubt) {
+  var d = String(doubt || "");
+  if (!/(news|khabar|खबर|ख़बर|समाचार|current affairs|aaj ki|आज की)/i.test(d)) return null;
+  var topic = d.replace(/(news|khabar|खबर|ख़बर|समाचार|current affairs|aaj|आज|ki|की|ka|का|batao|बताओ|kya|क्या|hai|है|\?)/gi, " ")
+    .replace(/\s+/g, " ").trim();
+  if (!topic || /[^\x00-\x7F]/.test(topic)) topic = "India";
+  var url = "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&maxrecords=5&format=json&sort=datedesc&timespan=1d&query=" +
+    encodeURIComponent(topic.slice(0, 80));
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+  return fetch(url, { signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) { if (to) clearTimeout(to); if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      var arts = (j && j.articles) || [];
+      if (!arts.length) throw new Error("empty");
+      var lines = arts.slice(0, 5).map(function (a, i) {
+        var dt = String(a.seendate || "");
+        var when = dt.length >= 8 ? dt.slice(6, 8) + "/" + dt.slice(4, 6) + "/" + dt.slice(0, 4) : dt;
+        return (i + 1) + ". " + a.title + "\n   " + when + " · " + (a.domain || "") + "\n   " + a.url;
+      });
+      return (lang=='en' ? "Latest news (last 24 hours, Source: GDELT):\n" : "ताज़ा खबर (पिछले 24 घंटे, Source: GDELT):\n") + lines.join("\n");
+    }).catch(function () {
+      if (to) clearTimeout(to);
+      return lang=='en' ? "News could not be loaded right now. I will not call old news today's news. Ask again in a little while."
+                : "अभी खबर नहीं आ पाई। पुरानी खबर को आज की नहीं कहूँगा। थोड़ी देर में फिर पूछो।";
+    });
+}
 function wikiSearch(doubt){var host=lang=='en'?'en.wikipedia.org':'hi.wikipedia.org';
  var url='https://'+host+'/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch='+encodeURIComponent(String(doubt||'').slice(0,200));
  var ctrl=('AbortController' in window)?new AbortController():null;
@@ -334,6 +363,7 @@ function tutorSend(i,doubt){var el=document.getElementById('th'+i);if(!el||!doub
  var out=document.createElement('div');out.className='tmsg ai';out.textContent='…';el.appendChild(out);
  var lt=localTimeAnswer(doubt);if(lt){out.textContent=lt;return}
  var wa=weatherAnswer(doubt);if(wa){wa.then(function(a){out.textContent=a});return}
+ var na=newsAnswer(doubt);if(na){na.then(function(a){out.textContent=a});return}
  var q=T.questions[i],opts=qOpts(q)||[],sol=(lang=='en'&&q.ee?q.ee:q.e)||'';
  var hist=(tutorHist[i]||[]).slice(-6);
  var system=lang=='en'
@@ -359,6 +389,35 @@ function tutorChip(i,kind){if(kind=='practice'){var el=document.getElementById('
   el.innerHTML+='<div class="tmsg me">'+esc(lang=='hi'?'और practice करो':'Practice more')+'</div><div class="tmsg ai">'+esc(lang=='hi'?'यही topic Practice में फिर करो, फिर यह test दोबारा दो। कमज़ोर सवाल पहले आएँगे।':'Do this topic again in Practice, then reattempt this test.')+'</div>';return}
  tutorSend(i,kind=='formula'?(lang=='hi'?'Formula क्या है?':'What is the formula?'):(lang=='hi'?'मेरा option गलत क्यों है?':'Why is my option wrong?'))}
 function tutorAsk(i){var db=document.getElementById('db'+i),d=(db.value||'').trim();if(!d){db.focus();return}db.value='';tutorSend(i,d)}
+
+var tutorHomeHist=[];
+function tutorHomeChip(c){var db=document.getElementById('dbHome');if(!db)return;
+ db.value=(c=='Maths'||c=='Reasoning'||c=='GK'||c=='Science')?(lang=='hi'?c+' का एक आसान सवाल समझाओ':('Explain one easy '+c+' question')):c;
+ tutorHomeAsk()}
+function tutorHomeAsk(){var db=document.getElementById('dbHome'),el=document.getElementById('thHome');
+ if(!db||!el)return;var doubt=(db.value||'').trim();if(!doubt){db.focus();return}db.value='';
+ el.innerHTML+='<div class="tmsg me">'+esc(doubt)+'</div>';
+ var out=document.createElement('div');out.className='tmsg ai';out.textContent='…';el.appendChild(out);
+ var lt=localTimeAnswer(doubt);if(lt){out.textContent=lt;return}
+ var wa=weatherAnswer(doubt);if(wa){wa.then(function(a){out.textContent=a});return}
+ var na=newsAnswer(doubt);if(na){na.then(function(a){out.textContent=a});return}
+ wikiSearch(doubt).then(function(wiki){
+  var system=lang=='en'
+   ?"You are ExamRankers AI Tutor, an expert teacher for SSC, Railway, Banking, Defence, BPSC, UPSC and UP Police exams. You know Maths, Reasoning, GK, GS, Science, English, Hindi and general world knowledge. Answer DIRECTLY first in simple easy English, then explain in 2-4 short lines. Never invent facts. For latest news you are not sure about, say it may have changed. If web search results are given, use them and name the source (Wikipedia). Under 150 words."
+   :"तुम ExamRankers AI Tutor हो, SSC, Railway, Banking, Defence, BPSC, UPSC और UP Police exam के expert teacher। तुम्हें Maths, Reasoning, GK, GS, Science, English, Hindi और पूरी दुनिया की आम जानकारी आती है। पहले सीधा जवाब दो आसान Hindi में, फिर 2-4 छोटी line में समझाओ। तथ्य invent मत करो। ताज़ा ख़बर पक्की न हो तो कहो बदल सकती है। Web search का नतीजा दिया हो तो source का नाम (Wikipedia) बताओ। 150 शब्द से कम।";
+  var user="Student question:\n"+doubt.slice(0,500)+(wiki?"\n\nWeb search results (Wikipedia):\n"+wiki:"");
+  var now=Date.now(),last=0,day={};try{last=+localStorage.getItem('ermAiLast')||0;day=JSON.parse(localStorage.getItem('ermAiDay')||'{}')}catch(e){}
+  var today=new Date().toISOString().slice(0,10),used=day.date==today?(day.n||0):0;
+  function fallback(){out.textContent=wiki?(lang=='hi'?'Wikipedia search से:\n':'From Wikipedia search:\n')+wiki:(lang=='hi'?'अभी free AI की limit पूरी है। थोड़ी देर में फिर पूछो।':'Free AI limit is over right now. Ask again in a little while.')}
+  if(used>=20||now-last<45000){fallback();return}
+  try{localStorage.setItem('ermAiLast',String(now));localStorage.setItem('ermAiDay',JSON.stringify({date:today,n:used+1}))}catch(e){}
+  fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({model:'openai-fast',messages:[{role:'system',content:system}].concat(tutorHomeHist.slice(-6)).concat([{role:'user',content:user}])})})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(j){var a=j&&j.choices&&j.choices[0]&&j.choices[0].message?String(j.choices[0].message.content||''):'';a=a.replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
+   if(!a||a.length<10)throw new Error('empty');out.textContent=a;
+   tutorHomeHist.push({role:'user',content:doubt.slice(0,300)});tutorHomeHist.push({role:'assistant',content:a.slice(0,600)})})
+  .catch(fallback)})}
 paintLang();paintLogin();drawHome();
 loadScript('../assets/catalog-index.js',function(){CAT=window.__ER_CATALOG||[];drawHome()});
 </script></body></html>
