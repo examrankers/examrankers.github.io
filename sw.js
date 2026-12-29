@@ -11,8 +11,8 @@ var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 var SHELL = ["index.html", "manifest.webmanifest",
 "assets/logo-mark.webp",
-"assets/app.css?v=990", "assets/home.css?v=990",
-"assets/app.js?v=993",
+"assets/app.css?v=1007", "assets/home.css?v=990",
+"assets/app.js?v=1007",
 "assets/streak-weak.js?v=990",
 "assets/page-data/index.js"];
 var SHELL_PATHS = {};
