@@ -1,4 +1,4 @@
-/* ExamRankers AI Tutor v1003 (29 Dec 2026) — Amarjit ka banaya apna tutor system: site ke sawal+solution, apne niyam aur apna gyaan, search/time/weather/news source ke saath. Koi dusra AI model nahi.
+/* ExamRankers AI Tutor v1004 (29 Dec 2026) — Amarjit ka banaya apna tutor system: site ke sawal+solution, apne niyam aur apna gyaan, search/time/weather/news source ke saath. Koi dusra AI model nahi.
    Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
    limit/fail par phone par solution-based tutor fallback, student
    atka nahi. Naam/email AI ko kabhi nahi, sirf sawal+solution+doubt.
@@ -153,6 +153,82 @@
      Search (Wikipedia), time (phone), weather (Open-Meteo), news (GDELT)
      live data ke liye hain, source ke saath. Pakka na ho to invent nahi. */
   function ownNum(x) { return Math.round(x * 100) / 100; }
+  /* Apne aap seekhna: search/solution se mila sahi jawab source+date ke
+     saath isi phone par yaad rakhta hai, agli baar wahi deta hai.
+     Student "galat hai" bole to seekha jawab hata kar sudhaarta hai.
+     Niji jaankari (naam/email/phone) seekhne me kabhi nahi rakhta. */
+  var kbPromise = null;
+  function kbLoad() {
+    if (window.ER_KB && window.ER_KB.length) return Promise.resolve(true);
+    if (kbPromise) return kbPromise;
+    kbPromise = new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1004" : "assets/tutor-kb.js?v=1004");
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+      setTimeout(function () { resolve(!!(window.ER_KB && window.ER_KB.length)); }, 4000);
+    });
+    return kbPromise;
+  }
+  function kbLookup(doubt, en) {
+    var KB = window.ER_KB || [];
+    if (!KB.length) return null;
+    var d = " " + String(doubt || "").toLowerCase().replace(/[?।,.!]/g, " ") + " ";
+    var best = null, bestScore = 0;
+    for (var i = 0; i < KB.length; i++) {
+      var keys = String(KB[i][0] || "").split("|"), score = 0;
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j].trim().toLowerCase();
+        if (k.length >= 3 && d.indexOf(k) >= 0) score += k.length;
+      }
+      if (score > bestScore) { bestScore = score; best = KB[i]; }
+    }
+    if (!best || bestScore < 4) return null;
+    return en ? (best[2] || best[1]) : best[1];
+  }
+  function learnKey(q) {
+    return String(q || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097F ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+  }
+  function learnPersonal(q) {
+    var d = String(q || "");
+    return /@|mera naam|मेरा नाम|my name|phone|mobile number|मोबाइल नंबर|email|ईमेल|pata|पता|address/i.test(d) || /\d{7,}/.test(d);
+  }
+  function learnStore() {
+    try { return JSON.parse(localStorage.getItem("erTutorLearned1") || "{}"); } catch (e) { return {}; }
+  }
+  function learnWrite(st) {
+    try { localStorage.setItem("erTutorLearned1", JSON.stringify(st)); } catch (e) {}
+  }
+  function learnGet(doubt, en) {
+    if (learnPersonal(doubt)) return null;
+    var st = learnStore(), key = learnKey(doubt), hit = st[key];
+    if (!hit || hit.bad) return null;
+    if (Date.now() - (hit.t || 0) > 180 * 24 * 3600 * 1000) { delete st[key]; learnWrite(st); return null; }
+    hit.hits = (hit.hits || 0) + 1; st[key] = hit; learnWrite(st);
+    var dt = new Date(hit.t).toLocaleDateString(en ? "en-IN" : "hi-IN");
+    return hit.a + (en ? "\n(learned earlier · Source: " + hit.src + ", " + dt + ")"
+                       : "\n(पहले सीखा हुआ · Source: " + hit.src + ", " + dt + ")");
+  }
+  function learnSave(doubt, answer, src) {
+    if (!doubt || !answer || learnPersonal(doubt) || learnPersonal(answer)) return;
+    if (/pakka nahi|पक्का नहीं|not sure|invent/i.test(answer)) return;
+    var st = learnStore(), key = learnKey(doubt);
+    if (!key || key.length < 4) return;
+    st[key] = { a: String(answer).slice(0, 900), src: src, t: Date.now(), hits: 0 };
+    var keys = Object.keys(st);
+    if (keys.length > 200) {
+      keys.sort(function (x, y) { return (st[x].t || 0) - (st[y].t || 0); });
+      for (var i = 0; i < keys.length - 200; i++) delete st[keys[i]];
+    }
+    learnWrite(st);
+  }
+  function learnForget(doubt) {
+    var st = learnStore(), key = learnKey(doubt);
+    if (st[key]) { delete st[key]; learnWrite(st); return true; }
+    return false;
+  }
+  try { ["erAiTutor","erAiTutor2","erAiTutor3"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
   function ownKB(doubt, en) {
     var d = String(doubt || "").toLowerCase(), m;
     function A(hi, eng) { return en ? eng : hi; }
@@ -269,6 +345,8 @@
     }
     if (/मैं स्कूल जाता हूँ|main school jata/.test(d))
       return A("सीधा जवाब: I go to school।\n'मैं' = I, 'जाता हूँ' = go, 'स्कूल' = school।", "Direct answer: I go to school.");
+    var big = kbLookup(doubt, en);
+    if (big) return big;
     return null;
   }
   function cleanTutorAnswer(a, en) {
@@ -307,6 +385,19 @@
         if (right) return en ? "Correct! Your answer " + claim[1] + " is right." : "सही है! तुम्हारा जवाब " + claim[1] + " बिल्कुल ठीक है।";
       }
     }
+    if (hist && hist.length && /(galat hai|galat jawab|wrong answer|ye galat|यह गलत|गलत है|गलत जवाब)/.test(dd)) {
+      var prevQ = "";
+      for (var fi = hist.length - 1; fi >= 0; fi--) if (hist[fi].role === "user") { prevQ = hist[fi].content; break; }
+      if (prevQ) learnForget(prevQ);
+      var fresh = prevQ ? ownKB(prevQ, en) : null;
+      return (en ? "Sorry, that was wrong. I removed what I had learned for that question so I do not repeat it.\n"
+                 : "माफ़ करो, वह जवाब गलत था। उस सवाल पर सीखा हुआ हटा दिया है ताकि वही गलती फिर न हो।\n")
+        + (fresh || (en ? "Ask the question once more, I will search and give the correct answer with source."
+                        : "सवाल एक बार फिर पूछो, मैं search करके source के साथ सही जवाब दूँगा।"));
+    }
+    if (hist && hist.length && /^(sahi hai|सही है|correct|bilkul sahi|बिल्कुल सही)/.test(dd.trim()))
+      return en ? "Great! I have remembered this correct answer for next time."
+                : "बहुत बढ़िया! यह सही जवाब मैंने अगली बार के लिए याद रख लिया है।";
     var kb = ownKB(doubt, en);
     if (kb) return cleanTutorAnswer(kb, en);
     if (p && p.question && (p.steps || []).length) {
@@ -317,7 +408,13 @@
             : "\n\nइस site के सवाल का सही जवाब ऊपर वाला ही सच है। Hint से solution के step देखो।"), en);
       return cleanTutorAnswer(sol, en);
     }
-    if (wiki) return cleanTutorAnswer((en ? "From Wikipedia search:\n" : "Wikipedia search से:\n") + wiki, en);
+    var learned = learnGet(doubt, en);
+    if (learned) return cleanTutorAnswer(learned, en);
+    if (wiki) {
+      var wikiAns = (en ? "From Wikipedia search:\n" : "Wikipedia search से:\n") + wiki;
+      learnSave(doubt, wikiAns, "Wikipedia");
+      return cleanTutorAnswer(wikiAns + (en ? "\nI have learned this for next time." : "\nयह मैंने अगली बार के लिए सीख लिया है।"), en);
+    }
     return en
       ? "I am not sure about this, so I will not invent an answer. Ask with the topic name, for example: Maths percentage, SSC GK, or Hindi grammar. I teach all exam subjects and general knowledge."
       : "इसका पक्का जवाब मेरे पास नहीं है, इसलिए invent नहीं करूँगा। Topic के नाम के साथ पूछो, जैसे: Maths प्रतिशत, SSC GK, या Hindi व्याकरण। मैं सब exam subject और आम जानकारी सिखाता हूँ।";
@@ -515,7 +612,7 @@
         if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
         var na = newsAnswer(doubt, en);
         if (na) { na.then(function (a) { out.textContent = a; }); return; }
-        wikiSearch(doubt, en).then(function (wiki) {
+        kbLoad().then(function () { return wikiSearch(doubt, en); }).then(function (wiki) {
           var a = ownTutorAnswer(doubt, p, en, wiki, hist);
           out.textContent = a;
           hist.push({ role: "user", content: doubt.slice(0, 300) });
@@ -639,7 +736,7 @@
         if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
         var na = newsAnswer(doubt, en);
         if (na) { na.then(function (a) { out.textContent = a; }); return; }
-        wikiSearch(doubt, en).then(function (wiki) {
+        kbLoad().then(function () { return wikiSearch(doubt, en); }).then(function (wiki) {
           var p = { question: "", options: [], correct: "", steps: [], extra: [] };
           var a = ownTutorAnswer(doubt, p, en, wiki, hist);
           out.textContent = a;
