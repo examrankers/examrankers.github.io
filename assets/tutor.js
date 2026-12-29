@@ -163,7 +163,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1005" : "assets/tutor-kb.js?v=1005");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1006" : "assets/tutor-kb.js?v=1006");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -171,9 +171,13 @@
     });
     return kbPromise;
   }
+  var ER_TYPO = {pratishat:"percentage",pratisat:"percentage",percentge:"percentage",byaj:"interest",biyaaj:"interest",sudh:"interest",ganit:"maths",mathmatics:"maths",mathematics:"maths",reasonig:"reasoning",resoning:"reasoning",itihas:"history",bhugol:"geography",rajvyavastha:"polity",arthvyavastha:"economy",vigyan:"science",vyakaran:"grammar",muhavra:"muhavare",paryayvachi:"synonym",vilom:"antonym",samvidhan:"constitution",sansad:"parliament",rashtrapati:"president",nadiyaan:"rivers",nadi:"river",parvat:"mountain",jalvayu:"climate",shareer:"body",sharir:"body",bijli:"electricity",prakash:"light",tattva:"element",tattv:"element",samanya:"general",gyaan:"knowledge",gyan:"knowledge",khel:"sports",puraskar:"awards",computer:"computer",internet:"internet",angrezi:"english",hindi:"hindi"};
+  function erNormTypo(q){return String(q||"").toLowerCase().split(/\s+/).map(function(w){var c=w.replace(/[^a-z\u0900-\u097F]/g,"");return ER_TYPO[c]||w;}).join(" ");}
+  function erFuzzy(a,b){if(Math.abs(a.length-b.length)>1||a.length<5)return false;var i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{d++;if(d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}}return d+Math.abs(a.length-b.length)<=1;}
   function kbLookup(doubt, en) {
     var KB = window.ER_KB || [];
     if (!KB.length) return null;
+    doubt = erNormTypo(doubt);
     var d = " " + String(doubt || "").toLowerCase().replace(/[?।,.!]/g, " ") + " ";
     var best = null, bestScore = 0, bestKey = "";
     for (var i = 0; i < KB.length; i++) {
@@ -181,6 +185,7 @@
       for (var j = 0; j < keys.length; j++) {
         var k = keys[j].trim().toLowerCase();
         if (k.length >= 3 && d.indexOf(k) >= 0) { score += k.length; if (k.length > bestKey.length) bestKey = k; }
+        else if (k.length >= 5 && k.indexOf(" ") < 0) { var dw2=d.trim().split(/\s+/); for(var fi=0;fi<dw2.length;fi++) if(erFuzzy(dw2[fi],k)){score+=k.length-1;if(k.length>bestKey.length)bestKey=dw2[fi];break;} }
       }
       if (score > bestScore) { bestScore = score; best = KB[i]; }
     }
@@ -329,6 +334,7 @@
   }
   learnPurgeGarbage();
   function ownKB(doubt, en) {
+    doubt = erNormTypo(doubt);
     var d = String(doubt || "").toLowerCase(), m;
     function A(hi, eng) { return en ? eng : hi; }
     // percent: "15 ka 20%" / "20% of 15"
@@ -444,6 +450,10 @@
     }
     if (/मैं स्कूल जाता हूँ|main school jata/.test(d))
       return A("सीधा जवाब: I go to school।\n'मैं' = I, 'जाता हूँ' = go, 'स्कूल' = school।", "Direct answer: I go to school.");
+    if (/(bihar|बिहार).*(rajdhani|राजधानी|capital)|(rajdhani|राजधानी|capital).*(bihar|बिहार)/.test(d))
+      return A("सीधा जवाब: बिहार की राजधानी पटना है।", "Direct answer: The capital of Bihar is Patna.");
+    if (/(rajdhani|राजधानी|capital)/.test(d) && !/(bharat|india|भारत|desh|देश)/.test(d) && d.split(/\s+/).length>3 && !/^(rajdhani|राजधानी|capital)/.test(d.trim()))
+      return null;
     var big = kbLookup(doubt, en);
     if (big) return big;
     return null;
@@ -469,9 +479,9 @@
     if (strict) return strict;
     if (wiki && !wikiRelevant(doubt, wiki)) wiki = "";
     // pehle ki baat yaad: follow-up sawal
-    if (hist && hist.length && /^(aur|और|ek aur|एक और|practice|example|उदाहरण|samjhao|समझाओ|phir se|फिर से|kyun|क्यों)/.test(dd.trim())) {
+    if (hist && hist.length && /(aur batao|और बताओ|ek aur|एक और|practice|example|उदाहरण|udaharan|samjhao|समझाओ|samajh nahi aaya|समझ नहीं आया|phir se|फिर से|phir samjhao|kyun|क्यों|detail me|विस्तार)/.test(dd.trim()) && dd.trim().split(/\s+/).length<=6) {
       var lastQ = "";
-      for (var hi2 = hist.length - 1; hi2 >= 0; hi2--) if (hist[hi2].role === "user") { lastQ = hist[hi2].content; break; }
+      for (var hi2 = hist.length - 1; hi2 >= 0; hi2--) if (hist[hi2].role === "user" && !/(example|उदाहरण|practice|aur batao|और बताओ|samjhao|समझाओ|mera jawab|मेरा जवाब)/i.test(hist[hi2].content)) { lastQ = hist[hi2].content; break; }
       if (lastQ) {
         if (/practice/.test(dd)) {
           var pm = lastQ.toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:ka|का)\s*(\d+(?:\.\d+)?)\s*%/);
@@ -480,6 +490,13 @@
           return en ? "Practice: redo the last question once without seeing the answer, then tell me your answer."
                     : "Practice: पिछला सवाल बिना जवाब देखे एक बार फिर करो, फिर अपना जवाब बताओ, मैं जाँच दूँगा।";
         }
+        if (/example|उदाहरण|udaharan/.test(dd)) {
+          var exm = lastQ.toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:ka|का)\s*(\d+(?:\.\d+)?)\s*%/);
+          if (exm) return en ? "Example: " + exm[2] + "% of 200 = 200×" + exm[2] + "/100 = " + ownNum(200*parseFloat(exm[2])/100) + ". Same method as before — base × percent/100."
+                             : "उदाहरण: 200 का " + exm[2] + "% = 200×" + exm[2] + "/100 = " + ownNum(200*parseFloat(exm[2])/100) + "। तरीका वही है — संख्या × प्रतिशत/100।";
+          var exkb = ownKB(lastQ, en);
+          if (exkb) return (en ? "Example with the same topic:\n" : "उसी topic का उदाहरण:\n") + exkb + (en ? "\nNow try one yourself and tell me your answer." : "\nअब एक खुद करके अपना जवाब बताओ, मैं जाँच दूँगा।");
+        }
         var again = ownKB(lastQ, en);
         if (again) return (en ? "Let me explain again, slowly:\n" : "फिर से आसान शब्दों में समझाता हूँ:\n") + again;
       }
@@ -487,7 +504,8 @@
     // galti sudhaarna: student apna jawab bataye to jaancho
     var claim = dd.match(/(?:mera jawab|मेरा जवाब|my answer)\s*(?:hai|है|is)?\s*(-?\d+(?:\.\d+)?)/);
     if (claim) {
-      var kbCheck = ownKB(doubt.replace(claim[0], ""), en) || (hist && hist.length ? ownKB(hist[hist.length-1].content || "", en) : null);
+      var lastUserQ = ""; if (hist) for (var ci = hist.length - 1; ci >= 0; ci--) if (hist[ci].role === "user" && !/(example|उदाहरण|practice|aur batao|और बताओ|samjhao|समझाओ)/i.test(hist[ci].content)) { lastUserQ = hist[ci].content; break; }
+      var kbCheck = ownKB(doubt.replace(claim[0], ""), en) || (lastUserQ ? ownKB(lastUserQ, en) : null);
       if (kbCheck) {
         var right = kbCheck.match(/-?\d+(?:\.\d+)?/);
         if (right && Math.abs(parseFloat(right[0]) - parseFloat(claim[1])) > 0.001)
@@ -532,7 +550,7 @@
 
   function localTimeAnswer(doubt, en) {
     var d = String(doubt || "").toLowerCase();
-    var isTime = /(time|samay|समय|टाइम|बजे|बजा|घड़ी)/.test(d) && /(kya|क्या|abhi|अभी|now|current|kitna|कितना|batao|बताओ)/.test(d);
+    var isTime = /(time|samay|समय|टाइम|बजे|बजा|घड़ी)/.test(d) && /(kya|क्या|abhi|अभी|now|current|kitna|kitne|कितना|कितने|batao|बताओ)/.test(d);
     var isDate = /(date|tarikh|तारीख|दिनांक|aaj ka din|आज का दिन|day|वार)/.test(d) && /(kya|क्या|aaj|आज|today|kaun|कौन)/.test(d);
     if (!isTime && !isDate) return null;
     var now = new Date();
@@ -571,7 +589,7 @@
   function weatherAnswer(doubt, en) {
     var d = String(doubt || "");
     if (!/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature)/i.test(d)) return null;
-    var city = d.replace(/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature|kaisa|कैसा|hai|है|aaj|आज|abhi|अभी|batao|बताओ|ka|का|ki|की|mein|में|par|पर|\?)/gi, " ")
+    var city = d.replace(/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature|kaisa|कैसा|hai|है|aaj|आज|abhi|अभी|batao|बताओ|ka|का|ki|की|mein|में|me|par|पर|kya|क्या|hogi|होगी|kal|कल|\?)/gi, " ")
       .replace(/\s+/g, " ").trim();
     if (city && city.length >= 3) {
       var g = "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=" + (en ? "en" : "hi") +
@@ -608,7 +626,8 @@
 
   function newsAnswer(doubt, en) {
     var d = String(doubt || "");
-    if (!/(news|khabar|खबर|ख़बर|समाचार|current affairs|aaj ki|आज की)/i.test(d)) return null;
+    if (/padhai|पढ़ाई|kaise padhe|कैसे पढ़े/.test(d)) return null;
+    if (!/(news|khabar|खबर|ख़बर|समाचार|current affairs)/i.test(d)) return null;
     var topic = d.replace(/(news|khabar|खबर|ख़बर|समाचार|current affairs|aaj|आज|ki|की|ka|का|batao|बताओ|kya|क्या|hai|है|\?)/gi, " ")
       .replace(/\s+/g, " ").trim();
     if (!topic || /[^\x00-\x7F]/.test(topic)) topic = "India";
@@ -715,18 +734,23 @@
         var out = addMsg("", "ai");
         out.innerHTML = '<span class="er-tutor-typing"><i></i><i></i><i></i></span>';
         var idn = identityAnswer(doubt, en);
-        if (idn) { out.textContent = idn; return; }
+        function done(a){ out.textContent=a; hist.push({role:"user",content:doubt.slice(0,300)}); hist.push({role:"assistant",content:String(a).slice(0,600)}); if(hist.length>20)hist.splice(0,hist.length-20); }
+        if (idn) { done(idn); return; }
         var lt = localTimeAnswer(doubt, en);
-        if (lt) { out.textContent = lt; return; }
+        if (lt) { done(lt); return; }
         var wa = weatherAnswer(doubt, en);
-        if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
+        if (wa) { wa.then(done); return; }
         var na = newsAnswer(doubt, en);
-        if (na) { na.then(function (a) { out.textContent = a; }); return; }
-        kbLoad().then(function () { return wikiSearch(doubt, en); }).then(function (wiki) {
-          var a = ownTutorAnswer(doubt, p, en, wiki, hist);
+        if (na) { na.then(done); return; }
+        kbLoad().then(function () {
+          var quick = ownTutorAnswer(doubt, p, en, "", hist);
+          if (quick && !/पक्का जवाब मेरे पास नहीं है|I am not sure about this/.test(quick)) return { wiki: "", quick: quick };
+          return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; });
+        }).then(function (res) { var wiki = res.wiki;
+          var a = res.quick || ownTutorAnswer(doubt, p, en, wiki, hist);
           out.textContent = a;
           hist.push({ role: "user", content: doubt.slice(0, 300) });
-          hist.push({ role: "assistant", content: a.slice(0, 600) });
+          hist.push({ role: "assistant", content: a.slice(0, 600) }); if (hist.length > 20) hist.splice(0, hist.length - 20);
         });
       }
       function askLocal(label, doubt) {
@@ -841,19 +865,25 @@
         var out = addMsg("", "ai");
         out.innerHTML = '<span class="er-tutor-typing"><i></i><i></i><i></i></span>';
         var idn = identityAnswer(doubt, en);
-        if (idn) { out.textContent = idn; return; }
+        function done(a){ out.textContent=a; hist.push({role:"user",content:doubt.slice(0,300)}); hist.push({role:"assistant",content:String(a).slice(0,600)}); if(hist.length>20)hist.splice(0,hist.length-20); }
+        if (idn) { done(idn); return; }
         var lt = localTimeAnswer(doubt, en);
-        if (lt) { out.textContent = lt; return; }
+        if (lt) { done(lt); return; }
         var wa = weatherAnswer(doubt, en);
-        if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
+        if (wa) { wa.then(done); return; }
         var na = newsAnswer(doubt, en);
-        if (na) { na.then(function (a) { out.textContent = a; }); return; }
-        kbLoad().then(function () { return wikiSearch(doubt, en); }).then(function (wiki) {
+        if (na) { na.then(done); return; }
+        kbLoad().then(function () {
+          var p0 = { question: "", options: [], correct: "", steps: [], extra: [] };
+          var quick = ownTutorAnswer(doubt, p0, en, "", hist);
+          if (quick && !/पक्का जवाब मेरे पास नहीं है|I am not sure about this/.test(quick)) return { wiki: "", quick: quick };
+          return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; });
+        }).then(function (res) { var wiki = res.wiki;
           var p = { question: "", options: [], correct: "", steps: [], extra: [] };
-          var a = ownTutorAnswer(doubt, p, en, wiki, hist);
+          var a = res.quick || ownTutorAnswer(doubt, p, en, wiki, hist);
           out.textContent = a;
           hist.push({ role: "user", content: doubt.slice(0, 300) });
-          hist.push({ role: "assistant", content: a.slice(0, 600) });
+          hist.push({ role: "assistant", content: a.slice(0, 600) }); if (hist.length > 20) hist.splice(0, hist.length - 20);
         });
       }
       panel.querySelector(".er-tutor-send").addEventListener("click", ask);
