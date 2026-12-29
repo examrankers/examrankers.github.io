@@ -1,4 +1,4 @@
-/* ExamRankers AI Tutor v1004 (29 Dec 2026) — Amarjit ka banaya apna tutor system: site ke sawal+solution, apne niyam aur apna gyaan, search/time/weather/news source ke saath. Koi dusra AI model nahi.
+/* ExamRankers AI Tutor v1005 (29 Dec 2026) — Amarjit ka banaya apna tutor system: site ke sawal+solution, apne niyam aur apna gyaan, search/time/weather/news source ke saath. Koi dusra AI model nahi.
    Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
    limit/fail par phone par solution-based tutor fallback, student
    atka nahi. Naam/email AI ko kabhi nahi, sirf sawal+solution+doubt.
@@ -163,7 +163,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1004" : "assets/tutor-kb.js?v=1004");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1005" : "assets/tutor-kb.js?v=1005");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -175,16 +175,18 @@
     var KB = window.ER_KB || [];
     if (!KB.length) return null;
     var d = " " + String(doubt || "").toLowerCase().replace(/[?।,.!]/g, " ") + " ";
-    var best = null, bestScore = 0;
+    var best = null, bestScore = 0, bestKey = "";
     for (var i = 0; i < KB.length; i++) {
       var keys = String(KB[i][0] || "").split("|"), score = 0;
       for (var j = 0; j < keys.length; j++) {
         var k = keys[j].trim().toLowerCase();
-        if (k.length >= 3 && d.indexOf(k) >= 0) score += k.length;
+        if (k.length >= 3 && d.indexOf(k) >= 0) { score += k.length; if (k.length > bestKey.length) bestKey = k; }
       }
       if (score > bestScore) { bestScore = score; best = KB[i]; }
     }
     if (!best || bestScore < 4) return null;
+    var dw = d.trim().split(/\s+/);
+    if (dw.length === 1 && bestKey !== dw[0]) return null;
     return en ? (best[2] || best[1]) : best[1];
   }
   function learnKey(q) {
@@ -213,6 +215,8 @@
   function learnSave(doubt, answer, src) {
     if (!doubt || !answer || learnPersonal(doubt) || learnPersonal(answer)) return;
     if (/pakka nahi|पक्का नहीं|not sure|invent/i.test(answer)) return;
+    if (strictNorm(doubt).split(" ").length < 3 || subjectOnly(doubt)) return;
+    if (!wikiRelevant(doubt, answer)) return;
     var st = learnStore(), key = learnKey(doubt);
     if (!key || key.length < 4) return;
     st[key] = { a: String(answer).slice(0, 900), src: src, t: Date.now(), hits: 0 };
@@ -229,6 +233,101 @@
     return false;
   }
   try { ["erAiTutor","erAiTutor2","erAiTutor3"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+  /* Sakht samajh (v1005): sawal ka matlab pehle, jawab sawal se juda ho.
+     Ek shabd subject par search kachra nahi — chapter poochho. Pakka na ho
+     to kuch bhi mat bolo. Galat seekha hua saaf karo. */
+  var ER_SUBJECTS = {
+    "maths": ["Maths", "प्रतिशत, लाभ-हानि, ब्याज, अनुपात, औसत, चाल-समय, समय-कार्य, बीजगणित, ज्यामिति, त्रिकोणमिति, क्षेत्रमिति", "Percentage, Profit-Loss, Interest, Ratio, Average, Speed-Time, Time-Work, Algebra, Geometry, Trigonometry, Mensuration"],
+    "math": ["Maths", "प्रतिशत, लाभ-हानि, ब्याज, अनुपात, औसत, चाल-समय, समय-कार्य, बीजगणित, ज्यामिति, त्रिकोणमिति, क्षेत्रमिति", "Percentage, Profit-Loss, Interest, Ratio, Average, Speed-Time, Time-Work, Algebra, Geometry, Trigonometry, Mensuration"],
+    "ganit": ["गणित", "प्रतिशत, लाभ-हानि, ब्याज, अनुपात, औसत, चाल-समय, समय-कार्य, बीजगणित, ज्यामिति, त्रिकोणमिति, क्षेत्रमिति", "Percentage, Profit-Loss, Interest, Ratio, Average, Speed-Time, Time-Work, Algebra, Geometry, Trigonometry, Mensuration"],
+    "गणित": ["गणित", "प्रतिशत, लाभ-हानि, ब्याज, अनुपात, औसत, चाल-समय, समय-कार्य, बीजगणित, ज्यामिति, त्रिकोणमिति, क्षेत्रमिति", "Percentage, Profit-Loss, Interest, Ratio, Average, Speed-Time, Time-Work, Algebra, Geometry, Trigonometry, Mensuration"],
+    "english": ["English", "Tense, Voice, Narration, Article, Preposition, Synonym-Antonym, Idiom, One Word, Error, Cloze", "Tense, Voice, Narration, Article, Preposition, Synonym-Antonym, Idiom, One Word, Error, Cloze"],
+    "अंग्रेजी": ["English", "Tense, Voice, Narration, Article, Preposition, Synonym-Antonym, Idiom, One Word, Error, Cloze", "Tense, Voice, Narration, Article, Preposition, Synonym-Antonym, Idiom, One Word, Error, Cloze"],
+    "hindi": ["Hindi", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, संधि, समास, मुहावरे, पर्यायवाची, विलोम, रस, छंद, अलंकार", "Sangya, Sarvnaam, Visheshan, Kriya, Kaal, Sandhi, Samaas, Muhavare, Paryayvachi, Vilom, Ras, Chhand, Alankar"],
+    "हिंदी": ["Hindi", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, संधि, समास, मुहावरे, पर्यायवाची, विलोम, रस, छंद, अलंकार", "Sangya, Sarvnaam, Visheshan, Kriya, Kaal, Sandhi, Samaas, Muhavare, Paryayvachi, Vilom, Ras, Chhand, Alankar"],
+    "gk": ["GK", "इतिहास, भूगोल, राजव्यवस्था, अर्थव्यवस्था, विज्ञान, Computer, खेल, पुरस्कार", "History, Geography, Polity, Economy, Science, Computer, Sports, Awards"],
+    "gs": ["GS", "इतिहास, भूगोल, राजव्यवस्था, अर्थव्यवस्था, विज्ञान, Computer", "History, Geography, Polity, Economy, Science, Computer"],
+    "general knowledge": ["GK", "इतिहास, भूगोल, राजव्यवस्था, अर्थव्यवस्था, विज्ञान, Computer, खेल, पुरस्कार", "History, Geography, Polity, Economy, Science, Computer, Sports, Awards"],
+    "सामान्य ज्ञान": ["GK", "इतिहास, भूगोल, राजव्यवस्था, अर्थव्यवस्था, विज्ञान, Computer, खेल, पुरस्कार", "History, Geography, Polity, Economy, Science, Computer, Sports, Awards"],
+    "reasoning": ["Reasoning", "श्रृंखला, Coding-Decoding, रक्त संबंध, दिशा, बैठक व्यवस्था, Syllogism, असमानता, सादृश्य, Dice, Mirror Image", "Series, Coding-Decoding, Blood Relation, Direction, Seating, Syllogism, Inequality, Analogy, Dice, Mirror Image"],
+    "तर्क": ["Reasoning", "श्रृंखला, Coding-Decoding, रक्त संबंध, दिशा, बैठक व्यवस्था, Syllogism, असमानता, सादृश्य, Dice, Mirror Image", "Series, Coding-Decoding, Blood Relation, Direction, Seating, Syllogism, Inequality, Analogy, Dice, Mirror Image"],
+    "science": ["Science", "भौतिकी, रसायन, जीव विज्ञान, मानव शरीर, पादप, विद्युत, प्रकाश, तत्व", "Physics, Chemistry, Biology, Human Body, Plants, Electricity, Light, Elements"],
+    "विज्ञान": ["Science", "भौतिकी, रसायन, जीव विज्ञान, मानव शरीर, पादप, विद्युत, प्रकाश, तत्व", "Physics, Chemistry, Biology, Human Body, Plants, Electricity, Light, Elements"],
+    "history": ["History", "प्राचीन भारत, मध्यकाल, आधुनिक भारत, स्वतंत्रता संग्राम, विश्व इतिहास", "Ancient India, Medieval, Modern India, Freedom Struggle, World History"],
+    "इतिहास": ["History", "प्राचीन भारत, मध्यकाल, आधुनिक भारत, स्वतंत्रता संग्राम, विश्व इतिहास", "Ancient India, Medieval, Modern India, Freedom Struggle, World History"],
+    "geography": ["Geography", "भारत का भूगोल, नदियाँ, पर्वत, जलवायु, मिट्टी, विश्व भूगोल, मानचित्र", "Indian Geography, Rivers, Mountains, Climate, Soil, World Geography, Maps"],
+    "भूगोल": ["Geography", "भारत का भूगोल, नदियाँ, पर्वत, जलवायु, मिट्टी, विश्व भूगोल, मानचित्र", "Indian Geography, Rivers, Mountains, Climate, Soil, World Geography, Maps"],
+    "polity": ["Polity", "संविधान, मौलिक अधिकार, संसद, न्यायपालिका, राष्ट्रपति, पंचायत, चुनाव आयोग", "Constitution, Fundamental Rights, Parliament, Judiciary, President, Panchayat, Election Commission"],
+    "राजव्यवस्था": ["Polity", "संविधान, मौलिक अधिकार, संसद, न्यायपालिका, राष्ट्रपति, पंचायत, चुनाव आयोग", "Constitution, Fundamental Rights, Parliament, Judiciary, President, Panchayat, Election Commission"],
+    "economy": ["Economy", "RBI, GDP, मुद्रास्फीति, बजट, बैंक, कर, बेरोज़गारी", "RBI, GDP, Inflation, Budget, Banks, Tax, Unemployment"],
+    "अर्थव्यवस्था": ["Economy", "RBI, GDP, मुद्रास्फीति, बजट, बैंक, कर, बेरोज़गारी", "RBI, GDP, Inflation, Budget, Banks, Tax, Unemployment"],
+    "computer": ["Computer", "मूल जानकारी, Shortcut Keys, Internet, File, Cyber सुरक्षा, Email, Binary", "Basics, Shortcut Keys, Internet, Files, Cyber Safety, Email, Binary"],
+    "कंप्यूटर": ["Computer", "मूल जानकारी, Shortcut Keys, Internet, File, Cyber सुरक्षा, Email, Binary", "Basics, Shortcut Keys, Internet, Files, Cyber Safety, Email, Binary"],
+    "ssc": ["SSC", "Maths, Reasoning, English, GK — कौन सा subject या chapter पढ़ना है?", "Maths, Reasoning, English, GK — which subject or chapter?"],
+    "railway": ["Railway", "Maths, Reasoning, GK, Science — कौन सा subject या chapter पढ़ना है?", "Maths, Reasoning, GK, Science — which subject or chapter?"],
+    "banking": ["Banking", "Maths, Reasoning, English, Computer, Banking GK — कौन सा chapter पढ़ना है?", "Maths, Reasoning, English, Computer, Banking GK — which chapter?"],
+    "bpsc": ["BPSC", "इतिहास, राजव्यवस्था, भूगोल, विज्ञान, Bihar GK — कौन सा chapter पढ़ना है?", "History, Polity, Geography, Science, Bihar GK — which chapter?"],
+    "upsc": ["UPSC", "इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था, विज्ञान — कौन सा chapter पढ़ना है?", "History, Polity, Geography, Economy, Science — which chapter?"],
+    "defence": ["Defence", "Maths, Reasoning, GK, English, Science — कौन सा chapter पढ़ना है?", "Maths, Reasoning, GK, English, Science — which chapter?"],
+    "police": ["Police", "GK, Maths, Reasoning, Hindi — कौन सा chapter पढ़ना है?", "GK, Maths, Reasoning, Hindi — which chapter?"]
+  };
+  function strictNorm(q) {
+    return String(q || "").toLowerCase().replace(/[?।,.!]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function subjectOnly(q) {
+    var d = strictNorm(q);
+    d = d.replace(/\s+(padhna hai|padhna|seekhna hai|seekhna|sikhna|batao|sikhao|padhao|chahiye|hai|पढ़ना है|पढ़ना|सीखना है|सीखना|बताओ|सिखाओ|पढ़ाओ|चाहिए|है)$/, "").trim();
+    return ER_SUBJECTS[d] ? d : null;
+  }
+  function strictUnderstand(doubt, en) {
+    var d = strictNorm(doubt), sub = subjectOnly(doubt);
+    if (sub) {
+      var s = ER_SUBJECTS[sub];
+      return en
+        ? s[0] + " — what do you want to study in it?\nChapters: " + s[2] + "\nWrite a chapter name from the list above, or ask a full question. I will not give a random answer."
+        : s[0] + " में क्या पढ़ना है?\nChapter: " + s[1] + "\nऊपर की list से chapter का नाम लिखो, या पूरा सवाल पूछो। मैं कुछ भी उल्टा-सीधा जवाब नहीं दूँगा।";
+    }
+    var words = d ? d.split(" ") : [];
+    if (words.length === 1 && window.ER_KB) {
+      for (var ki = 0; ki < window.ER_KB.length; ki++) {
+        var kk = String(window.ER_KB[ki][0] || "").toLowerCase().split("|");
+        for (var kj = 0; kj < kk.length; kj++) if (kk[kj].trim() === d) return null;
+      }
+    }
+    if (words.length === 1 && d.length >= 3 &&
+        !/^(hello|hi|hey|namaste|नमस्ते|हैलो|practice|formula|aur|और|phir|फिर|sahi|सही|galat|गलत|correct|samjhao|समझाओ|kyun|क्यों|news|खबर|weather|मौसम)$/.test(d))
+      return en
+        ? "I did not understand from just \"" + d + "\", so I will not give a random answer.\nAsk with the topic or chapter name, for example: \"Maths percentage\", \"GK history\", or write the full question."
+        : "सिर्फ़ \"" + d + "\" से समझ नहीं आया, इसलिए कुछ भी उल्टा-सीधा जवाब नहीं दूँगा।\nTopic या chapter के नाम के साथ पूछो, जैसे: \"Maths प्रतिशत\", \"GK इतिहास\", या पूरा सवाल लिखो।";
+    return null;
+  }
+  function sigWords(q) {
+    var stop = { "kya":1,"hai":1,"hota":1,"hoti":1,"kaise":1,"kyun":1,"batao":1,"samjhao":1,"what":1,"is":1,"the":1,"how":1,"why":1,"tell":1,"explain":1,"about":1,"क्या":1,"है":1,"कैसे":1,"क्यों":1,"बताओ":1,"समझाओ":1,"होता":1,"होती":1 };
+    return strictNorm(q).split(" ").filter(function (w) { return w.length >= 4 && !stop[w]; });
+  }
+  function wikiRelevant(doubt, wiki) {
+    if (!wiki) return false;
+    if (subjectOnly(doubt)) return false;
+    var words = sigWords(doubt);
+    if (!words.length) return false;
+    var w = String(wiki).toLowerCase();
+    if (/teacher|शिक्षक/.test(w) && !/teacher|शिक्षक/.test(strictNorm(doubt))) return false;
+    var hit = 0;
+    for (var i = 0; i < words.length; i++) if (w.indexOf(words[i]) >= 0) hit++;
+    return hit >= 1 && hit / words.length >= 0.34;
+  }
+  function learnPurgeGarbage() {
+    try {
+      var st = learnStore(), changed = false;
+      Object.keys(st).forEach(function (k) {
+        var a = String((st[k] && st[k].a) || "").toLowerCase();
+        if (k.split(" ").length < 3 || ER_SUBJECTS[k] ||
+            (/teacher|maths teacher/.test(a) && !/teacher/.test(k))) { delete st[k]; changed = true; }
+      });
+      if (changed) learnWrite(st);
+    } catch (e) {}
+  }
+  learnPurgeGarbage();
   function ownKB(doubt, en) {
     var d = String(doubt || "").toLowerCase(), m;
     function A(hi, eng) { return en ? eng : hi; }
@@ -358,6 +457,17 @@
   }
   function ownTutorAnswer(doubt, p, en, wiki, hist) {
     var dd = String(doubt || "").toLowerCase();
+    if (hist && hist.length && strictNorm(doubt).split(" ").length <= 3) {
+      var lastSub = "";
+      for (var si2 = hist.length - 1; si2 >= 0; si2--) if (hist[si2].role === "user") { lastSub = hist[si2].content; break; }
+      if (lastSub && subjectOnly(lastSub)) {
+        var combo = ownKB(lastSub + " " + doubt, en) || ownKB(doubt, en);
+        if (combo) return cleanTutorAnswer(combo, en);
+      }
+    }
+    var strict = strictUnderstand(doubt, en);
+    if (strict) return strict;
+    if (wiki && !wikiRelevant(doubt, wiki)) wiki = "";
     // pehle ki baat yaad: follow-up sawal
     if (hist && hist.length && /^(aur|और|ek aur|एक और|practice|example|उदाहरण|samjhao|समझाओ|phir se|फिर से|kyun|क्यों)/.test(dd.trim())) {
       var lastQ = "";
