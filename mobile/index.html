@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ExamRankers Mobile — Free Mock Tests</title>
+<title>Free Mock Test Hindi + English — SSC, Railway, Banking, Defence | ExamRankers</title>
 <meta name="description" content="ExamRankers mobile: 1,880 free mock tests, 1,42,457 questions. SSC, Railway, BPSC, UPSC.">
 <style>
 html{scrollbar-gutter:stable;overflow-y:scroll}
@@ -95,13 +95,90 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffb26b;outline-offse
 .pal button.cur{outline:3px solid #f5821f;outline-offset:1px}
 .actions{position:sticky;bottom:0;background:#0a1230;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Main website jaisa interface 29Dec: hero, exam cards, bottom nav, login */
+body{padding-bottom:78px}
+.top{gap:8px;padding:10px 12px}
+.logomark{width:36px;height:36px;border-radius:9px;flex:0 0 36px}
+.logo{font-size:19px;white-space:nowrap}
+.loginbtn{background:#f5821f;color:#fff;border:0;border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px;min-height:44px;white-space:nowrap}
+.lang button{padding:7px 9px;font-size:13px}
+.hero{background:#141f4d;border:1px solid #26356e;border-radius:18px;padding:18px 16px;box-shadow:0 6px 0 #060b24}
+.hero .pill{display:inline-block;background:#1c2a5e;border:1px solid #3a4a8a;color:#ffb26b;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.hero h1{font-size:26px;line-height:1.25;margin-top:10px}
+.hero h1 b{color:#f5821f}
+.ctas{display:grid;grid-template-columns:1.3fr 1fr;gap:9px;margin-top:14px}
+.ctas button{min-height:52px;border-radius:12px;font-weight:800;font-size:15px}
+.cta1{background:#f5821f;color:#fff;border:0}
+.cta2{background:#1c2a5e;color:#fff;border:1px solid #3a4a8a}
+.pop{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:2px 0 4px;font-size:13px;color:#9fb0e8}
+.pop button{background:#141f4d;color:#cdd7ff;border:1px solid #3a4a8a;border-radius:999px;padding:7px 12px;min-height:38px}
+.sechead{font-size:19px;margin:18px 0 10px}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.catcard{background:#141f4d;border:1px solid #26356e;border-radius:16px;padding:14px;text-align:left;color:#fff;box-shadow:0 4px 0 #060b24;min-height:118px}
+.catcard .free{margin:0 0 8px}
+.catcard h3{font-size:17px}
+.catcard p{color:#9fb0e8;font-size:12.5px;line-height:1.45;margin-top:4px}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0d173c;border-top:2px solid #26356e;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bnav button{background:none;border:0;color:#cdd7ff;font-size:12px;font-weight:700;min-height:60px;padding:6px 2px}
+.bnav button span{display:block;font-size:19px;line-height:1.2}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(4,8,24,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal[hidden]{display:none}
+.er-login-card{position:relative;width:min(94vw,400px);max-height:92svh;overflow-y:auto;background:#fff;color:#17233b;border-radius:20px;padding:24px 18px 20px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.er-login-card img{width:56px;height:56px;border-radius:14px}
+.er-login-card h2{font-size:22px;margin:8px 30px 6px}
+.er-login-card p{color:#44506b;font-size:15px;margin:0 0 12px}
+.er-login-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#eef1f8;color:#17233b;font-size:18px}
+#er-login-error{color:#c0392b;font-weight:700}
+.gnote{background:#fff4e8;color:#9a4a00!important;border-radius:12px;padding:10px 12px;font-size:14px!important;font-weight:700}
+.tutor .tchips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px 2px;background:#f9fafb}
+.tutor .tchips button{min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;color:#374151;font-weight:600;font-size:13.5px}
+@media(max-width:380px){.logo{font-size:17px}.loginbtn{padding:9px 11px}.lang button{padding:7px 7px;font-size:12px}.hero h1{font-size:23px}}
+
 </style></head><body>
-<header class="top"><div class="logo">Exam<b>Rankers</b></div><div class="sp"></div>
+<header class="top"><img class="logomark" src="../assets/logo-mark.webp" alt="ExamRankers"><div class="logo">Exam<b>Rankers</b></div><div class="sp"></div>
+<button class="loginbtn" id="loginBtn" onclick="openLogin()">Login</button>
 <div class="lang"><button id="lh" onclick="setLang('hi')">हिंदी</button><button id="le" onclick="setLang('en')">English</button></div></header>
 <main class="wrap" id="app"><div class="hero"><h1>Free Mock Tests</h1><p>Loading tests…</p></div></main>
+<nav class="bnav" aria-label="Main">
+<button onclick="drawHome();window.scrollTo(0,0)"><span>⌂</span>Home</button>
+<button onclick="goTests()"><span>▤</span>Tests</button>
+<button onclick="goSearch()"><span>⌕</span>Search</button>
+<button onclick="setCat('pyq','')"><span>★</span>PYQ</button>
+<button onclick="openLogin()"><span>◉</span>My Study</button>
+</nav>
+<div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="er-login-title">
+<div class="er-login-card">
+<button class="er-login-close" onclick="closeLogin()" aria-label="Close">✕</button>
+<img src="../assets/logo-mark.webp" alt="ExamRankers">
+<h2 id="er-login-title">Login</h2>
+<p id="loginFree">अभी 100% फ्री।</p>
+<p class="gnote" id="googleNote">Google login अभी सबके लिए नहीं खुला है। Email से login करो।</p>
+<p id="er-login-error" hidden></p>
+<button class="ghost" id="logoutBtn" hidden onclick="doLogout()" style="width:100%;margin-top:10px">Logout</button>
+</div></div>
 <script>
 var lang=localStorage.getItem('ermLang')||'hi',CAT=null,shown=40,query='',chip='all';
-var T=null,ans=[],marked=[],visited=[],cur=0,timer=null,left=0,submitted=false,hintStep={};
+var T=null,ans=[],marked=[],visited=[],cur=0,timer=null,left=0,submitted=false,hintStep={},tutorHist={};
+
+function setCat(c,q){chip=c;query=q||'';shown=40;drawHome();var el=document.getElementById('list');if(el)el.scrollIntoView()}
+function goTests(){if(T)drawHome();var el=document.getElementById('list');if(el)el.scrollIntoView()}
+function goSearch(){if(T)drawHome();window.scrollTo(0,0);var el=document.querySelector('.search');if(el)el.focus()}
+function profile(){try{return JSON.parse(localStorage.getItem('ermProfile')||'null')}catch(e){return null}}
+function paintLogin(){var pr=profile(),b=document.getElementById('loginBtn');if(b)b.textContent=pr?'My Tests':'Login';
+ var lo=document.getElementById('logoutBtn');if(lo)lo.hidden=!pr;
+ var t=document.getElementById('er-login-title');if(t)t.textContent=pr?(pr.name||pr.email||'My Tests'):'Login'}
+window.erCompleteExternalLogin=function(pr){try{localStorage.setItem('ermProfile',JSON.stringify(pr))}catch(e){}paintLogin();closeLogin()};
+function openLogin(){var m=document.getElementById('loginModal');m.hidden=false;paintLogin();
+ document.getElementById('loginFree').textContent=lang=='hi'?'अभी 100% फ्री।':'100% Free Right Now.';
+ document.getElementById('googleNote').textContent=lang=='hi'?'Google login अभी सबके लिए नहीं खुला है। Email से login करो।':'Google login is not open for everyone yet. Log in with email.';
+ window.erUiLangPref=lang;
+ if(window.erEmailLoginUI){window.erEmailLoginUI()}
+ else loadScript('../assets/login-record.js?v=989',function(){if(window.erEmailLoginUI)window.erEmailLoginUI();if(window.erLoginRecordNotice)window.erLoginRecordNotice()})}
+function closeLogin(){document.getElementById('loginModal').hidden=true}
+function doLogout(){try{localStorage.removeItem('ermProfile')}catch(e){}
+ if(window.erFirebaseSignOut)window.erFirebaseSignOut();
+ else loadScript('../assets/login-record.js?v=989',function(){if(window.erFirebaseSignOut)window.erFirebaseSignOut()});
+ paintLogin();closeLogin()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function setLang(l){lang=l;localStorage.setItem('ermLang',l);paintLang();if(T&&!submitted)drawQ();else if(T&&submitted)drawResult();else drawHome()}
 function paintLang(){document.getElementById('lh').className=lang=='hi'?'on':'';document.getElementById('le').className=lang=='en'?'on':''}
@@ -114,9 +191,12 @@ function matchChip(r){var id=r[0],n=(r[1]+' '+(r[2]||'')).toLowerCase();
  if(chip=='subj')return /^subj-/.test(id);return 1}
 function drawHome(){T=null;submitted=false;clearInterval(timer);
  var list=CAT?CAT.filter(function(r){return matchChip(r)&&(!query||(r[1]+' '+(r[2]||'')+' '+r[0]).toLowerCase().indexOf(query)>=0)}):[];
- var h='<div class="hero"><h1>'+(lang=='hi'?'मुफ़्त Mock Test':'Free Mock Tests')+'</h1><p>1,880 tests · 1,42,457 '+(lang=='hi'?'सवाल':'questions')+' · SSC · Railway · BPSC · UPSC</p><span class="free">'+(lang=='hi'?'अभी 100% फ्री':'100% Free Right Now')+'</span></div>';
+ var cats=[['SSC','CGL · CHSL · GD · MTS','ssc',''],['Railway','NTPC · Group D · ALP','rail',''],['Banking','IBPS PO · Clerk','all','banking'],['Defence','NDA · CDS · AFCAT','all','defence'],['BPSC','State PCS','all','bpsc'],['UPSC','History · Polity · GS','all','upsc'],['UP Police','SI · GK · Maths','all','up police'],['All Tests','Every exam test','all','']];
+ var h='<div class="hero"><span class="pill">SSC · Railway · Defence — '+(lang=='hi'?'अभी 100% फ्री':'100% Free Right Now')+'</span><h1>Exam Preparation,<br><b>Start with a Test.</b></h1><p><b>1,880 Tests</b> · <b>1,42,457 '+(lang=='hi'?'सवाल':'Questions')+'</b> · SSC · Railway · BPSC · UPSC</p><div class="ctas"><button class="cta1" onclick="goTests()">Start Free Test</button><button class="cta2" onclick="setCat(\'pyq\',\'\')">View PYQ Papers</button></div></div>';
  h+='<input class="search" placeholder="'+(lang=='hi'?'Test खोजो…':'Search test…')+'" value="'+esc(query)+'" oninput="query=this.value.toLowerCase();shown=40;drawList()">';
- h+='<div class="chips">'+[['all','All'],['rail','Railway'],['ssc','SSC'],['pyq','PYQ'],['subj','Subject']].map(function(c){return '<button class="'+(chip==c[0]?'on':'')+'" onclick="chip=\''+c[0]+'\';shown=40;drawHome()">'+c[1]+'</button>'}).join('')+'</div><div id="list"></div>';
+ h+='<div class="pop"><span>'+(lang=='hi'?'लोकप्रिय:':'Popular:')+'</span>'+['SSC CGL','RRB NTPC','AFCAT','General Science'].map(function(x){return '<button onclick="setCat(\'all\',\''+x.toLowerCase()+'\')">'+x+'</button>'}).join('')+'</div>';
+ h+='<h2 class="sechead">Choose Your Exam</h2><div class="catgrid">'+cats.map(function(c){return '<button class="catcard" onclick="setCat(\''+c[2]+'\',\''+c[3]+'\')"><span class="free">FREE</span><h3>'+c[0]+'</h3><p>'+c[1]+'</p></button>'}).join('')+'</div>';
+ h+='<div class="chips" style="margin-top:14px">'+[['all','All'],['rail','Railway'],['ssc','SSC'],['pyq','PYQ'],['subj','Subject']].map(function(c){return '<button class="'+(chip==c[0]?'on':'')+'" onclick="chip=\''+c[0]+'\';shown=40;drawHome()">'+c[1]+'</button>'}).join('')+'</div><div id="list"></div>';
  h+='<p class="note"><a href="../?desktop=1">Desktop website</a></p>';
  document.getElementById('app').innerHTML=h;drawList(list)}
 function drawList(list){if(!list){list=CAT?CAT.filter(function(r){return matchChip(r)&&(!query||(r[1]+' '+(r[2]||'')+' '+r[0]).toLowerCase().indexOf(query)>=0)}):[]}
@@ -158,17 +238,127 @@ function drawResult(){var right=0,wrong=0,skip=0,score=0;
   var s='<div class="card"><div class="qno">Q.'+(i+1)+(grace(q)?' · Grace':ans[i]==q.a?' · ✓':ans[i]<0?' · '+(lang=='hi'?'छूटा':'Skipped'):' · ✗')+'</div><div class="qtext">'+esc(qText(q))+'</div>';
   s+=opts.map(function(o,j){return '<button class="opt'+(j==q.a?' right':j==ans[i]?' wrong':'')+'" disabled><span class="lt">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span><span class="ck" style="visibility:'+(j==q.a?'visible':'hidden')+'">✓</span></button>'}).join('');
   if(sol)s+='<div class="sol">'+esc(sol)+'</div>';
-  s+='<div class="tutor"><div class="thead"><div class="tava">T</div><div><b>AI Tutor</b><span>'+(lang=='hi'?'Free \u00b7 पहले hint, फिर एक step':'Free \u00b7 Hint first, then one step')+'</span></div><div class="tdot"></div></div><div class="tmsgs" id="th'+i+'"><div class="tmsg ai">'+(lang=='hi'?'इस सवाल पर अपना doubt पूछो। मैं सिर्फ़ सवाल और solution से जवाब दूँगा।':'Ask your doubt on this question. I answer only from the question and solution.')+'</div></div><div class="row"><button class="thintbtn" onclick="tutorHint('+i+')">Hint '+(lang=='hi'?'दो':'')+'</button><input id="db'+i+'" placeholder="'+(lang=='hi'?'अपना doubt लिखो\u2026':'Write your doubt\u2026')+'"><button class="tsend" aria-label="Ask" onclick="tutorAsk('+i+')">\u2191</button></div></div></div>';
+  s+='<div class="tutor"><div class="thead"><div class="tava">T</div><div><b>AI Tutor</b><span>'+(lang=='hi'?'Free \u00b7 कुछ भी पूछो, सीधा जवाब':'Free \u00b7 Ask anything, direct answer')+'</span></div><div class="tdot"></div></div><div class="tmsgs" id="th'+i+'"><div class="tmsg ai">'+(lang=='hi'?'मुझसे कुछ भी पूछो — इस सवाल पर या पढ़ाई के किसी भी topic पर। मैं आसान भाषा में सीधा जवाब दूँगा।':'Ask me anything — this question or any study topic. I give a direct answer in simple language.')+'</div></div><div class="tchips"><button onclick="tutorChip('+i+',\'formula\')">'+(lang=='hi'?'Formula क्या है?':'Formula?')+'</button><button onclick="tutorChip('+i+',\'galat\')">'+(lang=='hi'?'मेरा option गलत क्यों?':'Why is my option wrong?')+'</button><button onclick="tutorChip('+i+',\'practice\')">'+(lang=='hi'?'और practice करो':'Practice more')+'</button></div><div class="row"><button class="thintbtn" onclick="tutorHint('+i+')">Hint '+(lang=='hi'?'दो':'')+'</button><input id="db'+i+'" placeholder="'+(lang=='hi'?'अपना doubt लिखो\u2026':'Write your doubt\u2026')+'"><button class="tsend" aria-label="Ask" onclick="tutorAsk('+i+')">\u2191</button></div></div></div>';
   return s}).join('');
  document.getElementById('app').innerHTML=h}
 function solLines(q){var sol=(lang=='en'&&q.ee?q.ee:q.e)||'';return sol.split(/(?<=[।.])\s+/).filter(function(x){return x.trim().length>8})}
 function tutorHint(i){var lines=solLines(T.questions[i]),n=hintStep[i]||0;hintStep[i]=n+1;
  var el=document.getElementById('th'+i);if(!lines.length){el.innerHTML+='<div class="tmsg ai">'+(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.')+'</div>';return}
  el.innerHTML+='<div class="tmsg ai">'+esc((n==0?'Hint: ':'')+lines[Math.min(n,lines.length-1)])+'</div>'}
-function tutorAsk(i){var q=T.questions[i],d=(document.getElementById('db'+i).value||'').toLowerCase(),lines=solLines(q);
- var words=d.split(/[^a-z0-9\u0900-\u097f]+/).filter(function(w){return w.length>2});
- var best=null,bs=0;lines.forEach(function(l){var s=0;words.forEach(function(w){if(l.toLowerCase().indexOf(w)>=0)s++});if(s>bs){bs=s;best=l}});
- var db=document.getElementById('db'+i);document.getElementById('th'+i).innerHTML+='<div class="tmsg me">'+esc(db.value)+'</div><div class="tmsg ai">'+esc(best&&bs>0?best:(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.'))+'</div>';db.value=''}
-paintLang();drawHome();
+function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
+ var words=d.toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(function(w){return w.length>2});
+ var best=null,bs=0;lines.forEach(function(l){var sc=0;words.forEach(function(w){if(l.toLowerCase().indexOf(w)>=0)sc++});if(sc>bs){bs=sc;best=l}});
+ if(best&&bs>0)return best;
+ var opts=qOpts(q)||[],sol=lang=='en'&&q.ee?q.ee:q.e;
+ return (lang=='hi'?'सही जवाब: ':'Correct answer: ')+('ABCD'[q.a]||'')+(opts[q.a]?' — '+opts[q.a]:'')+(sol?'\n'+sol:'')}
+
+function localTimeAnswer(doubt){var d=String(doubt||'').toLowerCase();
+ var isTime=/(time|samay|समय|टाइम|बजे|बजा|घड़ी)/.test(d)&&/(kya|क्या|abhi|अभी|now|current|kitna|कितना|batao|बताओ)/.test(d);
+ var isDate=/(date|tarikh|तारीख|दिनांक|aaj ka din|आज का दिन|day|वार)/.test(d)&&/(kya|क्या|aaj|आज|today|kaun|कौन)/.test(d);
+ if(!isTime&&!isDate)return null;var now=new Date();
+ try{var loc=lang=='en'?'en-IN':'hi-IN';
+  var ds=now.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var ts=now.toLocaleTimeString(loc,{hour:'numeric',minute:'2-digit'});
+  return lang=='en'?('Right now it is '+ts+', '+ds+' (your phone time).'):('अभी '+ts+' बजे हैं, '+ds+' (तुम्हारे phone का समय)।')}catch(e){return null}}
+
+function weatherText(code) {
+  var m = {0:["साफ़ आसमान","Clear sky"],1:["ज़्यादातर साफ़","Mostly clear"],2:["आंशिक बादल","Partly cloudy"],
+    3:["बादल छाए हैं","Cloudy"],45:["कोहरा","Fog"],48:["कोहरा","Fog"],51:["हल्की बूंदाबांदी","Light drizzle"],
+    53:["बूंदाबांदी","Drizzle"],55:["तेज़ बूंदाबांदी","Heavy drizzle"],61:["हल्की बारिश","Light rain"],
+    63:["बारिश","Rain"],65:["तेज़ बारिश","Heavy rain"],71:["हल्की बर्फ़","Light snow"],73:["बर्फ़","Snow"],
+    75:["तेज़ बर्फ़","Heavy snow"],80:["बारिश की बौछार","Rain showers"],81:["बारिश की बौछार","Rain showers"],
+    82:["तेज़ बौछार","Heavy showers"],95:["गरज के साथ बारिश","Thunderstorm"],96:["ओले के साथ गरज","Thunderstorm with hail"],
+    99:["ओले के साथ गरज","Thunderstorm with hail"]};
+  var v = m[code]; return v ? v[lang=='en' ? 1 : 0] : (lang=='en' ? 'Weather code ' + code : 'मौसम code ' + code);
+}
+function fetchWeather(lat, lon, place) {
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+    "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto";
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      var c = j.current || {};
+      return lang=='en'
+        ? (place + " weather now: " + weatherText(c.weather_code) + ", " + c.temperature_2m + "°C, humidity " +
+           c.relative_humidity_2m + "%, wind " + c.wind_speed_10m + " km/h. (Source: Open-Meteo)")
+        : (place + " का मौसम अभी: " + weatherText(c.weather_code) + ", " + c.temperature_2m + "°C, नमी " +
+           c.relative_humidity_2m + "%, हवा " + c.wind_speed_10m + " km/h। (Source: Open-Meteo)");
+    });
+}
+function weatherAnswer(doubt) {
+  var d = String(doubt || "");
+  if (!/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature)/i.test(d)) return null;
+  var city = d.replace(/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature|kaisa|कैसा|hai|है|aaj|आज|abhi|अभी|batao|बताओ|ka|का|ki|की|mein|में|par|पर|\?)/gi, " ")
+    .replace(/\s+/g, " ").trim();
+  if (city && city.length >= 3) {
+    var g = "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=" + (lang=='en' ? "en" : "hi") +
+      "&name=" + encodeURIComponent(city.slice(0, 60));
+    return fetch(g).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var hit = j && j.results && j.results[0];
+        if (!hit) throw new Error("city");
+        return fetchWeather(hit.latitude, hit.longitude, hit.name);
+      }).catch(function () {
+        return lang=='en' ? "I could not find that city. Write the city name clearly, for example: Delhi weather."
+                  : "वह शहर नहीं मिला। शहर का नाम साफ़ लिखो, जैसे: दिल्ली का मौसम।";
+      });
+  }
+  return new Promise(function (resolve) {
+    if (!navigator.geolocation) {
+      resolve(lang=='en' ? "Which city? Write the city name, for example: Delhi weather."
+                 : "किस शहर का मौसम? शहर का नाम लिखो, जैसे: दिल्ली का मौसम।");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      fetchWeather(pos.coords.latitude.toFixed(3), pos.coords.longitude.toFixed(3),
+        lang=='en' ? 'Your location' : 'तुम्हारी जगह')
+        .then(resolve, function () {
+          resolve(lang=='en' ? "Weather could not be loaded. Write the city name."
+                     : "मौसम नहीं आ पाया। शहर का नाम लिखकर पूछो।");
+        });
+    }, function () {
+      resolve(lang=='en' ? "Which city? Write the city name, for example: Delhi weather."
+                 : "किस शहर का मौसम? शहर का नाम लिखो, जैसे: दिल्ली का मौसम।");
+    }, { timeout: 8000 });
+  });
+}
+function wikiSearch(doubt){var host=lang=='en'?'en.wikipedia.org':'hi.wikipedia.org';
+ var url='https://'+host+'/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch='+encodeURIComponent(String(doubt||'').slice(0,200));
+ var ctrl=('AbortController' in window)?new AbortController():null;
+ var to=ctrl?setTimeout(function(){ctrl.abort()},8000):null;
+ return fetch(url,{signal:ctrl?ctrl.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(j){var hits=(j&&j.query&&j.query.search)||[];if(!hits.length)return'';
+  return hits.map(function(h){return h.title+': '+String(h.snippet||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()}).join('\n').slice(0,1200)})
+ .catch(function(){if(to)clearTimeout(to);return''})}
+function tutorSend(i,doubt){var el=document.getElementById('th'+i);if(!el||!doubt)return;
+ el.innerHTML+='<div class="tmsg me">'+esc(doubt)+'</div>';
+ var out=document.createElement('div');out.className='tmsg ai';out.textContent='…';el.appendChild(out);
+ var lt=localTimeAnswer(doubt);if(lt){out.textContent=lt;return}
+ var wa=weatherAnswer(doubt);if(wa){wa.then(function(a){out.textContent=a});return}
+ var q=T.questions[i],opts=qOpts(q)||[],sol=(lang=='en'&&q.ee?q.ee:q.e)||'';
+ var hist=(tutorHist[i]||[]).slice(-6);
+ var system=lang=='en'
+  ?"You are ExamRankers AI Tutor, an expert teacher for SSC, Railway, Banking, Defence, BPSC, UPSC and UP Police exams. You know Maths, Reasoning, GK, GS, Science, English, Hindi and also general world knowledge: science, history, geography, computer and everyday questions. Answer any question, not only exam questions. For latest news or live information you are not sure about, say clearly that it may have changed, never invent. If web search results are given, use them and name the source (Wikipedia). Answer DIRECTLY first in simple easy English, then explain in 2-4 short lines. Add one exam trick or common mistake when it helps. The given question, options, correct answer and solution are the truth for this site question: never contradict the correct answer, never invent facts. For a general study question beyond the solution, answer from your knowledge. If not sure, say clearly: Not sure, see the solution. Under 150 words."
+  :"तुम ExamRankers AI Tutor हो, SSC, Railway, Banking, Defence, BPSC, UPSC और UP Police exam के expert teacher। तुम्हें Maths, Reasoning, GK, GS, Science, English, Hindi और पूरी दुनिया की आम जानकारी भी आती है: विज्ञान, इतिहास, भूगोल, computer और रोज़ के सवाल। सिर्फ़ exam के सवाल नहीं, कोई भी सवाल का जवाब दो। ताज़ा ख़बर या live जानकारी पक्की न हो तो साफ़ कहो कि बदल सकती है, invent मत करो। Web search का नतीजा दिया हो तो उसी से जवाब दो और source का नाम (Wikipedia) बताओ। Student जो भी सवाल पूछे, पहले सीधा जवाब दो आसान Hindi (Devanagari) में, technical शब्द English में, फिर 2-4 छोटी line में समझाओ। जहाँ मदद करे वहाँ एक exam trick या आम गलती भी बताओ। दिया गया सवाल, options, सही जवाब और solution इस site के सवाल का सच है: सही जवाब से उल्टा कभी मत बोलो, तथ्य invent मत करो। Solution से बाहर का आम पढ़ाई का सवाल हो तो अपने ज्ञान से जवाब दो। पक्का न हो तो साफ़ कहो: पक्का नहीं है, solution देखो। 150 शब्द से कम।";
+ var userBase="Question:\n"+qText(q)+"\n\nOptions:\n"+opts.map(function(o,j){return 'ABCD'[j]+'. '+o}).join("\n")+"\n\nCorrect answer: "+('ABCD'[q.a]||'')+"\n\nSolution:\n"+sol.slice(0,2200)+"\n\nStudent question:\n"+doubt.slice(0,500);
+ var now=Date.now(),last=0,day={};try{last=+localStorage.getItem('ermAiLast')||0;day=JSON.parse(localStorage.getItem('ermAiDay')||'{}')}catch(e){}
+ var today=new Date().toISOString().slice(0,10),used=day.date==today?(day.n||0):0;
+ var wiki='';function fallback(){out.textContent=(wiki?(lang=='hi'?'Wikipedia search से:\n':'From Wikipedia search:\n')+wiki+'\n\n':'')+(lang=='hi'?'अभी free AI की limit पूरी है, इसलिए यह जवाब solution से है:\n':'Free AI limit is over right now, so this answer is from the solution:\n')+tutorLocal(i,doubt)}
+ wikiSearch(doubt).then(function(w){wiki=w;var user=userBase+(wiki?'\n\nWeb search results (Wikipedia):\n'+wiki:'');
+ if(used>=20||now-last<45000){fallback();return}
+ try{localStorage.setItem('ermAiLast',String(now));localStorage.setItem('ermAiDay',JSON.stringify({date:today,n:used+1}))}catch(e){}
+ var ctrl=('AbortController' in window)?new AbortController():null;
+ var to=ctrl?setTimeout(function(){ctrl.abort()},35000):null;
+ fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({model:'openai-fast',messages:[{role:'system',content:system}].concat(hist).concat([{role:'user',content:user}])}),
+  signal:ctrl?ctrl.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(j){var a=j&&j.choices&&j.choices[0]&&j.choices[0].message?String(j.choices[0].message.content||''):'';a=a.replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
+  if(!a||a.length<10||/payment required|api key|enter\.pollinations/i.test(a))throw new Error('empty');
+  out.textContent=a;tutorHist[i]=(tutorHist[i]||[]).concat([{role:'user',content:doubt.slice(0,300)},{role:'assistant',content:a.slice(0,600)}])})
+ .catch(function(){if(to)clearTimeout(to);fallback()})})}
+function tutorChip(i,kind){if(kind=='practice'){var el=document.getElementById('th'+i);
+  el.innerHTML+='<div class="tmsg me">'+esc(lang=='hi'?'और practice करो':'Practice more')+'</div><div class="tmsg ai">'+esc(lang=='hi'?'यही topic Practice में फिर करो, फिर यह test दोबारा दो। कमज़ोर सवाल पहले आएँगे।':'Do this topic again in Practice, then reattempt this test.')+'</div>';return}
+ tutorSend(i,kind=='formula'?(lang=='hi'?'Formula क्या है?':'What is the formula?'):(lang=='hi'?'मेरा option गलत क्यों है?':'Why is my option wrong?'))}
+function tutorAsk(i){var db=document.getElementById('db'+i),d=(db.value||'').trim();if(!d){db.focus();return}db.value='';tutorSend(i,d)}
+paintLang();paintLogin();drawHome();
 loadScript('../assets/catalog-index.js',function(){CAT=window.__ER_CATALOG||[];drawHome()});
 </script></body></html>
