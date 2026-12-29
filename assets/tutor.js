@@ -1,4 +1,4 @@
-/* ExamRankers AI Tutor v998 (29 Dec 2026)
+/* ExamRankers AI Tutor v999 (29 Dec 2026)
    Asal AI, bina Cloudflare account/deploy, bina paisa/card/API key:
    Pollinations free anonymous AI (model openai-fast / Nemotron).
    Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
