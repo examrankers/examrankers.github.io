@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor ko Sikhao — ExamRankers AI Tutor Open Source</title>
+<meta name="description" content="Koi bhi ExamRankers AI Tutor ko nayi jaankari sikha sakta hai. Jaanch ke baad hi live lagegi.">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0a1230;color:#fff}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0}.sub{color:#cdd7ff;line-height:1.55}
+.card{background:#141f4d;border:1px solid #26356e;border-radius:16px;padding:16px;margin-top:16px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea{width:100%;box-sizing:border-box;border:1px solid #3a4a8a;border-radius:10px;background:#0d173d;color:#fff;padding:12px;font:inherit}
+textarea{min-height:84px}
+button{width:100%;min-height:52px;border:0;border-radius:12px;background:#f6821f;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px}
+a{color:#ffb26b}.note{color:#cdd7ff;font-size:14px;line-height:1.6}
+pre{white-space:pre-wrap;word-break:break-word;background:#0d173d;border-radius:10px;padding:12px;color:#cdd7ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Tutor ko Sikhao</h1>
+<p class="sub">ExamRankers AI Tutor open source hai — <b>koi bhi jaankari jod sakta hai</b>, jab tak Amarjit chahe. Band karne ka control Amarjit ke paas hai. Jodi gayi jaankari <b>jaanch ke baad hi live</b> lagegi, galat jaankari seedha live nahi hogi.</p>
+<div class="card" id="joinBox">
+<label for="topic">Topic / Chapter</label>
+<input id="topic" placeholder="jaise: Percentage, Harappa, Newton niyam">
+<label for="keys">Student kya likhega (keys, | se alag)</label>
+<input id="keys" placeholder="percentage|pratishat|प्रतिशत">
+<label for="hi">Hindi jawab (seedha jawab pehle, formula/trick, aam galti)</label>
+<textarea id="hi" placeholder="सीधा जवाब: ..."></textarea>
+<label for="en">English answer</label>
+<textarea id="en" placeholder="Direct answer: ..."></textarea>
+<label for="src">Source (jaise NCERT, Wikipedia)</label>
+<input id="src" placeholder="Source ka naam">
+<button type="button" id="make">Jaankari bhejo (jaanch ke liye)</button>
+<p class="note">Button dabane se GitHub par ek issue khulega jisme tumhari entry bhari hogi. Wahan submit kar do. Jaanch PASS hone par entry tutor ke knowledge bank me live lagegi. Paid sawal copy nahi, date/vacancy/cutoff nahi, niji jaankari (naam/email/phone) nahi.</p>
+<pre id="out" hidden></pre>
+</div>
+<p class="note">Niyam aur license: <a href="docs/tutor/README.md">docs/tutor/README.md</a> · <a href="https://github.com/examrankers/examrankers.github.io">GitHub repo</a> · <a href="./">ExamRankers home</a></p>
+</div>
+<script>
+/* Amarjit ka control: band karna ho to sirf ye line false kar do. */
+var TUTOR_JOIN_OPEN = true;
+(function () {
+  if (!TUTOR_JOIN_OPEN) {
+    document.getElementById("joinBox").innerHTML =
+      "<p class='note'>Abhi jaankari jodna band hai. Amarjit jab chahega, phir khulega.</p>";
+    return;
+  }
+  document.getElementById("make").addEventListener("click", function () {
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var topic = v("topic"), keys = v("keys"), hi = v("hi"), en = v("en"), src = v("src");
+    if (!topic || !keys || !hi) { alert("Topic, keys aur Hindi jawab zaroor bharo."); return; }
+    var entry = JSON.stringify([keys, hi, en || hi]) + ",";
+    var body = "Tutor ko nayi jaankari sikhaana hai.\n\nTopic: " + topic +
+      "\nSource: " + (src || "nahi diya") +
+      "\n\nEntry (jaanch ke baad live karein):\n```js\n" + entry + "\n```\n\n" +
+      "Niyam jaanch: apne shabd, pakka tathya, date/vacancy/cutoff nahi, niji jaankari nahi.";
+    var url = "https://github.com/examrankers/examrankers.github.io/issues/new?title=" +
+      encodeURIComponent("Tutor jaankari: " + topic) + "&body=" + encodeURIComponent(body);
+    var out = document.getElementById("out");
+    out.hidden = false; out.textContent = entry;
+    window.open(url, "_blank");
+  });
+})();
+</script>
+</body>
+</html>
