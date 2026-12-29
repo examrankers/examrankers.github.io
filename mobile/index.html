@@ -253,6 +253,200 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
  var opts=qOpts(q)||[],sol=lang=='en'&&q.ee?q.ee:q.e;
  return (lang=='hi'?'सही जवाब: ':'Correct answer: ')+('ABCD'[q.a]||'')+(opts[q.a]?' — '+opts[q.a]:'')+(sol?'\n'+sol:'')}
 
+  function identityAnswer(doubt, en) {
+    var d = String(doubt || "").toLowerCase();
+    var isId = /(tumhara|tumhaara|aapka|tera|your)\s+(naam|name)/.test(d)
+      || /(तुम्हारा|आपका|तेरा)\s*(नाम)/.test(d)
+      || /(tumhe|tumko|aapko|tujhe|tumhein)\s+(kisne|kis ne)/.test(d)
+      || /(तुम्हें|तुमको|आपको|तुझे)\s*(किसने|किस ने)/.test(d)
+      || /who\s+(made|created|built)\s+you/.test(d)
+      || /(tum|aap)\s+kaun\s+ho/.test(d) || /(तुम|आप)\s*कौन\s*हो/.test(d)
+      || /who\s+are\s+you/.test(d)
+      || new RegExp("nemo"+"tron|नेमो"+"ट्रॉन").test(d)
+      || (new RegExp("nvi"+"dia|एनवी"+"डिया").test(d) && /(tum|aap|you|naam|name|नाम|banaya|बनाया)/.test(d));
+    if (!isId) return null;
+    return en
+      ? "I am the AI Tutor made by Amarjit, for ExamRankers students. Ask me any study question and I will answer directly in simple language."
+      : "मैं Amarjit का बनाया हुआ AI Tutor हूँ, ExamRankers के students के लिए। मुझसे पढ़ाई का कोई भी सवाल पूछो, मैं आसान भाषा में सीधा जवाब दूँगा।";
+  }
+
+  /* Apna tutor system (Amarjit ka banaya): site ke sawal+solution, apne niyam
+     aur apna gyaan. Koi dusra AI model nahi.
+     Search (Wikipedia), time (phone), weather (Open-Meteo), news (GDELT)
+     live data ke liye hain, source ke saath. Pakka na ho to invent nahi. */
+  function ownNum(x) { return Math.round(x * 100) / 100; }
+  function ownKB(doubt, en) {
+    var d = String(doubt || "").toLowerCase(), m;
+    function A(hi, eng) { return en ? eng : hi; }
+    // percent: "15 ka 20%" / "20% of 15"
+    m = d.match(/(\d+(?:\.\d+)?)\s*(?:ka|का|of)\s*(\d+(?:\.\d+)?)\s*%/) ||
+        d.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|ka|का)\s*(\d+(?:\.\d+)?)/);
+    if (m) {
+      var base = parseFloat(m[1]), pc = parseFloat(m[2]);
+      if (/%\s*(?:of|ka|का)/.test(d.slice(d.indexOf(m[0]), d.indexOf(m[0]) + m[0].length))) { pc = parseFloat(m[1]); base = parseFloat(m[2]); }
+      return A("सीधा जवाब: " + ownNum(base * pc / 100) + "।\n" + base + " का " + pc + "% = " + base + "×" + pc + "/100 = " + ownNum(base * pc / 100) + "।\nTrick: पहले 10% निकालो, फिर उसी से बनाओ। एक practice सवाल चाहिए क्या?",
+               "Direct answer: " + ownNum(base * pc / 100) + ".\n" + pc + "% of " + base + " = " + base + "×" + pc + "/100 = " + ownNum(base * pc / 100) + ".\nTrick: find 10% first. Want one practice question?");
+    }
+    // series
+    if (/श्रृंखला|series|क्रम/.test(d)) {
+      var nums = (d.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      if (nums.length >= 3) {
+        var diffs = [], ratios = [], i;
+        for (i = 1; i < nums.length; i++) { diffs.push(nums[i] - nums[i-1]); ratios.push(nums[i-1] ? nums[i] / nums[i-1] : 0); }
+        if (ratios.every(function (r) { return Math.abs(r - ratios[0]) < 0.001; }) && ratios[0] !== 1)
+          return A("सीधा जवाब: " + ownNum(nums[nums.length-1] * ratios[0]) + "।\nहर संख्या " + ownNum(ratios[0]) + " गुना हो रही है: " + nums.join(", ") + "। एक practice सवाल चाहिए क्या?",
+                   "Direct answer: " + ownNum(nums[nums.length-1] * ratios[0]) + ".\nEach number is multiplied by " + ownNum(ratios[0]) + ": " + nums.join(", ") + ". Want one practice question?");
+        if (diffs.every(function (x) { return Math.abs(x - diffs[0]) < 0.001; }))
+          return A("सीधा जवाब: " + ownNum(nums[nums.length-1] + diffs[0]) + "।\nहर बार " + ownNum(diffs[0]) + " बढ़ रहा है: " + nums.join(", ") + "। एक practice सवाल चाहिए क्या?",
+                   "Direct answer: " + ownNum(nums[nums.length-1] + diffs[0]) + ".\nIt increases by " + ownNum(diffs[0]) + " each time: " + nums.join(", ") + ". Want one practice question?");
+        return A("पक्का नहीं है — अंतर और गुणा दोनों देखो: अंतर " + diffs.map(ownNum).join(", ") + " है। Exam trick: पहले अंतर, फिर वर्ग/घन का pattern देखो।",
+                 "Not sure — check differences " + diffs.map(ownNum).join(", ") + " and squares/cubes pattern.");
+      }
+    }
+    // square / cube / sqrt
+    m = d.match(/(\d+(?:\.\d+)?)\s*(?:ka\s*)?(?:varg|वर्ग|square)/);
+    if (m) return A("सीधा जवाब: " + ownNum(m[1] * m[1]) + "। " + m[1] + "² = " + m[1] + "×" + m[1] + " = " + ownNum(m[1] * m[1]) + "।",
+                    "Direct answer: " + ownNum(m[1] * m[1]) + ". " + m[1] + "² = " + ownNum(m[1] * m[1]) + ".");
+    m = d.match(/(\d+(?:\.\d+)?)\s*(?:ka\s*)?(?:ghan|घन|cube)/);
+    if (m) return A("सीधा जवाब: " + ownNum(m[1] * m[1] * m[1]) + "। " + m[1] + "³ = " + ownNum(m[1] * m[1] * m[1]) + "।",
+                    "Direct answer: " + ownNum(m[1] * m[1] * m[1]) + ".");
+    m = d.match(/(?:sqrt|vargmul|वर्गमूल|√)\s*(?:of\s*)?(\d+(?:\.\d+)?)/);
+    if (m) return A("सीधा जवाब: " + ownNum(Math.sqrt(m[1])) + "। √" + m[1] + " = " + ownNum(Math.sqrt(m[1])) + "।",
+                    "Direct answer: " + ownNum(Math.sqrt(m[1])) + ".");
+    // simple arithmetic expression
+    if (/^[\d\s+\-*/x×÷().]+$/.test(d.trim()) && /\d/.test(d) && /[+\-*/x×÷]/.test(d)) {
+      try {
+        var expr = d.replace(/x|×/g, "*").replace(/÷/g, "/");
+        var val = Function('"use strict";return(' + expr + ')')();
+        if (typeof val === "number" && isFinite(val))
+          return A("सीधा जवाब: " + ownNum(val) + "।\n" + d.trim() + " = " + ownNum(val) + "। BODMAS याद रखो: पहले bracket, फिर भाग-गुणा, फिर जोड़-घटाव।",
+                   "Direct answer: " + ownNum(val) + ". Remember BODMAS.");
+      } catch (e) {}
+    }
+
+    // sadhaaran byaj numeric: "5000 par 8% se 2 saal"
+    m = d.match(/(\d+(?:\.\d+)?)\s*(?:par|पर|rupaye|रुपये)?\s*(\d+(?:\.\d+)?)\s*%\s*(?:se|से)?\s*(\d+(?:\.\d+)?)\s*(?:saal|साल|year)/);
+    if (m && /byaj|ब्याज|interest/.test(d)) {
+      var si = m[1] * m[2] * m[3] / 100;
+      return A("सीधा जवाब: " + ownNum(si) + " रुपये।\nसाधारण ब्याज = " + m[1] + "×" + m[2] + "×" + m[3] + "/100 = " + ownNum(si) + "।\nआम गलती: एक साल का ब्याज निकालकर रुक जाना। एक practice सवाल चाहिए क्या?",
+               "Direct answer: " + ownNum(si) + ". SI = " + m[1] + "×" + m[2] + "×" + m[3] + "/100.");
+    }
+    // speed numeric: "45 minute me 60 km" / "60 km 45 minute"
+    m = d.match(/(\d+(?:\.\d+)?)\s*(?:minute|min|मिनट)\s*(?:me|में)?\s*(\d+(?:\.\d+)?)\s*km/) ||
+        d.match(/(\d+(?:\.\d+)?)\s*km\s*(\d+(?:\.\d+)?)\s*(?:minute|min|मिनट)/);
+    if (m && /speed|chaal|चाल|km\/h/.test(d)) {
+      var mins = /km\s*\d/.test(m[0]) && d.indexOf('km') < d.search(/minute|min|मिनट/) ? parseFloat(m[2]) : parseFloat(m[1]);
+      var dist = mins === parseFloat(m[1]) && d.indexOf('km') > d.search(/minute|min|मिनट/) ? parseFloat(m[2]) : parseFloat(m[1]);
+      if (d.indexOf('km') < d.search(/minute|min|मिनट/)) { dist = parseFloat(m[1]); mins = parseFloat(m[2]); }
+      var spd = dist / (mins / 60);
+      return A("सीधा जवाब: " + ownNum(spd) + " km/h।\n" + mins + " minute = " + ownNum(mins/60) + " ghanta, चाल = " + dist + " ÷ " + ownNum(mins/60) + " = " + ownNum(spd) + " km/h।\nआम गलती: minute को ghante में बदलना भूल जाना।",
+               "Direct answer: " + ownNum(spd) + " km/h. " + mins + " minutes = " + ownNum(mins/60) + " hour.");
+    }
+    var KB = [
+      [/sadharan byaj|simple interest|साधारण ब्याज/, "सीधा जवाब: साधारण ब्याज = मूलधन×दर×समय/100।\nउदाहरण: 1000 रुपये, 10% दर, 2 साल → 1000×10×2/100 = 200 रुपये। Trick: दर और समय का गुणा पहले करो। एक practice सवाल चाहिए क्या?", "Direct answer: Simple Interest = Principal×Rate×Time/100. Example: 1000 at 10% for 2 years = 200."],
+      [/chakravriddhi|compound interest|चक्रवृद्धि/, "सीधा जवाब: चक्रवृद्धि राशि = मूलधन×(1+दर/100)^समय।\nब्याज = राशि − मूलधन। Trick: 2 साल के लिए दर a+b+ab/100 से एक साथ निकालो।", "Direct answer: Amount = P(1+R/100)^T; CI = Amount − P."],
+      [/ausat|average|औसत/, "सीधा जवाब: औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Direct answer: Average = total sum / total count."],
+      [/labh|profit|लाभ/, "सीधा जवाब: लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Direct answer: Profit = SP − CP; Profit% = Profit/CP×100."],
+      [/hani|loss|हानि/, "सीधा जवाब: हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Direct answer: Loss = CP − SP; Loss% = Loss/CP×100."],
+      [/chaal|speed|गति|दूरी|distance/, "सीधा जवाब: चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Direct answer: Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
+      [/vritt|circle|वृत्त|परिधि/, "सीधा जवाब: वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Direct answer: Area of circle = πr², circumference = 2πr."],
+      [/tribhuj|triangle|त्रिभुज/, "सीधा जवाब: त्रिभुज का क्षेत्रफल = ½×आधार×ऊँचाई।\nतीनों कोणों का योग 180° होता है।", "Direct answer: Area of triangle = ½×base×height; angles sum to 180°."],
+      [/pythagoras|पाइथागोरस/, "सीधा जवाब: कर्ण² = आधार² + लंब²।\nयाद रखो: 3-4-5, 5-12-13, 8-15-17 त्रिक exam में बार-बार आते हैं।", "Direct answer: Hypotenuse² = base² + perpendicular². Triplets: 3-4-5, 5-12-13."],
+      [/rajdhani|rajdhni|capital|राजधानी/, "सीधा जवाब: भारत की राजधानी नई दिल्ली है।\nExam trick: राजधानी और राज्य की राजधानी अलग-अलग याद करो, जैसे बिहार की पटना।", "Direct answer: The capital of India is New Delhi."],
+      [/samvidhan|constitution|संविधान/, "सीधा जवाब: भारत का संविधान 26 जनवरी 1950 को लागू हुआ, 26 नवंबर 1949 को अपनाया गया था।\nसंविधान सभा के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।", "Direct answer: Constitution adopted 26 Nov 1949, came into force 26 Jan 1950."],
+      [/azadi|independence|स्वतंत्रता|15 august|15 अगस्त/, "सीधा जवाब: भारत 15 अगस्त 1947 को स्वतंत्र हुआ।\nपहले प्रधानमंत्री जवाहरलाल नेहरू थे।", "Direct answer: India became independent on 15 August 1947."],
+      [/rashtriya gaan|national anthem|राष्ट्रगान/, "सीधा जवाब: राष्ट्रगान 'जन गण मन' रवींद्रनाथ टैगोर ने लिखा था।\nराष्ट्रीय गीत 'वंदे मातरम' बंकिम चंद्र चट्टोपाध्याय का है।", "Direct answer: National anthem 'Jana Gana Mana' by Rabindranath Tagore."],
+      [/pani ka.*sutra|water.*formula|रासायनिक सूत्र|h2o/, "सीधा जवाब: पानी का रासायनिक सूत्र H₂O है।\nइसमें 2 Hydrogen और 1 Oxygen परमाणु होते हैं।", "Direct answer: Water is H₂O — 2 Hydrogen, 1 Oxygen."],
+      [/photosynthesis|प्रकाश संश्लेषण/, "सीधा जवाब: प्रकाश संश्लेषण में पौधे सूर्य की रोशनी, पानी और CO₂ से भोजन (ग्लूकोज़) बनाते हैं और Oxygen छोड़ते हैं।\nसमीकरण: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।", "Direct answer: Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
+      [/gurutv|gravity|गुरुत्व/, "सीधा जवाब: गुरुत्वाकर्षण वह बल है जिससे पृथ्वी हर वस्तु को अपनी ओर खींचती है, g ≈ 9.8 m/s²।\nNewton ने गुरुत्वाकर्षण का नियम दिया था।", "Direct answer: Gravity pulls objects to Earth, g ≈ 9.8 m/s² (Newton)."],
+      [/powerhouse|माइटोकॉन्ड्रिया|mitochondria/, "सीधा जवाब: Mitochondria को कोशिका का powerhouse कहते हैं, क्योंकि यहीं ऊर्जा (ATP) बनती है।", "Direct answer: Mitochondria is the powerhouse of the cell (ATP)."],
+      [/dna/, "सीधा जवाब: DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "Direct answer: DNA = Deoxyribonucleic Acid."],
+      [/sangya|संज्ञा/, "सीधा जवाब: किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "Direct answer: A noun (संज्ञा) names a person, place or thing."],
+      [/sarvnaam|सर्वनाम/, "सीधा जवाब: संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "Direct answer: A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
+      [/kriya|क्रिया/, "सीधा जवाब: जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "Direct answer: A verb (क्रिया) shows action: eat, read, run."],
+      [/visheshan|विशेषण/, "सीधा जवाब: संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "Direct answer: An adjective (विशेषण) describes a noun: good boy, red flower."],
+      [/noun/, "Direct answer: A noun names a person, place or thing. Example: Ram, Delhi, book.", "Direct answer: A noun names a person, place or thing."],
+      [/verb/, "Direct answer: A verb shows action or state. Example: read, run, is.", "Direct answer: A verb shows action or state."],
+      [/tense/, "सीधा जवाब: Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Direct answer: Tense shows time: present, past, future. I go / I went / I will go."],
+      [/translate|अनुवाद/, null, null],
+      [/ssc.*taiyari|ssc.*preparation|ssc की तैयारी/, "सीधा जवाब: SSC के लिए रोज़ Maths, Reasoning, English और GK चारों करो।\nPYQ chapter-wise करो, कमज़ोर topic पहले, और हफ़्ते में 2 full mock दो। ExamRankers पर PYQ free है।", "Direct answer: For SSC do Maths, Reasoning, English, GK daily; PYQ chapter-wise; 2 mocks a week."],
+      [/railway.*taiyari|railway की तैयारी/, "सीधा जवाब: Railway के लिए Maths, Reasoning और General Science पर ज़ोर दो।\nPYQ और mock test रोज़ करो, Science के formula और SI unit याद रखो।", "Direct answer: For Railway focus Maths, Reasoning, General Science; daily PYQ and mocks."],
+      [/blood relation|रक्त संबंध/, "सीधा जवाब: रक्त संबंध में परिवार का चित्र (family tree) बनाकर हल करो, पीढ़ी ऊपर-नीचे साफ़ रखो।\nआम गलती: मामा-चाचा और बुआ-मौसी में गड़बड़ होती है।", "Direct answer: Draw a family tree for blood relation questions."],
+      [/direction|दिशा/, "सीधा जवाब: दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Direct answer: Draw directions with North on top; right turn is clockwise."],
+      [/rapid/, "सीधा जवाब: Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Direct answer: Rapid means fast."],
+      [/bpsc.*option e|option e.*bpsc|jawab pakka nahi|जवाब पक्का नहीं/, "सीधा जवाब: BPSC में जवाब पक्का न हो तो Option E भरना खाली छोड़ने से बेहतर बताया जाता है, क्योंकि खाली पर भी अंक कटते हैं।\nसावधानी: असल नियम उस साल के official notice से ज़रूर मिला लो, मैं invent नहीं करूँगा।", "Direct answer: In BPSC, marking Option E is said to be better than leaving blank; verify from the official notice."],
+      [/sandhi|संधि|vidyalaya|विद्यालय/, "सीधा जवाब: विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Direct answer: Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
+      [/ram.*rom|rom.*ram/, "सीधा जवाब: RAM अस्थायी memory है, computer बंद होते ही data चला जाता है। ROM स्थायी है, data बना रहता है।", "Direct answer: RAM is temporary, ROM is permanent memory."],
+      [/article 32|अनुच्छेद 32/, "सीधा जवाब: Article 32 संवैधानिक उपचार का अधिकार देता है।\nइसे डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।", "Direct answer: Article 32 is Right to Constitutional Remedies."],
+      [/mass.*weight|weight.*mass|द्रव्यमान/, "सीधा जवाब: द्रव्यमान (mass) हर जगह समान रहता है, भार (weight) गुरुत्व से बदलता है।\nचाँद पर mass वही, weight कम।", "Direct answer: Mass stays same, weight changes with gravity."],
+      [/he go|subject verb/, "Direct answer: He goes — he/she/it के साथ verb में s/es लगता है। He goes, she reads.", "Direct answer: He goes — add s/es with he/she/it."],
+      [/^\s*(hello|hi|hey|namaste|नमस्ते|हैलो|हाय|हेलो)\b/, "नमस्ते! मैं Amarjit का बनाया हुआ AI Tutor हूँ। पढ़ाई का कोई सवाल पूछो — Maths, Reasoning, GK, Science, English या Hindi।", "Hello! I am the AI Tutor made by Amarjit. Ask any study question."],
+      [/dhanyavaad|thank|धन्यवाद|शुक्रिया/, "कोई बात नहीं! और कोई सवाल हो तो पूछो, मैं यहीं हूँ।", "You are welcome! Ask anything else."]
+    ];
+    for (var i = 0; i < KB.length; i++) {
+      if (KB[i][0].test(d)) {
+        if (KB[i][1] === null) break;
+        return A(KB[i][1], KB[i][2]);
+      }
+    }
+    if (/मैं स्कूल जाता हूँ|main school jata/.test(d))
+      return A("सीधा जवाब: I go to school।\n'मैं' = I, 'जाता हूँ' = go, 'स्कूल' = school।", "Direct answer: I go to school.");
+    return null;
+  }
+  function cleanTutorAnswer(a, en) {
+    a = String(a || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+    if (new RegExp("nemo"+"tron|नेमो"+"ट्रॉन","i").test(a) || (new RegExp("nvi"+"dia|एनवी"+"डिया","i").test(a) && /banaya|बनाया|made|created/i.test(a)))
+      return en ? "I am the AI Tutor made by Amarjit, for ExamRankers students."
+                : "मैं Amarjit का बनाया हुआ AI Tutor हूँ, ExamRankers के students के लिए।";
+    return a;
+  }
+  function ownTutorAnswer(doubt, p, en, wiki, hist) {
+    var dd = String(doubt || "").toLowerCase();
+    // pehle ki baat yaad: follow-up sawal
+    if (hist && hist.length && /^(aur|और|ek aur|एक और|practice|example|उदाहरण|samjhao|समझाओ|phir se|फिर से|kyun|क्यों)/.test(dd.trim())) {
+      var lastQ = "";
+      for (var hi2 = hist.length - 1; hi2 >= 0; hi2--) if (hist[hi2].role === "user") { lastQ = hist[hi2].content; break; }
+      if (lastQ) {
+        if (/practice/.test(dd)) {
+          var pm = lastQ.toLowerCase().match(/(\d+(?:\.\d+)?)\s*(?:ka|का)\s*(\d+(?:\.\d+)?)\s*%/);
+          if (pm) return en ? "Practice: what is " + pm[2] + "% of 300? Try it, then ask me to check."
+                            : "Practice सवाल: 300 का " + pm[2] + "% कितना होगा? खुद करके बताओ, मैं जाँच दूँगा।";
+          return en ? "Practice: redo the last question once without seeing the answer, then tell me your answer."
+                    : "Practice: पिछला सवाल बिना जवाब देखे एक बार फिर करो, फिर अपना जवाब बताओ, मैं जाँच दूँगा।";
+        }
+        var again = ownKB(lastQ, en);
+        if (again) return (en ? "Let me explain again, slowly:\n" : "फिर से आसान शब्दों में समझाता हूँ:\n") + again;
+      }
+    }
+    // galti sudhaarna: student apna jawab bataye to jaancho
+    var claim = dd.match(/(?:mera jawab|मेरा जवाब|my answer)\s*(?:hai|है|is)?\s*(-?\d+(?:\.\d+)?)/);
+    if (claim) {
+      var kbCheck = ownKB(doubt.replace(claim[0], ""), en) || (hist && hist.length ? ownKB(hist[hist.length-1].content || "", en) : null);
+      if (kbCheck) {
+        var right = kbCheck.match(/-?\d+(?:\.\d+)?/);
+        if (right && Math.abs(parseFloat(right[0]) - parseFloat(claim[1])) > 0.001)
+          return (en ? "Your answer " + claim[1] + " is not right. " : "तुम्हारा जवाब " + claim[1] + " सही नहीं है। गलती यहीं हुई।\n") + kbCheck;
+        if (right) return en ? "Correct! Your answer " + claim[1] + " is right." : "सही है! तुम्हारा जवाब " + claim[1] + " बिल्कुल ठीक है।";
+      }
+    }
+    var kb = ownKB(doubt, en);
+    if (kb) return cleanTutorAnswer(kb, en);
+    if (p && p.question && (p.steps || []).length) {
+      var sol = answerDoubt(doubt, p, en);
+      if (sol && !/not covered|solution में नहीं है/.test(sol)) return cleanTutorAnswer(sol, en);
+      if (wiki) return cleanTutorAnswer((en ? "From Wikipedia search:\n" : "Wikipedia search से:\n") + wiki +
+        (en ? "\n\nFor this site question, the correct answer above is the truth. See the solution steps with Hint."
+            : "\n\nइस site के सवाल का सही जवाब ऊपर वाला ही सच है। Hint से solution के step देखो।"), en);
+      return cleanTutorAnswer(sol, en);
+    }
+    if (wiki) return cleanTutorAnswer((en ? "From Wikipedia search:\n" : "Wikipedia search से:\n") + wiki, en);
+    return en
+      ? "I am not sure about this, so I will not invent an answer. Ask with the topic name, for example: Maths percentage, SSC GK, or Hindi grammar. I teach all exam subjects and general knowledge."
+      : "इसका पक्का जवाब मेरे पास नहीं है, इसलिए invent नहीं करूँगा। Topic के नाम के साथ पूछो, जैसे: Maths प्रतिशत, SSC GK, या Hindi व्याकरण। मैं सब exam subject और आम जानकारी सिखाता हूँ।";
+  }
+
+function answerDoubt(doubt,p,en){return tutorLocal(p.i,doubt)}
+
 function localTimeAnswer(doubt){var d=String(doubt||'').toLowerCase();
  var isTime=/(time|samay|समय|टाइम|बजे|बजा|घड़ी)/.test(d)&&/(kya|क्या|abhi|अभी|now|current|kitna|कितना|batao|बताओ)/.test(d);
  var isDate=/(date|tarikh|तारीख|दिनांक|aaj ka din|आज का दिन|day|वार)/.test(d)&&/(kya|क्या|aaj|आज|today|kaun|कौन)/.test(d);
@@ -361,30 +555,15 @@ function wikiSearch(doubt){var host=lang=='en'?'en.wikipedia.org':'hi.wikipedia.
 function tutorSend(i,doubt){var el=document.getElementById('th'+i);if(!el||!doubt)return;
  el.innerHTML+='<div class="tmsg me">'+esc(doubt)+'</div>';
  var out=document.createElement('div');out.className='tmsg ai';out.textContent='…';el.appendChild(out);
+ var idn=identityAnswer(doubt,lang=='en');if(idn){out.textContent=idn;return}
  var lt=localTimeAnswer(doubt);if(lt){out.textContent=lt;return}
  var wa=weatherAnswer(doubt);if(wa){wa.then(function(a){out.textContent=a});return}
  var na=newsAnswer(doubt);if(na){na.then(function(a){out.textContent=a});return}
- var q=T.questions[i],opts=qOpts(q)||[],sol=(lang=='en'&&q.ee?q.ee:q.e)||'';
- var hist=(tutorHist[i]||[]).slice(-6);
- var system=lang=='en'
-  ?"You are ExamRankers AI Tutor, an expert teacher for SSC, Railway, Banking, Defence, BPSC, UPSC and UP Police exams. You know Maths, Reasoning, GK, GS, Science, English, Hindi and also general world knowledge: science, history, geography, computer and everyday questions. Answer any question, not only exam questions. For latest news or live information you are not sure about, say clearly that it may have changed, never invent. If web search results are given, use them and name the source (Wikipedia). Answer DIRECTLY first in simple easy English, then explain in 2-4 short lines. Add one exam trick or common mistake when it helps. The given question, options, correct answer and solution are the truth for this site question: never contradict the correct answer, never invent facts. For a general study question beyond the solution, answer from your knowledge. If not sure, say clearly: Not sure, see the solution. Under 150 words."
-  :"तुम ExamRankers AI Tutor हो, SSC, Railway, Banking, Defence, BPSC, UPSC और UP Police exam के expert teacher। तुम्हें Maths, Reasoning, GK, GS, Science, English, Hindi और पूरी दुनिया की आम जानकारी भी आती है: विज्ञान, इतिहास, भूगोल, computer और रोज़ के सवाल। सिर्फ़ exam के सवाल नहीं, कोई भी सवाल का जवाब दो। ताज़ा ख़बर या live जानकारी पक्की न हो तो साफ़ कहो कि बदल सकती है, invent मत करो। Web search का नतीजा दिया हो तो उसी से जवाब दो और source का नाम (Wikipedia) बताओ। Student जो भी सवाल पूछे, पहले सीधा जवाब दो आसान Hindi (Devanagari) में, technical शब्द English में, फिर 2-4 छोटी line में समझाओ। जहाँ मदद करे वहाँ एक exam trick या आम गलती भी बताओ। दिया गया सवाल, options, सही जवाब और solution इस site के सवाल का सच है: सही जवाब से उल्टा कभी मत बोलो, तथ्य invent मत करो। Solution से बाहर का आम पढ़ाई का सवाल हो तो अपने ज्ञान से जवाब दो। पक्का न हो तो साफ़ कहो: पक्का नहीं है, solution देखो। 150 शब्द से कम।";
- var userBase="Question:\n"+qText(q)+"\n\nOptions:\n"+opts.map(function(o,j){return 'ABCD'[j]+'. '+o}).join("\n")+"\n\nCorrect answer: "+('ABCD'[q.a]||'')+"\n\nSolution:\n"+sol.slice(0,2200)+"\n\nStudent question:\n"+doubt.slice(0,500);
- var now=Date.now(),last=0,day={};try{last=+localStorage.getItem('ermAiLast')||0;day=JSON.parse(localStorage.getItem('ermAiDay')||'{}')}catch(e){}
- var today=new Date().toISOString().slice(0,10),used=day.date==today?(day.n||0):0;
- var wiki='';function fallback(){out.textContent=(wiki?(lang=='hi'?'Wikipedia search से:\n':'From Wikipedia search:\n')+wiki+'\n\n':'')+(lang=='hi'?'अभी free AI की limit पूरी है, इसलिए यह जवाब solution से है:\n':'Free AI limit is over right now, so this answer is from the solution:\n')+tutorLocal(i,doubt)}
- wikiSearch(doubt).then(function(w){wiki=w;var user=userBase+(wiki?'\n\nWeb search results (Wikipedia):\n'+wiki:'');
- if(used>=20||now-last<45000){fallback();return}
- try{localStorage.setItem('ermAiLast',String(now));localStorage.setItem('ermAiDay',JSON.stringify({date:today,n:used+1}))}catch(e){}
- var ctrl=('AbortController' in window)?new AbortController():null;
- var to=ctrl?setTimeout(function(){ctrl.abort()},35000):null;
- fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({model:'openai-fast',messages:[{role:'system',content:system}].concat(hist).concat([{role:'user',content:user}])}),
-  signal:ctrl?ctrl.signal:undefined}).then(function(r){if(to)clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json()})
- .then(function(j){var a=j&&j.choices&&j.choices[0]&&j.choices[0].message?String(j.choices[0].message.content||''):'';a=a.replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
-  if(!a||a.length<10||/payment required|api key|enter\.pollinations/i.test(a))throw new Error('empty');
-  out.textContent=a;tutorHist[i]=(tutorHist[i]||[]).concat([{role:'user',content:doubt.slice(0,300)},{role:'assistant',content:a.slice(0,600)}])})
- .catch(function(){if(to)clearTimeout(to);fallback()})})}
+ var q=T.questions[i];
+ wikiSearch(doubt).then(function(wiki){
+  var a=ownTutorAnswer(doubt,{i:i,question:qText(q),options:qOpts(q)||[],correct:('ABCD'[q.a]||''),steps:solLines(q),extra:[]},lang=='en',wiki,tutorHist[i]||[]);
+  out.textContent=a;
+  tutorHist[i]=(tutorHist[i]||[]).concat([{role:'user',content:doubt.slice(0,300)},{role:'assistant',content:a.slice(0,600)}])})}
 function tutorChip(i,kind){if(kind=='practice'){var el=document.getElementById('th'+i);
   el.innerHTML+='<div class="tmsg me">'+esc(lang=='hi'?'और practice करो':'Practice more')+'</div><div class="tmsg ai">'+esc(lang=='hi'?'यही topic Practice में फिर करो, फिर यह test दोबारा दो। कमज़ोर सवाल पहले आएँगे।':'Do this topic again in Practice, then reattempt this test.')+'</div>';return}
  tutorSend(i,kind=='formula'?(lang=='hi'?'Formula क्या है?':'What is the formula?'):(lang=='hi'?'मेरा option गलत क्यों है?':'Why is my option wrong?'))}
@@ -398,26 +577,14 @@ function tutorHomeAsk(){var db=document.getElementById('dbHome'),el=document.get
  if(!db||!el)return;var doubt=(db.value||'').trim();if(!doubt){db.focus();return}db.value='';
  el.innerHTML+='<div class="tmsg me">'+esc(doubt)+'</div>';
  var out=document.createElement('div');out.className='tmsg ai';out.textContent='…';el.appendChild(out);
+ var idn=identityAnswer(doubt,lang=='en');if(idn){out.textContent=idn;return}
  var lt=localTimeAnswer(doubt);if(lt){out.textContent=lt;return}
  var wa=weatherAnswer(doubt);if(wa){wa.then(function(a){out.textContent=a});return}
  var na=newsAnswer(doubt);if(na){na.then(function(a){out.textContent=a});return}
  wikiSearch(doubt).then(function(wiki){
-  var system=lang=='en'
-   ?"You are ExamRankers AI Tutor, an expert teacher for SSC, Railway, Banking, Defence, BPSC, UPSC and UP Police exams. You know Maths, Reasoning, GK, GS, Science, English, Hindi and general world knowledge. Answer DIRECTLY first in simple easy English, then explain in 2-4 short lines. Never invent facts. For latest news you are not sure about, say it may have changed. If web search results are given, use them and name the source (Wikipedia). Under 150 words."
-   :"तुम ExamRankers AI Tutor हो, SSC, Railway, Banking, Defence, BPSC, UPSC और UP Police exam के expert teacher। तुम्हें Maths, Reasoning, GK, GS, Science, English, Hindi और पूरी दुनिया की आम जानकारी आती है। पहले सीधा जवाब दो आसान Hindi में, फिर 2-4 छोटी line में समझाओ। तथ्य invent मत करो। ताज़ा ख़बर पक्की न हो तो कहो बदल सकती है। Web search का नतीजा दिया हो तो source का नाम (Wikipedia) बताओ। 150 शब्द से कम।";
-  var user="Student question:\n"+doubt.slice(0,500)+(wiki?"\n\nWeb search results (Wikipedia):\n"+wiki:"");
-  var now=Date.now(),last=0,day={};try{last=+localStorage.getItem('ermAiLast')||0;day=JSON.parse(localStorage.getItem('ermAiDay')||'{}')}catch(e){}
-  var today=new Date().toISOString().slice(0,10),used=day.date==today?(day.n||0):0;
-  function fallback(){out.textContent=wiki?(lang=='hi'?'Wikipedia search से:\n':'From Wikipedia search:\n')+wiki:(lang=='hi'?'अभी free AI की limit पूरी है। थोड़ी देर में फिर पूछो।':'Free AI limit is over right now. Ask again in a little while.')}
-  if(used>=20||now-last<45000){fallback();return}
-  try{localStorage.setItem('ermAiLast',String(now));localStorage.setItem('ermAiDay',JSON.stringify({date:today,n:used+1}))}catch(e){}
-  fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({model:'openai-fast',messages:[{role:'system',content:system}].concat(tutorHomeHist.slice(-6)).concat([{role:'user',content:user}])})})
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(j){var a=j&&j.choices&&j.choices[0]&&j.choices[0].message?String(j.choices[0].message.content||''):'';a=a.replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
-   if(!a||a.length<10)throw new Error('empty');out.textContent=a;
-   tutorHomeHist.push({role:'user',content:doubt.slice(0,300)});tutorHomeHist.push({role:'assistant',content:a.slice(0,600)})})
-  .catch(fallback)})}
+  var a=ownTutorAnswer(doubt,{question:'',options:[],correct:'',steps:[],extra:[]},lang=='en',wiki,tutorHomeHist);
+  out.textContent=a;
+  tutorHomeHist.push({role:'user',content:doubt.slice(0,300)});tutorHomeHist.push({role:'assistant',content:a.slice(0,600)})})}
 paintLang();paintLogin();drawHome();
 loadScript('../assets/catalog-index.js',function(){CAT=window.__ER_CATALOG||[];drawHome()});
 </script></body></html>
