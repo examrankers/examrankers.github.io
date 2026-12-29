@@ -1,4 +1,4 @@
-/* ExamRankers AI Tutor v1008 (29 Dec 2026) — Amarjit ka banaya apna tutor system: site ke sawal+solution, apne niyam aur apna gyaan, search/time/weather/news source ke saath. Koi dusra AI model nahi.
+/* ExamRankers AI Tutor v1005 (29 Dec 2026) — Amarjit ka banaya apna tutor system: site ke sawal+solution, apne niyam aur apna gyaan, search/time/weather/news source ke saath. Koi dusra AI model nahi.
    Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
    limit/fail par phone par solution-based tutor fallback, student
    atka nahi. Naam/email AI ko kabhi nahi, sirf sawal+solution+doubt.
@@ -543,20 +543,6 @@
       learnSave(doubt, wikiAns, "Wikipedia");
       return cleanTutorAnswer(wikiAns + (en ? "\nI have learned this for next time." : "\nयह मैंने अगली बार के लिए सीख लिया है।"), en);
     }
-    /* Brain: jawab seedha na mile to sambandhit topic dhoondh kar samjhao,
-       seekhne ka rasta do, invent mat karo. */
-    var rel = [];
-    try {
-      var qw = dd.split(/\s+/).filter(function (w) { return w.length >= 4; });
-      (window.ER_KB || []).forEach(function (e) {
-        var kk = String(e[0] || "").toLowerCase();
-        for (var qi = 0; qi < qw.length; qi++) if (kk.indexOf(qw[qi]) >= 0) { rel.push(e[0].split("|")[0]); break; }
-      });
-    } catch (e) {}
-    rel = rel.filter(function (v, i) { return rel.indexOf(v) === i; }).slice(0, 3);
-    if (rel.length) return en
-      ? "I do not have a certain answer for this exact question, so I will not invent one. But this is related to: " + rel.join(", ") + ". Ask me any of these and I will explain it step by step with an example."
-      : "इस exact सवाल का पक्का जवाब मेरे पास नहीं है, इसलिए invent नहीं करूँगा। पर यह इन topic से जुड़ा है: " + rel.join(", ") + "। इनमें से कोई पूछो, मैं example के साथ step-by-step समझाऊँगा।";
     return en
       ? "I am not sure about this, so I will not invent an answer. Ask with the topic name, for example: Maths percentage, SSC GK, or Hindi grammar. I teach all exam subjects and general knowledge."
       : "इसका पक्का जवाब मेरे पास नहीं है, इसलिए invent नहीं करूँगा। Topic के नाम के साथ पूछो, जैसे: Maths प्रतिशत, SSC GK, या Hindi व्याकरण। मैं सब exam subject और आम जानकारी सिखाता हूँ।";
@@ -666,6 +652,24 @@
                   : "अभी खबर नहीं आ पाई। पुरानी खबर को आज की नहीं कहूँगा। थोड़ी देर में फिर पूछो।";
       });
   }
+
+  var brainPromise=null;
+  function brainSearch(doubt,en){
+    if(!brainPromise){
+      brainPromise=new Promise(function(resolve){
+        if(window.ERSearch){resolve(true);return;}
+        var sc=document.createElement("script");
+        sc.src="assets/tutor-search.js?v=1008";
+        sc.onload=function(){resolve(true);}; sc.onerror=function(){resolve(false);};
+        document.head.appendChild(sc);
+        setTimeout(function(){resolve(!!window.ERSearch);},4000);
+      });
+    }
+    return brainPromise.then(function(ok){
+      if(!ok||!window.ERSearch)return null;
+      return window.ERSearch.create("assets/tutor-index/").search(doubt,en);
+    }).catch(function(){return null;});
+  }
   function wikiSearch(doubt, en) {
     var host = en ? "en.wikipedia.org" : "hi.wikipedia.org";
     var url = "https://" + host + "/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch=" +
@@ -759,7 +763,7 @@
         kbLoad().then(function () {
           var quick = ownTutorAnswer(doubt, p, en, "", hist);
           if (quick && !/पक्का जवाब मेरे पास नहीं है|I am not sure about this/.test(quick)) return { wiki: "", quick: quick };
-          return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; });
+          return brainSearch(doubt, en).then(function (brain) { if (brain) return { wiki: "", quick: brain }; return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; }); });
         }).then(function (res) { var wiki = res.wiki;
           var a = res.quick || ownTutorAnswer(doubt, p, en, wiki, hist);
           out.textContent = a;
@@ -891,7 +895,7 @@
           var p0 = { question: "", options: [], correct: "", steps: [], extra: [] };
           var quick = ownTutorAnswer(doubt, p0, en, "", hist);
           if (quick && !/पक्का जवाब मेरे पास नहीं है|I am not sure about this/.test(quick)) return { wiki: "", quick: quick };
-          return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; });
+          return brainSearch(doubt, en).then(function (brain) { if (brain) return { wiki: "", quick: brain }; return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; }); });
         }).then(function (res) { var wiki = res.wiki;
           var p = { question: "", options: [], correct: "", steps: [], extra: [] };
           var a = res.quick || ownTutorAnswer(doubt, p, en, wiki, hist);
