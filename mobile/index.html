@@ -300,7 +300,7 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1006" : "assets/tutor-kb.js?v=1006");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1008" : "assets/tutor-kb.js?v=1008");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -781,6 +781,9 @@ function newsAnswer(doubt) {
                 : "अभी खबर नहीं आ पाई। पुरानी खबर को आज की नहीं कहूँगा। थोड़ी देर में फिर पूछो।";
     });
 }
+
+var brainPromise=null;
+function brainSearch(doubt,en){if(!brainPromise){brainPromise=new Promise(function(resolve){if(window.ERSearch){resolve(true);return;}var sc=document.createElement("script");sc.src="../assets/tutor-search.js?v=1008";sc.onload=function(){resolve(true);};sc.onerror=function(){resolve(false);};document.head.appendChild(sc);setTimeout(function(){resolve(!!window.ERSearch);},4000);});}return brainPromise.then(function(ok){if(!ok||!window.ERSearch)return null;return window.ERSearch.create("../assets/tutor-index/").search(doubt,en);}).catch(function(){return null;});}
 function wikiSearch(doubt){var host=lang=='en'?'en.wikipedia.org':'hi.wikipedia.org';
  var url='https://'+host+'/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch='+encodeURIComponent(String(doubt||'').slice(0,200));
  var ctrl=('AbortController' in window)?new AbortController():null;
@@ -798,7 +801,7 @@ function tutorSend(i,doubt){var el=document.getElementById('th'+i);if(!el||!doub
  var wa=weatherAnswer(doubt);if(wa){wa.then(done);return}
  var na=newsAnswer(doubt);if(na){na.then(done);return}
  var q=T.questions[i];var pp={i:i,question:qText(q),options:qOpts(q)||[],correct:('ABCD'[q.a]||''),steps:solLines(q),extra:[]};
- kbLoad().then(function(){var quick=ownTutorAnswer(doubt,pp,lang=='en','',tutorHist[i]||[]);if(quick&&!/पक्का जवाब मेरे पास नहीं है|I am not sure/.test(quick))return{quick:quick};return wikiSearch(doubt).then(function(w){return{wiki:w}})}).then(function(res){
+ kbLoad().then(function(){var quick=ownTutorAnswer(doubt,pp,lang=='en','',tutorHist[i]||[]);if(quick&&!/पक्का जवाब मेरे पास नहीं है|I am not sure/.test(quick))return{quick:quick};return brainSearch(doubt,false).then(function(b){if(b)return{quick:b};return wikiSearch(doubt).then(function(w){return{wiki:w}})} )}).then(function(res){
   done(res.quick||ownTutorAnswer(doubt,pp,lang=='en',res.wiki,tutorHist[i]||[]))})}
 function tutorChip(i,kind){if(kind=='practice'){var el=document.getElementById('th'+i);
   el.innerHTML+='<div class="tmsg me">'+esc(lang=='hi'?'और practice करो':'Practice more')+'</div><div class="tmsg ai">'+esc(lang=='hi'?'यही topic Practice में फिर करो, फिर यह test दोबारा दो। कमज़ोर सवाल पहले आएँगे।':'Do this topic again in Practice, then reattempt this test.')+'</div>';return}
@@ -818,7 +821,7 @@ function tutorHomeAsk(){var db=document.getElementById('dbHome'),el=document.get
  var lt=localTimeAnswer(doubt);if(lt){done(lt);return}
  var wa=weatherAnswer(doubt);if(wa){wa.then(done);return}
  var na=newsAnswer(doubt);if(na){na.then(done);return}
- kbLoad().then(function(){var pp={question:'',options:[],correct:'',steps:[],extra:[]};var quick=ownTutorAnswer(doubt,pp,lang=='en','',tutorHomeHist);if(quick&&!/पक्का जवाब मेरे पास नहीं है|I am not sure/.test(quick))return{quick:quick};return wikiSearch(doubt).then(function(w){return{wiki:w}})}).then(function(res){
+ kbLoad().then(function(){var pp={question:'',options:[],correct:'',steps:[],extra:[]};var quick=ownTutorAnswer(doubt,pp,lang=='en','',tutorHomeHist);if(quick&&!/पक्का जवाब मेरे पास नहीं है|I am not sure/.test(quick))return{quick:quick};return brainSearch(doubt,false).then(function(b){if(b)return{quick:b};return wikiSearch(doubt).then(function(w){return{wiki:w}})} )}).then(function(res){
   done(res.quick||ownTutorAnswer(doubt,{question:'',options:[],correct:'',steps:[],extra:[]},lang=='en',res.wiki,tutorHomeHist))})}
 paintLang();paintLogin();drawHome();
 loadScript('../assets/catalog-index.js',function(){CAT=window.__ER_CATALOG||[];drawHome()});
