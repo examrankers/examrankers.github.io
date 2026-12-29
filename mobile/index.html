@@ -306,7 +306,7 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1025" : "assets/tutor-kb.js?v=1025");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1026" : "assets/tutor-kb.js?v=1026");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -565,11 +565,11 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
     var KB = [
       [/sadharan byaj|simple interest|साधारण ब्याज/, "detail में जवाब: साधारण ब्याज = मूलधन×दर×समय/100।\nउदाहरण: 1000 रुपये, 10% दर, 2 साल → 1000×10×2/100 = 200 रुपये। Trick: दर और समय का गुणा पहले करो। एक practice सवाल चाहिए क्या?", "Direct answer: Simple Interest = Principal×Rate×Time/100. Example: 1000 at 10% for 2 years = 200."],
       [/chakravriddhi|compound interest|चक्रवृद्धि/, "detail में जवाब: चक्रवृद्धि राशि = मूलधन×(1+दर/100)^समय।\nब्याज = राशि − मूलधन। Trick: 2 साल के लिए दर a+b+ab/100 से एक साथ निकालो।", "Direct answer: Amount = P(1+R/100)^T; CI = Amount − P."],
-      [/ausat|average|औसत/, "detail में जवाब: औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Direct answer: Average = total sum / total count."],
-      [/labh|profit|लाभ/, "detail में जवाब: लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Direct answer: Profit = SP − CP; Profit% = Profit/CP×100."],
-      [/hani|loss|हानि/, "detail में जवाब: हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Direct answer: Loss = CP − SP; Loss% = Loss/CP×100."],
-      [/chaal|speed|गति|दूरी|distance/, "detail में जवाब: चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Direct answer: Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
-      [/vritt|circle|वृत्त|परिधि/, "detail में जवाब: वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Direct answer: Area of circle = πr², circumference = 2πr."],
+      [/\bausat\b|\baverage\b|औसत/, "detail में जवाब: औसत = कुल योग / कुल संख्या।\nTrick: औसत से ऊपर-नीचे का अंतर बराबर करके भी निकाल सकते हो।", "Direct answer: Average = total sum / total count."],
+      [/\blabh\b|\bprofit\b|लाभ/, "detail में जवाब: लाभ = विक्रय मूल्य − क्रय मूल्य। लाभ% = लाभ/क्रय मूल्य×100।\nआम गलती: लाभ% हमेशा क्रय मूल्य पर निकालो, विक्रय मूल्य पर नहीं।", "Direct answer: Profit = SP − CP; Profit% = Profit/CP×100."],
+      [/\bhani\b|\bloss\b|हानि/, "detail में जवाब: हानि = क्रय मूल्य − विक्रय मूल्य। हानि% = हानि/क्रय मूल्य×100।", "Direct answer: Loss = CP − SP; Loss% = Loss/CP×100."],
+      [/\bchaal\b|\bspeed\b|गति|दूरी|\bdistance\b/, "detail में जवाब: चाल = दूरी/समय, दूरी = चाल×समय, समय = दूरी/चाल।\nkm/h को m/s में बदलने के लिए 5/18 से गुणा करो।", "Direct answer: Speed = Distance/Time. km/h to m/s: multiply by 5/18."],
+      [/\bvritt\b|\bcircle\b|वृत्त|परिधि/, "detail में जवाब: वृत्त का क्षेत्रफल = πr², परिधि = 2πr।\nπ = 22/7 रखो, r त्रिज्या है।", "Direct answer: Area of circle = πr², circumference = 2πr."],
       [/tribhuj|triangle|त्रिभुज/, "detail में जवाब: त्रिभुज का क्षेत्रफल = ½×आधार×ऊँचाई।\nतीनों कोणों का योग 180° होता है।", "Direct answer: Area of triangle = ½×base×height; angles sum to 180°."],
       [/pythagoras|पाइथागोरस/, "detail में जवाब: कर्ण² = आधार² + लंब²।\nयाद रखो: 3-4-5, 5-12-13, 8-15-17 त्रिक exam में बार-बार आते हैं।", "Direct answer: Hypotenuse² = base² + perpendicular². Triplets: 3-4-5, 5-12-13."],
       [/rajdhani|rajdhni|capital|राजधानी/, "detail में जवाब: भारत की राजधानी नई दिल्ली है।\nExam trick: राजधानी और राज्य की राजधानी अलग-अलग याद करो, जैसे बिहार की पटना।", "Direct answer: The capital of India is New Delhi."],
@@ -580,22 +580,22 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
       [/photosynthesis|प्रकाश संश्लेषण/, "detail में जवाब: प्रकाश संश्लेषण में पौधे सूर्य की रोशनी, पानी और CO₂ से भोजन (ग्लूकोज़) बनाते हैं और Oxygen छोड़ते हैं।\nसमीकरण: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।", "Direct answer: Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
       [/gurutv|gravity|गुरुत्व/, "detail में जवाब: गुरुत्वाकर्षण वह बल है जिससे पृथ्वी हर वस्तु को अपनी ओर खींचती है, g ≈ 9.8 m/s²।\nNewton ने गुरुत्वाकर्षण का नियम दिया था।", "Direct answer: Gravity pulls objects to Earth, g ≈ 9.8 m/s² (Newton)."],
       [/powerhouse|माइटोकॉन्ड्रिया|mitochondria/, "detail में जवाब: Mitochondria को कोशिका का powerhouse कहते हैं, क्योंकि यहीं ऊर्जा (ATP) बनती है।", "Direct answer: Mitochondria is the powerhouse of the cell (ATP)."],
-      [/dna/, "detail में जवाब: DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "Direct answer: DNA = Deoxyribonucleic Acid."],
+      [/\bdna\b/, "detail में जवाब: DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "Direct answer: DNA = Deoxyribonucleic Acid."],
       [/sangya|संज्ञा/, "detail में जवाब: किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "Direct answer: A noun (संज्ञा) names a person, place or thing."],
       [/sarvnaam|सर्वनाम/, "detail में जवाब: संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "Direct answer: A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
       [/kriya|क्रिया/, "detail में जवाब: जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "Direct answer: A verb (क्रिया) shows action: eat, read, run."],
       [/visheshan|विशेषण/, "detail में जवाब: संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "Direct answer: An adjective (विशेषण) describes a noun: good boy, red flower."],
-      [/noun/, "Direct answer: A noun names a person, place or thing. Example: Ram, Delhi, book.", "Direct answer: A noun names a person, place or thing."],
-      [/verb/, "Direct answer: A verb shows action or state. Example: read, run, is.", "Direct answer: A verb shows action or state."],
-      [/tense/, "detail में जवाब: Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Direct answer: Tense shows time: present, past, future. I go / I went / I will go."],
+      [/\bnoun\b/, "Direct answer: A noun names a person, place or thing. Example: Ram, Delhi, book.", "Direct answer: A noun names a person, place or thing."],
+      [/\bverb\b/, "Direct answer: A verb shows action or state. Example: read, run, is.", "Direct answer: A verb shows action or state."],
+      [/\btense\b/, "detail में जवाब: Tense समय बताता है — Present (अभी), Past (बीता), Future (आने वाला)।\nउदाहरण: I go (present), I went (past), I will go (future)।", "Direct answer: Tense shows time: present, past, future. I go / I went / I will go."],
       [/translate|अनुवाद/, null, null],
       [/ssc.*taiyari|ssc.*preparation|ssc की तैयारी/, "detail में जवाब: SSC के लिए रोज़ Maths, Reasoning, English और GK चारों करो।\nPYQ chapter-wise करो, कमज़ोर topic पहले, और हफ़्ते में 2 full mock दो। ExamRankers पर PYQ free है।", "Direct answer: For SSC do Maths, Reasoning, English, GK daily; PYQ chapter-wise; 2 mocks a week."],
       [/railway.*taiyari|railway की तैयारी/, "detail में जवाब: Railway के लिए Maths, Reasoning और General Science पर ज़ोर दो।\nPYQ और mock test रोज़ करो, Science के formula और SI unit याद रखो।", "Direct answer: For Railway focus Maths, Reasoning, General Science; daily PYQ and mocks."],
       [/blood relation|रक्त संबंध/, "detail में जवाब: रक्त संबंध में परिवार का चित्र (family tree) बनाकर हल करो, पीढ़ी ऊपर-नीचे साफ़ रखो।\nआम गलती: मामा-चाचा और बुआ-मौसी में गड़बड़ होती है।", "Direct answer: Draw a family tree for blood relation questions."],
-      [/direction|दिशा/, "detail में जवाब: दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Direct answer: Draw directions with North on top; right turn is clockwise."],
-      [/rapid/, "detail में जवाब: Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Direct answer: Rapid means fast."],
+      [/\bdirection\b|दिशा/, "detail में जवाब: दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Direct answer: Draw directions with North on top; right turn is clockwise."],
+      [/\brapid\b/, "detail में जवाब: Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Direct answer: Rapid means fast."],
       [/bpsc.*option e|option e.*bpsc|jawab pakka nahi|जवाब पक्का नहीं/, "detail में जवाब: BPSC में जवाब पक्का न हो तो Option E भरना खाली छोड़ने से बेहतर बताया जाता है, क्योंकि खाली पर भी अंक कटते हैं।\nसावधानी: असल नियम उस साल के official notice से ज़रूर मिला लो, मैं invent नहीं करूँगा।", "Direct answer: In BPSC, marking Option E is said to be better than leaving blank; verify from the official notice."],
-      [/sandhi|संधि|vidyalaya|विद्यालय/, "detail में जवाब: विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Direct answer: Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
+      [/\bsandhi\b|संधि|\bvidyalaya\b|विद्यालय/, "detail में जवाब: विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Direct answer: Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
       [/ram.*rom|rom.*ram/, "detail में जवाब: RAM अस्थायी memory है, computer बंद होते ही data चला जाता है। ROM स्थायी है, data बना रहता है।", "Direct answer: RAM is temporary, ROM is permanent memory."],
       [/article 32|अनुच्छेद 32/, "detail में जवाब: Article 32 संवैधानिक उपचार का अधिकार देता है।\nइसे डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।", "Direct answer: Article 32 is Right to Constitutional Remedies."],
       [/mass.*weight|weight.*mass|द्रव्यमान/, "detail में जवाब: द्रव्यमान (mass) हर जगह समान रहता है, भार (weight) गुरुत्व से बदलता है।\nचाँद पर mass वही, weight कम।", "Direct answer: Mass stays same, weight changes with gravity."],
@@ -808,7 +808,7 @@ function newsAnswer(doubt) {
 }
 
 var brainPromise=null;
-function brainSearch(doubt,en){if(!brainPromise){brainPromise=new Promise(function(resolve){if(window.ERSearch){resolve(true);return;}var sc=document.createElement("script");sc.src="../assets/tutor-search.js?v=1025";sc.onload=function(){resolve(true);};sc.onerror=function(){resolve(false);};document.head.appendChild(sc);setTimeout(function(){resolve(!!window.ERSearch);},4000);});}return brainPromise.then(function(ok){if(!ok||!window.ERSearch)return null;return window.ERSearch.create("../assets/tutor-index/").search(doubt,en);}).catch(function(){return null;});}
+function brainSearch(doubt,en){if(!brainPromise){brainPromise=new Promise(function(resolve){if(window.ERSearch){resolve(true);return;}var sc=document.createElement("script");sc.src="../assets/tutor-search.js?v=1026";sc.onload=function(){resolve(true);};sc.onerror=function(){resolve(false);};document.head.appendChild(sc);setTimeout(function(){resolve(!!window.ERSearch);},4000);});}return brainPromise.then(function(ok){if(!ok||!window.ERSearch)return null;return window.ERSearch.create("../assets/tutor-index/").search(doubt,en);}).catch(function(){return null;});}
 function wikiSearch(doubt){var host=lang=='en'?'en.wikipedia.org':'hi.wikipedia.org';
  var url='https://'+host+'/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch='+encodeURIComponent(String(doubt||'').slice(0,200));
  var ctrl=('AbortController' in window)?new AbortController():null;
