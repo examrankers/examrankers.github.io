@@ -51,30 +51,46 @@ button{font:inherit;cursor:pointer;transform:none!important}
 .strip div{background:#141f4d;border:1px solid #26356e;border-radius:12px;padding:10px 4px;text-align:center}
 .strip b{display:block;font-size:20px}.strip span{font-size:12px;color:#9fb0e8}
 .sol{font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:10px;color:#e6ebff}
-.tutor{margin-top:14px;border:1px solid #e5e7eb;border-radius:16px;background:#fff;color:#1f2937;overflow:hidden;box-shadow:0 4px 16px rgba(16,24,40,.10);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.tutor .thead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f0f1f3}
-.tutor .tava{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#f6821f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
-.tutor .thead b{font-size:15px;color:#111827;display:block;line-height:1.25}
-.tutor .thead span{font-size:12px;color:#6b7280}
-.tutor .tdot{width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:auto}
-.tutor .tmsgs{padding:14px 14px 6px;background:#f9fafb;display:flex;flex-direction:column;gap:8px}
-.tutor .tmsg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.tutor .tmsg.ai{align-self:flex-start;background:#fff;border:1px solid #e5e7eb;border-bottom-left-radius:4px}
-.tutor .tmsg.me{align-self:flex-end;background:#fff3e8;border:1px solid #ffd9b3;color:#7c3a06;border-bottom-right-radius:4px}
-.tutor .row{display:flex;gap:8px;align-items:center;padding:12px 14px 14px;background:#f9fafb}
-.tutor input{flex:1;min-width:100px;min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:#111827;font-size:15px;outline:none}
-.tutor input:focus{border-color:#f6821f;box-shadow:0 0 0 3px rgba(246,130,31,.18)}
-.tutor .thintbtn{min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid #f6821f;background:#fff;color:#c75b06;font-weight:700;font-size:14px}
-.tutor .tsend{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;background:#f6821f;color:#fff;font-size:19px;font-weight:800}
+.tutor{margin-top:12px;border-top:1px dashed #3a4a8a;padding-top:10px}
+.tutor .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tutor input{flex:1;min-width:150px;padding:12px;border-radius:10px;border:1px solid #3a4a8a;background:#0a1230;color:#fff;font-size:15px}
+.hint{background:#0d173f;border:1px solid #26356e;border-radius:10px;padding:11px;margin-top:8px;font-size:15px;line-height:1.55;white-space:pre-wrap}
 .note{color:#9fb0e8;font-size:13px;text-align:center;padding:16px 0}
 a{color:#ffb26b}
+
+/* Test style research 29Dec: quiet exam hall, 48px tap, colour+shape states, no shift */
+body{color:#eef2ff}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb26b;outline-offset:2px}
+.timer{background:#1c2a5e;color:#fff;border:2px solid #3a4a8a;font-variant-numeric:tabular-nums}
+.timer.low{background:#f5821f;border-color:#f5821f}
+.timer.urgent{background:#c0392b;border-color:#e74c3c}
+.prog{height:6px;background:#1c2a5e;border-radius:3px;margin:8px 0 2px;overflow:hidden}
+.prog i{display:block;height:100%;background:#f5821f;border-radius:3px}
+.qtext{font-size:18px;line-height:1.6;color:#f4f6ff}
+.opt{display:flex;align-items:flex-start;gap:11px;min-height:56px;padding:13px 14px}
+.opt .lt{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid #5a6db3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-top:1px}
+.opt .ck{flex:0 0 auto;width:22px;text-align:center;color:#f5821f;font-weight:900;visibility:hidden}
+.opt.sel{background:#2a3a85;border-color:#f5821f;box-shadow:inset 0 0 0 1px #f5821f}
+.opt.sel .lt{background:#f5821f;border-color:#f5821f;color:#fff}
+.opt.sel .ck{visibility:visible}
+.opt.right .lt{background:#2ecc71;border-color:#2ecc71;color:#062b18}
+.opt.wrong .lt{background:#e74c3c;border-color:#e74c3c;color:#fff}
+.pal button{width:44px;height:44px;position:relative;border-radius:10px}
+.pal button.vis{border-color:#e74c3c;color:#ffb3ab}
+.pal button.ans{background:#2ecc71;color:#062b18;border-color:#2ecc71}
+.pal button.mark{background:#8e44ad;color:#fff;border-color:#8e44ad;border-radius:50%}
+.pal button.ansmark{background:#8e44ad;color:#fff;border-color:#8e44ad;border-radius:50%}
+.pal button.ansmark:after{content:"";position:absolute;right:2px;bottom:2px;width:10px;height:10px;border-radius:50%;background:#2ecc71;border:2px solid #0a1230}
+.pal button.cur{outline:3px solid #f5821f;outline-offset:1px}
+.actions{position:sticky;bottom:0;background:#0a1230;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:4}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <header class="top"><div class="logo">Exam<b>Rankers</b></div><div class="sp"></div>
 <div class="lang"><button id="lh" onclick="setLang('hi')">हिंदी</button><button id="le" onclick="setLang('en')">English</button></div></header>
 <main class="wrap" id="app"><div class="hero"><h1>Free Mock Tests</h1><p>Loading tests…</p></div></main>
 <script>
 var lang=localStorage.getItem('ermLang')||'hi',CAT=null,shown=40,query='',chip='all';
-var T=null,ans=[],marked=[],cur=0,timer=null,left=0,submitted=false,hintStep={};
+var T=null,ans=[],marked=[],visited=[],cur=0,timer=null,left=0,submitted=false,hintStep={};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function setLang(l){lang=l;localStorage.setItem('ermLang',l);paintLang();if(T&&!submitted)drawQ();else if(T&&submitted)drawResult();else drawHome()}
 function paintLang(){document.getElementById('lh').className=lang=='hi'?'on':'';document.getElementById('le').className=lang=='en'?'on':''}
@@ -102,20 +118,22 @@ function drawList(list){if(!list){list=CAT?CAT.filter(function(r){return matchCh
 function startTest(id){document.getElementById('app').innerHTML='<div class="card">Test '+(lang=='hi'?'खुल रहा है…':'opening…')+'</div>';
  loadScript('../assets/t/'+id+'.js',function(ok){var d=window['__TB_'+id];
   if(!ok||!d||!d[0]){document.getElementById('app').innerHTML='<div class="card">Test load '+(lang=='hi'?'नहीं हुआ।':'failed.')+' <button class="ghost" onclick="drawHome()">Home</button></div>';return}
-  T=d[0];ans=T.questions.map(function(){return -1});marked=T.questions.map(function(){return 0});cur=0;submitted=false;hintStep={};left=(T.minutes||60)*60;
-  clearInterval(timer);timer=setInterval(function(){left--;var e=document.getElementById('tm');if(e)e.textContent=fmt(left);if(left<=0)submitTest()},1000);
+  T=d[0];ans=T.questions.map(function(){return -1});marked=T.questions.map(function(){return 0});visited=T.questions.map(function(){return 0});cur=0;submitted=false;hintStep={};left=(T.minutes||60)*60;
+  clearInterval(timer);timer=setInterval(function(){left--;var e=document.getElementById('tm');if(e){e.textContent=fmt(left);e.className='timer'+(left<=60?' urgent':left<=300?' low':'')}if(left<=0)submitTest()},1000);
   drawQ();window.scrollTo(0,0)})}
 function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
 function qText(q){return lang=='en'&&q.qe?q.qe:q.q}
 function qOpts(q){return lang=='en'&&q.oe&&q.oe.length?q.oe:q.o}
-function drawQ(){var q=T.questions[cur],opts=qOpts(q)||[];
+function drawQ(){visited[cur]=1;var q=T.questions[cur],opts=qOpts(q)||[];var done=ans.filter(function(a){return a>=0}).length;
  var h='<div class="bar"><button class="ghost" onclick="if(confirm(\'Home?\'))drawHome()">←</button><div class="t">'+esc(lang=='en'&&T.en?T.en:T.name)+'</div><div class="timer" id="tm">'+fmt(left)+'</div></div>';
- h+='<div class="pal">'+T.questions.map(function(_,i){return '<button class="'+(i==cur?'cur ':'')+(marked[i]?'mark':ans[i]>=0?'ans':'')+'" onclick="cur='+i+';drawQ()">'+(i+1)+'</button>'}).join('')+'</div>';
+ h+='<div class="prog"><i style="width:'+Math.round(done*100/T.questions.length)+'%"></i></div>';
+ h+='<div class="pal">'+T.questions.map(function(_,i){var st=marked[i]&&ans[i]>=0?'ansmark':marked[i]?'mark':ans[i]>=0?'ans':visited[i]?'vis':'';return '<button aria-label="Q.'+(i+1)+'" class="'+(i==cur?'cur ':'')+st+'" onclick="cur='+i+';drawQ()">'+(i+1)+'</button>'}).join('')+'</div>';
  h+='<div class="qbox"><div class="qno">Q.'+(cur+1)+' / '+T.questions.length+'</div><div class="qtext">'+esc(qText(q))+'</div>';
- h+=opts.map(function(o,i){return '<button class="opt'+(ans[cur]==i?' sel':'')+'" data-opt onclick="ans[cur]='+i+';drawQ()">'+'ABCD'[i]+'. '+esc(o)+'</button>'}).join('');
+ h+=opts.map(function(o,i){return '<button class="opt'+(ans[cur]==i?' sel':'')+'" data-opt aria-pressed="'+(ans[cur]==i)+'" onclick="ans[cur]='+i+';drawQ()"><span class="lt">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span><span class="ck">✓</span></button>'}).join('');
  if(opts.length<4)h+='<p class="meta">'+(lang=='hi'?'इस सवाल पर grace marks मिलेंगे।':'Grace marks for this question.')+'</p>';
  h+='</div><div class="actions"><button onclick="marked[cur]=1;nextQ()">Mark &amp; Next</button><button onclick="ans[cur]=-1;drawQ()">Clear</button><button class="save" onclick="nextQ()">Save &amp; Next</button></div>';
- h+='<button class="submit" onclick="if(confirm(\''+(lang=='hi'?'Test submit करें?':'Submit test?')+'\'))submitTest()">Submit Test</button>';
+ var mk=marked.filter(function(m){return m}).length;
+ h+='<button class="submit" onclick="if(confirm(\''+(lang=='hi'?'Submit करें? जवाब: ':'Submit? Answered: ')+done+' / '+T.questions.length+(lang=='hi'?', Marked: ':', Marked: ')+mk+'\'))submitTest()">Submit Test</button>';
  document.getElementById('app').innerHTML=h}
 function nextQ(){if(cur<T.questions.length-1){cur++;drawQ();window.scrollTo(0,0)}else drawQ()}
 function grace(q){return q.a==null||q.a<0||!q.o||q.o.length<4}
@@ -127,19 +145,19 @@ function drawResult(){var right=0,wrong=0,skip=0,score=0;
  h+='<h2 style="margin:14px 0 4px">Solutions</h2>';
  h+=T.questions.map(function(q,i){var opts=qOpts(q)||[],sol=lang=='en'&&q.ee?q.ee:q.e;
   var s='<div class="card"><div class="qno">Q.'+(i+1)+(grace(q)?' · Grace':ans[i]==q.a?' · ✓':ans[i]<0?' · '+(lang=='hi'?'छूटा':'Skipped'):' · ✗')+'</div><div class="qtext">'+esc(qText(q))+'</div>';
-  s+=opts.map(function(o,j){return '<button class="opt'+(j==q.a?' right':j==ans[i]?' wrong':'')+'" disabled>'+'ABCD'[j]+'. '+esc(o)+'</button>'}).join('');
+  s+=opts.map(function(o,j){return '<button class="opt'+(j==q.a?' right':j==ans[i]?' wrong':'')+'" disabled><span class="lt">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span><span class="ck" style="visibility:'+(j==q.a?'visible':'hidden')+'">✓</span></button>'}).join('');
   if(sol)s+='<div class="sol">'+esc(sol)+'</div>';
-  s+='<div class="tutor"><div class="thead"><div class="tava">T</div><div><b>AI Tutor</b><span>'+(lang=='hi'?'Free \u00b7 पहले hint, फिर एक step':'Free \u00b7 Hint first, then one step')+'</span></div><div class="tdot"></div></div><div class="tmsgs" id="th'+i+'"><div class="tmsg ai">'+(lang=='hi'?'इस सवाल पर अपना doubt पूछो। मैं सिर्फ़ सवाल और solution से जवाब दूँगा।':'Ask your doubt on this question. I answer only from the question and solution.')+'</div></div><div class="row"><button class="thintbtn" onclick="tutorHint('+i+')">Hint '+(lang=='hi'?'दो':'')+'</button><input id="db'+i+'" placeholder="'+(lang=='hi'?'अपना doubt लिखो\u2026':'Write your doubt\u2026')+'"><button class="tsend" aria-label="Ask" onclick="tutorAsk('+i+')">\u2191</button></div></div></div>';
+  s+='<div class="tutor"><b>Ask Tutor — '+(lang=='hi'?'doubt पूछो':'ask doubt')+'</b><div class="row"><button class="ghost" onclick="tutorHint('+i+')">Hint '+(lang=='hi'?'दो':'')+'</button><input id="db'+i+'" placeholder="'+(lang=='hi'?'अपना doubt लिखो…':'Write your doubt…')+'"><button class="ghost" onclick="tutorAsk('+i+')">'+(lang=='hi'?'पूछो':'Ask')+'</button></div><div id="th'+i+'"></div></div></div>';
   return s}).join('');
  document.getElementById('app').innerHTML=h}
 function solLines(q){var sol=(lang=='en'&&q.ee?q.ee:q.e)||'';return sol.split(/(?<=[।.])\s+/).filter(function(x){return x.trim().length>8})}
 function tutorHint(i){var lines=solLines(T.questions[i]),n=hintStep[i]||0;hintStep[i]=n+1;
- var el=document.getElementById('th'+i);if(!lines.length){el.innerHTML+='<div class="tmsg ai">'+(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.')+'</div>';return}
- el.innerHTML+='<div class="tmsg ai">'+esc((n==0?'Hint: ':'')+lines[Math.min(n,lines.length-1)])+'</div>'}
+ var el=document.getElementById('th'+i);if(!lines.length){el.innerHTML='<div class="hint">'+(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.')+'</div>';return}
+ el.innerHTML='<div class="hint">'+esc(lines.slice(0,Math.min(n+1,lines.length)).join(' '))+'</div>'}
 function tutorAsk(i){var q=T.questions[i],d=(document.getElementById('db'+i).value||'').toLowerCase(),lines=solLines(q);
  var words=d.split(/[^a-z0-9\u0900-\u097f]+/).filter(function(w){return w.length>2});
  var best=null,bs=0;lines.forEach(function(l){var s=0;words.forEach(function(w){if(l.toLowerCase().indexOf(w)>=0)s++});if(s>bs){bs=s;best=l}});
- var db=document.getElementById('db'+i);document.getElementById('th'+i).innerHTML+='<div class="tmsg me">'+esc(db.value)+'</div><div class="tmsg ai">'+esc(best&&bs>0?best:(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.'))+'</div>';db.value=''}
+ document.getElementById('th'+i).innerHTML='<div class="hint">'+esc(best&&bs>0?best:(lang=='hi'?'पक्का नहीं है, solution देखो।':'Not sure, see the solution.'))+'</div>'}
 paintLang();drawHome();
 loadScript('../assets/catalog-index.js',function(){CAT=window.__ER_CATALOG||[];drawHome()});
 </script></body></html>
