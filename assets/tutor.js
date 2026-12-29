@@ -140,6 +140,12 @@
       || /who\s+(made|created|built)\s+you/.test(d)
       || /(tum|aap)\s+kaun\s+ho/.test(d) || /(तुम|आप)\s*कौन\s*हो/.test(d)
       || /who\s+are\s+you/.test(d)
+      || /(tum|aap|tu)\s+(kaun|kon)\s+(ho|hai|hain)/.test(d)
+      || /(kaun|kon)\s+ho\s+(tum|aap)/.test(d)
+      || /(apna|tumhara|aapka|tera)\s+naam\s+(batao|bata|kya)/.test(d)
+      || /(अपना|तुम्हारा|आपका)\s*नाम\s*(बताओ|क्या)/.test(d)
+      || /who\s+(r|are)\s+(u|you)/.test(d) || /your\s+name/.test(d)
+      || /(tum|aap|tu)\s+kaun/.test(d) || /(तुम|आप|तू)\s*कौन/.test(d)
       || new RegExp("nemo"+"tron|नेमो"+"ट्रॉन").test(d)
       || (new RegExp("nvi"+"dia|एनवी"+"डिया").test(d) && /(tum|aap|you|naam|name|नाम|banaya|बनाया)/.test(d));
     if (!isId) return null;
@@ -163,7 +169,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1010" : "assets/tutor-kb.js?v=1009");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1011" : "assets/tutor-kb.js?v=1011");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -290,7 +296,7 @@
       var s = ER_SUBJECTS[sub];
       return en
         ? s[0] + " — what do you want to study in it?\nChapters: " + s[2] + "\nWrite a chapter name from the list above, or ask a full question. I will not give a random answer."
-        : s[0] + " में क्या पढ़ना है?\nChapter: " + s[1] + "\nऊपर की list से chapter का नाम लिखो, या पूरा सवाल पूछो। मैं कुछ भी उल्टा-सीधा जवाब नहीं दूँगा।";
+        : s[0] + " में क्या पढ़ना है?\nChapter: " + s[1] + "\nऊपर की list से chapter का नाम लिखो, या पूरा सवाल पूछो। मैं कुछ भी उल्टा-detail में जवाब नहीं दूँगा।";
     }
     var words = d ? d.split(" ") : [];
     if (words.length === 1 && window.ER_KB) {
@@ -303,7 +309,7 @@
         !/^(hello|hi|hey|namaste|नमस्ते|हैलो|practice|formula|aur|और|phir|फिर|sahi|सही|galat|गलत|correct|samjhao|समझाओ|kyun|क्यों|news|खबर|weather|मौसम)$/.test(d))
       return en
         ? "I did not understand from just \"" + d + "\", so I will not give a random answer.\nAsk with the topic or chapter name, for example: \"Maths percentage\", \"GK history\", or write the full question."
-        : "सिर्फ़ \"" + d + "\" से समझ नहीं आया, इसलिए कुछ भी उल्टा-सीधा जवाब नहीं दूँगा।\nTopic या chapter के नाम के साथ पूछो, जैसे: \"Maths प्रतिशत\", \"GK इतिहास\", या पूरा सवाल लिखो।";
+        : "सिर्फ़ \"" + d + "\" से समझ नहीं आया, इसलिए कुछ भी उल्टा-detail में जवाब नहीं दूँगा।\nTopic या chapter के नाम के साथ पूछो, जैसे: \"Maths प्रतिशत\", \"GK इतिहास\", या पूरा सवाल लिखो।";
     return null;
   }
   function sigWords(q) {
@@ -463,7 +469,7 @@
     if (new RegExp("nemo"+"tron|नेमो"+"ट्रॉन","i").test(a) || (new RegExp("nvi"+"dia|एनवी"+"डिया","i").test(a) && /banaya|बनाया|made|created/i.test(a)))
       return en ? "I am the AI Tutor made by Amarjit, for ExamRankers students."
                 : "मैं Amarjit का बनाया हुआ AI Tutor हूँ, ExamRankers के students के लिए।";
-    a = a.replace(/सीधा जवाब:\s*/g, "").replace(/Direct answer:\s*/gi, "");
+    a = a.replace(/detail में जवाब:\s*/g, "").replace(/Direct answer:\s*/gi, "");
     /* Detail jawab: chhota jawab ho to samjhaya hua hissa aur example ka rasta jodo */
     if (a.length > 40 && a.length < 500 && !/उदाहरण|example/i.test(a))
       a += en ? "\n\nWant an example or a practice question on this? Write: example do"
@@ -664,7 +670,7 @@
       brainPromise=new Promise(function(resolve){
         if(window.ERSearch){resolve(true);return;}
         var sc=document.createElement("script");
-        sc.src="assets/tutor-search.js?v=1008";
+        sc.src="assets/tutor-search.js?v=1011";
         sc.onload=function(){resolve(true);}; sc.onerror=function(){resolve(false);};
         document.head.appendChild(sc);
         setTimeout(function(){resolve(!!window.ERSearch);},4000);
