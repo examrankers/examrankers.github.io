@@ -1,4 +1,4 @@
-/* ExamRankers offline worker v997 (29 Dec 2026).
+/* ExamRankers offline worker v998 (29 Dec 2026).
    HTML network-first chhote timeout ke saath — naya version usi
    khulne par, dheema/band net ho to cache wali copy.
    Version wale asset (?v=990) cache-first exact — purana cache
