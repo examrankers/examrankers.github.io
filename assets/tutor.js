@@ -169,7 +169,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1013" : "assets/tutor-kb.js?v=1013");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1015" : "assets/tutor-kb.js?v=1015");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -184,20 +184,39 @@
     var KB = window.ER_KB || [];
     if (!KB.length) return null;
     doubt = erNormTypo(doubt);
-    var d = " " + String(doubt || "").toLowerCase().replace(/[?।,.!]/g, " ") + " ";
+    var d = " " + String(doubt || "").toLowerCase().replace(/[?।,.!]/g, " ").replace(/\s+/g, " ") + " ";
+    var words = d.trim().split(/\s+/).filter(Boolean);
+    var generic = {kya:1,hai:1,hain:1,hota:1,hoti:1,kaun:1,kon:1,tha:1,the:1,thi:1,batao:1,bataiye:1,meaning:1,matlab:1,define:1,definition:1,explain:1,samjhao:1,who:1,was:1,is:1,what:1,about:1,ke:1,ki:1,ka:1,ko:1,mein:1,me:1};
     var best = null, bestScore = 0, bestKey = "";
     for (var i = 0; i < KB.length; i++) {
-      var keys = String(KB[i][0] || "").split("|"), score = 0;
+      var keys = String(KB[i][0] || "").split("|"), score = 0, entryBest = "";
       for (var j = 0; j < keys.length; j++) {
-        var k = keys[j].trim().toLowerCase();
-        if (k.length >= 3 && d.indexOf(k) >= 0) { score += k.length; if (k.length > bestKey.length) bestKey = k; }
-        else if (k.length >= 5 && k.indexOf(" ") < 0) { var dw2=d.trim().split(/\s+/); for(var fi=0;fi<dw2.length;fi++) if(erFuzzy(dw2[fi],k)){score+=k.length-1;if(k.length>bestKey.length)bestKey=dw2[fi];break;} }
+        var k = keys[j].trim().toLowerCase().replace(/\s+/g, " ");
+        if (k.length < 3) continue;
+        /* Shabd-seema milan: key poore shabd/phrase ke roop mein mile,
+           kisi bade shabd ke andar chhupa hissa na mile (patni/paani, gram/ram). */
+        if (d.indexOf(" " + k + " ") >= 0) {
+          /* Chhota ek-shabd key (ram/rom/cpu) tabhi jab sawal usi par ho ya
+             baaki shabd aam sawal-shabd hon; parivaar/naam wale sawal mein
+             computer wala matlab jawab na bane. */
+          if (k.indexOf(" ") < 0 && k.length <= 3 && words.length > 1) {
+            var rest = words.filter(function (w) { return w !== k && !generic[w]; });
+            var compCtx = /(computer|mobile|phone|laptop|memory|storage|gb|mb|processor|device)/.test(d);
+            if (rest.length && !compCtx) continue;
+          }
+          var add = k.length + (k.indexOf(" ") >= 0 ? 20 : 0);
+          score += add;
+          if (k.length > entryBest.length) entryBest = k;
+        } else if (k.length >= 5 && k.indexOf(" ") < 0) {
+          for (var fi = 0; fi < words.length; fi++) {
+            if (erFuzzy(words[fi], k)) { score += k.length - 1; if (k.length > entryBest.length) entryBest = words[fi]; break; }
+          }
+        }
       }
-      if (score > bestScore) { bestScore = score; best = KB[i]; }
+      if (score > bestScore) { bestScore = score; best = KB[i]; bestKey = entryBest; }
     }
     if (!best || bestScore < 3) return null;
-    var dw = d.trim().split(/\s+/);
-    if (dw.length === 1 && bestKey !== dw[0]) return null;
+    if (words.length === 1 && bestKey !== words[0]) return null;
     return en ? (best[2] || best[1]) : best[1];
   }
   function learnKey(q) {
