@@ -37,6 +37,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#0d173d;border-radius:
 <div class="wrap">
 <h1>Teach the Tutor</h1>
 <p class="sub"><b>No login needed to fill and send an entry.</b> बिना login entry भरकर भेज सकते हो। The ExamRankers AI Tutor is open source — <b>anyone can add knowledge</b>, for as long as Amarjit allows. Amarjit keeps the control to close this. Added knowledge goes <b>live only after checking</b>; wrong entries never go live directly. कोई भी जानकारी जोड़ सकता है, जब तक Amarjit चाहे। जाँच के बाद ही live होगी।</p>
+<div class="card"><p class="note" style="margin:0"><b>3 step, bina login:</b> 1) Neeche entry bharo. 2) "Send for checking" dabao. 3) Share se WhatsApp/app chuno, ya Copy karke jahan chaho paste karo, ya file download kar lo. GitHub login ki zaroorat nahi hai. Entry jaanch ke baad hi live hogi — seedha live nahi hoti. Apna naam, email ya phone mat likho.</p></div>
 <div class="card" id="joinBox">
 <form id="joinForm" novalidate>
 <label for="topic">Topic / Chapter *</label>
@@ -52,12 +53,14 @@ pre{white-space:pre-wrap;word-break:break-word;background:#0d173d;border-radius:
 <div class="count" id="lenCount"></div>
 <div class="warn" id="lenWarn"></div>
 <div class="err" id="errBox" role="alert"></div>
+<input id="website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" id="make">Send for checking / जाँच के लिए भेजो</button>
 <p class="note">No login is needed on this page. The button prepares your entry and opens the share/copy options — send it from there for checking. GitHub is only an optional extra route and GitHub may ask for its own login. इस page पर login नहीं चाहिए। Button entry तैयार करके share/copy खोलेगा, वहीं से जाँच के लिए भेजो। GitHub सिर्फ़ optional रास्ता है, वहाँ GitHub अपना login माँग सकता है। If checking passes, the entry goes live in the tutor knowledge bank. No copied paid questions, no dates/vacancies/cutoffs, no personal information (name/email/phone) — email or phone number in any box will be blocked. Source is required: without a source the entry will not be sent. Keep answers short: the entry travels inside a web address (URL), so a very long answer can be cut off — if it is too long, this page will stop you and show the copy option below.</p>
 <div id="outBox" hidden>
 <p class="note" id="outNote"></p>
 <button type="button" id="shareBtn">Share entry — no login / बिना login भेजो</button>
 <a class="openlink" id="openLink" href="#" target="_blank" rel="noopener">Optional: Open GitHub issue / GitHub खोलो</a>
+<button type="button" class="copybtn" id="dlBtn">Download entry file / file download karo</button>
 <button type="button" class="copybtn" id="copyBtn">Copy entry / entry copy करो</button>
 <pre id="out"></pre>
 </div>
@@ -154,6 +157,13 @@ var TUTOR_JOIN_OPEN = true;
     link.href = built.url.length <= MAX_URL ? built.url :
       "https://github.com/examrankers/examrankers.github.io/issues/new?title=" + encodeURIComponent("Tutor knowledge");
     document.getElementById("shareBtn").onclick = function () { shareEntry(built); };
+    document.getElementById("dlBtn").onclick = function () {
+      var blob = new Blob([built.body], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "tutor-entry.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    };
     document.getElementById("copyBtn").onclick = function () {
       var text = built.body, done = function () { document.getElementById("outNote").textContent = "Copy हो गया — GitHub issue में paste कर दो। / Copied — paste it into the GitHub issue."; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
@@ -209,6 +219,12 @@ var TUTOR_JOIN_OPEN = true;
   document.getElementById("joinForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
     document.getElementById("errBox").style.display = "none";
+    if (document.getElementById("website").value) return; /* spam trap */
+    try {
+      var now = Date.now(), log = JSON.parse(localStorage.getItem("erTutorJoinLog") || "[]").filter(function (t) { return now - t < 3600000; });
+      if (log.length >= 5) { showErrors(["Ek ghante mein 5 entry bhej chuke ho — thodi der baad phir bhejo. / You have sent 5 entries in one hour — please try again later."]); return; }
+      log.push(now); localStorage.setItem("erTutorJoinLog", JSON.stringify(log));
+    } catch (e) {}
     var r = validate();
     if (r.errors.length) {
       if (r.built || (r.hi && r.en)) showOut(buildEntry(r.topic || "Tutor knowledge", r.keys.join("|"), r.hi, r.en, r.src || "not given"),
