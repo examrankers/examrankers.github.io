@@ -169,11 +169,11 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1024" : "assets/tutor-kb.js?v=1024");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1025" : "assets/tutor-kb.js?v=1025");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
-      setTimeout(function () { resolve(!!(window.ER_KB && window.ER_KB.length)); }, 4000);
+      setTimeout(function () { resolve(!!(window.ER_KB && window.ER_KB.length)); }, 20000);
     });
     return kbPromise;
   }
