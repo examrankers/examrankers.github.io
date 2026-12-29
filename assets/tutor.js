@@ -1,4 +1,4 @@
-/* ExamRankers AI Tutor v1001 (29 Dec 2026) — Cloudflare-style saaf professional chat design (safed panel, orange accent, chat bubbles). Cloudflare Workers AI endpoint pehle, phir Pollinations, phir solution fallback.
+/* ExamRankers AI Tutor v1002 (29 Dec 2026) — saaf professional chat design (safed panel, orange accent, chat bubbles). Amarjeet ka order: hint-only nahi, koi bhi sawal poochho seedha jawab, sab subject sikhao, Gemini-jaisi baat-cheet (asal Gemini nahi). Free AI (Pollinations) pehle, limit par solution fallback, paisa/card/Cloudflare nahi. v1002 fix: Solutions par button kabhi banta hi nahi tha (scan jaldi, governor ne observer roka) — ab baar-baar scan.
    Asal AI, bina Cloudflare account/deploy, bina paisa/card/API key:
    Pollinations free anonymous AI (model openai-fast / Nemotron).
    Limit: service ki per-IP seema (lagbhag 45 sec gap, 100/day/IP);
@@ -133,11 +133,103 @@
   }
 
   var AI_URL = "https://text.pollinations.ai/openai";
-  var CF_URL = "https://examrankers-tutor.amarjitkumar3210.workers.dev/";
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return "erAiTutor" + (h >>> 0).toString(36); }
   function aiCacheGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function aiCacheSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function askAI(doubt, p, en) {
+
+  function localTimeAnswer(doubt, en) {
+    var d = String(doubt || "").toLowerCase();
+    var isTime = /(time|samay|समय|टाइम|बजे|बजा|घड़ी)/.test(d) && /(kya|क्या|abhi|अभी|now|current|kitna|कितना|batao|बताओ)/.test(d);
+    var isDate = /(date|tarikh|तारीख|दिनांक|aaj ka din|आज का दिन|day|वार)/.test(d) && /(kya|क्या|aaj|आज|today|kaun|कौन)/.test(d);
+    if (!isTime && !isDate) return null;
+    var now = new Date();
+    try {
+      var loc = en ? "en-IN" : "hi-IN";
+      var dateStr = now.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      var timeStr = now.toLocaleTimeString(loc, { hour: "numeric", minute: "2-digit" });
+      return en ? ("Right now it is " + timeStr + ", " + dateStr + " (your phone time).")
+                : ("अभी " + timeStr + " बजे हैं, " + dateStr + " (तुम्हारे phone का समय)।");
+    } catch (e) { return null; }
+  }
+
+  function weatherText(code, en) {
+    var m = {0:["साफ़ आसमान","Clear sky"],1:["ज़्यादातर साफ़","Mostly clear"],2:["आंशिक बादल","Partly cloudy"],
+      3:["बादल छाए हैं","Cloudy"],45:["कोहरा","Fog"],48:["कोहरा","Fog"],51:["हल्की बूंदाबांदी","Light drizzle"],
+      53:["बूंदाबांदी","Drizzle"],55:["तेज़ बूंदाबांदी","Heavy drizzle"],61:["हल्की बारिश","Light rain"],
+      63:["बारिश","Rain"],65:["तेज़ बारिश","Heavy rain"],71:["हल्की बर्फ़","Light snow"],73:["बर्फ़","Snow"],
+      75:["तेज़ बर्फ़","Heavy snow"],80:["बारिश की बौछार","Rain showers"],81:["बारिश की बौछार","Rain showers"],
+      82:["तेज़ बौछार","Heavy showers"],95:["गरज के साथ बारिश","Thunderstorm"],96:["ओले के साथ गरज","Thunderstorm with hail"],
+      99:["ओले के साथ गरज","Thunderstorm with hail"]};
+    var v = m[code]; return v ? v[en ? 1 : 0] : (en ? "Weather code " + code : "मौसम code " + code);
+  }
+  function fetchWeather(lat, lon, place, en) {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto";
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var c = j.current || {};
+        return en
+          ? (place + " weather now: " + weatherText(c.weather_code, en) + ", " + c.temperature_2m + "°C, humidity " +
+             c.relative_humidity_2m + "%, wind " + c.wind_speed_10m + " km/h. (Source: Open-Meteo)")
+          : (place + " का मौसम अभी: " + weatherText(c.weather_code, en) + ", " + c.temperature_2m + "°C, नमी " +
+             c.relative_humidity_2m + "%, हवा " + c.wind_speed_10m + " km/h। (Source: Open-Meteo)");
+      });
+  }
+  function weatherAnswer(doubt, en) {
+    var d = String(doubt || "");
+    if (!/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature)/i.test(d)) return null;
+    var city = d.replace(/(weather|mausam|मौसम|बारिश होगी|तापमान|temperature|kaisa|कैसा|hai|है|aaj|आज|abhi|अभी|batao|बताओ|ka|का|ki|की|mein|में|par|पर|\?)/gi, " ")
+      .replace(/\s+/g, " ").trim();
+    if (city && city.length >= 3) {
+      var g = "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=" + (en ? "en" : "hi") +
+        "&name=" + encodeURIComponent(city.slice(0, 60));
+      return fetch(g).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          var hit = j && j.results && j.results[0];
+          if (!hit) throw new Error("city");
+          return fetchWeather(hit.latitude, hit.longitude, hit.name, en);
+        }).catch(function () {
+          return en ? "I could not find that city. Write the city name clearly, for example: Delhi weather."
+                    : "वह शहर नहीं मिला। शहर का नाम साफ़ लिखो, जैसे: दिल्ली का मौसम।";
+        });
+    }
+    return new Promise(function (resolve) {
+      if (!navigator.geolocation) {
+        resolve(en ? "Which city? Write the city name, for example: Delhi weather."
+                   : "किस शहर का मौसम? शहर का नाम लिखो, जैसे: दिल्ली का मौसम।");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        fetchWeather(pos.coords.latitude.toFixed(3), pos.coords.longitude.toFixed(3),
+          en ? "Your location" : "तुम्हारी जगह", en)
+          .then(resolve, function () {
+            resolve(en ? "Weather could not be loaded. Write the city name."
+                       : "मौसम नहीं आ पाया। शहर का नाम लिखकर पूछो।");
+          });
+      }, function () {
+        resolve(en ? "Which city? Write the city name, for example: Delhi weather."
+                   : "किस शहर का मौसम? शहर का नाम लिखो, जैसे: दिल्ली का मौसम।");
+      }, { timeout: 8000 });
+    });
+  }
+  function wikiSearch(doubt, en) {
+    var host = en ? "en.wikipedia.org" : "hi.wikipedia.org";
+    var url = "https://" + host + "/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch=" +
+      encodeURIComponent(String(doubt || "").slice(0, 200));
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (to) clearTimeout(to); if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var hits = (j && j.query && j.query.search) || [];
+        if (!hits.length) return "";
+        return hits.map(function (h) {
+          var snip = String(h.snippet || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+          return h.title + ": " + snip;
+        }).join("\n").slice(0, 1200);
+      }).catch(function () { if (to) clearTimeout(to); return ""; });
+  }
+  function askAI(doubt, p, en, hist, wiki) {
     var key = hash(p.question + "|" + doubt + "|" + (en ? "en" : "hi"));
     var hit = aiCacheGet(key);
     if (hit) return Promise.resolve(hit);
@@ -150,38 +242,19 @@
     try { localStorage.setItem("erAiTutorLast", String(now));
       localStorage.setItem("erAiTutorDay", JSON.stringify({ date: today, n: used + 1 })); } catch (e) {}
     var system = en
-      ? "You are a tutor for Indian competitive exams. Use ONLY the given question, options, correct answer and solution. First a hint, then one small step explaining the student's doubt. Do not invent facts. If the solution does not cover the doubt, say: Not sure, see the solution. Short, simple English, under 110 words."
-      : "तुम Indian competitive exam के tutor हो। सिर्फ़ दिए गए सवाल, options, सही जवाब और solution से बोलो, बाहर से नया तथ्य मत बनाओ। पहले hint, फिर doubt समझाने का एक छोटा step। Solution में doubt का जवाब न हो या पक्का न हो तो साफ़ कहो: पक्का नहीं है, solution देखो। आसान Hindi (Devanagari) में, technical शब्द English में, 110 शब्द से कम।";
+      ? "You are ExamRankers AI Tutor, an expert teacher for SSC, Railway, Banking, Defence, BPSC, UPSC and UP Police exams. You know Maths, Reasoning, GK, GS, Science, English, Hindi and also general world knowledge: science, history, geography, computer and everyday questions. Answer any question, not only exam questions. For latest news or live information you are not sure about, say clearly that it may have changed, never invent. If web search results are given, use them and name the source (Wikipedia). Answer the student's question DIRECTLY first, in simple easy English, then explain in 2-4 short lines. Add one exam trick or common mistake when it helps. The given question, options, correct answer and solution are the truth for this site question: never contradict the correct answer, never invent facts. For a general study question beyond the solution, answer from your knowledge. If you are not sure, say clearly: Not sure, see the solution. Keep the chat going like a helpful teacher. Under 150 words."
+      : "तुम ExamRankers AI Tutor हो, SSC, Railway, Banking, Defence, BPSC, UPSC और UP Police exam के expert teacher। तुम्हें Maths, Reasoning, GK, GS, Science, English, Hindi और पूरी दुनिया की आम जानकारी भी आती है: विज्ञान, इतिहास, भूगोल, computer और रोज़ के सवाल। सिर्फ़ exam के सवाल नहीं, कोई भी सवाल का जवाब दो। ताज़ा ख़बर या live जानकारी पक्की न हो तो साफ़ कहो कि बदल सकती है, invent मत करो। Web search का नतीजा दिया हो तो उसी से जवाब दो और source का नाम (Wikipedia) बताओ। Student जो भी सवाल पूछे, पहले सीधा जवाब दो आसान Hindi (Devanagari) में, technical शब्द English में, फिर 2-4 छोटी line में समझाओ। जहाँ मदद करे वहाँ एक exam trick या आम गलती भी बताओ। दिया गया सवाल, options, सही जवाब और solution इस site के सवाल का सच है: सही जवाब से उल्टा कभी मत बोलो, तथ्य invent मत करो। Solution से बाहर का आम पढ़ाई का सवाल हो तो अपने ज्ञान से जवाब दो। पक्का न हो तो साफ़ कहो: पक्का नहीं है, solution देखो। अच्छे teacher की तरह बातचीत जारी रखो। 150 शब्द से कम।";
     var user = "Question:\n" + p.question + "\n\nOptions:\n" + p.options.join("\n") +
       "\n\nCorrect answer:\n" + p.correct + "\n\nSolution:\n" +
       p.steps.concat(p.extra).join("\n").slice(0, 2200) +
-      "\n\nStudent doubt:\n" + doubt.slice(0, 500);
-    var ctrl0 = ("AbortController" in window) ? new AbortController() : null;
-    var to0 = ctrl0 ? setTimeout(function () { ctrl0.abort(); }, 15000) : null;
-    return fetch(CF_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: p.question, options: p.options,
-        solution: p.steps.concat(p.extra).join("\n").slice(0, 2200),
-        doubt: doubt.slice(0, 500), lang: en ? "en" : "hi" }),
-      signal: ctrl0 ? ctrl0.signal : undefined
-    }).then(function (r) {
-      if (to0) clearTimeout(to0);
-      if (!r.ok) throw new Error("cf " + r.status);
-      return r.json();
-    }).then(function (j) {
-      var a = String((j && j.answer) || "").trim();
-      if (!a || a.length < 10) throw new Error("cf empty");
-      aiCacheSet(key, a);
-      return a;
-    }).catch(function () {
+      "\n\nStudent doubt:\n" + doubt.slice(0, 500) +
+      (wiki ? "\n\nWeb search results (Wikipedia):\n" + wiki : "");
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 35000) : null;
     return fetch(AI_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "openai-fast", messages: [
-        { role: "system", content: system }, { role: "user", content: user }] }),
+      body: JSON.stringify({ model: "openai-fast", messages: [{ role: "system", content: system }].concat(hist || []).concat([{ role: "user", content: user }]) }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       if (to) clearTimeout(to);
@@ -195,7 +268,6 @@
         throw new Error("empty");
       aiCacheSet(key, a);
       return a;
-    });
     });
   }
   function attach(qa) {
@@ -222,7 +294,7 @@
       var head = document.createElement("div");
       head.className = "er-tutor-head";
       head.innerHTML = '<div class="er-tutor-ava">T</div><div><b>AI Tutor</b><span>' +
-        (en ? "Free \u00b7 Hint first, then one step" : "Free \u00b7 पहले hint, फिर एक step") +
+        (en ? "Free \u00b7 Ask anything, direct answer" : "Free \u00b7 कुछ भी पूछो, सीधा जवाब") +
         '</span></div><div class="er-tutor-dot"></div>';
       panel.appendChild(head);
       var msgs = document.createElement("div");
@@ -236,8 +308,8 @@
         return m;
       }
       addMsg(en
-        ? "Ask your doubt on this question. I answer only from the question and solution \u2014 your name or email is never sent."
-        : "इस सवाल पर अपना doubt पूछो। मैं सिर्फ़ सवाल और solution से जवाब दूँगा \u2014 तुम्हारा नाम/email कभी नहीं जाता।", "ai");
+        ? "Ask me anything — this question or any study topic. I give a direct answer in simple language. Your name or email is never sent."
+        : "मुझसे कुछ भी पूछो — इस सवाल पर या पढ़ाई के किसी भी topic पर। मैं आसान भाषा में सीधा जवाब दूँगा। तुम्हारा नाम/email कभी नहीं जाता।", "ai");
       var chips = document.createElement("div");
       chips.className = "er-tutor-chips";
       panel.appendChild(chips);
@@ -257,17 +329,26 @@
       bar.appendChild(hintBtn); bar.appendChild(input); bar.appendChild(askBtn);
       panel.appendChild(bar);
       wrap.appendChild(panel);
+      var hist = [];
       function ask(doubt) {
         addMsg(doubt, "me");
         var out = addMsg("", "ai");
         out.innerHTML = '<span class="er-tutor-typing"><i></i><i></i><i></i></span>';
-        askAI(doubt, p, en).then(function (a) {
+        var lt = localTimeAnswer(doubt, en);
+        if (lt) { out.textContent = lt; return; }
+        var wa = weatherAnswer(doubt, en);
+        if (wa) { wa.then(function (a) { out.textContent = a; }); return; }
+        wikiSearch(doubt, en).then(function (wiki) {
+        return askAI(doubt, p, en, hist.slice(-6), wiki).then(function (a) {
           out.textContent = a;
+          hist.push({ role: "user", content: doubt.slice(0, 300) });
+          hist.push({ role: "assistant", content: a.slice(0, 600) });
         }).catch(function () {
-          out.textContent = (en
-            ? "AI is busy or today's free limit is over. From the solution:\n"
-            : "AI busy है या आज की free limit पूरी हो गई। Solution से:\n") +
+          out.textContent = (wiki ? (en ? "From Wikipedia search:\n" : "Wikipedia search से:\n") + wiki + "\n\n" : "") + (en
+            ? "Free AI limit is over right now, so this answer is from the solution:\n"
+            : "अभी free AI की limit पूरी है, इसलिए यह जवाब solution से है:\n") +
             answerDoubt(doubt, p, en);
+        });
         });
       }
       function askLocal(label, doubt) {
@@ -289,7 +370,7 @@
             a.href = "#/practice";
             a.textContent = en ? "Open Practice" : "Practice खोलो";
             chips.appendChild(a);
-          } else askLocal(c[0], c[1]);
+          } else ask(c[0]);
         });
         chips.appendChild(b);
       });
@@ -323,10 +404,26 @@
   var timer = null;
   function queue() {
     if (timer) return;
-    timer = setTimeout(function () { timer = null; scan(); }, 400);
+    timer = setTimeout(function () { timer = null; scan(); }, 300);
   }
-  window.addEventListener("hashchange", queue);
-  new MutationObserver(queue).observe(document.documentElement,
-    { childList: true, subtree: true });
+  window.addEventListener("hashchange", function () {
+    queue(); setTimeout(scan, 1200); setTimeout(scan, 3000);
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("button,a") : null;
+    if (t && /solutions/i.test(t.textContent || "")) {
+      setTimeout(scan, 800); setTimeout(scan, 2000); setTimeout(scan, 4000);
+    }
+  }, true);
+  try {
+    new MutationObserver(queue).observe(document.documentElement,
+      { childList: true, subtree: true });
+  } catch (e) {}
+  (function loop() {
+    if (/^#\/solutions/.test(location.hash || "") &&
+        document.querySelector(".q-area .sol-body") &&
+        !document.querySelector(".er-tutor-btn")) scan();
+    setTimeout(loop, 1500);
+  })();
   queue();
 })();
