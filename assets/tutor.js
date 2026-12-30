@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1069";
+  var kbVer = "1070";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -584,7 +584,7 @@
       [/\bdirection\b|दिशा/, "दिशा के सवाल में उत्तर ऊपर रखकर चित्र बनाओ: उत्तर, दक्षिण, पूरब, पश्चिम।\nदायाँ मुड़ना = घड़ी की दिशा, बायाँ = उल्टी दिशा।", "Draw directions with North on top; right turn is clockwise."],
       [/\brapid\b/, "Rapid का मतलब तेज़ (fast) होता है।\nयाद रखो: rapid train मतलब तेज़ train।", "Rapid means fast."],
       [/bpsc.*option e|option e.*bpsc|jawab pakka nahi|जवाब पक्का नहीं/, "BPSC में जवाब पक्का न हो तो Option E भरना खाली छोड़ने से बेहतर बताया जाता है, क्योंकि खाली पर भी अंक कटते हैं।\nसावधानी: असल नियम उस साल के official notice से ज़रूर मिला लो, मैं invent नहीं करूँगा।", "In BPSC, marking Option E is said to be better than leaving blank; verify from the official notice."],
-      [/\bsandhi\b|संधि|\bvidyalaya\b|विद्यालय/, "विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
+      [/\bvidyalaya\b|विद्यालय/, "विद्यालय = विद्या + आलय, यह दीर्घ संधि है।\nआ + आ मिलकर आ बनता है।", "Vidyalaya = Vidya + Aalaya, Deergh Sandhi."],
       [/ram.*rom|rom.*ram/, "RAM अस्थायी memory है, computer बंद होते ही data चला जाता है। ROM स्थायी है, data बना रहता है।", "RAM is temporary, ROM is permanent memory."],
       [/article 32|अनुच्छेद 32/, "Article 32 संवैधानिक उपचार का अधिकार देता है।\nइसे डॉ. अंबेडकर ने संविधान की आत्मा और हृदय कहा था।", "Article 32 is Right to Constitutional Remedies."],
       [/mass.*weight|weight.*mass|द्रव्यमान/, "द्रव्यमान (mass) हर जगह समान रहता है, भार (weight) गुरुत्व से बदलता है।\nचाँद पर mass वही, weight कम।", "Mass stays same, weight changes with gravity."],
