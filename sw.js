@@ -6,7 +6,7 @@
    peeche taaza copy. Admin page aur sw.js kabhi cache se nahi.
    Cross-origin kabhi cache nahi. */
 
-var CACHE = "examrankers-v1033";
+var CACHE = "examrankers-v1034";
 var OFFLINE_CACHE = "examrankers-v1";
 var MAX_ENTRIES = 450;
 var SHELL = ["index.html", "manifest.webmanifest",
