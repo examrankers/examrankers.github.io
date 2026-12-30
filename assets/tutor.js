@@ -163,19 +163,137 @@
      saath isi phone par yaad rakhta hai, agli baar wahi deta hai.
      Student "galat hai" bole to seekha jawab hata kar sudhaarta hai.
      Niji jaankari (naam/email/phone) seekhne me kabhi nahi rakhta. */
-  var kbPromise = null;
-  function kbLoad() {
-    if (window.ER_KB && window.ER_KB.length) return Promise.resolve(true);
-    if (kbPromise) return kbPromise;
-    kbPromise = new Promise(function (resolve) {
+  /* Tutor KB split (30 Dec): poori knowledge file phone par nahi utarti.
+     Chhoti core file (Ram/RAM + manifest) + phrase index ke 1-3 bucket +
+     sawal se juda 1 subject/topic shard hi load hota hai. Jawab wahi detail.
+     Naye topic shard mein judte hain, monolith dobara nahi banta
+     (docs/tutor/SPLIT.md). */
+  var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
+  var kbVer = "1056";
+  var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
+  window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
+  window.ER_KB_SHARD = function (name, data) {
+    kbShardCache[name] = true;
+    for (var i = 0; i < data.length; i++)
+      kbLoadedEntries[data[i][0]] = [data[i][1], data[i][2], data[i][3]];
+    kbRebuild();
+  };
+  function kbRebuild() {
+    var ids = Object.keys(kbLoadedEntries).map(Number).sort(function (a, b) { return a - b; });
+    var out = (window.ER_KB_CORE || []).slice();
+    for (var i = 0; i < ids.length; i++) out.push(kbLoadedEntries[ids[i]]);
+    window.ER_KB = out;
+  }
+  function kbScript(src) {
+    return new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1054" : "assets/tutor-kb.js?v=1054");
+      s.src = src;
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
-      setTimeout(function () { resolve(!!(window.ER_KB && window.ER_KB.length)); }, 20000);
+      setTimeout(function () { resolve(false); }, 20000);
     });
-    return kbPromise;
+  }
+  function kbCore() {
+    if (window.ER_KB_MANIFEST) return Promise.resolve(true);
+    if (kbCorePromise) return kbCorePromise;
+    kbCorePromise = kbScript(kbBase + "tutor-kb.js?v=" + kbVer).then(function () {
+      kbRebuild();
+      return !!window.ER_KB_MANIFEST;
+    });
+    return kbCorePromise;
+  }
+  function kbBucket(phrase) {
+    var c = phrase.charAt(0);
+    if (c >= "a" && c <= "z") return c;
+    if (c >= "0" && c <= "9") return "0";
+    var code = phrase.charCodeAt(0);
+    if (code >= 0x900 && code <= 0x97f) return code < 0x92a ? "hi1" : "hi2";
+    return "x";
+  }
+  function kbLoad(doubt, hist) {
+    return kbCore().then(function (ok) {
+      if (!ok || !window.ER_KB_MANIFEST) return false;
+      var doubtStr = String(doubt || "");
+      // Greeting / subject-naam akela: core hi kaafi hai, shard mat utaaro
+      if (/^\s*(hello|hi|hey|namaste|नमस्ते|हैलो|हाय|हेलो)[!.\s]*$/i.test(doubtStr) ||
+          (typeof subjectOnly === "function" && subjectOnly(doubtStr)))
+        return true;
+      var texts = [doubtStr];
+      // Pichhla sawal sirf follow-up par (example do / aur batao / galat hai...)
+      var doubtWords = doubtStr.trim().split(/\s+/).filter(Boolean);
+      if (hist && hist.length && doubtWords.length <= 6 &&
+          /(example|उदाहरण|practice|aur batao|और बताओ|samjhao|समझाओ|kyun|क्यों|detail|phir|फिर|galat|गलत|sahi|सही|mera jawab|मेरा जवाब|ek aur|एक और)/i.test(doubtStr)) {
+        for (var hi = hist.length - 1; hi >= 0; hi--)
+          if (hist[hi].role === "user") { texts.push(String(hist[hi].content || "")); break; }
+      }
+      var generic = {kya:1,hai:1,hain:1,hota:1,hoti:1,kaun:1,kon:1,tha:1,the:1,thi:1,batao:1,bataiye:1,meaning:1,matlab:1,define:1,definition:1,explain:1,samjhao:1,who:1,was:1,is:1,what:1,about:1,ke:1,ki:1,ka:1,ko:1,mein:1,me:1};
+      var scores = {}, shardOf = {};
+      function addScore(entryId, shardIdx, add) {
+        scores[entryId] = (scores[entryId] || 0) + add;
+        shardOf[entryId] = shardIdx;
+      }
+      var jobs = [];
+      texts.forEach(function (text) {
+        var d = " " + erNormTypo(text).toLowerCase().replace(/[?।,.!]/g, " ").replace(/\s+/g, " ").trim() + " ";
+        var words = d.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+        var buckets = {};
+        words.forEach(function (w) { buckets[kbBucket(w)] = 1; });
+        Object.keys(buckets).forEach(function (b) {
+          if (!kbIdxCache[b])
+            jobs.push(kbScript(kbBase + "tutor-kb/idx-" + b + ".js?v=" + kbVer));
+        });
+        jobs.push(Promise.resolve().then(function () { return { d: d, words: words }; }));
+      });
+      return Promise.all(jobs).then(function (results) {
+        results.forEach(function (r) {
+          if (!r || !r.words) return;
+          var d = r.d, words = r.words;
+          // exact phrase (1..6 shabd) index se
+          for (var n = 1; n <= Math.min(6, words.length); n++) {
+            for (var i = 0; i + n <= words.length; i++) {
+              var phrase = words.slice(i, i + n).join(" ");
+              if (phrase.length < 3) continue;
+              var bucket = kbIdxCache[kbBucket(phrase)];
+              var hits = bucket && bucket[phrase];
+              if (!hits) continue;
+              if (n === 1 && phrase.length <= 3 && words.length > 1) {
+                var rest = words.filter(function (w) { return w !== phrase && !generic[w]; });
+                var compCtx = /(computer|mobile|phone|laptop|memory|storage|gb|mb|processor|device)/.test(d);
+                if (rest.length && !compCtx) continue;
+              }
+              var add = phrase.length + (n > 1 ? 20 : 0);
+              hits.forEach(function (h) { addScore(h[0], h[1], add); });
+            }
+          }
+          // fuzzy ek-shabd (typo) usi bucket ke single-word phrase se
+          words.forEach(function (w) {
+            if (w.length < 5) return;
+            var bucket = kbIdxCache[kbBucket(w)];
+            if (!bucket) return;
+            Object.keys(bucket).forEach(function (phrase) {
+              if (phrase.indexOf(" ") >= 0 || phrase.length < 5) return;
+              if (erFuzzy(w, phrase))
+                bucket[phrase].forEach(function (h) { addScore(h[0], h[1], phrase.length - 1); });
+            });
+          });
+        });
+        var ranked = Object.keys(scores).map(Number)
+          .sort(function (a, b) { return scores[b] - scores[a] || a - b; });
+        var shardIdxs = [], seenShard = {};
+        for (var i = 0; i < ranked.length && shardIdxs.length < 3; i++) {
+          var si = shardOf[ranked[i]];
+          if (si != null && !seenShard[si]) { seenShard[si] = 1; shardIdxs.push(si); }
+        }
+        var names = window.ER_KB_MANIFEST.shards || [];
+        return Promise.all(shardIdxs.map(function (si) {
+          var name = names[si];
+          if (!name || kbShardCache[name]) return Promise.resolve(true);
+          return kbScript(kbBase + "tutor-kb/" + name + ".js?v=" + kbVer);
+        })).then(function () { kbRebuild(); return true; });
+      });
+    }).catch(function () { return false; });
   }
   var ER_TYPO = {pratishat:"percentage",pratisat:"percentage",percentge:"percentage",byaj:"interest",biyaaj:"interest",sudh:"interest",ganit:"maths",mathmatics:"maths",mathematics:"maths",reasonig:"reasoning",resoning:"reasoning",itihas:"history",bhugol:"geography",rajvyavastha:"polity",arthvyavastha:"economy",vigyan:"science",vyakaran:"grammar",muhavra:"muhavare",paryayvachi:"synonym",vilom:"antonym",samvidhan:"constitution",sansad:"parliament",rashtrapati:"president",nadiyaan:"rivers",nadi:"river",parvat:"mountain",jalvayu:"climate",shareer:"body",sharir:"body",bijli:"electricity",prakash:"light",tattva:"element",tattv:"element",samanya:"general",gyaan:"knowledge",gyan:"knowledge",khel:"sports",puraskar:"awards",computer:"computer",internet:"internet",angrezi:"english",hindi:"hindi"};
   function erNormTypo(q){return String(q||"").toLowerCase().split(/\s+/).map(function(w){var c=w.replace(/[^a-z\u0900-\u097F]/g,"");return ER_TYPO[c]||w;}).join(" ");}
@@ -796,7 +914,7 @@
         if (wa) { wa.then(done); return; }
         var na = newsAnswer(doubt, en);
         if (na) { na.then(done); return; }
-        kbLoad().then(function () {
+        kbLoad(doubt, hist).then(function () {
           var quick = ownTutorAnswer(doubt, p, en, "", hist);
           if (quick && !/पक्का जवाब मेरे पास नहीं है|I am not sure about this/.test(quick)) return { wiki: "", quick: quick };
           return brainSearch(doubt, en).then(function (brain) { if (brain) return { wiki: "", quick: brain }; return wikiSearch(doubt, en).then(function (wiki) { return { wiki: wiki, quick: null }; }); });
@@ -927,7 +1045,7 @@
         if (wa) { wa.then(done); return; }
         var na = newsAnswer(doubt, en);
         if (na) { na.then(done); return; }
-        kbLoad().then(function () {
+        kbLoad(doubt, hist).then(function () {
           var p0 = { question: "", options: [], correct: "", steps: [], extra: [] };
           var quick = ownTutorAnswer(doubt, p0, en, "", hist);
           if (quick && !/पक्का जवाब मेरे पास नहीं है|I am not sure about this/.test(quick)) return { wiki: "", quick: quick };
