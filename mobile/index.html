@@ -306,7 +306,7 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1031" : "assets/tutor-kb.js?v=1031");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1032" : "assets/tutor-kb.js?v=1032");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -808,7 +808,7 @@ function newsAnswer(doubt) {
 }
 
 var brainPromise=null;
-function brainSearch(doubt,en){if(!brainPromise){brainPromise=new Promise(function(resolve){if(window.ERSearch){resolve(true);return;}var sc=document.createElement("script");sc.src="../assets/tutor-search.js?v=1031";sc.onload=function(){resolve(true);};sc.onerror=function(){resolve(false);};document.head.appendChild(sc);setTimeout(function(){resolve(!!window.ERSearch);},4000);});}return brainPromise.then(function(ok){if(!ok||!window.ERSearch)return null;return window.ERSearch.create("../assets/tutor-index/").search(doubt,en);}).catch(function(){return null;});}
+function brainSearch(doubt,en){if(!brainPromise){brainPromise=new Promise(function(resolve){if(window.ERSearch){resolve(true);return;}var sc=document.createElement("script");sc.src="../assets/tutor-search.js?v=1032";sc.onload=function(){resolve(true);};sc.onerror=function(){resolve(false);};document.head.appendChild(sc);setTimeout(function(){resolve(!!window.ERSearch);},4000);});}return brainPromise.then(function(ok){if(!ok||!window.ERSearch)return null;return window.ERSearch.create("../assets/tutor-index/").search(doubt,en);}).catch(function(){return null;});}
 function wikiSearch(doubt){var host=lang=='en'?'en.wikipedia.org':'hi.wikipedia.org';
  var url='https://'+host+'/w/api.php?action=query&list=search&srlimit=2&format=json&origin=*&srsearch='+encodeURIComponent(String(doubt||'').slice(0,200));
  var ctrl=('AbortController' in window)?new AbortController():null;
