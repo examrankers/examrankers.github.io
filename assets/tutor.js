@@ -169,7 +169,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1045" : "assets/tutor-kb.js?v=1045");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1046" : "assets/tutor-kb.js?v=1046");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
