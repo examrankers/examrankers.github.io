@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1068";
+  var kbVer = "1069";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -222,7 +222,8 @@
       var texts = [doubtStr];
       // Pichhla sawal sirf follow-up par (example do / aur batao / galat hai...)
       var doubtWords = doubtStr.trim().split(/\s+/).filter(Boolean);
-      if (hist && hist.length && doubtWords.length <= 6 &&
+      var kbFollowRest = doubtStr.toLowerCase().replace(/(galat|गलत|sahi|सही|mera jawab|मेरा जवाब|aur batao|और बताओ|ek aur|एक और|practice|examples?|उदाहरण|udaharan|samjhao|समझाओ|samajh nahi aaya|समझ नहीं आया|phir se|फिर से|phir samjhao|kyun|क्यों|detail me|विस्तार)/g," ").split(/\s+/).filter(function(w){return w && !/^(do|batao|bataiye|de|dijiye|please|kripya|कृपया|दो|बताओ)$/.test(w);});
+      if (hist && hist.length && kbFollowRest.length <= 1 && doubtWords.length <= 6 &&
           /(example|उदाहरण|practice|aur batao|और बताओ|samjhao|समझाओ|kyun|क्यों|detail|phir|फिर|galat|गलत|sahi|सही|mera jawab|मेरा जवाब|ek aur|एक और)/i.test(doubtStr)) {
         for (var hi = hist.length - 1; hi >= 0; hi--)
           if (hist[hi].role === "user") { texts.push(String(hist[hi].content || "")); break; }
@@ -633,7 +634,8 @@
     if (strict) return strict;
     if (wiki && !wikiRelevant(doubt, wiki)) wiki = "";
     // pehle ki baat yaad: follow-up sawal
-    if (hist && hist.length && /(aur batao|और बताओ|ek aur|एक और|practice|example|उदाहरण|udaharan|samjhao|समझाओ|samajh nahi aaya|समझ नहीं आया|phir se|फिर से|phir samjhao|kyun|क्यों|detail me|विस्तार)/.test(dd.trim()) && dd.trim().split(/\s+/).length<=6) {
+    var followRest = dd.trim().replace(/(aur batao|और बताओ|ek aur|एक और|practice|examples?|उदाहरण|udaharan|samjhao|समझाओ|samajh nahi aaya|समझ नहीं आया|phir se|फिर से|phir samjhao|kyun|क्यों|detail me|विस्तार)/g," ").split(/\s+/).filter(function(w){return w && !/^(do|batao|bataiye|de|dijiye|please|kripya|कृपया|दो|बताओ)$/.test(w);});
+    if (hist && hist.length && followRest.length<=1 && /(aur batao|और बताओ|ek aur|एक और|practice|example|उदाहरण|udaharan|samjhao|समझाओ|samajh nahi aaya|समझ नहीं आया|phir se|फिर से|phir samjhao|kyun|क्यों|detail me|विस्तार)/.test(dd.trim()) && dd.trim().split(/\s+/).length<=6) {
       var lastQ = "";
       for (var hi2 = hist.length - 1; hi2 >= 0; hi2--) if (hist[hi2].role === "user" && !/(example|उदाहरण|practice|aur batao|और बताओ|samjhao|समझाओ|mera jawab|मेरा जवाब)/i.test(hist[hi2].content)) { lastQ = hist[hi2].content; break; }
       if (lastQ) {
