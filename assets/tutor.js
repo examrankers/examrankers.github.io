@@ -169,7 +169,7 @@
     if (kbPromise) return kbPromise;
     kbPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1053" : "assets/tutor-kb.js?v=1053");
+      s.src = (/\/mobile\//.test(location.pathname) ? "../assets/tutor-kb.js?v=1054" : "assets/tutor-kb.js?v=1054");
       s.onload = function () { resolve(true); };
       s.onerror = function () { resolve(false); };
       document.head.appendChild(s);
@@ -425,6 +425,12 @@
       var spd = dist / (mins / 60);
       return A("" + ownNum(spd) + " km/h।\n" + mins + " minute = " + ownNum(mins/60) + " ghanta, चाल = " + dist + " ÷ " + ownNum(mins/60) + " = " + ownNum(spd) + " km/h।\nआम गलती: minute को ghante में बदलना भूल जाना।",
                "" + ownNum(spd) + " km/h. " + mins + " minutes = " + ownNum(mins/60) + " hour.");
+    }
+    /* Lamba specific sawal: detail KB entry pehle, generic chhota jawab baad mein.
+       (midpoint theorem jaise sawal par sirf 'triangle' wala generic jawab rokna) */
+    if (d.trim().split(/\s+/).length >= 5) {
+      var strongBig = kbLookup(doubt, en);
+      if (strongBig && strongBig.length > 300) return strongBig;
     }
     var KB = [
       [/sadharan byaj|simple interest|साधारण ब्याज/, "साधारण ब्याज = मूलधन×दर×समय/100।\nउदाहरण: 1000 रुपये, 10% दर, 2 साल → 1000×10×2/100 = 200 रुपये। Trick: दर और समय का गुणा पहले करो। एक practice सवाल चाहिए क्या?", "Simple Interest = Principal×Rate×Time/100. Example: 1000 at 10% for 2 years = 200."],
