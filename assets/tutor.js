@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1065";
+  var kbVer = "1066";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -258,10 +258,10 @@
               var bucket = kbIdxCache[kbBucket(phrase)];
               var hits = bucket && bucket[phrase];
               if (!hits) continue;
-              if (n === 1 && phrase.length <= 3 && words.length > 1) {
+              if (n === 1 && words.length > 1 && (phrase.length <= 3 || /^(formula|फॉर्मूला|sutra|सूत्र|example|udaharan|उदाहरण|trick|rule|niyam|नियम)$/.test(phrase))) {
                 var rest = words.filter(function (w) { return w !== phrase && !generic[w]; });
                 var compCtx = /(computer|mobile|phone|laptop|memory|storage|gb|mb|processor|device)/.test(d);
-                if (rest.length && !compCtx) continue;
+                if (rest.length && (!compCtx || phrase.length > 3)) continue;
               }
               var add = phrase.length + (n > 1 ? 20 : 0);
               hits.forEach(function (h) { addScore(h[0], h[1], add); });
@@ -317,15 +317,15 @@
           /* Chhota ek-shabd key (ram/rom/cpu) tabhi jab sawal usi par ho ya
              baaki shabd aam sawal-shabd hon; parivaar/naam wale sawal mein
              computer wala matlab jawab na bane. */
-          if (k.indexOf(" ") < 0 && k.length <= 3 && words.length > 1) {
+          if (k.indexOf(" ") < 0 && words.length > 1 && (k.length <= 3 || /^(formula|फॉर्मूला|sutra|सूत्र|example|udaharan|उदाहरण|trick|rule|niyam|नियम)$/.test(k))) {
             var rest = words.filter(function (w) { return w !== k && !generic[w]; });
             var compCtx = /(computer|mobile|phone|laptop|memory|storage|gb|mb|processor|device)/.test(d);
-            if (rest.length && !compCtx) continue;
+            if (rest.length && (!compCtx || k.length > 3)) continue;
           }
           var add = k.length + (k.indexOf(" ") >= 0 ? 20 : 0);
           score += add;
           if (k.length > entryBest.length) entryBest = k;
-        } else if (k.length >= 5 && k.indexOf(" ") < 0) {
+        } else if (k.length >= 5 && k.indexOf(" ") < 0 && !/^(formula|फॉर्मूला|sutra|सूत्र|example|udaharan|उदाहरण|trick|rule|niyam|नियम)$/.test(k)) {
           for (var fi = 0; fi < words.length; fi++) {
             if (erFuzzy(words[fi], k)) { score += k.length - 1; if (k.length > entryBest.length) entryBest = words[fi]; break; }
           }
