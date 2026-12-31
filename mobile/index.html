@@ -361,7 +361,7 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1071";
+  var kbVer = "1072";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -757,7 +757,7 @@ function tutorLocal(i,d){var q=T.questions[i],lines=solLines(q);
       [/\bdna\b/, "detail में जवाब: DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "Direct answer: DNA = Deoxyribonucleic Acid."],
       [/sangya|संज्ञा/, "detail में जवाब: किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "Direct answer: A noun (संज्ञा) names a person, place or thing."],
       [/sarvnaam|सर्वनाम/, "detail में जवाब: संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "Direct answer: A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
-      [/kriya|क्रिया/, "detail में जवाब: जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "Direct answer: A verb (क्रिया) shows action: eat, read, run."],
+      [/\bkriya\b|(^|\s)क्रिया(\s|।|$)/, "detail में जवाब: जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "Direct answer: A verb (क्रिया) shows action: eat, read, run."],
       [/visheshan|विशेषण/, "detail में जवाब: संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "Direct answer: An adjective (विशेषण) describes a noun: good boy, red flower."],
       [/\bnoun\b/, "Direct answer: A noun names a person, place or thing. Example: Ram, Delhi, book.", "Direct answer: A noun names a person, place or thing."],
       [/\bverb\b/, "Direct answer: A verb shows action or state. Example: read, run, is.", "Direct answer: A verb shows action or state."],
