@@ -252,6 +252,40 @@ html body.er-testmode:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .m
  html body.er-testmode:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .legend{grid-template-columns:1fr!important}
  html body.er-testmode:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .savedind{display:none!important}
 }
+
+/* er-newlayout31: naya flat test layout, fixed shell — click par kuch na hile */
+html body.er-in-test{height:100dvh!important;overflow:hidden!important;overscroll-behavior:none!important}
+html body.er-in-test *{transition:none!important;animation:none!important;-webkit-tap-highlight-color:transparent!important}
+html body.er-in-test .top,html body.er-in-test .bnav{display:none!important}
+html body.er-in-test #app{height:100dvh!important;max-width:560px!important;margin:0 auto!important;padding:0 12px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important}
+html body.er-in-test .testhead{flex:0 0 auto!important;position:static!important;background:#f3f5fa!important;padding-top:6px!important}
+html body.er-in-test .bar{min-height:46px!important;height:46px!important;gap:8px!important}
+html body.er-in-test .bar .t{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body.er-in-test .timer{flex:0 0 76px!important;width:76px!important;text-align:center!important;font-variant-numeric:tabular-nums!important}
+html body.er-in-test .submitpill{flex:0 0 auto!important;min-height:40px!important;padding:8px 14px!important;border-radius:999px!important;background:#123a6d!important;color:#fff!important;border:0!important;font-size:14px!important;font-weight:800!important;white-space:nowrap!important}
+html body.er-in-test .prog{height:4px!important;margin:4px 0 0!important}
+html body.er-in-test .prog i{transition:none!important}
+html body.er-in-test .pal{height:56px!important;min-height:56px!important;padding:6px 2px!important;box-sizing:border-box!important;scrollbar-width:none!important}
+html body.er-in-test .pal::-webkit-scrollbar{display:none!important}
+html body.er-in-test .qbox{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:10px 12px!important;overflow:hidden!important}
+html body.er-in-test .qhead{flex:0 0 44px!important;height:44px!important;flex-wrap:nowrap!important;overflow:hidden!important}
+html body.er-in-test .qno{white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+html body.er-in-test:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .savedind{display:inline-block!important;flex:0 0 52px!important;width:52px!important;overflow:hidden!important;white-space:nowrap!important}
+html body.er-in-test .prevbtn{flex:0 0 auto!important}
+html body.er-in-test .qscroll{flex:0 0 168px!important;height:168px!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-right:2px!important}
+html body.er-in-test .qtext{margin:0!important}
+html body.er-in-test .opts{flex:1 1 auto!important;min-height:0!important;display:grid!important;grid-auto-rows:1fr!important;gap:8px!important;margin-top:8px!important}
+html body.er-in-test .opts .opt{margin:0!important;min-height:50px!important;height:100%!important;overflow-y:auto!important;align-items:center!important}
+html body.er-in-test .actions{flex:0 0 auto!important;position:static!important;padding:8px 0 calc(8px + env(safe-area-inset-bottom))!important;background:#f3f5fa!important;border-top:1px solid #dde4f2!important}
+html body.er-in-test .actions button{min-height:52px!important;height:52px!important}
+@media (max-height:760px){
+ html body.er-in-test .qscroll{flex-basis:132px!important;height:132px!important}
+ html body.er-in-test .pal{height:52px!important;min-height:52px!important}
+}
+@media (max-width:380px){
+ html body.er-in-test:not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a):not(#a) .savedind{display:inline-block!important;flex-basis:44px!important;width:44px!important}
+ html body.er-in-test .submitpill{padding:8px 10px!important}
+}
 </style></head><body>
 <header class="top"><img class="logomark" src="../assets/logo-mark.webp" alt="ExamRankers"><div class="logo">Exam<b>Rankers</b></div><div class="sp"></div>
 <button class="loginbtn" id="loginBtn" onclick="openLogin()">Login</button>
@@ -307,7 +341,7 @@ function matchChip(r){var id=r[0],n=(r[1]+' '+(r[2]||'')).toLowerCase();
  if(chip=='rail')return /rail|rrb|alp|ntpc|group/.test(id+n);
  if(chip=='ssc')return /ssc|cgl|chsl|mts|gd/.test(id+n);
  if(chip=='subj')return /^subj-/.test(id);return 1}
-function drawHome(){closeSubmit();inInstr=false;document.body.classList.remove('er-testmode');T=null;submitted=false;clearInterval(timer);
+function drawHome(){closeSubmit();inInstr=false;document.body.classList.remove('er-testmode');document.body.classList.remove('er-in-test');T=null;submitted=false;clearInterval(timer);
  var list=CAT?CAT.filter(function(r){return matchChip(r)&&(!query||(r[1]+' '+(r[2]||'')+' '+r[0]).toLowerCase().indexOf(query)>=0)}):[];
  var cats=[['SSC','CGL · CHSL · GD · MTS','ssc',''],['Railway','NTPC · Group D · ALP','rail',''],['Banking','IBPS PO · Clerk','all','banking'],['Defence','NDA · CDS · AFCAT','all','defence'],['BPSC','State PCS','all','bpsc'],['UPSC','History · Polity · GS','all','upsc'],['UP Police','SI · GK · Maths','all','up police'],['All Tests','Every exam test','all','']];
  var h='<div class="hero"><span class="pill">SSC · Railway · Defence — '+(lang=='hi'?'अभी 100% फ्री':'100% Free Right Now')+'</span><h1>Exam Preparation,<br><b>Start with a Test.</b></h1><p><b>1,882 Tests</b> · <b>1,42,632 '+(lang=='hi'?'सवाल':'Questions')+'</b> · SSC · Railway · BPSC · UPSC</p><div class="ctas"><button class="cta1" onclick="goTests()">Start Free Test</button><button class="cta2" onclick="setCat(\'pyq\',\'\')">View PYQ Papers</button></div></div>';
@@ -358,7 +392,7 @@ function clearSaved(){try{if(curTestId)localStorage.removeItem(saveKey())}catch(
 function loadSaved(id,n){try{var s=JSON.parse(localStorage.getItem('ermSave_'+id)||'null');
  if(s&&s.ans&&s.ans.length==n&&s.left>0)return s}catch(err){}return null}
 function timerCls(){return 'timer'+(left<=60?' urgent':left<=600&&(T.minutes||60)*60>600?' low':'')}
-function drawInstr(saved){document.body.classList.add('er-testmode');inInstr=true;clearInterval(timer);
+function drawInstr(saved){document.body.classList.add('er-testmode');document.body.classList.remove('er-in-test');inInstr=true;clearInterval(timer);
  var hi=lang=='hi',name=esc(lang=='en'&&T.en?T.en:T.name),n=T.questions.length;
  var h='<div class="bar"><button class="ghost" aria-label="Home" onclick="drawHome()">←</button><div class="t">'+name+'</div></div>';
  h+='<div class="instr"><h2>'+name+'</h2>';
@@ -385,7 +419,7 @@ function beginTest(resume){var saved=resume?loadSaved(curTestId,T.questions.leng
   var e=document.getElementById('tm');if(e){e.textContent=fmt(left);e.className=timerCls()}
   if(saveTick%10==0)saveProgress();
   if(left<=0)submitTest()},1000);
- drawQ();window.scrollTo(0,0)}
+ drawQ()}
 function showSubmit(){closeSubmit();var c=stateCounts(),hi=lang=='hi';
  var rows=['ans','notans','notvis','mark','ansmark'].map(function(st){
   var cls=st=='notans'?'vis':st=='notvis'?'':st;
@@ -401,20 +435,45 @@ function showSubmit(){closeSubmit();var c=stateCounts(),hi=lang=='hi';
  var b=d.querySelector('.modalcancel');if(b)b.focus()}
 function closeSubmit(){var d=document.getElementById('submitModal');if(d)d.remove()}
 
-function drawQ(){document.body.classList.add('er-testmode');visited[cur]=1;var q=T.questions[cur],opts=qOpts(q)||[];var done=ans.filter(function(a){return a>=0}).length;
- var h='<div class="testhead"><div class="bar"><button class="ghost" aria-label="Home" onclick="saveProgress();if(confirm(\'Home?\'))drawHome()">←</button><div class="t">'+esc(lang=='en'&&T.en?T.en:T.name)+'</div><div class="'+timerCls()+'" id="tm">'+fmt(left)+'</div></div>';
- h+='<div class="prog"><i style="width:'+Math.round(done*100/T.questions.length)+'%"></i></div>';
- h+='<div class="pal">'+T.questions.map(function(_,i){var st=marked[i]&&ans[i]>=0?'ansmark':marked[i]?'mark':ans[i]>=0?'ans':visited[i]?'vis':'';var lbl=st=='ansmark'?'ansmark':st=='mark'?'mark':st=='ans'?'ans':st=='vis'?'notans':'notvis';return '<button aria-label="Q.'+(i+1)+' · '+stateLabel(lbl)+'" class="'+(i==cur?'cur ':'')+st+'" onclick="cur='+i+';drawQ()">'+(i+1)+'</button>'}).join('')+'</div></div>';
- h+='<div class="qbox"><div class="qhead"><span class="qno">Q.'+(cur+1)+' / '+T.questions.length+'</span><span class="marksline">+'+marksEach()+(negEach()?' / −'+(T.negLabel||negEach()):'')+'</span><span class="savedind" id="savedInd"></span><button class="prevbtn" '+(cur==0?'disabled':'')+' onclick="if(cur>0){cur--;drawQ();window.scrollTo(0,0)}">‹ Previous</button></div><div class="qtext">'+esc(qText(q))+'</div>'+figHtml(q);
- h+=opts.map(function(o,i){return '<button class="opt'+(ans[cur]==i?' sel':'')+'" data-opt role="radio" aria-checked="'+(ans[cur]==i)+'" onclick="ans[cur]='+i+';drawQ()"><span class="lt">'+'ABCD'[i]+'</span><span>'+esc(o)+optFigHtml(q,i)+'</span><span class="ck">✓</span></button>'}).join('');
+function palState(i){return marked[i]&&ans[i]>=0?'ansmark':marked[i]?'mark':ans[i]>=0?'ans':visited[i]?'vis':''}
+function palLabel(i){var st=palState(i);return 'Q.'+(i+1)+' · '+stateLabel(st=='vis'?'notans':st||'notvis')}
+function paintPalBtn(i){var b=document.querySelectorAll('.pal button')[i];if(!b)return;
+ b.className=(i==cur?'cur ':'')+palState(i);b.setAttribute('aria-label',palLabel(i))}
+function paintProg(){var done=ans.filter(function(a){return a>=0}).length;
+ var bar=document.querySelector('.prog i');if(bar)bar.style.width=Math.round(done*100/T.questions.length)+'%'}
+function pickOpt(i){ans[cur]=i;
+ document.querySelectorAll('[data-opt]').forEach(function(b,j){b.classList.toggle('sel',j==i);b.setAttribute('aria-checked',j==i)});
+ paintPalBtn(cur);paintProg();saveProgress()}
+function clearOpt(){ans[cur]=-1;
+ document.querySelectorAll('[data-opt]').forEach(function(b){b.classList.remove('sel');b.setAttribute('aria-checked','false')});
+ paintPalBtn(cur);paintProg();saveProgress()}
+function qboxHtml(){var q=T.questions[cur],opts=qOpts(q)||[];
+ var h='<div class="qhead"><span class="qno">Q.'+(cur+1)+' / '+T.questions.length+'</span><span class="marksline">+'+marksEach()+(negEach()?' / −'+(T.negLabel||negEach()):'')+'</span><span class="savedind" id="savedInd"></span><button class="prevbtn" '+(cur==0?'disabled':'')+' onclick="goQ(cur-1)">‹ Previous</button></div>';
+ h+='<div class="qscroll"><div class="qtext">'+esc(qText(q))+'</div>'+figHtml(q)+'</div>';
+ h+='<div class="opts">'+opts.map(function(o,i){return '<button class="opt'+(ans[cur]==i?' sel':'')+'" data-opt role="radio" aria-checked="'+(ans[cur]==i)+'" onclick="pickOpt('+i+')"><span class="lt">'+'ABCD'[i]+'</span><span>'+esc(o)+optFigHtml(q,i)+'</span><span class="ck">✓</span></button>'}).join('')+'</div>';
  if(opts.length<4)h+='<p class="meta">'+(lang=='hi'?'इस सवाल पर grace marks मिलेंगे।':'Grace marks for this question.')+'</p>';
- h+='</div><div class="actions"><button onclick="marked[cur]=1;nextQ()">Mark &amp; Next</button><button onclick="ans[cur]=-1;drawQ()">Clear</button><button class="save" onclick="nextQ()">Save &amp; Next</button></div>';
- h+='<button class="submit" onclick="showSubmit()">Submit Test</button>';
- document.getElementById('app').innerHTML=h;var pal=document.querySelector('.pal'),pc=document.querySelector('.pal .cur');if(pal&&pc)pal.scrollLeft=Math.max(0,pc.offsetLeft-pal.clientWidth/2+pc.clientWidth/2);saveProgress()}
-function nextQ(){if(cur<T.questions.length-1){cur++;drawQ();window.scrollTo(0,0)}else drawQ()}
+ return h}
+function goQ(i){if(i<0||i>=T.questions.length)return;var old=cur;cur=i;visited[cur]=1;
+ var qb=document.querySelector('.qbox');if(qb)qb.innerHTML=qboxHtml();
+ paintPalBtn(old);paintPalBtn(cur);
+ var pal=document.querySelector('.pal'),pc=document.querySelector('.pal .cur');
+ if(pal&&pc){var l=pc.offsetLeft,r=l+pc.offsetWidth;
+  if(l<pal.scrollLeft||r>pal.scrollLeft+pal.clientWidth)pal.scrollLeft=Math.max(0,l-pal.clientWidth/2+pc.offsetWidth/2)}
+ saveProgress()}
+function drawQ(){document.body.classList.add('er-testmode');document.body.classList.add('er-in-test');visited[cur]=1;
+ var h='<div class="testhead"><div class="bar"><button class="ghost" aria-label="Home" onclick="saveProgress();if(confirm(\'Home?\'))drawHome()">←</button><div class="t">'+esc(lang=='en'&&T.en?T.en:T.name)+'</div><div class="'+timerCls()+'" id="tm">'+fmt(left)+'</div><button class="submitpill" onclick="showSubmit()">Submit</button></div>';
+ h+='<div class="prog"><i style="width:'+Math.round(ans.filter(function(a){return a>=0}).length*100/T.questions.length)+'%"></i></div>';
+ h+='<div class="pal">'+T.questions.map(function(_,i){return '<button aria-label="'+palLabel(i)+'" class="'+(i==cur?'cur ':'')+palState(i)+'" onclick="goQ('+i+')">'+(i+1)+'</button>'}).join('')+'</div></div>';
+ h+='<div class="qbox">'+qboxHtml()+'</div>';
+ h+='<div class="actions"><button onclick="marked[cur]=1;paintPalBtn(cur);nextQ()">Mark &amp; Next</button><button onclick="clearOpt()">Clear</button><button class="save" onclick="nextQ()">Save &amp; Next</button></div>';
+ document.getElementById('app').innerHTML=h;
+ var pal=document.querySelector('.pal'),pc=document.querySelector('.pal .cur');
+ if(pal&&pc)pal.scrollLeft=Math.max(0,pc.offsetLeft-pal.clientWidth/2+pc.clientWidth/2);
+ saveProgress()}
+function nextQ(){if(cur<T.questions.length-1)goQ(cur+1);else saveProgress()}
 function grace(q){return q.a==null||q.a<0||!q.o||q.o.length<4}
 function submitTest(){if(submitted||!T)return;submitted=true;closeSubmit();clearSaved();clearInterval(timer);drawResult();window.scrollTo(0,0)}
-function drawResult(){document.body.classList.add('er-testmode');var right=0,wrong=0,skip=0,score=0;
+function drawResult(){document.body.classList.add('er-testmode');document.body.classList.remove('er-in-test');var right=0,wrong=0,skip=0,score=0;
  T.questions.forEach(function(q,i){if(grace(q)){right++;score+=marksEach()}else if(ans[i]<0)skip++;else if(ans[i]==q.a){right++;score+=marksEach()}else{wrong++;score-=negEach()}});
  var h='<div class="bar"><button class="ghost" onclick="drawHome()">← Home</button><div class="t">Analysis</div></div>';
  h+='<div class="strip"><div><b>'+score.toFixed(2)+'</b><span>Score</span></div><div><b>'+right+'</b><span>'+(lang=='hi'?'सही':'Correct')+'</span></div><div><b>'+wrong+'</b><span>'+(lang=='hi'?'गलत':'Wrong')+'</span></div><div><b>'+skip+'</b><span>'+(lang=='hi'?'छूटे':'Skipped')+'</span></div></div>';
