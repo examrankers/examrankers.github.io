@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1081";
+  var kbVer = "1082";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
