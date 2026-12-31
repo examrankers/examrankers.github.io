@@ -1162,7 +1162,7 @@ erPacePaint(session);
 var qel = document.getElementById("q-time-val");
 if (qel) qel.textContent = fmtTime(session.qTimes[session.current] || 0);
 var tbox = document.getElementById("timer-box");
-if (tbox) { tbox.classList.toggle("warn", session.timeLeft <= 300 && session.timeLeft > 60 && session.test && session.test.minutes * 60 > 300); tbox.classList.toggle("low", session.timeLeft <= 60); }
+if (tbox) { tbox.classList.toggle("warn", session.timeLeft <= 600 && session.timeLeft > 60 && session.test && session.test.minutes * 60 > 600); tbox.classList.toggle("low", session.timeLeft <= 60); }
 
 if (session.secTimer) {
 session.secLeft -= step;
