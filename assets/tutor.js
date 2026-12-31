@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1072";
+  var kbVer = "1073";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -562,7 +562,7 @@
       [/tribhuj|triangle|त्रिभुज/, "त्रिभुज का क्षेत्रफल = ½×आधार×ऊँचाई।\nतीनों कोणों का योग 180° होता है।", "Area of triangle = ½×base×height; angles sum to 180°."],
       [/pythagoras|पाइथागोरस/, "कर्ण² = आधार² + लंब²।\nयाद रखो: 3-4-5, 5-12-13, 8-15-17 त्रिक exam में बार-बार आते हैं।", "Hypotenuse² = base² + perpendicular². Triplets: 3-4-5, 5-12-13."],
       [/rajdhani|rajdhni|capital|राजधानी/, "भारत की राजधानी नई दिल्ली है।\nExam trick: राजधानी और राज्य की राजधानी अलग-अलग याद करो, जैसे बिहार की पटना।", "The capital of India is New Delhi."],
-      [/samvidhan|constitution|संविधान/, "भारत का संविधान 26 जनवरी 1950 को लागू हुआ, 26 नवंबर 1949 को अपनाया गया था।\nसंविधान सभा के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।", "Constitution adopted 26 Nov 1949, came into force 26 Jan 1950."],
+      [/^(?!.*(sanshodhan|संशोधन|amendment)).*(samvidhan|constitution|संविधान)/, "भारत का संविधान 26 जनवरी 1950 को लागू हुआ, 26 नवंबर 1949 को अपनाया गया था।\nसंविधान सभा के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।", "Constitution adopted 26 Nov 1949, came into force 26 Jan 1950."],
       [/azadi|independence|स्वतंत्रता|15 august|15 अगस्त/, "भारत 15 अगस्त 1947 को स्वतंत्र हुआ।\nपहले प्रधानमंत्री जवाहरलाल नेहरू थे।", "India became independent on 15 August 1947."],
       [/rashtriya gaan|national anthem|राष्ट्रगान/, "राष्ट्रगान 'जन गण मन' रवींद्रनाथ टैगोर ने लिखा था।\nराष्ट्रीय गीत 'वंदे मातरम' बंकिम चंद्र चट्टोपाध्याय का है।", "National anthem 'Jana Gana Mana' by Rabindranath Tagore."],
       [/pani ka.*sutra|water.*formula|रासायनिक सूत्र|h2o/, "पानी का रासायनिक सूत्र H₂O है।\nइसमें 2 Hydrogen और 1 Oxygen परमाणु होते हैं।", "Water is H₂O — 2 Hydrogen, 1 Oxygen."],
