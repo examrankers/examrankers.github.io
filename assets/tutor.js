@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1071";
+  var kbVer = "1072";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -572,7 +572,7 @@
       [/\bdna\b/, "DNA का पूरा नाम Deoxyribonucleic Acid है।\nयह आनुवंशिक जानकारी रखता है।", "DNA = Deoxyribonucleic Acid."],
       [/sangya|संज्ञा/, "किसी व्यक्ति, स्थान या वस्तु के नाम को संज्ञा कहते हैं।\nजैसे: राम (व्यक्ति), दिल्ली (स्थान), किताब (वस्तु)।", "A noun (संज्ञा) names a person, place or thing."],
       [/sarvnaam|सर्वनाम/, "संज्ञा की जगह आने वाले शब्द को सर्वनाम कहते हैं।\nजैसे: मैं, तुम, वह, हम।", "A pronoun (सर्वनाम) replaces a noun: I, you, he, we."],
-      [/kriya|क्रिया/, "जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "A verb (क्रिया) shows action: eat, read, run."],
+      [/\bkriya\b|(^|\s)क्रिया(\s|।|$)/, "जिस शब्द से काम का होना पता चले, उसे क्रिया कहते हैं।\nजैसे: खाना, पढ़ना, दौड़ना।", "A verb (क्रिया) shows action: eat, read, run."],
       [/visheshan|विशेषण/, "संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द को विशेषण कहते हैं।\nजैसे: अच्छा लड़का, लाल फूल।", "An adjective (विशेषण) describes a noun: good boy, red flower."],
       [/\bnoun\b/, "A noun names a person, place or thing. Example: Ram, Delhi, book.", "A noun names a person, place or thing."],
       [/\bverb\b/, "A verb shows action or state. Example: read, run, is.", "A verb shows action or state."],
