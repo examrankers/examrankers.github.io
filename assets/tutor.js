@@ -169,7 +169,7 @@
      Naye topic shard mein judte hain, monolith dobara nahi banta
      (docs/tutor/SPLIT.md). */
   var kbBase = (/\/mobile\//.test(location.pathname) ? "../assets/" : "assets/");
-  var kbVer = "1140";
+  var kbVer = "1142";
   var kbCorePromise = null, kbIdxCache = {}, kbShardCache = {}, kbLoadedEntries = {};
   window.ER_KB_IDX = function (bucket, data) { kbIdxCache[bucket] = data; };
   window.ER_KB_SHARD = function (name, data) {
@@ -296,7 +296,7 @@
       });
     }).catch(function () { return false; });
   }
-  var ER_TYPO = {pratishat:"percentage",pratisat:"percentage",percentge:"percentage",byaj:"interest",biyaaj:"interest",sudh:"interest",ganit:"maths",mathmatics:"maths",mathematics:"maths",reasonig:"reasoning",resoning:"reasoning",itihas:"history",bhugol:"geography",rajvyavastha:"polity",arthvyavastha:"economy",vigyan:"science",vyakaran:"grammar",muhavra:"muhavare",paryayvachi:"synonym",vilom:"antonym",samvidhan:"constitution",sansad:"parliament",rashtrapati:"president",nadiyaan:"rivers",nadi:"river",parvat:"mountain",jalvayu:"climate",shareer:"body",sharir:"body",bijli:"electricity",prakash:"light",tattva:"element",tattv:"element",samanya:"general",gyaan:"knowledge",gyan:"knowledge",khel:"sports",puraskar:"awards",computer:"computer",internet:"internet",angrezi:"english",hindi:"hindi"};
+  var ER_TYPO = {pratishat:"percentage",pratisat:"percentage",percentge:"percentage",byaj:"interest",biyaaj:"interest",sudh:"interest",ganit:"maths",mathmatics:"maths",mathematics:"maths",reasonig:"reasoning",resoning:"reasoning",itihas:"history",bhugol:"geography",rajvyavastha:"polity",arthvyavastha:"economy",vigyan:"science",vyakaran:"grammar",muhavra:"muhavare",paryayvachi:"synonym",vilom:"antonym",nadiyaan:"rivers",nadi:"river",parvat:"mountain",jalvayu:"climate",shareer:"body",sharir:"body",bijli:"electricity",prakash:"light",tattva:"element",tattv:"element",samanya:"general",gyaan:"knowledge",gyan:"knowledge",khel:"sports",puraskar:"awards",computer:"computer",internet:"internet",angrezi:"english",hindi:"hindi"};
   function erNormTypo(q){return String(q||"").toLowerCase().split(/\s+/).map(function(w){var c=w.replace(/[^a-z\u0900-\u097F]/g,"");return ER_TYPO[c]||w;}).join(" ");}
   function erFuzzy(a,b){if(Math.abs(a.length-b.length)>1||a.length<5)return false;var i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{d++;if(d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}}return d+Math.abs(a.length-b.length)<=1;}
   function kbLookup(doubt, en) {
@@ -308,7 +308,7 @@
     var generic = {kya:1,hai:1,hain:1,hota:1,hoti:1,kaun:1,kon:1,tha:1,the:1,thi:1,batao:1,bataiye:1,meaning:1,matlab:1,define:1,definition:1,explain:1,samjhao:1,who:1,was:1,is:1,what:1,about:1,ke:1,ki:1,ka:1,ko:1,mein:1,me:1};
     var best = null, bestScore = 0, bestKey = "";
     for (var i = 0; i < KB.length; i++) {
-      var keys = String(KB[i][0] || "").split("|"), score = 0, entryBest = "";
+      var keys = String(KB[i][0] || "").split("|"), score = 0, entryBest = "", fuzzyBest = 0;
       for (var j = 0; j < keys.length; j++) {
         var k = keys[j].trim().toLowerCase().replace(/\s+/g, " ");
         if (k.length < 3) continue;
@@ -328,10 +328,11 @@
           if (k.length > entryBest.length) entryBest = k;
         } else if (k.length >= 5 && k.indexOf(" ") < 0 && !/^(formula|फॉर्मूला|sutra|सूत्र|example|udaharan|उदाहरण|trick|rule|niyam|नियम)$/.test(k)) {
           for (var fi = 0; fi < words.length; fi++) {
-            if (erFuzzy(words[fi], k)) { score += k.length - 1; if (k.length > entryBest.length) entryBest = words[fi]; break; }
+            if (erFuzzy(words[fi], k)) { if (k.length - 1 > fuzzyBest) fuzzyBest = k.length - 1; break; }
           }
         }
       }
+      score += fuzzyBest + entryBest.length * 2;
       if (score > bestScore) { bestScore = score; best = KB[i]; bestKey = entryBest; }
     }
     if (!best || bestScore < 3) return null;
@@ -434,7 +435,7 @@
       var s = ER_SUBJECTS[sub];
       return en
         ? s[0] + " — what do you want to study in it?\nChapters: " + s[2] + "\nWrite a chapter name from the list above, or ask a full question. I will not give a random answer."
-        : s[0] + " में क्या पढ़ना है?\nChapter: " + s[1] + "\nऊपर की list से chapter का नाम लिखो, या पूरा सवाल पूछो। मैं कुछ भी उल्टा-detail में जवाब नहीं दूँगा।";
+        : s[0] + " में क्या पढ़ना है?\nChapter: " + s[1] + "\nऊपर की list से chapter का नाम लिखो, या पूरा सवाल पूछो। मैं कुछ भी उल्टा-सीधा में जवाब नहीं दूँगा।";
     }
     var words = d ? d.split(" ") : [];
     if (words.length === 1 && window.ER_KB) {
@@ -447,7 +448,7 @@
         !/^(hello|hi|hey|namaste|नमस्ते|हैलो|practice|formula|aur|और|phir|फिर|sahi|सही|galat|गलत|correct|samjhao|समझाओ|kyun|क्यों|news|खबर|weather|मौसम)$/.test(d))
       return en
         ? "I did not understand from just \"" + d + "\", so I will not give a random answer.\nAsk with the topic or chapter name, for example: \"Maths percentage\", \"GK history\", or write the full question."
-        : "सिर्फ़ \"" + d + "\" से समझ नहीं आया, इसलिए कुछ भी उल्टा-detail में जवाब नहीं दूँगा।\nTopic या chapter के नाम के साथ पूछो, जैसे: \"Maths प्रतिशत\", \"GK इतिहास\", या पूरा सवाल लिखो।";
+        : "सिर्फ़ \"" + d + "\" से समझ नहीं आया, इसलिए कुछ भी उल्टा-सीधा में जवाब नहीं दूँगा।\nTopic या chapter के नाम के साथ पूछो, जैसे: \"Maths प्रतिशत\", \"GK इतिहास\", या पूरा सवाल लिखो।";
     return null;
   }
   function sigWords(q) {
